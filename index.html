@@ -7,58 +7,89 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Fira+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
 <style>
   :root {
-    --bg: #09090b;
-    --surface: #111114;
-    --surface-2: #18181b;
-    --border: #27272a;
-    --border-strong: #3f3f46;
+    --bg: #07080c;
+    --surface: rgba(17, 18, 24, 0.68);
+    --surface-2: rgba(27, 29, 38, 0.72);
+    --surface-solid: #111218;
+    --border: rgba(255, 255, 255, 0.11);
+    --border-strong: rgba(255, 255, 255, 0.24);
     --text: #fafafa;
     --muted: #a1a1aa;
     --accent: #e05a36;
-    --accent-soft: rgba(224, 90, 54, 0.14);
+    --accent-soft: rgba(224, 90, 54, 0.16);
     --pass: #22c55e;
-    --pass-soft: rgba(34, 197, 94, 0.14);
+    --pass-soft: rgba(34, 197, 94, 0.15);
     --warn: #f59e0b;
-    --warn-soft: rgba(245, 158, 11, 0.14);
+    --warn-soft: rgba(245, 158, 11, 0.15);
     --fail: #ef4444;
-    --fail-soft: rgba(239, 68, 68, 0.14);
+    --fail-soft: rgba(239, 68, 68, 0.15);
+    --shadow-float: 0 20px 48px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    --grid-line: rgba(255, 255, 255, 0.04);
+    --orb-1: rgba(224, 90, 54, 0.16);
+    --orb-2: rgba(99, 102, 241, 0.14);
     --font-sans: 'Fira Sans', system-ui, -apple-system, sans-serif;
     --font-mono: 'Fira Code', ui-monospace, monospace;
   }
   html[data-theme="light"] {
-    --bg: #f5f5f4;
-    --surface: #ffffff;
-    --surface-2: #fafaf9;
-    --border: #e4e4e7;
-    --border-strong: #d4d4d8;
+    --bg: #f1f2f6;
+    --surface: rgba(255, 255, 255, 0.74);
+    --surface-2: rgba(248, 249, 252, 0.86);
+    --surface-solid: #ffffff;
+    --border: rgba(24, 24, 27, 0.10);
+    --border-strong: rgba(24, 24, 27, 0.22);
     --text: #18181b;
     --muted: #52525b;
     --accent: #bf4520;
-    --accent-soft: rgba(191, 69, 32, 0.10);
+    --accent-soft: rgba(191, 69, 32, 0.11);
     --pass: #15803d;
-    --pass-soft: rgba(21, 128, 61, 0.10);
+    --pass-soft: rgba(21, 128, 61, 0.11);
     --warn: #b45309;
-    --warn-soft: rgba(180, 83, 9, 0.10);
+    --warn-soft: rgba(180, 83, 9, 0.11);
     --fail: #b91c1c;
-    --fail-soft: rgba(185, 28, 28, 0.10);
+    --fail-soft: rgba(185, 28, 28, 0.11);
+    --shadow-float: 0 20px 40px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    --grid-line: rgba(24, 24, 27, 0.045);
+    --orb-1: rgba(191, 69, 32, 0.12);
+    --orb-2: rgba(59, 130, 246, 0.10);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: var(--font-sans); background: var(--bg); color: var(--text); font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  html, body { max-width: 100%; overflow-x: clip; font-family: var(--font-sans); background: var(--bg); color: var(--text); font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
   button, input, select { font-family: inherit; }
   button { cursor: pointer; }
+  svg { max-width: 100%; height: auto; }
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+
+  /* Spatial Ambient Backdrop */
+  .spatial-backdrop {
+    position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
+    background:
+      radial-gradient(660px circle at 10% 8%, var(--orb-1), transparent 65%),
+      radial-gradient(740px circle at 90% 80%, var(--orb-2), transparent 68%);
+  }
+  .spatial-grid-bg {
+    position: absolute; inset: -15% -5%;
+    background-image:
+      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    background-size: 42px 42px;
+    mask-image: radial-gradient(ellipse at center, black 42%, transparent 90%);
+  }
 
   header {
     position: sticky; top: 0; z-index: 30;
     display: flex; align-items: center; justify-content: space-between; gap: 16px;
-    padding: 14px 28px; background: var(--surface); border-bottom: 1px solid var(--border);
+    padding: 14px 28px; background: var(--surface);
+    backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%);
+    border-bottom: 1px solid var(--border);
   }
-  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
   .brand-icon {
-    width: 34px; height: 34px; border-radius: 6px; border: 1px solid var(--border-strong);
+    width: 36px; height: 36px; border-radius: 8px; border: 1px solid var(--border-strong);
     background: var(--surface-2); display: grid; place-items: center; flex-shrink: 0;
   }
   .brand h1 { font-size: 1rem; font-weight: 700; letter-spacing: -0.01em; }
@@ -66,26 +97,65 @@
   .hdr-actions { display: flex; align-items: center; gap: 8px; }
   .btn {
     display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 0 12px;
-    border-radius: 6px; border: 1px solid var(--border); background: var(--surface-2);
-    color: var(--text); font-size: 0.82rem; font-weight: 500; text-decoration: none; transition: 150ms ease;
+    border-radius: 8px; border: 1px solid var(--border); background: var(--surface-2);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    color: var(--text); font-size: 0.82rem; font-weight: 500; text-decoration: none;
+    transition: transform 180ms ease, border-color 180ms ease;
   }
-  .btn:hover { border-color: var(--border-strong); }
+  .btn:hover { border-color: var(--border-strong); transform: translateY(-1px); }
   .btn.active { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
 
-  main { max-width: 1440px; margin: 0 auto; padding: 24px 28px 48px; display: flex; flex-direction: column; gap: 20px; }
+  main {
+    position: relative; z-index: 1;
+    max-width: 1440px; margin: 0 auto; padding: 24px 28px 56px;
+    display: flex; flex-direction: column; gap: 20px; perspective: 1200px;
+  }
 
-  .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 20px; }
+  .panel {
+    background: var(--surface);
+    backdrop-filter: blur(16px) saturate(135%); -webkit-backdrop-filter: blur(16px) saturate(135%);
+    border: 1px solid var(--border); border-radius: 12px; padding: 20px;
+    box-shadow: var(--shadow-float);
+    transform-style: preserve-3d;
+    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease;
+  }
   .eyebrow { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 6px; }
   .panel-title { font-size: 1.12rem; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 4px; }
   .panel-sub { font-size: 0.86rem; color: var(--muted); }
 
+  /* Top Hero Spatial Intro + 3D Isometric Stack */
+  .hero-spatial { display: grid; grid-template-columns: 1.5fr 1fr; gap: 18px; align-items: stretch; }
+  .iso-stage {
+    position: relative; height: 220px; display: grid; place-items: center;
+    perspective: 950px; overflow: hidden; margin: 8px 0;
+  }
+  .iso-stack {
+    position: relative; width: 124px; height: 124px;
+    transform-style: preserve-3d;
+    transform: rotateX(58deg) rotateZ(-42deg);
+    transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .iso-stack.flat { transform: rotateX(0deg) rotateZ(0deg) scale(1.05); }
+  .iso-layer {
+    position: absolute; inset: 0; border-radius: 6px;
+    border: 1px solid var(--border-strong); background: var(--surface-2);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-mono); font-size: 0.64rem; font-weight: 600; color: var(--text);
+    transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease;
+    cursor: pointer; text-align: center; padding: 4px;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.22);
+  }
+  .iso-layer:hover { border-color: var(--accent); background: var(--accent-soft); }
+  .iso-layer.accent { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+
   /* City Selector Strip */
   .city-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 8px; margin-top: 14px; }
   .city-btn {
-    text-align: left; padding: 10px 12px; border-radius: 6px; border: 1px solid var(--border);
+    text-align: left; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border);
     background: var(--surface-2); color: var(--text); transition: 150ms ease;
   }
-  .city-btn:hover { border-color: var(--border-strong); }
+  .city-btn:hover { border-color: var(--border-strong); transform: translateY(-1px); }
   .city-btn.active { border-color: var(--accent); background: var(--accent-soft); }
   .city-name { font-size: 0.88rem; font-weight: 650; }
   .city-meta { font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted); margin-top: 2px; }
@@ -94,9 +164,9 @@
   .split-2 { display: grid; grid-template-columns: 1.15fr 1fr; gap: 18px; }
   .split-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
   .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 14px; }
-  .kpi { padding: 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface-2); }
+  .kpi { padding: 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface-2); }
   .kpi-k { font-family: var(--font-mono); font-size: 0.68rem; color: var(--muted); text-transform: uppercase; }
-  .kpi-v { font-family: var(--font-mono); font-size: 1.15rem; font-weight: 600; margin-top: 3px; }
+  .kpi-v { font-family: var(--font-mono); font-size: 1.12rem; font-weight: 600; margin-top: 3px; }
   .kpi-d { font-size: 0.74rem; color: var(--muted); margin-top: 2px; }
 
   /* Badges */
@@ -116,8 +186,8 @@
   .ctrl-val { font-family: var(--font-mono); font-weight: 600; color: var(--accent); }
   input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
   select {
-    padding: 8px 10px; border-radius: 6px; border: 1px solid var(--border);
-    background: var(--surface-2); color: var(--text); font-size: 0.84rem;
+    padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--surface-solid); color: var(--text); font-size: 0.84rem;
   }
 
   /* Spec Table */
@@ -127,117 +197,72 @@
   td.mono { font-family: var(--font-mono); font-size: 0.8rem; }
 
   .svg-box {
-    width: 100%; border: 1px solid var(--border); border-radius: 6px; background: var(--surface-2);
+    width: 100%; border: 1px solid var(--border); border-radius: 8px; background: var(--surface-2);
     padding: 12px; margin-top: 12px; overflow: hidden;
   }
   .flag-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-  footer { border-top: 1px solid var(--border); padding: 18px 28px; text-align: center; font-size: 0.8rem; color: var(--muted); font-family: var(--font-mono); }
+  .mod-card {
+    border: 1px solid var(--border); border-radius: 10px; padding: 14px;
+    background: var(--surface-2); display: flex; flex-direction: column; gap: 10px;
+    transition: transform 200ms ease, border-color 200ms ease;
+  }
+  .mod-card:hover { border-color: var(--border-strong); transform: translateY(-3px); }
+  .mod-link {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    padding: 8px 10px; border-radius: 6px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--text); text-decoration: none; font-size: 0.79rem;
+    transition: border-color 150ms ease, transform 150ms ease;
+  }
+  .mod-link:hover { border-color: var(--accent); transform: translateX(2px); }
+
+  footer {
+    position: relative; z-index: 1;
+    border-top: 1px solid var(--border); padding: 18px 28px; text-align: center;
+    font-size: 0.8rem; color: var(--muted); font-family: var(--font-mono);
+  }
 
   @media (max-width: 1024px) {
-    .split-2, .split-3 { grid-template-columns: 1fr; }
+    .hero-spatial, .split-2, .split-3 { grid-template-columns: 1fr; }
     .kpi-grid { grid-template-columns: repeat(2, 1fr); }
     .controls { grid-template-columns: 1fr; }
   }
+  @media (max-width: 768px) {
+    body { font-size: 14px; }
+    header { padding: 10px 14px; flex-wrap: wrap; gap: 10px; }
+    .brand-sub { display: none; }
+    main { padding: 14px 14px 40px; gap: 14px; }
+    .city-grid { display: flex; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
+    .city-btn { flex: 0 0 auto; min-width: 150px; min-height: 44px; }
+    button, .btn, select, .mod-link { min-height: 44px; }
+    input[type="range"] { min-height: 36px; }
+    select, input[type="number"], input[type="text"] { font-size: 16px !important; }
+    table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .iso-stage { height: 190px; }
+  }
+  @media (max-width: 440px) {
+    .kpi-grid { grid-template-columns: 1fr; }
+  }
 </style>
-
-<style id="arch-mobile-opt">
-/* Mobile & Portrait Optimization + Tutorial Footer */
-html, body { max-width: 100%; overflow-x: clip; }
-svg { max-width: 100%; height: auto; }
-.arch-tut-footer {
-  max-width: 1480px; margin: 24px auto 0; padding: 20px;
-  border-top: 1px solid rgba(128,128,128,0.28);
-  font-family: 'Fira Sans', system-ui, -apple-system, sans-serif;
-  color: inherit;
-}
-.arch-tut-box {
-  border: 1px solid rgba(128,128,128,0.32); border-radius: 8px;
-  padding: 18px 20px; background: rgba(128,128,128,0.05);
-}
-.arch-tut-head {
-  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
-  gap: 8px; padding-bottom: 12px; margin-bottom: 14px;
-  border-bottom: 1px solid rgba(128,128,128,0.25);
-}
-.arch-tut-eyebrow {
-  font-family: 'Fira Code', ui-monospace, monospace; font-size: 11px;
-  font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #e05a36;
-}
-.arch-tut-title { font-size: 16px; font-weight: 700; margin: 2px 0 0; }
-.arch-tut-code {
-  font-family: 'Fira Code', ui-monospace, monospace; font-size: 11px; opacity: 0.78;
-}
-.arch-tut-grid {
-  display: grid; grid-template-columns: 280px 1fr; gap: 18px; align-items: start;
-}
-.arch-tut-fig {
-  border: 1px solid rgba(128,128,128,0.28); border-radius: 6px; padding: 10px;
-  background: rgba(128,128,128,0.04); margin: 0;
-}
-.arch-tut-fig svg { display: block; width: 100%; height: auto; }
-.arch-tut-figcap {
-  font-family: 'Fira Code', ui-monospace, monospace; font-size: 10.5px;
-  opacity: 0.78; margin-top: 6px; text-align: center;
-}
-.arch-tut-steps {
-  list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 0; padding: 0;
-}
-.arch-tut-steps li {
-  border: 1px solid rgba(128,128,128,0.24); border-radius: 6px; padding: 10px 12px;
-  font-size: 13px; line-height: 1.5;
-}
-.arch-tut-step-n {
-  font-family: 'Fira Code', ui-monospace, monospace; font-size: 11px;
-  font-weight: 700; color: #e05a36; display: block; margin-bottom: 3px;
-}
-
-@media (max-width: 860px) {
-  .arch-tut-grid { grid-template-columns: 1fr; }
-  .arch-tut-steps { grid-template-columns: 1fr; }
-}
-@media (max-width: 768px) {
-  body { font-size: 14px; }
-  header, .topbar { padding: 10px 14px !important; flex-wrap: wrap !important; gap: 10px !important; }
-  main, .wrap, .container, .layout, .stage-scroll { padding: 12px 14px !important; }
-  .grid-2, .grid-3, .split-2, .split-3, .layout, .hero-strip, .controls, .city-specs {
-    grid-template-columns: 1fr !important;
-  }
-  .kpi-row, .kpi-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 8px !important; }
-  .tab-bar, .mode-bar, .city-tabs, .tabs {
-    display: flex !important; flex-wrap: nowrap !important;
-    overflow-x: auto !important; -webkit-overflow-scrolling: touch;
-    gap: 6px !important; padding-bottom: 4px !important; max-width: 100%;
-  }
-  .tab-bar > *, .mode-bar > *, .city-tabs > *, .tabs > * {
-    flex: 0 0 auto !important; white-space: nowrap !important; min-height: 44px !important;
-  }
-  button, .btn, select { min-height: 44px; }
-  input[type="range"] { min-height: 36px; }
-  select, input[type="number"], input[type="text"] { font-size: 16px !important; }
-  table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }
-  .arch-tut-footer { padding: 14px; }
-}
-@media (max-width: 440px) {
-  .kpi-row, .kpi-grid { grid-template-columns: 1fr !important; }
-}
-</style>
-
 </head>
 <body>
+<div class="spatial-backdrop" aria-hidden="true">
+  <div class="spatial-grid-bg" id="parallaxGrid"></div>
+</div>
+
 <header>
   <div class="brand">
     <div class="brand-icon" aria-hidden="true">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l7-4v18M19 21V11l-7-4M9 9h.01M9 12h.01M9 15h.01M9 18h.01"/></svg>
     </div>
     <div>
-      <h1>India High-Rise &amp; Mixed-Use Open Engineering Workbench</h1>
+      <h1>India High-Rise &amp; Mixed-Use Open Workbench</h1>
       <div class="brand-sub">OPEN-SOURCE · 10 INDIAN METROS · NBC 2016 · ECBC 2017 · IS 875 / 1893 / 16700 · EN 15978</div>
     </div>
   </div>
   <div class="hdr-actions">
     <a class="btn active" href="graphify-out/graph.html" target="_blank" rel="noopener">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
-      Knowledge Graph
+      Mind Map
     </a>
     <a class="btn" href="#modulesSection">All 7 Modules</a>
     <button class="btn" id="themeBtn" aria-label="Toggle Light/Dark Theme">
@@ -248,8 +273,47 @@ svg { max-width: 100%; height: auto; }
 </header>
 
 <main>
+  <!-- 0. Hero Spatial Summary + Interactive 3D CSS Isometric Stack -->
+  <section class="hero-spatial">
+    <div class="panel hero-reveal">
+      <div class="eyebrow">Open-Source Indian Architectural Workbench</div>
+      <div style="font-size:1.45rem;font-weight:700;letter-spacing:-0.02em;margin-bottom:8px;">Mixed-Use High-Rise + Multi-Level Underground Parking Across 10 Cities</div>
+      <p class="panel-sub">Parametric code screening, structural wind/seismic checks, basement fire compartmentation, ECBC envelope sizing, and EN 15978 carbon calculations paired with 16 standalone interactive visualizers.</p>
+      <div class="kpi-grid" style="margin-top:16px;">
+        <div class="kpi"><div class="kpi-k">Indian Metros</div><div class="kpi-v">10</div><div class="kpi-d">DCR · Seismic · Wind</div></div>
+        <div class="kpi"><div class="kpi-k">Visualizers</div><div class="kpi-v">16</div><div class="kpi-d">CAD · Glaser · MEP · VT</div></div>
+        <div class="kpi"><div class="kpi-k">Ref. Crown</div><div class="kpi-v">140 m</div><div class="kpi-d">33F + 2B (-9.2 m)</div></div>
+        <div class="kpi"><div class="kpi-k">Graphify</div><div class="kpi-v">314</div><div class="kpi-d">Linked Nodes</div></div>
+      </div>
+    </div>
+
+    <div class="panel hero-reveal" style="display:flex;flex-direction:column;justify-content:space-between;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+        <div>
+          <div class="eyebrow">3D Isometric Tectonic Stack</div>
+          <div style="font-weight:650;font-size:0.96rem;">MHR-140 Spatial Strata</div>
+        </div>
+        <button class="btn" id="explodeBtn" onclick="toggleExplode()" style="min-height:32px;font-size:0.75rem;">Explode</button>
+      </div>
+      <div class="iso-stage">
+        <div class="iso-stack" id="isoStack">
+          <div class="iso-layer" data-z="0" data-ez="-24" onclick="jumpModules()" style="transform:translateZ(0px)">B1/B2 (-9.2m)</div>
+          <div class="iso-layer" data-z="20" data-ez="6" onclick="jumpModules()" style="transform:translateZ(20px)">Podium G–L03</div>
+          <div class="iso-layer accent" data-z="38" data-ez="34" onclick="jumpModules()" style="transform:translateZ(38px)">L04 Transfer</div>
+          <div class="iso-layer" data-z="56" data-ez="62" onclick="jumpModules()" style="transform:translateZ(56px) scale(0.84)">Low-Rise L05–16</div>
+          <div class="iso-layer accent" data-z="74" data-ez="90" onclick="jumpModules()" style="transform:translateZ(74px) scale(0.82)">L17 Outrigger</div>
+          <div class="iso-layer" data-z="92" data-ez="118" onclick="jumpModules()" style="transform:translateZ(92px) scale(0.72)">Crown +140m</div>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span style="font-family:var(--font-mono);font-size:0.68rem;color:var(--muted);">Click strata to open deep modules</span>
+        <button class="btn" id="flatBtn" onclick="toggleFlat()" style="min-height:30px;font-size:0.72rem;">Plan View</button>
+      </div>
+    </div>
+  </section>
+
   <!-- 1. 10-City Selector -->
-  <section class="panel">
+  <section class="panel anim-panel">
     <div class="eyebrow">01 · Pan-India Regulatory, Climatic &amp; Geotechnical Selector</div>
     <div class="panel-title">Select an Indian Metro / Commercial Hub</div>
     <p class="panel-sub">Compare governing DCR/FAR ceilings, IS 1893 seismic zones, IS 875 basic wind speeds, ECBC climates, and deep basement excavation strategies across 10 major Indian cities.</p>
@@ -260,7 +324,7 @@ svg { max-width: 100%; height: auto; }
 
   <!-- 2. Parametric Feasibility Solver + Live SVG Elevation -->
   <section class="split-2">
-    <div class="panel">
+    <div class="panel anim-panel">
       <div class="eyebrow">02 · Parametric Code, Wind &amp; Basement Solver</div>
       <div class="panel-title">Building Massing &amp; Substructure Inputs</div>
       <p class="panel-sub">Adjust plot geometry, storeys, and basement levels to verify FAR compliance, IS 875 Pt 3 crown wind suction, NBC Part 4 Cl. 4.5.2 fire compartments, and EIA triggers.</p>
@@ -296,7 +360,7 @@ svg { max-width: 100%; height: auto; }
       <div class="flag-list" id="solverFlags"></div>
     </div>
 
-    <div class="panel">
+    <div class="panel anim-panel">
       <div class="eyebrow">03 · Scale-Reactive Section &amp; Fire-Zone Schematic</div>
       <div class="panel-title">Vertical Stacking, Wind Profile &amp; Substructure Cut</div>
       <p class="panel-sub">Updates dynamically with selected city wind speed, seismic zone, tower height, refuge intervals, and basement excavation depth.</p>
@@ -306,7 +370,7 @@ svg { max-width: 100%; height: auto; }
 
   <!-- 3. Envelope (ECBC) + Carbon (EN 15978 / LETI) Quick-Lab -->
   <section class="split-2">
-    <div class="panel">
+    <div class="panel anim-panel">
       <div class="eyebrow">04 · ECBC 2017 Envelope &amp; Solar Shading Screener</div>
       <div class="panel-title">WWR, Glazing SHGC &amp; Projection Factor (PF)</div>
       <div class="controls">
@@ -335,7 +399,7 @@ svg { max-width: 100%; height: auto; }
       <div class="kpi-grid" id="ecbcKpis"></div>
     </div>
 
-    <div class="panel">
+    <div class="panel anim-panel">
       <div class="eyebrow">05 · EN 15978 Upfront Embodied Carbon (A1–A5) Lab</div>
       <div class="panel-title">Low-Carbon Concrete &amp; Steel Specification</div>
       <div class="controls">
@@ -371,7 +435,7 @@ svg { max-width: 100%; height: auto; }
   </section>
 
   <!-- 4. Pan-India 10-City Reference Matrix -->
-  <section class="panel">
+  <section class="panel anim-panel">
     <div class="eyebrow">06 · Complete 10-City Reference Comparison</div>
     <div class="panel-title">Pan-India Mixed-Use High-Rise Regulatory &amp; Engineering Matrix</div>
     <div style="overflow-x:auto;">
@@ -394,16 +458,16 @@ svg { max-width: 100%; height: auto; }
   </section>
 
   <!-- 5. Full 7-Track Deep Simulators & Technical Guides Library -->
-  <section class="panel" id="modulesSection">
-    <div class="eyebrow">07 · Deep Engineering Simulators, Visualizers &amp; Technical Guides</div>
+  <section class="panel anim-panel" id="modulesSection">
+    <div class="eyebrow">07 · Deep Architectural Simulators, Visualizers &amp; Technical Guides</div>
     <div class="panel-title">All 7 Specialized Modules + Knowledge Graph (Open-Source Library)</div>
-    <p class="panel-sub">Launch any standalone interactive HTML simulator, section inspector, or engineering reference guide below (based on the converged 140 m MHR-140 reference benchmark).</p>
+    <p class="panel-sub">Launch any standalone interactive HTML simulator, section inspector, or architectural reference guide below (aligned to the converged 140 m MHR-140 reference benchmark).</p>
     <div class="split-3" id="modulesGrid" style="margin-top:16px;"></div>
   </section>
 </main>
 
 <footer>
-  Open-Source India High-Rise &amp; Mixed-Use Engineering Workbench · MIT License · Preliminary Design Aid — Verify All Submissions With Local Authorities &amp; Licensed Engineers
+  Open-Source India High-Rise &amp; Mixed-Use Workbench · MIT License · Preliminary Design Aid — Verify All Submissions With Local Authorities &amp; Licensed Engineers
 </footer>
 
 <script>
@@ -471,11 +535,34 @@ const CITIES = [
 ];
 
 let activeCityId = "mumbai";
+let isExploded = false;
+let isFlat = false;
+
+function toggleExplode() {
+  isExploded = !isExploded;
+  document.getElementById("explodeBtn").textContent = isExploded ? "Collapse" : "Explode";
+  document.querySelectorAll(".iso-layer").forEach(el => {
+    const z = isExploded ? el.dataset.ez : el.dataset.z;
+    const scaleMatch = el.style.transform.match(/scale\([^)]+\)/);
+    const sc = scaleMatch ? " " + scaleMatch[0] : "";
+    el.style.transform = `translateZ(${z}px)${sc}`;
+  });
+}
+
+function toggleFlat() {
+  isFlat = !isFlat;
+  document.getElementById("isoStack").classList.toggle("flat", isFlat);
+  document.getElementById("flatBtn").textContent = isFlat ? "Isometric" : "Plan View";
+}
+
+function jumpModules() {
+  const el = document.getElementById("modulesSection");
+  if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+}
 
 function getCity() { return CITIES.find(c => c.id === activeCityId) || CITIES[0]; }
 
 function calcK2(h) {
-  // IS 875 Pt 3 Terrain Cat 3 interpolation (10m..200m)
   const pts = [[10,0.91],[15,0.97],[20,1.01],[30,1.06],[50,1.12],[100,1.20],[150,1.24],[200,1.27]];
   if (h <= 10) return 0.91;
   for (let i = 0; i < pts.length - 1; i++) {
@@ -547,18 +634,15 @@ function updateAll() {
   const heightCrown = heightRoof + 2.4;
   const cutDepth = baseLvls * 3.9 + 1.4;
 
-  // IS 875 Pt 3 Wind at Crown
   const k2 = calcK2(heightCrown);
   const vz = c.wind * 1.0 * k2 * 1.0 * c.k4;
-  const pz = 0.6 * vz * vz / 1000; // kPa
-  const cornerSuction = pz * 1.4; // corner Cpe
+  const pz = 0.6 * vz * vz / 1000;
+  const cornerSuction = pz * 1.4;
 
-  // NBC Part 4 Cl 4.5.2 Basement Compartments & 12 ACH Smoke Extract
   const compartments = Math.ceil(baseAreaPerLvl / 3000);
   const compArea = baseAreaPerLvl / compartments;
   const smokeExtractM3s = (baseAreaPerLvl * 3.7 * 12) / 3600;
 
-  // Labels
   document.getElementById("vPlot").textContent = `${plot.toLocaleString()} m²`;
   document.getElementById("vRoad").textContent = `${road} m`;
   document.getElementById("vFloors").textContent = `${floors} F (${heightCrown.toFixed(1)} m)`;
@@ -588,7 +672,6 @@ function updateAll() {
   if (baseLvls >= 2) flags.push(`<span class="badge neutral">NBC CL. 3.4.6.3: TRANSFORMERS &amp; DG IN B1 ONLY (PROHIBITED IN B2+)</span>`);
   document.getElementById("solverFlags").innerHTML = flags.join("");
 
-  // Render SVG Section
   const maxH = 220;
   const scale = 160 / maxH;
   const towerHpx = Math.min(185, heightCrown * scale);
@@ -601,40 +684,25 @@ function updateAll() {
     <svg viewBox="0 0 480 290" width="100%" height="290" role="img" aria-label="Scale-reactive high-rise section diagram">
       <line x1="20" y1="${groundY}" x2="460" y2="${groundY}" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="5 3"/>
       <text x="24" y="${groundY - 5}" fill="var(--accent)" font-family="Fira Code" font-size="9.5">GRADE 0.0 m · 6.0 m FIRE TENDER LOOP</text>
-
-      <!-- Basement -->
-      <rect x="75" y="${groundY}" width="250" height="${baseHpx}" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.5"/>
+      <rect x="75" y="${groundY}" width="250" height="${baseHpx}" fill="var(--surface-solid)" stroke="var(--border-strong)" stroke-width="1.5"/>
       <line x1="75" y1="${groundY + baseHpx}" x2="325" y2="${groundY + baseHpx}" stroke="var(--text)" stroke-width="2.5"/>
       <text x="200" y="${groundY + baseHpx / 2 + 3}" text-anchor="middle" fill="var(--muted)" font-family="Fira Code" font-size="9.5">${baseLvls}B SUBSTRUCTURE (-${cutDepth.toFixed(1)} m) · ${compartments} COMPARTMENTS</text>
-
-      <!-- Podium -->
-      <rect x="105" y="${groundY - podiumHpx}" width="190" height="${podiumHpx}" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.2"/>
+      <rect x="105" y="${groundY - podiumHpx}" width="190" height="${podiumHpx}" fill="var(--surface-solid)" stroke="var(--border-strong)" stroke-width="1.2"/>
       <text x="200" y="${groundY - podiumHpx / 2 + 3}" text-anchor="middle" fill="var(--muted)" font-family="Fira Code" font-size="9">PODIUM (${podiumFloors}F)</text>
-
-      <!-- Tower -->
-      <rect x="145" y="${groundY - towerHpx}" width="110" height="${towerHpx - podiumHpx}" fill="var(--surface)" stroke="var(--text)" stroke-width="1.4"/>
-      <!-- Core -->
+      <rect x="145" y="${groundY - towerHpx}" width="110" height="${towerHpx - podiumHpx}" fill="var(--surface-solid)" stroke="var(--text)" stroke-width="1.4"/>
       <rect x="182" y="${groundY - towerHpx}" width="36" height="${towerHpx + baseHpx}" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
-      <!-- Mid Sky-Lobby / Outrigger -->
       ${towerHpx > 75 ? `<rect x="145" y="${outriggerY}" width="110" height="9" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
       <text x="262" y="${outriggerY + 7}" fill="var(--accent)" font-family="Fira Code" font-size="8.5">SKY-LOBBY / OUTRIGGER / PHE</text>` : ''}
-
-      <!-- Height Dimension -->
       <line x1="55" y1="${groundY - towerHpx}" x2="55" y2="${groundY}" stroke="var(--muted)" stroke-width="1"/>
       <text x="50" y="${groundY - towerHpx / 2}" text-anchor="end" fill="var(--text)" font-family="Fira Code" font-size="9.5">+${heightCrown.toFixed(0)} m</text>
-
-      <!-- Wind Arrows -->
       <line x1="350" y1="${groundY - towerHpx + 8}" x2="265" y2="${groundY - towerHpx + 8}" stroke="var(--accent)" stroke-width="1.5"/>
       <polygon points="265,${groundY - towerHpx + 8} 272,${groundY - towerHpx + 4} 272,${groundY - towerHpx + 12}" fill="var(--accent)"/>
       <text x="355" y="${groundY - towerHpx + 11}" fill="var(--text)" font-family="Fira Code" font-size="9">${cornerSuction.toFixed(2)} kPa</text>
       <text x="355" y="${groundY - towerHpx + 23}" fill="var(--muted)" font-family="Fira Code" font-size="8.5">${c.name} (${c.wind} m/s)</text>
-
-      <!-- Retaining Note -->
       <text x="24" y="280" fill="var(--muted)" font-family="Fira Code" font-size="8.5">GEOTECH: ${c.retaining}</text>
     </svg>
   `;
 
-  // ECBC Envelope Calc
   const wwr = +document.getElementById("sWwr").value;
   const shgc = +document.getElementById("sShgc").value;
   const pf = +document.getElementById("sPf").value;
@@ -656,7 +724,6 @@ function updateAll() {
     <div class="kpi"><div class="kpi-k">ECBC 2017 Status</div><div class="kpi-v" style="color:${ecbcPass ? 'var(--pass)' : 'var(--fail)'}">${ecbcPass ? 'PASS' : 'REVISE'}</div><div class="kpi-d">${c.climate}</div></div>
   `;
 
-  // EN 15978 Carbon Calc
   const subMix = document.getElementById("sSubMix").value;
   const supMix = document.getElementById("sSupMix").value;
   const steel = document.getElementById("sSteel").value;
@@ -780,19 +847,51 @@ const MODULES = [
 ];
 
 document.getElementById("modulesGrid").innerHTML = MODULES.map(m => `
-  <div style="border:1px solid var(--border); border-radius:6px; padding:14px; background:var(--surface-2); display:flex; flex-direction:column; gap:10px;">
-    <div style="font-family:var(--font-mono); font-size:0.7rem; color:var(--accent); font-weight:600;">${m.code}</div>
-    <div style="font-weight:650; font-size:0.95rem;">${m.title}</div>
-    <div style="display:flex; flex-direction:column; gap:6px; margin-top:auto;">
+  <div class="mod-card">
+    <div style="font-family:var(--font-mono);font-size:0.7rem;color:var(--accent);font-weight:600;">${m.code}</div>
+    <div style="font-weight:650;font-size:0.95rem;">${m.title}</div>
+    <div style="display:flex;flex-direction:column;gap:6px;margin-top:auto;">
       ${m.links.map(l => `
-        <a href="${l.href}" target="_blank" rel="noopener" style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:7px 9px; border-radius:5px; border:1px solid var(--border); background:var(--surface); color:var(--text); text-decoration:none; font-size:0.79rem;">
-          <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${l.label}</span>
+        <a class="mod-link" href="${l.href}" target="_blank" rel="noopener">
+          <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${l.label}</span>
           <span class="badge ${l.tag === 'SIM' || l.tag === 'GRAPH' ? 'pass' : 'neutral'}">${l.tag}</span>
         </a>
       `).join("")}
     </div>
   </div>
 `).join("");
+
+window.addEventListener("DOMContentLoaded", () => {
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduced || !window.gsap) return;
+  if (window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
+
+  gsap.from(".hero-reveal", {
+    y: 24, opacity: 0, duration: 0.65, stagger: 0.1, ease: "power3.out",
+    clearProps: "transform,opacity"
+  });
+
+  document.querySelectorAll(".anim-panel").forEach((el, idx) => {
+    gsap.from(el, {
+      y: 26, rotateX: 4, opacity: 0, duration: 0.55, delay: idx === 0 ? 0.15 : 0, ease: "power2.out",
+      clearProps: "transform,opacity",
+      scrollTrigger: window.ScrollTrigger ? { trigger: el, start: "top 92%", once: true } : undefined
+    });
+  });
+
+  gsap.from(".mod-card", {
+    y: 22, opacity: 0, duration: 0.5, stagger: 0.1, ease: "power2.out",
+    clearProps: "transform,opacity",
+    scrollTrigger: window.ScrollTrigger ? { trigger: "#modulesGrid", start: "top 90%", once: true } : undefined
+  });
+
+  if (window.ScrollTrigger) {
+    gsap.to("#parallaxGrid", {
+      yPercent: -12, ease: "none",
+      scrollTrigger: { trigger: "main", scrub: true }
+    });
+  }
+});
 </script>
 </body>
 </html>
