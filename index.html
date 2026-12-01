@@ -139,6 +139,89 @@
     .controls { grid-template-columns: 1fr; }
   }
 </style>
+
+<style id="arch-mobile-opt">
+/* Mobile & Portrait Optimization + Tutorial Footer */
+html, body { max-width: 100%; overflow-x: clip; }
+svg { max-width: 100%; height: auto; }
+.arch-tut-footer {
+  max-width: 1480px; margin: 24px auto 0; padding: 20px;
+  border-top: 1px solid rgba(128,128,128,0.28);
+  font-family: 'Fira Sans', system-ui, -apple-system, sans-serif;
+  color: inherit;
+}
+.arch-tut-box {
+  border: 1px solid rgba(128,128,128,0.32); border-radius: 8px;
+  padding: 18px 20px; background: rgba(128,128,128,0.05);
+}
+.arch-tut-head {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
+  gap: 8px; padding-bottom: 12px; margin-bottom: 14px;
+  border-bottom: 1px solid rgba(128,128,128,0.25);
+}
+.arch-tut-eyebrow {
+  font-family: 'Fira Code', ui-monospace, monospace; font-size: 11px;
+  font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #e05a36;
+}
+.arch-tut-title { font-size: 16px; font-weight: 700; margin: 2px 0 0; }
+.arch-tut-code {
+  font-family: 'Fira Code', ui-monospace, monospace; font-size: 11px; opacity: 0.78;
+}
+.arch-tut-grid {
+  display: grid; grid-template-columns: 280px 1fr; gap: 18px; align-items: start;
+}
+.arch-tut-fig {
+  border: 1px solid rgba(128,128,128,0.28); border-radius: 6px; padding: 10px;
+  background: rgba(128,128,128,0.04); margin: 0;
+}
+.arch-tut-fig svg { display: block; width: 100%; height: auto; }
+.arch-tut-figcap {
+  font-family: 'Fira Code', ui-monospace, monospace; font-size: 10.5px;
+  opacity: 0.78; margin-top: 6px; text-align: center;
+}
+.arch-tut-steps {
+  list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 0; padding: 0;
+}
+.arch-tut-steps li {
+  border: 1px solid rgba(128,128,128,0.24); border-radius: 6px; padding: 10px 12px;
+  font-size: 13px; line-height: 1.5;
+}
+.arch-tut-step-n {
+  font-family: 'Fira Code', ui-monospace, monospace; font-size: 11px;
+  font-weight: 700; color: #e05a36; display: block; margin-bottom: 3px;
+}
+
+@media (max-width: 860px) {
+  .arch-tut-grid { grid-template-columns: 1fr; }
+  .arch-tut-steps { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+  body { font-size: 14px; }
+  header, .topbar { padding: 10px 14px !important; flex-wrap: wrap !important; gap: 10px !important; }
+  main, .wrap, .container, .layout, .stage-scroll { padding: 12px 14px !important; }
+  .grid-2, .grid-3, .split-2, .split-3, .layout, .hero-strip, .controls, .city-specs {
+    grid-template-columns: 1fr !important;
+  }
+  .kpi-row, .kpi-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 8px !important; }
+  .tab-bar, .mode-bar, .city-tabs, .tabs {
+    display: flex !important; flex-wrap: nowrap !important;
+    overflow-x: auto !important; -webkit-overflow-scrolling: touch;
+    gap: 6px !important; padding-bottom: 4px !important; max-width: 100%;
+  }
+  .tab-bar > *, .mode-bar > *, .city-tabs > *, .tabs > * {
+    flex: 0 0 auto !important; white-space: nowrap !important; min-height: 44px !important;
+  }
+  button, .btn, select { min-height: 44px; }
+  input[type="range"] { min-height: 36px; }
+  select, input[type="number"], input[type="text"] { font-size: 16px !important; }
+  table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }
+  .arch-tut-footer { padding: 14px; }
+}
+@media (max-width: 440px) {
+  .kpi-row, .kpi-grid { grid-template-columns: 1fr !important; }
+}
+</style>
+
 </head>
 <body>
 <header>

@@ -104,6 +104,89 @@
       gap: 0.5rem;
     }
   </style>
+
+<style id="arch-mobile-opt">
+/* Mobile & Portrait Optimization + Tutorial Footer */
+html, body { max-width: 100%; overflow-x: clip; }
+svg { max-width: 100%; height: auto; }
+.arch-tut-footer {
+  max-width: 1480px; margin: 24px auto 0; padding: 20px;
+  border-top: 1px solid rgba(128,128,128,0.28);
+  font-family: 'Fira Sans', system-ui, -apple-system, sans-serif;
+  color: inherit;
+}
+.arch-tut-box {
+  border: 1px solid rgba(128,128,128,0.32); border-radius: 8px;
+  padding: 18px 20px; background: rgba(128,128,128,0.05);
+}
+.arch-tut-head {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
+  gap: 8px; padding-bottom: 12px; margin-bottom: 14px;
+  border-bottom: 1px solid rgba(128,128,128,0.25);
+}
+.arch-tut-eyebrow {
+  font-family: 'Fira Code', ui-monospace, monospace; font-size: 11px;
+  font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #e05a36;
+}
+.arch-tut-title { font-size: 16px; font-weight: 700; margin: 2px 0 0; }
+.arch-tut-code {
+  font-family: 'Fira Code', ui-monospace, monospace; font-size: 11px; opacity: 0.78;
+}
+.arch-tut-grid {
+  display: grid; grid-template-columns: 280px 1fr; gap: 18px; align-items: start;
+}
+.arch-tut-fig {
+  border: 1px solid rgba(128,128,128,0.28); border-radius: 6px; padding: 10px;
+  background: rgba(128,128,128,0.04); margin: 0;
+}
+.arch-tut-fig svg { display: block; width: 100%; height: auto; }
+.arch-tut-figcap {
+  font-family: 'Fira Code', ui-monospace, monospace; font-size: 10.5px;
+  opacity: 0.78; margin-top: 6px; text-align: center;
+}
+.arch-tut-steps {
+  list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 0; padding: 0;
+}
+.arch-tut-steps li {
+  border: 1px solid rgba(128,128,128,0.24); border-radius: 6px; padding: 10px 12px;
+  font-size: 13px; line-height: 1.5;
+}
+.arch-tut-step-n {
+  font-family: 'Fira Code', ui-monospace, monospace; font-size: 11px;
+  font-weight: 700; color: #e05a36; display: block; margin-bottom: 3px;
+}
+
+@media (max-width: 860px) {
+  .arch-tut-grid { grid-template-columns: 1fr; }
+  .arch-tut-steps { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+  body { font-size: 14px; }
+  header, .topbar { padding: 10px 14px !important; flex-wrap: wrap !important; gap: 10px !important; }
+  main, .wrap, .container, .layout, .stage-scroll { padding: 12px 14px !important; }
+  .grid-2, .grid-3, .split-2, .split-3, .layout, .hero-strip, .controls, .city-specs {
+    grid-template-columns: 1fr !important;
+  }
+  .kpi-row, .kpi-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 8px !important; }
+  .tab-bar, .mode-bar, .city-tabs, .tabs {
+    display: flex !important; flex-wrap: nowrap !important;
+    overflow-x: auto !important; -webkit-overflow-scrolling: touch;
+    gap: 6px !important; padding-bottom: 4px !important; max-width: 100%;
+  }
+  .tab-bar > *, .mode-bar > *, .city-tabs > *, .tabs > * {
+    flex: 0 0 auto !important; white-space: nowrap !important; min-height: 44px !important;
+  }
+  button, .btn, select { min-height: 44px; }
+  input[type="range"] { min-height: 36px; }
+  select, input[type="number"], input[type="text"] { font-size: 16px !important; }
+  table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }
+  .arch-tut-footer { padding: 14px; }
+}
+@media (max-width: 440px) {
+  .kpi-row, .kpi-grid { grid-template-columns: 1fr !important; }
+}
+</style>
+
 </head>
 <body>
   <div class="container">
@@ -312,5 +395,40 @@
       <span>Skin: Diagram Design Editorial Default · Preset: doc-inline (960×624)</span>
     </div>
   </div>
+
+<!-- ARCH_TUTORIAL_FOOTER_START -->
+<footer class="arch-tut-footer" aria-label="Simulator Tutorial and Reading Guide">
+  <div class="arch-tut-box">
+    <div class="arch-tut-head">
+      <div>
+        <div class="arch-tut-eyebrow">Illustrated Architectural Guide</div>
+        <div class="arch-tut-title">Reading the Podium-Tower-Basement Architectural Interface</div>
+      </div>
+      <div class="arch-tut-code">8.4 m Structural Module · Central RC Core · 50 Pa Basement Airlock</div>
+    </div>
+    <div class="arch-tut-grid">
+      <figure class="arch-tut-fig">
+        <svg viewBox="0 0 260 140" fill="none" stroke="currentColor" stroke-width="1.3">
+          <rect x="24" y="18" width="212" height="104" stroke-opacity="0.4"/>
+          <line x1="77" y1="18" x2="77" y2="122" stroke-dasharray="3 3" stroke-opacity="0.6"/>
+          <line x1="130" y1="18" x2="130" y2="122" stroke-dasharray="3 3" stroke-opacity="0.6"/>
+          <line x1="183" y1="18" x2="183" y2="122" stroke-dasharray="3 3" stroke-opacity="0.6"/>
+          <rect x="92" y="44" width="76" height="52" fill="rgba(224,90,54,0.14)" stroke="#e05a36"/>
+          <text x="130" y="73" text-anchor="middle" fill="#e05a36" stroke="none" font-family="Fira Code" font-size="8.5">RC CORE</text>
+          <text x="130" y="134" text-anchor="middle" fill="currentColor" stroke="none" font-family="Fira Code" font-size="8">8.4 m ALIGNED BAY MODULE</text>
+        </svg>
+        <figcaption class="arch-tut-figcap">Grid Continuity from B2 Raft to Tower Crown</figcaption>
+      </figure>
+      <ol class="arch-tut-steps">
+        <li><span class="arch-tut-step-n">01 · Follow Column Continuity</span>Trace how the 8.4 m parking bay carries straight through the podium into the tower perimeter to minimize heavy transfer girders.</li>
+<li><span class="arch-tut-step-n">02 · Separate Basement & Tower Cores</span>Decoupled B2–G shuttle lifts and a 50 Pa smoke airlock prevent basement fire smoke from entering tower express shafts.</li>
+<li><span class="arch-tut-step-n">03 · Check Acoustic Buffer at L04</span>L04 acts as both the mechanical transfer zone and an STC 60+ acoustic break between public retail podium noise and office plates.</li>
+<li><span class="arch-tut-step-n">04 · Verify Lease Depth</span>Keep perimeter bays at 10.8 to 14.0 m from core wall to facade line for usable daylight and flexible multi-tenant subdivision.</li>
+      </ol>
+    </div>
+  </div>
+</footer>
+<!-- ARCH_TUTORIAL_FOOTER_END -->
+
 </body>
 </html>

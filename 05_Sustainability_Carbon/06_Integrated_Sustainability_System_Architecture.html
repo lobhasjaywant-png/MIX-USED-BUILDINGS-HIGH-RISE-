@@ -45,6 +45,89 @@
     .card p { color: var(--color-muted); font-size: 0.8125rem; line-height: 1.55; }
     .footer { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(45,49,66,0.10); font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.06em; color: var(--color-soft); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; }
   </style>
+
+<style id="arch-mobile-opt">
+/* Mobile & Portrait Optimization + Tutorial Footer */
+html, body { max-width: 100%; overflow-x: clip; }
+svg { max-width: 100%; height: auto; }
+.arch-tut-footer {
+  max-width: 1480px; margin: 24px auto 0; padding: 20px;
+  border-top: 1px solid rgba(128,128,128,0.28);
+  font-family: 'Fira Sans', system-ui, -apple-system, sans-serif;
+  color: inherit;
+}
+.arch-tut-box {
+  border: 1px solid rgba(128,128,128,0.32); border-radius: 8px;
+  padding: 18px 20px; background: rgba(128,128,128,0.05);
+}
+.arch-tut-head {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
+  gap: 8px; padding-bottom: 12px; margin-bottom: 14px;
+  border-bottom: 1px solid rgba(128,128,128,0.25);
+}
+.arch-tut-eyebrow {
+  font-family: 'Fira Code', ui-monospace, monospace; font-size: 11px;
+  font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #e05a36;
+}
+.arch-tut-title { font-size: 16px; font-weight: 700; margin: 2px 0 0; }
+.arch-tut-code {
+  font-family: 'Fira Code', ui-monospace, monospace; font-size: 11px; opacity: 0.78;
+}
+.arch-tut-grid {
+  display: grid; grid-template-columns: 280px 1fr; gap: 18px; align-items: start;
+}
+.arch-tut-fig {
+  border: 1px solid rgba(128,128,128,0.28); border-radius: 6px; padding: 10px;
+  background: rgba(128,128,128,0.04); margin: 0;
+}
+.arch-tut-fig svg { display: block; width: 100%; height: auto; }
+.arch-tut-figcap {
+  font-family: 'Fira Code', ui-monospace, monospace; font-size: 10.5px;
+  opacity: 0.78; margin-top: 6px; text-align: center;
+}
+.arch-tut-steps {
+  list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 0; padding: 0;
+}
+.arch-tut-steps li {
+  border: 1px solid rgba(128,128,128,0.24); border-radius: 6px; padding: 10px 12px;
+  font-size: 13px; line-height: 1.5;
+}
+.arch-tut-step-n {
+  font-family: 'Fira Code', ui-monospace, monospace; font-size: 11px;
+  font-weight: 700; color: #e05a36; display: block; margin-bottom: 3px;
+}
+
+@media (max-width: 860px) {
+  .arch-tut-grid { grid-template-columns: 1fr; }
+  .arch-tut-steps { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+  body { font-size: 14px; }
+  header, .topbar { padding: 10px 14px !important; flex-wrap: wrap !important; gap: 10px !important; }
+  main, .wrap, .container, .layout, .stage-scroll { padding: 12px 14px !important; }
+  .grid-2, .grid-3, .split-2, .split-3, .layout, .hero-strip, .controls, .city-specs {
+    grid-template-columns: 1fr !important;
+  }
+  .kpi-row, .kpi-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 8px !important; }
+  .tab-bar, .mode-bar, .city-tabs, .tabs {
+    display: flex !important; flex-wrap: nowrap !important;
+    overflow-x: auto !important; -webkit-overflow-scrolling: touch;
+    gap: 6px !important; padding-bottom: 4px !important; max-width: 100%;
+  }
+  .tab-bar > *, .mode-bar > *, .city-tabs > *, .tabs > * {
+    flex: 0 0 auto !important; white-space: nowrap !important; min-height: 44px !important;
+  }
+  button, .btn, select { min-height: 44px; }
+  input[type="range"] { min-height: 36px; }
+  select, input[type="number"], input[type="text"] { font-size: 16px !important; }
+  table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }
+  .arch-tut-footer { padding: 14px; }
+}
+@media (max-width: 440px) {
+  .kpi-row, .kpi-grid { grid-template-columns: 1fr !important; }
+}
+</style>
+
 </head>
 <body>
   <div class="container">
@@ -233,5 +316,40 @@
       <span>Tracks 02 + 03 + 04 + 05 Converged 140 m Prototype</span>
     </div>
   </div>
+
+<!-- ARCH_TUTORIAL_FOOTER_START -->
+<footer class="arch-tut-footer" aria-label="Simulator Tutorial and Reading Guide">
+  <div class="arch-tut-box">
+    <div class="arch-tut-head">
+      <div>
+        <div class="arch-tut-eyebrow">Illustrated Architectural Guide</div>
+        <div class="arch-tut-title">Reading the Integrated Energy, Water & Carbon System Architecture</div>
+      </div>
+      <div class="arch-tut-code">BIPV + ERV + D-Wall Geo-Loops + MBR STP + ZLD + District Cooling</div>
+    </div>
+    <div class="arch-tut-grid">
+      <figure class="arch-tut-fig">
+        <svg viewBox="0 0 260 140" fill="none" stroke="currentColor" stroke-width="1.3">
+          <rect x="22" y="22" width="64" height="36" stroke="#e05a36"/>
+          <rect x="174" y="22" width="64" height="36"/>
+          <rect x="98" y="84" width="64" height="36"/>
+          <path d="M86 40 H174 M206 58 V102 H162 M98 102 H54 V58" stroke="#e05a36" stroke-dasharray="3 2"/>
+          <text x="54" y="43" text-anchor="middle" fill="#e05a36" stroke="none" font-family="Fira Code" font-size="8">BIPV/SOLAR</text>
+          <text x="206" y="43" text-anchor="middle" fill="currentColor" stroke="none" font-family="Fira Code" font-size="8">HVAC/ERV</text>
+          <text x="130" y="105" text-anchor="middle" fill="currentColor" stroke="none" font-family="Fira Code" font-size="8">STP / ZLD</text>
+        </svg>
+        <figcaption class="arch-tut-figcap">Coupled Architectural-Environmental Loops Across Tower & Basement</figcaption>
+      </figure>
+      <ol class="arch-tut-steps">
+        <li><span class="arch-tut-step-n">01 · Follow Cross-System Coupling</span>Trace how facade BIPV powers chillers, AHU condensate feeds cooling tower makeup, and D-wall geo-loops pre-cool condenser water.</li>
+<li><span class="arch-tut-step-n">02 · Check Basement Wet-Plant Zoning</span>Verify that MBR STP, rainwater sumps, and fire tanks sit in B2 while electrical transformers and chillers sit in B1.</li>
+<li><span class="arch-tut-step-n">03 · Evaluate District Cooling ETS</span>Compare rooftop cooling towers against a GIFT-style District Cooling Energy Transfer Station that frees +450 m² of roof for PV.</li>
+<li><span class="arch-tut-step-n">04 · Cross-Check Rating Credits</span>Map each loop directly to IGBC Platinum, GRIHA 5-Star, and LEED v4.1 water/energy/materials credits.</li>
+      </ol>
+    </div>
+  </div>
+</footer>
+<!-- ARCH_TUTORIAL_FOOTER_END -->
+
 </body>
 </html>

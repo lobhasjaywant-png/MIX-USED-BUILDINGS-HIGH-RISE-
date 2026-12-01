@@ -657,6 +657,89 @@
       gap: 0.5rem;
     }
   </style>
+
+<style id="arch-mobile-opt">
+/* Mobile & Portrait Optimization + Tutorial Footer */
+html, body { max-width: 100%; overflow-x: clip; }
+svg { max-width: 100%; height: auto; }
+.arch-tut-footer {
+  max-width: 1480px; margin: 24px auto 0; padding: 20px;
+  border-top: 1px solid rgba(128,128,128,0.28);
+  font-family: 'Fira Sans', system-ui, -apple-system, sans-serif;
+  color: inherit;
+}
+.arch-tut-box {
+  border: 1px solid rgba(128,128,128,0.32); border-radius: 8px;
+  padding: 18px 20px; background: rgba(128,128,128,0.05);
+}
+.arch-tut-head {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
+  gap: 8px; padding-bottom: 12px; margin-bottom: 14px;
+  border-bottom: 1px solid rgba(128,128,128,0.25);
+}
+.arch-tut-eyebrow {
+  font-family: 'Fira Code', ui-monospace, monospace; font-size: 11px;
+  font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #e05a36;
+}
+.arch-tut-title { font-size: 16px; font-weight: 700; margin: 2px 0 0; }
+.arch-tut-code {
+  font-family: 'Fira Code', ui-monospace, monospace; font-size: 11px; opacity: 0.78;
+}
+.arch-tut-grid {
+  display: grid; grid-template-columns: 280px 1fr; gap: 18px; align-items: start;
+}
+.arch-tut-fig {
+  border: 1px solid rgba(128,128,128,0.28); border-radius: 6px; padding: 10px;
+  background: rgba(128,128,128,0.04); margin: 0;
+}
+.arch-tut-fig svg { display: block; width: 100%; height: auto; }
+.arch-tut-figcap {
+  font-family: 'Fira Code', ui-monospace, monospace; font-size: 10.5px;
+  opacity: 0.78; margin-top: 6px; text-align: center;
+}
+.arch-tut-steps {
+  list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 0; padding: 0;
+}
+.arch-tut-steps li {
+  border: 1px solid rgba(128,128,128,0.24); border-radius: 6px; padding: 10px 12px;
+  font-size: 13px; line-height: 1.5;
+}
+.arch-tut-step-n {
+  font-family: 'Fira Code', ui-monospace, monospace; font-size: 11px;
+  font-weight: 700; color: #e05a36; display: block; margin-bottom: 3px;
+}
+
+@media (max-width: 860px) {
+  .arch-tut-grid { grid-template-columns: 1fr; }
+  .arch-tut-steps { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+  body { font-size: 14px; }
+  header, .topbar { padding: 10px 14px !important; flex-wrap: wrap !important; gap: 10px !important; }
+  main, .wrap, .container, .layout, .stage-scroll { padding: 12px 14px !important; }
+  .grid-2, .grid-3, .split-2, .split-3, .layout, .hero-strip, .controls, .city-specs {
+    grid-template-columns: 1fr !important;
+  }
+  .kpi-row, .kpi-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 8px !important; }
+  .tab-bar, .mode-bar, .city-tabs, .tabs {
+    display: flex !important; flex-wrap: nowrap !important;
+    overflow-x: auto !important; -webkit-overflow-scrolling: touch;
+    gap: 6px !important; padding-bottom: 4px !important; max-width: 100%;
+  }
+  .tab-bar > *, .mode-bar > *, .city-tabs > *, .tabs > * {
+    flex: 0 0 auto !important; white-space: nowrap !important; min-height: 44px !important;
+  }
+  button, .btn, select { min-height: 44px; }
+  input[type="range"] { min-height: 36px; }
+  select, input[type="number"], input[type="text"] { font-size: 16px !important; }
+  table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }
+  .arch-tut-footer { padding: 14px; }
+}
+@media (max-width: 440px) {
+  .kpi-row, .kpi-grid { grid-template-columns: 1fr !important; }
+}
+</style>
+
 </head>
 <body>
 <div class="app-shell">
@@ -1966,5 +2049,39 @@
   render();
 })();
 </script>
+
+<!-- ARCH_TUTORIAL_FOOTER_START -->
+<footer class="arch-tut-footer" aria-label="Simulator Tutorial and Reading Guide">
+  <div class="arch-tut-box">
+    <div class="arch-tut-head">
+      <div>
+        <div class="arch-tut-eyebrow">Illustrated Architectural Guide</div>
+        <div class="arch-tut-title">How to Use the Whole-Life Carbon (EN 15978), BIPV & ZLD Dashboard</div>
+      </div>
+      <div class="arch-tut-code">EN 15978 (A1–C4) · LETI 2030 ≤ 350 kgCO₂e/m² · IS 18189 LC³ · SuperECBC</div>
+    </div>
+    <div class="arch-tut-grid">
+      <figure class="arch-tut-fig">
+        <svg viewBox="0 0 260 140" fill="none" stroke="currentColor" stroke-width="1.3">
+          <rect x="30" y="28" width="44" height="90" stroke-opacity="0.6"/>
+          <rect x="96" y="74" width="44" height="44" fill="rgba(224,90,54,0.18)" stroke="#e05a36"/>
+          <line x1="20" y1="74" x2="240" y2="74" stroke="#e05a36" stroke-dasharray="4 3"/>
+          <text x="52" y="132" text-anchor="middle" fill="currentColor" stroke="none" font-family="Fira Code" font-size="7.5">OPC/BOF</text>
+          <text x="118" y="132" text-anchor="middle" fill="#e05a36" stroke="none" font-family="Fira Code" font-size="7.5">GGBS/EAF</text>
+          <text x="150" y="68" fill="#e05a36" stroke="none" font-family="Fira Code" font-size="8">LETI 350 Cap</text>
+        </svg>
+        <figcaption class="arch-tut-figcap">Upfront Embodied (A1–A5) vs. 60-Yr Operational Carbon</figcaption>
+      </figure>
+      <ol class="arch-tut-steps">
+        <li><span class="arch-tut-step-n">01 · Cut Upfront Carbon Below 350 kgCO₂e/m²</span>In Tab 1, switch OPC concrete + BOF steel to 70% GGBS substructure, 50% GGBS/LC³ superstructure, and ≥85% Scrap Green EAF steel to watch A1–A5 drop under the LETI 2030 cap.</li>
+<li><span class="arch-tut-step-n">02 · Check B2 Stackers vs. B3 Excavation</span>Toggle B2 2-tier puzzle stackers vs. digging a 3rd basement to see the 82 to 93% substructure embodied carbon savings.</li>
+<li><span class="arch-tut-step-n">03 · Size On-Site BIPV & Open-Access PPA</span>In Tab 2, test 1,400×1,050 mm S/E/W BIPV spandrels + roof PV across the 4 Indian cities and compare against SuperECBC EPI targets.</li>
+<li><span class="arch-tut-step-n">04 · Close the Water Loop (ZLD)</span>In Tab 3, adjust Cooling Tower CoC and AHU condensate recovery to hold zero sewer discharge (0.0 KLD).</li>
+      </ol>
+    </div>
+  </div>
+</footer>
+<!-- ARCH_TUTORIAL_FOOTER_END -->
+
 </body>
 </html>

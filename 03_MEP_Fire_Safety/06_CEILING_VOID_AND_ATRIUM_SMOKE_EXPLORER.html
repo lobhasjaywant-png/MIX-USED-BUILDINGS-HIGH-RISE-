@@ -51,6 +51,89 @@
   .note-box { background: var(--panel-2); border-left: 3px solid var(--cyan); padding: 9px 11px; border-radius: 0 6px 6px 0; font-size: 11.5px; color: var(--muted); line-height: 1.5; }
   .note-box strong { color: var(--text); }
 </style>
+
+<style id="arch-mobile-opt">
+/* Mobile & Portrait Optimization + Tutorial Footer */
+html, body { max-width: 100%; overflow-x: clip; }
+svg { max-width: 100%; height: auto; }
+.arch-tut-footer {
+  max-width: 1480px; margin: 24px auto 0; padding: 20px;
+  border-top: 1px solid rgba(128,128,128,0.28);
+  font-family: 'Fira Sans', system-ui, -apple-system, sans-serif;
+  color: inherit;
+}
+.arch-tut-box {
+  border: 1px solid rgba(128,128,128,0.32); border-radius: 8px;
+  padding: 18px 20px; background: rgba(128,128,128,0.05);
+}
+.arch-tut-head {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
+  gap: 8px; padding-bottom: 12px; margin-bottom: 14px;
+  border-bottom: 1px solid rgba(128,128,128,0.25);
+}
+.arch-tut-eyebrow {
+  font-family: 'Fira Code', ui-monospace, monospace; font-size: 11px;
+  font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #e05a36;
+}
+.arch-tut-title { font-size: 16px; font-weight: 700; margin: 2px 0 0; }
+.arch-tut-code {
+  font-family: 'Fira Code', ui-monospace, monospace; font-size: 11px; opacity: 0.78;
+}
+.arch-tut-grid {
+  display: grid; grid-template-columns: 280px 1fr; gap: 18px; align-items: start;
+}
+.arch-tut-fig {
+  border: 1px solid rgba(128,128,128,0.28); border-radius: 6px; padding: 10px;
+  background: rgba(128,128,128,0.04); margin: 0;
+}
+.arch-tut-fig svg { display: block; width: 100%; height: auto; }
+.arch-tut-figcap {
+  font-family: 'Fira Code', ui-monospace, monospace; font-size: 10.5px;
+  opacity: 0.78; margin-top: 6px; text-align: center;
+}
+.arch-tut-steps {
+  list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 0; padding: 0;
+}
+.arch-tut-steps li {
+  border: 1px solid rgba(128,128,128,0.24); border-radius: 6px; padding: 10px 12px;
+  font-size: 13px; line-height: 1.5;
+}
+.arch-tut-step-n {
+  font-family: 'Fira Code', ui-monospace, monospace; font-size: 11px;
+  font-weight: 700; color: #e05a36; display: block; margin-bottom: 3px;
+}
+
+@media (max-width: 860px) {
+  .arch-tut-grid { grid-template-columns: 1fr; }
+  .arch-tut-steps { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+  body { font-size: 14px; }
+  header, .topbar { padding: 10px 14px !important; flex-wrap: wrap !important; gap: 10px !important; }
+  main, .wrap, .container, .layout, .stage-scroll { padding: 12px 14px !important; }
+  .grid-2, .grid-3, .split-2, .split-3, .layout, .hero-strip, .controls, .city-specs {
+    grid-template-columns: 1fr !important;
+  }
+  .kpi-row, .kpi-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 8px !important; }
+  .tab-bar, .mode-bar, .city-tabs, .tabs {
+    display: flex !important; flex-wrap: nowrap !important;
+    overflow-x: auto !important; -webkit-overflow-scrolling: touch;
+    gap: 6px !important; padding-bottom: 4px !important; max-width: 100%;
+  }
+  .tab-bar > *, .mode-bar > *, .city-tabs > *, .tabs > * {
+    flex: 0 0 auto !important; white-space: nowrap !important; min-height: 44px !important;
+  }
+  button, .btn, select { min-height: 44px; }
+  input[type="range"] { min-height: 36px; }
+  select, input[type="number"], input[type="text"] { font-size: 16px !important; }
+  table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }
+  .arch-tut-footer { padding: 14px; }
+}
+@media (max-width: 440px) {
+  .kpi-row, .kpi-grid { grid-template-columns: 1fr !important; }
+}
+</style>
+
 </head>
 <body>
 <header>
@@ -384,5 +467,41 @@ setVoidMode('office');
 updateAtrium();
 requestAnimationFrame(frame);
 </script>
+
+<!-- ARCH_TUTORIAL_FOOTER_START -->
+<footer class="arch-tut-footer" aria-label="Simulator Tutorial and Reading Guide">
+  <div class="arch-tut-box">
+    <div class="arch-tut-head">
+      <div>
+        <div class="arch-tut-eyebrow">Illustrated Architectural Guide</div>
+        <div class="arch-tut-title">Reading the Ceiling Plenum & Atrium Smoke Control Explorer</div>
+      </div>
+      <div class="arch-tut-code">4.00 m F2F → 3,150 mm Clear · NFPA 92 · EN 12101-1 DH Curtains</div>
+    </div>
+    <div class="arch-tut-grid">
+      <figure class="arch-tut-fig">
+        <svg viewBox="0 0 260 140" fill="none" stroke="currentColor" stroke-width="1.3">
+          <rect x="24" y="18" width="212" height="20" fill="rgba(128,128,128,0.18)"/>
+          <rect x="34" y="42" width="88" height="24" stroke="#e05a36"/>
+          <circle cx="152" cy="54" r="10"/>
+          <rect x="180" y="46" width="46" height="16"/>
+          <line x1="24" y1="76" x2="236" y2="76" stroke-dasharray="4 3"/>
+          <text x="130" y="31" text-anchor="middle" fill="currentColor" stroke="none" font-family="Fira Code" font-size="8">225 mm PT SLAB</text>
+          <text x="78" y="57" text-anchor="middle" fill="#e05a36" stroke="none" font-family="Fira Code" font-size="7.5">DOAS DUCT</text>
+          <text x="130" y="106" text-anchor="middle" fill="currentColor" stroke="none" font-family="Fira Code" font-size="8.5">3,150 mm CLEAR OFFICE HEIGHT</text>
+        </svg>
+        <figcaption class="arch-tut-figcap">550 mm Stratified MEP Plenum Under 225 mm PT Slab</figcaption>
+      </figure>
+      <ol class="arch-tut-steps">
+        <li><span class="arch-tut-step-n">01 · Verify Clear Headroom Budget</span>Check how the 4.00 m office floor-to-floor divides into 225 mm PT slab, 550 mm MEP void, and 75 mm ceiling to hold 3,150 mm clear height.</li>
+<li><span class="arch-tut-step-n">02 · Avoid Duct-Pipe Clashes</span>Keep primary DOAS ducts and gravity drains in the upper 350 mm band, with CHW pipes, sprinkler mains, and cable trays in the 150 mm crossover band.</li>
+<li><span class="arch-tut-step-n">03 · Test Atrium Smoke Curtains</span>Compare open atrium spill plumes against EN 12101-1 drop curtains to see exhaust demand drop from ~239 m³/s down to ~97 m³/s.</li>
+<li><span class="arch-tut-step-n">04 · Coordinate Slab-Edge & Core Penetrations</span>Ensure every duct crossing the RC core wall carries a 2-hr Fire & Smoke Damper (FSD) and electrical busbars sit on 100 mm water bunds.</li>
+      </ol>
+    </div>
+  </div>
+</footer>
+<!-- ARCH_TUTORIAL_FOOTER_END -->
+
 </body>
 </html>
