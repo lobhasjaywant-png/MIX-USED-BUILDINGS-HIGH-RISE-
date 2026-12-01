@@ -1,38 +1,158 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Unitized Curtain Wall, Slab-Edge Firestop, DSF &amp; Rainscreen Section Explorer</title>
+<title>Unitized vs Stick Curtain Wall, Sectional Mullion, DSF &amp; 3-Hr Firestop Explorer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Fira+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <style>
-  :root {
-    --bg: #f4f6f9;
-    --surface: #ffffff;
-    --surface-2: #edf1f6;
-    --border: #cdd5e0;
-    --border-strong: #93a1b5;
-    --ink: #111827;
-    --muted: #4b5563;
-    --accent: #b8441e;
-    --accent-soft: #fdebe5;
-    --blue: #1d4ed8;
-    --blue-soft: #dbeafe;
-    --green: #047857;
-    --green-soft: #d1fae5;
-    --amber: #b45309;
-    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  :root,
+  [data-theme="dark"] {
+    --bg: #09090b;
+    --surface: #111114;
+    --surface-2: #18181b;
+    --surface-3: #222227;
+    --border: #27272a;
+    --border-strong: #3f3f46;
+    --text: #fafafa;
+    --text-muted: #a1a1aa;
+    --text-dim: #71717a;
+    --accent: #e05a36;
+    --accent-soft: rgba(224, 90, 54, 0.14);
+    --accent-ink: #ffffff;
+    --pass: #22c55e;
+    --pass-soft: rgba(34, 197, 94, 0.12);
+    --warn: #eab308;
+    --warn-soft: rgba(234, 179, 8, 0.14);
+    --fail: #ef4444;
+    --fail-soft: rgba(239, 68, 68, 0.14);
+    --info: #3b82f6;
+    --info-soft: rgba(59, 130, 246, 0.14);
+
+    /* CAD SVG Palette (Dark) */
+    --cad-bg: #0c0c0f;
+    --cad-ext: #10141c;
+    --cad-int: #0f0f13;
+    --cad-grid: #1c1c22;
+    --cad-line: #d4d4d8;
+    --cad-line-heavy: #fafafa;
+    --cad-line-dim: #71717a;
+    --cad-dim-text: #a1a1aa;
+    --cad-conc: #27272e;
+    --cad-conc-stroke: #a1a1aa;
+    --cad-alu: #383842;
+    --cad-alu-chamber: #131318;
+    --cad-alu-stroke: #e4e4e7;
+    --cad-steel: #52525b;
+    --cad-glass: #1e3a5f;
+    --cad-glass-fill: rgba(56, 189, 248, 0.24);
+    --cad-glass-stroke: #7dd3fc;
+    --cad-wool: #42361c;
+    --cad-wool-stroke: #ca8a04;
+    --cad-epdm: #09090b;
+    --cad-epdm-stroke: #a1a1aa;
+    --cad-pa66: #26262b;
+    --cad-frp: #78350f;
+    --cad-frp-stroke: #f59e0b;
+    --cad-tc: #7c2d12;
+    --cad-tc-stroke: #ea580c;
+    --cad-bipv: #172554;
+    --cad-bipv-stroke: #60a5fa;
+    --cad-fire: #dc2626;
+    --cad-pin-bg: #18181b;
+    --cad-pin-text: #fafafa;
+    --cad-pin-ring: #e4e4e7;
   }
-  * { box-sizing: border-box; }
-  body {
+
+  [data-theme="light"] {
+    --bg: #f5f5f4;
+    --surface: #ffffff;
+    --surface-2: #fafaf9;
+    --surface-3: #f0f0ee;
+    --border: #e4e4e7;
+    --border-strong: #c4c4cc;
+    --text: #18181b;
+    --text-muted: #52525b;
+    --text-dim: #71717a;
+    --accent: #bf4520;
+    --accent-soft: rgba(191, 69, 32, 0.1);
+    --accent-ink: #ffffff;
+    --pass: #15803d;
+    --pass-soft: rgba(21, 128, 61, 0.1);
+    --warn: #a16207;
+    --warn-soft: rgba(161, 98, 7, 0.1);
+    --fail: #b91c1c;
+    --fail-soft: rgba(185, 28, 28, 0.1);
+    --info: #1d4ed8;
+    --info-soft: rgba(29, 78, 216, 0.1);
+
+    /* CAD SVG Palette (Light) */
+    --cad-bg: #ffffff;
+    --cad-ext: #f3f6fa;
+    --cad-int: #fafaf9;
+    --cad-grid: #ececef;
+    --cad-line: #3f3f46;
+    --cad-line-heavy: #18181b;
+    --cad-line-dim: #71717a;
+    --cad-dim-text: #3f3f46;
+    --cad-conc: #e4e4e7;
+    --cad-conc-stroke: #27272a;
+    --cad-alu: #d4d4d8;
+    --cad-alu-chamber: #ffffff;
+    --cad-alu-stroke: #18181b;
+    --cad-steel: #71717a;
+    --cad-glass: #bae6fd;
+    --cad-glass-fill: rgba(2, 132, 199, 0.2);
+    --cad-glass-stroke: #0369a1;
+    --cad-wool: #fef3c7;
+    --cad-wool-stroke: #a16207;
+    --cad-epdm: #18181b;
+    --cad-epdm-stroke: #18181b;
+    --cad-pa66: #3f3f46;
+    --cad-frp: #fef08a;
+    --cad-frp-stroke: #b45309;
+    --cad-tc: #c2593f;
+    --cad-tc-stroke: #7c2d12;
+    --cad-bipv: #1e3a8a;
+    --cad-bipv-stroke: #1d4ed8;
+    --cad-fire: #dc2626;
+    --cad-pin-bg: #18181b;
+    --cad-pin-text: #ffffff;
+    --cad-pin-ring: #ffffff;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html, body {
     margin: 0;
     padding: 0;
     background: var(--bg);
-    color: var(--ink);
-    font-family: var(--sans);
+    color: var(--text);
+    font-family: "Fira Sans", system-ui, -apple-system, sans-serif;
     font-size: 13px;
     line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
   }
+
+  button, input, select {
+    font-family: inherit;
+  }
+
+  button:focus-visible,
+  input:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .mono {
+    font-family: "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+
+  /* Header Bar */
   .topbar {
     background: var(--surface);
     border-bottom: 1px solid var(--border);
@@ -43,677 +163,2253 @@
     align-items: center;
     gap: 12px;
   }
+
+  .brand-block {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
   .eyebrow {
-    font-family: var(--mono);
+    font-family: "Fira Code", monospace;
     font-size: 11px;
-    font-weight: 700;
+    font-weight: 600;
     color: var(--accent);
     text-transform: uppercase;
-    letter-spacing: 0.06em;
-  }
-  .topbar h1 {
-    margin: 2px 0 0;
-    font-size: 17px;
-    font-weight: 700;
-  }
-  .tab-bar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-  .tab-btn {
-    border: 1px solid var(--border-strong);
-    background: var(--surface);
-    color: var(--ink);
-    padding: 7px 12px;
-    border-radius: 5px;
-    cursor: pointer;
-    font-size: 12px;
-    font-weight: 600;
-  }
-  .tab-btn.active {
-    background: var(--ink);
-    color: #fff;
-    border-color: var(--ink);
-  }
-  .layout {
-    display: grid;
-    grid-template-columns: 1fr 390px;
-    gap: 14px;
-    padding: 14px 20px 24px;
-    max-width: 1580px;
-    margin: 0 auto;
-  }
-  @media (max-width: 1120px) {
-    .layout { grid-template-columns: 1fr; }
-  }
-  .panel {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 14px;
-  }
-  .mode-bar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    align-items: center;
-    padding-bottom: 10px;
-    margin-bottom: 10px;
-    border-bottom: 1px solid var(--border);
-  }
-  .mode-btn {
-    border: 1px solid var(--border-strong);
-    background: var(--surface-2);
-    color: var(--ink);
-    padding: 6px 10px;
-    border-radius: 4px;
-    cursor: pointer;
-    font-size: 11.5px;
-    font-weight: 600;
-  }
-  .mode-btn.active {
-    background: var(--accent);
-    color: #fff;
-    border-color: var(--accent);
-  }
-  .slider-inline {
-    margin-left: auto;
+    letter-spacing: 0.08em;
     display: flex;
     align-items: center;
     gap: 8px;
+  }
+
+  .topbar h1 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--text);
+  }
+
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .badge-code {
+    font-family: "Fira Code", monospace;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 8px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface-2);
+    color: var(--text-muted);
+    border-radius: 3px;
+  }
+
+  .icon-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface-2);
+    color: var(--text);
+    padding: 6px 10px;
+    border-radius: 3px;
     font-size: 11.5px;
     font-weight: 600;
+    cursor: pointer;
+    transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
   }
-  .slider-inline input { width: 120px; accent-color: var(--accent); }
-  .svg-frame {
-    background: #fcfdff;
-    border: 1px solid var(--border);
-    border-radius: 5px;
-    overflow: hidden;
-  }
-  svg { display: block; width: 100%; height: auto; }
-  .hotspot { cursor: pointer; }
-  .hotspot circle { transition: transform 0.15s; transform-box: fill-box; transform-origin: center; }
-  .hotspot:hover circle { transform: scale(1.22); }
-  .hotspot.selected circle { fill: var(--accent) !important; stroke: #fff !important; stroke-width: 2.5px; }
 
-  .spec-header {
-    font-size: 12px;
-    font-weight: 700;
+  .icon-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .icon-btn svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+  }
+
+  /* Assembly Switcher Bar */
+  .assembly-bar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 8px 20px;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  @media (max-width: 1200px) {
+    .assembly-bar {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 680px) {
+    .assembly-bar {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .asm-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text-muted);
+    padding: 7px 9px;
+    border-radius: 3px;
+    cursor: pointer;
+    text-align: left;
+    transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
+  }
+
+  .asm-btn:hover {
+    border-color: var(--border-strong);
+    color: var(--text);
+  }
+
+  .asm-btn.active {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--text);
+  }
+
+  .asm-code {
+    font-family: "Fira Code", monospace;
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--text-dim);
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    color: var(--muted);
-    border-bottom: 1px solid var(--border);
-    padding-bottom: 6px;
-    margin-bottom: 10px;
-    display: flex;
-    justify-content: space-between;
   }
-  .spec-card {
+
+  .asm-btn.active .asm-code {
+    color: var(--accent);
+  }
+
+  .asm-name {
+    font-size: 11.5px;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  /* Main Workspace */
+  .workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 390px;
+    gap: 14px;
+    padding: 14px 20px 24px;
+    max-width: 1640px;
+    margin: 0 auto;
+  }
+
+  @media (max-width: 1140px) {
+    .workspace {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  /* Controls Row */
+  .controls-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .mode-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .mode-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface-2);
+    color: var(--text-muted);
+    padding: 5px 9px;
+    border-radius: 3px;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+  }
+
+  .mode-btn:hover {
+    color: var(--text);
+    border-color: var(--text-muted);
+  }
+
+  .mode-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  .mode-btn svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  /* Sub-option bar for Stick SSG/Cap and Mullion Split/Stick + Steel Stiffener */
+  .subopt-bar {
+    display: none;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 10px;
     background: var(--surface-2);
     border: 1px solid var(--border);
-    border-radius: 5px;
-    padding: 12px;
-    margin-bottom: 12px;
+    border-radius: 3px;
   }
-  .spec-title {
-    font-size: 15px;
-    font-weight: 700;
-    margin: 0 0 4px 0;
+
+  .subopt-bar.visible {
+    display: flex;
   }
-  .spec-code {
-    font-family: var(--mono);
-    font-size: 11px;
-    color: var(--blue);
+
+  .subopt-label {
+    font-family: "Fira Code", monospace;
+    font-size: 10.5px;
     font-weight: 600;
-    margin-bottom: 8px;
-    display: block;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
   }
-  .spec-kv {
+
+  .seg-group {
+    display: inline-flex;
+    border: 1px solid var(--border-strong);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .seg-btn {
+    border: none;
+    border-right: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text-muted);
+    padding: 4px 9px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 150ms ease, color 150ms ease;
+  }
+
+  .seg-btn:last-child {
+    border-right: none;
+  }
+
+  .seg-btn.active {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  .check-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text);
+    padding: 4px 9px;
+    border-radius: 3px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-left: auto;
+  }
+
+  .check-pill input {
+    accent-color: var(--accent);
+    cursor: pointer;
+    margin: 0;
+  }
+
+  /* Drift Control Bar */
+  .drift-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+  }
+
+  .play-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text);
+    padding: 5px 10px;
+    border-radius: 3px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 150ms ease, color 150ms ease;
+  }
+
+  .play-btn:hover,
+  .play-btn.playing {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .play-btn svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  .drift-slider-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    min-width: 210px;
+  }
+
+  .drift-slider-wrap label {
+    font-family: "Fira Code", monospace;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .drift-slider-wrap input[type="range"] {
+    flex: 1;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+
+  .drift-readout {
+    font-family: "Fira Code", monospace;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--text);
+    min-width: 68px;
+    text-align: right;
+  }
+
+  .status-pill {
+    font-family: "Fira Code", monospace;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 3px;
+    border: 1px solid var(--border);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+
+  .status-pill.pass {
+    color: var(--pass);
+    border-color: var(--pass);
+    background: var(--pass-soft);
+  }
+
+  .status-pill.warn {
+    color: var(--warn);
+    border-color: var(--warn);
+    background: var(--warn-soft);
+  }
+
+  .status-pill.fail {
+    color: var(--fail);
+    border-color: var(--fail);
+    background: var(--fail-soft);
+  }
+
+  /* SVG CAD Viewport */
+  .svg-frame {
+    background: var(--cad-bg);
+    border: 1px solid var(--border-strong);
+    border-radius: 3px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .svg-frame svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .hotspot {
+    cursor: pointer;
+  }
+
+  .hotspot circle.pin-ring {
+    transition: r 150ms ease, fill 150ms ease, stroke 150ms ease;
+  }
+
+  .hotspot:hover circle.pin-ring {
+    stroke: var(--accent);
+    stroke-width: 2.2px;
+  }
+
+  .hotspot.selected circle.pin-ring {
+    fill: var(--accent) !important;
+    stroke: var(--text) !important;
+    stroke-width: 2px;
+  }
+
+  /* KPI Strip */
+  .kpi-strip {
     display: grid;
-    grid-template-columns: 115px 1fr;
-    gap: 4px 8px;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  @media (max-width: 780px) {
+    .kpi-strip {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .kpi-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .kpi-label {
+    font-family: "Fira Code", monospace;
+    font-size: 9.5px;
+    font-weight: 600;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .kpi-val {
+    font-family: "Fira Code", monospace;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .kpi-sub {
+    font-size: 10.5px;
+    color: var(--text-muted);
+  }
+
+  /* Inspector Sidebar */
+  .insp-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .insp-head-title {
+    font-family: "Fira Code", monospace;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+  }
+
+  .spec-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-radius: 3px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .spec-pin-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .spec-pin-badge {
+    font-family: "Fira Code", monospace;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--accent-ink);
+    background: var(--accent);
+    padding: 2px 7px;
+    border-radius: 2px;
+  }
+
+  .spec-std {
+    font-family: "Fira Code", monospace;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--accent);
+    text-align: right;
+  }
+
+  .spec-title {
+    margin: 0;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.3;
+  }
+
+  .spec-desc {
+    margin: 0;
     font-size: 12px;
-    margin-top: 8px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  .spec-grid {
+    display: grid;
+    grid-template-columns: 118px 1fr;
+    gap: 5px 8px;
     padding-top: 8px;
     border-top: 1px solid var(--border);
+    font-size: 11.5px;
   }
-  .spec-kv div.k { font-weight: 700; color: var(--muted); }
-  .spec-kv div.v { font-family: var(--mono); font-size: 11.5px; }
+
+  .spec-grid .k {
+    font-weight: 600;
+    color: var(--text-dim);
+  }
+
+  .spec-grid .v {
+    font-family: "Fira Code", monospace;
+    font-size: 11px;
+    color: var(--text);
+  }
 
   .part-list {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 5px;
-    max-height: 360px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    max-height: 365px;
     overflow-y: auto;
+    padding-right: 2px;
   }
+
   .part-item {
     display: flex;
     align-items: center;
     gap: 8px;
     padding: 6px 8px;
     border: 1px solid var(--border);
-    border-radius: 4px;
-    background: var(--surface);
+    border-radius: 3px;
+    background: var(--surface-2);
+    color: var(--text-muted);
     cursor: pointer;
-    font-size: 12px;
     text-align: left;
+    font-size: 11.5px;
+    transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
   }
-  .part-item:hover { background: var(--surface-2); }
-  .part-item.active { border-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+
+  .part-item:hover {
+    border-color: var(--border-strong);
+    color: var(--text);
+  }
+
+  .part-item.active {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--text);
+    font-weight: 600;
+  }
+
   .part-num {
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    background: var(--ink);
-    color: #fff;
-    font-family: var(--mono);
-    font-size: 11px;
+    width: 21px;
+    height: 21px;
+    border-radius: 2px;
+    background: var(--surface-3);
+    border: 1px solid var(--border-strong);
+    color: var(--text);
+    font-family: "Fira Code", monospace;
+    font-size: 10.5px;
     font-weight: 700;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
   }
-  .part-item.active .part-num { background: var(--accent); }
-  .telemetry-bar {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 8px;
-    margin-top: 10px;
+
+  .part-item.active .part-num {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
   }
-  .tel-box {
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    padding: 6px 8px;
-    background: var(--surface-2);
+
+  .legend-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 6px;
+    border-top: 1px solid var(--border);
+    font-family: "Fira Code", monospace;
+    font-size: 10px;
+    color: var(--text-dim);
   }
-  .tel-box span { display: block; font-size: 10px; text-transform: uppercase; color: var(--muted); font-weight: 700; }
-  .tel-box strong { font-family: var(--mono); font-size: 13px; color: var(--ink); }
+
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .legend-swatch {
+    width: 12px;
+    height: 8px;
+    border: 1px solid var(--border-strong);
+    display: inline-block;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
 </style>
 </head>
 <body>
 
-<div class="topbar">
-  <div>
-    <div class="eyebrow">Track 04 &bull; Interactive Tectonic Wall-Section &amp; Physics Explorer</div>
-    <h1>Annotated Unitized Curtain Wall, Slab-Edge Firestop, DSF &amp; Rainscreen Section</h1>
+<header class="topbar">
+  <div class="brand-block">
+    <div class="eyebrow">
+      <span>Track 04 // Facade &amp; Envelope Tectonics</span>
+      <span>&middot;</span>
+      <span>MHR-140 High-Rise Research Hub</span>
+    </div>
+    <h1>Unitized vs Stick Curtain Wall, Sectional Mullion, DSF &amp; 3-Hr Slab-Edge Firestop Explorer</h1>
   </div>
-  <div class="tab-bar" id="systemTabs">
-    <button class="tab-btn active" data-sys="ucw">1. Unitized CW + Perimeter Firestop</button>
-    <button class="tab-btn" data-sys="dsf">2. Box-Window Double-Skin Facade</button>
-    <button class="tab-btn" data-sys="rain">3. Terracotta / UHPC Rainscreen</button>
+  <div class="top-actions">
+    <span class="badge-code" id="topStdBadge">NBC 2016 / IS 18190 / ASTM E2307 / EN 13830</span>
+    <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle dark and light theme">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" id="themeIcon">
+        <circle cx="12" cy="12" r="4"></circle>
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+      </svg>
+      <span id="themeLabel">Light Mode</span>
+    </button>
   </div>
-</div>
+</header>
 
-<div class="layout">
-  <!-- MAIN ANIMATED SVG STAGE -->
-  <div class="panel">
-    <div class="mode-bar">
-      <button class="mode-btn active" data-mode="inspect">Inspect Components</button>
-      <button class="mode-btn" data-mode="seismic">Seismic Drift (16.0 mm · IS 1893)</button>
-      <button class="mode-btn" data-mode="fire">3-Hr Fire &amp; Sprinkler (NBC Cl. 3.4.10.2)</button>
-      <button class="mode-btn" data-mode="rain">Monsoon PER + Vapor Drive</button>
-      <button class="mode-btn" data-mode="thermal">Thermal Expansion (&Delta;T=62&deg;C)</button>
-      <div class="slider-inline">
-        <span id="ampLabel">Intensity:</span>
-        <input type="range" id="ampSlider" min="0.2" max="1.5" step="0.1" value="1.0" />
+<nav class="assembly-bar" id="assemblyTabs" aria-label="Curtain wall and envelope assemblies">
+  <button class="asm-btn active" data-sys="ucw" type="button">
+    <span class="asm-code">01 / UCW-FS-01</span>
+    <span class="asm-name">Unitized CW + BIPV Spandrel</span>
+  </button>
+  <button class="asm-btn" data-sys="outrigger" type="button">
+    <span class="asm-code">02 / CW-02-L17</span>
+    <span class="asm-name">L17 Outrigger Shortening Joint</span>
+  </button>
+  <button class="asm-btn" data-sys="scw" type="button">
+    <span class="asm-code">03 / SCW-ATR-03</span>
+    <span class="asm-name">Stick-Built CW (Podium Atrium)</span>
+  </button>
+  <button class="asm-btn" data-sys="dsf" type="button">
+    <span class="asm-code">04 / DSF-BW-04</span>
+    <span class="asm-name">Box-Window DSF (320 mm Cavity)</span>
+  </button>
+  <button class="asm-btn" data-sys="rain" type="button">
+    <span class="asm-code">05 / RS-TC-05</span>
+    <span class="asm-name">Terracotta / UHPC Rainscreen</span>
+  </button>
+  <button class="asm-btn" data-sys="mullion" type="button">
+    <span class="asm-code">06 / MUL-PLN-06</span>
+    <span class="asm-name">Horizontal Mullion Plan (1:2)</span>
+  </button>
+</nav>
+
+<main class="workspace">
+  <!-- LEFT CAD VIEWPORT & CONTROLS -->
+  <section class="panel" aria-label="Interactive CAD Cross-Section Viewport">
+    <div class="controls-strip">
+      <div class="mode-group" id="modeBar" role="tablist" aria-label="Engineering Physics Overlays">
+        <button class="mode-btn active" data-mode="cad" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h18v18H3z"/><path d="M3 9h18M9 21V9"/></svg>
+          <span>Architectural CAD</span>
+        </button>
+        <button class="mode-btn" data-mode="thermal" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg>
+          <span>Thermal &amp; Isotherm</span>
+        </button>
+        <button class="mode-btn" data-mode="fire" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c.5 3.5-2 5.5-2 8.5a4 4 0 0 0 8 0c0-3-2.5-5-2-8.5"/><path d="M8.5 14.5A4.5 4.5 0 0 0 12 22a4.5 4.5 0 0 0 4.5-4.5c0-1.5-.5-2.5-1.5-3.5"/></svg>
+          <span>3-Hr Firestop (NBC Cl. 3.4.10.2)</span>
+        </button>
+        <button class="mode-btn" data-mode="per" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+          <span>PER Drainage &amp; VCL</span>
+        </button>
+        <button class="mode-btn" data-mode="seismic" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 12 6 12 9 4 15 20 18 12 22 12"/></svg>
+          <span>Seismic Drift &amp; Movement</span>
+        </button>
       </div>
     </div>
 
+    <!-- Context-Sensitive Assembly Variant Bar -->
+    <div class="subopt-bar" id="suboptBar"></div>
+
+    <!-- Drift & Movement Controller -->
+    <div class="drift-bar">
+      <button class="play-btn" id="playBtn" type="button" aria-label="Play or pause seismic drift animation">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="playIcon"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+        <span id="playLabel">Play Cycle</span>
+      </button>
+      <div class="drift-slider-wrap">
+        <label for="driftSlider">Drift / Movement:</label>
+        <input type="range" id="driftSlider" min="-22" max="22" step="0.5" value="0" />
+        <span class="drift-readout" id="driftReadout">0.0 mm</span>
+      </div>
+      <button class="play-btn" id="zeroBtn" type="button">Zero</button>
+      <span class="status-pill pass" id="jointStatus">PASS // CLR 30.0 mm</span>
+    </div>
+
+    <!-- CAD SVG Stage -->
     <div class="svg-frame">
-      <svg id="secSvg" viewBox="0 0 920 640" role="img" aria-labelledby="sec-title">
-        <title id="sec-title">Interactive Facade Wall Section</title>
-        <defs>
-          <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626" />
+      <svg id="cadSvg" viewBox="0 0 960 660" role="img" aria-labelledby="cadTitle">
+        <title id="cadTitle">CAD-Grade Curtain Wall &amp; Slab-Edge Firestop Section</title>
+        <defs id="cadDefs">
+          <!-- Architectural Concrete Aggregate Hatch -->
+          <pattern id="patConcrete" width="24" height="24" patternUnits="userSpaceOnUse">
+            <rect width="24" height="24" fill="var(--cad-conc)"/>
+            <path d="M0 24 L24 0 M-6 6 L6 -6 M18 30 L30 18" stroke="var(--cad-conc-stroke)" stroke-width="0.45" opacity="0.45"/>
+            <polygon points="5,6 8,10 3,11" fill="var(--cad-conc-stroke)" opacity="0.38"/>
+            <polygon points="17,15 21,17 16,20" fill="var(--cad-conc-stroke)" opacity="0.32"/>
+            <circle cx="14" cy="6" r="0.9" fill="var(--cad-conc-stroke)" opacity="0.5"/>
+            <circle cx="7" cy="18" r="0.8" fill="var(--cad-conc-stroke)" opacity="0.45"/>
+          </pattern>
+          <!-- Mineral Wool / Rockwool Batt Hatch (Vertical) -->
+          <pattern id="patWoolV" width="16" height="16" patternUnits="userSpaceOnUse">
+            <rect width="16" height="16" fill="var(--cad-wool)"/>
+            <path d="M2 0 C14 2, 14 6, 2 8 C14 10, 14 14, 2 16" fill="none" stroke="var(--cad-wool-stroke)" stroke-width="0.9" opacity="0.8"/>
+          </pattern>
+          <!-- Mineral Wool / Safing Compressed Batt Hatch (Horizontal) -->
+          <pattern id="patWoolH" width="14" height="14" patternUnits="userSpaceOnUse">
+            <rect width="14" height="14" fill="var(--cad-wool)"/>
+            <path d="M0 2 C2 12, 5 12, 7 2 C9 12, 12 12, 14 2" fill="none" stroke="var(--cad-wool-stroke)" stroke-width="0.95" opacity="0.85"/>
+          </pattern>
+          <!-- Extruded Aluminum 45-deg Metal Hatch -->
+          <pattern id="patAlu" width="8" height="8" patternUnits="userSpaceOnUse">
+            <rect width="8" height="8" fill="var(--cad-alu)"/>
+            <path d="M0 8 L8 0" stroke="var(--cad-alu-stroke)" stroke-width="0.4" opacity="0.32"/>
+          </pattern>
+          <!-- Structural Steel Cross-Hatch -->
+          <pattern id="patSteel" width="8" height="8" patternUnits="userSpaceOnUse">
+            <rect width="8" height="8" fill="var(--cad-steel)"/>
+            <path d="M0 8 L8 0 M0 0 L8 8" stroke="var(--cad-alu-stroke)" stroke-width="0.45" opacity="0.4"/>
+          </pattern>
+          <!-- Glass Diagonal Sheen Hatch -->
+          <pattern id="patGlass" width="12" height="12" patternUnits="userSpaceOnUse">
+            <rect width="12" height="12" fill="var(--cad-glass-fill)"/>
+            <path d="M2 10 L10 2" stroke="var(--cad-glass-stroke)" stroke-width="0.45" opacity="0.35"/>
+          </pattern>
+          <!-- FRP Thermal Pad Hatch -->
+          <pattern id="patFrp" width="6" height="6" patternUnits="userSpaceOnUse">
+            <rect width="6" height="6" fill="var(--cad-frp)"/>
+            <path d="M0 3 L6 3 M3 0 L3 6" stroke="var(--cad-frp-stroke)" stroke-width="0.6" opacity="0.7"/>
+          </pattern>
+          <!-- Terracotta / UHPC Ceramic Hatch -->
+          <pattern id="patTerra" width="10" height="10" patternUnits="userSpaceOnUse">
+            <rect width="10" height="10" fill="var(--cad-tc)"/>
+            <path d="M0 5 L10 5 M0 10 L10 10" stroke="var(--cad-tc-stroke)" stroke-width="0.55" opacity="0.5"/>
+          </pattern>
+          <!-- Arrowhead Markers -->
+          <marker id="arrCoral" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0 1.5 L9 5 L0 8.5 z" fill="var(--accent)"/>
           </marker>
+          <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0 1.5 L9 5 L0 8.5 z" fill="#3b82f6"/>
+          </marker>
+          <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0 1.5 L9 5 L0 8.5 z" fill="#22c55e"/>
+          </marker>
+          <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0 1.5 L9 5 L0 8.5 z" fill="#ef4444"/>
+          </marker>
+          <!-- Thermal Gradient for Isotherm Overlay -->
+          <linearGradient id="thermGradH" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#ef4444" stop-opacity="0.34"/>
+            <stop offset="45%" stop-color="#f59e0b" stop-opacity="0.22"/>
+            <stop offset="70%" stop-color="#22c55e" stop-opacity="0.14"/>
+            <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.26"/>
+          </linearGradient>
         </defs>
-        <g id="secStage"></g>
+        <g id="cadStage"></g>
       </svg>
     </div>
 
-    <div class="telemetry-bar" id="telemetryBar">
-      <div class="tel-box"><span>Assembly U-Value</span><strong id="telU">1.27 W/m&sup2;K</strong></div>
-      <div class="tel-box"><span>Acoustic OITC / Rw</span><strong id="telAc">35 / 42 dB</strong></div>
-      <div class="tel-box"><span>Firestop / Spandrel</span><strong id="telFire">3-Hr IS 18190</strong></div>
-      <div class="tel-box"><span>Live Joint State</span><strong id="telState">Static Equilibrium</strong></div>
+    <!-- Live Assembly KPI Strip -->
+    <div class="kpi-strip" id="kpiStrip">
+      <div class="kpi-card">
+        <span class="kpi-label">Assembly U_eff</span>
+        <span class="kpi-val" id="kpiU">1.27 W/m&sup2;K</span>
+        <span class="kpi-sub" id="kpiUSub">ECBC+ SuperECBC</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Dead Load</span>
+        <span class="kpi-val" id="kpiLoad">68 kg/m&sup2;</span>
+        <span class="kpi-sub" id="kpiLoadSub">Incl. BIPV + Frame</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Acoustic Rw / OITC</span>
+        <span class="kpi-val" id="kpiAc">42 / 35 dB</span>
+        <span class="kpi-sub" id="kpiAcSub">10.76 Ac. PVB IGU</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Fire Rating</span>
+        <span class="kpi-val" id="kpiFire">3-Hr REI / F</span>
+        <span class="kpi-sub" id="kpiFireSub">IS 18190 / ASTM E2307</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Max Drift Capacity</span>
+        <span class="kpi-val" id="kpiDrift">&plusmn;16.0 mm</span>
+        <span class="kpi-sub" id="kpiDriftSub">IS 1893 H/250 Limit</span>
+      </div>
     </div>
-  </div>
 
-  <!-- RIGHT COMPONENT INSPECTOR -->
-  <div class="panel">
-    <div class="spec-header">
-      <span>Detail Component Inspector</span>
-      <span id="sysBadge" style="font-family:monospace; color:var(--blue);">UCW-FS-01</span>
+    <div class="legend-bar">
+      <span class="legend-item"><span class="legend-swatch" style="background:var(--cad-conc)"></span>RC / PT Slab</span>
+      <span class="legend-item"><span class="legend-swatch" style="background:var(--cad-alu)"></span>6063-T6 Aluminum</span>
+      <span class="legend-item"><span class="legend-swatch" style="background:var(--cad-wool)"></span>96 kg/m&sup3; Stone Wool</span>
+      <span class="legend-item"><span class="legend-swatch" style="background:var(--cad-glass-fill);border-color:var(--cad-glass-stroke)"></span>Acoustic Low-E IGU</span>
+      <span class="legend-item"><span class="legend-swatch" style="background:var(--cad-fire)"></span>Intumescent / VCL</span>
+      <span class="legend-item"><span class="legend-swatch" style="background:var(--cad-frp)"></span>FRP / PA66 Thermal Break</span>
+    </div>
+  </section>
+
+  <!-- RIGHT COMPONENT SPECIFICATION INSPECTOR -->
+  <aside class="panel" aria-label="Component Specification Inspector">
+    <div class="insp-head">
+      <span class="insp-head-title">Component Specification Inspector</span>
+      <span class="badge-code" id="sysCodeBadge">UCW-FS-01</span>
     </div>
 
     <div class="spec-card" id="specCard">
-      <h2 class="spec-title" id="specTitle">Select a hotspot</h2>
-      <span class="spec-code" id="specCode">--</span>
-      <div id="specDesc" style="font-size:12.5px;">Click any numbered circle on the wall section or pick from the component index below to inspect material grades, code clauses, and tolerances.</div>
-      <div class="spec-kv" id="specKv"></div>
+      <div class="spec-pin-row">
+        <span class="spec-pin-badge" id="specPinBadge">PIN 01</span>
+        <span class="spec-std" id="specStd">NBC 2016 Pt 4</span>
+      </div>
+      <h2 class="spec-title" id="specTitle">Select a numbered CAD callout pin</h2>
+      <p class="spec-desc" id="specDesc"></p>
+      <div class="spec-grid" id="specGrid"></div>
     </div>
 
-    <div class="spec-header">
-      <span>Annotated Component Index (Click to Highlight)</span>
+    <div class="insp-head">
+      <span class="insp-head-title">CAD Callout Index (<span id="partCount">13</span> Layers)</span>
+      <span class="mono" style="font-size:10px;color:var(--text-dim);">Click to highlight</span>
     </div>
+
     <div class="part-list" id="partList"></div>
-  </div>
-</div>
+  </aside>
+</main>
 
 <script>
-(function() {
-  const SYSTEMS = {
+(function () {
+  "use strict";
+
+  const NS = "http://www.w3.org/2000/svg";
+
+  function el(tag, attrs, text) {
+    const node = document.createElementNS(NS, tag);
+    if (attrs) {
+      for (const [k, v] of Object.entries(attrs)) {
+        node.setAttribute(k, String(v));
+      }
+    }
+    if (text !== undefined) {
+      node.textContent = String(text);
+    }
+    return node;
+  }
+
+  /* Architectural CAD Dimension Chain Helper */
+  function addDimV(parent, x, y1, y2, label, side) {
+    const g = el("g", { class: "cad-dim" });
+    const dir = side === "right" ? 1 : -1;
+    g.appendChild(el("line", { x1: x, y1: y1, x2: x, y2: y2, stroke: "var(--cad-line-dim)", "stroke-width": 0.9 }));
+    g.appendChild(el("line", { x1: x - 5, y1: y1, x2: x + 5 * dir + 5, y2: y1, stroke: "var(--cad-line-dim)", "stroke-width": 0.7 }));
+    g.appendChild(el("line", { x1: x - 5, y1: y2, x2: x + 5 * dir + 5, y2: y2, stroke: "var(--cad-line-dim)", "stroke-width": 0.7 }));
+    // Architectural 45-degree tick slashes
+    g.appendChild(el("line", { x1: x - 3.5, y1: y1 + 3.5, x2: x + 3.5, y2: y1 - 3.5, stroke: "var(--cad-line)", "stroke-width": 1.3 }));
+    g.appendChild(el("line", { x1: x - 3.5, y1: y2 + 3.5, x2: x + 3.5, y2: y2 - 3.5, stroke: "var(--cad-line)", "stroke-width": 1.3 }));
+    const ym = (y1 + y2) / 2;
+    const tx = x + (side === "right" ? 12 : -10);
+    const t = el("text", {
+      x: tx, y: ym,
+      "text-anchor": "middle",
+      "font-family": "Fira Code, monospace",
+      "font-size": 9.5,
+      "font-weight": 600,
+      fill: "var(--cad-dim-text)",
+      transform: `rotate(-90 ${tx} ${ym})`
+    }, label);
+    g.appendChild(t);
+    parent.appendChild(g);
+  }
+
+  function addDimH(parent, x1, x2, y, label, pos) {
+    const g = el("g", { class: "cad-dim" });
+    g.appendChild(el("line", { x1: x1, y1: y, x2: x2, y2: y, stroke: "var(--cad-line-dim)", "stroke-width": 0.9 }));
+    g.appendChild(el("line", { x1: x1, y1: y - 5, x2: x1, y2: y + 5, stroke: "var(--cad-line-dim)", "stroke-width": 0.7 }));
+    g.appendChild(el("line", { x1: x2, y1: y - 5, x2: x2, y2: y + 5, stroke: "var(--cad-line-dim)", "stroke-width": 0.7 }));
+    g.appendChild(el("line", { x1: x1 - 3.5, y1: y + 3.5, x2: x1 + 3.5, y2: y - 3.5, stroke: "var(--cad-line)", "stroke-width": 1.3 }));
+    g.appendChild(el("line", { x1: x2 - 3.5, y1: y + 3.5, x2: x2 + 3.5, y2: y - 3.5, stroke: "var(--cad-line)", "stroke-width": 1.3 }));
+    const xm = (x1 + x2) / 2;
+    const ty = pos === "below" ? y + 13 : y - 6;
+    g.appendChild(el("text", {
+      x: xm, y: ty,
+      "text-anchor": "middle",
+      "font-family": "Fira Code, monospace",
+      "font-size": 9.5,
+      "font-weight": 600,
+      fill: "var(--cad-dim-text)"
+    }, label));
+    parent.appendChild(g);
+  }
+
+  function addDatum(parent, x, y, label) {
+    const g = el("g", {});
+    g.appendChild(el("line", { x1: x, y1: y, x2: x + 92, y2: y, stroke: "var(--cad-line-dim)", "stroke-width": 0.8, "stroke-dasharray": "6,3" }));
+    g.appendChild(el("circle", { cx: x + 8, cy: y, r: 5, fill: "none", stroke: "var(--cad-line)", "stroke-width": 1 }));
+    g.appendChild(el("path", { d: `M${x + 8} ${y - 5} A5 5 0 0 1 ${x + 13} ${y} L${x + 8} ${y} Z`, fill: "var(--cad-line)" }));
+    g.appendChild(el("path", { d: `M${x + 8} ${y + 5} A5 5 0 0 1 ${x + 3} ${y} L${x + 8} ${y} Z`, fill: "var(--cad-line)" }));
+    g.appendChild(el("text", { x: x + 18, y: y - 4, "font-family": "Fira Code, monospace", "font-size": 9, "font-weight": 600, fill: "var(--cad-dim-text)" }, label));
+    parent.appendChild(g);
+  }
+
+  /* =====================================================================
+     6 ARCHITECTURAL ASSEMBLIES DATA CATALOG
+     ===================================================================== */
+  const ASSEMBLIES = {
     ucw: {
       code: "UCW-FS-01",
-      uVal: "1.27 W/m\u00B2K (Ucw)",
-      ac: "OITC 35 / Rw 42 dB",
-      fire: "3-Hr Slab Safing (IS 18190)",
+      title: "SECTION A-A // UNITIZED CURTAIN WALL (1,400 x 4,000 mm) + BIPV SPANDREL & 3-HR FIRESTOP",
+      scale: "SCALE 1:5 @ A1",
+      kpi: {
+        u: "1.27 W/m\u00B2K", uSub: "Ucw (ECBC+ SuperECBC)",
+        load: "68 kg/m\u00B2", loadSub: "Vision + BIPV Spandrel",
+        ac: "42 / 35 dB", acSub: "Rw / OITC (10.76 Ac. PVB)",
+        fire: "3-Hr REI / F", fireSub: "IS 18190 / ASTM E2307",
+        drift: "\u00B116.0 mm", driftSub: "IS 1893 H/250 @ 4.0 m"
+      },
+      maxDrift: 16.0,
+      baseClearance: 30.0,
+      jointLabel: "STACK JOINT",
       parts: [
-        { id: 1, x: 472, y: 318, name: "225 mm PT RC Slab Edge (3-Hr REI)", code: "MHR-140 §1B | NBC Part 4 Table 22 | IS 456",
-          desc: "Locked MHR-140 225 mm PT flat slab edge providing structural mass and 3-hour fire compartment boundary (4,000 mm F2F, 3,150 mm clear). Slab edge stops 125 mm clear of unitized mullion inner face.",
-          kv: { "Slab Rating": "3-Hour REI (225 mm PT slab)", "Perimeter Gap": "125 mm nominal (100–150 mm tol.)", "Deflection Allow": "\u00B18.0 mm live-load slab deflection" } },
-        { id: 2, x: 432, y: 302, name: "Cast-In Halfen / Hilti HTA-CE Channel", code: "EN 1992-4 / 1,400 mm Module Embed",
-          desc: "Hot-dip galvanized cast-in anchor channel embedded at 1,400 mm unitized module centers (8.4 m / 6) prior to concrete pour, tied to top PT slab reinforcement.",
-          kv: { "Channel": "HTA-CE 52/34 HDG + T-Bolt M16", "DL Reaction": "1.68 kN per side hook", "WL (140m Crown)": "6.92 kN SLS / 10.38 kN ULS (2.47 kPa)" } },
-        { id: 3, x: 376, y: 300, name: "3D Adjustable Serrated Hook Bracket", code: "6061-T6 Extruded / SS304 + PTFE Slide",
-          desc: "Serrated T-bolts & slotted bracket allow \u00B125 mm X/Y/Z leveling during erection. Upper floor locks dead load; lower floor guide acts as vertical-sliding wind pin.",
-          kv: { "X/Y/Z Tolerance": "\u00B125 mm alignment", "Seismic Slot": "\u00B122 mm lateral racking (16.0 mm drift)", "Isolation": "Nylon/HDPE shim prevents galvanic corrosion" } },
-        { id: 4, x: 325, y: 330, name: "Compressed Mineral Wool Firestop Safing", code: "NBC 2016 Pt 4 Cl. 3.4.10.2(b) | IS 18190 / ASTM E2307",
-          desc: "160 mm wide Euroclass A1 stone wool (96 kg/m\u00B3) compressed 25% into 125 mm gap on galvanized Z-clips @ 300 mm c/c, blocking flame & heat transfer.",
-          kv: { "Density / Melt": "96 kg/m\u00B3 | >1000\u00B0C melt", "Compression": "25%–33% horizontal fit", "Z-Clip Spacing": "\u2264300 mm centers" } },
-        { id: 5, x: 325, y: 292, name: "Elastomeric Intumescent Firestop Sealant", code: "UL 2079 / ASTM E2307 Elastomeric Smoke Seal",
-          desc: "3.0 mm wet (1.5 mm dry) elastomeric intumescent firestop spray overlapping 25 mm onto slab top and GI spandrel backpan. Flexes with \u00B125% seismic/wind joint movement.",
-          kv: { "WFT / DFT": "3.0 mm wet / 1.5 mm dry", "Overlap": "\u226525 mm slab & steel backpan", "Movement Cap": "\u00B125% cyclic extension" } },
-        { id: 6, x: 245, y: 255, name: "Telescopic Stack Joint (30 mm / 36 mm @ L17)", code: "PER 3-Stage Rainscreen | BS EN 13830",
-          desc: "Horizontal interlocking transom joint absorbing \u00B15.7 mm thermal travel + \u00B18 mm slab deflection + 16.0 mm seismic drift. Upgraded to 36 mm CW-02 lap at L17 (+72 m) outrigger for differential column shortening.",
-          kv: { "Stack Travel": "30 mm typ / 36 mm L17 outrigger", "Air Leakage": "\u22641.5 m\u00B3/h\u00B7m\u00B2 @ 600 Pa", "Water Test": "Zero leak @ 600–750 Pa (AAMA 501.1)" } },
-        { id: 7, x: 256, y: 120, name: "PA66-GF25 Polyamide Thermal Break (34 mm)", code: "ISO 10077 / ECBC+ SuperECBC Frame",
-          desc: "Twin glass-fiber reinforced nylon-66 struts isolate exterior solar-heated aluminum (72\u00B0C in Ahmedabad) from cold AC interior aluminum (24\u00B0C).",
-          kv: { "Break Depth": "34 mm (42 mm SuperECBC)", "Frame Uf": "2.10 W/m\u00B2K", "Condensation": "fRsi \u2265 0.72 prevents interior sweating" } },
-        { id: 8, x: 230, y: 120, name: "2,950 mm Vision Acoustic Low-E IGU", code: "ECBC 2017 §4.3.3 | IS 16231 | ASTM E1332",
-          desc: "10 mm HS Solar Low-E (#2) + 16 mm 90% Argon + 10.76 mm Acoustic PVB Laminated inner pane with Swisspacer warm-edge spacer (\u03C8=0.032 W/mK) in 1,400 \u00D7 4,000 mm module.",
-          kv: { "Optics": "Ug=1.40 | SHGC=0.27 | VLT=56% | LSG=2.07", "Acoustics": "Rw=42 dB | OITC=35 dB", "SSG Bite": "15 mm Dow 983 x 6 mm (\u226512.3 mm @ 140m)" } },
-        { id: 9, x: 252, y: 365, name: "1,050 mm Ventilated BIPV Spandrel + Foil VCL", code: "Track 05 Coupled | 260 Wp STC | Glaser Rule",
-          desc: "1,400 \u00D7 1,050 mm ventilated BIPV spandrel (260 Wp STC, MLPE <30 V / 30 s) + 120 mm rockwool (Up=0.23 W/m\u00B2K) inside 1.2 mm GI backpan with EXTERIOR aluminum foil VCL for Mumbai +2,543 Pa inward vapor drive.",
-          kv: { "Spandrel Height": "1,050 mm (2,950 vision + 1,050 BIPV)", "Spandrel Up": "0.23 W/m\u00B2K (120 mm rockwool)", "Vapor Barrier": "Exterior face (Warm-Humid Mumbai)" } },
-        { id: 10, x: 356, y: 458, name: "Perimeter Window-Wetting Sprinkler (<=600 mm)", code: "NBC 2016 Pt 4 Cl. 3.4.10.2(a)",
-          desc: "Mandatory rapid-response sprinkler dropped through ceiling within 600 mm of glass face @ 2.0 m centers, creating a cooling water curtain during interior fire.",
-          kv: { "Max Offset": "\u2264600 mm from inner glass face", "Head Spacing": "1.8–2.4 m c/c along perimeter", "Function": "Prevents thermal glass blowout" } },
-        { id: 11, x: 140, y: 80, name: "Thermally Broken External Shading Outrigger", code: "ECBC Table 4-12/4-13 SEF | Armatherm FRP Pad",
-          desc: "Perforated aluminum brise-soleil / overhang fin bolted through 15 mm FRP thermal isolator pad to break point conduction while achieving PF=0.55 (SEF=1.83–2.48).",
-          kv: { "PF Target": "0.50–0.65 (West/South)", "Thermal Pad": "15 mm FRP (\u03BB=0.30 W/mK)", "Eq. SHGC": "0.27 / 1.83 = 0.15 (PASS SuperECBC)" } },
-        { id: 12, x: 370, y: 155, name: "Interior Light Shelf (2.2 m AFL, rho=0.85)", code: "ECBC Table 4-1 UDI 100–2000 lx",
-          desc: "White specular ceiling-redirecting shelf at 2.2 m above floor throws daylight 8–12 m deep while shielding seated occupants from high-angle glare (DGP < 0.35).",
-          kv: { "Mount Height": "2,200 mm AFL", "Reflectance": "\u03C1 \u2265 0.85 matte white/aluminum", "UDI Boost": "+10% to +14% deep-zone UDI" } },
-        { id: 13, x: 230, y: 505, name: "1000 x 1000 mm Fire Openable Access Panel", code: "NBC 2016 Pt 4 Cl. 3.4.10.2(c)",
-          desc: "Outward-opening parallel/casement fireman smoke-exhaust hatch at \u226410 m centers along every floor, handle 1.2–1.5 m AFL, marked in 25 mm lettering.",
-          kv: { "Min Clear Size": "1,000 mm x 1,000 mm", "Max Spacing": "10.0 m c/c per floor", "Handle Height": "1,200–1,500 mm AFL" } }
+        { id: 1, x: 560, y: 318, name: "225 mm PT RC Slab Edge (3-Hr REI)", std: "NBC 2016 Pt 4 Table 22 | IS 456",
+          desc: "Post-tensioned 225 mm flat slab edge forming the 3-hour structural fire compartment boundary (4,000 mm F2F, 3,150 mm clear height). Slab nose terminates 125 mm clear of the unitized mullion inner face.",
+          kv: { "Material": "M45 PT Reinforced Concrete, 225 mm", "Fire Rating": "3-Hour REI (180 min)", "Perimeter Gap": "125 mm nominal (100-150 mm tol.)", "Slab Deflection": "\u00B18.0 mm live-load edge deflection" } },
+        { id: 2, x: 478, y: 292, name: "Cast-In HTA-CE 52/34 Anchor Channel", std: "EN 1992-4 | 1,400 mm Module Embed",
+          desc: "Hot-dip galvanized serrated cast-in anchor channel embedded at 1,400 mm unitized module centers prior to concrete pour, tied directly to top PT slab reinforcement.",
+          kv: { "Profile": "Halfen / Hilti HTA-CE 52/34 HDG", "Fastener": "M16 A4-80 Serrated T-Bolt", "Dead Load": "1.68 kN per side hook", "Wind Reaction": "6.92 kN SLS / 10.38 kN ULS (140 m)" } },
+        { id: 3, x: 410, y: 294, name: "3-Axis Serrated Hook Anchor Bracket", std: "6061-T6 Extruded / SS304 + PTFE",
+          desc: "Serrated T-bolt & slotted hook assembly providing \u00B125 mm X/Y/Z leveling during crane-free floor-by-floor erection. Isolates aluminum from steel via HDPE/PTFE slip pad.",
+          kv: { "Adjustability": "\u00B125 mm X / Y / Z serrated slots", "Racking Slot": "\u00B122 mm in-plane seismic slide", "Galvanic Break": "3 mm HDPE + PTFE low-friction pad", "Standard": "EN 13830 / CWCT Sec. 5" } },
+        { id: 4, x: 344, y: 330, name: "Compressed 96 kg/m\u00B3 Rockwool Safing", std: "NBC Pt 4 Cl. 3.4.10.2(b) | ASTM E2307",
+          desc: "160 mm wide Euroclass A1 mineral stone wool compressed 25-33% horizontally into the 125 mm slab-edge gap on galvanized Z-impaling clips @ 300 mm c/c.",
+          kv: { "Material": "96 kg/m\u00B3 Stone Wool, melt >1,000\u00B0C", "Compression": "25% - 33% tight friction fit", "Support Clips": "1.2 mm GI Z-clips @ \u2264300 mm c/c", "Rating": "3-Hr F-Rating (IS 18190 / E2307)" } },
+        { id: 5, x: 344, y: 286, name: "Elastomeric Intumescent Firestop Spray", std: "UL 2079 / ASTM E2307 Smoke Seal",
+          desc: "3.0 mm wet (1.5 mm dry) elastomeric intumescent firestop membrane sprayed over safing wool, overlapping 25 mm onto concrete slab top and 1.2 mm GI spandrel backpan.",
+          kv: { "Film Thickness": "3.0 mm WFT / 1.5 mm DFT", "Overlap": "\u226525 mm on slab & GI backpan", "Movement": "\u00B125% cyclic seismic extension", "Smoke Rating": "L-Rating < 1.0 CFM/lin.ft" } },
+        { id: 6, x: 248, y: 246, name: "30 mm PER Telescopic Stack Joint", std: "BS EN 13830 | AAMA 501.1",
+          desc: "Horizontal interlocking male/female transom stack joint absorbing \u00B15.7 mm thermal travel, \u00B18.0 mm live-load slab deflection, and 16.0 mm inter-storey seismic drift.",
+          kv: { "Joint Travel": "30 mm nominal telescopic lap", "Air Leakage": "\u22641.5 m\u00B3/h\u00B7m\u00B2 @ 600 Pa (Class AE)", "Watertightness": "Zero leak @ 750 Pa dynamic (501.1)", "Gaskets": "3-stage EPDM wiper + PER + air seal" } },
+        { id: 7, x: 266, y: 126, name: "34 mm PA66-GF25 Polyamide Thermal Break", std: "ISO 10077-2 | ECBC SuperECBC",
+          desc: "Twin 25% glass-fiber reinforced nylon-66 struts isolate solar-heated exterior aluminum (72\u00B0C surface) from conditioned interior framing (24\u00B0C), preventing condensation.",
+          kv: { "Strut Depth": "34 mm PA66-GF25 (\u03BB=0.30 W/mK)", "Frame Uf": "2.10 W/m\u00B2K (ISO 10077-2)", "Surface Factor": "f_Rsi \u2265 0.72 (zero interior sweat)", "Shear Strength": "Twin-knurled crimped aluminum lock" } },
+        { id: 8, x: 228, y: 132, name: "2,950 mm Vision Acoustic Low-E IGU", std: "ECBC 2017 \u00A74.3.3 | IS 16231",
+          desc: "10 mm HS Double-Silver Low-E (#2) + 16 mm 90% Argon + 10.76 mm Acoustic PVB Laminated inner pane with Swisspacer warm-edge spacer (\u03C8=0.032 W/mK).",
+          kv: { "Optics": "Ug=1.40 | SHGC=0.27 | VLT=56% | LSG=2.07", "Acoustics": "Rw=42 dB | OITC=35 dB", "SSG Bite": "15 x 6 mm Dow 983 structural silicone", "Module": "1,400 x 4,000 mm (2,950 vision)" } },
+        { id: 9, x: 256, y: 365, name: "1,050 mm Ventilated BIPV Spandrel + Foil VCL", std: "IEC 61730 | NEC 690.12 MLPE <30V",
+          desc: "1,400 x 1,050 mm ventilated BIPV glass spandrel (260 Wp STC, rapid-shutdown MLPE <30 V in 30 s) + 120 mm stone wool (Up=0.23 W/m\u00B2K) + EXTERIOR Al-foil VCL for Mumbai inward vapor drive.",
+          kv: { "BIPV Output": "260 Wp STC | MLPE <30 V rapid-shut", "Insulation": "120 mm Stone Wool (Up=0.23 W/m\u00B2K)", "Backpan": "1.2 mm GI + 50x50 fire stiffener", "Vapor Control": "Exterior Al-foil VCL (+2,543 Pa)" } },
+        { id: 10, x: 386, y: 462, name: "Perimeter Window-Wetting Sprinkler", std: "NBC 2016 Pt 4 Cl. 3.4.10.2(a)",
+          desc: "Dedicated rapid-response pendent sprinkler dropped through ceiling void within 600 mm of inner glass face @ 1.8-2.4 m centers to cool glazing during compartment fire.",
+          kv: { "Max Offset": "\u2264600 mm from inner glass face", "Spacing": "1.8 - 2.4 m c/c along perimeter", "Response": "Quick-response 68\u00B0C glass bulb", "Purpose": "Prevents thermal glass blowout" } },
+        { id: 11, x: 148, y: 88, name: "Thermally Broken External Shading Fin", std: "ECBC Table 4-12 SEF | Armatherm FRP",
+          desc: "Perforated aluminum brise-soleil outrigger bolted via 15 mm FRP thermal isolator pad to eliminate point thermal bridging while achieving PF=0.55 (SEF=1.83).",
+          kv: { "Projection": "PF = 0.55 (West / South facades)", "Thermal Pad": "15 mm FRP (\u03BB=0.30 W/mK)", "Effective SHGC": "0.27 / 1.83 = 0.15 (PASS SuperECBC)", "Wind Rating": "2.47 kPa SLS @ 140 m crown" } },
+        { id: 12, x: 405, y: 158, name: "Interior Daylight Shelf (2.2 m AFL)", std: "ECBC Table 4-1 UDI 100-2000 lx",
+          desc: "High-reflectance (\u03C1 \u2265 0.85) matte white aluminum light shelf at 2,200 mm AFL redirects daylight 8-12 m deep while shielding occupants from high-angle glare (DGP < 0.35).",
+          kv: { "Elevation": "2,200 mm above FFL", "Reflectance": "\u03C1 \u2265 0.85 specular/matte finish", "Daylight Gain": "+10% to +14% deep-zone UDI", "Glare Control": "DGP < 0.35 at 1.5 m perimeter desk" } },
+        { id: 13, x: 228, y: 525, name: "1,000 x 1,000 mm Fire Access Panel", std: "NBC 2016 Pt 4 Cl. 3.4.10.2(c)",
+          desc: "Outward-opening parallel/casement fireman smoke-exhaust & rescue hatch at \u226410 m centers on every floor, handle 1,200-1,500 mm AFL, marked in 25 mm lettering.",
+          kv: { "Clear Opening": "1,000 mm x 1,000 mm minimum", "Max Spacing": "\u226410.0 m c/c per floor perimeter", "Handle Height": "1,200 - 1,500 mm AFL", "Signage": "25 mm high reflective fire lettering" } }
       ]
     },
+
+    outrigger: {
+      code: "CW-02-L17",
+      title: "SECTION B-B // L17 OUTRIGGER DIFFERENTIAL-SHORTENING JOINT (36 mm CW-02 DEEP LAP)",
+      scale: "SCALE 1:5 @ A1",
+      kpi: {
+        u: "1.31 W/m\u00B2K", uSub: "Deep Stack Transom Ucw",
+        load: "78 kg/m\u00B2", loadSub: "Heavy Hook + Deep Lap",
+        ac: "43 / 36 dB", acSub: "Triple-Gasket Acoustic",
+        fire: "3-Hr Dynamic", fireSub: "ASTM E2307 \u00B125% Cycling",
+        drift: "\u00B122.0 mm", driftSub: "Seismic + Axial Shortening"
+      },
+      maxDrift: 22.0,
+      baseClearance: 36.0,
+      jointLabel: "CW-02 LAP",
+      parts: [
+        { id: 1, x: 560, y: 332, name: "450 mm L17 Outrigger Transfer Edge Beam", std: "IS 456 / IS 13920 | +72.0 m Level",
+          desc: "Deep 450 mm reinforced concrete perimeter transfer/outrigger edge beam at L17 (+72 m) tying perimeter mega-columns to the central core wall. Generates concentrated differential shortening.",
+          kv: { "Member Depth": "450 mm RC Edge Beam (M60)", "Fire Rating": "3-Hour REI Compartment", "Axial Delta": "-14 mm creep/shrinkage shortening", "Gap Width": "150 mm widened seismic safing gap" } },
+        { id: 2, x: 482, y: 292, name: "Heavy Cast-In HTA-CE 72/48 Twin Channel", std: "EN 1992-4 | High-Shear Seismic Embed",
+          desc: "Upgraded heavy-duty hot-dip galvanized 72/48 cast-in anchor channel with deformed welded I-anchors to resist amplified L17 wind + seismic racking reactions.",
+          kv: { "Channel": "HTA-CE 72/48 HDG + 2x M20 T-Bolts", "Tension Cap": "38.5 kN ULS design resistance", "Shear Cap": "32.0 kN ULS lateral seismic", "Embedment": "185 mm into M60 beam core" } },
+        { id: 3, x: 406, y: 298, name: "Heavy Forged Hook Anchor + Vertical Slide Pin", std: "SS316 / 6061-T6 Heavy Outrigger Bracket",
+          desc: "Reinforced double-web hook bracket with elongated \u00B128 mm vertical shortening slot and PTFE-lined lateral shear pin accommodating both axial column shortening and \u00B122 mm seismic drift.",
+          kv: { "Vertical Slot": "\u00B128 mm differential shortening travel", "Lateral Drift": "\u00B122.0 mm in-plane racking", "Bearing Pad": "6 mm PTFE on SS316 mirror plate", "Safety Factor": "2.5x ULS seismic overstrength" } },
+        { id: 4, x: 248, y: 242, name: "36 mm CW-02 Deep Telescopic Stack Lap", std: "BS EN 13830 | AAMA 501.4 Seismic",
+          desc: "Deep-engagement male/female interlocking aluminum transom profile (36 mm nominal engagement, 68 mm total pocket depth) engineered to remain weatherproof under \u00B122 mm drift + 14 mm shortening.",
+          kv: { "Engagement": "36 mm nominal (68 mm pocket)", "Combined Travel": "\u00B122 mm seismic + 14 mm shortening", "Seismic Test": "AAMA 501.4 / 501.6 zero glass fall", "Air Seal": "Triple EPDM sliding fin + bulb" } },
+        { id: 5, x: 215, y: 252, name: "Secondary PER Drainage Gutter & Baffle", std: "CWCT Section 6 | Pressure Equalized",
+          desc: "Deepened internal aluminum gutter collects wind-driven monsoon water passing the outer rainscreen wiper during extreme joint opening and drains via baffled weep slots.",
+          kv: { "Gutter Depth": "42 mm continuous extruded trough", "Weep Slots": "8 x 30 mm @ 700 mm c/c", "Water Test": "900 Pa static / 750 Pa dynamic", "Baffle": "Open-cell reticulated wind baffle" } },
+        { id: 6, x: 338, y: 334, name: "High-Compression 150 mm Firestop Safing", std: "ASTM E2307 | UL 2079 Dynamic Cycling",
+          desc: "200 mm wide 96 kg/m\u00B3 mineral wool compressed 33% into the widened 150 mm L17 gap, pre-cycled 500 times at \u00B122 mm before 3-hour furnace fire testing.",
+          kv: { "Gap / Wool": "150 mm gap / 200 mm wool (33% comp.)", "Cycling Test": "500 cycles @ \u00B122 mm (ASTM E2307)", "Z-Clips": "Heavy 1.5 mm GI @ 250 mm c/c", "Fire Rating": "3-Hr F & 2-Hr T-Rating" } },
+        { id: 7, x: 338, y: 286, name: "High-Elongation Intumescent Elastomeric Seal", std: "UL 2079 Class II/III Movement",
+          desc: "4.0 mm wet high-elongation silicone-acrylic intumescent membrane bonded across safing with 35 mm overlap onto beam and backpan, rated for \u00B133% joint movement.",
+          kv: { "Thickness": "4.0 mm WFT / 2.2 mm DFT", "Elongation": "\u00B133% cyclic seismic extension", "Overlap": "\u226535 mm slab & steel backpan", "Smoke Seal": "L-Rating < 0.5 CFM/lin.ft" } },
+        { id: 8, x: 228, y: 125, name: "High-Wind L17 Acoustic DGU (18x8 SSG Bite)", std: "IS 875 Pt 3 | ASTM C1401 SSG",
+          desc: "Upgraded 12 mm HS Low-E + 16 mm Argon + 12.76 mm Acoustic PVB glazing with deeper 18 x 8 mm Dow 983 structural silicone bite for high-altitude wind suction.",
+          kv: { "Glazing": "12 HS + 16 Ar + 12.76 Ac. PVB", "SSG Bite": "18 mm x 8 mm Dow 983 silicone", "Design Wind": "2.47 kPa SLS / 3.70 kPa ULS", "Edge Spacer": "Swisspacer Ultimate \u03C8=0.032" } },
+        { id: 9, x: 266, y: 125, name: "42 mm SuperECBC PA66-GF25 Thermal Break", std: "ISO 10077-2 | SuperECBC Frame",
+          desc: "Deep 42 mm polyamide thermal break with internal foam-filled thermal core to offset the larger aluminum cross-section of the heavy L17 outrigger mullion.",
+          kv: { "Break Depth": "42 mm PA66-GF25 + PIR insert", "Frame Uf": "1.92 W/m\u00B2K", "Shear Lock": "Dual-knurled structural crimp", "Condensation": "f_Rsi = 0.75 (PASS)" } },
+        { id: 10, x: 256, y: 382, name: "Reinforced Outrigger Spandrel & Steel Stiffener", std: "NBC Pt 4 | 50x50x5 Steel T-Stiffener",
+          desc: "120 mm rockwool insulated spandrel inside 1.5 mm galvanized backpan reinforced with 50x50x5 mm structural steel T-bar preventing inward bow during 900\u00B0C fire exposure.",
+          kv: { "Backpan": "1.5 mm GI + Exterior Al-foil VCL", "Insulation": "120 mm 80 kg/m\u00B3 mineral wool", "Stiffener": "50x50x5 mm steel T @ slab centerline", "Spandrel Up": "0.23 W/m\u00B2K" } },
+        { id: 11, x: 392, y: 492, name: "Perimeter Window Sprinkler (<=600 mm)", std: "NBC 2016 Pt 4 Cl. 3.4.10.2(a)",
+          desc: "Dedicated perimeter wetting sprinkler dropped below the L17 MEP transfer soffit within 600 mm of the glass plane to protect the outrigger vision zone.",
+          kv: { "Offset": "\u2264600 mm from glass face", "Spacing": "2.0 m c/c along L17 perimeter", "Flow Density": "10.2 L/min\u00B7m\u00B2 cooling curtain", "Activation": "68\u00B0C quick-response bulb" } }
+      ]
+    },
+
+    scw: {
+      code: "SCW-ATR-03",
+      title: "SECTION C-C // STICK-BUILT CURTAIN WALL (PODIUM ATRIUM LONG-SPAN)",
+      scale: "SCALE 1:5 @ A1",
+      kpi: {
+        u: "1.48 W/m\u00B2K", uSub: "Pressure Cap (1.36 SSG)",
+        load: "74 kg/m\u00B2", loadSub: "Incl. Steel RHS Core",
+        ac: "41 / 34 dB", acSub: "12 HS + 12.76 PVB IGU",
+        fire: "3-Hr Safing", fireSub: "NBC Pt 4 Slab Edge",
+        drift: "\u00B112.0 mm", driftSub: "Stick Glazing Pocket Tol."
+      },
+      maxDrift: 12.0,
+      baseClearance: 18.0,
+      jointLabel: "GLAZE POCKET",
+      parts: [
+        { id: 1, x: 254, y: 155, name: "Continuous Structural Aluminum Mullion (220 mm)", std: "6063-T6 | 7.5 m Podium Atrium Span",
+          desc: "Site-erected continuous vertical stick mullion spanning 7.5 m across the podium double-height atrium, spliced at inflection points with internal expansion sleeve.",
+          kv: { "Profile": "60 x 220 mm 6063-T6 Extrusion", "Deflection": "L/175 or 19 mm max (IS 875 Pt 3)", "Erection": "Site-assembled piece-by-piece", "Splice": "15 mm thermal expansion sleeve" } },
+        { id: 2, x: 274, y: 195, name: "Internal Galvanized Steel RHS Stiffener", std: "IS 4923 YSt 310 | I_xx = 1,480 cm\u2074",
+          desc: "Concealed 50 x 150 x 6 mm galvanized steel rectangular hollow section inserted inside the aluminum mullion chamber to achieve 7.5 m wind-load stiffness without bulky fins.",
+          kv: { "Section": "50 x 150 x 6 mm HDG RHS", "Inertia I_xx": "1,480 cm\u2074 (composite >1,850 cm\u2074)", "Grade": "YSt 310 structural steel", "Isolation": "EPDM rattle-free isolator strips" } },
+        { id: 3, x: 256, y: 250, name: "Concealed Transom Shear-Block Connector", std: "EN 13830 | Stainless Shear Pin",
+          desc: "Extruded aluminum T-shear block fastened to the continuous mullion with 2x M6 SS316 screws; horizontal transom slides over the block with 2 mm silicone expansion gap.",
+          kv: { "Connector": "6061-T6 milled shear block", "Glass Dead Load": "2.4 kN transom shear capacity", "Thermal Gap": "2.0 mm sealed acoustic/thermal slip", "Drainage": "Overlapping transom-to-mullion gutter" } },
+        { id: 4, x: 198, y: 250, name: "Exterior Pressure Plate + Snap Cap (or 4-Sided SSG)", std: "AAMA CW-PG50 / ASTM C1401",
+          desc: "In Captured mode: 60 mm extruded aluminum pressure plate torqued via SS316 screws every 250 mm + snap-on architectural cover cap. Toggle to 4-Sided SSG for flush silicone joints.",
+          kv: { "Captured Cap": "60 mm pressure plate + snap cap", "SSG Option": "16 x 6 mm Dow 983 + 14 mm flush joint", "Torque": "3.5 N\u00B7m @ 250 mm c/c", "Gaskets": "Co-extruded EPDM compression seals" } },
+        { id: 5, x: 222, y: 250, name: "24 mm Extruded Thermal Isolator Nose", std: "ISO 10077-2 | Rigid PVC / PA66",
+          desc: "Continuous rigid polyamide/ABS thermal isolator nose decouples the exterior aluminum pressure plate and fastener screws from the interior structural mullion.",
+          kv: { "Material": "PA66-GF25 / Rigid PVC-U nose", "Depth": "24 mm thermal break zone", "Fastener": "Low-conductivity SS316 screw", "Frame Uf": "2.35 W/m\u00B2K (Cap) / 1.95 (SSG)" } },
+        { id: 6, x: 215, y: 128, name: "Podium Safety Laminated Acoustic IGU", std: "IS 2553 Pt 1 | ECBC 2017",
+          desc: "12 mm Heat-Strengthened Low-E + 16 mm Argon + 12.76 mm Laminated PVB safety glass rated for podium impact loads and urban street noise.",
+          kv: { "Makeup": "12 HS + 16 Ar + 12.76 PVB", "Optics": "Ug=1.40 | SHGC=0.28 | VLT=58%", "Impact": "Class 1B1 EN 12600 safety glass", "Setting Block": "85 Shore A EPDM @ quarter points" } },
+        { id: 7, x: 404, y: 294, name: "Slab-Edge Wind-Load Dead / Live F-Bracket", std: "IS 800 / EN 1993 | Slotted Live Pin",
+          desc: "Heavy hot-dip galvanized steel F-bracket anchored to slab edge. Lower atrium floor carries dead load (fixed); intermediate mezzanine acts as slotted vertical-sliding wind-load anchor.",
+          kv: { "Steel Grade": "S355 / E350 HDG 12 mm plate", "Live Anchor": "\u00B118 mm vertical deflection slot", "Wind Load": "8.4 kN SLS atrium suction", "Isolation": "3 mm Neoprene pad + SS316 bolts" } },
+        { id: 8, x: 484, y: 292, name: "Cast-In Anchor Channel / Expansion Bolts", std: "EN 1992-4 | ETA Option 1",
+          desc: "Embedded HTA-CE 52/34 channel (or 2x M16 Hilti HST3-R seismic expansion anchors where retrofitted to podium mezzanine slab edge).",
+          kv: { "Embed": "HTA-CE 52/34 or 2x M16 HST3-R", "Edge Dist": "100 mm min concrete edge distance", "Slab": "250 mm Podium Mezzanine RC Slab", "Fire Protect": "Intumescent coating on bracket" } },
+        { id: 9, x: 342, y: 330, name: "3-Hr Compressed Mineral Wool Safing", std: "NBC Pt 4 Cl. 3.4.10.2(b) | IS 18190",
+          desc: "125 mm perimeter gap packed with 96 kg/m\u00B3 compressed stone wool on GI Z-clips + 3 mm elastomeric intumescent smoke seal overlapping slab and spandrel backpan.",
+          kv: { "Density": "96 kg/m\u00B3 Euroclass A1 wool", "Compression": "25% horizontal compression", "Top Seal": "3.0 mm WFT elastomeric spray", "Fire Rating": "3-Hour F-Rating (ASTM E2307)" } },
+        { id: 10, x: 256, y: 374, name: "Insulated Shadow-Box Spandrel Backpan", std: "ECBC 2017 | Glaser Vapor Rule",
+          desc: "100 mm foil-faced mineral wool inside 1.2 mm GI backpan behind ceramic-fritted spandrel glass, with exterior vapor retarder for humid coastal podiums.",
+          kv: { "Insulation": "100 mm Stone Wool (Up=0.28)", "VCL": "Exterior Al-foil vapor retarder", "Backpan": "1.2 mm GI sealed to mullion", "Venting": "Weep-vented spandrel cavity" } },
+        { id: 11, x: 392, y: 462, name: "Atrium Perimeter Sprinkler (<=600 mm)", std: "NBC 2016 Pt 4 Cl. 3.4.10.2(a)",
+          desc: "Quick-response perimeter sprinkler head positioned within 600 mm of the stick curtain wall glazing to maintain glass integrity during podium fire.",
+          kv: { "Max Offset": "\u2264600 mm from inner glass", "Spacing": "2.0 m c/c along podium glass", "System": "Wet-pipe automatic sprinkler", "Standard": "NBC 2016 / NFPA 13" } }
+      ]
+    },
+
     dsf: {
-      code: "DSF-BW-02",
-      uVal: "1.05 W/m\u00B2K (Coupled)",
-      ac: "OITC 39 / Rw 47 dB",
-      fire: "Compartmentalized Box + 3-Hr Safing",
+      code: "DSF-BW-04",
+      title: "SECTION D-D // BOX-WINDOW DOUBLE-SKIN FACADE (320 mm ACOUSTIC CAVITY)",
+      scale: "SCALE 1:5 @ A1",
+      kpi: {
+        u: "1.05 W/m\u00B2K", uSub: "Coupled Double-Skin Ucw",
+        load: "96 kg/m\u00B2", loadSub: "Outer Skin + Inner DGU",
+        ac: "47 / 39 dB", acSub: "Metro / Expressway Grade",
+        fire: "3-Hr Box Stop", fireSub: "Floor-Isolated Diaphragm",
+        drift: "\u00B116.0 mm", driftSub: "IS 1893 H/250 Capacity"
+      },
+      maxDrift: 16.0,
+      baseClearance: 30.0,
+      jointLabel: "BOX JOINT",
       parts: [
-        { id: 1, x: 145, y: 230, name: "Outer Laminated Wind/Rain Skin (12 mm HS)", code: "Box-Window DSF Outer Plane",
-          desc: "Single 12 mm heat-strengthened laminated outer glazing shields cavity blinds from Mumbai/Hyderabad 44 m/s wind gusts and monsoon dirt.",
-          kv: { "Outer Glass": "12 mm HS / Low-Iron Laminated", "Wind Load": "Full IS 875 Pt 3 external load", "Rain Screen": "Baffled horizontal intake/exhaust hoods" } },
-        { id: 2, x: 195, y: 205, name: "320 mm Ventilated Thermal Buffer Cavity", code: "Floor-by-Floor Box-Window Isolator",
-          desc: "Compartmentalized at every floor slab and every 1.5 m bay so hot air exhausts outdoors per floor—preventing 60\u00B0C multi-storey stack overheating & speech crosstalk.",
-          kv: { "Cavity Depth": "320 mm (accessible for cleaning)", "Free Vent Area": "\u226518% of facade bay at top & bottom", "Stack Temp Rise": "<6\u00B0C above ambient (vs +22\u00B0C multi-storey)" } },
-        { id: 3, x: 188, y: 130, name: "Motorized High-Reflectance Cavity Blinds", code: "Protected Micro-Perforated Aluminum Slats",
-          desc: "Automated 50 mm perforated blinds placed closer to outer skin intercept beam radiation inside the vented cavity before heat reaches inner IGU (\u03C1=0.75).",
-          kv: { "Effective SHGC": "0.11–0.16 when closed", "Reflectance": "\u03C1 \u2265 0.75 (re-radiates out)", "Wind Immunity": "Zero wind retraction (enclosed)" } },
-        { id: 4, x: 145, y: 315, name: "Baffled Lower Intake & Upper Exhaust Louvers", code: "Acoustically Lined Airflow Hoods",
-          desc: "Staggered diagonal vents draw cool ambient air at sill level and expel solar-heated cavity air at slab soffit above without exhaust re-entrainment.",
-          kv: { "Acoustic Lined": "25 mm perforated absorber inside hood", "Insect/Bird Mesh": "SS316 4x4 mm cleanable screen", "Fire Isolation": "Solid aluminum diaphragm at slab" } },
-        { id: 5, x: 265, y: 150, name: "Inner Thermal Low-E IGU + Mixed-Mode Vent", code: "8-16Ar-8.76 Ac.PVB | Bengaluru Mixed-Mode",
-          desc: "Insulated double-glazed inner wall with concealed parallel-opening operable sash (useful in Bengaluru Temperate night-flush mode, sealed during high traffic).",
-          kv: { "Inner Ug": "1.25 W/m\u00B2K", "Composite Rw": "47 dB (Metro/Expressway grade)", "Seals": "Dual compression acoustic EPDM" } },
-        { id: 6, x: 350, y: 300, name: "3-Hr Slab-Edge Safing + Double-Skin Bracket", code: "NBC Pt 4 Cl. 3.4.10.2 | Galvanized Outrigger",
-          desc: "Extended steel/aluminum box bracket transfers outer skin wind load across the 320 mm cavity back to cast-in Halfen channel; continuous rockwool safing seals slab nose.",
-          kv: { "Bracket Material": "HDG Steel / SS316 thermal-broken", "Safing": "96 kg/m\u00B3 compressed rockwool + spray", "Sprinkler": "600 mm interior window-wetting loop" } }
+        { id: 1, x: 146, y: 155, name: "Outer Laminated Wind & Rain Skin (12.76 mm)", std: "IS 875 Pt 3 | EN 13830 Outer Plane",
+          desc: "12.76 mm heat-strengthened low-iron laminated outer glazing absorbs full 44 m/s wind gusts and monsoon rain, shielding the cavity shading from wind retraction.",
+          kv: { "Makeup": "6 HS + 0.76 SGP/PVB + 6 HS Low-Iron", "Function": "Acoustic + Wind + Rain Shield", "Wind Load": "2.47 kPa SLS full external pressure", "Cleaning": "Accessible via operable inner sash" } },
+        { id: 2, x: 202, y: 200, name: "320 mm Floor-Compartmentalized Acoustic Cavity", std: "Box-Window DSF | Stack Control",
+          desc: "320 mm deep ventilated cavity compartmentalized horizontally at every floor slab and vertically every 1,400 mm bay—eliminating multi-storey overheating and acoustic crosstalk.",
+          kv: { "Cavity Depth": "320 mm clear glass-to-glass", "Temp Rise": "<6\u00B0C above ambient (vs +22\u00B0C shaft)", "Free Vent": "\u226518% bay area at intake/exhaust", "Acoustic Gain": "+5 to +7 dB over single skin" } },
+        { id: 3, x: 192, y: 118, name: "Motorized 50 mm Venetian Cavity Blind", std: "BMS Solar-Tracking | \u03C1 \u2265 0.75",
+          desc: "Automated 50 mm micro-perforated high-reflectance aluminum slats mounted inside the vented cavity intercept solar beam radiation before heat reaches the inner IGU.",
+          kv: { "Effective SHGC": "0.11 - 0.16 (blinds deployed)", "Reflectance": "\u03C1 \u2265 0.75 solar-reflective silver", "Wind Limit": "Zero wind retraction (enclosed)", "Control": "BMS sun-angle + glare sensor" } },
+        { id: 4, x: 146, y: 256, name: "Baffled Acoustic Intake Louver (Sill)", std: "ISO 10140 | 25 mm Absorber Lining",
+          desc: "Staggered lower sill hood draws ambient air into the upper floor's 320 mm cavity while attenuating street noise via 25 mm perforated mineral wool acoustic lining.",
+          kv: { "Acoustic Liner": "25 mm perforated Euroclass A1 wool", "Mesh": "SS316 4 x 4 mm bird/insect screen", "Rain Baffle": "Sloped 45\u00B0 anti-blowback blades", "Airflow": "Natural buoyancy + wind-assisted" } },
+        { id: 5, x: 146, y: 316, name: "Baffled Acoustic Exhaust Louver (Soffit)", std: "Box-Window Exhaust | Anti-Re-entrainment",
+          desc: "Upper soffit exhaust hood for the lower floor expels solar-heated cavity air outward via diagonal deflector, separated from upper intake by solid slab diaphragm.",
+          kv: { "Separation": "Solid aluminum + fire diaphragm", "Exhaust Temp": "Ambient + 4\u00B0C to 6\u00B0C", "Acoustic Liner": "25 mm perforated sound absorber", "Drainage": "Integrated sill drip flashing" } },
+        { id: 6, x: 202, y: 286, name: "Solid Floor-Level Cavity Fire Diaphragm", std: "NBC Pt 4 | Cavity Flame Stop",
+          desc: "Continuous 3 mm aluminum + 30 mm calcium silicate / rockwool horizontal cavity bulkhead at slab level prevents vertical flame spread and smoke migration between floors.",
+          kv: { "Construction": "3 mm Alu + 30 mm A1 fire board", "Fire Stop": "Prevents floor-to-floor cavity jump", "Acoustic Seal": "EPDM perimeter compression seal", "Maintenance": "Integrated drainage trough" } },
+        { id: 7, x: 274, y: 145, name: "Inner Thermally-Broken Operable DGU Sash", std: "ECBC SuperECBC | Mixed-Mode Vent",
+          desc: "8 mm Low-E + 16 mm Argon + 8.76 mm Acoustic PVB inner DGU set in 34 mm PA66-GF25 thermally broken parallel/tilt-turn sash for Bengaluru/mild-season night-flush ventilation.",
+          kv: { "Inner Ug": "1.25 W/m\u00B2K | Coupled Ucw=1.05", "Composite Rw": "47 dB (OITC 39 dB)", "Operability": "Concealed parallel-pop / cleaning tilt", "Seals": "Dual compression acoustic EPDM" } },
+        { id: 8, x: 406, y: 294, name: "Extended DSF Thermally-Broken Outrigger Bracket", std: "EN 1993 | SS316 + 15 mm FRP Pad",
+          desc: "Cantilevered HDG steel / SS316 outrigger bracket transfers outer skin dead and wind loads across the 320 mm cavity back to the cast-in Halfen channel on the PT slab.",
+          kv: { "Cantilever": "480 mm total reach from slab edge", "Thermal Pad": "15 mm Armatherm FRP isolator", "Embed": "Cast-in HTA-CE 52/34 HDG channel", "Adjustability": "\u00B125 mm 3-axis serrated leveling" } },
+        { id: 9, x: 348, y: 330, name: "3-Hr Slab-Edge Rockwool Safing + Spray", std: "NBC Pt 4 Cl. 3.4.10.2(b) | ASTM E2307",
+          desc: "125 mm perimeter gap between inner curtain wall backpan and 225 mm PT slab sealed with 96 kg/m\u00B3 compressed stone wool + 3 mm elastomeric intumescent smoke barrier.",
+          kv: { "Density": "96 kg/m\u00B3 compressed 25-33%", "Top Spray": "3.0 mm WFT elastomeric intumescent", "Z-Clips": "1.2 mm GI @ \u2264300 mm c/c", "Rating": "3-Hour F-Rating (IS 18190)" } },
+        { id: 10, x: 560, y: 318, name: "225 mm PT RC Slab Edge & Raised Floor", std: "IS 456 | NBC Pt 4 Table 22",
+          desc: "225 mm post-tensioned structural slab with 120 mm raised access floor above and acoustic ceiling plenum below.",
+          kv: { "Slab": "225 mm PT RC (3-Hr REI)", "FFL Build-up": "120 mm raised access floor", "Deflection": "\u00B18.0 mm live-load allowance", "Embed": "Cast-in HTA-CE 52/34 @ 1,400 mm" } },
+        { id: 11, x: 396, y: 462, name: "Perimeter Window Sprinkler (<=600 mm)", std: "NBC 2016 Pt 4 Cl. 3.4.10.2(a)",
+          desc: "Rapid-response perimeter sprinkler within 600 mm of inner DGU glazing protecting the inner skin against interior compartment fire.",
+          kv: { "Max Offset": "\u2264600 mm from inner glass", "Spacing": "2.0 m c/c", "Bulb": "68\u00B0C quick-response", "Code": "NBC 2016 Part 4" } }
       ]
     },
+
     rain: {
-      code: "RS-TC-03",
-      uVal: "0.199 W/m\u00B2K (SuperECBC)",
-      ac: "OITC 46 / Rw 54 dB",
-      fire: "Euroclass A1 + Open-State Cavity Barrier",
+      code: "RS-TC-05",
+      title: "SECTION E-E // VENTILATED TERRACOTTA / UHPC RAINSCREEN + 250 mm RC CORE WALL",
+      scale: "SCALE 1:5 @ A1",
+      kpi: {
+        u: "0.199 W/m\u00B2K", uSub: "SuperECBC (\u22640.22 Limit)",
+        load: "52 kg/m\u00B2", loadSub: "Terracotta + Rails + Wool",
+        ac: "54 / 46 dB", acSub: "250 mm RC Mass Backing",
+        fire: "Euroclass A1", fireSub: "BS 8414 + EI 120 Barrier",
+        drift: "\u00B110.0 mm", driftSub: "Slotted Carrier Clip Tol."
+      },
+      maxDrift: 10.0,
+      baseClearance: 12.0,
+      jointLabel: "SHADOW JOINT",
       parts: [
-        { id: 1, x: 165, y: 170, name: "30 mm Extruded Terracotta / 25 mm UHPC Panel", code: "Euroclass A1 Non-Combustible Cladding",
-          desc: "Extruded hollow-core terracotta (40 kg/m\u00B2) or thin steel-fiber UHPC (55 kg/m\u00B2) clipped to horizontal aluminum carrier rails with open 8 mm drained shadow joints.",
-          kv: { "Fire Class": "Euroclass A1 (zero flame/smoke)", "Module": "600x1500 mm (TC) / 1500x3600 mm (UHPC)", "Embodied Carbon": "18–25 kgCO2e/m\u00B2 (Terracotta/GFRC)" } },
-        { id: 2, x: 205, y: 170, name: "50 mm Drained & Ventilated Air Cavity", code: "ISO 6946 §6.9 Stack-Ventilated Rainscreen",
-          desc: "Continuous 50 mm vertical air chimney removes wind-driven rain and solar-heated air via stack effect, cutting conductive heat flux through opaque bays.",
-          kv: { "Min Cavity Width": "50 mm clear behind rail", "Ventilation": "\u2265500 mm\u00B2/m base & parapet slots", "Rain Shedding": "Open baffle joint + flashing drip" } },
-        { id: 3, x: 205, y: 292, name: "Intumescent Open-State Cavity Fire Barrier", code: "BS 8414 / NBC Pt 4 Slab-Edge Cavity Stop",
-          desc: "Perforated stainless-encased intumescent strip aligned with every floor slab: stays 25 mm open for normal drainage/airflow, swells shut in <2 min at 180\u00B0C.",
-          kv: { "Location": "Every floor slab & around window heads", "Free Air Gap": "25 mm normal drainage", "Fire Expansion": "Closes 50 mm cavity to EI 120" } },
-        { id: 4, x: 255, y: 170, name: "120 mm Stone Mineral Wool + Exterior VCL", code: "\u03BB=0.034 W/mK | Mumbai Exterior Vapor Control",
-          desc: "High-density hydrophobic rockwool mechanically pinned outside 200 mm AAC wall. Exterior vapor-control foil/breather placement prevents warm-humid inward condensation.",
-          kv: { "Thickness / \u03BB": "120 mm @ 0.034 W/mK (R=3.53)", "Fire Rating": "Euroclass A1 non-combustible", "Vapor Side": "Warm exterior VCL (Mumbai)" } },
-        { id: 5, x: 295, y: 225, name: "FRP Thermally Broken Helping-Hand Bracket", code: "8 mm Armatherm Pad | \u0394Uf = +0.008 W/m\u00B2K",
-          desc: "Aluminum L-bracket isolated from concrete/AAC structure via 8 mm FRP thermal pad—cutting point thermal bridge by 82% so wall hits 0.199 W/m\u00B2K (SuperECBC).",
-          kv: { "Unbroken Alu \u0394U": "+0.045 W/m\u00B2K (FAILS 0.22)", "FRP Broken \u0394U": "+0.008 W/m\u00B2K (PASSES 0.22)", "Slotted Fixing": "Vertical slip slot for thermal expansion" } },
-        { id: 6, x: 345, y: 170, name: "200 mm AAC Blockwork / RC Spandrel Backing", code: "\u03BB=0.14 W/mK | High Mass Acoustic Backing",
-          desc: "200 mm AAC infill (or cast RC shear wall) sealed to slabs with compressible acoustic deflection head joint, achieving composite wall Rw = 54 dB.",
-          kv: { "U_effective": "0.199 W/m\u00B2K (SuperECBC \u22640.22)", "Rw Acoustic": "54 dB", "Interior Finish": "Vapor-open acrylic emulsion (no vinyl)" } }
+        { id: 1, x: 162, y: 155, name: "30 mm Extruded Terracotta / UHPC Cladding", std: "Euroclass A1 | EN 13501-1",
+          desc: "30 mm extruded hollow-core terracotta (40 kg/m\u00B2) or 25 mm steel-fiber UHPC (55 kg/m\u00B2) panels hung on concealed aluminum agraffe clips with 8 mm open drained shadow joints.",
+          kv: { "Thickness": "30 mm hollow-core terracotta / UHPC", "Fire Class": "Euroclass A1 (zero flame/smoke)", "Joints": "8 mm open horizontal/vertical drained", "Embodied C": "18-25 kgCO2e/m\u00B2" } },
+        { id: 2, x: 205, y: 155, name: "40 mm Drained & Ventilated Air Cavity", std: "ISO 6946 \u00A76.9 | Stack Rainscreen",
+          desc: "Continuous 40 mm clear vertical air chimney behind cladding rails sheds wind-driven monsoon rain and exhausts solar-heated air via stack buoyancy.",
+          kv: { "Cavity Depth": "40 mm clear drained/ventilated", "Vent Slots": "\u2265500 mm\u00B2/m base & parapet", "Carrier Rail": "6063-T6 vertical T-rail @ 600 mm c/c", "Rain Shed": "Pressure-equalized open baffle" } },
+        { id: 3, x: 205, y: 292, name: "Intumescent Open-State Cavity Fire Barrier", std: "BS 8414 / ASFP TGD 19 | EI 120",
+          desc: "Stainless-encased rockwool + intumescent graphite strip aligned at every floor slab: leaves 25 mm open for normal ventilation/drainage and swells completely shut in <2 min at 180\u00B0C.",
+          kv: { "Normal Gap": "25 mm continuous drainage/vent", "Activation": "180\u00B0C intumescent swell (<2 min)", "Fire Rating": "EI 120 (120 min integrity/insulation)", "Placement": "Every floor slab + window heads" } },
+        { id: 4, x: 266, y: 155, name: "120 mm Hydrophobic Stone Mineral Wool", std: "ECBC SuperECBC | \u03BB=0.034 W/mK",
+          desc: "120 mm high-density water-repellent Euroclass A1 stone wool batts mechanically pinned with SS316 insulation anchors against the 250 mm RC core wall.",
+          kv: { "Thickness / \u03BB": "120 mm @ 0.034 W/mK (R=3.53)", "Density": "70 kg/m\u00B3 hydrophobic rockwool", "Fire Class": "Euroclass A1 non-combustible", "Wall U_eff": "0.199 W/m\u00B2K (PASS \u22640.22)" } },
+        { id: 5, x: 234, y: 215, name: "Exterior Al-Foil Vapor Control Layer (VCL)", std: "Glaser Method | Mumbai Warm-Humid",
+          desc: "Continuous reinforced aluminum-foil vapor retarder placed on the WARM EXTERIOR face of the stone wool to block Mumbai/Chennai +2,543 Pa inward monsoon vapor drive before it reaches the cold AC concrete wall.",
+          kv: { "Position": "EXTERIOR face (Warm-Humid rule)", "Vapor Drive": "+2,543 Pa inward (Mumbai monsoon)", "Permeance": "sd > 1,500 m (Class I vapor retarder)", "Taping": "75 mm foil-taped lapped seams" } },
+        { id: 6, x: 306, y: 222, name: "8 mm FRP Thermal-Break Helping-Hand Bracket", std: "ISO 10211 | Armatherm FRP Pad",
+          desc: "Aluminum L-bracket isolated from the 250 mm RC wall by an 8 mm structural FRP thermal-break pad—slashing point thermal bridging by 82% (\u0394Uf = +0.008 vs +0.045 W/m\u00B2K unbroken).",
+          kv: { "Thermal Pad": "8 mm FRP (\u03BB=0.30 W/mK)", "FRP \u0394U_f": "+0.008 W/m\u00B2K (PASSES 0.22)", "Unbroken \u0394U": "+0.045 W/m\u00B2K (FAILS 0.22)", "Fixing": "Fixed dead point + slotted slip points" } },
+        { id: 7, x: 372, y: 155, name: "250 mm RC Backup / Core Shear Wall", std: "IS 456 / IS 13920 | 3-Hr REI",
+          desc: "250 mm cast-in-place reinforced concrete perimeter core/shear wall delivering structural lateral stiffness, 3-hour fire resistance, and Rw=54 dB mass-law acoustic isolation.",
+          kv: { "Thickness": "250 mm M45 Reinforced Concrete", "Acoustic Mass": "Rw = 54 dB | OITC = 46 dB", "Fire Rating": "3-Hour REI structural barrier", "Interior Finish": "Vapor-open acrylic paint (no vinyl)" } },
+        { id: 8, x: 540, y: 318, name: "225 mm PT RC Floor Slab Connection", std: "IS 456 | Monolithic Slab-Wall Joint",
+          desc: "Monolithic structural connection between 225 mm PT slab and 250 mm RC wall (or 20 mm compressible acoustic deflection head joint where infill blockwork is used).",
+          kv: { "Slab Depth": "225 mm PT RC Flat Slab", "Thermal Bridge": "Eliminated by continuous 120 mm EWI", "FFL Build-up": "120 mm raised access floor", "Fire Continuity": "Unbroken 3-Hr monolithic boundary" } },
+        { id: 9, x: 186, y: 392, name: "Vertical Aluminum T-Rail & Agraffe Clip", std: "6063-T6 | EN 1999-1-1",
+          desc: "Extruded aluminum vertical T-profile bolted to helping-hand brackets with slotted expansion holes, carrying horizontal terracotta/UHPC clips with EPDM anti-rattle buffers.",
+          kv: { "Rail Alloy": "6063-T6 anodized vertical T-rail", "Clip System": "Concealed undercut / agraffe clip", "Expansion": "10 mm rail splice every 3,000 mm", "Wind Rating": "2.47 kPa SLS @ 140 m height" } },
+        { id: 10, x: 372, y: 376, name: "Acoustic Deflection Head Joint (Infill Option)", std: "ASTM E90 | \u00B115 mm Slab Deflection",
+          desc: "Where non-loadbearing 200 mm AAC infill replaces RC core wall, a 25 mm mineral-wool + acoustic sealant head joint isolates slab deflection and prevents flanking noise.",
+          kv: { "Joint Width": "25 mm compressible head joint", "Fill": "Compressed rockwool + acoustic mastic", "Movement": "\u00B115 mm slab live-load deflection", "Fire Rating": "3-Hr head-of-wall UL HW-D" } }
+      ]
+    },
+
+    mullion: {
+      code: "MUL-PLN-06",
+      title: "PLAN DETAIL F-F // HORIZONTAL SECTIONAL MULLION CUT (TRUE 1:2 ARCHITECTURAL DETAIL)",
+      scale: "SCALE 1:2 @ A1",
+      kpi: {
+        u: "1.24 W/m\u00B2K", uSub: "Split Mullion (Uf=2.10)",
+        load: "1,240 cm\u2074", loadSub: "I_xx w/ Steel Stiffener",
+        ac: "42 / 35 dB", acSub: "3-Line EPDM + Ac. PVB",
+        fire: "A1 / Class B", fireSub: "Non-Combustible Alu/Glass",
+        drift: "\u00B118.0 mm", driftSub: "Split Mullion In-Plane"
+      },
+      maxDrift: 18.0,
+      baseClearance: 16.0,
+      jointLabel: "SPLIT JOINT",
+      parts: [
+        { id: 1, x: 428, y: 315, name: "Female Split Unitized Mullion (Left Panel)", std: "6063-T6 Multi-Chamber Extrusion",
+          desc: "Factory-assembled left-hand unitized half-mullion featuring integral female interlocking receiver channel, twin screw-flute ports, and multi-chamber torsional rigidity.",
+          kv: { "Alloy": "6063-T6 Extruded Aluminum", "Wall Thick": "3.0 mm structural web / 2.5 mm flange", "Sightline": "65 mm combined split sightline", "Inertia I_xx": "485 cm\u2074 (half) / 970 cm\u2074 paired" } },
+        { id: 2, x: 534, y: 315, name: "Male Split Unitized Mullion (Right Panel)", std: "6063-T6 Interlocking Tongue",
+          desc: "Factory-assembled right-hand unitized half-mullion with male tongue engaging the female chamber, allowing thermal expansion and inter-panel seismic racking without seal rupture.",
+          kv: { "Engagement": "16 mm nominal interlocking overlap", "Thermal Travel": "\u00B14.2 mm per 1,400 mm module", "Seismic Slide": "\u00B118.0 mm in-plane racking", "Finish": "PVDF 3-coat (AAMA 2605)" } },
+        { id: 3, x: 480, y: 192, name: "Line 1 — Outer EPDM Weather Wiper Gasket", std: "BS EN 12365 | 65 Shore A EPDM",
+          desc: "Primary exterior rainscreen wiper fin sheds bulk monsoon water and breaks wind kinetic energy while maintaining a pressure-equalized entrance slit.",
+          kv: { "Material": "Peroxide-cured EPDM (65 Shore A)", "UV / Ozone": "30-year ASTM C864 rating", "Function": "Bulk rain deflection & wind baffle", "Replacement": "Pull-in dovetail extrusion groove" } },
+        { id: 4, x: 480, y: 280, name: "Line 2 — Pressure-Equalized (PER) Chamber Gasket", std: "CWCT Sec. 6 | Rainscreen Baffle",
+          desc: "Intermediate EPDM baffle creates a drained pressure-equalization chamber so exterior wind gusts equalize instantly, eliminating differential pressure that drives water inward.",
+          kv: { "Chamber": "Drained PER air-pressure buffer", "Water Test": "Zero infiltration @ 750 Pa (501.1)", "Drainage": "Continuous vertical to stack gutter", "Material": "70 Shore A EPDM dual-fin" } },
+        { id: 5, x: 480, y: 392, name: "Line 3 — Interior Airtight Compression Bulb", std: "EN 12152 Class AE | \u22641.5 m\u00B3/h\u00B7m\u00B2",
+          desc: "Continuous hollow EPDM compression bulb gasket on the warm conditioned side forms the primary airtightness and acoustic seal between adjacent unitized panels.",
+          kv: { "Air Leakage": "\u22641.5 m\u00B3/h\u00B7m\u00B2 @ 600 Pa", "Acoustic Role": "Blocks flank transmission (Rw 42)", "Compression": "30% design bulb compression", "Corner Join": "Vulcanized molded corner frames" } },
+        { id: 6, x: 428, y: 248, name: "34 mm PA66-GF25 Polyamide Thermal Break", std: "ISO 10077-2 | ECBC SuperECBC",
+          desc: "Twin 34 mm glass-fiber reinforced polyamide 6.6 thermal break bars mechanically rolled/crimped between exterior and interior aluminum extrusions.",
+          kv: { "Material": "PA66 + 25% Glass Fiber (\u03BB=0.30)", "Depth": "34 mm continuous twin-strut", "Frame Uf": "2.10 W/m\u00B2K (ISO 10077-2)", "Condensation": "f_Rsi \u2265 0.72 (24\u00B0C / 50% RH)" } },
+        { id: 7, x: 534, y: 378, name: "Optional Internal Steel Stiffener Insert", std: "IS 4923 YSt 310 | I_xx > 1,100 cm\u2074",
+          desc: "Optional hot-dip galvanized structural steel flat/box insert (20 x 110 mm paired or 50 x 110 x 6 mm RHS) slipped inside mullion chamber for 140 m crown wind pressures.",
+          kv: { "Composite I_xx": ">1,240 cm\u2074 (with steel insert)", "Alu-Only I_xx": "970 cm\u2074 (typical mid-rise floors)", "Wind Deflect": "L/175 @ 2.47 kPa SLS (140 m)", "Isolation": "EPDM anti-rattle isolation pads" } },
+        { id: 8, x: 372, y: 185, name: "15 x 6 mm SSG Structural Silicone Bite", std: "ASTM C1401 | Dow 983 Two-Part",
+          desc: "Factory-applied two-part neutral-cure structural silicone bead bonding the acoustic IGU to the anodized carrier frame, transferring full 2.47 kPa wind suction without exterior caps.",
+          kv: { "Bite x Glue": "15 mm bite x 6 mm glueline thickness", "Sealant": "Dow 983 / SikaSil SG-500 (2-part)", "Design Stress": "\u22640.14 MPa SLS (ASTM C1401)", "Spacer Tape": "Norton Thermalbond structural tape" } },
+        { id: 9, x: 480, y: 144, name: "Exterior Weatherseal Silicone + PE Backer Rod", std: "ASTM C920 Class 50 | Neutral Cure",
+          desc: "14 mm flush exterior neutral-cure weatherseal joint over closed-cell polyethylene backer rod (prevents 3-sided adhesion) maintaining crisp flush-glazed architectural shadow lines.",
+          kv: { "Joint Width": "14 mm nominal flush SSG joint", "Backer Rod": "18 mm closed-cell PE foam rod", "Movement": "\u00B150% ASTM C920 Class 50", "Stain Test": "Non-staining ASTM C1248" } },
+        { id: 10, x: 245, y: 150, name: "Double-Silver Acoustic Low-E DGU", std: "ECBC 2017 | IS 16231 | ASTM E1332",
+          desc: "10 mm HS Double-Silver Low-E (#2) outer pane + 16 mm 90% Argon cavity + 10.76 mm Acoustic PVB Laminated inner pane (36.76 mm total IGU thickness).",
+          kv: { "Total Thick": "36.76 mm (10 + 16Ar + 10.76 PVB)", "Thermal Ug": "1.40 W/m\u00B2K | SHGC 0.27 | VLT 56%", "Acoustics": "Rw = 42 dB | OITC = 35 dB", "Safety": "HS outer + Laminated inner" } },
+        { id: 11, x: 325, y: 150, name: "Swisspacer Warm-Edge Spacer (\u03C8=0.032)", std: "EN ISO 10077-2 | Primary PIB + Secondary",
+          desc: "Composite fiberglass-reinforced warm-edge spacer bar with stainless foil vapor barrier, dual-sealed with polyisobutylene (PIB) primary and structural silicone secondary seal.",
+          kv: { "Linear Psi": "\u03C8 = 0.032 W/mK (vs 0.080 Alu)", "Desiccant": "3A molecular sieve filled", "Dual Seal": "PIB primary + UV-stable silicone", "Edge Temp": "+4.2\u00B0C warmer glass edge" } }
       ]
     }
   };
 
-  let curSys = "ucw";
-  let curMode = "inspect";
-  let selectedId = 1;
-  let animPhase = 0;
-
-  const svgRoot = document.getElementById("secSvg");
-  const svg = document.getElementById("secStage");
-  const svgEl = (tag, attrs, text) => {
-    const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
-    for (const [k, v] of Object.entries(attrs || {})) el.setAttribute(k, v);
-    if (text !== undefined) el.textContent = text;
-    return el;
+  /* =====================================================================
+     APPLICATION STATE
+     ===================================================================== */
+  const state = {
+    sys: "ucw",
+    mode: "cad",
+    selectedPin: 1,
+    driftMm: 0.0,
+    playing: false,
+    playPhase: 0,
+    scwVariant: "cap",       // "cap" | "ssg"
+    mullionVariant: "split", // "split" | "stick"
+    steelStiffener: true
   };
 
-  // Tabs & Mode buttons
-  document.querySelectorAll("#systemTabs .tab-btn").forEach(btn => {
-    btn.onclick = () => {
-      curSys = btn.dataset.sys;
-      selectedId = 1;
-      document.querySelectorAll("#systemTabs .tab-btn").forEach(b => b.classList.remove("active"));
+  const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* DOM References */
+  const cadStage = document.getElementById("cadStage");
+  const driftSlider = document.getElementById("driftSlider");
+  const driftReadout = document.getElementById("driftReadout");
+  const jointStatus = document.getElementById("jointStatus");
+  const playBtn = document.getElementById("playBtn");
+  const playLabel = document.getElementById("playLabel");
+  const playIcon = document.getElementById("playIcon");
+  const suboptBar = document.getElementById("suboptBar");
+
+  /* Theme Toggle */
+  const themeToggle = document.getElementById("themeToggle");
+  const themeLabel = document.getElementById("themeLabel");
+  themeToggle.addEventListener("click", () => {
+    const cur = document.documentElement.getAttribute("data-theme") || "dark";
+    const next = cur === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    themeLabel.textContent = next === "dark" ? "Light Mode" : "Dark Mode";
+    render();
+  });
+
+  /* Assembly Tabs */
+  document.querySelectorAll("#assemblyTabs .asm-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.sys = btn.dataset.sys;
+      state.selectedPin = 1;
+      document.querySelectorAll("#assemblyTabs .asm-btn").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
+      updateSubOptions();
       updateInspector();
-      renderScene();
-    };
+      updateKPIs();
+      render();
+    });
   });
-  document.querySelectorAll(".mode-btn").forEach(btn => {
-    btn.onclick = () => {
-      curMode = btn.dataset.mode;
-      document.querySelectorAll(".mode-btn").forEach(b => b.classList.remove("active"));
+
+  /* Physics Mode Tabs */
+  document.querySelectorAll("#modeBar .mode-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.mode = btn.dataset.mode;
+      document.querySelectorAll("#modeBar .mode-btn").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
-      renderScene();
-    };
+      render();
+    });
   });
-  document.getElementById("ampSlider").oninput = () => { if (curMode === "inspect") renderScene(); };
+
+  /* Drift Slider & Play/Pause */
+  driftSlider.addEventListener("input", () => {
+    state.driftMm = parseFloat(driftSlider.value);
+    if (state.playing) setPlaying(false);
+    updateDriftTelemetry();
+    render();
+  });
+
+  document.getElementById("zeroBtn").addEventListener("click", () => {
+    state.driftMm = 0;
+    driftSlider.value = "0";
+    if (state.playing) setPlaying(false);
+    updateDriftTelemetry();
+    render();
+  });
+
+  function setPlaying(val) {
+    state.playing = val;
+    playBtn.classList.toggle("playing", val);
+    playLabel.textContent = val ? "Pause Cycle" : "Play Cycle";
+    playIcon.innerHTML = val
+      ? '<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>'
+      : '<polygon points="6 4 20 12 6 20 6 4"/>';
+  }
+
+  playBtn.addEventListener("click", () => {
+    setPlaying(!state.playing);
+  });
+
+  /* Context-Sensitive Sub-Options */
+  function updateSubOptions() {
+    suboptBar.innerHTML = "";
+    if (state.sys === "scw") {
+      suboptBar.classList.add("visible");
+      suboptBar.innerHTML = `
+        <span class="subopt-label">Stick Glazing Retention:</span>
+        <div class="seg-group">
+          <button type="button" class="seg-btn ${state.scwVariant === "cap" ? "active" : ""}" data-scw="cap">Exterior Pressure Plate + Snap Cap</button>
+          <button type="button" class="seg-btn ${state.scwVariant === "ssg" ? "active" : ""}" data-scw="ssg">4-Sided Structural Silicone (SSG)</button>
+        </div>
+      `;
+      suboptBar.querySelectorAll("[data-scw]").forEach(b => {
+        b.addEventListener("click", () => {
+          state.scwVariant = b.dataset.scw;
+          updateSubOptions();
+          updateKPIs();
+          render();
+        });
+      });
+    } else if (state.sys === "mullion") {
+      suboptBar.classList.add("visible");
+      suboptBar.innerHTML = `
+        <span class="subopt-label">Mullion Topology:</span>
+        <div class="seg-group">
+          <button type="button" class="seg-btn ${state.mullionVariant === "split" ? "active" : ""}" data-mul="split">Unitized Split Mullion (Male/Female)</button>
+          <button type="button" class="seg-btn ${state.mullionVariant === "stick" ? "active" : ""}" data-mul="stick">Stick-Built Single Mullion</button>
+        </div>
+        <label class="check-pill">
+          <input type="checkbox" id="stiffenerChk" ${state.steelStiffener ? "checked" : ""} />
+          <span>Internal Steel Stiffener (I_xx &gt; 1,100 cm\u2074)</span>
+        </label>
+      `;
+      suboptBar.querySelectorAll("[data-mul]").forEach(b => {
+        b.addEventListener("click", () => {
+          state.mullionVariant = b.dataset.mul;
+          updateSubOptions();
+          updateKPIs();
+          updateDriftTelemetry();
+          render();
+        });
+      });
+      const chk = document.getElementById("stiffenerChk");
+      if (chk) {
+        chk.addEventListener("change", () => {
+          state.steelStiffener = chk.checked;
+          updateKPIs();
+          render();
+        });
+      }
+    } else {
+      suboptBar.classList.remove("visible");
+    }
+  }
+
+  function getActiveMaxDrift() {
+    if (state.sys === "mullion") {
+      return state.mullionVariant === "split" ? 18.0 : 10.0;
+    }
+    return ASSEMBLIES[state.sys].maxDrift;
+  }
+
+  function updateKPIs() {
+    const asm = ASSEMBLIES[state.sys];
+    const k = Object.assign({}, asm.kpi);
+    if (state.sys === "scw") {
+      k.u = state.scwVariant === "ssg" ? "1.36 W/m\u00B2K" : "1.48 W/m\u00B2K";
+      k.uSub = state.scwVariant === "ssg" ? "4-Sided SSG (No Cap Bridge)" : "Captured Pressure Plate";
+    }
+    if (state.sys === "mullion") {
+      k.u = state.mullionVariant === "split" ? "1.24 W/m\u00B2K" : "1.42 W/m\u00B2K";
+      k.uSub = state.mullionVariant === "split" ? "Split 34 mm PA66-GF25" : "Stick Single Mullion";
+      k.load = state.steelStiffener ? "1,240 cm\u2074" : "970 cm\u2074";
+      k.loadSub = state.steelStiffener ? "I_xx w/ Steel Insert" : "I_xx 6063-T6 Alu Only";
+      k.drift = state.mullionVariant === "split" ? "\u00B118.0 mm" : "\u00B110.0 mm";
+      k.driftSub = state.mullionVariant === "split" ? "Interlocking Split Slide" : "Fixed Glazing Pocket";
+    }
+    document.getElementById("kpiU").textContent = k.u;
+    document.getElementById("kpiUSub").textContent = k.uSub;
+    document.getElementById("kpiLoad").textContent = k.load;
+    document.getElementById("kpiLoadSub").textContent = k.loadSub;
+    document.getElementById("kpiAc").textContent = k.ac;
+    document.getElementById("kpiAcSub").textContent = k.acSub;
+    document.getElementById("kpiFire").textContent = k.fire;
+    document.getElementById("kpiFireSub").textContent = k.fireSub;
+    document.getElementById("kpiDrift").textContent = k.drift;
+    document.getElementById("kpiDriftSub").textContent = k.driftSub;
+    document.getElementById("sysCodeBadge").textContent = asm.code;
+  }
+
+  function updateDriftTelemetry() {
+    const d = state.driftMm;
+    const absD = Math.abs(d);
+    const maxD = getActiveMaxDrift();
+    const asm = ASSEMBLIES[state.sys];
+    const sign = d > 0 ? "+" : "";
+    driftReadout.textContent = `${sign}${d.toFixed(1)} mm`;
+
+    const remClr = Math.max(0, asm.baseClearance - absD);
+    let cls = "pass";
+    let tag = "PASS";
+    if (absD > maxD) {
+      cls = "fail";
+      tag = "FAIL (EXCEEDS LIMIT)";
+    } else if (absD > maxD * 0.8) {
+      cls = "warn";
+      tag = "NEAR LIMIT";
+    }
+    jointStatus.className = `status-pill ${cls}`;
+    jointStatus.textContent = `${tag} // ${asm.jointLabel} ${remClr.toFixed(1)} mm`;
+  }
 
   function updateInspector() {
-    const sys = SYSTEMS[curSys];
-    document.getElementById("sysBadge").textContent = sys.code;
-    document.getElementById("telU").textContent = sys.uVal;
-    document.getElementById("telAc").textContent = sys.ac;
-    document.getElementById("telFire").textContent = sys.fire;
-
+    const asm = ASSEMBLIES[state.sys];
     const list = document.getElementById("partList");
+    document.getElementById("partCount").textContent = String(asm.parts.length);
     list.innerHTML = "";
-    sys.parts.forEach(p => {
-      const item = document.createElement("button");
-      item.className = "part-item" + (p.id === selectedId ? " active" : "");
-      item.innerHTML = `<span class="part-num">${p.id}</span><span>${p.name}</span>`;
-      item.onclick = () => { selectedId = p.id; updateInspector(); renderScene(); };
-      list.appendChild(item);
+    asm.parts.forEach(p => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "part-item" + (p.id === state.selectedPin ? " active" : "");
+      btn.innerHTML = `<span class="part-num">${String(p.id).padStart(2, "0")}</span><span>${p.name}</span>`;
+      btn.addEventListener("click", () => {
+        state.selectedPin = p.id;
+        updateInspector();
+        render();
+      });
+      list.appendChild(btn);
     });
 
-    const p = sys.parts.find(x => x.id === selectedId) || sys.parts[0];
-    document.getElementById("specTitle").textContent = `${p.id}. ${p.name}`;
-    document.getElementById("specCode").textContent = p.code;
+    const p = asm.parts.find(x => x.id === state.selectedPin) || asm.parts[0];
+    document.getElementById("specPinBadge").textContent = `PIN ${String(p.id).padStart(2, "0")}`;
+    document.getElementById("specStd").textContent = p.std;
+    document.getElementById("specTitle").textContent = p.name;
     document.getElementById("specDesc").textContent = p.desc;
-    const kv = document.getElementById("specKv");
-    kv.innerHTML = "";
-    Object.entries(p.kv).forEach(([k, v]) => {
-      kv.innerHTML += `<div class="k">${k}</div><div class="v">${v}</div>`;
-    });
+
+    const grid = document.getElementById("specGrid");
+    grid.innerHTML = "";
+    for (const [k, v] of Object.entries(p.kv)) {
+      const dk = document.createElement("div");
+      dk.className = "k";
+      dk.textContent = k;
+      const dv = document.createElement("div");
+      dv.className = "v";
+      dv.textContent = v;
+      grid.appendChild(dk);
+      grid.appendChild(dv);
+    }
   }
 
-  function renderScene() {
-    svg.innerHTML = "";
-    const amp = +document.getElementById("ampSlider").value;
-
-    // Movement offsets driven by mode
-    let driftX = 0, thermY = 0, fireLvl = 0, rainFlow = 0;
-    if (curMode === "seismic") {
-      driftX = Math.sin(animPhase * 2.4) * 18 * amp;
-      document.getElementById("telState").textContent = `Drift \u0394 = ${(driftX * 0.9).toFixed(1)} mm (Limit 16.0 mm @ 4.0m)`;
-    } else if (curMode === "thermal") {
-      thermY = Math.sin(animPhase * 1.5) * 6 * amp;
-      document.getElementById("telState").textContent = `Stack Travel: ${(15 + thermY).toFixed(1)} mm / 30 mm`;
-    } else if (curMode === "fire") {
-      fireLvl = (0.65 + 0.35 * Math.sin(animPhase * 4.0)) * amp;
-      document.getElementById("telState").textContent = "Fire Mode: Safing + 600mm Sprinkler";
-    } else if (curMode === "rain") {
-      rainFlow = (animPhase * 40) % 100;
-      document.getElementById("telState").textContent = "PER +2,543 Pa Inward Vapor Drive";
+  /* =====================================================================
+     CAD DRAWING PRIMITIVES & SHEET FRAME
+     ===================================================================== */
+  function drawSheetFrame(asm, isPlan) {
+    // Background zones
+    if (isPlan) {
+      cadStage.appendChild(el("rect", { x: 0, y: 0, width: 960, height: 185, fill: "var(--cad-ext)" }));
+      cadStage.appendChild(el("rect", { x: 0, y: 185, width: 960, height: 439, fill: "var(--cad-int)" }));
     } else {
-      document.getElementById("telState").textContent = "Static Equilibrium (Inspect)";
+      cadStage.appendChild(el("rect", { x: 0, y: 0, width: 252, height: 624, fill: "var(--cad-ext)" }));
+      cadStage.appendChild(el("rect", { x: 252, y: 0, width: 708, height: 624, fill: "var(--cad-int)" }));
     }
 
-    // Background split: Exterior (x: 0..255) vs Interior (x: 255..920)
-    svg.appendChild(svgEl("rect", { x: 0, y: 0, width: 255, height: 640, fill: curMode === "rain" ? "#e2ecf8" : "#eff6ff" }));
-    svg.appendChild(svgEl("rect", { x: 255, y: 0, width: 665, height: 640, fill: "#fafafa" }));
-
-    // Grid & Zone Headers
-    svg.appendChild(svgEl("text", { x: 22, y: 26, "font-size": 12, "font-weight": 700, fill: "#1d4ed8", "font-family": "monospace" }, "EXTERIOR (AMBIENT / WIND / RAIN)"));
-    svg.appendChild(svgEl("text", { x: 470, y: 26, "font-size": 12, "font-weight": 700, fill: "#334155", "font-family": "monospace" }, "INTERIOR OFFICE FLOOR N (UPPER) & N-1 (LOWER)"));
-
-    // Structural Floor Slab & Ceiling Void (Lower part of Upper Floor N, Top of Lower Floor N-1)
-    // Upper Floor FFL = y:260; RC Slab = y:275..360 (shifted horizontally by driftX during seismic!)
-    const slabG = svgEl("g", { transform: `translate(${driftX.toFixed(1)}, 0)` });
-    // Raised floor + Screed
-    slabG.appendChild(svgEl("rect", { x: 390, y: 258, width: 520, height: 18, fill: "#cbd5e1", stroke: "#64748b" }));
-    slabG.appendChild(svgEl("text", { x: 540, y: 271, "font-size": 10, fill: "#1e293b", "font-family": "monospace" }, "120mm Raised Access Floor (FFL)"));
-    // RC Edge Slab / Upturned Beam
-    slabG.appendChild(svgEl("rect", { x: 390, y: 276, width: 520, height: 86, fill: "#94a3b8", stroke: "#334155", "stroke-width": 1.5 }));
-    // Rebar hatch dots
-    for (let rx = 415; rx < 900; rx += 55) {
-      slabG.appendChild(svgEl("circle", { cx: rx, cy: 290, r: 3.5, fill: "#334155" }));
-      slabG.appendChild(svgEl("circle", { cx: rx, cy: 348, r: 3.5, fill: "#334155" }));
+    // Subtle CAD drafting grid (40px pitch)
+    const gridG = el("g", { opacity: 0.55 });
+    for (let gx = 40; gx < 960; gx += 40) {
+      gridG.appendChild(el("line", { x1: gx, y1: 30, x2: gx, y2: 624, stroke: "var(--cad-grid)", "stroke-width": 0.6 }));
     }
-    slabG.appendChild(svgEl("text", { x: 550, y: 324, "font-size": 12, "font-weight": 700, fill: "#0f172a", "font-family": "monospace" }, "225mm PT RC STRUCTURAL SLAB EDGE (3-HR REI)"));
-    // Cast-in Halfen Channel
-    slabG.appendChild(svgEl("rect", { x: 422, y: 276, width: 22, height: 32, fill: "#1e293b", stroke: "#000" }));
-    // Suspended Ceiling below slab
-    slabG.appendChild(svgEl("line", { x1: 375, y1: 430, x2: 910, y2: 430, stroke: "#475569", "stroke-width": 2, "stroke-dasharray": "6,3" }));
-    slabG.appendChild(svgEl("text", { x: 550, y: 422, "font-size": 10.5, fill: "#475569", "font-family": "monospace" }, "Suspended Acoustic Ceiling (NRC 0.85) | MEP Void"));
-    // Light Shelf in Upper Room
-    if (curSys === "ucw") {
-      slabG.appendChild(svgEl("rect", { x: 270, y: 145, width: 130, height: 8, fill: "#e2e8f0", stroke: "#334155" }));
-      slabG.appendChild(svgEl("text", { x: 335, y: 140, "font-size": 10, fill: "#1d4ed8", "font-weight": 700 }, "Light Shelf (2.2m AFL)"));
+    for (let gy = 40; gy < 624; gy += 40) {
+      gridG.appendChild(el("line", { x1: 0, y1: gy, x2: 960, y2: gy, stroke: "var(--cad-grid)", "stroke-width": 0.6 }));
     }
-    svg.appendChild(slabG);
+    cadStage.appendChild(gridG);
 
-    // Draw System-Specific Envelope Assembly
-    if (curSys === "ucw") drawUCW(driftX, thermY, fireLvl, rainFlow);
-    else if (curSys === "dsf") drawDSF(driftX, thermY, fireLvl, rainFlow);
-    else drawRainscreen(driftX, thermY, fireLvl, rainFlow);
+    // Top orientation banner
+    cadStage.appendChild(el("rect", { x: 0, y: 0, width: 960, height: 28, fill: "var(--surface-2)", stroke: "var(--border)", "stroke-width": 1 }));
+    if (isPlan) {
+      cadStage.appendChild(el("text", { x: 16, y: 18, "font-family": "Fira Code, monospace", "font-size": 10, "font-weight": 700, fill: "var(--accent)" }, "EXTERIOR FACE (TOP) // WIND 2.47 kPa SLS / MONSOON PER"));
+      cadStage.appendChild(el("text", { x: 944, y: 18, "text-anchor": "end", "font-family": "Fira Code, monospace", "font-size": 10, "font-weight": 600, fill: "var(--cad-dim-text)" }, "INTERIOR CONDITIONED ZONE (BOTTOM) // 24\u00B0C / 50% RH"));
+    } else {
+      cadStage.appendChild(el("text", { x: 16, y: 18, "font-family": "Fira Code, monospace", "font-size": 10, "font-weight": 700, fill: "var(--accent)" }, "EXTERIOR // AMBIENT / WIND / MONSOON"));
+      cadStage.appendChild(el("text", { x: 274, y: 18, "font-family": "Fira Code, monospace", "font-size": 10, "font-weight": 600, fill: "var(--cad-dim-text)" }, "INTERIOR // FLOOR N (UPPER) & FLOOR N-1 (LOWER)"));
+      cadStage.appendChild(el("text", { x: 944, y: 18, "text-anchor": "end", "font-family": "Fira Code, monospace", "font-size": 10, "font-weight": 600, fill: "var(--cad-dim-text)" }, "ALL DIMENSIONS IN mm"));
+    }
 
-    // Draw Fire / Sprinkler / Vapor / Seismic Overlays
-    drawPhysicsOverlays(driftX, thermY, fireLvl, rainFlow);
-
-    // Draw Interactive Hotspots
-    const sys = SYSTEMS[curSys];
-    sys.parts.forEach(p => {
-      const g = svgEl("g", { class: "hotspot" + (p.id === selectedId ? " selected" : "") });
-      g.appendChild(svgEl("circle", { cx: p.x, cy: p.y, r: 12, fill: "#111827", stroke: "#ffffff", "stroke-width": 2 }));
-      g.appendChild(svgEl("text", { x: p.x, y: p.y + 4, "text-anchor": "middle", "font-size": 11, "font-weight": 700, fill: "#ffffff", "font-family": "monospace" }, String(p.id)));
-      g.onclick = () => { selectedId = p.id; updateInspector(); renderScene(); };
-      svg.appendChild(g);
-    });
+    // Bottom CAD Title Block
+    cadStage.appendChild(el("rect", { x: 0, y: 624, width: 960, height: 36, fill: "var(--surface-2)", stroke: "var(--border-strong)", "stroke-width": 1 }));
+    cadStage.appendChild(el("text", { x: 16, y: 646, "font-family": "Fira Code, monospace", "font-size": 10.5, "font-weight": 700, fill: "var(--text)" }, asm.title));
+    cadStage.appendChild(el("line", { x1: 710, y1: 624, x2: 710, y2: 660, stroke: "var(--border-strong)", "stroke-width": 1 }));
+    cadStage.appendChild(el("text", { x: 722, y: 646, "font-family": "Fira Code, monospace", "font-size": 10, "font-weight": 600, fill: "var(--cad-dim-text)" }, asm.scale));
+    cadStage.appendChild(el("line", { x1: 838, y1: 624, x2: 838, y2: 660, stroke: "var(--border-strong)", "stroke-width": 1 }));
+    cadStage.appendChild(el("text", { x: 850, y: 646, "font-family": "Fira Code, monospace", "font-size": 10.5, "font-weight": 700, fill: "var(--accent)" }, asm.code));
   }
 
-  function drawUCW(driftX, thermY, fireLvl) {
-    // Upper Unit (racks with upper slab driftX, elongates vertically by thermY)
-    const upG = svgEl("g", { transform: `translate(${(driftX*0.65).toFixed(1)}, ${(-thermY*0.5).toFixed(1)})` });
-    // Upper Vision Mullion + PA66 Thermal Break + Double Acoustic IGU
-    upG.appendChild(svgEl("rect", { x: 215, y: 40, width: 52, height: 195, fill: "#cbd5e1", stroke: "#475569" }));
-    upG.appendChild(svgEl("rect", { x: 248, y: 40, width: 14, height: 195, fill: "#111827" })); // PA66 thermal break zone
-    // Glass outer & inner
-    upG.appendChild(svgEl("rect", { x: 220, y: 42, width: 9, height: 190, fill: "#38bdf8", "fill-opacity": 0.65, stroke: "#0284c7" }));
-    upG.appendChild(svgEl("rect", { x: 238, y: 42, width: 9, height: 190, fill: "#7dd3fc", "fill-opacity": 0.65, stroke: "#0284c7" }));
-    // Warm-edge spacer at bottom of glass
-    upG.appendChild(svgEl("rect", { x: 229, y: 222, width: 9, height: 10, fill: "#047857" }));
-    // External Shading Outrigger + Brise Soleil Fin
-    upG.appendChild(svgEl("rect", { x: 100, y: 74, width: 115, height: 10, fill: "#b8441e" }));
-    upG.appendChild(svgEl("rect", { x: 205, y: 70, width: 10, height: 18, fill: "#f59e0b", stroke: "#78350f" })); // FRP thermal pad
-    svg.appendChild(upG);
+  /* Reusable Structural PT Slab + Ceiling Void + Cast-In HTA-CE Channel */
+  function drawSlabAssembly(parent, slabX, slabTopY, slabH, gapRightLabel, isOutrigger) {
+    // Raised Access Floor (120 mm -> 22px)
+    const rafY = slabTopY - 22;
+    parent.appendChild(el("rect", { x: slabX, y: rafY, width: 940 - slabX, height: 10, fill: "var(--cad-alu)", stroke: "var(--cad-line)", "stroke-width": 1 }));
+    for (let px = slabX + 25; px < 920; px += 64) {
+      parent.appendChild(el("line", { x1: px, y1: rafY + 10, x2: px, y2: slabTopY, stroke: "var(--cad-line-dim)", "stroke-width": 1.2 }));
+      parent.appendChild(el("line", { x1: px - 5, y1: slabTopY - 1, x2: px + 5, y2: slabTopY - 1, stroke: "var(--cad-line-dim)", "stroke-width": 1.2 }));
+    }
+    parent.appendChild(el("text", { x: slabX + 125, y: rafY - 5, "font-family": "Fira Code, monospace", "font-size": 9.5, "font-weight": 600, fill: "var(--cad-dim-text)" }, "120 mm RAISED ACCESS FLOOR (FFL)"));
 
-    // Telescopic Stack Joint (y: 235..268)
-    svg.appendChild(svgEl("rect", { x: 215, y: 235, width: 56, height: 32, fill: "#e2e8f0", stroke: "#334155" }));
-    svg.appendChild(svgEl("path", { d: "M 222 238 L 222 264 M 242 238 L 242 264", stroke: "#0f172a", "stroke-width": 3 }));
-    // 3 EPDM gaskets
-    [224, 244, 263].forEach(gx => svg.appendChild(svgEl("circle", { cx: gx, cy: 251, r: 4, fill: "#111827" })));
+    // Main Concrete Slab / Outrigger Beam
+    parent.appendChild(el("rect", { x: slabX, y: slabTopY, width: 940 - slabX, height: slabH, fill: "url(#patConcrete)", stroke: "var(--cad-line-heavy)", "stroke-width": 1.8 }));
+    // Longitudinal rebar & stirrups
+    parent.appendChild(el("line", { x1: slabX + 18, y1: slabTopY + 14, x2: 935, y2: slabTopY + 14, stroke: "var(--cad-line)", "stroke-width": 1.1, "stroke-dasharray": "10,4" }));
+    parent.appendChild(el("line", { x1: slabX + 18, y1: slabTopY + slabH - 14, x2: 935, y2: slabTopY + slabH - 14, stroke: "var(--cad-line)", "stroke-width": 1.1, "stroke-dasharray": "10,4" }));
+    for (let rx = slabX + 36; rx < 920; rx += 54) {
+      parent.appendChild(el("circle", { cx: rx, cy: slabTopY + 14, r: 3, fill: "var(--cad-line-heavy)" }));
+      parent.appendChild(el("circle", { cx: rx, cy: slabTopY + slabH - 14, r: 3, fill: "var(--cad-line-heavy)" }));
+    }
 
-    // Spandrel Zone (y: 267..430) + Hook Bracket + Perimeter Firestop
-    // Bracket from slab channel to mullion
-    svg.appendChild(svgEl("path", { d: `M ${(426+driftX).toFixed(1)} 292 L 365 292 L 365 312 L 270 312 L 270 296 Z`, fill: "#475569", stroke: "#1e293b" }));
-    // Spandrel Frame & Backpan
-    svg.appendChild(svgEl("rect", { x: 215, y: 267, width: 55, height: 165, fill: "#94a3b8", stroke: "#334155" }));
-    // Fritted Outer Glass
-    svg.appendChild(svgEl("rect", { x: 220, y: 270, width: 8, height: 160, fill: "#1e3a8a", "fill-opacity": 0.75 }));
-    // 100mm Spandrel Mineral Wool + Exterior Foil VCL
-    svg.appendChild(svgEl("rect", { x: 240, y: 272, width: 26, height: 155, fill: "#fef08a", stroke: "#ca8a04" }));
-    svg.appendChild(svgEl("line", { x1: 240, y1: 272, x2: 240, y2: 427, stroke: "#dc2626", "stroke-width": 3 })); // Exterior foil VCL!
-    // GI Backpan + 50x50 Steel Fire Stiffener T-Bar
-    svg.appendChild(svgEl("rect", { x: 266, y: 270, width: 5, height: 160, fill: "#334155" }));
-    svg.appendChild(svgEl("rect", { x: 271, y: 315, width: 14, height: 14, fill: "#0f172a" }));
+    // Cast-In Halfen / Hilti HTA-CE Channel (C-Profile + Anchor Studs)
+    const chX = slabX + 34;
+    parent.appendChild(el("rect", { x: chX, y: slabTopY, width: 22, height: 18, fill: "var(--cad-steel)", stroke: "var(--cad-line-heavy)", "stroke-width": 1.4 }));
+    parent.appendChild(el("rect", { x: chX + 5, y: slabTopY + 3, width: 12, height: 11, fill: "var(--cad-alu-chamber)" }));
+    // Welded anchor studs down into concrete
+    parent.appendChild(el("line", { x1: chX + 11, y1: slabTopY + 18, x2: chX + 11, y2: slabTopY + 46, stroke: "var(--cad-line-heavy)", "stroke-width": 2.2 }));
+    parent.appendChild(el("rect", { x: chX + 4, y: slabTopY + 44, width: 14, height: 5, fill: "var(--cad-line-heavy)" }));
 
-    // Slab-Edge Perimeter Firestop Safing (between x=271 and slab x=390+driftX, y:295..362)
-    const gapRight = 390 + driftX;
-    svg.appendChild(svgEl("rect", { x: 271, y: 298, width: Math.max(40, gapRight - 271), height: 64, fill: "#fde047", stroke: "#854d0e", "stroke-dasharray": "3,2" }));
-    // Z-clip underneath
-    svg.appendChild(svgEl("path", { d: `M 275 362 L ${gapRight} 362 L ${gapRight} 348`, fill: "none", stroke: "#334155", "stroke-width": 2.5 }));
-    // Elastomeric Intumescent Firestop Spray on top
-    svg.appendChild(svgEl("rect", { x: 268, y: 289, width: Math.max(48, gapRight - 262), height: 9, fill: "#dc2626", rx: 2 }));
+    // Slab Label
+    parent.appendChild(el("text", {
+      x: slabX + 110, y: slabTopY + slabH / 2 + 4,
+      "font-family": "Fira Code, monospace", "font-size": 10.5, "font-weight": 700, fill: "var(--text)"
+    }, isOutrigger ? "450 mm L17 OUTRIGGER TRANSFER EDGE BEAM (M60)" : "225 mm PT RC STRUCTURAL SLAB EDGE (3-HR REI)"));
 
-    // Lower Floor N-1 Vision + 1000x1000 Fire Openable Panel + 600mm Sprinkler
-    svg.appendChild(svgEl("rect", { x: 215, y: 432, width: 52, height: 190, fill: "#cbd5e1", stroke: "#475569" }));
-    // Fire Openable Panel swinging outward slightly
-    const openAngle = curMode === "fire" ? -14 * fireLvl : -5;
-    const panelG = svgEl("g", { transform: `rotate(${openAngle.toFixed(1)}, 225, 442)` });
-    panelG.appendChild(svgEl("rect", { x: 220, y: 442, width: 22, height: 130, fill: "#38bdf8", "fill-opacity": 0.65, stroke: "#b91c1c", "stroke-width": 2 }));
-    svg.appendChild(panelG);
-    svg.appendChild(svgEl("text", { x: 18, y: 515, "font-size": 10.5, "font-weight": 700, fill: "#b91c1c", "font-family": "monospace" }, "FIRE PANEL 1000x1000mm \u2192"));
+    // Datum Markers
+    addDatum(parent, 820, rafY, "FFL +0.000");
+    addDatum(parent, 820, slabTopY, "SSL -0.120");
 
-    // Perimeter Sprinkler <=600 mm from glass
-    const spX = 355 + driftX * 0.4;
-    svg.appendChild(svgEl("line", { x1: spX, y1: 430, x2: spX, y2: 454, stroke: "#b91c1c", "stroke-width": 2.5 }));
-    svg.appendChild(svgEl("circle", { cx: spX, cy: 458, r: 5, fill: "#b91c1c" }));
-    svg.appendChild(svgEl("text", { x: spX + 12, y: 462, "font-size": 10, fill: "#b91c1c", "font-weight": 700, "font-family": "monospace" }, "Sprinkler \u2264600mm"));
+    // Suspended Acoustic Ceiling below slab
+    const ceilY = slabTopY + slabH + 64;
+    parent.appendChild(el("line", { x1: slabX - 30, y1: ceilY, x2: 940, y2: ceilY, stroke: "var(--cad-line)", "stroke-width": 1.6, "stroke-dasharray": "8,4" }));
+    for (let hx = slabX + 60; hx < 900; hx += 120) {
+      parent.appendChild(el("line", { x1: hx, y1: slabTopY + slabH, x2: hx, y2: ceilY, stroke: "var(--cad-line-dim)", "stroke-width": 0.8 }));
+    }
+    parent.appendChild(el("text", { x: slabX + 110, y: ceilY - 7, "font-family": "Fira Code, monospace", "font-size": 9.5, "font-weight": 600, fill: "var(--cad-dim-text)" }, "SUSPENDED ACOUSTIC CEILING (NRC 0.85) // MEP PLENUM"));
+
+    // Vertical Dimension for Slab Depth
+    addDimV(parent, 922, slabTopY, slabTopY + slabH, isOutrigger ? "450" : "225", "left");
+    if (gapRightLabel) {
+      addDimH(parent, slabX - (isOutrigger ? 115 : 102), slabX, slabTopY + slabH + 22, gapRightLabel, "below");
+    }
   }
 
-  function drawDSF(driftX, thermY, fireLvl) {
-    // Outer Glazed Skin at x=145, 320mm Cavity x=155..255, Inner Curtain Wall at x=255
-    svg.appendChild(svgEl("rect", { x: 138, y: 40, width: 12, height: 220, fill: "#38bdf8", "fill-opacity": 0.5, stroke: "#0369a1", "stroke-width": 2 }));
-    // Upper Floor Intake Hood (y: 245..268) & Lower Floor Exhaust Hood (y: 295..325)
-    svg.appendChild(svgEl("polygon", { points: "138,268 158,268 158,242 138,252", fill: "#334155" }));
-    svg.appendChild(svgEl("polygon", { points: "138,325 158,315 158,295 138,295", fill: "#334155" }));
-    svg.appendChild(svgEl("rect", { x: 138, y: 328, width: 12, height: 290, fill: "#38bdf8", "fill-opacity": 0.5, stroke: "#0369a1", "stroke-width": 2 }));
+  /* =====================================================================
+     ASSEMBLY 1: UNITIZED CURTAIN WALL + BIPV SPANDREL & 3-HR FIRESTOP
+     ===================================================================== */
+  function drawUCW(dx) {
+    const slabX = 436;
+    const slabTopY = 278;
+    const slabH = 82;
 
-    // Slab-level Cavity Fire Isolation Diaphragm + Steel Outrigger
-    svg.appendChild(svgEl("rect", { x: 145, y: 274, width: 118, height: 14, fill: "#475569", stroke: "#0f172a" }));
-    svg.appendChild(svgEl("rect", { x: 145, y: 288, width: 118, height: 10, fill: "#dc2626" }));
+    // Structural slab & ceiling (static reference)
+    drawSlabAssembly(cadStage, slabX, slabTopY, slabH, "125 GAP", false);
 
-    // Motorized Cavity Blinds at x=188
-    for (let by = 60; by < 235; by += 18) {
-      svg.appendChild(svgEl("line", { x1: 180, y1: by, x2: 196, y2: by + 6, stroke: "#b8441e", "stroke-width": 3, "stroke-linecap": "round" }));
-    }
-    for (let by = 450; by < 600; by += 18) {
-      svg.appendChild(svgEl("line", { x1: 180, y1: by, x2: 196, y2: by + 6, stroke: "#b8441e", "stroke-width": 3, "stroke-linecap": "round" }));
-    }
+    // Light shelf at upper room
+    cadStage.appendChild(el("rect", { x: 295, y: 152, width: 155, height: 7, fill: "url(#patAlu)", stroke: "var(--cad-alu-stroke)", "stroke-width": 1.2 }));
+    cadStage.appendChild(el("text", { x: 372, y: 145, "text-anchor": "middle", "font-family": "Fira Code, monospace", "font-size": 9, "font-weight": 600, fill: "var(--cad-dim-text)" }, "LIGHT SHELF (2.2 m AFL, \u03C1=0.85)"));
 
-    // Inner Curtain Wall (x=255) + Firestop Safing (x=285..390)
-    svg.appendChild(svgEl("rect", { x: 252, y: 40, width: 26, height: 225, fill: "#7dd3fc", "fill-opacity": 0.65, stroke: "#0284c7", "stroke-width": 2 }));
-    svg.appendChild(svgEl("rect", { x: 252, y: 265, width: 32, height: 165, fill: "#94a3b8", stroke: "#334155" }));
-    svg.appendChild(svgEl("rect", { x: 252, y: 432, width: 26, height: 186, fill: "#7dd3fc", "fill-opacity": 0.65, stroke: "#0284c7", "stroke-width": 2 }));
-    const gapR = 390 + driftX;
-    svg.appendChild(svgEl("rect", { x: 284, y: 298, width: Math.max(40, gapR - 284), height: 64, fill: "#fde047", stroke: "#854d0e" }));
-    svg.appendChild(svgEl("rect", { x: 282, y: 289, width: Math.max(44, gapR - 278), height: 9, fill: "#dc2626" }));
-    svg.appendChild(svgEl("path", { d: `M ${(426+driftX).toFixed(1)} 292 L 350 292 L 350 310 L 284 310`, fill: "none", stroke: "#334155", "stroke-width": 5 }));
+    // UPPER UNITIZED PANEL (translates horizontally by dx during drift!)
+    const upG = el("g", { transform: `translate(${dx.toFixed(1)}, 0)` });
+    // Extruded Aluminum Vision Mullion (hollow chambers + PA66-GF25 thermal break)
+    upG.appendChild(el("rect", { x: 214, y: 42, width: 72, height: 196, fill: "url(#patAlu)", stroke: "var(--cad-alu-stroke)", "stroke-width": 1.4 }));
+    upG.appendChild(el("rect", { x: 264, y: 48, width: 16, height: 184, fill: "var(--cad-alu-chamber)", stroke: "var(--cad-alu-stroke)", "stroke-width": 0.9 }));
+    // 34 mm PA66-GF25 Polyamide Thermal Break Struts
+    upG.appendChild(el("rect", { x: 248, y: 42, width: 12, height: 196, fill: "var(--cad-pa66)", stroke: "var(--cad-frp-stroke)", "stroke-width": 0.9 }));
+    // Vision Acoustic Low-E IGU (Outer 10 HS + 16 Ar + Inner 10.76 Ac. PVB)
+    upG.appendChild(el("rect", { x: 218, y: 42, width: 9, height: 190, fill: "url(#patGlass)", stroke: "var(--cad-glass-stroke)", "stroke-width": 1.2 }));
+    upG.appendChild(el("rect", { x: 235, y: 42, width: 10, height: 190, fill: "url(#patGlass)", stroke: "var(--cad-glass-stroke)", "stroke-width": 1.2 }));
+    // Swisspacer Warm-Edge Spacer at bottom
+    upG.appendChild(el("rect", { x: 227, y: 222, width: 8, height: 10, fill: "var(--pass)", stroke: "var(--cad-line-heavy)", "stroke-width": 0.8 }));
+    // External Thermally Broken Shading Outrigger + 15 mm FRP Pad
+    upG.appendChild(el("rect", { x: 96, y: 82, width: 106, height: 12, fill: "url(#patAlu)", stroke: "var(--cad-alu-stroke)", "stroke-width": 1.2 }));
+    upG.appendChild(el("rect", { x: 202, y: 76, width: 12, height: 24, fill: "url(#patFrp)", stroke: "var(--cad-frp-stroke)", "stroke-width": 1.2 }));
+    upG.appendChild(el("text", { x: 148, y: 74, "text-anchor": "middle", "font-family": "Fira Code, monospace", "font-size": 8.5, "font-weight": 600, fill: "var(--cad-dim-text)" }, "SHADING FIN + 15 mm FRP"));
+    // Upper male stack transom leg
+    upG.appendChild(el("path", { d: "M214 238 H286 V252 H270 V245 H252 V258 H234 V245 H214 Z", fill: "url(#patAlu)", stroke: "var(--cad-alu-stroke)", "stroke-width": 1.3 }));
+    cadStage.appendChild(upG);
 
-    // Airflow Arrows in Cavity
-    svg.appendChild(svgEl("path", { d: "M 122 258 L 170 248 L 170 120 M 170 595 L 170 312 L 122 308", fill: "none", stroke: "#047857", "stroke-width": 2, "stroke-dasharray": "5,3" }));
-    svg.appendChild(svgEl("text", { x: 18, y: 260, "font-size": 10, fill: "#047857", "font-weight": 700, "font-family": "monospace" }, "Ambient Intake \u2192"));
-    svg.appendChild(svgEl("text", { x: 18, y: 312, "font-size": 10, fill: "#b8441e", "font-weight": 700, "font-family": "monospace" }, "\u2190 Warm Exhaust"));
-  }
-
-  function drawRainscreen(driftX, thermY, fireLvl) {
-    // 30mm Extruded Terracotta Panels (x=150..180) with open joints
-    for (let ty = 45; ty < 605; ty += 95) {
-      svg.appendChild(svgEl("rect", { x: 152, y: ty, width: 26, height: 86, fill: "#c2593f", stroke: "#7c2d12", "stroke-width": 1.5 }));
-      // Hollow cores
-      svg.appendChild(svgEl("rect", { x: 159, y: ty + 8, width: 12, height: 70, fill: "#fed7aa", "fill-opacity": 0.45 }));
-    }
-    // 50mm Ventilated Cavity (x=180..230) + Aluminum Carrier Rail
-    svg.appendChild(svgEl("rect", { x: 182, y: 45, width: 8, height: 570, fill: "#cbd5e1", stroke: "#64748b" }));
-    // Open-State Intumescent Cavity Fire Barrier at Slab Edge (y: 282..302)
-    const barH = curMode === "fire" ? 20 + 28 * fireLvl : 20;
-    svg.appendChild(svgEl("rect", { x: 178, y: 282, width: curMode === "fire" ? 52 : 26, height: 18, fill: "#dc2626", stroke: "#7f1d1d" }));
-    svg.appendChild(svgEl("text", { x: 18, y: 295, "font-size": 10, fill: "#dc2626", "font-weight": 700, "font-family": "monospace" }, curMode === "fire" ? "BARRIER SWELLED SHUT!" : "Open-State Cavity Barrier \u2192"));
-
-    // 120mm Stone Mineral Wool (x=230..290) + Exterior Foil VCL at x=230
-    svg.appendChild(svgEl("rect", { x: 230, y: 45, width: 58, height: 570, fill: "#fef08a", stroke: "#ca8a04" }));
-    svg.appendChild(svgEl("line", { x1: 230, y1: 45, x2: 230, y2: 615, stroke: "#dc2626", "stroke-width": 3.5 }));
-    // Helping-Hand Brackets + 8mm FRP Thermal Isolator Pads (y: 120, 225, 480)
-    [120, 225, 480].forEach(by => {
-      svg.appendChild(svgEl("rect", { x: 190, y: by - 4, width: 112, height: 8, fill: "#475569" }));
-      svg.appendChild(svgEl("rect", { x: 288, y: by - 8, width: 9, height: 16, fill: "#f59e0b", stroke: "#78350f" })); // FRP pad
+    // 30 mm PER TELESCOPIC STACK JOINT (y=238..268)
+    cadStage.appendChild(el("path", { d: "M214 252 H230 V268 H286 V252 H274 V262 H234 V252 Z", fill: "url(#patAlu)", stroke: "var(--cad-alu-stroke)", "stroke-width": 1.3 }));
+    // 3 EPDM Gaskets in Stack Joint
+    [220, 244, 276].forEach(gx => {
+      cadStage.appendChild(el("circle", { cx: gx, cy: 252, r: 3.8, fill: "var(--cad-epdm)", stroke: "var(--cad-epdm-stroke)", "stroke-width": 1 }));
     });
 
-    // 200mm AAC Backing Wall (x=298..388)
-    svg.appendChild(svgEl("rect", { x: 298, y: 45, width: 90, height: 228, fill: "#e2e8f0", stroke: "#334155", "stroke-width": 1.5 }));
-    svg.appendChild(svgEl("rect", { x: 298, y: 365, width: 90, height: 250, fill: "#e2e8f0", stroke: "#334155", "stroke-width": 1.5 }));
-    // Acoustic head deflection joint at slab soffit (y:362..374)
-    svg.appendChild(svgEl("rect", { x: 298, y: 362, width: 90, height: 10, fill: "#111827" }));
+    // SPANDREL ZONE (1,050 mm Ventilated BIPV + 120 mm Stone Wool + Backpan, y=268..434)
+    cadStage.appendChild(el("rect", { x: 214, y: 268, width: 118, height: 166, fill: "url(#patAlu)", stroke: "var(--cad-alu-stroke)", "stroke-width": 1.3 }));
+    // Ventilated BIPV Outer Glass Panel
+    cadStage.appendChild(el("rect", { x: 218, y: 272, width: 10, height: 158, fill: "var(--cad-bipv)", stroke: "var(--cad-bipv-stroke)", "stroke-width": 1.3 }));
+    // 25 mm Ventilated Air Gap behind BIPV
+    cadStage.appendChild(el("rect", { x: 228, y: 272, width: 14, height: 158, fill: "var(--cad-alu-chamber)", stroke: "var(--cad-line-dim)", "stroke-width": 0.7 }));
+    // 120 mm Stone Wool Insulation
+    cadStage.appendChild(el("rect", { x: 244, y: 272, width: 80, height: 158, fill: "url(#patWoolV)", stroke: "var(--cad-wool-stroke)", "stroke-width": 1 }));
+    // Exterior Al-Foil VCL (red/coral barrier line on exterior face of wool)
+    cadStage.appendChild(el("line", { x1: 244, y1: 272, x2: 244, y2: 430, stroke: "var(--cad-fire)", "stroke-width": 2.8 }));
+    // 1.2 mm GI Backpan + 50x50 Steel Fire Stiffener
+    cadStage.appendChild(el("rect", { x: 324, y: 270, width: 6, height: 162, fill: "url(#patSteel)", stroke: "var(--cad-line-heavy)", "stroke-width": 1.1 }));
+    cadStage.appendChild(el("rect", { x: 330, y: 318, width: 14, height: 14, fill: "url(#patSteel)", stroke: "var(--cad-line-heavy)", "stroke-width": 1.2 }));
+
+    // 3-Axis Serrated Hook Anchor Bracket (connects HTA-CE channel at x=470 to mullion back at x=330)
+    const brG = el("g", {});
+    brG.appendChild(el("path", { d: "M478 278 V298 H332 V286 H462 V278 Z", fill: "url(#patSteel)", stroke: "var(--cad-line-heavy)", "stroke-width": 1.3 }));
+    // Serration ticks on bracket
+    for (let sx = 350; sx <= 445; sx += 10) {
+      brG.appendChild(el("line", { x1: sx, y1: 286, x2: sx, y2: 291, stroke: "var(--cad-line-heavy)", "stroke-width": 0.8 }));
+    }
+    // PTFE isolation pad
+    brG.appendChild(el("rect", { x: 454, y: 275, width: 28, height: 4, fill: "url(#patFrp)", stroke: "var(--cad-frp-stroke)", "stroke-width": 0.9 }));
+    cadStage.appendChild(brG);
+
+    // 3-HR PERIMETER FIRESTOP SAFING (x=330..436, y=296..360)
+    cadStage.appendChild(el("rect", { x: 330, y: 298, width: slabX - 330, height: 62, fill: "url(#patWoolH)", stroke: "var(--cad-wool-stroke)", "stroke-width": 1.2 }));
+    // Galvanized Z-Clip underneath safing
+    cadStage.appendChild(el("path", { d: `M330 360 H${slabX} V346`, fill: "none", stroke: "var(--cad-line-heavy)", "stroke-width": 2 }));
+    // Elastomeric Intumescent Firestop Spray on top (overlaps 25 mm onto slab & backpan)
+    cadStage.appendChild(el("rect", { x: 325, y: 290, width: slabX - 325 + 18, height: 8, fill: "var(--cad-fire)", rx: 1.5 }));
+
+    // LOWER FLOOR N-1 VISION + 1,000 x 1,000 FIREMAN OPENABLE PANEL
+    cadStage.appendChild(el("rect", { x: 214, y: 434, width: 72, height: 175, fill: "url(#patAlu)", stroke: "var(--cad-alu-stroke)", "stroke-width": 1.3 }));
+    const openDeg = state.mode === "fire" ? -16 : -4;
+    const panelG = el("g", { transform: `rotate(${openDeg} 222 444)` });
+    panelG.appendChild(el("rect", { x: 218, y: 444, width: 24, height: 135, fill: "url(#patGlass)", stroke: "var(--accent)", "stroke-width": 1.8 }));
+    cadStage.appendChild(panelG);
+    cadStage.appendChild(el("text", { x: 105, y: 528, "font-family": "Fira Code, monospace", "font-size": 9, "font-weight": 700, fill: "var(--accent)" }, "1000x1000 FIRE HATCH"));
+
+    // PERIMETER WINDOW-WETTING SPRINKLER (<=600 mm from glass)
+    const spX = 386;
+    cadStage.appendChild(el("line", { x1: spX, y1: 424, x2: spX, y2: 458, stroke: "var(--cad-fire)", "stroke-width": 2.2 }));
+    cadStage.appendChild(el("circle", { cx: spX, cy: 462, r: 5, fill: "var(--cad-fire)", stroke: "var(--cad-line-heavy)", "stroke-width": 1 }));
+    addDimH(cadStage, 245, spX, 480, "\u2264600 SPRINKLER", "below");
+
+    // True mm Dimension Chains on Left
+    addDimV(cadStage, 56, 42, 238, "2,950 VISION", "left");
+    addDimV(cadStage, 56, 238, 268, "30", "left");
+    addDimV(cadStage, 56, 268, 434, "1,050 BIPV SPANDREL", "left");
+    addDimV(cadStage, 56, 434, 608, "LOWER VISION", "left");
   }
 
-  function drawPhysicsOverlays(driftX, thermY, fireLvl, rainFlow) {
-    if (curMode === "fire") {
-      // Animated Flame & Smoke in Lower Floor N-1
-      const flameH = 90 + 35 * fireLvl;
-      svg.appendChild(svgEl("path", {
-        d: `M 285 620 Q 275 ${620-flameH*0.6} 310 ${620-flameH} Q 345 ${620-flameH*0.5} 375 620 Z`,
-        fill: "#f97316", "fill-opacity": 0.45 + 0.3 * fireLvl, stroke: "#dc2626", "stroke-width": 1.5
-      }));
-      svg.appendChild(svgEl("text", { x: 292, y: 545, "font-size": 11, "font-weight": 700, fill: "#b91c1c", "font-family": "monospace" }, "COMPARTMENT FIRE TEST (900\u00B0C)"));
-      // Sprinkler spray lines
-      if (curSys === "ucw") {
-        for (let k = -3; k <= 3; k++) {
-          svg.appendChild(svgEl("line", { x1: 355 + driftX*0.4, y1: 462, x2: 268, y2: 500 + k * 14, stroke: "#0284c7", "stroke-width": 1.4, "stroke-dasharray": "4,3" }));
+  /* =====================================================================
+     ASSEMBLY 2: L17 OUTRIGGER DIFFERENTIAL-SHORTENING JOINT (36 mm CW-02)
+     ===================================================================== */
+  function drawOutrigger(dx) {
+    const slabX = 446;
+    const slabTopY = 278;
+    const slabH = 128; // Deep 450 mm L17 outrigger transfer beam
+
+    drawSlabAssembly(cadStage, slabX, slabTopY, slabH, "150 SEISMIC GAP", true);
+
+    // Upper Panel translates by dx horizontally + slight vertical shortening visual
+    const dy = -Math.abs(dx) * 0.25;
+    const upG = el("g", { transform: `translate(${dx.toFixed(1)}, ${dy.toFixed(1)})` });
+    upG.appendChild(el("rect", { x: 210, y: 42, width: 78, height: 186, fill: "url(#patAlu)", stroke: "var(--cad-alu-stroke)", "stroke-width": 1.4 }));
+    upG.appendChild(el("rect", { x: 266, y: 48, width: 16, height: 174, fill: "var(--cad-alu-chamber)", stroke: "var(--cad-alu-stroke)", "stroke-width": 0.9 }));
+    // 42 mm SuperECBC PA66-GF25 thermal break
+    upG.appendChild(el("rect", { x: 248, y: 42, width: 14, height: 186, fill: "var(--cad-pa66)", stroke: "var(--cad-frp-stroke)", "stroke-width": 1 }));
+    // High-wind L17 IGU (12 HS + 16 Ar + 12.76 PVB)
+    upG.appendChild(el("rect", { x: 214, y: 42, width: 11, height: 180, fill: "url(#patGlass)", stroke: "var(--cad-glass-stroke)", "stroke-width": 1.2 }));
+    upG.appendChild(el("rect", { x: 233, y: 42, width: 11, height: 180, fill: "url(#patGlass)", stroke: "var(--cad-glass-stroke)", "stroke-width": 1.2 }));
+    // Deep 36 mm CW-02 Male Telescopic Tongue
+    upG.appendChild(el("path", { d: "M210 228 H288 V266 H274 V242 H256 V270 H238 V242 H210 Z", fill: "url(#patAlu)", stroke: "var(--cad-alu-stroke)", "stroke-width": 1.4 }));
+    cadStage.appendChild(upG);
+
+    // Deep Female Receiving Pocket & Secondary Drainage Gutter (y=232..282)
+    cadStage.appendChild(el("path", { d: "M206 244 H222 V282 H292 V244 H278 V272 H228 V244 Z", fill: "url(#patAlu)", stroke: "var(--cad-alu-stroke)", "stroke-width": 1.4 }));
+    // Triple EPDM gaskets
+    [214, 246, 282].forEach(gx => {
+      cadStage.appendChild(el("circle", { cx: gx, cy: 254, r: 4, fill: "var(--cad-epdm)", stroke: "var(--cad-epdm-stroke)", "stroke-width": 1 }));
+    });
+    // Drainage gutter callout
+    cadStage.appendChild(el("path", { d: "M228 272 H202 L194 278", fill: "none", stroke: "#3b82f6", "stroke-width": 1.4, "stroke-dasharray": "4,2" }));
+
+    // Reinforced Outrigger Spandrel (y=282..455)
+    cadStage.appendChild(el("rect", { x: 210, y: 282, width: 120, height: 174, fill: "url(#patAlu)", stroke: "var(--cad-alu-stroke)", "stroke-width": 1.3 }));
+    cadStage.appendChild(el("rect", { x: 214, y: 286, width: 10, height: 166, fill: "var(--cad-bipv)", stroke: "var(--cad-bipv-stroke)", "stroke-width": 1.2 }));
+    cadStage.appendChild(el("rect", { x: 238, y: 286, width: 84, height: 166, fill: "url(#patWoolV)", stroke: "var(--cad-wool-stroke)", "stroke-width": 1 }));
+    cadStage.appendChild(el("line", { x1: 238, y1: 286, x2: 238, y2: 452, stroke: "var(--cad-fire)", "stroke-width": 2.6 }));
+    cadStage.appendChild(el("rect", { x: 322, y: 284, width: 7, height: 170, fill: "url(#patSteel)", stroke: "var(--cad-line-heavy)", "stroke-width": 1.2 }));
+    cadStage.appendChild(el("rect", { x: 329, y: 342, width: 16, height: 16, fill: "url(#patSteel)", stroke: "var(--cad-line-heavy)", "stroke-width": 1.2 }));
+
+    // Heavy Forged Hook Anchor + Vertical Shortening Slot
+    cadStage.appendChild(el("path", { d: "M488 278 V304 H330 V288 H468 V278 Z", fill: "url(#patSteel)", stroke: "var(--cad-line-heavy)", "stroke-width": 1.5 }));
+    cadStage.appendChild(el("rect", { x: 388, y: 291, width: 28, height: 7, rx: 3, fill: "var(--cad-alu-chamber)", stroke: "var(--cad-line-heavy)", "stroke-width": 1 }));
+    cadStage.appendChild(el("circle", { cx: 402 + dx * 0.35, cy: 294.5, r: 3.5, fill: "var(--accent)" }));
+
+    // High-Compression 150 mm Dynamic Firestop Safing
+    cadStage.appendChild(el("rect", { x: 330, y: 306, width: slabX - 330, height: 96, fill: "url(#patWoolH)", stroke: "var(--cad-wool-stroke)", "stroke-width": 1.2 }));
+    cadStage.appendChild(el("path", { d: `M330 402 H${slabX} V384`, fill: "none", stroke: "var(--cad-line-heavy)", "stroke-width": 2.2 }));
+    cadStage.appendChild(el("rect", { x: 324, y: 296, width: slabX - 324 + 22, height: 10, fill: "var(--cad-fire)", rx: 1.5 }));
+
+    // Lower Vision & Sprinkler
+    cadStage.appendChild(el("rect", { x: 210, y: 456, width: 78, height: 152, fill: "url(#patAlu)", stroke: "var(--cad-alu-stroke)", "stroke-width": 1.3 }));
+    cadStage.appendChild(el("rect", { x: 214, y: 460, width: 11, height: 144, fill: "url(#patGlass)", stroke: "var(--cad-glass-stroke)", "stroke-width": 1.2 }));
+    cadStage.appendChild(el("rect", { x: 233, y: 460, width: 11, height: 144, fill: "url(#patGlass)", stroke: "var(--cad-glass-stroke)", "stroke-width": 1.2 }));
+
+    const spX = 392;
+    cadStage.appendChild(el("line", { x1: spX, y1: 470, x2: spX, y2: 492, stroke: "var(--cad-fire)", "stroke-width": 2.2 }));
+    cadStage.appendChild(el("circle", { cx: spX, cy: 496, r: 5, fill: "var(--cad-fire)", stroke: "var(--cad-line-heavy)", "stroke-width": 1 }));
+
+    // Dimension Chains
+    addDimV(cadStage, 56, 42, 228, "L18 VISION", "left");
+    addDimV(cadStage, 56, 228, 282, "36 CW-02 LAP", "left");
+    addDimV(cadStage, 56, 282, 456, "1,250 OUTRIGGER", "left");
+    addDimV(cadStage, 56, 456, 608, "L17 VISION", "left");
+  }
+
+  /* =====================================================================
+     ASSEMBLY 3: STICK-BUILT CURTAIN WALL (PODIUM ATRIUM LONG-SPAN)
+     ===================================================================== */
+  function drawSCW(dx) {
+    const slabX = 436;
+    const slabTopY = 278;
+    const slabH = 82;
+    const isSSG = state.scwVariant === "ssg";
+
+    drawSlabAssembly(cadStage, slabX, slabTopY, slabH, "125 GAP", false);
+
+    // Continuous Stick Mullion (shifts subtly with drift)
+    const stG = el("g", { transform: `translate(${(dx * 0.55).toFixed(1)}, 0)` });
+    // Continuous 220 mm Deep Structural Aluminum Mullion
+    stG.appendChild(el("rect", { x: 232, y: 42, width: 92, height: 566, fill: "url(#patAlu)", stroke: "var(--cad-alu-stroke)", "stroke-width": 1.5 }));
+    // Hollow Chamber + Internal Steel RHS Stiffener
+    stG.appendChild(el("rect", { x: 244, y: 48, width: 72, height: 554, fill: "var(--cad-alu-chamber)", stroke: "var(--cad-alu-stroke)", "stroke-width": 0.9 }));
+    stG.appendChild(el("rect", { x: 256, y: 48, width: 48, height: 554, fill: "url(#patSteel)", stroke: "var(--cad-line-heavy)", "stroke-width": 1.3 }));
+    stG.appendChild(el("rect", { x: 264, y: 54, width: 32, height: 542, fill: "var(--cad-alu-chamber)", stroke: "var(--cad-line)", "stroke-width": 0.8 }));
+
+    // Transom Shear-Block at y=240..264
+    stG.appendChild(el("rect", { x: 234, y: 240, width: 42, height: 22, fill: "var(--cad-steel)", stroke: "var(--cad-line-heavy)", "stroke-width": 1.2 }));
+    stG.appendChild(el("circle", { cx: 246, cy: 251, r: 2.5, fill: "var(--accent)" }));
+    stG.appendChild(el("circle", { cx: 264, cy: 251, r: 2.5, fill: "var(--accent)" }));
+
+    // 24 mm Thermal Isolator Nose
+    stG.appendChild(el("rect", { x: 214, y: 244, width: 18, height: 14, fill: "var(--cad-pa66)", stroke: "var(--cad-frp-stroke)", "stroke-width": 1 }));
+
+    // Upper Vision Safety IGU
+    stG.appendChild(el("rect", { x: 204, y: 42, width: 10, height: 196, fill: "url(#patGlass)", stroke: "var(--cad-glass-stroke)", "stroke-width": 1.2 }));
+    stG.appendChild(el("rect", { x: 220, y: 42, width: 10, height: 196, fill: "url(#patGlass)", stroke: "var(--cad-glass-stroke)", "stroke-width": 1.2 }));
+
+    // Exterior Pressure Plate + Snap Cap OR 4-Sided SSG Flush Joint
+    if (!isSSG) {
+      // Pressure Plate + Screw + Snap Cap
+      stG.appendChild(el("rect", { x: 194, y: 236, width: 10, height: 30, fill: "url(#patAlu)", stroke: "var(--cad-alu-stroke)", "stroke-width": 1.2 }));
+      stG.appendChild(el("rect", { x: 178, y: 234, width: 16, height: 34, rx: 1, fill: "url(#patAlu)", stroke: "var(--cad-line-heavy)", "stroke-width": 1.5 }));
+      stG.appendChild(el("line", { x1: 194, y1: 251, x2: 234, y2: 251, stroke: "var(--accent)", "stroke-width": 1.6 }));
+      stG.appendChild(el("text", { x: 100, y: 254, "font-family": "Fira Code, monospace", "font-size": 9, "font-weight": 700, fill: "var(--accent)" }, "PRESSURE CAP"));
+    } else {
+      // 4-Sided SSG: Flush Silicone Joint + Backer Rod + Structural Silicone Bite
+      stG.appendChild(el("rect", { x: 202, y: 243, width: 8, height: 16, fill: "var(--cad-epdm)", stroke: "var(--accent)", "stroke-width": 1.2 }));
+      stG.appendChild(el("circle", { cx: 214, cy: 251, r: 5, fill: "var(--cad-dim-text)" }));
+      stG.appendChild(el("rect", { x: 220, y: 232, width: 10, height: 10, fill: "var(--accent)" }));
+      stG.appendChild(el("rect", { x: 220, y: 260, width: 10, height: 10, fill: "var(--accent)" }));
+      stG.appendChild(el("text", { x: 96, y: 254, "font-family": "Fira Code, monospace", "font-size": 9, "font-weight": 700, fill: "var(--accent)" }, "4-SIDED SSG"));
+    }
+
+    // Spandrel Glass + Shadow Box Insulation (y=266..430)
+    stG.appendChild(el("rect", { x: 204, y: 266, width: 10, height: 164, fill: "var(--cad-bipv)", stroke: "var(--cad-bipv-stroke)", "stroke-width": 1.2 }));
+    stG.appendChild(el("rect", { x: 232, y: 270, width: 88, height: 158, fill: "url(#patWoolV)", stroke: "var(--cad-wool-stroke)", "stroke-width": 1 }));
+    stG.appendChild(el("line", { x1: 232, y1: 270, x2: 232, y2: 428, stroke: "var(--cad-fire)", "stroke-width": 2.4 }));
+    stG.appendChild(el("rect", { x: 320, y: 268, width: 6, height: 162, fill: "url(#patSteel)", stroke: "var(--cad-line-heavy)", "stroke-width": 1.1 }));
+
+    // Lower Atrium Glass
+    stG.appendChild(el("rect", { x: 204, y: 438, width: 10, height: 166, fill: "url(#patGlass)", stroke: "var(--cad-glass-stroke)", "stroke-width": 1.2 }));
+    stG.appendChild(el("rect", { x: 220, y: 438, width: 10, height: 166, fill: "url(#patGlass)", stroke: "var(--cad-glass-stroke)", "stroke-width": 1.2 }));
+    cadStage.appendChild(stG);
+
+    // Slab-Edge F-Bracket Anchor (Fixed / Live Slotted)
+    cadStage.appendChild(el("path", { d: "M478 278 V302 H326 V288 H464 V278 Z", fill: "url(#patSteel)", stroke: "var(--cad-line-heavy)", "stroke-width": 1.4 }));
+    cadStage.appendChild(el("rect", { x: 394, y: 291, width: 22, height: 7, rx: 3, fill: "var(--cad-alu-chamber)", stroke: "var(--cad-line-heavy)", "stroke-width": 1 }));
+
+    // 3-Hr Perimeter Firestop Safing
+    cadStage.appendChild(el("rect", { x: 326, y: 302, width: slabX - 326, height: 58, fill: "url(#patWoolH)", stroke: "var(--cad-wool-stroke)", "stroke-width": 1.2 }));
+    cadStage.appendChild(el("rect", { x: 322, y: 294, width: slabX - 322 + 16, height: 8, fill: "var(--cad-fire)", rx: 1.5 }));
+
+    // Sprinkler
+    const spX = 392;
+    cadStage.appendChild(el("line", { x1: spX, y1: 424, x2: spX, y2: 458, stroke: "var(--cad-fire)", "stroke-width": 2.2 }));
+    cadStage.appendChild(el("circle", { cx: spX, cy: 462, r: 5, fill: "var(--cad-fire)", stroke: "var(--cad-line-heavy)", "stroke-width": 1 }));
+
+    // Dimension Chains
+    addDimV(cadStage, 56, 42, 240, "ATRIUM UPPER", "left");
+    addDimV(cadStage, 56, 266, 430, "1,000 SPANDREL", "left");
+    addDimH(cadStage, 232, 324, 612, "220 MULLION + RHS", "above");
+  }
+
+  /* =====================================================================
+     ASSEMBLY 4: BOX-WINDOW DOUBLE-SKIN FACADE (320 mm ACOUSTIC CAVITY)
+     ===================================================================== */
+  function drawDSF(dx) {
+    const slabX = 446;
+    const slabTopY = 278;
+    const slabH = 82;
+
+    drawSlabAssembly(cadStage, slabX, slabTopY, slabH, "125 GAP", false);
+
+    // Outer Skin + Cavity Group (upper floor translates by dx)
+    const upG = el("g", { transform: `translate(${(dx * 0.7).toFixed(1)}, 0)` });
+    // Outer Laminated Glass Skin (x=140..152)
+    upG.appendChild(el("rect", { x: 140, y: 42, width: 12, height: 204, fill: "url(#patGlass)", stroke: "var(--cad-glass-stroke)", "stroke-width": 1.6 }));
+    // Motorized Venetian Blinds inside 320 mm cavity (x=188)
+    for (let by = 56; by <= 232; by += 14) {
+      upG.appendChild(el("line", { x1: 180, y1: by, x2: 198, y2: by + 5, stroke: "var(--accent)", "stroke-width": 2.4, "stroke-linecap": "round" }));
+    }
+    // Inner Operable DGU Sash (x=258..294)
+    upG.appendChild(el("rect", { x: 256, y: 42, width: 42, height: 222, fill: "url(#patAlu)", stroke: "var(--cad-alu-stroke)", "stroke-width": 1.3 }));
+    upG.appendChild(el("rect", { x: 260, y: 46, width: 9, height: 214, fill: "url(#patGlass)", stroke: "var(--cad-glass-stroke)", "stroke-width": 1.2 }));
+    upG.appendChild(el("rect", { x: 276, y: 46, width: 9, height: 214, fill: "url(#patGlass)", stroke: "var(--cad-glass-stroke)", "stroke-width": 1.2 }));
+    upG.appendChild(el("rect", { x: 286, y: 46, width: 8, height: 214, fill: "var(--cad-pa66)" }));
+    cadStage.appendChild(upG);
+
+    // Lower Outer Skin (x=140..152, y=332..608)
+    cadStage.appendChild(el("rect", { x: 140, y: 332, width: 12, height: 276, fill: "url(#patGlass)", stroke: "var(--cad-glass-stroke)", "stroke-width": 1.6 }));
+    for (let by = 445; by <= 595; by += 14) {
+      cadStage.appendChild(el("line", { x1: 180, y1: by, x2: 198, y2: by + 5, stroke: "var(--accent)", "stroke-width": 2.4, "stroke-linecap": "round" }));
+    }
+
+    // Baffled Acoustic Intake (y=246..272) & Exhaust (y=302..332) Louver Hoods
+    cadStage.appendChild(el("polygon", { points: "136,272 162,272 162,244 136,254", fill: "url(#patAlu)", stroke: "var(--cad-line-heavy)", "stroke-width": 1.3 }));
+    cadStage.appendChild(el("rect", { x: 142, y: 258, width: 16, height: 10, fill: "url(#patWoolH)", stroke: "var(--cad-wool-stroke)", "stroke-width": 0.8 }));
+    cadStage.appendChild(el("polygon", { points: "136,332 162,320 162,300 136,300", fill: "url(#patAlu)", stroke: "var(--cad-line-heavy)", "stroke-width": 1.3 }));
+    cadStage.appendChild(el("rect", { x: 142, y: 304, width: 16, height: 10, fill: "url(#patWoolH)", stroke: "var(--cad-wool-stroke)", "stroke-width": 0.8 }));
+
+    // Solid Floor-Level Cavity Fire Diaphragm (x=140..258, y=274..298)
+    cadStage.appendChild(el("rect", { x: 140, y: 274, width: 118, height: 14, fill: "url(#patSteel)", stroke: "var(--cad-line-heavy)", "stroke-width": 1.4 }));
+    cadStage.appendChild(el("rect", { x: 140, y: 288, width: 118, height: 10, fill: "var(--cad-fire)" }));
+
+    // Inner Spandrel & Lower Inner Vision
+    cadStage.appendChild(el("rect", { x: 256, y: 264, width: 76, height: 168, fill: "url(#patAlu)", stroke: "var(--cad-alu-stroke)", "stroke-width": 1.3 }));
+    cadStage.appendChild(el("rect", { x: 266, y: 270, width: 58, height: 156, fill: "url(#patWoolV)", stroke: "var(--cad-wool-stroke)", "stroke-width": 1 }));
+    cadStage.appendChild(el("rect", { x: 324, y: 268, width: 6, height: 162, fill: "url(#patSteel)", stroke: "var(--cad-line-heavy)", "stroke-width": 1.1 }));
+
+    cadStage.appendChild(el("rect", { x: 256, y: 432, width: 42, height: 176, fill: "url(#patAlu)", stroke: "var(--cad-alu-stroke)", "stroke-width": 1.3 }));
+    cadStage.appendChild(el("rect", { x: 260, y: 436, width: 9, height: 168, fill: "url(#patGlass)", stroke: "var(--cad-glass-stroke)", "stroke-width": 1.2 }));
+    cadStage.appendChild(el("rect", { x: 276, y: 436, width: 9, height: 168, fill: "url(#patGlass)", stroke: "var(--cad-glass-stroke)", "stroke-width": 1.2 }));
+
+    // Extended Outrigger Bracket + 15 mm FRP Thermal Pad
+    cadStage.appendChild(el("path", { d: "M488 278 V298 H330 V286 H472 V278 Z", fill: "url(#patSteel)", stroke: "var(--cad-line-heavy)", "stroke-width": 1.4 }));
+    cadStage.appendChild(el("rect", { x: 332, y: 284, width: 12, height: 16, fill: "url(#patFrp)", stroke: "var(--cad-frp-stroke)", "stroke-width": 1 }));
+
+    // 3-Hr Slab-Edge Firestop Safing
+    cadStage.appendChild(el("rect", { x: 330, y: 298, width: slabX - 330, height: 62, fill: "url(#patWoolH)", stroke: "var(--cad-wool-stroke)", "stroke-width": 1.2 }));
+    cadStage.appendChild(el("rect", { x: 326, y: 290, width: slabX - 326 + 18, height: 8, fill: "var(--cad-fire)", rx: 1.5 }));
+
+    // Sprinkler
+    const spX = 396;
+    cadStage.appendChild(el("line", { x1: spX, y1: 424, x2: spX, y2: 458, stroke: "var(--cad-fire)", "stroke-width": 2.2 }));
+    cadStage.appendChild(el("circle", { cx: spX, cy: 462, r: 5, fill: "var(--cad-fire)", stroke: "var(--cad-line-heavy)", "stroke-width": 1 }));
+
+    // Airflow arrows inside 320 mm cavity
+    cadStage.appendChild(el("path", { d: "M108 262 L172 252 L172 95", fill: "none", stroke: "#22c55e", "stroke-width": 1.6, "stroke-dasharray": "5,3", "marker-end": "url(#arrGreen)" }));
+    cadStage.appendChild(el("path", { d: "M172 560 L172 316 L108 312", fill: "none", stroke: "var(--accent)", "stroke-width": 1.6, "stroke-dasharray": "5,3", "marker-end": "url(#arrCoral)" }));
+
+    // Dimension Chains
+    addDimH(cadStage, 152, 256, 52, "320 CAVITY", "below");
+    addDimV(cadStage, 56, 42, 246, "UPPER BOX", "left");
+    addDimV(cadStage, 56, 332, 608, "LOWER BOX", "left");
+  }
+
+  /* =====================================================================
+     ASSEMBLY 5: VENTILATED TERRACOTTA / UHPC RAINSCREEN + 250 mm RC WALL
+     ===================================================================== */
+  function drawRainscreen(dx) {
+    const slabX = 420;
+    const slabTopY = 278;
+    const slabH = 82;
+
+    drawSlabAssembly(cadStage, slabX, slabTopY, slabH, null, false);
+
+    // 250 mm RC Backup / Core Wall (x=322..420)
+    cadStage.appendChild(el("rect", { x: 322, y: 42, width: 98, height: 236, fill: "url(#patConcrete)", stroke: "var(--cad-line-heavy)", "stroke-width": 1.6 }));
+    cadStage.appendChild(el("rect", { x: 322, y: 360, width: 98, height: 248, fill: "url(#patConcrete)", stroke: "var(--cad-line-heavy)", "stroke-width": 1.6 }));
+    // Acoustic Deflection Head Joint at slab soffit (y=360..374)
+    cadStage.appendChild(el("rect", { x: 322, y: 360, width: 98, height: 14, fill: "var(--cad-epdm)", stroke: "var(--cad-line-heavy)", "stroke-width": 1 }));
+
+    // 120 mm Stone Mineral Wool (x=234..322) + Exterior Al-Foil VCL at x=234
+    cadStage.appendChild(el("rect", { x: 234, y: 42, width: 88, height: 566, fill: "url(#patWoolV)", stroke: "var(--cad-wool-stroke)", "stroke-width": 1.1 }));
+    cadStage.appendChild(el("line", { x1: 234, y1: 42, x2: 234, y2: 608, stroke: "var(--cad-fire)", "stroke-width": 3.2 }));
+
+    // 8 mm FRP Thermal-Break Helping-Hand Brackets (y=120, 222, 485)
+    [120, 222, 485].forEach(by => {
+      cadStage.appendChild(el("rect", { x: 192, y: by - 5, width: 122, height: 10, fill: "url(#patSteel)", stroke: "var(--cad-line-heavy)", "stroke-width": 1.1 }));
+      cadStage.appendChild(el("rect", { x: 312, y: by - 12, width: 10, height: 24, fill: "url(#patFrp)", stroke: "var(--cad-frp-stroke)", "stroke-width": 1.2 }));
+    });
+
+    // Vertical Aluminum T-Carrier Rail (x=182..192) & 30 mm Hollow-Core Terracotta Panels (translate slightly with dx)
+    const cladG = el("g", { transform: `translate(0, ${(dx * 0.45).toFixed(1)})` });
+    cladG.appendChild(el("rect", { x: 182, y: 42, width: 10, height: 566, fill: "url(#patAlu)", stroke: "var(--cad-alu-stroke)", "stroke-width": 1.2 }));
+    for (let ty = 46; ty < 580; ty += 92) {
+      cladG.appendChild(el("rect", { x: 146, y: ty, width: 30, height: 84, fill: "url(#patTerra)", stroke: "var(--cad-tc-stroke)", "stroke-width": 1.4 }));
+      // Hollow extrusion cores inside terracotta
+      cladG.appendChild(el("rect", { x: 154, y: ty + 10, width: 14, height: 28, fill: "var(--cad-alu-chamber)", stroke: "var(--cad-tc-stroke)", "stroke-width": 0.8 }));
+      cladG.appendChild(el("rect", { x: 154, y: ty + 46, width: 14, height: 28, fill: "var(--cad-alu-chamber)", stroke: "var(--cad-tc-stroke)", "stroke-width": 0.8 }));
+      // Concealed Agraffe Clip
+      cladG.appendChild(el("rect", { x: 176, y: ty + 36, width: 7, height: 12, fill: "var(--cad-steel)", stroke: "var(--cad-line-heavy)", "stroke-width": 0.9 }));
+    }
+    cadStage.appendChild(cladG);
+
+    // Intumescent Open-State Cavity Fire Barrier at Slab Edge (y=282..302)
+    const swollen = state.mode === "fire";
+    cadStage.appendChild(el("rect", {
+      x: swollen ? 176 : 206, y: 282,
+      width: swollen ? 58 : 28, height: 20,
+      fill: "var(--cad-fire)", stroke: "var(--cad-line-heavy)", "stroke-width": 1.2
+    }));
+    cadStage.appendChild(el("text", {
+      x: 34, y: 296,
+      "font-family": "Fira Code, monospace", "font-size": 9.5, "font-weight": 700, fill: "var(--cad-fire)"
+    }, swollen ? "EI 120 SWELLED SHUT" : "OPEN-STATE BARRIER"));
+
+    // True mm Horizontal Layer Dimensions at Top
+    addDimH(cadStage, 146, 176, 42, "30", "above");
+    addDimH(cadStage, 176, 234, 42, "40 CAV", "above");
+    addDimH(cadStage, 234, 322, 42, "120 WOOL", "above");
+    addDimH(cadStage, 322, 420, 42, "250 RC WALL", "above");
+  }
+
+  /* =====================================================================
+     ASSEMBLY 6: HORIZONTAL SECTIONAL MULLION PLAN CUT (TRUE 1:2 DETAIL)
+     ===================================================================== */
+  function drawMullionPlan(dx) {
+    const isSplit = state.mullionVariant === "split";
+    const hasSteel = state.steelStiffener;
+
+    // Left Fixed Panel (Glass + Left Frame)
+    // Left DGU: 10 HS Low-E (y=102..126) + 16 Argon (y=126..162) + 10.76 Ac. PVB (y=162..188)
+    cadStage.appendChild(el("rect", { x: 64, y: 102, width: 394, height: 24, fill: "url(#patGlass)", stroke: "var(--cad-glass-stroke)", "stroke-width": 1.5 }));
+    cadStage.appendChild(el("rect", { x: 64, y: 162, width: 394, height: 26, fill: "url(#patGlass)", stroke: "var(--cad-glass-stroke)", "stroke-width": 1.5 }));
+    // Swisspacer Warm-Edge Spacer (Left)
+    cadStage.appendChild(el("rect", { x: 312, y: 126, width: 28, height: 36, fill: "var(--pass)", stroke: "var(--cad-line-heavy)", "stroke-width": 1.2 }));
+    cadStage.appendChild(el("rect", { x: 340, y: 126, width: 16, height: 36, fill: "var(--cad-epdm)" }));
+
+    // Left 15x6 mm SSG Structural Silicone Bite + Thermalbond Tape
+    cadStage.appendChild(el("rect", { x: 356, y: 188, width: 52, height: 16, fill: "var(--accent)", stroke: "var(--cad-line-heavy)", "stroke-width": 1.1 }));
+    cadStage.appendChild(el("rect", { x: 410, y: 188, width: 16, height: 16, fill: "var(--cad-dim-text)" }));
+
+    // Exterior Weatherseal Silicone + Closed-Cell PE Backer Rod at Center Joint (x=462..498)
+    const gapShift = isSplit ? dx * 0.65 : 0;
+    cadStage.appendChild(el("rect", { x: 458, y: 102, width: Math.max(12, 44 + gapShift), height: 18, fill: "var(--cad-epdm)", stroke: "var(--accent)", "stroke-width": 1.3 }));
+    cadStage.appendChild(el("circle", { cx: 480 + gapShift * 0.5, cy: 136, r: 14, fill: "var(--cad-dim-text)", stroke: "var(--cad-line-heavy)", "stroke-width": 1 }));
+
+    if (isSplit) {
+      // FEMALE SPLIT MULLION (LEFT HALF, x=356..474)
+      // Exterior carrier nose (y=204..228)
+      cadStage.appendChild(el("rect", { x: 356, y: 204, width: 118, height: 24, fill: "url(#patAlu)", stroke: "var(--cad-alu-stroke)", "stroke-width": 1.5 }));
+      // 34 mm PA66-GF25 Twin Thermal Break Struts (y=228..272)
+      cadStage.appendChild(el("rect", { x: 386, y: 228, width: 12, height: 44, fill: "var(--cad-pa66)", stroke: "var(--cad-frp-stroke)", "stroke-width": 1.1 }));
+      cadStage.appendChild(el("rect", { x: 448, y: 228, width: 12, height: 44, fill: "var(--cad-pa66)", stroke: "var(--cad-frp-stroke)", "stroke-width": 1.1 }));
+      // Interior Female Structural Chamber (y=272..446)
+      cadStage.appendChild(el("path", { d: "M374 272 H474 V302 H462 V358 H474 V446 H374 Z", fill: "url(#patAlu)", stroke: "var(--cad-alu-stroke)", "stroke-width": 1.6 }));
+      cadStage.appendChild(el("rect", { x: 386, y: 286, width: 66, height: 146, fill: "var(--cad-alu-chamber)", stroke: "var(--cad-alu-stroke)", "stroke-width": 1 }));
+      if (hasSteel) {
+        cadStage.appendChild(el("rect", { x: 394, y: 294, width: 50, height: 130, fill: "url(#patSteel)", stroke: "var(--cad-line-heavy)", "stroke-width": 1.3 }));
+        cadStage.appendChild(el("rect", { x: 404, y: 304, width: 30, height: 110, fill: "var(--cad-alu-chamber)", stroke: "var(--cad-line)", "stroke-width": 0.8 }));
+      }
+
+      // RIGHT PANEL + MALE SPLIT MULLION (translates live with drift slider!)
+      const rightG = el("g", { transform: `translate(${gapShift.toFixed(1)}, 0)` });
+      // Right DGU
+      rightG.appendChild(el("rect", { x: 502, y: 102, width: 394, height: 24, fill: "url(#patGlass)", stroke: "var(--cad-glass-stroke)", "stroke-width": 1.5 }));
+      rightG.appendChild(el("rect", { x: 502, y: 162, width: 394, height: 26, fill: "url(#patGlass)", stroke: "var(--cad-glass-stroke)", "stroke-width": 1.5 }));
+      // Swisspacer (Right)
+      rightG.appendChild(el("rect", { x: 620, y: 126, width: 28, height: 36, fill: "var(--pass)", stroke: "var(--cad-line-heavy)", "stroke-width": 1.2 }));
+      rightG.appendChild(el("rect", { x: 604, y: 126, width: 16, height: 36, fill: "var(--cad-epdm)" }));
+      // Right 15x6 mm SSG Structural Silicone Bite
+      rightG.appendChild(el("rect", { x: 552, y: 188, width: 52, height: 16, fill: "var(--accent)", stroke: "var(--cad-line-heavy)", "stroke-width": 1.1 }));
+      rightG.appendChild(el("rect", { x: 534, y: 188, width: 16, height: 16, fill: "var(--cad-dim-text)" }));
+
+      // Male Exterior Carrier Nose
+      rightG.appendChild(el("rect", { x: 486, y: 204, width: 118, height: 24, fill: "url(#patAlu)", stroke: "var(--cad-alu-stroke)", "stroke-width": 1.5 }));
+      // Male 34 mm PA66-GF25 Thermal Break
+      rightG.appendChild(el("rect", { x: 500, y: 228, width: 12, height: 44, fill: "var(--cad-pa66)", stroke: "var(--cad-frp-stroke)", "stroke-width": 1.1 }));
+      rightG.appendChild(el("rect", { x: 562, y: 228, width: 12, height: 44, fill: "var(--cad-pa66)", stroke: "var(--cad-frp-stroke)", "stroke-width": 1.1 }));
+      // Male Interior Structural Chamber + Interlocking Tongue
+      rightG.appendChild(el("path", { d: "M486 272 H586 V446 H486 V350 H466 V310 H486 Z", fill: "url(#patAlu)", stroke: "var(--cad-alu-stroke)", "stroke-width": 1.6 }));
+      rightG.appendChild(el("rect", { x: 508, y: 286, width: 66, height: 146, fill: "var(--cad-alu-chamber)", stroke: "var(--cad-alu-stroke)", "stroke-width": 1 }));
+      if (hasSteel) {
+        rightG.appendChild(el("rect", { x: 516, y: 294, width: 50, height: 130, fill: "url(#patSteel)", stroke: "var(--cad-line-heavy)", "stroke-width": 1.3 }));
+        rightG.appendChild(el("rect", { x: 526, y: 304, width: 30, height: 110, fill: "var(--cad-alu-chamber)", stroke: "var(--cad-line)", "stroke-width": 0.8 }));
+      }
+      cadStage.appendChild(rightG);
+
+      // 3-LINE EPDM GASKETS IN SPLIT JOINT (Line 1 Wiper, Line 2 PER Baffle, Line 3 Airtight Bulb)
+      // Line 1: Outer Weather Wiper (y=192)
+      cadStage.appendChild(el("path", { d: `M468 186 Q${480 + gapShift * 0.5} 198 ${492 + gapShift} 186`, fill: "none", stroke: "var(--cad-epdm-stroke)", "stroke-width": 4.5, "stroke-linecap": "round" }));
+      // Line 2: PER Rainscreen Baffle (y=278)
+      cadStage.appendChild(el("rect", { x: 472, y: 272, width: Math.max(8, 16 + gapShift), height: 12, rx: 3, fill: "var(--cad-epdm)", stroke: "var(--cad-epdm-stroke)", "stroke-width": 1.2 }));
+      // Line 3: Interior Airtight Compression Bulb (y=392)
+      cadStage.appendChild(el("circle", { cx: 480 + gapShift * 0.5, cy: 392, r: 8.5, fill: "var(--cad-epdm)", stroke: "var(--cad-epdm-stroke)", "stroke-width": 1.6 }));
+    } else {
+      // STICK-BUILT SINGLE CONTINUOUS MULLION (No split joint)
+      // Right DGU
+      cadStage.appendChild(el("rect", { x: 502, y: 102, width: 394, height: 24, fill: "url(#patGlass)", stroke: "var(--cad-glass-stroke)", "stroke-width": 1.5 }));
+      cadStage.appendChild(el("rect", { x: 502, y: 162, width: 394, height: 26, fill: "url(#patGlass)", stroke: "var(--cad-glass-stroke)", "stroke-width": 1.5 }));
+      cadStage.appendChild(el("rect", { x: 620, y: 126, width: 28, height: 36, fill: "var(--pass)", stroke: "var(--cad-line-heavy)", "stroke-width": 1.2 }));
+      cadStage.appendChild(el("rect", { x: 552, y: 188, width: 52, height: 16, fill: "var(--accent)", stroke: "var(--cad-line-heavy)", "stroke-width": 1.1 }));
+
+      // Single Continuous Exterior Nose + Thermal Isolator + One-Piece Box Mullion
+      cadStage.appendChild(el("rect", { x: 356, y: 204, width: 248, height: 24, fill: "url(#patAlu)", stroke: "var(--cad-alu-stroke)", "stroke-width": 1.6 }));
+      cadStage.appendChild(el("rect", { x: 444, y: 228, width: 72, height: 44, fill: "var(--cad-pa66)", stroke: "var(--cad-frp-stroke)", "stroke-width": 1.2 }));
+      cadStage.appendChild(el("rect", { x: 400, y: 272, width: 160, height: 174, fill: "url(#patAlu)", stroke: "var(--cad-alu-stroke)", "stroke-width": 1.6 }));
+      cadStage.appendChild(el("rect", { x: 416, y: 286, width: 128, height: 146, fill: "var(--cad-alu-chamber)", stroke: "var(--cad-alu-stroke)", "stroke-width": 1 }));
+      if (hasSteel) {
+        cadStage.appendChild(el("rect", { x: 428, y: 298, width: 104, height: 122, fill: "url(#patSteel)", stroke: "var(--cad-line-heavy)", "stroke-width": 1.4 }));
+        cadStage.appendChild(el("rect", { x: 442, y: 312, width: 76, height: 94, fill: "var(--cad-alu-chamber)", stroke: "var(--cad-line)", "stroke-width": 0.9 }));
+      }
+      cadStage.appendChild(el("text", { x: 480, y: 472, "text-anchor": "middle", "font-family": "Fira Code, monospace", "font-size": 10, "font-weight": 700, fill: "var(--accent)" }, "STICK SINGLE MULLION (NO SPLIT JOINT // SITE GLAZED)"));
+    }
+
+    // True mm Plan Dimension Chains
+    addDimH(cadStage, 374, 586 + gapShift, 515, isSplit ? "65 SPLIT SIGHTLINE (1:2)" : "60 STICK SIGHTLINE (1:2)", "below");
+    addDimV(cadStage, 86, 102, 188, "36.76 DGU", "left");
+    addDimV(cadStage, 86, 228, 272, "34 PA66", "left");
+    addDimV(cadStage, 86, 272, 446, "180 BOX", "left");
+    addDimH(cadStage, 356, 408, 560, "15x6 SSG BITE", "below");
+  }
+
+  /* =====================================================================
+     5 PHYSICS OVERLAY LAYERS
+     ===================================================================== */
+  function drawPhysicsOverlay(dx) {
+    const m = state.mode;
+    if (m === "cad") return;
+
+    const isPlan = state.sys === "mullion";
+
+    if (m === "thermal") {
+      // Color-coded thermal gradient + isotherm contours
+      if (isPlan) {
+        cadStage.appendChild(el("rect", { x: 64, y: 98, width: 832, height: 110, fill: "#ef4444", opacity: 0.14 }));
+        cadStage.appendChild(el("rect", { x: 356, y: 228, width: 250, height: 44, fill: "#f59e0b", opacity: 0.22 }));
+        cadStage.appendChild(el("rect", { x: 356, y: 272, width: 250, height: 174, fill: "#3b82f6", opacity: 0.14 }));
+        // Isotherm contour lines
+        [236, 250, 264].forEach((iy, idx) => {
+          const cols = ["#ef4444", "#f59e0b", "#3b82f6"];
+          const lbls = ["58\u00B0C", "41\u00B0C", "26\u00B0C"];
+          cadStage.appendChild(el("line", { x1: 310, y1: iy, x2: 660, y2: iy, stroke: cols[idx], "stroke-width": 1.6, "stroke-dasharray": "6,3" }));
+          cadStage.appendChild(el("text", { x: 668, y: iy + 3, "font-family": "Fira Code, monospace", "font-size": 9.5, "font-weight": 700, fill: cols[idx] }, lbls[idx]));
+        });
+        cadStage.appendChild(el("text", { x: 700, y: 145, "font-family": "Fira Code, monospace", "font-size": 10, "font-weight": 700, fill: "#ef4444" }, "EXTERIOR 45\u00B0C / 72\u00B0C SURF"));
+        cadStage.appendChild(el("text", { x: 700, y: 365, "font-family": "Fira Code, monospace", "font-size": 10, "font-weight": 700, fill: "#3b82f6" }, "INTERIOR 24\u00B0C (f_Rsi \u2265 0.72)"));
+      } else {
+        cadStage.appendChild(el("rect", { x: 90, y: 36, width: 350, height: 576, fill: "url(#thermGradH)" }));
+        // Vertical isotherm curves across thermal break
+        [218, 252, 290].forEach((ix, idx) => {
+          const cols = ["#ef4444", "#f59e0b", "#3b82f6"];
+          const lbls = ["68\u00B0C", "42\u00B0C", "24\u00B0C"];
+          cadStage.appendChild(el("path", {
+            d: `M${ix} 45 Q${ix + 8} 255 ${ix} 330 Q${ix - 6} 460 ${ix} 605`,
+            fill: "none", stroke: cols[idx], "stroke-width": 1.8, "stroke-dasharray": "6,3"
+          }));
+          cadStage.appendChild(el("text", { x: ix - 14, y: 616, "font-family": "Fira Code, monospace", "font-size": 9.5, "font-weight": 700, fill: cols[idx] }, lbls[idx]));
+        });
+        cadStage.appendChild(el("text", { x: 475, y: 65, "font-family": "Fira Code, monospace", "font-size": 10.5, "font-weight": 700, fill: "#f59e0b" }, "ISOTHERM MODE // \u0394T = 48\u00B0C SURFACE-TO-INTERIOR"));
+      }
+    }
+
+    if (m === "fire") {
+      if (isPlan) {
+        cadStage.appendChild(el("text", { x: 480, y: 585, "text-anchor": "middle", "font-family": "Fira Code, monospace", "font-size": 11, "font-weight": 700, fill: "#ef4444" }, "EUROCLASS A1 ALUMINUM / GLASS — PERIMETER SAFING LOCATED AT HORIZONTAL SLAB EDGE"));
+      } else {
+        // 900 C Compartment Fire Plume in Lower Floor N-1
+        cadStage.appendChild(el("path", {
+          d: "M310 618 Q295 530 350 490 Q395 520 435 478 Q475 535 495 618 Z",
+          fill: "#ef4444", opacity: 0.25, stroke: "#ef4444", "stroke-width": 1.6
+        }));
+        cadStage.appendChild(el("text", { x: 320, y: 585, "font-family": "Fira Code, monospace", "font-size": 11, "font-weight": 700, fill: "#ef4444" }, "COMPARTMENT FIRE TEST (900\u00B0C // ASTM E2307)"));
+        // Sprinkler cooling cone (UCW, Outrigger, SCW, DSF)
+        if (state.sys !== "rain") {
+          const spX = state.sys === "ucw" ? 386 : (state.sys === "dsf" ? 396 : 392);
+          const spY = state.sys === "outrigger" ? 500 : 466;
+          for (let k = -3; k <= 3; k++) {
+            cadStage.appendChild(el("line", {
+              x1: spX, y1: spY, x2: 268, y2: spY + 46 + k * 14,
+              stroke: "#3b82f6", "stroke-width": 1.4, "stroke-dasharray": "4,3"
+            }));
+          }
+          cadStage.appendChild(el("text", { x: 455, y: spY + 6, "font-family": "Fira Code, monospace", "font-size": 9.5, "font-weight": 700, fill: "#3b82f6" }, "WINDOW-WETTING CURTAIN (\u2264600 mm)"));
         }
+        // Highlight 3-hr firestop barrier zone
+        cadStage.appendChild(el("text", { x: 455, y: 245, "font-family": "Fira Code, monospace", "font-size": 10.5, "font-weight": 700, fill: "#22c55e" }, "UPPER FLOOR N PROTECTED // 3-HR REI + F-RATING"));
       }
     }
-    if (curMode === "rain") {
-      // Wind-driven rain droplets + inward vapor pressure arrows
-      for (let i = 0; i < 6; i++) {
-        const rx = 35 + ((rainFlow * 1.8 + i * 32) % 175);
-        const ry = 80 + ((rainFlow * 2.1 + i * 75) % 450);
-        svg.appendChild(svgEl("line", { x1: rx, y1: ry, x2: rx + 18, y2: ry + 10, stroke: "#2563eb", "stroke-width": 2 }));
+
+    if (m === "per") {
+      if (isPlan) {
+        // Wind-driven rain + PER pressure arrows at outer joint
+        [150, 260, 480, 700, 810].forEach(rx => {
+          cadStage.appendChild(el("line", { x1: rx, y1: 42, x2: rx, y2: 88, stroke: "#3b82f6", "stroke-width": 1.8, "marker-end": "url(#arrBlue)" }));
+        });
+        cadStage.appendChild(el("text", { x: 480, y: 66, "text-anchor": "middle", "font-family": "Fira Code, monospace", "font-size": 10.5, "font-weight": 700, fill: "#3b82f6" }, "750 Pa MONSOON PER // EQUALIZED AT LINE 2, AIRTIGHT AT LINE 3"));
+      } else {
+        // Monsoon wind-driven rain droplets
+        for (let i = 0; i < 6; i++) {
+          const rx = 28 + (i % 3) * 44;
+          const ry = 85 + i * 82;
+          cadStage.appendChild(el("line", { x1: rx, y1: ry, x2: rx + 26, y2: ry + 14, stroke: "#3b82f6", "stroke-width": 1.8, "marker-end": "url(#arrBlue)" }));
+        }
+        // Mumbai +2,543 Pa Inward Vapor Drive Arrow arrested at Exterior Foil VCL
+        cadStage.appendChild(el("line", { x1: 78, y1: 350, x2: 228, y2: 350, stroke: "#ef4444", "stroke-width": 2.4, "marker-end": "url(#arrRed)" }));
+        cadStage.appendChild(el("text", { x: 18, y: 336, "font-family": "Fira Code, monospace", "font-size": 9.5, "font-weight": 700, fill: "#ef4444" }, "+2,543 Pa VAPOR DRIVE"));
+        cadStage.appendChild(el("text", { x: 18, y: 368, "font-family": "Fira Code, monospace", "font-size": 9, "font-weight": 600, fill: "#ef4444" }, "STOPPED BY EXT. FOIL VCL"));
       }
-      svg.appendChild(svgEl("path", { d: "M 90 190 L 210 190", stroke: "#dc2626", "stroke-width": 3, "marker-end": "url(#arr)" }));
-      svg.appendChild(svgEl("text", { x: 22, y: 182, "font-size": 10.5, "font-weight": 700, fill: "#dc2626", "font-family": "monospace" }, "Mumbai +2,543 Pa Inward Vapor"));
-      svg.appendChild(svgEl("text", { x: 22, y: 204, "font-size": 10, fill: "#b91c1c", "font-family": "monospace" }, "Stopped by Exterior Foil VCL!"));
     }
-    if (curMode === "seismic") {
-      svg.appendChild(svgEl("text", { x: 430, y: 245, "font-size": 11.5, "font-weight": 700, fill: "#b8441e", "font-family": "monospace" }, `\u2194 IS 1893 Inter-Storey Drift: \u0394 = ${(driftX*0.9).toFixed(1)} mm`));
+
+    if (m === "seismic") {
+      const maxD = getActiveMaxDrift();
+      const pass = Math.abs(dx) <= maxD;
+      const col = pass ? "#22c55e" : "#ef4444";
+      if (isPlan) {
+        cadStage.appendChild(el("line", { x1: 420, y1: 580, x2: 540, y2: 580, stroke: col, "stroke-width": 2.2, "marker-start": pass ? "url(#arrGreen)" : "url(#arrRed)", "marker-end": pass ? "url(#arrGreen)" : "url(#arrRed)" }));
+        cadStage.appendChild(el("text", { x: 480, y: 568, "text-anchor": "middle", "font-family": "Fira Code, monospace", "font-size": 10.5, "font-weight": 700, fill: col }, `LIVE IN-PLANE RACKING \u0394 = ${dx.toFixed(1)} mm (LIMIT \u00B1${maxD.toFixed(1)} mm)`));
+      } else {
+        cadStage.appendChild(el("line", { x1: 455, y1: 215, x2: 590, y2: 215, stroke: col, "stroke-width": 2.2, "marker-start": pass ? "url(#arrGreen)" : "url(#arrRed)", "marker-end": pass ? "url(#arrGreen)" : "url(#arrRed)" }));
+        cadStage.appendChild(el("text", { x: 455, y: 202, "font-family": "Fira Code, monospace", "font-size": 10.5, "font-weight": 700, fill: col }, `SEISMIC DRIFT \u0394 = ${dx.toFixed(1)} mm / LIMIT \u00B1${maxD.toFixed(1)} mm`));
+      }
     }
   }
 
-  function loop() {
-    if (curMode !== "inspect") {
-      animPhase += 0.04;
-      renderScene();
-    }
-    requestAnimationFrame(loop);
+  /* =====================================================================
+     NUMBERED CAD CALLOUT PINS
+     ===================================================================== */
+  function drawHotspots() {
+    const asm = ASSEMBLIES[state.sys];
+    asm.parts.forEach(p => {
+      const isSel = p.id === state.selectedPin;
+      const g = el("g", { class: "hotspot" + (isSel ? " selected" : "") });
+      g.appendChild(el("circle", {
+        class: "pin-ring",
+        cx: p.x, cy: p.y, r: isSel ? 12.5 : 10.5,
+        fill: isSel ? "var(--accent)" : "var(--cad-pin-bg)",
+        stroke: isSel ? "var(--text)" : "var(--cad-pin-ring)",
+        "stroke-width": isSel ? 2 : 1.4
+      }));
+      g.appendChild(el("text", {
+        x: p.x, y: p.y + 3.5,
+        "text-anchor": "middle",
+        "font-family": "Fira Code, monospace",
+        "font-size": 9.5,
+        "font-weight": 700,
+        fill: isSel ? "#ffffff" : "var(--cad-pin-text)"
+      }, String(p.id)));
+      g.addEventListener("click", () => {
+        state.selectedPin = p.id;
+        updateInspector();
+        render();
+      });
+      cadStage.appendChild(g);
+    });
   }
 
+  /* =====================================================================
+     MASTER RENDER LOOP
+     ===================================================================== */
+  function render() {
+    cadStage.innerHTML = "";
+    const asm = ASSEMBLIES[state.sys];
+    const isPlan = state.sys === "mullion";
+
+    drawSheetFrame(asm, isPlan);
+
+    const dx = state.driftMm;
+    if (state.sys === "ucw") drawUCW(dx);
+    else if (state.sys === "outrigger") drawOutrigger(dx);
+    else if (state.sys === "scw") drawSCW(dx);
+    else if (state.sys === "dsf") drawDSF(dx);
+    else if (state.sys === "rain") drawRainscreen(dx);
+    else if (state.sys === "mullion") drawMullionPlan(dx);
+
+    drawPhysicsOverlay(dx);
+    drawHotspots();
+  }
+
+  function tick() {
+    if (state.playing && !prefersReducedMotion) {
+      state.playPhase += 0.032;
+      const maxAmp = Math.min(22, getActiveMaxDrift() + 2);
+      state.driftMm = Math.round(Math.sin(state.playPhase) * maxAmp * 2) / 2;
+      driftSlider.value = String(state.driftMm);
+      updateDriftTelemetry();
+      render();
+    }
+    requestAnimationFrame(tick);
+  }
+
+  /* Initialize */
+  updateSubOptions();
+  updateKPIs();
+  updateDriftTelemetry();
   updateInspector();
-  renderScene();
-  requestAnimationFrame(loop);
+  render();
+  requestAnimationFrame(tick);
 })();
 </script>
 </body>
