@@ -3,244 +3,337 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>India High-Rise &amp; Mixed-Use Open Engineering Workbench</title>
+<title>India High-Rise &amp; Mixed-Use — Architectural Engineering Workbench</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Fira+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
 <style>
   :root {
-    --bg: #07080c;
-    --surface: rgba(17, 18, 24, 0.68);
-    --surface-2: rgba(27, 29, 38, 0.72);
-    --surface-solid: #111218;
-    --border: rgba(255, 255, 255, 0.11);
+    --bg: #07080b;
+    --surface: rgba(16, 17, 22, 0.72);
+    --surface-2: rgba(25, 27, 35, 0.78);
+    --surface-solid: #101116;
+    --border: rgba(255, 255, 255, 0.10);
     --border-strong: rgba(255, 255, 255, 0.24);
     --text: #fafafa;
     --muted: #a1a1aa;
     --accent: #e05a36;
-    --accent-soft: rgba(224, 90, 54, 0.16);
+    --accent-soft: rgba(224, 90, 54, 0.15);
     --pass: #22c55e;
-    --pass-soft: rgba(34, 197, 94, 0.15);
+    --pass-soft: rgba(34, 197, 94, 0.14);
     --warn: #f59e0b;
-    --warn-soft: rgba(245, 158, 11, 0.15);
+    --warn-soft: rgba(245, 158, 11, 0.14);
     --fail: #ef4444;
-    --fail-soft: rgba(239, 68, 68, 0.15);
-    --shadow-float: 0 20px 48px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-    --grid-line: rgba(255, 255, 255, 0.04);
+    --fail-soft: rgba(239, 68, 68, 0.14);
+    --shadow-float: 0 24px 54px rgba(0, 0, 0, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    --grid-line: rgba(255, 255, 255, 0.038);
     --orb-1: rgba(224, 90, 54, 0.16);
-    --orb-2: rgba(99, 102, 241, 0.14);
-    --font-sans: 'Fira Sans', system-ui, -apple-system, sans-serif;
+    --orb-2: rgba(71, 85, 105, 0.18);
+    --font-sans: 'Outfit', system-ui, -apple-system, sans-serif;
     --font-mono: 'Fira Code', ui-monospace, monospace;
   }
+
   html[data-theme="light"] {
-    --bg: #f1f2f6;
-    --surface: rgba(255, 255, 255, 0.74);
-    --surface-2: rgba(248, 249, 252, 0.86);
+    --bg: #f5f5f3;
+    --surface: rgba(255, 255, 255, 0.78);
+    --surface-2: rgba(248, 248, 246, 0.90);
     --surface-solid: #ffffff;
     --border: rgba(24, 24, 27, 0.10);
-    --border-strong: rgba(24, 24, 27, 0.22);
+    --border-strong: rgba(24, 24, 27, 0.24);
     --text: #18181b;
     --muted: #52525b;
     --accent: #bf4520;
-    --accent-soft: rgba(191, 69, 32, 0.11);
+    --accent-soft: rgba(191, 69, 32, 0.10);
     --pass: #15803d;
-    --pass-soft: rgba(21, 128, 61, 0.11);
+    --pass-soft: rgba(21, 128, 61, 0.10);
     --warn: #b45309;
-    --warn-soft: rgba(180, 83, 9, 0.11);
+    --warn-soft: rgba(180, 83, 9, 0.10);
     --fail: #b91c1c;
-    --fail-soft: rgba(185, 28, 28, 0.11);
-    --shadow-float: 0 20px 40px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    --fail-soft: rgba(185, 28, 28, 0.10);
+    --shadow-float: 0 20px 44px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.95);
     --grid-line: rgba(24, 24, 27, 0.045);
-    --orb-1: rgba(191, 69, 32, 0.12);
-    --orb-2: rgba(59, 130, 246, 0.10);
+    --orb-1: rgba(191, 69, 32, 0.11);
+    --orb-2: rgba(100, 116, 139, 0.12);
   }
+
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { max-width: 100%; overflow-x: clip; font-family: var(--font-sans); background: var(--bg); color: var(--text); font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  html { scroll-behavior: smooth; }
+  html, body {
+    max-width: 100%; overflow-x: clip;
+    font-family: var(--font-sans); background: var(--bg); color: var(--text);
+    font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased;
+  }
   button, input, select { font-family: inherit; }
   button { cursor: pointer; }
   svg { max-width: 100%; height: auto; }
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+  section[id] { scroll-margin-top: 86px; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
 
-  /* Spatial Ambient Backdrop */
+  /* Spatial Backdrop */
   .spatial-backdrop {
     position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
     background:
-      radial-gradient(660px circle at 10% 8%, var(--orb-1), transparent 65%),
-      radial-gradient(740px circle at 90% 80%, var(--orb-2), transparent 68%);
+      radial-gradient(760px circle at 14% 8%, var(--orb-1), transparent 64%),
+      radial-gradient(720px circle at 88% 72%, var(--orb-2), transparent 66%);
   }
   .spatial-grid-bg {
-    position: absolute; inset: -15% -5%;
+    position: absolute; inset: -16% -6%;
     background-image:
       linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
       linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-    background-size: 42px 42px;
-    mask-image: radial-gradient(ellipse at center, black 42%, transparent 90%);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse at center, black 45%, transparent 92%);
   }
 
-  header {
-    position: sticky; top: 0; z-index: 30;
-    display: flex; align-items: center; justify-content: space-between; gap: 16px;
-    padding: 14px 28px; background: var(--surface);
-    backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%);
+  /* Sticky Top Navigation */
+  .nav-wrap {
+    position: sticky; top: 0; z-index: 40;
+    background: var(--surface);
+    backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%);
     border-bottom: 1px solid var(--border);
   }
-  .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
-  .brand-icon {
+  .nav-inner {
+    max-width: 1380px; margin: 0 auto; padding: 12px 28px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); }
+  .brand-mark {
     width: 36px; height: 36px; border-radius: 8px; border: 1px solid var(--border-strong);
     background: var(--surface-2); display: grid; place-items: center; flex-shrink: 0;
   }
-  .brand h1 { font-size: 1rem; font-weight: 700; letter-spacing: -0.01em; }
-  .brand-sub { font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); }
-  .hdr-actions { display: flex; align-items: center; gap: 8px; }
+  .brand-name { font-weight: 700; font-size: 0.98rem; letter-spacing: -0.01em; }
+  .brand-tag { font-family: var(--font-mono); font-size: 0.68rem; color: var(--muted); display: block; }
+
+  .nav-links { display: flex; align-items: center; gap: 4px; }
+  .nav-link {
+    padding: 8px 12px; border-radius: 7px; font-size: 0.86rem; font-weight: 500;
+    color: var(--muted); text-decoration: none; transition: color 150ms ease, background-color 150ms ease;
+  }
+  .nav-link:hover { color: var(--text); background: var(--surface-2); }
+
+  .nav-actions { display: flex; align-items: center; gap: 8px; }
   .btn {
-    display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 0 12px;
-    border-radius: 8px; border: 1px solid var(--border); background: var(--surface-2);
-    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-    color: var(--text); font-size: 0.82rem; font-weight: 500; text-decoration: none;
-    transition: transform 180ms ease, border-color 180ms ease;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 40px; padding: 0 15px; border-radius: 8px;
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+    font-size: 0.86rem; font-weight: 600; text-decoration: none;
+    transition: transform 180ms ease, border-color 180ms ease, background-color 180ms ease;
   }
   .btn:hover { border-color: var(--border-strong); transform: translateY(-1px); }
-  .btn.active { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+  .btn.primary:hover { filter: brightness(1.06); }
+  .btn.icon-only { width: 40px; padding: 0; }
 
+  /* Main Container */
   main {
     position: relative; z-index: 1;
-    max-width: 1440px; margin: 0 auto; padding: 24px 28px 56px;
-    display: flex; flex-direction: column; gap: 20px; perspective: 1200px;
+    max-width: 1380px; margin: 0 auto; padding: 36px 28px 64px;
+    display: flex; flex-direction: column; gap: 40px; perspective: 1200px;
   }
 
-  .panel {
+  .eyebrow {
+    font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent);
+  }
+  .glass-panel {
     background: var(--surface);
-    backdrop-filter: blur(16px) saturate(135%); -webkit-backdrop-filter: blur(16px) saturate(135%);
-    border: 1px solid var(--border); border-radius: 12px; padding: 20px;
+    backdrop-filter: blur(18px) saturate(135%); -webkit-backdrop-filter: blur(18px) saturate(135%);
+    border: 1px solid var(--border); border-radius: 14px; padding: 26px;
     box-shadow: var(--shadow-float);
-    transform-style: preserve-3d;
-    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease;
   }
-  .eyebrow { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 6px; }
-  .panel-title { font-size: 1.12rem; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 4px; }
-  .panel-sub { font-size: 0.86rem; color: var(--muted); }
 
-  /* Top Hero Spatial Intro + 3D Isometric Stack */
-  .hero-spatial { display: grid; grid-template-columns: 1.5fr 1fr; gap: 18px; align-items: stretch; }
+  /* Hero Landing Showcase */
+  .hero {
+    display: grid; grid-template-columns: 1.18fr 0.92fr; gap: 28px; align-items: center;
+    padding: 18px 0 8px;
+  }
+  .hero-copy h1 {
+    font-size: clamp(2.1rem, 4.1vw, 3.35rem);
+    font-weight: 800; line-height: 1.06; letter-spacing: -0.03em;
+    margin: 12px 0 16px;
+  }
+  .hero-copy p {
+    font-size: 1.04rem; color: var(--muted); max-width: 54ch; margin-bottom: 24px;
+  }
+  .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 26px; }
+  .hero-cta .btn { min-height: 46px; padding: 0 20px; font-size: 0.92rem; }
+  .hero-stats {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+    border-top: 1px solid var(--border); padding-top: 20px;
+  }
+  .stat-v { font-family: var(--font-mono); font-size: 1.25rem; font-weight: 600; }
+  .stat-k { font-size: 0.78rem; color: var(--muted); }
+
+  /* 3D Isometric Hero Configurator */
+  .iso-card { padding: 22px; display: flex; flex-direction: column; gap: 12px; }
+  .iso-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
   .iso-stage {
-    position: relative; height: 220px; display: grid; place-items: center;
-    perspective: 950px; overflow: hidden; margin: 8px 0;
+    position: relative; height: 260px; display: grid; place-items: center;
+    perspective: 950px; overflow: hidden;
+    border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2);
   }
   .iso-stack {
-    position: relative; width: 124px; height: 124px;
+    position: relative; width: 138px; height: 138px;
     transform-style: preserve-3d;
     transform: rotateX(58deg) rotateZ(-42deg);
     transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .iso-stack.flat { transform: rotateX(0deg) rotateZ(0deg) scale(1.05); }
+  .iso-stack.flat { transform: rotateX(0deg) rotateZ(0deg) scale(1.06); }
   .iso-layer {
-    position: absolute; inset: 0; border-radius: 6px;
-    border: 1px solid var(--border-strong); background: var(--surface-2);
+    position: absolute; inset: 0; border-radius: 7px;
+    border: 1px solid var(--border-strong); background: var(--surface);
     backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
     display: flex; align-items: center; justify-content: center;
-    font-family: var(--font-mono); font-size: 0.64rem; font-weight: 600; color: var(--text);
-    transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease;
-    cursor: pointer; text-align: center; padding: 4px;
-    box-shadow: 0 8px 18px rgba(0,0,0,0.22);
+    font-family: var(--font-mono); font-size: 0.68rem; font-weight: 600; color: var(--text);
+    transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease, background-color 180ms ease;
+    cursor: pointer; text-align: center; padding: 6px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
   }
-  .iso-layer:hover { border-color: var(--accent); background: var(--accent-soft); }
-  .iso-layer.accent { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
-
-  /* City Selector Strip */
-  .city-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 8px; margin-top: 14px; }
-  .city-btn {
-    text-align: left; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border);
-    background: var(--surface-2); color: var(--text); transition: 150ms ease;
+  .iso-layer:hover, .iso-layer.selected { border-color: var(--accent); background: var(--accent-soft); }
+  .iso-layer.selected { color: var(--accent); }
+  .iso-readout {
+    padding: 12px 14px; border: 1px solid var(--border); border-radius: 8px;
+    background: var(--surface-2); display: flex; justify-content: space-between; align-items: center; gap: 12px;
   }
-  .city-btn:hover { border-color: var(--border-strong); transform: translateY(-1px); }
-  .city-btn.active { border-color: var(--accent); background: var(--accent-soft); }
-  .city-name { font-size: 0.88rem; font-weight: 650; }
-  .city-meta { font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted); margin-top: 2px; }
+  .iso-readout-title { font-weight: 650; font-size: 0.88rem; }
+  .iso-readout-sub { font-family: var(--font-mono); font-size: 0.74rem; color: var(--muted); }
 
-  /* Layout Grids */
-  .split-2 { display: grid; grid-template-columns: 1.15fr 1fr; gap: 18px; }
-  .split-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 14px; }
-  .kpi { padding: 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface-2); }
-  .kpi-k { font-family: var(--font-mono); font-size: 0.68rem; color: var(--muted); text-transform: uppercase; }
-  .kpi-v { font-family: var(--font-mono); font-size: 1.12rem; font-weight: 600; margin-top: 3px; }
-  .kpi-d { font-size: 0.74rem; color: var(--muted); margin-top: 2px; }
+  /* Section Headers */
+  .sec-head {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 14px;
+    margin-bottom: 18px;
+  }
+  .sec-head h2 { font-size: clamp(1.4rem, 2.3vw, 1.85rem); font-weight: 700; letter-spacing: -0.02em; margin-top: 4px; }
+  .sec-head p { color: var(--muted); font-size: 0.94rem; max-width: 62ch; }
 
-  /* Badges */
+  /* 10-City Selector */
+  .city-strip { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .city-pill {
+    padding: 9px 14px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--surface-2); color: var(--muted); font-size: 0.86rem; font-weight: 600;
+    transition: 150ms ease;
+  }
+  .city-pill:hover { color: var(--text); border-color: var(--border-strong); }
+  .city-pill.active { color: var(--text); border-color: var(--accent); background: var(--accent-soft); }
+
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .kpi { padding: 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); }
+  .kpi-k { font-family: var(--font-mono); font-size: 0.68rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .kpi-v { font-family: var(--font-mono); font-size: 1.15rem; font-weight: 600; margin-top: 4px; }
+  .kpi-d { font-size: 0.78rem; color: var(--muted); margin-top: 3px; }
+
   .badge {
-    display: inline-flex; align-items: center; gap: 5px; font-family: var(--font-mono);
-    font-size: 0.7rem; font-weight: 600; padding: 3px 8px; border-radius: 4px; border: 1px solid transparent;
+    display: inline-flex; align-items: center; font-family: var(--font-mono);
+    font-size: 0.7rem; font-weight: 600; padding: 4px 9px; border-radius: 5px; border: 1px solid transparent;
   }
   .badge.pass { color: var(--pass); background: var(--pass-soft); border-color: var(--pass); }
   .badge.warn { color: var(--warn); background: var(--warn-soft); border-color: var(--warn); }
   .badge.fail { color: var(--fail); background: var(--fail-soft); border-color: var(--fail); }
   .badge.neutral { color: var(--muted); background: var(--surface-2); border-color: var(--border); }
+  .flag-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 
-  /* Controls */
-  .controls { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 14px; }
+  /* Collapsible 10-City Matrix */
+  .matrix-wrap { margin-top: 18px; display: none; overflow-x: auto; }
+  .matrix-wrap.open { display: block; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+  th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; }
+  th { font-family: var(--font-mono); font-size: 0.7rem; text-transform: uppercase; color: var(--muted); background: var(--surface-2); }
+  td.mono { font-family: var(--font-mono); font-size: 0.8rem; }
+
+  /* Parametric Workbench Tabs */
+  .lab-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+  .lab-tab {
+    padding: 8px 14px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--surface-2); color: var(--muted); font-size: 0.84rem; font-weight: 600;
+  }
+  .lab-tab.active { color: var(--text); border-color: var(--accent); background: var(--accent-soft); }
+
+  .split-2 { display: grid; grid-template-columns: 1.08fr 1fr; gap: 22px; align-items: start; }
+  .controls { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 6px; }
   .ctrl { display: flex; flex-direction: column; gap: 6px; }
-  .ctrl-head { display: flex; justify-content: space-between; font-size: 0.8rem; }
+  .ctrl-head { display: flex; justify-content: space-between; font-size: 0.82rem; }
   .ctrl-val { font-family: var(--font-mono); font-weight: 600; color: var(--accent); }
   input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
   select {
-    padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border);
-    background: var(--surface-solid); color: var(--text); font-size: 0.84rem;
+    padding: 9px 10px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--surface-solid); color: var(--text); font-size: 0.86rem;
   }
-
-  /* Spec Table */
-  table { width: 100%; border-collapse: collapse; font-size: 0.84rem; margin-top: 12px; }
-  th, td { border: 1px solid var(--border); padding: 9px 10px; text-align: left; }
-  th { font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; color: var(--muted); background: var(--surface-2); }
-  td.mono { font-family: var(--font-mono); font-size: 0.8rem; }
-
   .svg-box {
-    width: 100%; border: 1px solid var(--border); border-radius: 8px; background: var(--surface-2);
-    padding: 12px; margin-top: 12px; overflow: hidden;
+    width: 100%; border: 1px solid var(--border); border-radius: 10px;
+    background: var(--surface-2); padding: 14px; overflow: hidden;
   }
-  .flag-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+
+  /* Modules Gallery & Filter */
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; }
+  .filter-btn {
+    padding: 7px 13px; border-radius: 7px; border: 1px solid var(--border);
+    background: var(--surface-2); color: var(--muted); font-size: 0.82rem; font-weight: 600;
+  }
+  .filter-btn.active { color: var(--text); border-color: var(--accent); background: var(--accent-soft); }
+
+  .modules-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
   .mod-card {
-    border: 1px solid var(--border); border-radius: 10px; padding: 14px;
-    background: var(--surface-2); display: flex; flex-direction: column; gap: 10px;
+    grid-column: span 4; background: var(--surface);
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border); border-radius: 12px; padding: 20px;
+    box-shadow: var(--shadow-float);
+    display: flex; flex-direction: column; gap: 12px;
     transition: transform 200ms ease, border-color 200ms ease;
   }
+  .mod-card.wide { grid-column: span 6; }
   .mod-card:hover { border-color: var(--border-strong); transform: translateY(-3px); }
+  .mod-card h3 { font-size: 1.05rem; font-weight: 700; letter-spacing: -0.01em; }
+  .mod-desc { font-size: 0.85rem; color: var(--muted); }
+  .mod-links { display: flex; flex-direction: column; gap: 7px; margin-top: auto; }
   .mod-link {
-    display: flex; justify-content: space-between; align-items: center; gap: 8px;
-    padding: 8px 10px; border-radius: 6px; border: 1px solid var(--border);
-    background: var(--surface); color: var(--text); text-decoration: none; font-size: 0.79rem;
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    padding: 9px 11px; border-radius: 7px; border: 1px solid var(--border);
+    background: var(--surface-2); color: var(--text); text-decoration: none; font-size: 0.82rem;
     transition: border-color 150ms ease, transform 150ms ease;
   }
   .mod-link:hover { border-color: var(--accent); transform: translateX(2px); }
 
   footer {
     position: relative; z-index: 1;
-    border-top: 1px solid var(--border); padding: 18px 28px; text-align: center;
-    font-size: 0.8rem; color: var(--muted); font-family: var(--font-mono);
+    border-top: 1px solid var(--border); padding: 26px 28px;
+    max-width: 1380px; margin: 0 auto;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;
+    font-size: 0.82rem; color: var(--muted);
   }
+  .footer-code { font-family: var(--font-mono); font-size: 0.74rem; }
 
-  @media (max-width: 1024px) {
-    .hero-spatial, .split-2, .split-3 { grid-template-columns: 1fr; }
-    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
-    .controls { grid-template-columns: 1fr; }
+  @media (max-width: 1060px) {
+    .hero { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .split-2 { grid-template-columns: 1fr; }
+    .mod-card, .mod-card.wide { grid-column: span 6; }
   }
   @media (max-width: 768px) {
-    body { font-size: 14px; }
-    header { padding: 10px 14px; flex-wrap: wrap; gap: 10px; }
-    .brand-sub { display: none; }
-    main { padding: 14px 14px 40px; gap: 14px; }
-    .city-grid { display: flex; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
-    .city-btn { flex: 0 0 auto; min-width: 150px; min-height: 44px; }
-    button, .btn, select, .mod-link { min-height: 44px; }
-    input[type="range"] { min-height: 36px; }
+    body { font-size: 15px; }
+    .nav-inner { padding: 10px 14px; }
+    .brand-tag { display: none; }
+    main { padding: 18px 14px 48px; gap: 24px; }
+    .glass-panel { padding: 18px; }
+    .hero-stats, .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    .controls { grid-template-columns: 1fr; }
+    .city-strip, .lab-tabs, .filter-bar {
+      flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px;
+    }
+    .city-pill, .lab-tab, .filter-btn { flex: 0 0 auto; white-space: nowrap; min-height: 44px; }
+    .btn, .mod-link, select { min-height: 44px; }
     select, input[type="number"], input[type="text"] { font-size: 16px !important; }
-    table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-    .iso-stage { height: 190px; }
+    .mod-card, .mod-card.wide { grid-column: span 12; }
+    .iso-stage { height: 210px; }
+    footer { padding: 20px 14px; }
   }
   @media (max-width: 440px) {
-    .kpi-grid { grid-template-columns: 1fr; }
+    .hero-stats, .kpi-grid { grid-template-columns: 1fr; }
   }
 </style>
 </head>
@@ -249,196 +342,104 @@
   <div class="spatial-grid-bg" id="parallaxGrid"></div>
 </div>
 
-<header>
-  <div class="brand">
-    <div class="brand-icon" aria-hidden="true">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l7-4v18M19 21V11l-7-4M9 9h.01M9 12h.01M9 15h.01M9 18h.01"/></svg>
-    </div>
-    <div>
-      <h1>India High-Rise &amp; Mixed-Use Open Workbench</h1>
-      <div class="brand-sub">OPEN-SOURCE · 10 INDIAN METROS · NBC 2016 · ECBC 2017 · IS 875 / 1893 / 16700 · EN 15978</div>
-    </div>
-  </div>
-  <div class="hdr-actions">
-    <a class="btn active" href="graphify-out/graph.html" target="_blank" rel="noopener">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
-      Mind Map
+<div class="nav-wrap">
+  <div class="nav-inner">
+    <a class="brand" href="#top">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l7-4v18M19 21V11l-7-4M9 9h.01M9 12h.01M9 15h.01M9 18h.01"/></svg>
+      </div>
+      <div>
+        <span class="brand-name">India High-Rise Workbench</span>
+        <span class="brand-tag">MIXED-USE · 2B PARKING · OPEN SOURCE</span>
+      </div>
     </a>
-    <a class="btn" href="#modulesSection">All 7 Modules</a>
-    <button class="btn" id="themeBtn" aria-label="Toggle Light/Dark Theme">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-      Theme
-    </button>
-  </div>
-</header>
 
-<main>
-  <!-- 0. Hero Spatial Summary + Interactive 3D CSS Isometric Stack -->
-  <section class="hero-spatial">
-    <div class="panel hero-reveal">
-      <div class="eyebrow">Open-Source Indian Architectural Workbench</div>
-      <div style="font-size:1.45rem;font-weight:700;letter-spacing:-0.02em;margin-bottom:8px;">Mixed-Use High-Rise + Multi-Level Underground Parking Across 10 Cities</div>
-      <p class="panel-sub">Parametric code screening, structural wind/seismic checks, basement fire compartmentation, ECBC envelope sizing, and EN 15978 carbon calculations paired with 16 standalone interactive visualizers.</p>
-      <div class="kpi-grid" style="margin-top:16px;">
-        <div class="kpi"><div class="kpi-k">Indian Metros</div><div class="kpi-v">10</div><div class="kpi-d">DCR · Seismic · Wind</div></div>
-        <div class="kpi"><div class="kpi-k">Visualizers</div><div class="kpi-v">16</div><div class="kpi-d">CAD · Glaser · MEP · VT</div></div>
-        <div class="kpi"><div class="kpi-k">Ref. Crown</div><div class="kpi-v">140 m</div><div class="kpi-d">33F + 2B (-9.2 m)</div></div>
-        <div class="kpi"><div class="kpi-k">Graphify</div><div class="kpi-v">314</div><div class="kpi-d">Linked Nodes</div></div>
+    <nav class="nav-links" aria-label="Primary sections">
+      <a class="nav-link" href="#cities">10 Cities</a>
+      <a class="nav-link" href="#lab">Feasibility Lab</a>
+      <a class="nav-link" href="#modules">7 Modules</a>
+      <a class="nav-link" href="graphify-out/graph.html" target="_blank" rel="noopener">Knowledge Graph</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a class="btn" href="https://github.com/lobhasjaywant-png/MIX-USED-BUILDINGS-HIGH-RISE-" target="_blank" rel="noopener" aria-label="GitHub Repository">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+        GitHub
+      </a>
+      <button class="btn icon-only" id="themeBtn" aria-label="Toggle Light/Dark Theme" title="Toggle Theme">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<main id="top">
+  <!-- HERO SHOWCASE -->
+  <section class="hero">
+    <div class="hero-copy hero-reveal">
+      <div class="eyebrow">Open Architectural Reference · India</div>
+      <h1>High-Rise Mixed-Use Systems for Indian Metropolises</h1>
+      <p>Verify local DCR floor area caps, IS 875 crown wind suction, IS 1893 seismic drift, NBC basement fire compartments, ECBC shading, and EN 15978 carbon across ten Indian cities in one browser workbench.</p>
+      <div class="hero-cta">
+        <a class="btn primary" href="#lab">Launch Feasibility Lab</a>
+        <a class="btn" href="#modules">Explore 16 Simulators</a>
+        <a class="btn" href="graphify-out/graph.html" target="_blank" rel="noopener">Open Mind Map</a>
+      </div>
+      <div class="hero-stats">
+        <div><div class="stat-v">10</div><div class="stat-k">Indian Cities</div></div>
+        <div><div class="stat-v">16</div><div class="stat-k">Interactive Tools</div></div>
+        <div><div class="stat-v">140 m</div><div class="stat-k">Ref. Prototype</div></div>
+        <div><div class="stat-v">314</div><div class="stat-k">Graph Nodes</div></div>
       </div>
     </div>
 
-    <div class="panel hero-reveal" style="display:flex;flex-direction:column;justify-content:space-between;">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+    <div class="glass-panel iso-card hero-reveal">
+      <div class="iso-top">
         <div>
-          <div class="eyebrow">3D Isometric Tectonic Stack</div>
-          <div style="font-weight:650;font-size:0.96rem;">MHR-140 Spatial Strata</div>
+          <div class="eyebrow">Interactive 3D Section</div>
+          <h2 style="font-size:1.08rem;font-weight:700;">MHR-140 Spatial Strata</h2>
         </div>
-        <button class="btn" id="explodeBtn" onclick="toggleExplode()" style="min-height:32px;font-size:0.75rem;">Explode</button>
+        <div style="display:flex;gap:6px;">
+          <button class="btn" id="explodeBtn" onclick="toggleExplode()" style="min-height:34px;padding:0 10px;font-size:0.78rem;">Explode</button>
+          <button class="btn" id="flatBtn" onclick="toggleFlat()" style="min-height:34px;padding:0 10px;font-size:0.78rem;">Plan</button>
+        </div>
       </div>
       <div class="iso-stage">
         <div class="iso-stack" id="isoStack">
-          <div class="iso-layer" data-z="0" data-ez="-24" onclick="jumpModules()" style="transform:translateZ(0px)">B1/B2 (-9.2m)</div>
-          <div class="iso-layer" data-z="20" data-ez="6" onclick="jumpModules()" style="transform:translateZ(20px)">Podium G–L03</div>
-          <div class="iso-layer accent" data-z="38" data-ez="34" onclick="jumpModules()" style="transform:translateZ(38px)">L04 Transfer</div>
-          <div class="iso-layer" data-z="56" data-ez="62" onclick="jumpModules()" style="transform:translateZ(56px) scale(0.84)">Low-Rise L05–16</div>
-          <div class="iso-layer accent" data-z="74" data-ez="90" onclick="jumpModules()" style="transform:translateZ(74px) scale(0.82)">L17 Outrigger</div>
-          <div class="iso-layer" data-z="92" data-ez="118" onclick="jumpModules()" style="transform:translateZ(92px) scale(0.72)">Crown +140m</div>
+          <div class="iso-layer" data-z="0" data-ez="-28" data-idx="0" onclick="selectStratum(0)" style="transform:translateZ(0px)">B1/B2 (-9.2m)</div>
+          <div class="iso-layer" data-z="20" data-ez="2" data-idx="1" onclick="selectStratum(1)" style="transform:translateZ(20px)">Podium G–L03</div>
+          <div class="iso-layer" data-z="40" data-ez="32" data-idx="2" onclick="selectStratum(2)" style="transform:translateZ(40px)">L04 Transfer</div>
+          <div class="iso-layer" data-z="60" data-ez="62" data-idx="3" onclick="selectStratum(3)" style="transform:translateZ(60px) scale(0.84)">Low-Rise L05–16</div>
+          <div class="iso-layer selected" data-z="80" data-ez="92" data-idx="4" onclick="selectStratum(4)" style="transform:translateZ(80px) scale(0.82)">L17 Outrigger</div>
+          <div class="iso-layer" data-z="100" data-ez="122" data-idx="5" onclick="selectStratum(5)" style="transform:translateZ(100px) scale(0.72)">Crown +140m</div>
         </div>
       </div>
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-        <span style="font-family:var(--font-mono);font-size:0.68rem;color:var(--muted);">Click strata to open deep modules</span>
-        <button class="btn" id="flatBtn" onclick="toggleFlat()" style="min-height:30px;font-size:0.72rem;">Plan View</button>
+      <div class="iso-readout" id="isoReadout">
+        <div>
+          <div class="iso-readout-title" id="isoTitle">L17 · Outrigger, Sky-Lobby &amp; PHE Transfer (+72.0 m)</div>
+          <div class="iso-readout-sub" id="isoSub">5.60 m F2F · E350 steel outrigger (-70.6% drift) + Titanium PHE pressure break</div>
+        </div>
+        <a class="btn" id="isoJumpBtn" href="02_Structures_Tectonics/structural_tectonics_excavation_visualizer.html" target="_blank" rel="noopener" style="min-height:34px;padding:0 10px;font-size:0.76rem;flex-shrink:0;">Open Sim</a>
       </div>
     </div>
   </section>
 
-  <!-- 1. 10-City Selector -->
-  <section class="panel anim-panel">
-    <div class="eyebrow">01 · Pan-India Regulatory, Climatic &amp; Geotechnical Selector</div>
-    <div class="panel-title">Select an Indian Metro / Commercial Hub</div>
-    <p class="panel-sub">Compare governing DCR/FAR ceilings, IS 1893 seismic zones, IS 875 basic wind speeds, ECBC climates, and deep basement excavation strategies across 10 major Indian cities.</p>
-    <div class="city-grid" id="cityGrid"></div>
+  <!-- CHAPTER 01: 10 CITIES -->
+  <section class="glass-panel anim-panel" id="cities">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">01 · Regulatory &amp; Site Drivers</div>
+        <h2>Compare 10 Indian Metropolitan Jurisdictions</h2>
+        <p>Select a city to view its governing DCR ceiling, seismic zone, basic wind speed, climate classification, and 2-level basement retaining strategy.</p>
+      </div>
+      <button class="btn" id="matrixToggleBtn" onclick="toggleMatrix()">Show Full 10-City Table</button>
+    </div>
+
+    <div class="city-strip" id="cityGrid"></div>
     <div class="kpi-grid" id="cityKpis"></div>
     <div class="flag-list" id="cityFlags"></div>
-  </section>
 
-  <!-- 2. Parametric Feasibility Solver + Live SVG Elevation -->
-  <section class="split-2">
-    <div class="panel anim-panel">
-      <div class="eyebrow">02 · Parametric Code, Wind &amp; Basement Solver</div>
-      <div class="panel-title">Building Massing &amp; Substructure Inputs</div>
-      <p class="panel-sub">Adjust plot geometry, storeys, and basement levels to verify FAR compliance, IS 875 Pt 3 crown wind suction, NBC Part 4 Cl. 4.5.2 fire compartments, and EIA triggers.</p>
-
-      <div class="controls">
-        <div class="ctrl">
-          <div class="ctrl-head"><span>Plot Area (m²)</span><span class="ctrl-val" id="vPlot">10,450 m²</span></div>
-          <input type="range" id="sPlot" min="3000" max="25000" step="250" value="10450">
-        </div>
-        <div class="ctrl">
-          <div class="ctrl-head"><span>Abutting Road Width (m)</span><span class="ctrl-val" id="vRoad">30 m</span></div>
-          <input type="range" id="sRoad" min="15" max="60" step="3" value="30">
-        </div>
-        <div class="ctrl">
-          <div class="ctrl-head"><span>Total Above-Grade Storeys</span><span class="ctrl-val" id="vFloors">32 F (~138 m)</span></div>
-          <input type="range" id="sFloors" min="10" max="55" step="1" value="32">
-        </div>
-        <div class="ctrl">
-          <div class="ctrl-head"><span>Typical Tower Plate (m²)</span><span class="ctrl-val" id="vPlate">1,550 m²</span></div>
-          <input type="range" id="sPlate" min="800" max="3200" step="50" value="1550">
-        </div>
-        <div class="ctrl">
-          <div class="ctrl-head"><span>Underground Parking Levels</span><span class="ctrl-val" id="vBase">2 Levels (-9.2 m)</span></div>
-          <input type="range" id="sBase" min="1" max="4" step="1" value="2">
-        </div>
-        <div class="ctrl">
-          <div class="ctrl-head"><span>Basement Coverage (% Plot)</span><span class="ctrl-val" id="vBCov">80%</span></div>
-          <input type="range" id="sBCov" min="50" max="85" step="5" value="80">
-        </div>
-      </div>
-
-      <div class="kpi-grid" id="solverKpis"></div>
-      <div class="flag-list" id="solverFlags"></div>
-    </div>
-
-    <div class="panel anim-panel">
-      <div class="eyebrow">03 · Scale-Reactive Section &amp; Fire-Zone Schematic</div>
-      <div class="panel-title">Vertical Stacking, Wind Profile &amp; Substructure Cut</div>
-      <p class="panel-sub">Updates dynamically with selected city wind speed, seismic zone, tower height, refuge intervals, and basement excavation depth.</p>
-      <div class="svg-box" id="sectionSvgWrap"></div>
-    </div>
-  </section>
-
-  <!-- 3. Envelope (ECBC) + Carbon (EN 15978 / LETI) Quick-Lab -->
-  <section class="split-2">
-    <div class="panel anim-panel">
-      <div class="eyebrow">04 · ECBC 2017 Envelope &amp; Solar Shading Screener</div>
-      <div class="panel-title">WWR, Glazing SHGC &amp; Projection Factor (PF)</div>
-      <div class="controls">
-        <div class="ctrl">
-          <div class="ctrl-head"><span>Window-to-Wall Ratio (WWR)</span><span class="ctrl-val" id="vWwr">35%</span></div>
-          <input type="range" id="sWwr" min="20" max="60" step="1" value="35">
-        </div>
-        <div class="ctrl">
-          <div class="ctrl-head"><span>Glazing Base SHGC</span><span class="ctrl-val" id="vShgc">0.28</span></div>
-          <input type="range" id="sShgc" min="0.18" max="0.55" step="0.01" value="0.28">
-        </div>
-        <div class="ctrl">
-          <div class="ctrl-head"><span>Overhang / Fin PF</span><span class="ctrl-val" id="vPf">0.55</span></div>
-          <input type="range" id="sPf" min="0.0" max="0.80" step="0.05" value="0.55">
-        </div>
-        <div class="ctrl">
-          <div class="ctrl-head"><span>Facade Orientation</span><span class="ctrl-val" id="vOri">West</span></div>
-          <select id="sOri">
-            <option value="West" selected>West (Peak Afternoon)</option>
-            <option value="South">South (High Solar)</option>
-            <option value="East">East (Morning Solar)</option>
-            <option value="North">North (Strict &lt;15°N)</option>
-          </select>
-        </div>
-      </div>
-      <div class="kpi-grid" id="ecbcKpis"></div>
-    </div>
-
-    <div class="panel anim-panel">
-      <div class="eyebrow">05 · EN 15978 Upfront Embodied Carbon (A1–A5) Lab</div>
-      <div class="panel-title">Low-Carbon Concrete &amp; Steel Specification</div>
-      <div class="controls">
-        <div class="ctrl">
-          <div class="ctrl-head"><span>Substructure Concrete Mix</span></div>
-          <select id="sSubMix">
-            <option value="opc">100% OPC Baseline (~360 kgCO₂e/m³)</option>
-            <option value="ggbs50">50% GGBS Blend (~215 kgCO₂e/m³)</option>
-            <option value="ggbs70" selected>70% GGBS Low-Carbon (~160 kgCO₂e/m³)</option>
-          </select>
-        </div>
-        <div class="ctrl">
-          <div class="ctrl-head"><span>Superstructure Concrete Mix</span></div>
-          <select id="sSupMix">
-            <option value="opc">100% OPC Baseline (~390 kgCO₂e/m³)</option>
-            <option value="ggbs50" selected>50% GGBS / LC³ IS 18189 (~225 kgCO₂e/m³)</option>
-          </select>
-        </div>
-        <div class="ctrl">
-          <div class="ctrl-head"><span>Structural &amp; Rebar Steel Route</span></div>
-          <select id="sSteel">
-            <option value="bof">Virgin BOF / Coal-DRI (~2.45 tCO₂e/t)</option>
-            <option value="eaf" selected>≥85% Scrap Green EAF (~0.68 tCO₂e/t)</option>
-          </select>
-        </div>
-        <div class="ctrl">
-          <div class="ctrl-head"><span>BIPV Spandrel Coverage</span><span class="ctrl-val" id="vBipv">60% S/E/W</span></div>
-          <input type="range" id="sBipv" min="0" max="80" step="10" value="60">
-        </div>
-      </div>
-      <div class="kpi-grid" id="carbonKpis"></div>
-    </div>
-  </section>
-
-  <!-- 4. Pan-India 10-City Reference Matrix -->
-  <section class="panel anim-panel">
-    <div class="eyebrow">06 · Complete 10-City Reference Comparison</div>
-    <div class="panel-title">Pan-India Mixed-Use High-Rise Regulatory &amp; Engineering Matrix</div>
-    <div style="overflow-x:auto;">
+    <div class="matrix-wrap" id="matrixWrap">
       <table>
         <thead>
           <tr>
@@ -457,20 +458,147 @@
     </div>
   </section>
 
-  <!-- 5. Full 7-Track Deep Simulators & Technical Guides Library -->
-  <section class="panel anim-panel" id="modulesSection">
-    <div class="eyebrow">07 · Deep Architectural Simulators, Visualizers &amp; Technical Guides</div>
-    <div class="panel-title">All 7 Specialized Modules + Knowledge Graph (Open-Source Library)</div>
-    <p class="panel-sub">Launch any standalone interactive HTML simulator, section inspector, or architectural reference guide below (aligned to the converged 140 m MHR-140 reference benchmark).</p>
-    <div class="split-3" id="modulesGrid" style="margin-top:16px;"></div>
+  <!-- CHAPTER 02: INTERACTIVE FEASIBILITY LAB -->
+  <section class="glass-panel anim-panel" id="lab">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">02 · Live Parametric Sizing</div>
+        <h2>Feasibility, Envelope &amp; Carbon Lab</h2>
+        <p>Test massing, wind suction, basement fire compartmentation, ECBC shading, and upfront embodied carbon against your selected city.</p>
+      </div>
+      <div class="lab-tabs" role="tablist">
+        <button class="lab-tab active" id="tabBtnMass" onclick="switchLab('mass')">Massing, Wind &amp; Basement</button>
+        <button class="lab-tab" id="tabBtnEnv" onclick="switchLab('env')">Envelope &amp; Embodied Carbon</button>
+      </div>
+    </div>
+
+    <div class="split-2">
+      <div>
+        <div id="labMass">
+          <div class="controls">
+            <div class="ctrl">
+              <div class="ctrl-head"><span>Plot Area (m²)</span><span class="ctrl-val" id="vPlot">10,450 m²</span></div>
+              <input type="range" id="sPlot" min="3000" max="25000" step="250" value="10450">
+            </div>
+            <div class="ctrl">
+              <div class="ctrl-head"><span>Abutting Road Width (m)</span><span class="ctrl-val" id="vRoad">30 m</span></div>
+              <input type="range" id="sRoad" min="15" max="60" step="3" value="30">
+            </div>
+            <div class="ctrl">
+              <div class="ctrl-head"><span>Above-Grade Storeys</span><span class="ctrl-val" id="vFloors">32 F (~138 m)</span></div>
+              <input type="range" id="sFloors" min="10" max="55" step="1" value="32">
+            </div>
+            <div class="ctrl">
+              <div class="ctrl-head"><span>Typical Tower Plate (m²)</span><span class="ctrl-val" id="vPlate">1,550 m²</span></div>
+              <input type="range" id="sPlate" min="800" max="3200" step="50" value="1550">
+            </div>
+            <div class="ctrl">
+              <div class="ctrl-head"><span>Underground Levels</span><span class="ctrl-val" id="vBase">2 Levels (-9.2 m)</span></div>
+              <input type="range" id="sBase" min="1" max="4" step="1" value="2">
+            </div>
+            <div class="ctrl">
+              <div class="ctrl-head"><span>Basement Coverage (%)</span><span class="ctrl-val" id="vBCov">80%</span></div>
+              <input type="range" id="sBCov" min="50" max="85" step="5" value="80">
+            </div>
+          </div>
+          <div class="kpi-grid" id="solverKpis" style="grid-template-columns:repeat(2,1fr);margin-top:16px;"></div>
+          <div class="flag-list" id="solverFlags"></div>
+        </div>
+
+        <div id="labEnv" style="display:none;">
+          <div class="controls">
+            <div class="ctrl">
+              <div class="ctrl-head"><span>Window-to-Wall Ratio</span><span class="ctrl-val" id="vWwr">35%</span></div>
+              <input type="range" id="sWwr" min="20" max="60" step="1" value="35">
+            </div>
+            <div class="ctrl">
+              <div class="ctrl-head"><span>Glazing Base SHGC</span><span class="ctrl-val" id="vShgc">0.28</span></div>
+              <input type="range" id="sShgc" min="0.18" max="0.55" step="0.01" value="0.28">
+            </div>
+            <div class="ctrl">
+              <div class="ctrl-head"><span>Overhang / Fin PF</span><span class="ctrl-val" id="vPf">0.55</span></div>
+              <input type="range" id="sPf" min="0.0" max="0.80" step="0.05" value="0.55">
+            </div>
+            <div class="ctrl">
+              <div class="ctrl-head"><span>Orientation</span><span class="ctrl-val" id="vOri">West</span></div>
+              <select id="sOri">
+                <option value="West" selected>West (Peak Afternoon)</option>
+                <option value="South">South (High Solar)</option>
+                <option value="East">East (Morning Solar)</option>
+                <option value="North">North (Strict &lt;15°N)</option>
+              </select>
+            </div>
+            <div class="ctrl">
+              <div class="ctrl-head"><span>Substructure Concrete</span></div>
+              <select id="sSubMix">
+                <option value="opc">100% OPC (~360 kgCO₂e/m³)</option>
+                <option value="ggbs50">50% GGBS (~215 kgCO₂e/m³)</option>
+                <option value="ggbs70" selected>70% GGBS (~160 kgCO₂e/m³)</option>
+              </select>
+            </div>
+            <div class="ctrl">
+              <div class="ctrl-head"><span>Superstructure Concrete</span></div>
+              <select id="sSupMix">
+                <option value="opc">100% OPC (~390 kgCO₂e/m³)</option>
+                <option value="ggbs50" selected>50% GGBS / LC³ (~225 kgCO₂e/m³)</option>
+              </select>
+            </div>
+            <div class="ctrl">
+              <div class="ctrl-head"><span>Steel Production Route</span></div>
+              <select id="sSteel">
+                <option value="bof">Virgin BOF (~2.45 tCO₂e/t)</option>
+                <option value="eaf" selected>≥85% Scrap EAF (~0.68 tCO₂e/t)</option>
+              </select>
+            </div>
+            <div class="ctrl">
+              <div class="ctrl-head"><span>BIPV Spandrel Coverage</span><span class="ctrl-val" id="vBipv">60% S/E/W</span></div>
+              <input type="range" id="sBipv" min="0" max="80" step="10" value="60">
+            </div>
+          </div>
+          <div class="kpi-grid" id="ecbcKpis" style="grid-template-columns:repeat(2,1fr);margin-top:14px;"></div>
+          <div class="kpi-grid" id="carbonKpis" style="grid-template-columns:repeat(2,1fr);margin-top:10px;"></div>
+        </div>
+      </div>
+
+      <div class="svg-box" id="sectionSvgWrap"></div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 03: 7 ARCHITECTURAL MODULES & 16 SIMULATORS -->
+  <section id="modules">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">03 · Deep Engineering Library</div>
+        <h2>7 Architectural Systems &amp; Interactive Simulators</h2>
+        <p>Launch any standalone HTML simulator, CAD-hatched wall section, or technical reference guide below.</p>
+      </div>
+      <div class="filter-bar" id="filterBar">
+        <button class="filter-btn active" onclick="setFilter('ALL')">All Files</button>
+        <button class="filter-btn" onclick="setFilter('SIM')">Simulators</button>
+        <button class="filter-btn" onclick="setFilter('SVG')">Diagrams</button>
+        <button class="filter-btn" onclick="setFilter('MD')">Guides &amp; Code</button>
+      </div>
+    </div>
+
+    <div class="modules-grid" id="modulesGrid"></div>
   </section>
 </main>
 
 <footer>
-  Open-Source India High-Rise &amp; Mixed-Use Workbench · MIT License · Preliminary Design Aid — Verify All Submissions With Local Authorities &amp; Licensed Engineers
+  <div>India High-Rise &amp; Mixed-Use Open Workbench · MIT License</div>
+  <div class="footer-code">NBC 2016 · ECBC 2017 · IS 875 / 1893 / 16700 · EN 15978 · Preliminary Design Aid</div>
 </footer>
 
 <script>
+const STRATA = [
+  { title: "B1/B2 · 2-Level Underground Parking (-9.2 m)", sub: "8,467.2 m²/lvl · 3 × 2,822.4 m² NBC fire compartments · 104.4 m³/s smoke extract", href: "01_Typology_Core/02_Stacking_Core_Basement_Interactive_Visualizer.html" },
+  { title: "G–L03 · Retail & Public Podium (+18.9 m)", sub: "67.2 × 50.4 m aligned bay grid · 6.0 m perimeter fire tender loop (R=9.0 m)", href: "06_Building_Codes_Compliance/03_4City_Compliance_Feasibility_Visualizer.html" },
+  { title: "L04 · Transfer Truss, MEP & Refuge #1 (+24.0 m)", sub: "5.0 m Green EAF E350 Steel Vierendeel Truss (292 tCO₂e) · STC 60+ acoustic buffer", href: "03_MEP_Fire_Safety/04_MEP_FIRE_VT_INTERACTIVE_SIMULATOR.html" },
+  { title: "L05–L16 · Low-Rise Office Tower (+72.0 m)", sub: "50.4 × 33.6 m plate · 1,400 × 4,000 mm unitized BIPV curtain wall (30 mm stack joint)", href: "04_Facade_Envelope/04_Unitized_CurtainWall_Firestop_Section.html" },
+  { title: "L17 · Outrigger, Sky-Lobby & PHE Transfer (+77.6 m)", sub: "5.60 m F2F · E350 steel outrigger (-70.6% drift) + Titanium PHE pressure break", href: "02_Structures_Tectonics/structural_tectonics_excavation_visualizer.html" },
+  { title: "L18–L32 · High-Rise Tower & Crown (+140.0 m)", sub: "42.0 × 33.6 m setback · +42.1 m² core reclaim · ≤ 350 kgCO₂e/m² LETI target", href: "05_Sustainability_Carbon/03_Whole_Life_Carbon_and_BIPV_Dashboard.html" }
+];
+
 const CITIES = [
   {
     id: "mumbai", name: "Mumbai", dcr: "DCPR 2034 (MCGM)", farMax: 6.00, farNote: "Reg 33(19) 5.0 + 20% Fungible",
@@ -534,9 +662,99 @@ const CITIES = [
   }
 ];
 
+const MODULES = [
+  {
+    code: "01", title: "Typology, Core & Basement Geometry", wide: false,
+    desc: "Podium-tower stacking, central RC core sizing, and 2-level basement ramp & bay optimization.",
+    links: [
+      { label: "Stacking, Core & Basement Visualizer", href: "01_Typology_Core/02_Stacking_Core_Basement_Interactive_Visualizer.html", tag: "SIM" },
+      { label: "Typology & Core Interface Diagram", href: "01_Typology_Core/03_Typology_Core_Interface_Diagram.html", tag: "SVG" },
+      { label: "Core & Basement Technical Guide", href: "01_Typology_Core/01_Mixed_Use_Core_and_Basement_Technical_Guide.md", tag: "MD" },
+      { label: "Core Dimensioning & Cross-Track Reconciliation", href: "01_Typology_Core/04_Core_Dimensioning_and_CrossTrack_Reconciliation.md", tag: "MD" }
+    ]
+  },
+  {
+    code: "02", title: "Structures, Tectonics & Excavation", wide: false,
+    desc: "Outriggers, diagrids, L04 transfer trusses, D-walls, rock anchors, and hydrostatic uplift.",
+    links: [
+      { label: "Tectonics & Excavation Visualizer", href: "02_Structures_Tectonics/structural_tectonics_excavation_visualizer.html", tag: "SIM" },
+      { label: "Structural Load-Path Diagram", href: "02_Structures_Tectonics/structural_load_path_diagram.html", tag: "SVG" },
+      { label: "Structures & Deep Excavation Guide", href: "02_Structures_Tectonics/High_Rise_Structures_Tectonics_and_Deep_Excavation_Guide.md", tag: "MD" }
+    ]
+  },
+  {
+    code: "03", title: "MEP Services, VT & Fire Safety", wide: false,
+    desc: "L17 PHE pressure breaks, DCS elevator traffic, 12 ACH basement smoke exhaust & NBC Part 4.",
+    links: [
+      { label: "MEP, Fire & Elevator Simulator", href: "03_MEP_Fire_Safety/04_MEP_FIRE_VT_INTERACTIVE_SIMULATOR.html", tag: "SIM" },
+      { label: "Ceiling Void & Atrium Smoke Explorer", href: "03_MEP_Fire_Safety/06_CEILING_VOID_AND_ATRIUM_SMOKE_EXPLORER.html", tag: "SIM" },
+      { label: "High-Rise MEP Zoning & Shafts", href: "03_MEP_Fire_Safety/01_HIGH_RISE_MEP_ZONING_AND_SHAFTS.md", tag: "MD" },
+      { label: "Basement MEP & Fire Safety", href: "03_MEP_Fire_Safety/02_BASEMENT_MEP_AND_FIRE_LIFE_SAFETY.md", tag: "MD" },
+      { label: "Vertical Transportation Tutorial", href: "03_MEP_Fire_Safety/03_VERTICAL_TRANSPORTATION_TUTORIAL.md", tag: "MD" },
+      { label: "MEP Coordination, Firestopping & ZLD", href: "03_MEP_Fire_Safety/05_MEP_COORDINATION_FIRESTOPPING_AND_ZLD_DETAILING.md", tag: "MD" }
+    ]
+  },
+  {
+    code: "04", title: "High-Performance Facade & Envelope", wide: true,
+    desc: "Unitized & stick CW, sectional mullions, box-window DSF, Glaser hygrothermal, OITC & 3-hr firestops.",
+    links: [
+      { label: "Solar Shading, SHGC & 140m Wind Sim", href: "04_Facade_Envelope/03_Solar_Shading_SHGC_VLT_Simulator.html", tag: "SIM" },
+      { label: "Unitized CW, Mullion & Firestop Explorer", href: "04_Facade_Envelope/04_Unitized_CurtainWall_Firestop_Section.html", tag: "SIM" },
+      { label: "Facade Physics: Glaser, Wind & OITC Lab", href: "04_Facade_Envelope/06_Facade_Physics_Wind_Acoustic_Hygrothermal_Lab.html", tag: "SIM" },
+      { label: "Facade Engineering Technical Guide", href: "04_Facade_Envelope/01_Facade_Engineering_Technical_Guide.md", tag: "MD" },
+      { label: "Facade Section Detailing Tutorial", href: "04_Facade_Envelope/02_Facade_Section_Detailing_Tutorial.md", tag: "MD" },
+      { label: "Facade Schedule, Podium & BMU Package", href: "04_Facade_Envelope/05_Facade_Schedule_Podium_Tower_BMU_Package.md", tag: "MD" }
+    ]
+  },
+  {
+    code: "05", title: "Sustainability, Renewables & Carbon", wide: true,
+    desc: "EN 15978 whole-life carbon, GGBS/LC³/Green EAF mixes, BIPV spandrels, ZLD & SuperECBC.",
+    links: [
+      { label: "Whole-Life Carbon & BIPV Dashboard", href: "05_Sustainability_Carbon/03_Whole_Life_Carbon_and_BIPV_Dashboard.html", tag: "SIM" },
+      { label: "Carbon & Energy Sankey Schematic", href: "05_Sustainability_Carbon/04_Carbon_and_Energy_Sankey_Schematic.html", tag: "SVG" },
+      { label: "Integrated Sustainability Architecture", href: "05_Sustainability_Carbon/06_Integrated_Sustainability_System_Architecture.html", tag: "SIM" },
+      { label: "Whole-Life Carbon & Materials Guide", href: "05_Sustainability_Carbon/01_Whole_Life_Carbon_and_Materials_Guide.md", tag: "MD" },
+      { label: "Renewables, Water ZLD & Frameworks", href: "05_Sustainability_Carbon/02_Renewables_HeatRecovery_Water_ZLD_and_Frameworks.md", tag: "MD" },
+      { label: "Converged 140m Detail Tutorial & BIPV Specs", href: "05_Sustainability_Carbon/05_Converged_140m_Detail_Tutorial_and_BIPV_Specs.md", tag: "MD" }
+    ]
+  },
+  {
+    code: "06", title: "Building Codes & India Compliance", wide: true,
+    desc: "DCPR 2034, CGDCR 2017, GO 168, RMP 2015, NBC 2016 Pt 4, ECBC 2017, RPwD 2021, AAI & EIA.",
+    links: [
+      { label: "Multi-City Compliance & Feasibility Sim", href: "06_Building_Codes_Compliance/03_4City_Compliance_Feasibility_Visualizer.html", tag: "SIM" },
+      { label: "India High-Rise Code Matrix", href: "06_Building_Codes_Compliance/01_India_4City_MixedUse_HighRise_Code_Matrix.md", tag: "MD" },
+      { label: "Pre-Design Statutory Checklist", href: "06_Building_Codes_Compliance/02_PreDesign_Statutory_Compliance_Checklist.md", tag: "MD" },
+      { label: "Unified Prototype 4-City Code Audit", href: "06_Building_Codes_Compliance/04_Unified_Prototype_4City_Audit.md", tag: "MD" },
+      { label: "Python High-Rise Code Solver (.py)", href: "06_Building_Codes_Compliance/04_India_HighRise_Code_Solver.py", tag: "PY" }
+    ]
+  },
+  {
+    code: "07", title: "Benchmark Precedents & Knowledge Graph", wide: true,
+    desc: "1:1 scale teardowns of Indian and global mixed-use towers paired with the Graphify 314-node map.",
+    links: [
+      { label: "Precedent Tectonic Explorer (1:1 Scale)", href: "07_Precedents_Case_Studies/precedent_tectonic_explorer.html", tag: "SIM" },
+      { label: "Podium-Tower Exploded Tectonics", href: "07_Precedents_Case_Studies/podium_tower_tectonic_exploded.html", tag: "SVG" },
+      { label: "Precedent Radar Comparison", href: "07_Precedents_Case_Studies/precedent_radar_comparison.html", tag: "SVG" },
+      { label: "Precedent Teardown & Matrix", href: "07_Precedents_Case_Studies/00_PRECEDENT_TEARDOWN_AND_COMPARATIVE_MATRIX.md", tag: "MD" },
+      { label: "Graphify Interactive Mind Map (314 Nodes)", href: "graphify-out/graph.html", tag: "GRAPH" },
+      { label: "Converged Reference Parameters (MHR-140)", href: "REFERENCE_PARAMETERS.md", tag: "MD" }
+    ]
+  }
+];
+
 let activeCityId = "mumbai";
 let isExploded = false;
 let isFlat = false;
+let activeFilter = "ALL";
+
+function selectStratum(idx) {
+  document.querySelectorAll(".iso-layer").forEach((el, i) => el.classList.toggle("selected", i === idx));
+  const s = STRATA[idx];
+  document.getElementById("isoTitle").textContent = s.title;
+  document.getElementById("isoSub").textContent = s.sub;
+  document.getElementById("isoJumpBtn").href = s.href;
+}
 
 function toggleExplode() {
   isExploded = !isExploded;
@@ -552,12 +770,28 @@ function toggleExplode() {
 function toggleFlat() {
   isFlat = !isFlat;
   document.getElementById("isoStack").classList.toggle("flat", isFlat);
-  document.getElementById("flatBtn").textContent = isFlat ? "Isometric" : "Plan View";
+  document.getElementById("flatBtn").textContent = isFlat ? "Isometric" : "Plan";
 }
 
-function jumpModules() {
-  const el = document.getElementById("modulesSection");
-  if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+function toggleMatrix() {
+  const wrap = document.getElementById("matrixWrap");
+  const open = wrap.classList.toggle("open");
+  document.getElementById("matrixToggleBtn").textContent = open ? "Hide 10-City Table" : "Show Full 10-City Table";
+}
+
+function switchLab(tab) {
+  document.getElementById("labMass").style.display = tab === "mass" ? "block" : "none";
+  document.getElementById("labEnv").style.display = tab === "env" ? "block" : "none";
+  document.getElementById("tabBtnMass").classList.toggle("active", tab === "mass");
+  document.getElementById("tabBtnEnv").classList.toggle("active", tab === "env");
+}
+
+function setFilter(f) {
+  activeFilter = f;
+  document.querySelectorAll(".filter-btn").forEach(b => {
+    b.classList.toggle("active", b.textContent.toUpperCase().includes(f === "ALL" ? "ALL" : (f === "SIM" ? "SIM" : (f === "SVG" ? "DIAG" : "GUIDE"))));
+  });
+  renderModules();
 }
 
 function getCity() { return CITIES.find(c => c.id === activeCityId) || CITIES[0]; }
@@ -575,12 +809,9 @@ function calcK2(h) {
 }
 
 function renderCitySelector() {
-  document.getElementById("cityGrid").innerHTML = CITIES.map(c => `
-    <button class="city-btn ${c.id === activeCityId ? 'active' : ''}" onclick="selectCity('${c.id}')">
-      <div class="city-name">${c.name}</div>
-      <div class="city-meta">${c.seismic} · ${c.wind} m/s · ${c.climate}</div>
-    </button>
-  `).join("");
+  document.getElementById("cityGrid").innerHTML = CITIES.map(c =>
+    `<button class="city-pill ${c.id === activeCityId ? 'active' : ''}" onclick="selectCity('${c.id}')">${c.name}</button>`
+  ).join("");
 
   const c = getCity();
   document.getElementById("cityKpis").innerHTML = `
@@ -590,10 +821,10 @@ function renderCitySelector() {
     <div class="kpi"><div class="kpi-k">2B Retaining Strategy</div><div class="kpi-v" style="font-size:0.86rem;">${c.retaining}</div><div class="kpi-d">${c.geotech}</div></div>
   `;
   document.getElementById("cityFlags").innerHTML = `
-    <span class="badge neutral">STATUTORY: ${c.trigger}</span>
-    ${c.z >= 0.24 ? '<span class="badge fail">SEISMIC ZONE IV · MANDATORY IS 13920 SPECIAL DUCTILE DETAILING</span>' : ''}
-    ${c.wind >= 50 ? '<span class="badge fail">50 m/s CYCLONIC WIND ZONE · HIGH FACADE SUCTION</span>' : ''}
-    ${c.lat < 15 ? '<span class="badge warn">&lt;15°N LATITUDE · STRICT NORTH FACADE SHGC ≤ 0.25</span>' : ''}
+    <span class="badge neutral">${c.trigger}</span>
+    ${c.z >= 0.24 ? '<span class="badge fail">SEISMIC ZONE IV · IS 13920 SPECIAL DUCTILE DETAILING</span>' : ''}
+    ${c.wind >= 50 ? '<span class="badge fail">50 m/s CYCLONIC WIND ZONE</span>' : ''}
+    ${c.lat < 15 ? '<span class="badge warn">&lt;15°N LATITUDE · STRICT NORTH SHGC ≤ 0.25</span>' : ''}
   `;
 }
 
@@ -662,14 +893,14 @@ function updateAll() {
 
   const flags = [];
   flags.push(farPass ? `<span class="badge pass">FAR COMPLIANT (${c.name})</span>` : `<span class="badge fail">FAR EXCEEDS ${c.name.toUpperCase()} CAP (${c.farMax.toFixed(2)})</span>`);
-  if (heightCrown > 120 && c.id === "mumbai") flags.push(`<span class="badge warn">MUMBAI HRC APPROVAL (&gt;120 m)</span>`);
-  if (heightCrown >= 70 && c.id === "ahmedabad") flags.push(`<span class="badge warn">AHMEDABAD STC PANEL (≥70 m)</span>`);
+  if (heightCrown > 120 && c.id === "mumbai") flags.push(`<span class="badge warn">MUMBAI HRC (&gt;120 m)</span>`);
+  if (heightCrown >= 70 && c.id === "ahmedabad") flags.push(`<span class="badge warn">AHMEDABAD STC (≥70 m)</span>`);
   if (c.id === "hyderabad" && heightCrown > 55) {
     const reqSetback = 16 + Math.ceil((heightCrown - 55) / 5) * 0.5;
-    flags.push(`<span class="badge warn">HYDERABAD TABLE IV SETBACK: ${reqSetback.toFixed(1)} m ALL-ROUND</span>`);
+    flags.push(`<span class="badge warn">HYDERABAD TABLE IV SETBACK: ${reqSetback.toFixed(1)} m</span>`);
   }
-  if (road < 18) flags.push(`<span class="badge fail">ROAD &lt;18 m RESTRICTED FOR HIGH-RISE</span>`);
-  if (baseLvls >= 2) flags.push(`<span class="badge neutral">NBC CL. 3.4.6.3: TRANSFORMERS &amp; DG IN B1 ONLY (PROHIBITED IN B2+)</span>`);
+  if (road < 18) flags.push(`<span class="badge fail">ROAD &lt;18 m RESTRICTED</span>`);
+  if (baseLvls >= 2) flags.push(`<span class="badge neutral">NBC CL. 3.4.6.3: TRANSFORMERS &amp; DG IN B1 ONLY</span>`);
   document.getElementById("solverFlags").innerHTML = flags.join("");
 
   const maxH = 220;
@@ -681,7 +912,7 @@ function updateAll() {
   const outriggerY = groundY - towerHpx * 0.52;
 
   document.getElementById("sectionSvgWrap").innerHTML = `
-    <svg viewBox="0 0 480 290" width="100%" height="290" role="img" aria-label="Scale-reactive high-rise section diagram">
+    <svg viewBox="0 0 480 295" width="100%" height="295" role="img" aria-label="Scale-reactive high-rise section diagram">
       <line x1="20" y1="${groundY}" x2="460" y2="${groundY}" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="5 3"/>
       <text x="24" y="${groundY - 5}" fill="var(--accent)" font-family="Fira Code" font-size="9.5">GRADE 0.0 m · 6.0 m FIRE TENDER LOOP</text>
       <rect x="75" y="${groundY}" width="250" height="${baseHpx}" fill="var(--surface-solid)" stroke="var(--border-strong)" stroke-width="1.5"/>
@@ -699,7 +930,7 @@ function updateAll() {
       <polygon points="265,${groundY - towerHpx + 8} 272,${groundY - towerHpx + 4} 272,${groundY - towerHpx + 12}" fill="var(--accent)"/>
       <text x="355" y="${groundY - towerHpx + 11}" fill="var(--text)" font-family="Fira Code" font-size="9">${cornerSuction.toFixed(2)} kPa</text>
       <text x="355" y="${groundY - towerHpx + 23}" fill="var(--muted)" font-family="Fira Code" font-size="8.5">${c.name} (${c.wind} m/s)</text>
-      <text x="24" y="280" fill="var(--muted)" font-family="Fira Code" font-size="8.5">GEOTECH: ${c.retaining}</text>
+      <text x="24" y="282" fill="var(--muted)" font-family="Fira Code" font-size="8.5">GEOTECH: ${c.retaining}</text>
     </svg>
   `;
 
@@ -719,9 +950,7 @@ function updateAll() {
 
   document.getElementById("ecbcKpis").innerHTML = `
     <div class="kpi"><div class="kpi-k">Effective SHGC_eq</div><div class="kpi-v" style="color:${shgcEq <= shgcLimit ? 'var(--pass)' : 'var(--fail)'}">${shgcEq.toFixed(3)}</div><div class="kpi-d">Limit ≤ ${shgcLimit.toFixed(2)} (${ori})</div></div>
-    <div class="kpi"><div class="kpi-k">Shading Factor SEF</div><div class="kpi-v">${sef.toFixed(2)}×</div><div class="kpi-d">PF ${pf.toFixed(2)} reduction</div></div>
-    <div class="kpi"><div class="kpi-k">Prescriptive WWR</div><div class="kpi-v" style="color:${wwr <= 40 ? 'var(--pass)' : 'var(--warn)'}">${wwr}%</div><div class="kpi-d">ECBC Prescriptive ≤ 40%</div></div>
-    <div class="kpi"><div class="kpi-k">ECBC 2017 Status</div><div class="kpi-v" style="color:${ecbcPass ? 'var(--pass)' : 'var(--fail)'}">${ecbcPass ? 'PASS' : 'REVISE'}</div><div class="kpi-d">${c.climate}</div></div>
+    <div class="kpi"><div class="kpi-k">ECBC Status</div><div class="kpi-v" style="color:${ecbcPass ? 'var(--pass)' : 'var(--fail)'}">${ecbcPass ? 'PASS' : 'REVISE'}</div><div class="kpi-d">SEF ${sef.toFixed(2)}× · WWR ${wwr}%</div></div>
   `;
 
   const subMix = document.getElementById("sSubMix").value;
@@ -733,17 +962,45 @@ function updateAll() {
   const subFactor = subMix === "opc" ? 135 : (subMix === "ggbs50" ? 82 : 62);
   const supFactor = supMix === "opc" ? 215 : 128;
   const steelFactor = steel === "bof" ? 210 : 68;
-  const fitoutFactor = 78;
-  const a1a5 = Math.round((subFactor * (totalBaseArea / totalBua) * 3.5) + supFactor * (gfa / totalBua) + steelFactor + fitoutFactor);
+  const a1a5 = Math.round((subFactor * (totalBaseArea / totalBua) * 3.5) + supFactor * (gfa / totalBua) + steelFactor + 78);
   const letiPass = a1a5 <= 350;
   const bipvKwp = Math.round((heightCrown * Math.sqrt(plate) * 3 * 0.25) * (bipvPct / 100) * 0.18);
 
   document.getElementById("carbonKpis").innerHTML = `
-    <div class="kpi"><div class="kpi-k">Upfront A1–A5</div><div class="kpi-v" style="color:${letiPass ? 'var(--pass)' : 'var(--warn)'}">${a1a5} kg/m²</div><div class="kpi-d">LETI 2030 Target ≤ 350</div></div>
-    <div class="kpi"><div class="kpi-k">Total Embodied</div><div class="kpi-v">${Math.round(a1a5 * totalBua / 1000).toLocaleString()} t</div><div class="kpi-d">tCO₂e across BUA</div></div>
-    <div class="kpi"><div class="kpi-k">Est. BIPV Capacity</div><div class="kpi-v">${bipvKwp} kWp</div><div class="kpi-d">S/E/W Ventilated Spandrels</div></div>
-    <div class="kpi"><div class="kpi-k">LETI 2030 Target</div><div class="kpi-v" style="color:${letiPass ? 'var(--pass)' : 'var(--fail)'}">${letiPass ? 'COMPLIANT' : 'ABOVE CAP'}</div><div class="kpi-d">${steel === 'eaf' ? 'Green EAF' : 'BOF High-Carbon'}</div></div>
+    <div class="kpi"><div class="kpi-k">Upfront A1–A5</div><div class="kpi-v" style="color:${letiPass ? 'var(--pass)' : 'var(--warn)'}">${a1a5} kg/m²</div><div class="kpi-d">LETI 2030 ≤ 350 · ${Math.round(a1a5 * totalBua / 1000).toLocaleString()} tCO₂e</div></div>
+    <div class="kpi"><div class="kpi-k">BIPV Spandrels</div><div class="kpi-v">${bipvKwp} kWp</div><div class="kpi-d">${steel === 'eaf' ? 'Green EAF' : 'BOF'} · ${letiPass ? 'COMPLIANT' : 'ABOVE CAP'}</div></div>
   `;
+}
+
+function renderModules() {
+  const html = MODULES.map(m => {
+    const filtered = m.links.filter(l => {
+      if (activeFilter === "ALL") return true;
+      if (activeFilter === "SIM") return l.tag === "SIM" || l.tag === "GRAPH";
+      if (activeFilter === "SVG") return l.tag === "SVG";
+      return l.tag === "MD" || l.tag === "PY";
+    });
+    if (filtered.length === 0) return "";
+    return `
+      <article class="mod-card ${m.wide ? 'wide' : ''}">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span class="eyebrow">MODULE ${m.code}</span>
+          <span style="font-family:var(--font-mono);font-size:0.7rem;color:var(--muted);">${filtered.length} ITEMS</span>
+        </div>
+        <h3>${m.title}</h3>
+        <p class="mod-desc">${m.desc}</p>
+        <div class="mod-links">
+          ${filtered.map(l => `
+            <a class="mod-link" href="${l.href}" target="_blank" rel="noopener">
+              <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${l.label}</span>
+              <span class="badge ${l.tag === 'SIM' || l.tag === 'GRAPH' ? 'pass' : 'neutral'}">${l.tag}</span>
+            </a>
+          `).join("")}
+        </div>
+      </article>
+    `;
+  }).join("");
+  document.getElementById("modulesGrid").innerHTML = html;
 }
 
 function selectCity(id) {
@@ -765,101 +1022,7 @@ document.getElementById("themeBtn").addEventListener("click", () => {
 renderCitySelector();
 renderMatrix();
 updateAll();
-
-const MODULES = [
-  {
-    code: "MODULE 01", title: "Typology, Core & Basement Geometry",
-    links: [
-      { label: "Stacking, Core & Basement Visualizer", href: "01_Typology_Core/02_Stacking_Core_Basement_Interactive_Visualizer.html", tag: "SIM" },
-      { label: "Typology & Core Interface Diagram", href: "01_Typology_Core/03_Typology_Core_Interface_Diagram.html", tag: "SVG" },
-      { label: "Core & Basement Technical Guide", href: "01_Typology_Core/01_Mixed_Use_Core_and_Basement_Technical_Guide.md", tag: "MD" },
-      { label: "Core Dimensioning & Cross-Track Reconciliation", href: "01_Typology_Core/04_Core_Dimensioning_and_CrossTrack_Reconciliation.md", tag: "MD" }
-    ]
-  },
-  {
-    code: "MODULE 02", title: "Structures, Tectonics & Deep Excavation",
-    links: [
-      { label: "Tectonics & Excavation Visualizer", href: "02_Structures_Tectonics/structural_tectonics_excavation_visualizer.html", tag: "SIM" },
-      { label: "Structural Load-Path Diagram", href: "02_Structures_Tectonics/structural_load_path_diagram.html", tag: "SVG" },
-      { label: "Structures & Deep Excavation Guide", href: "02_Structures_Tectonics/High_Rise_Structures_Tectonics_and_Deep_Excavation_Guide.md", tag: "MD" }
-    ]
-  },
-  {
-    code: "MODULE 03", title: "MEP Services, VT & Fire/Life Safety",
-    links: [
-      { label: "MEP, Fire & Elevator Simulator", href: "03_MEP_Fire_Safety/04_MEP_FIRE_VT_INTERACTIVE_SIMULATOR.html", tag: "SIM" },
-      { label: "Ceiling Void & Atrium Smoke Explorer", href: "03_MEP_Fire_Safety/06_CEILING_VOID_AND_ATRIUM_SMOKE_EXPLORER.html", tag: "SIM" },
-      { label: "High-Rise MEP Zoning & Shafts", href: "03_MEP_Fire_Safety/01_HIGH_RISE_MEP_ZONING_AND_SHAFTS.md", tag: "MD" },
-      { label: "Basement MEP & Fire Safety", href: "03_MEP_Fire_Safety/02_BASEMENT_MEP_AND_FIRE_LIFE_SAFETY.md", tag: "MD" },
-      { label: "Vertical Transportation Tutorial", href: "03_MEP_Fire_Safety/03_VERTICAL_TRANSPORTATION_TUTORIAL.md", tag: "MD" },
-      { label: "MEP Coordination, Firestopping & ZLD", href: "03_MEP_Fire_Safety/05_MEP_COORDINATION_FIRESTOPPING_AND_ZLD_DETAILING.md", tag: "MD" }
-    ]
-  },
-  {
-    code: "MODULE 04", title: "High-Performance Facade & Envelope",
-    links: [
-      { label: "Solar Shading, SHGC & 140m Wind Sim", href: "04_Facade_Envelope/03_Solar_Shading_SHGC_VLT_Simulator.html", tag: "SIM" },
-      { label: "Unitized Curtain Wall & Firestop Section", href: "04_Facade_Envelope/04_Unitized_CurtainWall_Firestop_Section.html", tag: "SIM" },
-      { label: "Facade Physics: Wind, Acoustic & Vapor Lab", href: "04_Facade_Envelope/06_Facade_Physics_Wind_Acoustic_Hygrothermal_Lab.html", tag: "SIM" },
-      { label: "Facade Engineering Technical Guide", href: "04_Facade_Envelope/01_Facade_Engineering_Technical_Guide.md", tag: "MD" },
-      { label: "Facade Section Detailing Tutorial", href: "04_Facade_Envelope/02_Facade_Section_Detailing_Tutorial.md", tag: "MD" },
-      { label: "Facade Schedule, Podium & BMU Package", href: "04_Facade_Envelope/05_Facade_Schedule_Podium_Tower_BMU_Package.md", tag: "MD" }
-    ]
-  },
-  {
-    code: "MODULE 05", title: "Sustainability, Renewables & Carbon",
-    links: [
-      { label: "Whole-Life Carbon & BIPV Dashboard", href: "05_Sustainability_Carbon/03_Whole_Life_Carbon_and_BIPV_Dashboard.html", tag: "SIM" },
-      { label: "Carbon & Energy Sankey Schematic", href: "05_Sustainability_Carbon/04_Carbon_and_Energy_Sankey_Schematic.html", tag: "SVG" },
-      { label: "Integrated Sustainability Architecture", href: "05_Sustainability_Carbon/06_Integrated_Sustainability_System_Architecture.html", tag: "SIM" },
-      { label: "Whole-Life Carbon & Materials Guide", href: "05_Sustainability_Carbon/01_Whole_Life_Carbon_and_Materials_Guide.md", tag: "MD" },
-      { label: "Renewables, Heat Recovery & ZLD Frameworks", href: "05_Sustainability_Carbon/02_Renewables_HeatRecovery_Water_ZLD_and_Frameworks.md", tag: "MD" },
-      { label: "Converged 140m Detail Tutorial & BIPV Specs", href: "05_Sustainability_Carbon/05_Converged_140m_Detail_Tutorial_and_BIPV_Specs.md", tag: "MD" }
-    ]
-  },
-  {
-    code: "MODULE 06", title: "Building Codes & India Compliance",
-    links: [
-      { label: "Multi-City Compliance & Feasibility Sim", href: "06_Building_Codes_Compliance/03_4City_Compliance_Feasibility_Visualizer.html", tag: "SIM" },
-      { label: "India High-Rise Code Matrix", href: "06_Building_Codes_Compliance/01_India_4City_MixedUse_HighRise_Code_Matrix.md", tag: "MD" },
-      { label: "Pre-Design Statutory Checklist", href: "06_Building_Codes_Compliance/02_PreDesign_Statutory_Compliance_Checklist.md", tag: "MD" },
-      { label: "Unified Prototype 4-City Code Audit", href: "06_Building_Codes_Compliance/04_Unified_Prototype_4City_Audit.md", tag: "MD" },
-      { label: "Python High-Rise Code Solver (.py)", href: "06_Building_Codes_Compliance/04_India_HighRise_Code_Solver.py", tag: "PY" }
-    ]
-  },
-  {
-    code: "MODULE 07", title: "Benchmark Precedents & Teardowns",
-    links: [
-      { label: "Precedent Tectonic Explorer (1:1 Scale)", href: "07_Precedents_Case_Studies/precedent_tectonic_explorer.html", tag: "SIM" },
-      { label: "Podium-Tower Exploded Tectonics", href: "07_Precedents_Case_Studies/podium_tower_tectonic_exploded.html", tag: "SVG" },
-      { label: "Precedent Radar Comparison", href: "07_Precedents_Case_Studies/precedent_radar_comparison.html", tag: "SVG" },
-      { label: "Precedent Teardown & Matrix", href: "07_Precedents_Case_Studies/00_PRECEDENT_TEARDOWN_AND_COMPARATIVE_MATRIX.md", tag: "MD" }
-    ]
-  },
-  {
-    code: "GRAPHIFY", title: "Interactive Knowledge Graph & Reference",
-    links: [
-      { label: "Graphify Interactive Mind Map (314 Nodes)", href: "graphify-out/graph.html", tag: "GRAPH" },
-      { label: "Knowledge Graph Audit Report", href: "graphify-out/GRAPH_REPORT.md", tag: "MD" },
-      { label: "Converged Reference Parameters (MHR-140)", href: "REFERENCE_PARAMETERS.md", tag: "MD" }
-    ]
-  }
-];
-
-document.getElementById("modulesGrid").innerHTML = MODULES.map(m => `
-  <div class="mod-card">
-    <div style="font-family:var(--font-mono);font-size:0.7rem;color:var(--accent);font-weight:600;">${m.code}</div>
-    <div style="font-weight:650;font-size:0.95rem;">${m.title}</div>
-    <div style="display:flex;flex-direction:column;gap:6px;margin-top:auto;">
-      ${m.links.map(l => `
-        <a class="mod-link" href="${l.href}" target="_blank" rel="noopener">
-          <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${l.label}</span>
-          <span class="badge ${l.tag === 'SIM' || l.tag === 'GRAPH' ? 'pass' : 'neutral'}">${l.tag}</span>
-        </a>
-      `).join("")}
-    </div>
-  </div>
-`).join("");
+renderModules();
 
 window.addEventListener("DOMContentLoaded", () => {
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -867,20 +1030,20 @@ window.addEventListener("DOMContentLoaded", () => {
   if (window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
 
   gsap.from(".hero-reveal", {
-    y: 24, opacity: 0, duration: 0.65, stagger: 0.1, ease: "power3.out",
+    y: 26, opacity: 0, duration: 0.65, stagger: 0.1, ease: "power3.out",
     clearProps: "transform,opacity"
   });
 
-  document.querySelectorAll(".anim-panel").forEach((el, idx) => {
+  document.querySelectorAll(".anim-panel").forEach((el) => {
     gsap.from(el, {
-      y: 26, rotateX: 4, opacity: 0, duration: 0.55, delay: idx === 0 ? 0.15 : 0, ease: "power2.out",
+      y: 26, rotateX: 4, opacity: 0, duration: 0.55, ease: "power2.out",
       clearProps: "transform,opacity",
-      scrollTrigger: window.ScrollTrigger ? { trigger: el, start: "top 92%", once: true } : undefined
+      scrollTrigger: window.ScrollTrigger ? { trigger: el, start: "top 90%", once: true } : undefined
     });
   });
 
   gsap.from(".mod-card", {
-    y: 22, opacity: 0, duration: 0.5, stagger: 0.1, ease: "power2.out",
+    y: 24, opacity: 0, duration: 0.5, stagger: 0.1, ease: "power2.out",
     clearProps: "transform,opacity",
     scrollTrigger: window.ScrollTrigger ? { trigger: "#modulesGrid", start: "top 90%", once: true } : undefined
   });
