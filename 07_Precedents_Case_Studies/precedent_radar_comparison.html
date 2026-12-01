@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Benchmark Mixed-Use Towers · Engineering Capability Radar</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f5f5f5;
+      --color-paper-2: #ececec;
+      --color-ink:     #2d3142;
+      --color-muted:   #4f5d75;
+      --color-soft:    #5a6580;
+      --color-rule:    rgba(45,49,66,0.12);
+      --color-accent:  #bf4520;
+      --series-1:      #7c8f6f;
+      --series-2:      #5e7a9b;
+      --series-3:      #b8915a;
+      --series-4:      #9c6b50;
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', Georgia, serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      min-height: 100vh;
+      padding: 3rem 2rem;
+      color: var(--color-ink);
+    }
+    .container { max-width: 1200px; margin: 0 auto; }
+    .header { margin-bottom: 2.25rem; }
+    .header-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.75rem;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 3vw + 1rem, 2.5rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin-bottom: 0.5rem;
+    }
+    .subtitle {
+      font-size: 1rem;
+      line-height: 1.55;
+      color: var(--color-muted);
+      max-width: 62ch;
+    }
+    .diagram-container {
+      width: 100%;
+      overflow-x: auto;
+    }
+    svg { width: 100%; min-width: 1000px; display: block; }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr 1fr 0.95fr;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+    @media (max-width: 980px) { .cards { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 600px) { .cards { grid-template-columns: 1fr; } }
+    .card {
+      background: #ffffff;
+      border-radius: 6px;
+      border: 1px solid var(--color-rule);
+      padding: 1.25rem;
+    }
+    .card .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.5rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid rgba(45,49,66,0.08);
+    }
+    .card-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+    .card-dot.coral   { background: var(--color-accent); }
+    .card-dot.sage    { background: var(--series-1); }
+    .card-dot.dusty   { background: var(--series-2); }
+    .card-dot.rust    { background: var(--series-4); }
+    .card h3 { font-size: 0.875rem; font-weight: 600; }
+    .card p { color: var(--color-muted); font-size: 0.8125rem; line-height: 1.55; }
+    .footer {
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(45,49,66,0.10);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      color: var(--color-soft);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <p class="header-eyebrow">Track 07 · Engineering Radar Comparison</p>
+      <h1>Benchmark Mixed-Use Towers · Capability Radar</h1>
+      <p class="subtitle">Five precedents normalized 0–10 across structural efficiency, core net-to-gross ratio, facade solar rejection, MEP/passive innovation, and green carbon performance. CapitaSpring carries the focal accent as the nearest tropical mixed-use sky-garden model for India.</p>
+    </div>
+
+    <div class="diagram-container">
+      <svg viewBox="0 0 1000 508" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="precedent-radar-title precedent-radar-desc">
+        <title id="precedent-radar-title">Benchmark Mixed-Use Towers · Capability Radar</title>
+        <desc id="precedent-radar-desc">Five-axis radar comparing CapitaSpring, Commerzbank Tower, The Shard, GIFT One and Two, and Kohinoor Square across structural, core, solar, MEP, and carbon performance.</desc>
+        <defs>
+          <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+            <circle cx="1" cy="1" r="0.9" fill="rgba(45,49,66,0.10)"/>
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+        <rect width="100%" height="100%" fill="url(#dots)" opacity="0.55"/>
+        <polygon points="500,204 530,226 519,262 481,262 470,226" fill="none" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/><polygon points="500,172 561,216 538,288 462,288 439,216" fill="none" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/><polygon points="500,140 591,206 556,314 444,314 409,206" fill="none" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/><polygon points="500,108 622,196 575,340 425,340 378,196" fill="none" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/><polygon points="500,76 652,187 594,365 406,365 348,187" fill="none" stroke="rgba(45,49,66,0.20)" stroke-width="1"/>
+        <line x1="500" y1="236" x2="500" y2="76" stroke="rgba(45,49,66,0.20)" stroke-width="1"/><line x1="500" y1="236" x2="652" y2="187" stroke="rgba(45,49,66,0.20)" stroke-width="1"/><line x1="500" y1="236" x2="594" y2="365" stroke="rgba(45,49,66,0.20)" stroke-width="1"/><line x1="500" y1="236" x2="406" y2="365" stroke="rgba(45,49,66,0.20)" stroke-width="1"/><line x1="500" y1="236" x2="348" y2="187" stroke="rgba(45,49,66,0.20)" stroke-width="1"/>
+        <text x="500" y="58" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Structure</text><text x="668" y="185" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist', sans-serif" text-anchor="start">Core NTG</text><text x="606" y="391" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist', sans-serif" text-anchor="start">Solar</text><text x="394" y="391" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist', sans-serif" text-anchor="end">MEP</text><text x="332" y="185" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist', sans-serif" text-anchor="end">Carbon</text>
+        <text x="494" y="78" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="end">10</text><text x="494" y="110" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="end">8</text><text x="494" y="142" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="end">6</text><text x="494" y="174" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="end">4</text><text x="494" y="206" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="end">2</text>
+        <polygon points="500,108 613,199 579,345 432,329 393,201" fill="rgba(184,145,90,0.18)" stroke="#b8915a" stroke-width="1.5"/><polygon points="500,118 625,195 575,340 415,352 375,195" fill="rgba(156,107,80,0.18)" stroke="#9c6b50" stroke-width="1.5"/><polygon points="500,84 616,198 590,360 420,346 381,197" fill="rgba(124,143,111,0.18)" stroke="#7c8f6f" stroke-width="1.5"/><polygon points="500,89 610,200 577,342 410,360 366,192" fill="rgba(94,122,155,0.18)" stroke="#5e7a9b" stroke-width="1.5"/><polygon points="500,100 629,194 583,350 411,359 357,190" fill="rgba(191,69,32,0.18)" stroke="#bf4520" stroke-width="1.8"/>
+        <circle cx="500" cy="100" r="4" fill="#bf4520"/><circle cx="629" cy="194" r="4" fill="#bf4520"/><circle cx="583" cy="350" r="4" fill="#bf4520"/><circle cx="411" cy="359" r="4" fill="#bf4520"/><circle cx="357" cy="190" r="4" fill="#bf4520"/>
+        <line x1="40" y1="452" x2="960" y2="452" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/><text x="40" y="468" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LEGEND · NORMALIZED 0–10 RUBRIC</text><rect x="32" y="480" width="16" height="8" fill="rgba(191,69,32,0.18)" stroke="#bf4520" stroke-width="1.5"/><text x="56" y="488" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">CapitaSpring · tropical focal</text><rect x="240" y="480" width="16" height="8" fill="rgba(94,122,155,0.18)" stroke="#5e7a9b" stroke-width="1.5"/><text x="264" y="488" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Commerzbank</text><rect x="384" y="480" width="16" height="8" fill="rgba(124,143,111,0.18)" stroke="#7c8f6f" stroke-width="1.5"/><text x="408" y="488" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">The Shard</text><rect x="508" y="480" width="16" height="8" fill="rgba(156,107,80,0.18)" stroke="#9c6b50" stroke-width="1.5"/><text x="532" y="488" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">GIFT One & Two</text><rect x="664" y="480" width="16" height="8" fill="rgba(184,145,90,0.18)" stroke="#b8915a" stroke-width="1.5"/><text x="688" y="488" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Kohinoor Square</text>
+      </svg>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <p class="eyebrow">TROPICAL MIXED-USE FOCAL</p>
+        <div class="card-header"><span class="card-dot coral"></span><h3>CapitaSpring · 280 m</h3></div>
+        <p>Highest balanced profile (Green Mark Platinum SLE, 60%+ below baseline) uniting a street hawker podium, serviced apartments, a 4-storey steel-truss Green Oasis, and fin-shaded office plates.</p>
+      </div>
+      <div class="card">
+        <div class="card-header"><span class="card-dot sage"></span><h3>The Shard · 309.6 m</h3></div>
+        <p>Unrivaled facade solar control (g = 0.12 ventilated blind cavity) and hybrid steel-to-PT transition plus top-down plunge columns; heavy core/material mass constrains upfront carbon.</p>
+      </div>
+      <div class="card">
+        <div class="card-header"><span class="card-dot dusty"></span><h3>Commerzbank · 259 m</h3></div>
+        <p>Peak passive ventilation (60–85% yr) via 3-corner Vierendeel frames and spiral sky-garden chimneys; requires closed-inner IGU adaptation before applying to humid coastal India.</p>
+      </div>
+      <div class="card">
+        <div class="card-header"><span class="card-dot rust"></span><h3>GIFT &amp; Kohinoor · India</h3></div>
+        <p>GIFT One leads Indian MEP via 180k TR District Cooling (-30–40% HVAC), while Kohinoor proves Zone III PT + outrigger + SHGC 0.23 DGU detailing under DCPR 2034 refuge rules.</p>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>07_Precedents_Case_Studies · Normalized Comparative Rubric</span>
+      <span>Default editorial palette · 5 Axes × 5 Towers</span>
+    </div>
+  </div>
+</body>
+</html>

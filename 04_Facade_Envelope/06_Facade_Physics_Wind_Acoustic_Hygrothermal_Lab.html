@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Facade Physics Lab: Hygrothermal Glaser, IS 875 Wind/Drift &amp; Acoustic OITC</title>
+<style>
+  :root {
+    --bg: #f5f7fa;
+    --surface: #ffffff;
+    --surface-2: #edf1f6;
+    --border: #cfd7e3;
+    --border-strong: #93a1b5;
+    --ink: #111827;
+    --muted: #4b5563;
+    --accent: #b8441e;
+    --accent-soft: #fdebe5;
+    --blue: #1d4ed8;
+    --blue-soft: #dbeafe;
+    --green: #047857;
+    --green-soft: #d1fae5;
+    --red: #b91c1c;
+    --red-soft: #fee2e2;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 13px; line-height: 1.45; }
+  .topbar {
+    background: var(--surface); border-bottom: 1px solid var(--border);
+    padding: 12px 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+  }
+  .eyebrow { font-family: var(--mono); font-size: 11px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.06em; }
+  .topbar h1 { margin: 2px 0 0; font-size: 17px; font-weight: 700; }
+  .tab-bar { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tab-btn {
+    border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink);
+    padding: 7px 12px; border-radius: 5px; cursor: pointer; font-size: 12px; font-weight: 600;
+  }
+  .tab-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+  .wrap { max-width: 1480px; margin: 0 auto; padding: 14px 20px 24px; }
+  .grid-2 { display: grid; grid-template-columns: 340px 1fr; gap: 14px; }
+  @media (max-width: 1050px) { .grid-2 { grid-template-columns: 1fr; } }
+  .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 14px; }
+  .panel-h {
+    font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
+    color: var(--muted); border-bottom: 1px solid var(--border); padding-bottom: 6px; margin: 0 0 10px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .ctrl { margin-bottom: 12px; }
+  .ctrl label { display: flex; justify-content: space-between; font-weight: 600; font-size: 12px; margin-bottom: 4px; }
+  .val { font-family: var(--mono); color: var(--blue); font-weight: 700; }
+  input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+  select { width: 100%; padding: 6px 8px; border: 1px solid var(--border-strong); border-radius: 4px; background: var(--surface); font-size: 12px; }
+
+  .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 12px; }
+  @media (max-width: 800px) { .kpi-row { grid-template-columns: repeat(2, 1fr); } }
+  .kpi { background: var(--surface-2); border: 1px solid var(--border); border-radius: 5px; padding: 8px 10px; }
+  .kpi .lbl { font-size: 10px; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+  .kpi .num { font-family: var(--mono); font-size: 17px; font-weight: 700; margin: 2px 0; }
+  .kpi .sub { font-family: var(--mono); font-size: 10.5px; color: var(--muted); }
+  .badge { display: inline-block; padding: 1px 6px; border-radius: 3px; font-family: var(--mono); font-size: 10px; font-weight: 700; }
+  .b-pass { background: var(--green-soft); color: var(--green); }
+  .b-fail { background: var(--red-soft); color: var(--red); }
+
+  .svg-box { background: #fcfdff; border: 1px solid var(--border); border-radius: 5px; overflow: hidden; }
+  svg { display: block; width: 100%; height: auto; }
+  .note { margin-top: 10px; padding: 8px 10px; border-left: 3px solid var(--accent); background: var(--accent-soft); font-size: 12px; border-radius: 0 4px 4px 0; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div>
+    <div class="eyebrow">Track 04 &bull; Envelope Physics Verification Workbench</div>
+    <h1>Hygrothermal Glaser, IS 875 Wind/Drift &amp; Acoustic OITC Analyzer</h1>
+  </div>
+  <div class="tab-bar" id="tabs">
+    <button class="tab-btn active" data-tab="hygro">1. Hygrothermal Glaser (ISO 13788)</button>
+    <button class="tab-btn" data-tab="wind">2. IS 875 Wind &amp; IS 1893 Drift</button>
+    <button class="tab-btn" data-tab="acoustic">3. Acoustic OITC &amp; Rw Composite</button>
+  </div>
+</div>
+
+<div class="wrap">
+  <!-- TAB 1: HYGROTHERMAL GLASER -->
+  <div id="tab-hygro" class="grid-2">
+    <div class="panel">
+      <div class="panel-h">Climate &amp; Wall Assembly</div>
+      <div class="ctrl">
+        <label><span>Indian City / Peak Condition</span></label>
+        <select id="hCity">
+          <option value="32,88,24,55,Mumbai Monsoon (Warm-Humid)">Mumbai Peak Monsoon (32&deg;C, 88% RH)</option>
+          <option value="43,22,24,50,Ahmedabad Summer (Hot-Dry)">Ahmedabad Peak Summer (43&deg;C, 22% RH)</option>
+          <option value="34,78,24,55,Hyderabad Monsoon (Composite)">Hyderabad Monsoon (34&deg;C, 78% RH)</option>
+          <option value="29,76,23,55,Bengaluru Monsoon (Temperate)">Bengaluru Monsoon (29&deg;C, 76% RH)</option>
+        </select>
+      </div>
+      <div class="ctrl">
+        <label><span>Vapor Control Layer (VCL) Placement</span></label>
+        <select id="hVcl">
+          <option value="ext">Exterior Foil VCL (Correct for Warm-Humid)</option>
+          <option value="int">Interior Vinyl / Foil VCL (European Cold-Climate Error!)</option>
+          <option value="none">No VCL (Vapor-Open Both Sides)</option>
+        </select>
+      </div>
+      <div class="ctrl">
+        <label><span>Mineral Wool Thickness (mm)</span><span class="val" id="hMwLbl">120 mm</span></label>
+        <input type="range" id="hMw" min="50" max="180" step="10" value="120" />
+      </div>
+      <div class="ctrl">
+        <label><span>Rainscreen Bracket Type</span></label>
+        <select id="hBrk">
+          <option value="0.008">8 mm FRP Thermal Break Pad (+0.008 W/m&sup2;K)</option>
+          <option value="0.045">Bare Aluminum Bracket (+0.045 W/m&sup2;K)</option>
+        </select>
+      </div>
+      <div id="hNote" class="note"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-h"><span>Temperature Profile T(x) vs. Dew-Point Profile T_dew(x)</span><span class="val" id="hStatusBadge">--</span></div>
+      <div class="kpi-row">
+        <div class="kpi"><div class="lbl">Effective U-Value</div><div class="num" id="hUval">0.199</div><div class="sub" id="hUSub">SuperECBC &le;0.22</div></div>
+        <div class="kpi"><div class="lbl">Ext. Vapor Pressure</div><div class="num" id="hPvExt">4,184 Pa</div><div class="sub" id="hTdExt">T_dew = 29.8&deg;C</div></div>
+        <div class="kpi"><div class="lbl">Vapor Drive Vector</div><div class="num" id="hDrive">+2,543 Pa</div><div class="sub">Exterior &rarr; Interior</div></div>
+        <div class="kpi"><div class="lbl">Condensation Risk</div><div class="num" id="hCond">0 Zones</div><div class="sub" id="hCondSub">T(x) &gt; T_dew(x)</div></div>
+      </div>
+      <div class="svg-box">
+        <svg id="hSvg" viewBox="0 0 760 360" role="img" aria-labelledby="h-title"><title id="h-title">Glaser Condensation Profile</title><g id="hStage"></g></svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: WIND & SEISMIC DRIFT -->
+  <div id="tab-wind" class="grid-2 hidden">
+    <div class="panel">
+      <div class="panel-h">IS 875 (Pt 3):2015 &amp; IS 1893:2016 Inputs</div>
+      <div class="ctrl">
+        <label><span>Candidate City</span></label>
+        <select id="wCity">
+          <option value="44,III,0.16,Mumbai">Mumbai (Vb = 44 m/s, Zone III)</option>
+          <option value="39,III,0.16,Ahmedabad">Ahmedabad (Vb = 39 m/s, Zone III)</option>
+          <option value="44,II,0.10,Hyderabad">Hyderabad (Vb = 44 m/s, Zone II)</option>
+          <option value="33,II,0.10,Bengaluru">Bengaluru (Vb = 33 m/s, Zone II)</option>
+        </select>
+      </div>
+      <div class="ctrl">
+        <label><span>Terrain Category</span></label>
+        <select id="wCat">
+          <option value="3" selected>Category 3 (Urban Fringe / Suburban Towers)</option>
+          <option value="4">Category 4 (Dense CBD High-Rise Core)</option>
+          <option value="2">Category 2 (Open Coast / Airport Corridor)</option>
+        </select>
+      </div>
+      <div class="ctrl">
+        <label><span>Elevation Height z (m)</span><span class="val" id="wZLbl">90 m</span></label>
+        <input type="range" id="wZ" min="15" max="142" step="5" value="90" />
+      </div>
+      <div class="ctrl">
+        <label><span>Unitized Module Width (mm)</span><span class="val" id="wBLbl">1,400 mm</span></label>
+        <input type="range" id="wB" min="1200" max="1800" step="100" value="1400" />
+      </div>
+      <div class="ctrl">
+        <label><span>Floor-to-Floor Span L (mm)</span><span class="val" id="wLLbl">4,000 mm</span></label>
+        <input type="range" id="wL" min="3600" max="5400" step="100" value="4000" />
+      </div>
+      <div id="wNote" class="note"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-h"><span>Elevation Wind Profile &amp; Mullion Sizing</span><span class="val" id="wCornerBadge">Corner Suction 1.4x</span></div>
+      <div class="kpi-row">
+        <div class="kpi"><div class="lbl">Corner Wind Suction</div><div class="num" id="wPnet">2.28 kPa</div><div class="sub" id="wVzSub">Vz = 52.1 m/s</div></div>
+        <div class="kpi"><div class="lbl">Req. Mullion I_xx</div><div class="num" id="wIxx">792 cm&sup4;</div><div class="sub" id="wDeflSub">Limit L/175 or 19 mm</div></div>
+        <div class="kpi"><div class="lbl">SSG Silicone Bite</div><div class="num" id="wBite">11.4 mm</div><div class="sub">&sigma;_allow = 0.14 MPa</div></div>
+        <div class="kpi"><div class="lbl">Seismic Drift (0.004h)</div><div class="num" id="wDrift">16.0 mm</div><div class="sub" id="wStackSub">Stack Lap &ge; 28 mm</div></div>
+      </div>
+      <div class="svg-box">
+        <svg id="wSvg" viewBox="0 0 760 350" role="img" aria-labelledby="w-title"><title id="w-title">Wind Pressure Profile Along Tower Height</title><g id="wStage"></g></svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3: ACOUSTIC OITC & RW -->
+  <div id="tab-acoustic" class="grid-2 hidden">
+    <div class="panel">
+      <div class="panel-h">Outdoor Noise &amp; Composite Facade</div>
+      <div class="ctrl">
+        <label><span>Exterior Traffic Noise L_ext (dBA)</span><span class="val" id="aExtLbl">76 dBA</span></label>
+        <input type="range" id="aExt" min="62" max="86" step="1" value="76" />
+      </div>
+      <div class="ctrl">
+        <label><span>Indoor Space Target (NBC Pt 8 Sec 4)</span></label>
+        <select id="aTarget">
+          <option value="45">Open-Plan Office (45 dBA / NR 40)</option>
+          <option value="38" selected>Executive Cabin / Boardroom (38 dBA / NR 33)</option>
+          <option value="35">Quiet Conference / Hotel Room (35 dBA / NR 30)</option>
+        </select>
+      </div>
+      <div class="ctrl">
+        <label><span>Glazing Assembly</span></label>
+        <select id="aGlass">
+          <option value="32,26,6-12Air-6 Symmetrical">6-12Air-6 Symmetrical DGU (Rw 32 / OITC 26)</option>
+          <option value="39,32,8-16Ar-8.76 Ac.PVB">8-16Ar-8.76 Acoustic PVB (Rw 39 / OITC 32)</option>
+          <option value="42,35,10-16Ar-10.76 Ac.PVB" selected>10-16Ar-10.76 Acoustic PVB (Rw 42 / OITC 35)</option>
+          <option value="47,39,Box-Window DSF (320mm)">Box-Window DSF 320mm Cavity (Rw 47 / OITC 39)</option>
+        </select>
+      </div>
+      <div class="ctrl">
+        <label><span>Vision Glazing Ratio (WWR %)</span><span class="val" id="aWwrLbl">36%</span></label>
+        <input type="range" id="aWwr" min="20" max="75" step="1" value="36" />
+      </div>
+      <div class="ctrl">
+        <label><span>Opaque Spandrel / Wall Backing</span></label>
+        <select id="aWall">
+          <option value="45,38">Insulated GI Spandrel Backpan (Rw 45 / OITC 38)</option>
+          <option value="54,46" selected>Terracotta Rainscreen + 200mm AAC (Rw 54 / OITC 46)</option>
+        </select>
+      </div>
+      <div id="aNote" class="note"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-h"><span>Composite Facade Attenuation Breakdown</span><span class="val" id="aPassBadge">--</span></div>
+      <div class="kpi-row">
+        <div class="kpi"><div class="lbl">Required Rw (10dB Margin)</div><div class="num" id="aReq">48.0 dB</div><div class="sub">L_ext - L_int + 10</div></div>
+        <div class="kpi"><div class="lbl">Composite Rw</div><div class="num" id="aRwComp">44.5 dB</div><div class="sub" id="aRwSub">Weighted Area Sum</div></div>
+        <div class="kpi"><div class="lbl">Composite OITC</div><div class="num" id="aOitcComp">37.3 dB</div><div class="sub">Low-Freq Traffic Rating</div></div>
+        <div class="kpi"><div class="lbl">Predicted Indoor Level</div><div class="num" id="aInPred">38.7 dBA</div><div class="sub" id="aInSub">Target &le; 38 dBA</div></div>
+      </div>
+      <div class="svg-box">
+        <svg id="aSvg" viewBox="0 0 760 330" role="img" aria-labelledby="a-title"><title id="a-title">Acoustic Composite Facade Spectrum</title><g id="aStage"></g></svg>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const svgEl = (t, a, txt) => {
+    const el = document.createElementNS("http://www.w3.org/2000/svg", t);
+    for (const [k, v] of Object.entries(a || {})) el.setAttribute(k, v);
+    if (txt !== undefined) el.textContent = txt;
+    return el;
+  };
+
+  // Tab switching
+  document.querySelectorAll("#tabs .tab-btn").forEach(b => {
+    b.onclick = () => {
+      document.querySelectorAll("#tabs .tab-btn").forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      ["hygro", "wind", "acoustic"].forEach(id => document.getElementById("tab-" + id).classList.toggle("hidden", id !== b.dataset.tab));
+    };
+  });
+
+  // --- TAB 1: HYGROTHERMAL GLASER ---
+  const pSat = T => 610.78 * Math.exp(17.27 * T / (T + 237.3));
+  const tDew = pv => {
+    const l = Math.log(Math.max(10, pv) / 610.78);
+    return (237.3 * l) / (17.27 - l);
+  };
+
+  function updateHygro() {
+    const [Te, RHe, Ti, RHi, cname] = document.getElementById("hCity").value.split(",").map((v, i) => i < 4 ? +v : v);
+    const vcl = document.getElementById("hVcl").value;
+    const mwMm = +document.getElementById("hMw").value;
+    const brkU = +document.getElementById("hBrk").value;
+    document.getElementById("hMwLbl").textContent = `${mwMm} mm`;
+
+    const Pv_e = pSat(Te) * RHe / 100;
+    const Pv_i = pSat(Ti) * RHi / 100;
+    const Td_e = tDew(Pv_e);
+
+    // Layers (Outside -> Inside): [name, thickness mm, R_th, sd_m]
+    const sdExtVcl = vcl === "ext" ? 80 : 0.05;
+    const sdIntVcl = vcl === "int" ? 80 : 0.20;
+    const layers = [
+      ["Rse (Vent Cavity)", 0, 0.13, 0.01],
+      ["Ext. VCL / Breather", 1, 0.01, sdExtVcl],
+      [`Mineral Wool (${mwMm}mm)`, mwMm, (mwMm / 1000) / 0.034, (mwMm / 1000) * 1.2],
+      ["200mm AAC Block", 200, 0.200 / 0.14, 0.200 * 6.0],
+      ["12mm Plaster", 12, 0.012 / 0.50, 0.012 * 10.0],
+      ["Int. Paint / VCL", 1, 0.01, sdIntVcl],
+      ["Rsi (Indoor)", 0, 0.13, 0.01]
+    ];
+    const R_tot = layers.reduce((s, l) => s + l[2], 0);
+    const sd_tot = layers.reduce((s, l) => s + l[3], 0);
+    const U_eff = (1 / R_tot) + brkU;
+
+    // Interface temperatures & vapor pressures
+    let rAcc = 0, sdAcc = 0;
+    const pts = [{ name: "Ext", x: 0, T: Te, Pv: Pv_e, Td: tDew(Pv_e) }];
+    layers.forEach(l => {
+      rAcc += l[2]; sdAcc += l[3];
+      const T = Te + (Ti - Te) * (rAcc / R_tot);
+      const Pv = Pv_e + (Pv_i - Pv_e) * (sdAcc / sd_tot);
+      pts.push({ name: l[0], x: rAcc / R_tot, T, Pv, Td: tDew(Pv) });
+    });
+
+    const condZones = pts.filter((p, idx) => idx > 0 && idx < pts.length - 1 && p.Td >= p.T - 0.1).length;
+    document.getElementById("hUval").textContent = U_eff.toFixed(3);
+    document.getElementById("hUSub").innerHTML = U_eff <= 0.22 ? '<span class="badge b-pass">SuperECBC &le;0.22</span>' : '<span class="badge b-fail">&gt;0.22 (Use FRP Pad)</span>';
+    document.getElementById("hPvExt").textContent = `${Math.round(Pv_e).toLocaleString()} Pa`;
+    document.getElementById("hTdExt").textContent = `T_dew = ${Td_e.toFixed(1)}\u00B0C`;
+    const dP = Pv_e - Pv_i;
+    document.getElementById("hDrive").textContent = `${dP >= 0 ? "+" : ""}${Math.round(dP)} Pa`;
+    document.getElementById("hCond").textContent = condZones === 0 ? "0 Zones (Dry)" : `${condZones} Zone(s) WET!`;
+    document.getElementById("hCondSub").innerHTML = condZones === 0 ? '<span class="badge b-pass">SAFE</span>' : '<span class="badge b-fail">CONDENSATION</span>';
+    document.getElementById("hStatusBadge").textContent = cname;
+    document.getElementById("hNote").textContent = condZones > 0
+      ? "WARNING: Dew-point curve crosses above wall temperature! In Warm-Humid Mumbai, placing an interior VCL traps +2,543 Pa inward monsoon vapor behind cold drywall/AAC."
+      : "PASS: Exterior-side VCL drops vapor pressure below saturation across the entire insulated AAC wall assembly.";
+
+    // Draw SVG
+    const svg = document.getElementById("hStage");
+    svg.innerHTML = "";
+    const x0 = 64, y0 = 28, w = 660, h = 265;
+    const Tmin = 10, Tmax = 46;
+    const yMap = T => y0 + h - ((T - Tmin) / (Tmax - Tmin)) * h;
+
+    // Layer background bands
+    let xCursor = x0;
+    const bandColors = ["#eff6ff", "#fef3c7", "#fef08a", "#e2e8f0", "#f1f5f9", "#ede9fe", "#f8fafc"];
+    layers.forEach((l, i) => {
+      const bw = (l[2] / R_tot) * w;
+      svg.appendChild(svgEl("rect", { x: xCursor, y: y0, width: bw, height: h, fill: bandColors[i % bandColors.length], stroke: "#cbd5e1", "stroke-width": 0.7 }));
+      if (bw > 38) svg.appendChild(svgEl("text", { x: xCursor + bw / 2, y: y0 + h + 16, "text-anchor": "middle", "font-size": 9.5, fill: "#334155", "font-family": "monospace" }, l[0].split(" ")[0]));
+      xCursor += bw;
+    });
+
+    [15, 20, 25, 30, 35, 40, 45].forEach(t => {
+      const yy = yMap(t);
+      svg.appendChild(svgEl("line", { x1: x0, y1: yy, x2: x0 + w, y2: yy, stroke: "#cbd5e1", "stroke-dasharray": "3,3" }));
+      svg.appendChild(svgEl("text", { x: x0 - 8, y: yy + 3, "text-anchor": "end", "font-size": 10, fill: "#475569", "font-family": "monospace" }, `${t}\u00B0C`));
+    });
+
+    const tPoly = pts.map(p => `${(x0 + p.x * w).toFixed(1)},${yMap(p.T).toFixed(1)}`).join(" ");
+    const dPoly = pts.map(p => `${(x0 + p.x * w).toFixed(1)},${yMap(p.Td).toFixed(1)}`).join(" ");
+    svg.appendChild(svgEl("polyline", { points: tPoly, fill: "none", stroke: "#b8441e", "stroke-width": 2.8 }));
+    svg.appendChild(svgEl("polyline", { points: dPoly, fill: "none", stroke: "#1d4ed8", "stroke-width": 2.5, "stroke-dasharray": "6,3" }));
+
+    pts.forEach((p, idx) => {
+      const px = x0 + p.x * w;
+      if (idx > 0 && idx < pts.length - 1 && p.Td >= p.T - 0.1) {
+        svg.appendChild(svgEl("circle", { cx: px, cy: yMap(p.Td), r: 7, fill: "#dc2626", "fill-opacity": 0.35, stroke: "#dc2626", "stroke-width": 2 }));
+      }
+    });
+    svg.appendChild(svgEl("text", { x: x0 + 10, y: 18, "font-size": 11, fill: "#b8441e", "font-weight": 700, "font-family": "monospace" }, "\u2500\u2500 Temperature T(x)"));
+    svg.appendChild(svgEl("text", { x: x0 + 185, y: 18, "font-size": 11, fill: "#1d4ed8", "font-weight": 700, "font-family": "monospace" }, "--- Dew-Point T_dew(x)"));
+  }
+
+  // --- TAB 2: WIND & DRIFT ---
+  function k2Val(cat, z) {
+    const tbl = {
+      2: [[10,1.00],[15,1.05],[20,1.07],[30,1.12],[50,1.17],[100,1.24],[150,1.27]],
+      3: [[10,0.91],[15,0.97],[20,1.01],[30,1.06],[50,1.12],[100,1.20],[150,1.24]],
+      4: [[10,0.80],[15,0.80],[20,0.85],[30,0.91],[50,1.00],[100,1.10],[150,1.15]]
+    }[cat];
+    for (let i = 1; i < tbl.length; i++) {
+      if (z <= tbl[i][0]) {
+        const [z0, k0] = tbl[i - 1], [z1, k1] = tbl[i];
+        return k0 + ((z - z0) / (z1 - z0)) * (k1 - k0);
+      }
+    }
+    return tbl[tbl.length - 1][1];
+  }
+
+  function updateWind() {
+    const [vb, sz, Zf, cname] = document.getElementById("wCity").value.split(",").map((v, i) => (i === 0 || i === 2) ? +v : v);
+    const cat = +document.getElementById("wCat").value;
+    const z = +document.getElementById("wZ").value;
+    const B = +document.getElementById("wB").value;
+    const L = +document.getElementById("wL").value;
+    document.getElementById("wZLbl").textContent = `${z} m`;
+    document.getElementById("wBLbl").textContent = `${B.toLocaleString()} mm`;
+    document.getElementById("wLLbl").textContent = `${L.toLocaleString()} mm`;
+
+    const k2 = k2Val(cat, z);
+    const Vz = vb * k2;
+    const pz = 0.6 * Vz * Vz / 1000; // kPa
+    const pCorner = 1.4 * pz;
+    const q = pCorner * 1e-3 * B; // N/mm
+    const allowDefl = Math.min(L / 175, 19);
+    const Ixx = (5 * q * L ** 4) / (384 * 69000 * allowDefl) / 1e4; // cm4
+    const bite = Math.max(6, (pCorner * 1e-3 * B) / (2 * 0.14));
+    const drift = 0.004 * L;
+
+    document.getElementById("wPnet").textContent = `${pCorner.toFixed(2)} kPa`;
+    document.getElementById("wVzSub").textContent = `Vz = ${Vz.toFixed(1)} m/s (k2=${k2.toFixed(2)})`;
+    document.getElementById("wIxx").textContent = `${Ixx.toFixed(0)} cm\u2074`;
+    document.getElementById("wDeflSub").textContent = `Limit ${allowDefl.toFixed(1)} mm`;
+    document.getElementById("wBite").textContent = `${bite.toFixed(1)} mm`;
+    document.getElementById("wDrift").textContent = `${drift.toFixed(1)} mm`;
+    document.getElementById("wStackSub").textContent = `Design Rack \u00B1${(drift * 1.4).toFixed(0)} mm`;
+    document.getElementById("wNote").textContent = `${cname} (Seismic Zone ${sz}): At ${z} m elevation, split-mullion requires I_xx \u2265 ${Ixx.toFixed(0)} cm\u2074 (use steel insert above 750 cm\u2074) and SSG bite \u2265 ${Math.ceil(bite)} mm.`;
+
+    // Draw elevation wind curve
+    const svg = document.getElementById("wStage");
+    svg.innerHTML = "";
+    const x0 = 70, y0 = 25, w = 640, h = 285;
+    const maxP = 3.0;
+    [0, 1.0, 2.0, 3.0].forEach(p => {
+      const xx = x0 + (p / maxP) * w;
+      svg.appendChild(svgEl("line", { x1: xx, y1: y0, x2: xx, y2: y0 + h, stroke: "#cbd5e1" }));
+      svg.appendChild(svgEl("text", { x: xx, y: y0 + h + 18, "text-anchor": "middle", "font-size": 10, fill: "#475569", "font-family": "monospace" }, `${p.toFixed(1)} kPa`));
+    });
+    const ptsPz = [], ptsPc = [];
+    for (let hh = 10; hh <= 145; hh += 5) {
+      const vk = vb * k2Val(cat, hh);
+      const p0 = 0.6 * vk * vk / 1000;
+      const py = y0 + h - ((hh - 10) / 135) * h;
+      ptsPz.push(`${(x0 + (p0 / maxP) * w).toFixed(1)},${py.toFixed(1)}`);
+      ptsPc.push(`${(x0 + (1.4 * p0 / maxP) * w).toFixed(1)},${py.toFixed(1)}`);
+    }
+    svg.appendChild(svgEl("polyline", { points: ptsPz.join(" "), fill: "none", stroke: "#1d4ed8", "stroke-width": 2.4 }));
+    svg.appendChild(svgEl("polyline", { points: ptsPc.join(" "), fill: "none", stroke: "#b8441e", "stroke-width": 2.6 }));
+    const cy = y0 + h - ((z - 10) / 135) * h;
+    svg.appendChild(svgEl("line", { x1: x0, y1: cy, x2: x0 + w, y2: cy, stroke: "#047857", "stroke-width": 1.5, "stroke-dasharray": "4,3" }));
+    svg.appendChild(svgEl("circle", { cx: x0 + (pCorner / maxP) * w, cy, r: 6, fill: "#b8441e", stroke: "#fff", "stroke-width": 2 }));
+    svg.appendChild(svgEl("text", { x: x0 + 8, y: cy - 6, "font-size": 10.5, fill: "#047857", "font-weight": 700, "font-family": "monospace" }, `z = ${z} m -> Corner ${pCorner.toFixed(2)} kPa`));
+  }
+
+  // --- TAB 3: ACOUSTICS ---
+  function updateAcoustic() {
+    const Lext = +document.getElementById("aExt").value;
+    const Ltgt = +document.getElementById("aTarget").value;
+    const [gRw, gOitc, gName] = document.getElementById("aGlass").value.split(",").map((v, i) => i < 2 ? +v : v);
+    const wwr = +document.getElementById("aWwr").value / 100;
+    const [wRw, wOitc] = document.getElementById("aWall").value.split(",").map(Number);
+
+    document.getElementById("aExtLbl").textContent = `${Lext} dBA`;
+    document.getElementById("aWwrLbl").textContent = `${Math.round(wwr * 100)}%`;
+
+    const reqRw = Lext - Ltgt + 10;
+    const rwComp = 10 * Math.log10(1 / (wwr * 10 ** (-gRw / 10) + (1 - wwr) * 10 ** (-wRw / 10)));
+    const oitcComp = 10 * Math.log10(1 / (wwr * 10 ** (-gOitc / 10) + (1 - wwr) * 10 ** (-wOitc / 10)));
+    const predIn = Lext - oitcComp;
+    const ok = predIn <= Ltgt + 0.5;
+
+    document.getElementById("aReq").textContent = `${reqRw.toFixed(1)} dB`;
+    document.getElementById("aRwComp").textContent = `${rwComp.toFixed(1)} dB`;
+    document.getElementById("aOitcComp").textContent = `${oitcComp.toFixed(1)} dB`;
+    document.getElementById("aInPred").textContent = `${predIn.toFixed(1)} dBA`;
+    document.getElementById("aInSub").innerHTML = `Target &le; ${Ltgt} dBA ${ok ? '<span class="badge b-pass">PASS</span>' : '<span class="badge b-fail">FAIL</span>'}`;
+    document.getElementById("aPassBadge").innerHTML = ok ? '<span class="badge b-pass">NBC Pt 8 COMPLIANT</span>' : '<span class="badge b-fail">UPGRADE GLAZING / DSF</span>';
+    document.getElementById("aNote").textContent = `${gName}: Because acoustic energy is logarithmic, glazing dominates composite facade attenuation. Upgrading to Acoustic PVB or Box-Window DSF removes the 200 Hz IGU resonance dip.`;
+
+    const svg = document.getElementById("aStage");
+    svg.innerHTML = "";
+    const bars = [
+      ["Exterior Noise", Lext, "#dc2626"],
+      ["Composite Rw", rwComp, "#1d4ed8"],
+      ["Composite OITC (Traffic)", oitcComp, "#b8441e"],
+      ["Predicted Indoor dBA", predIn, ok ? "#047857" : "#b91c1c"],
+      ["NBC Indoor Target", Ltgt, "#334155"]
+    ];
+    bars.forEach((b, i) => {
+      const y = 34 + i * 54;
+      const bw = Math.min(520, (b[1] / 90) * 520);
+      svg.appendChild(svgEl("text", { x: 18, y: y + 18, "font-size": 11.5, "font-weight": 700, fill: "#1e293b" }, b[0]));
+      svg.appendChild(svgEl("rect", { x: 195, y: y, width: bw, height: 26, fill: b[2], rx: 3 }));
+      svg.appendChild(svgEl("text", { x: 203 + bw, y: y + 17, "font-size": 12, "font-weight": 700, fill: "#111827", "font-family": "monospace" }, `${b[1].toFixed(1)} dB`));
+    });
+  }
+
+  ["hCity","hVcl","hMw","hBrk"].forEach(id => document.getElementById(id).oninput = updateHygro);
+  ["wCity","wCat","wZ","wB","wL"].forEach(id => document.getElementById(id).oninput = updateWind);
+  ["aExt","aTarget","aGlass","aWwr","aWall"].forEach(id => document.getElementById(id).oninput = updateAcoustic);
+
+  updateHygro(); updateWind(); updateAcoustic();
+})();
+</script>
+</body>
+</html>

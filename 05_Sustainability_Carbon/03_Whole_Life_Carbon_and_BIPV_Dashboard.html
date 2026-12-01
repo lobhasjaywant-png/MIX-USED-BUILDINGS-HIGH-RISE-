@@ -1,0 +1,1970 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Track 05 · MHR-140 Whole-Life Carbon, BIPV &amp; Water ZLD Workbench</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Fira+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root, [data-theme="dark"] {
+      --bg: #09090b;
+      --surface: #111114;
+      --surface-2: #18181b;
+      --ink: #fafafa;
+      --muted: #a1a1aa;
+      --soft: #71717a;
+      --border: #27272a;
+      --border-strong: #3f3f46;
+      --accent: #e05a36;
+      --accent-tint: rgba(224, 90, 54, 0.14);
+      --emerald: #10b981;
+      --emerald-tint: rgba(16, 185, 129, 0.14);
+      --link: #60a5fa;
+      --link-tint: rgba(96, 165, 250, 0.14);
+      --amber: #f59e0b;
+      --amber-tint: rgba(245, 158, 11, 0.14);
+      --bar-struct: #d4d4d8;
+      --bar-mid: #71717a;
+      --bar-soft: #52525b;
+      --grid-line: rgba(250, 250, 250, 0.08);
+      --svg-bg: #0c0c0f;
+      --font-sans: 'Fira Sans', system-ui, -apple-system, sans-serif;
+      --font-mono: 'Fira Code', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    [data-theme="light"] {
+      --bg: #f5f5f4;
+      --surface: #ffffff;
+      --surface-2: #eceae5;
+      --ink: #18181b;
+      --muted: #52525b;
+      --soft: #71717a;
+      --border: #e4e4e7;
+      --border-strong: #d4d4d8;
+      --accent: #bf4520;
+      --accent-tint: rgba(191, 69, 32, 0.10);
+      --emerald: #1f6f5b;
+      --emerald-tint: rgba(31, 111, 91, 0.11);
+      --link: #2563eb;
+      --link-tint: rgba(37, 99, 235, 0.10);
+      --amber: #b45309;
+      --amber-tint: rgba(180, 83, 9, 0.11);
+      --bar-struct: #27272a;
+      --bar-mid: #52525b;
+      --bar-soft: #a1a1aa;
+      --grid-line: rgba(24, 24, 27, 0.09);
+      --svg-bg: #fafaf9;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 200ms ease, color 200ms ease;
+    }
+
+    button:focus-visible, select:focus-visible, input:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .app-shell {
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 1.25rem 1.5rem 2.5rem;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding-bottom: 1.15rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1.15rem;
+    }
+    .brand-block { max-width: 72ch; }
+    .eyebrow-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.4rem;
+    }
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .proto-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 0.15rem 0.5rem;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      background: var(--accent-tint);
+      border-radius: 3px;
+    }
+    h1 {
+      font-family: var(--font-mono);
+      font-size: clamp(1.3rem, 2.2vw, 1.85rem);
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+    .subtitle {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-top: 0.35rem;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.55rem;
+    }
+    @media (max-width: 960px) {
+      .header-actions { align-items: flex-start; width: 100%; }
+    }
+    .top-utility {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .preset-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      padding: 0.42rem 0.72rem;
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+    }
+    .btn:hover { background: var(--surface-2); border-color: var(--muted); }
+    .btn.active {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+    .btn.accent-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+    .btn-icon { width: 14px; height: 14px; flex-shrink: 0; }
+
+    /* Spec Strip */
+    .spec-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.25rem;
+      padding: 0.65rem 0.9rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      margin-bottom: 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+    .spec-strip strong { color: var(--ink); font-weight: 600; }
+    .spec-flag {
+      color: var(--amber);
+      font-weight: 600;
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr 1fr 1fr 1fr;
+      gap: 0.75rem;
+      margin-bottom: 1.15rem;
+    }
+    @media (max-width: 1120px) { .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 680px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 440px) { .kpi-grid { grid-template-columns: 1fr; } }
+
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.85rem 1rem;
+    }
+    .kpi.focal {
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+    .kpi-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .kpi-label {
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+    .kpi-val {
+      font-family: var(--font-mono);
+      font-size: 1.45rem;
+      font-weight: 600;
+      margin: 0.25rem 0 0.2rem;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+    .kpi-val small { font-size: 0.76rem; font-weight: 400; color: var(--muted); }
+    .kpi-sub {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+    .badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      padding: 0.12rem 0.42rem;
+      border-radius: 3px;
+      font-weight: 600;
+      vertical-align: middle;
+    }
+    .badge-ok { background: var(--emerald-tint); color: var(--emerald); border: 1px solid var(--emerald); }
+    .badge-warn { background: var(--accent-tint); color: var(--accent); border: 1px solid var(--accent); }
+    .badge-info { background: var(--link-tint); color: var(--link); border: 1px solid var(--link); }
+    .badge-amber { background: var(--amber-tint); color: var(--amber); border: 1px solid var(--amber); }
+
+    /* Main Workspace Grid */
+    .workspace {
+      display: grid;
+      grid-template-columns: 350px minmax(0, 1fr);
+      gap: 1.1rem;
+      align-items: start;
+    }
+    @media (max-width: 1060px) { .workspace { grid-template-columns: 1fr; } }
+
+    /* Control Panel */
+    .controls {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1rem 1.05rem;
+    }
+    .ctrl-section {
+      padding-bottom: 0.9rem;
+      margin-bottom: 0.9rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .ctrl-section:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .ctrl-title {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--accent);
+      margin-bottom: 0.65rem;
+    }
+    .city-pills {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.45rem;
+    }
+    .city-btn {
+      text-align: left;
+      padding: 0.48rem 0.58rem;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      border-radius: 4px;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink);
+      transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+    }
+    .city-btn:hover { border-color: var(--muted); }
+    .city-btn span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.63rem;
+      font-weight: 400;
+      color: var(--muted);
+      margin-top: 0.1rem;
+    }
+    .city-btn.active {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+    .city-btn.active span { color: var(--soft); }
+    [data-theme="dark"] .city-btn.active span { color: #52525b; }
+    [data-theme="light"] .city-btn.active span { color: #d4d4d8; }
+
+    .field { margin-bottom: 0.7rem; }
+    .field:last-child { margin-bottom: 0; }
+    .field label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 0.25rem;
+    }
+    .field label .val {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      color: var(--link);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    select, input[type="range"] { width: 100%; }
+    select {
+      font-family: var(--font-sans);
+      font-size: 0.79rem;
+      padding: 0.4rem 0.5rem;
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      background: var(--surface-2);
+      color: var(--ink);
+      cursor: pointer;
+      transition: border-color 180ms ease;
+    }
+    select:hover { border-color: var(--muted); }
+    input[type="range"] {
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .toggle-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.78rem;
+      color: var(--ink);
+      padding: 0.32rem 0;
+      cursor: pointer;
+    }
+    .toggle-row input { width: 15px; height: 15px; accent-color: var(--accent); cursor: pointer; }
+    .seg-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.35rem;
+    }
+    .seg-btn {
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      padding: 0.4rem 0.45rem;
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      background: var(--surface-2);
+      color: var(--muted);
+      cursor: pointer;
+      text-align: center;
+      transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+    }
+    .seg-btn:hover { color: var(--ink); border-color: var(--muted); }
+    .seg-btn.active {
+      background: var(--accent-tint);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .delta-callout {
+      margin-top: 0.45rem;
+      padding: 0.45rem 0.6rem;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--emerald);
+      background: var(--surface-2);
+      border-radius: 3px;
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+    .delta-callout.warn { border-left-color: var(--accent); }
+    .delta-callout strong { color: var(--ink); }
+
+    /* Right Visualization Stage */
+    .stage {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.1rem 1.2rem;
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      padding: 0.45rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: var(--surface-2);
+      color: var(--muted);
+      cursor: pointer;
+      transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+    }
+    .tab-btn:hover { color: var(--ink); border-color: var(--border-strong); }
+    .tab-btn.active {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .viz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+    .viz-title {
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .viz-note {
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      color: var(--muted);
+    }
+    .svg-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--svg-bg);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 0.5rem;
+    }
+    .svg-wrap svg {
+      width: 100%;
+      display: block;
+    }
+    .svg-wrap svg.wide-svg { min-width: 780px; }
+    .svg-wrap svg.sub-svg { min-width: 420px; }
+
+    .split-2 {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 0.95rem;
+      margin-top: 0.95rem;
+    }
+    @media (max-width: 920px) { .split-2 { grid-template-columns: 1fr; } }
+
+    .subcard {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 0.9rem 1rem;
+    }
+    .subcard h3 {
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink);
+      margin-bottom: 0.6rem;
+      padding-bottom: 0.42rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    table.data-tbl {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.78rem;
+    }
+    table.data-tbl th, table.data-tbl td {
+      padding: 0.4rem 0.35rem;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      color: var(--ink);
+    }
+    table.data-tbl tr:last-child td { border-bottom: none; }
+    table.data-tbl th {
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    table.data-tbl td.num, table.data-tbl th.num {
+      font-family: var(--font-mono);
+      text-align: right;
+      font-weight: 500;
+    }
+    table.data-tbl tr.subtotal td {
+      border-top: 1px solid var(--border-strong);
+      font-weight: 600;
+    }
+
+    .bipv-spec-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.55rem;
+      margin-top: 0.9rem;
+    }
+    @media (max-width: 760px) { .bipv-spec-grid { grid-template-columns: repeat(2, 1fr); } }
+    .mini-spec {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.6rem 0.7rem;
+    }
+    .mini-spec-k {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .mini-spec-v {
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-top: 0.15rem;
+    }
+
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+    @media (max-width: 760px) { .score-grid { grid-template-columns: 1fr; } }
+    .score-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 0.95rem 1.05rem;
+    }
+    .score-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .score-name { font-weight: 600; font-size: 0.9rem; color: var(--ink); }
+    .score-tier {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.18rem 0.5rem;
+      border-radius: 3px;
+      background: var(--emerald-tint);
+      color: var(--emerald);
+      border: 1px solid var(--emerald);
+      white-space: nowrap;
+    }
+    .score-tier.warn {
+      background: var(--accent-tint);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+    .progress-bar {
+      height: 7px;
+      background: var(--border);
+      border-radius: 3px;
+      overflow: hidden;
+      margin: 0.45rem 0;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--emerald);
+      transition: width 240ms ease;
+    }
+    .progress-fill.accent { background: var(--accent); }
+    .score-list {
+      list-style: none;
+      font-size: 0.77rem;
+      color: var(--muted);
+      margin-top: 0.45rem;
+    }
+    .score-list li { margin-bottom: 0.25rem; }
+
+    /* Animated water flow */
+    @keyframes flowDash {
+      to { stroke-dashoffset: -36; }
+    }
+    .water-flow {
+      stroke-dasharray: 8 4;
+      animation: flowDash 1.5s linear infinite;
+    }
+    .water-paused .water-flow { animation-play-state: paused; }
+    @media (prefers-reduced-motion: reduce) {
+      .water-flow { animation: none; }
+      * { transition-duration: 0.01ms !important; }
+    }
+
+    .footer-bar {
+      margin-top: 1.25rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="brand-block">
+      <div class="eyebrow-row">
+        <span class="eyebrow">Track 05 · Sustainability, Renewables &amp; Carbon</span>
+        <span class="proto-pill">LOCKED BASELINE · MHR-140 (71,971.2 m² BUA)</span>
+      </div>
+      <h1>Whole-Life Carbon, BIPV &amp; Water ZLD Workbench</h1>
+      <p class="subtitle">EN 15978 60-year lifecycle engine locked to the MHR-140 Unified Prototype (140.0 m crown · 10,450 m² plot · 55,036.8 m² Superstructure + 16,934.4 m² B1/B2 · L04 Green EAF Vierendeel · 1,400×1,050 mm BIPV Spandrels · B2 Puzzle Stackers).</p>
+    </div>
+
+    <div class="header-actions">
+      <div class="top-utility">
+        <button class="btn" id="btn-theme" type="button" aria-label="Toggle dark or light theme">
+          <svg class="btn-icon" id="icon-theme" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <span id="lbl-theme">Light Editorial</span>
+        </button>
+      </div>
+      <div class="preset-bar" role="group" aria-label="Design presets">
+        <button class="btn active accent-btn" type="button" data-preset="mhr140">1. MHR-140 Converged (Default)</button>
+        <button class="btn" type="button" data-preset="mhr140_nz">2. MHR-140 Net-Zero + PPA</button>
+        <button class="btn" type="button" data-preset="mhr140_bau">3. MHR-140 BAU (OPC + BOF + B3)</button>
+        <button class="btn" type="button" data-preset="blr_far">4. Bengaluru FAR 3.25 (15F)</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Unified Prototype Spec Strip -->
+  <div class="spec-strip" id="spec-strip">
+    <span>Plot: <strong>110 × 95 m (10,450 m²)</strong></span>
+    <span>Grid: <strong>8.4 × 8.4 / 16.8 m PT</strong></span>
+    <span>Crown: <strong>+140.0 m (G+32F)</strong></span>
+    <span>Total BUA: <strong id="strip-bua">71,971.2 m²</strong></span>
+    <span>EIA 2006: <strong>Cat. 8(a) SEIAA (≥20k m²)</strong></span>
+    <span id="strip-city-flag"></span>
+  </div>
+
+  <!-- KPI Strip -->
+  <section class="kpi-grid" aria-label="Key Performance Indicators">
+    <div class="kpi focal">
+      <div class="kpi-head">
+        <span class="kpi-label">Upfront Carbon (A1–A5)</span>
+        <span id="kpi-leti-badge" class="badge badge-ok">LETI ≤350</span>
+      </div>
+      <div class="kpi-val" id="kpi-a1a5">348.5 <small>kgCO₂e/m²</small></div>
+      <div class="kpi-sub" id="kpi-a1a5-sub">25,082 tCO₂e · Target ≤350 kg/m² BUA</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-head">
+        <span class="kpi-label">B1–B2 Substructure Share</span>
+      </div>
+      <div class="kpi-val" id="kpi-sub-share">43.7%</div>
+      <div class="kpi-sub" id="kpi-sub-val">5,802 tCO₂e of structural A1–A3</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-head">
+        <span class="kpi-label">60-Yr Whole-Life Carbon</span>
+      </div>
+      <div class="kpi-val" id="kpi-wlc">1,385 <small>kgCO₂e/m²</small></div>
+      <div class="kpi-sub" id="kpi-wlc-sub">Embodied: 42.1% · Mod D: −2,990 t</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-head">
+        <span class="kpi-label">On-Site PV + BIPV Offset</span>
+      </div>
+      <div class="kpi-val" id="kpi-pv">22.4%</div>
+      <div class="kpi-sub" id="kpi-pv-sub">1,240 MWh/yr (1,193 kWp installed)</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-head">
+        <span class="kpi-label">Net Fresh Water / ZLD</span>
+        <span class="badge badge-ok">0.0 KLD Sewer</span>
+      </div>
+      <div class="kpi-val" id="kpi-water">92.4 <small>KLD</small></div>
+      <div class="kpi-sub" id="kpi-erv-sub">ERV Peak Shaving: 491.0 TR</div>
+    </div>
+  </section>
+
+  <!-- Main Interactive Grid -->
+  <main class="workspace">
+    <!-- Left Control Rail -->
+    <aside class="controls" aria-label="Parametric engineering inputs">
+      <div class="ctrl-section">
+        <div class="ctrl-title">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          1 · Site City &amp; ECBC Climate Zone
+        </div>
+        <div class="city-pills" id="city-pills">
+          <button class="city-btn active" type="button" data-city="Mumbai">Mumbai<span>19.1°N · Warm-Humid · Z-III · 44 m/s</span></button>
+          <button class="city-btn" type="button" data-city="Ahmedabad">Ahmedabad<span>23.0°N · Hot-Dry · Z-III · 39 m/s</span></button>
+          <button class="city-btn" type="button" data-city="Hyderabad">Hyderabad<span>17.4°N · Composite · Z-II · 44 m/s</span></button>
+          <button class="city-btn" type="button" data-city="Bengaluru">Bengaluru<span>13.0°N · Temperate · Z-II · 33 m/s</span></button>
+        </div>
+      </div>
+
+      <div class="ctrl-section">
+        <div class="ctrl-title">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+          2 · MHR-140 Massing &amp; Basement Scope
+        </div>
+        <div class="field">
+          <label for="in-super-gia">Superstructure GFA <span class="val" id="val-super-gia">55,036.8 m²</span></label>
+          <input type="range" id="in-super-gia" min="30000" max="65000" step="100" value="55036.8">
+        </div>
+        <div class="field">
+          <label for="in-base-gia">Basement B1+B2 Area <span class="val" id="val-base-gia">16,934.4 m²</span></label>
+          <input type="range" id="in-base-gia" min="10000" max="22000" step="100" value="16934.4">
+        </div>
+        <div class="field">
+          <label>Parking Capacity Strategy (+151 ECS)</label>
+          <div class="seg-group" role="group" aria-label="Parking capacity strategy">
+            <button type="button" class="seg-btn active" data-parking="B2_Stackers">B2 2-Tier Stackers</button>
+            <button type="button" class="seg-btn" data-parking="B3_Excavation">Excavate B3 Level</button>
+          </div>
+          <div class="delta-callout" id="callout-parking">
+            <strong>B2 Puzzle Stackers (+252 tCO₂e):</strong> Avoids B3 excavation, saving <strong>1,115–3,356 tCO₂e (−82% to −93%)</strong> &amp; deeper uplift anchors.
+          </div>
+        </div>
+      </div>
+
+      <div class="ctrl-section">
+        <div class="ctrl-title">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          3 · Structure, Transfer &amp; Materials
+        </div>
+        <div class="field">
+          <label for="in-slab">Tower Structural Slab System</label>
+          <select id="in-slab">
+            <option value="PT_Flat" selected>Post-Tensioned Flat Slab (225 mm · MHR-140)</option>
+            <option value="RC_Flat">Conventional RC Flat Slab (300 mm)</option>
+            <option value="Composite">Composite Steel Frame + Metal Deck</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="in-l04">L04 Transfer System (+18.9 to +24.0 m)</label>
+          <select id="in-l04">
+            <option value="Vierendeel_EAF" selected>5.0 m Green EAF E350 Vierendeel (292 tCO₂e)</option>
+            <option value="Vierendeel_BOF">5.0 m Virgin BOF Vierendeel (1,148 tCO₂e)</option>
+            <option value="PT_Girder_LowC">1800×3000 PT Girder M70 Low-C (584 tCO₂e)</option>
+            <option value="PT_Girder_OPC">1800×3000 PT Girder M70 OPC (1,254 tCO₂e)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="in-sub-mix">Substructure B1/B2 Concrete Mix</label>
+          <select id="in-sub-mix">
+            <option value="GGBS_70" selected>70% GGBS Low-Heat (Raft/D-Wall · 160 kg/m³)</option>
+            <option value="GGBS_50">50% GGBS PSC (IS 455 · 215 kg/m³)</option>
+            <option value="LC3">LC³ Limestone Calcined Clay (235 kg/m³)</option>
+            <option value="PFA_35">35% Fly Ash PPC (IS 1489 · 280 kg/m³)</option>
+            <option value="OPC_100">100% OPC (IS 12269 · 385 kg/m³)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="in-sup-mix">Superstructure Concrete Mix</label>
+          <select id="in-sup-mix">
+            <option value="LC3" selected>LC³ IS 18189:2023 (Fast 5d Cycle)</option>
+            <option value="GGBS_50">50% GGBS PSC (PCE Accelerated)</option>
+            <option value="GGBS_70">70% GGBS Low-Carbon</option>
+            <option value="PFA_35">35% Fly Ash PPC (Slow Cycle)</option>
+            <option value="OPC_100">100% OPC (IS 12269)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="in-steel">Reinforcement &amp; Outrigger Steel Route</label>
+          <select id="in-steel">
+            <option value="Scrap_Green_EAF" selected>≥85% Scrap Green EAF (~580 kgCO₂e/t)</option>
+            <option value="DRI_Coal_EAF">Coal-DRI EAF (~1,950 kgCO₂e/t · India Trap)</option>
+            <option value="BOF_Virgin">Virgin BF-BOF (~2,450 kgCO₂e/t)</option>
+          </select>
+        </div>
+        <label class="toggle-row">
+          <span>Low-Carbon Facade (≥75% Recycled Al)</span>
+          <input type="checkbox" id="in-low-facade" checked>
+        </label>
+        <label class="toggle-row">
+          <span>Low-GWP Chillers (R-1234ze · GWP 7)</span>
+          <input type="checkbox" id="in-low-ref" checked>
+        </label>
+      </div>
+
+      <div class="ctrl-section">
+        <div class="ctrl-title">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          4 · Energy, BIPV &amp; CEA Grid Trajectory
+        </div>
+        <div class="field">
+          <label for="in-ecbc-tier">ECBC Envelope &amp; HVAC Tier</label>
+          <select id="in-ecbc-tier">
+            <option value="superecbc" selected>SuperECBC (EPI 76–97 kWh/m²/yr)</option>
+            <option value="ecbc_plus">ECBC+ (−35% EPI)</option>
+            <option value="ecbc">ECBC 2017 Standard (−25% EPI)</option>
+            <option value="base">Baseline Code-Min (EPI ~188)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="in-erv">ERV Enthalpy Effectiveness <span class="val" id="val-erv">75%</span></label>
+          <input type="range" id="in-erv" min="0" max="85" step="5" value="75">
+        </div>
+        <div class="field">
+          <label for="in-roof-pv">Roof + L04/Podium Canopy PV <span class="val" id="val-roof-pv">100% (320 kWp)</span></label>
+          <input type="range" id="in-roof-pv" min="0" max="100" step="10" value="100">
+        </div>
+        <div class="field">
+          <label for="in-bipv">1,400×1,050 BIPV Spandrels <span class="val" id="val-bipv">100% (873 kWp)</span></label>
+          <input type="range" id="in-bipv" min="0" max="100" step="10" value="100">
+        </div>
+        <div class="field">
+          <label for="in-ppa">Open-Access Group Captive PPA <span class="val" id="val-ppa">0%</span></label>
+          <input type="range" id="in-ppa" min="0" max="100" step="10" value="0">
+        </div>
+        <div class="field">
+          <label for="in-grid-mode">60-Yr India CEA Grid Trajectory</label>
+          <select id="in-grid-mode">
+            <option value="dynamic" selected>Dynamic CEA Decarb (Avg 0.229 tCO₂e/MWh)</option>
+            <option value="static">Static 2024 CEA Delivered (0.820 tCO₂e/MWh)</option>
+          </select>
+        </div>
+        <label class="toggle-row">
+          <span>GIFT-Style District Cooling ETS (+95 kWp Roof PV)</span>
+          <input type="checkbox" id="in-dcs">
+        </label>
+      </div>
+
+      <div class="ctrl-section">
+        <div class="ctrl-title">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+          5 · Water Circularity &amp; ZLD Loop
+        </div>
+        <div class="field">
+          <label for="in-lowflow">Low-Flow Fixture Reduction <span class="val" id="val-lowflow">45%</span></label>
+          <input type="range" id="in-lowflow" min="0" max="55" step="5" value="45">
+        </div>
+        <div class="field">
+          <label for="in-coc">Cooling Tower Cycles (CoC) <span class="val" id="val-coc">8.0</span></label>
+          <input type="range" id="in-coc" min="3" max="10" step="1" value="8">
+        </div>
+        <div class="field">
+          <label for="in-dry">Adiabatic / Dry-Cooler Trim <span class="val" id="val-dry">20%</span></label>
+          <input type="range" id="in-dry" min="0" max="70" step="10" value="20">
+        </div>
+      </div>
+    </aside>
+
+    <!-- Right Visualization Stage -->
+    <section class="stage" aria-label="Analysis visualizations">
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-tab="wlc">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 16v-4M12 16V8M17 16v-7"/></svg>
+          1 · EN 15978 Whole-Life Carbon
+        </button>
+        <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="bipv">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          2 · 4-City BIPV &amp; Energy Balance
+        </button>
+        <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="water">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+          3 · ZLD Water Loop Visualizer
+        </button>
+        <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="ratings">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          4 · ECBC / IGBC / GRIHA / LEED
+        </button>
+      </div>
+
+      <!-- TAB 1: WLC Waterfall -->
+      <div class="tab-panel active" id="tab-wlc">
+        <div class="viz-header">
+          <h2 class="viz-title">EN 15978 60-Year Whole-Life Carbon Waterfall (tCO₂e)</h2>
+          <span class="viz-note" id="wlc-subtitle">RSP = 60 yrs (2027–2086) · Module D reported separately</span>
+        </div>
+        <div class="svg-wrap">
+          <svg id="svg-wlc" class="wide-svg" viewBox="0 0 920 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="wlc-svg-title wlc-svg-desc">
+            <title id="wlc-svg-title">EN 15978 60-Year Whole-Life Carbon Waterfall</title>
+            <desc id="wlc-svg-desc">Cumulative carbon emissions across substructure, superstructure, transfer/outriggers, facade, MEP, in-use replacements, and 60-year operational energy.</desc>
+          </svg>
+        </div>
+
+        <div class="split-2">
+          <div class="subcard">
+            <h3>Upfront Carbon (A1–A5) vs LETI 2030 (≤350) &amp; RIBA 2025 (≤450)</h3>
+            <div class="svg-wrap" style="border:none;padding:0;background:transparent">
+              <svg id="svg-upfront" class="sub-svg" viewBox="0 0 480 208" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="upfront-svg-title upfront-svg-desc">
+                <title id="upfront-svg-title">Upfront Embodied Carbon Breakdown vs LETI 2030</title>
+                <desc id="upfront-svg-desc">Horizontal bar comparison of A1 to A5 carbon intensity in kgCO2e per square meter against LETI 2030 and RIBA 2025 benchmarks.</desc>
+              </svg>
+            </div>
+          </div>
+          <div class="subcard">
+            <h3>EN 15978 Lifecycle Module Ledger</h3>
+            <table class="data-tbl" id="tbl-wlc"></table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: BIPV & Monthly Energy -->
+      <div class="tab-panel" id="tab-bipv">
+        <div class="viz-header">
+          <h2 class="viz-title">12-Month Energy Balance: SuperECBC Demand vs Roof PV + BIPV + PPA</h2>
+          <span class="viz-note" id="bipv-subtitle">Mumbai (19.08°N) · Roof + Podium PV &amp; 1,400×1,050 mm BIPV Spandrels</span>
+        </div>
+        <div class="svg-wrap">
+          <svg id="svg-monthly" class="wide-svg" viewBox="0 0 920 344" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="monthly-svg-title monthly-svg-desc">
+            <title id="monthly-svg-title">12-Month Building Energy Demand vs Solar and PPA Supply</title>
+            <desc id="monthly-svg-desc">Monthly stacked bar chart of rooftop PV, facade BIPV, and Open-Access PPA generation compared against monthly building electricity demand.</desc>
+          </svg>
+        </div>
+
+        <div class="bipv-spec-grid">
+          <div class="mini-spec">
+            <div class="mini-spec-k">Unitized BIPV Module</div>
+            <div class="mini-spec-v">1,400 × 1,050 mm</div>
+          </div>
+          <div class="mini-spec">
+            <div class="mini-spec-k">STC / Hot Cell (65°C)</div>
+            <div class="mini-spec-v">260 Wp / 228.8 W</div>
+          </div>
+          <div class="mini-spec">
+            <div class="mini-spec-k">MLPE Rapid Shutdown</div>
+            <div class="mini-spec-v">&lt;30 V in 30 s (AC)</div>
+          </div>
+          <div class="mini-spec">
+            <div class="mini-spec-k">Spandrel U / Firestop</div>
+            <div class="mini-spec-v">0.23 W/m²K · 3-hr</div>
+          </div>
+        </div>
+
+        <div class="split-2">
+          <div class="subcard">
+            <h3>Annual Solar Yield by Surface &amp; Facade Orientation</h3>
+            <div class="svg-wrap" style="border:none;padding:0;background:transparent">
+              <svg id="svg-orient" class="sub-svg" viewBox="0 0 480 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="orient-svg-title orient-svg-desc">
+                <title id="orient-svg-title">Solar Yield by Facade Orientation</title>
+                <desc id="orient-svg-desc">Horizontal bar chart comparing annual MWh generation from Roof PV and South, East, West, and Podium BIPV spandrels.</desc>
+              </svg>
+            </div>
+          </div>
+          <div class="subcard">
+            <h3>Energy, ERV Psychrometrics &amp; Open-Access Summary</h3>
+            <table class="data-tbl" id="tbl-energy"></table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: Water ZLD -->
+      <div class="tab-panel" id="tab-water">
+        <div class="viz-header">
+          <h2 class="viz-title">Closed-Loop Water Circularity &amp; Zero Liquid Discharge (KLD)</h2>
+          <div style="display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap">
+            <span class="viz-note" id="water-subtitle">Daily Steady-State Balance</span>
+            <button class="btn" id="btn-water-anim" type="button">Pause Flow</button>
+          </div>
+        </div>
+        <div class="svg-wrap" id="water-wrap">
+          <svg id="svg-water" class="wide-svg" viewBox="0 0 920 388" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="water-svg-title water-svg-desc">
+            <title id="water-svg-title">Closed-Loop Water Circularity and ZLD Schematic</title>
+            <desc id="water-svg-desc">Orthogonal mass-balance flow diagram linking municipal supply, RWH storage, AHU condensate recovery, building end uses, and B2 MBR UF UV sewage treatment for zero liquid discharge.</desc>
+          </svg>
+        </div>
+        <div class="split-2">
+          <div class="subcard">
+            <h3>Daily Stream Mass Balance (Kiloliters / Day)</h3>
+            <table class="data-tbl" id="tbl-water"></table>
+          </div>
+          <div class="subcard">
+            <h3>Rainwater Harvesting &amp; ZLD Engineering Notes</h3>
+            <div id="water-notes" style="font-size:0.8rem;color:var(--muted);line-height:1.6"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: Ratings -->
+      <div class="tab-panel" id="tab-ratings">
+        <div class="viz-header">
+          <h2 class="viz-title">Indian &amp; International Green Rating Compliance Matrix</h2>
+          <span class="viz-note">Live evaluation · ECBC 2017 · IGBC · GRIHA v2019 · LEED BD+C v4.1</span>
+        </div>
+        <div class="score-grid" id="score-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer-bar">
+    <span>05_Sustainability_Carbon · Locked MHR-140 Unified Prototype (140.0 m · 71,971.2 m² BUA)</span>
+    <span>EN 15978 · LETI 2030 · IS 18189 (LC³) · ECBC 2017 · CEA v20 · NBC 2016 Part 4 &amp; 9</span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  const CONCRETE = {
+    OPC_100: { M40: 385, M55: 467.5, label: "100% OPC" },
+    PFA_35:  { M40: 280, M55: 347.5, label: "35% Fly Ash" },
+    GGBS_50: { M40: 215, M55: 267.5, label: "50% GGBS" },
+    GGBS_70: { M40: 160, M55: 205.0, label: "70% GGBS" },
+    LC3:     { M40: 235, M55: 282.5, label: "LC³ IS 18189" }
+  };
+
+  const STEEL = {
+    BOF_Virgin:      { rebar: 2450, section: 2550, pt: 2950, deck: 2750, outriggerT: 1650 },
+    DRI_Coal_EAF:    { rebar: 1950, section: 2050, pt: 2700, deck: 2500, outriggerT: 1320 },
+    Scrap_Green_EAF: { rebar: 580,  section: 650,  pt: 2450, deck: 1450, outriggerT: 420  }
+  };
+
+  const L04_TRANSFER = {
+    Vierendeel_EAF: { t: 292,  label: "5.0 m Green EAF Vierendeel Truss" },
+    Vierendeel_BOF: { t: 1148, label: "5.0 m Virgin BOF Vierendeel Truss" },
+    PT_Girder_LowC: { t: 584,  label: "1800×3000 PT Girder (Low-C M70)" },
+    PT_Girder_OPC:  { t: 1254, label: "1800×3000 PT Girder (OPC M70)" }
+  };
+
+  const CITIES = {
+    Mumbai: {
+      lat: 19.08, zone: "Warm-Humid", seismic: "Zone III", wind: "44 m/s",
+      dcrNote: "DCPR 2034 FAR 6.00 PASS · Triggers HRC >120 m",
+      ghi: 1825, pvRoofYield: 1520, sVert: 760, eVert: 890, wVert: 930,
+      epi: { base: 188, ecbc: 141, ecbc_plus: 122, superecbc: 94 },
+      oatDb: 33.5, wOut: 21.6, rainMm: 2300, monsoonDays: 105, condRate: 1.15,
+      pvMo:   [0.095,0.092,0.102,0.098,0.095,0.056,0.048,0.052,0.068,0.095,0.098,0.101],
+      loadMo: [0.072,0.074,0.088,0.096,0.102,0.088,0.080,0.078,0.082,0.088,0.080,0.072],
+      note: "Monsoon cloud cover Jun–Sep dips PV; AHU condensate yields ~63 KLD soft water; ERV slashes latent OA load."
+    },
+    Ahmedabad: {
+      lat: 23.02, zone: "Hot-Dry", seismic: "Zone III", wind: "39 m/s",
+      dcrNote: "CGDCR CBD FAR 5.40 PASS (5.27) · STC ≥70 m",
+      ghi: 2080, pvRoofYield: 1720, sVert: 940, eVert: 1020, wVert: 1060,
+      epi: { base: 195, ecbc: 146, ecbc_plus: 127, superecbc: 97 },
+      oatDb: 43.0, wOut: 10.4, rainMm: 780, monsoonDays: 45, condRate: 0.25,
+      pvMo:   [0.084,0.085,0.099,0.102,0.106,0.086,0.062,0.064,0.080,0.088,0.074,0.070],
+      loadMo: [0.058,0.066,0.086,0.102,0.114,0.106,0.090,0.086,0.086,0.082,0.066,0.058],
+      note: "At 23°N, winter South facade receives 940 kWh/m²/yr; GIFT-style District Cooling ETS or dry-cooler trim vital for ZLD."
+    },
+    Hyderabad: {
+      lat: 17.39, zone: "Composite", seismic: "Zone II", wind: "44 m/s",
+      dcrNote: "Unlimited FAR · Table IV 24.5 m Setback Flag",
+      ghi: 1980, pvRoofYield: 1660, sVert: 810, eVert: 960, wVert: 990,
+      epi: { base: 176, ecbc: 132, ecbc_plus: 114, superecbc: 88 },
+      oatDb: 39.5, wOut: 11.1, rainMm: 800, monsoonDays: 60, condRate: 0.35,
+      pvMo:   [0.090,0.090,0.100,0.098,0.098,0.072,0.064,0.066,0.076,0.084,0.082,0.080],
+      loadMo: [0.066,0.074,0.092,0.104,0.108,0.090,0.078,0.076,0.078,0.082,0.074,0.078],
+      note: "High irradiance & moderate humidity; dry-bulb economizer viable Dec–Feb; CoC 10 + RWH buffer key for ZLD."
+    },
+    Bengaluru: {
+      lat: 12.97, zone: "Temperate", seismic: "Zone II", wind: "33 m/s",
+      dcrNote: "RMP 2015 Base FAR 3.25 → Scale to 33,962 m² (15F)",
+      ghi: 1910, pvRoofYield: 1610, sVert: 690, eVert: 920, wVert: 940,
+      epi: { base: 152, ecbc: 114, ecbc_plus: 99, superecbc: 76 },
+      oatDb: 33.0, wOut: 10.2, rainMm: 970, monsoonDays: 70, condRate: 0.40,
+      pvMo:   [0.092,0.092,0.104,0.096,0.088,0.066,0.064,0.068,0.076,0.082,0.082,0.090],
+      loadMo: [0.070,0.076,0.092,0.098,0.094,0.082,0.078,0.078,0.080,0.084,0.080,0.088],
+      note: "At 13°N sun passes north May–Aug: East/West BIPV yields +35% more than South; economizer cuts cooling >2,800 hrs/yr."
+    }
+  };
+
+  // Locked MHR-140 Default State
+  const state = {
+    city: "Mumbai",
+    superGia: 55036.8,
+    baseGia: 16934.4,
+    parking: "B2_Stackers",
+    slab: "PT_Flat",
+    l04: "Vierendeel_EAF",
+    subMix: "GGBS_70",
+    supMix: "LC3",
+    steel: "Scrap_Green_EAF",
+    lowFacade: true,
+    lowRef: true,
+    ecbcTier: "superecbc",
+    ervEff: 75,
+    roofPvPct: 100,
+    bipvPct: 100,
+    ppaPct: 0,
+    gridMode: "dynamic",
+    dcs: false,
+    lowFlowPct: 45,
+    coc: 8,
+    dryTrimPct: 20
+  };
+
+  const $ = id => document.getElementById(id);
+  const fmt = (n, d = 0) => Number(n).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+
+  function getPalette() {
+    const cs = getComputedStyle(document.documentElement);
+    const v = name => cs.getPropertyValue(name).trim();
+    return {
+      bg: v("--svg-bg"),
+      surface: v("--surface"),
+      surface2: v("--surface-2"),
+      ink: v("--ink"),
+      muted: v("--muted"),
+      soft: v("--soft"),
+      border: v("--border"),
+      borderStrong: v("--border-strong"),
+      accent: v("--accent"),
+      accentTint: v("--accent-tint"),
+      emerald: v("--emerald"),
+      emeraldTint: v("--emerald-tint"),
+      link: v("--link"),
+      linkTint: v("--link-tint"),
+      amber: v("--amber"),
+      amberTint: v("--amber-tint"),
+      barStruct: v("--bar-struct"),
+      barMid: v("--bar-mid"),
+      barSoft: v("--bar-soft"),
+      gridLine: v("--grid-line")
+    };
+  }
+
+  function computeModel() {
+    const c = CITIES[state.city];
+    const supScale = state.superGia / 42000;
+    const subScale = state.baseGia / 13000;
+    const mhrScale = state.superGia / 55036.8;
+    const totBua = state.superGia + state.baseGia;
+    const RSP = 60;
+
+    // 1. Structure Takeoff (MHR-140 calibrated: 225 mm PT slabs, 22.4x12 m RC core, explicit L04 transfer & L17 outriggers)
+    const sr = STEEL[state.steel];
+    const subC_base = 19402 * subScale;
+    const subR_base = 2425 * subScale;
+    let subC, subR, supSlabC, supSlabR, supPT, supCoreC, supCoreR, secT, deckT;
+
+    if (state.slab === "RC_Flat") {
+      subC = subC_base; subR = subR_base;
+      supSlabC = 12600 * supScale; supSlabR = 1386 * supScale; supPT = 0;
+      supCoreC = 6100 * supScale;  supCoreR = 1180 * supScale;
+      secT = 0; deckT = 0;
+    } else if (state.slab === "PT_Flat") {
+      subC = subC_base - 1100 * supScale; subR = subR_base - 125 * supScale;
+      supSlabC = 9450 * supScale; supSlabR = 614 * supScale; supPT = 189 * supScale;
+      supCoreC = 5350 * supScale; supCoreR = 1010 * supScale;
+      secT = 0; deckT = 0;
+    } else {
+      subC = subC_base - 1650 * supScale; subR = subR_base - 185 * supScale;
+      supSlabC = 5670 * supScale; supSlabR = 198 * supScale; supPT = 0;
+      supCoreC = 2940 * supScale; supCoreR = 559 * supScale;
+      secT = 2184 * supScale; deckT = 462 * supScale;
+    }
+
+    // Parking Strategy: B2 2-tier stackers (+252 t Green EAF) vs B3 Excavation (4,818 m3 concrete + 619 t rebar + haulage)
+    const b3ConcT = 4818 * CONCRETE[state.subMix].M40 / 1000;
+    const b3RebT  = 619 * sr.rebar / 1000;
+    const b3HaulT = 236; // 30,500 m3 rock/soil excavation & haulage
+    const b3TotalT = b3ConcT + b3RebT + b3HaulT;
+    const stackerT = state.steel === "BOF_Virgin" ? 445 : state.steel === "DRI_Coal_EAF" ? 360 : 252;
+    const parkingDeltaT = state.parking === "B2_Stackers" ? stackerT : b3TotalT;
+
+    const subConcT = subC * CONCRETE[state.subMix].M40 / 1000;
+    const subRebT  = subR * sr.rebar / 1000;
+    const subTotalT = subConcT + subRebT + parkingDeltaT;
+
+    // L04 Transfer + L17/0.68H Outriggers
+    const l04T = L04_TRANSFER[state.l04].t * mhrScale;
+    const outriggerT = sr.outriggerT * mhrScale;
+
+    const supSlabConcT = supSlabC * CONCRETE[state.supMix].M40 / 1000;
+    const supCoreConcT = supCoreC * CONCRETE[state.supMix].M55 / 1000;
+    const supSteelT = ((supSlabR + supCoreR) * sr.rebar + supPT * sr.pt + secT * sr.section + deckT * sr.deck) / 1000;
+    const supStructT = supSlabConcT + supCoreConcT + supSteelT + l04T + outriggerT;
+    const structA1A3 = subTotalT + supStructT;
+
+    // Facade + 1,400x1,050 mm BIPV Spandrels + Roof PV
+    const baseRoofKwp = 320 + (state.dcs ? 95 : 0); // +450 m2 roof PV when DCS eliminates cooling towers
+    const roofKwp = baseRoofKwp * (state.roofPvPct / 100);
+    // MHR-140 S/E/W spandrels: 882 S + 648 E + 648 W + 1,180 Podium/Screen = 3,358 modules @ 260 Wp = 873.1 kWp
+    const bipvModules = Math.round(3358 * mhrScale * (state.bipvPct / 100));
+    const bipvKwp = bipvModules * 0.260;
+    const totKwp = roofKwp + bipvKwp;
+
+    const baseFacadeT = (state.lowFacade ? 1940 : 2795) * supScale;
+    const pvEmbodiedT = totKwp * 0.18; // 180 kgCO2e/kWp
+    const facadeA1A3 = baseFacadeT + pvEmbodiedT;
+    const mepA1A3 = ((state.dcs ? 54 : 62) * state.superGia + 18 * state.baseGia) / 1000;
+    const finA1A3 = (55 * state.superGia + 12 * state.baseGia) / 1000;
+    const totA1A3 = structA1A3 + facadeA1A3 + mepA1A3 + finA1A3;
+
+    // A4 + A5
+    const totConcM3 = subC + supSlabC + supCoreC + (state.parking === "B3_Excavation" ? 4818 : 0);
+    const totSteelT = subR + supSlabR + supCoreR + supPT + secT + deckT + (state.parking === "B3_Excavation" ? 619 : 174);
+    const a4T = (totConcM3 * 3.8 + totSteelT * 45) / 1000 + 0.035 * (facadeA1A3 + mepA1A3 + finA1A3);
+    const a5T = 17.5 * totBua / 1000 + 0.032 * totA1A3;
+    const upfrontA1A5 = totA1A3 + a4T + a5T;
+
+    // B1-B5
+    const chillerTR = (state.ecbcTier === "base" ? 1850 : state.ecbcTier === "ecbc" ? 1450 : state.ecbcTier === "ecbc_plus" ? 1300 : 1150) * supScale * (1 - (state.ervEff / 100) * 0.18);
+    const refChargeKg = state.dcs ? 0 : chillerTR * 0.55;
+    const refB1 = state.lowRef ? (refChargeKg * 1.65 * 7 / 1000) : (refChargeKg * 1.65 * 1430 / 1000);
+    const carbB1 = -0.025 * totConcM3 * 140 / 1000;
+    const b1T = refB1 + carbB1;
+    const b2b3T = 0.004 * RSP * (facadeA1A3 + finA1A3);
+    const b4b5T = 2.0 * mepA1A3 + 0.40 * baseFacadeT + 1.8 * finA1A3 + pvEmbodiedT;
+    const b1b5T = b1T + b2b3T + b4b5T;
+
+    // 2. Energy, ERV & BIPV
+    const hIn = 47.82;
+    const hOut = 1.006 * c.oatDb + (c.wOut / 1000) * (2501 + 1.86 * c.oatDb);
+    const mDot = 42.6 * supScale;
+    const oaPeakKw = mDot * Math.max(0, hOut - hIn);
+    const ervSavedKw = oaPeakKw * (state.ervEff / 100);
+    const ervSavedTR = ervSavedKw / 3.517;
+
+    const baseEpi = c.epi[state.ecbcTier];
+    const ervPenaltyPct = state.ecbcTier === "base" ? 0 : ((75 - state.ervEff) * 0.0018);
+    const dcsDiscount = state.dcs ? 0.88 : 1.0; // District cooling ETS site electricity cut
+    const adjEpi = Math.max(52, baseEpi * (1 + ervPenaltyPct) * dcsDiscount);
+    const baseBldgMwh = (state.ecbcTier === "base" ? 312 : 234) * subScale;
+    const superMwh = adjEpi * state.superGia / 1000;
+    const totalDemandMwh = superMwh + baseBldgMwh;
+
+    // Solar yields by orientation (MHR-140 module counts)
+    const PR_FACADE = 0.74;
+    const roofMwh = roofKwp * c.pvRoofYield / 1000;
+    const bipvS_kwp = 882 * 0.260 * mhrScale * (state.bipvPct / 100);
+    const bipvE_kwp = 648 * 0.260 * mhrScale * (state.bipvPct / 100);
+    const bipvW_kwp = 648 * 0.260 * mhrScale * (state.bipvPct / 100);
+    const bipvPod_kwp = 1180 * 0.260 * mhrScale * (state.bipvPct / 100);
+
+    const bipvS_Mwh   = bipvS_kwp * c.sVert * PR_FACADE / 1000;
+    const bipvE_Mwh   = bipvE_kwp * c.eVert * PR_FACADE / 1000;
+    const bipvW_Mwh   = bipvW_kwp * c.wVert * PR_FACADE / 1000;
+    const bipvPod_Mwh = bipvPod_kwp * ((c.sVert + c.wVert) / 2) * PR_FACADE / 1000;
+    const bipvTotalMwh = bipvS_Mwh + bipvE_Mwh + bipvW_Mwh + bipvPod_Mwh;
+    const onsitePvMwh = roofMwh + bipvTotalMwh;
+
+    const residualAfterOnsite = Math.max(0, totalDemandMwh - onsitePvMwh);
+    const ppaMwh = residualAfterOnsite * (state.ppaPct / 100);
+    const netGridMwh = Math.max(0, residualAfterOnsite - ppaMwh);
+
+    const gridEF = state.gridMode === "dynamic" ? 0.229 : 0.820;
+    const b6T = netGridMwh * gridEF * RSP;
+
+    // 3. Water & B7
+    const occFactor = supScale;
+    const lfMult = 1 - (state.lowFlowPct / 100);
+    const domKld = (3000 * 20 + 2000 * 5) * occFactor * lfMult / 1000;
+    const flushKld = (3000 * 25 + 2000 * 10) * occFactor * lfMult / 1000;
+    const landKld = 8.20;
+    const sewageKld = (domKld + flushKld) * 0.90;
+    const mbrKld = sewageKld * 0.92;
+
+    const evapBase = state.dcs ? 0 : (state.ecbcTier === "base" ? 121.5 : state.ecbcTier === "ecbc" ? 102 : state.ecbcTier === "ecbc_plus" ? 90 : 81.0) * supScale;
+    const evapKld = evapBase * (1 - state.dryTrimPct / 100);
+    const blowdownKld = state.dcs ? 0 : evapKld / (state.coc - 1);
+    const ctMakeupKld = state.dcs ? 0 : (evapKld + blowdownKld + 0.1 * (1 - state.dryTrimPct / 100));
+
+    const ahuCondKld = (c.condRate * state.superGia / 1000) * (state.ecbcTier === "base" ? 1.15 : 1.0);
+    const nonPotDemand = flushKld + landKld + ctMakeupKld;
+    const nonPotSupplied = mbrKld + ahuCondKld;
+    const dryFreshNonPot = Math.max(0, nonPotDemand - nonPotSupplied);
+    const totalDryFreshKld = domKld + dryFreshNonPot;
+
+    const effCatchment = 4475; // m2 effective catchment on 10,450 m2 plot
+    const annualRwhKl = effCatchment * (c.rainMm / 1000) * 0.85;
+    const rwhDailyAvg = annualRwhKl / 365;
+
+    const b7T = (totalDryFreshKld * 0.365 * 1.2) * RSP * gridEF;
+    const c1c4T = 0.035 * totA1A3 + 12.0 * totBua / 1000;
+    const modDT = -(totSteelT * 0.45 + totConcM3 * 0.012);
+
+    const totalWlcT = upfrontA1A5 + b1b5T + b6T + b7T + c1c4T;
+    const totEmbodiedT = upfrontA1A5 + b1b5T + c1c4T;
+
+    return {
+      c, totBua, subTotalT, supStructT, structA1A3, l04T, outriggerT, parkingDeltaT, b3TotalT, stackerT,
+      facadeA1A3, mepA1A3, finA1A3, totA1A3, a4T, a5T, upfrontA1A5,
+      b1T, b2b3T, b4b5T, b1b5T, b6T, b7T, c1c4T, modDT, totalWlcT, totEmbodiedT, gridEF,
+      adjEpi, totalDemandMwh, superMwh, baseBldgMwh,
+      roofKwp, bipvKwp, bipvModules, totKwp, roofMwh, bipvS_Mwh, bipvE_Mwh, bipvW_Mwh, bipvPod_Mwh, bipvTotalMwh, onsitePvMwh,
+      ppaMwh, netGridMwh, oaPeakKw, ervSavedKw, ervSavedTR,
+      domKld, flushKld, landKld, ctMakeupKld, evapKld, blowdownKld, sewageKld, mbrKld, ahuCondKld,
+      nonPotDemand, nonPotSupplied, dryFreshNonPot, totalDryFreshKld, annualRwhKl, rwhDailyAvg
+    };
+  }
+
+  function render() {
+    const m = computeModel();
+    const a1a5_m2 = m.upfrontA1A5 * 1000 / m.totBua;
+    const subShare = m.subTotalT / m.structA1A3 * 100;
+    const wlc_m2 = m.totalWlcT * 1000 / m.totBua;
+    const embShare = m.totEmbodiedT / m.totalWlcT * 100;
+    const pvPct = m.onsitePvMwh / m.totalDemandMwh * 100;
+
+    // Spec strip
+    $("strip-bua").textContent = `${fmt(m.totBua, 1)} m²`;
+    $("strip-city-flag").innerHTML = `<span class="spec-flag">${state.city}:</span> ${m.c.dcrNote}`;
+
+    // KPIs
+    $("kpi-a1a5").innerHTML = `${a1a5_m2.toFixed(1)} <small>kgCO₂e/m²</small>`;
+    const letiBadge = $("kpi-leti-badge");
+    if (a1a5_m2 <= 350.5) {
+      letiBadge.className = "badge badge-ok";
+      letiBadge.textContent = "LETI 2030 PASS";
+    } else if (a1a5_m2 <= 450) {
+      letiBadge.className = "badge badge-amber";
+      letiBadge.textContent = "RIBA 2025 ONLY";
+    } else {
+      letiBadge.className = "badge badge-warn";
+      letiBadge.textContent = "EXCEEDS CAP";
+    }
+    $("kpi-a1a5-sub").textContent = `${fmt(m.upfrontA1A5)} tCO₂e · LETI Cap ≤350 kg/m²`;
+
+    $("kpi-sub-share").textContent = `${subShare.toFixed(1)}%`;
+    $("kpi-sub-val").textContent = `${fmt(m.subTotalT)} tCO₂e of structural A1–A3`;
+
+    $("kpi-wlc").innerHTML = `${fmt(wlc_m2)} <small>kgCO₂e/m²</small>`;
+    $("kpi-wlc-sub").textContent = `Embodied: ${embShare.toFixed(1)}% · Mod D: ${fmt(m.modDT)} t`;
+
+    $("kpi-pv").textContent = `${pvPct.toFixed(1)}%`;
+    $("kpi-pv-sub").textContent = `${fmt(m.onsitePvMwh, 0)} MWh/yr (${fmt(m.totKwp, 0)} kWp)`;
+
+    $("kpi-water").innerHTML = `${m.totalDryFreshKld.toFixed(1)} <small>KLD</small>`;
+    $("kpi-erv-sub").textContent = `ERV Shaving: ${m.ervSavedTR.toFixed(1)} TR · Cond: ${m.ahuCondKld.toFixed(1)} KLD`;
+
+    // Control value labels
+    $("val-super-gia").textContent = `${fmt(state.superGia, 1)} m²`;
+    $("val-base-gia").textContent = `${fmt(state.baseGia, 1)} m²`;
+    $("val-erv").textContent = `${state.ervEff}%`;
+    $("val-roof-pv").textContent = `${state.roofPvPct}% (${fmt(m.roofKwp, 0)} kWp)`;
+    $("val-bipv").textContent = `${state.bipvPct}% (${fmt(m.bipvKwp, 0)} kWp)`;
+    $("val-ppa").textContent = `${state.ppaPct}%`;
+    $("val-lowflow").textContent = `${state.lowFlowPct}%`;
+    $("val-coc").textContent = `${state.coc}.0`;
+    $("val-dry").textContent = `${state.dryTrimPct}%`;
+
+    // Parking savings callout
+    const savedT = m.b3TotalT - m.stackerT;
+    const savedPct = (savedT / m.b3TotalT) * 100;
+    const pCallout = $("callout-parking");
+    if (state.parking === "B2_Stackers") {
+      pCallout.className = "delta-callout";
+      pCallout.innerHTML = `<strong>B2 2-Tier Stackers (+${fmt(m.stackerT)} tCO₂e):</strong> Saves <strong>${fmt(savedT)} tCO₂e (−${savedPct.toFixed(0)}%)</strong> vs excavating B3 (${fmt(m.b3TotalT)} tCO₂e).`;
+    } else {
+      pCallout.className = "delta-callout warn";
+      pCallout.innerHTML = `<strong>B3 Excavation (+${fmt(m.b3TotalT)} tCO₂e):</strong> Adds <strong>+${fmt(savedT)} tCO₂e</strong> &amp; deeper dewatering/uplift penalty vs B2 stackers.`;
+    }
+
+    renderWLCChart(m, a1a5_m2, wlc_m2);
+    renderMonthlyChart(m);
+    renderWaterDiagram(m);
+    renderRatings(m, a1a5_m2, pvPct);
+  }
+
+  function renderWLCChart(m, a1a5_m2, wlc_m2) {
+    const P = getPalette();
+    $("wlc-subtitle").textContent = `${state.city} · ${fmt(m.totBua, 1)} m² BUA · CEA EF = ${m.gridEF.toFixed(3)} t/MWh · Module D = ${fmt(m.modDT)} t (Separate)`;
+
+    const bars = [
+      { name: "Substructure B1–B2", role: "delta", val: m.subTotalT, fill: P.accent, stroke: P.accent },
+      { name: "Superstructure Frame", role: "delta", val: m.supStructT, fill: P.barStruct, stroke: P.ink },
+      { name: "Facade+MEP +Finishes", role: "delta", val: m.facadeA1A3 + m.mepA1A3 + m.finA1A3, fill: P.barMid, stroke: P.muted },
+      { name: "A4–A5 Site & Transp", role: "delta", val: m.a4T + m.a5T, fill: P.barSoft, stroke: P.muted },
+      { name: "B1–B5 In-Use Repl", role: "delta", val: m.b1b5T, fill: P.amberTint, stroke: P.amber },
+      { name: "B6 Operational 60-Yr", role: "delta", val: m.b6T, fill: P.linkTint, stroke: P.link },
+      { name: "B7 + C1–C4 EoL", role: "delta", val: m.b7T + m.c1c4T, fill: P.surface2, stroke: P.soft },
+      { name: "60-Yr WLC Total", role: "total", val: m.totalWlcT, fill: P.emeraldTint, stroke: P.emerald }
+    ];
+
+    const maxVal = Math.max(m.totalWlcT * 1.16, 40000);
+    const W = 920, H = 380, pL = 76, pR = 24, pT = 32, pB = 64;
+    const plotW = W - pL - pR, plotH = H - pT - pB;
+    const yFn = v => pT + plotH - (v / maxVal) * plotH;
+
+    let svg = `<title id="wlc-svg-title">EN 15978 60-Year Whole-Life Carbon Waterfall</title>
+               <desc id="wlc-svg-desc">Cumulative carbon emissions across all EN 15978 lifecycle stages.</desc>
+               <rect width="${W}" height="${H}" fill="${P.bg}"/>`;
+
+    for (let i = 0; i <= 4; i++) {
+      const gv = (maxVal / 4) * i;
+      const gy = yFn(gv);
+      svg += `<line x1="${pL}" y1="${gy.toFixed(1)}" x2="${W - pR}" y2="${gy.toFixed(1)}" stroke="${P.gridLine}" stroke-width="1"/>`;
+      svg += `<text x="${pL - 10}" y="${(gy + 4).toFixed(1)}" fill="${P.muted}" font-size="10.5" font-family="Fira Code, monospace" text-anchor="end">${fmt(gv / 1000, 0)}k t</text>`;
+    }
+    svg += `<line x1="${pL}" y1="${pT + plotH}" x2="${W - pR}" y2="${pT + plotH}" stroke="${P.borderStrong}" stroke-width="1.2"/>`;
+
+    const pitch = plotW / bars.length;
+    const bw = Math.min(72, pitch * 0.62);
+    let run = 0;
+    bars.forEach((b, idx) => {
+      const x = pL + idx * pitch + (pitch - bw) / 2;
+      let yTop, yBot;
+      if (b.role === "total") {
+        yTop = yFn(b.val);
+        yBot = yFn(0);
+      } else {
+        const prev = run;
+        run += b.val;
+        yTop = yFn(run);
+        yBot = yFn(prev);
+        if (idx < bars.length - 1) {
+          const nextX = pL + (idx + 1) * pitch + (pitch - bw) / 2;
+          svg += `<line x1="${(x + bw).toFixed(1)}" y1="${yTop.toFixed(1)}" x2="${nextX.toFixed(1)}" y2="${yTop.toFixed(1)}" stroke="${P.soft}" stroke-dasharray="3 2" stroke-width="1"/>`;
+        }
+      }
+      const bh = Math.max(2, yBot - yTop);
+      svg += `<rect x="${x.toFixed(1)}" y="${yTop.toFixed(1)}" width="${bw}" height="${bh.toFixed(1)}" fill="${b.fill}" stroke="${b.stroke}" stroke-width="1.4" rx="2"/>`;
+      svg += `<text x="${(x + bw / 2).toFixed(1)}" y="${(yTop - 7).toFixed(1)}" fill="${P.ink}" font-size="10.5" font-weight="600" font-family="Fira Code, monospace" text-anchor="middle">${fmt(b.val)}</text>`;
+      const parts = b.name.split(" ");
+      svg += `<text x="${(x + bw / 2).toFixed(1)}" y="${pT + plotH + 18}" fill="${P.ink}" font-size="10.5" font-weight="600" font-family="Fira Sans, sans-serif" text-anchor="middle">${parts[0]}</text>`;
+      if (parts.length > 1) {
+        svg += `<text x="${(x + bw / 2).toFixed(1)}" y="${pT + plotH + 33}" fill="${P.muted}" font-size="9.5" font-family="Fira Sans, sans-serif" text-anchor="middle">${parts.slice(1).join(" ")}</text>`;
+      }
+    });
+    $("svg-wlc").innerHTML = svg;
+
+    // Upfront comparison horizontal bars vs LETI 350 / RIBA 450
+    const uMax = Math.max(780, a1a5_m2 * 1.15);
+    const uW = 480, uH = 208, uL = 132, uR = 44;
+    const uScale = (uW - uL - uR) / uMax;
+    const rows = [
+      { lbl: "B1–B2 + Stackers/B3", v: m.subTotalT * 1000 / m.totBua, col: P.accent },
+      { lbl: "Tower + L04 + Outrig", v: m.supStructT * 1000 / m.totBua, col: P.barStruct },
+      { lbl: "Facade + BIPV + MEP", v: (m.facadeA1A3 + m.mepA1A3) * 1000 / m.totBua, col: P.barMid },
+      { lbl: "Finishes + A4–A5", v: (m.finA1A3 + m.a4T + m.a5T) * 1000 / m.totBua, col: P.barSoft },
+      { lbl: "TOTAL UPFRONT A1–A5", v: a1a5_m2, col: a1a5_m2 <= 350.5 ? P.emerald : P.accent }
+    ];
+
+    let usvg = `<title id="upfront-svg-title">Upfront Embodied Carbon Breakdown vs LETI 2030</title>
+                <desc id="upfront-svg-desc">Upfront A1 to A5 carbon intensity benchmarked against LETI 350 and RIBA 450 targets.</desc>`;
+    const x350 = uL + 350 * uScale;
+    const x450 = uL + 450 * uScale;
+    usvg += `<line x1="${x350.toFixed(1)}" y1="18" x2="${x350.toFixed(1)}" y2="190" stroke="${P.emerald}" stroke-dasharray="4 3" stroke-width="1.3"/>`;
+    usvg += `<text x="${x350.toFixed(1)}" y="12" fill="${P.emerald}" font-size="9" font-weight="600" font-family="Fira Code, monospace" text-anchor="middle">LETI 350</text>`;
+    usvg += `<line x1="${x450.toFixed(1)}" y1="18" x2="${x450.toFixed(1)}" y2="190" stroke="${P.amber}" stroke-dasharray="4 3" stroke-width="1.3"/>`;
+    usvg += `<text x="${x450.toFixed(1)}" y="12" fill="${P.amber}" font-size="9" font-weight="600" font-family="Fira Code, monospace" text-anchor="middle">RIBA 450</text>`;
+
+    rows.forEach((r, i) => {
+      const y = 30 + i * 32;
+      const w = Math.max(2, r.v * uScale);
+      usvg += `<text x="${uL - 8}" y="${y + 14}" fill="${P.ink}" font-size="10.5" font-weight="${i === 4 ? 700 : 500}" font-family="Fira Sans, sans-serif" text-anchor="end">${r.lbl}</text>`;
+      usvg += `<rect x="${uL}" y="${y}" width="${w.toFixed(1)}" height="18" rx="2" fill="${r.col}"/>`;
+      usvg += `<text x="${(uL + w + 6).toFixed(1)}" y="${y + 13}" fill="${P.ink}" font-size="10.5" font-family="Fira Code, monospace" font-weight="600">${r.v.toFixed(1)}</text>`;
+    });
+    $("svg-upfront").innerHTML = usvg;
+
+    // Ledger table
+    $("tbl-wlc").innerHTML = `
+      <thead><tr><th>EN 15978 Module</th><th class="num">tCO₂e</th><th class="num">kg/m²</th></tr></thead>
+      <tbody>
+        <tr><td>A1–A3 Substructure (${state.parking === "B2_Stackers" ? "B2 Stackers" : "B3 Cut"})</td><td class="num">${fmt(m.subTotalT)}</td><td class="num">${(m.subTotalT * 1000 / m.totBua).toFixed(1)}</td></tr>
+        <tr><td>A1–A3 Superstructure + L04 (${fmt(m.l04T)} t) + Outrig</td><td class="num">${fmt(m.supStructT)}</td><td class="num">${(m.supStructT * 1000 / m.totBua).toFixed(1)}</td></tr>
+        <tr><td>A1–A3 Facade, BIPV, MEP, Finishes</td><td class="num">${fmt(m.facadeA1A3 + m.mepA1A3 + m.finA1A3)}</td><td class="num">${((m.facadeA1A3 + m.mepA1A3 + m.finA1A3) * 1000 / m.totBua).toFixed(1)}</td></tr>
+        <tr><td>A4 Transport + A5 Site Process</td><td class="num">${fmt(m.a4T + m.a5T)}</td><td class="num">${((m.a4T + m.a5T) * 1000 / m.totBua).toFixed(1)}</td></tr>
+        <tr class="subtotal"><td>Subtotal Upfront (A1–A5)</td><td class="num">${fmt(m.upfrontA1A5)}</td><td class="num">${a1a5_m2.toFixed(1)}</td></tr>
+        <tr><td>B1–B5 Refrigerant, Maint., Repl.</td><td class="num">${fmt(m.b1b5T)}</td><td class="num">${(m.b1b5T * 1000 / m.totBua).toFixed(1)}</td></tr>
+        <tr><td>B6 Operational Energy (60 yrs)</td><td class="num">${fmt(m.b6T)}</td><td class="num">${(m.b6T * 1000 / m.totBua).toFixed(1)}</td></tr>
+        <tr><td>B7 Water + C1–C4 End-of-Life</td><td class="num">${fmt(m.b7T + m.c1c4T)}</td><td class="num">${((m.b7T + m.c1c4T) * 1000 / m.totBua).toFixed(1)}</td></tr>
+        <tr class="subtotal"><td>Total WLC (A1–C4)</td><td class="num">${fmt(m.totalWlcT)}</td><td class="num">${wlc_m2.toFixed(1)}</td></tr>
+        <tr><td style="color:var(--emerald)">Module D (Beyond Boundary Credit)</td><td class="num" style="color:var(--emerald)">${fmt(m.modDT)}</td><td class="num" style="color:var(--emerald)">${(m.modDT * 1000 / m.totBua).toFixed(1)}</td></tr>
+      </tbody>`;
+  }
+
+  function renderMonthlyChart(m) {
+    const P = getPalette();
+    const c = m.c;
+    $("bipv-subtitle").textContent = `${state.city} (${c.lat}°N · ${c.zone}) · Roof ${fmt(m.roofKwp, 0)} kWp + ${fmt(m.bipvModules)} BIPV Modules (${fmt(m.bipvKwp, 0)} kWp) = ${fmt(m.totKwp, 0)} kWp`;
+
+    const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    const loads = c.loadMo.map(w => m.totalDemandMwh * w);
+    const roof  = c.pvMo.map(w => m.roofMwh * w);
+    const bipv  = c.pvMo.map(w => m.bipvTotalMwh * w);
+    const ppa   = c.loadMo.map((_, i) => Math.max(0, loads[i] - roof[i] - bipv[i]) * (state.ppaPct / 100));
+    const maxM  = Math.max(...loads) * 1.18;
+
+    const W = 920, H = 344, pL = 64, pR = 24, pT = 36, pB = 46;
+    const plotW = W - pL - pR, plotH = H - pT - pB;
+    const yFn = v => pT + plotH - (v / maxM) * plotH;
+
+    let svg = `<title id="monthly-svg-title">12-Month Building Energy Demand vs Solar and PPA Supply</title>
+               <desc id="monthly-svg-desc">Monthly comparison of building electricity load against Roof PV, Facade BIPV, and Open-Access PPA generation.</desc>
+               <rect width="${W}" height="${H}" fill="${P.bg}"/>`;
+
+    for (let i = 0; i <= 4; i++) {
+      const v = (maxM / 4) * i, y = yFn(v);
+      svg += `<line x1="${pL}" y1="${y.toFixed(1)}" x2="${W - pR}" y2="${y.toFixed(1)}" stroke="${P.gridLine}"/>`;
+      svg += `<text x="${pL - 10}" y="${(y + 4).toFixed(1)}" fill="${P.muted}" font-size="10.5" font-family="Fira Code, monospace" text-anchor="end">${v.toFixed(0)}</text>`;
+    }
+    svg += `<text x="16" y="${pT + plotH / 2}" fill="${P.muted}" font-size="10" font-family="Fira Code, monospace" transform="rotate(-90 16 ${pT + plotH / 2})" text-anchor="middle">MWh / Month</text>`;
+    svg += `<line x1="${pL}" y1="${pT + plotH}" x2="${W - pR}" y2="${pT + plotH}" stroke="${P.borderStrong}" stroke-width="1.2"/>`;
+
+    const pitch = plotW / 12;
+    const bw = 24;
+    const loadPts = [];
+    months.forEach((mo, i) => {
+      const cx = pL + i * pitch + pitch / 2;
+      const hR = (roof[i] / maxM) * plotH;
+      const hB = (bipv[i] / maxM) * plotH;
+      const hP = (ppa[i] / maxM) * plotH;
+      const base = pT + plotH;
+      svg += `<rect x="${(cx - bw / 2).toFixed(1)}" y="${(base - hR).toFixed(1)}" width="${bw}" height="${hR.toFixed(1)}" fill="${P.link}"/>`;
+      svg += `<rect x="${(cx - bw / 2).toFixed(1)}" y="${(base - hR - hB).toFixed(1)}" width="${bw}" height="${hB.toFixed(1)}" fill="${P.accent}"/>`;
+      if (hP > 1) {
+        svg += `<rect x="${(cx - bw / 2).toFixed(1)}" y="${(base - hR - hB - hP).toFixed(1)}" width="${bw}" height="${hP.toFixed(1)}" fill="${P.emerald}" fill-opacity="0.72"/>`;
+      }
+      loadPts.push(`${cx.toFixed(1)},${yFn(loads[i]).toFixed(1)}`);
+      svg += `<text x="${cx.toFixed(1)}" y="${pT + plotH + 18}" fill="${P.ink}" font-size="10.5" font-weight="600" font-family="Fira Sans, sans-serif" text-anchor="middle">${mo}</text>`;
+    });
+
+    svg += `<polyline points="${loadPts.join(" ")}" fill="none" stroke="${P.ink}" stroke-width="2.2"/>`;
+    loadPts.forEach(pt => {
+      const [x, y] = pt.split(",");
+      svg += `<circle cx="${x}" cy="${y}" r="3.6" fill="${P.bg}" stroke="${P.ink}" stroke-width="2"/>`;
+    });
+
+    // Horizontal top legend strip (cleanly outside plot area)
+    svg += `<rect x="64" y="10" width="12" height="10" rx="2" fill="${P.link}"/><text x="82" y="19" font-size="10.5" font-family="Fira Sans, sans-serif" fill="${P.ink}">Roof + Canopy PV</text>`;
+    svg += `<rect x="206" y="10" width="12" height="10" rx="2" fill="${P.accent}"/><text x="224" y="19" font-size="10.5" font-family="Fira Sans, sans-serif" fill="${P.ink}">1,400×1,050 BIPV Spandrels</text>`;
+    svg += `<rect x="404" y="10" width="12" height="10" rx="2" fill="${P.emerald}" fill-opacity="0.72"/><text x="422" y="19" font-size="10.5" font-family="Fira Sans, sans-serif" fill="${P.ink}">Open-Access RE PPA</text>`;
+    svg += `<line x1="566" y1="15" x2="588" y2="15" stroke="${P.ink}" stroke-width="2.2"/><text x="596" y="19" font-size="10.5" font-family="Fira Sans, sans-serif" fill="${P.ink}">Total Building Load (MWh)</text>`;
+    $("svg-monthly").innerHTML = svg;
+
+    // Orientation chart
+    const orients = [
+      { lbl: "Roof + Canopy PV", v: m.roofMwh, col: P.link },
+      { lbl: "South BIPV (882 mod)", v: m.bipvS_Mwh, col: P.accent },
+      { lbl: "East BIPV (648 mod)", v: m.bipvE_Mwh, col: P.barStruct },
+      { lbl: "West BIPV (648 mod)", v: m.bipvW_Mwh, col: P.barMid },
+      { lbl: "Podium/L04/L17 Fins", v: m.bipvPod_Mwh, col: P.emerald }
+    ];
+    const oMax = Math.max(520, ...orients.map(o => o.v)) * 1.18;
+    const oScale = 250 / oMax;
+    let osvg = `<title id="orient-svg-title">Solar Yield by Facade Orientation</title>
+                <desc id="orient-svg-desc">Annual MWh output split by Roof PV and South, East, West, and Podium BIPV surfaces.</desc>`;
+    orients.forEach((o, i) => {
+      const y = 14 + i * 36;
+      const w = Math.max(2, o.v * oScale);
+      osvg += `<text x="142" y="${y + 15}" fill="${P.ink}" font-size="10.5" font-weight="500" font-family="Fira Sans, sans-serif" text-anchor="end">${o.lbl}</text>`;
+      osvg += `<rect x="152" y="${y}" width="${w.toFixed(1)}" height="21" rx="2" fill="${o.col}"/>`;
+      osvg += `<text x="${(159 + w).toFixed(1)}" y="${y + 15}" fill="${P.ink}" font-size="10.5" font-family="Fira Code, monospace" font-weight="600">${o.v.toFixed(1)} MWh</text>`;
+    });
+    osvg += `<text x="12" y="210" fill="${P.muted}" font-size="9.5" font-family="Fira Sans, sans-serif">${c.note}</text>`;
+    $("svg-orient").innerHTML = osvg;
+
+    $("tbl-energy").innerHTML = `
+      <thead><tr><th>Parameter</th><th class="num">Value</th><th>Unit</th></tr></thead>
+      <tbody>
+        <tr><td>Superstructure EPI (${state.ecbcTier.toUpperCase()})</td><td class="num">${m.adjEpi.toFixed(1)}</td><td>kWh/m²/yr</td></tr>
+        <tr><td>Superstructure + B1/B2 Load</td><td class="num">${fmt(m.totalDemandMwh, 0)}</td><td>MWh/yr</td></tr>
+        <tr><td>Roof + Canopy PV (${fmt(m.roofKwp, 0)} kWp)</td><td class="num">${fmt(m.roofMwh, 1)}</td><td>MWh/yr</td></tr>
+        <tr><td>Facade BIPV (${fmt(m.bipvKwp, 0)} kWp)</td><td class="num">${fmt(m.bipvTotalMwh, 1)}</td><td>MWh/yr</td></tr>
+        <tr><td>Open-Access Group Captive PPA</td><td class="num">${fmt(m.ppaMwh, 1)}</td><td>MWh/yr</td></tr>
+        <tr class="subtotal"><td>Net Grid Import</td><td class="num">${fmt(m.netGridMwh, 1)}</td><td>MWh/yr</td></tr>
+        <tr><td>Peak Outdoor Air Enthalpy Load</td><td class="num">${fmt(m.oaPeakKw, 1)}</td><td>kWth</td></tr>
+        <tr class="subtotal"><td>ERV ${state.ervEff}% Peak Shaved</td><td class="num" style="color:var(--emerald)">${fmt(m.ervSavedKw, 1)} (${m.ervSavedTR.toFixed(1)} TR)</td><td>kWth (TR)</td></tr>
+      </tbody>`;
+  }
+
+  function renderWaterDiagram(m) {
+    const P = getPalette();
+    $("water-subtitle").textContent = `${state.city} · Non-Potable Demand: ${m.nonPotDemand.toFixed(1)} KLD · Reclaimed + Condensate: ${m.nonPotSupplied.toFixed(1)} KLD`;
+
+    // Clean orthogonal connector schematic with r=8 elbows, opaque label masks, and distinct fan attach points
+    const svg = `
+      <title id="water-svg-title">Closed-Loop Water Circularity and ZLD Schematic</title>
+      <desc id="water-svg-desc">Orthogonal flow schematic showing municipal supply, RWH storage, AHU condensate, building demand, and B2 MBR UF UV reclamation achieving zero liquid discharge.</desc>
+      <defs>
+        <marker id="w-arr-b" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="${P.link}"/></marker>
+        <marker id="w-arr-m" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="${P.muted}"/></marker>
+        <marker id="w-arr-g" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="${P.emerald}"/></marker>
+      </defs>
+      <rect width="920" height="388" fill="${P.bg}"/>
+
+      <!-- Orthogonal Connectors (drawn before nodes) -->
+      <!-- 1. Municipal -> Building End-Use -->
+      <path class="water-flow" d="M 212 68 H 336" stroke="${P.link}" stroke-width="2.6" fill="none" marker-end="url(#w-arr-b)"/>
+      <!-- 2. RWH UGT -> Building End-Use (distinct fan attach point y=104) -->
+      <path class="water-flow" d="M 212 172 H 268 Q 276 172 276 164 V 112 Q 276 104 284 104 H 336" stroke="${P.link}" stroke-width="2.2" fill="none" marker-end="url(#w-arr-b)"/>
+      <!-- 3. Building End-Use -> Sewage Collection -->
+      <path class="water-flow" d="M 556 84 H 660" stroke="${P.muted}" stroke-width="2.6" fill="none" marker-end="url(#w-arr-m)"/>
+      <!-- 4. Sewage Collection -> MBR STP -->
+      <path class="water-flow" d="M 776 124 V 216" stroke="${P.emerald}" stroke-width="2.8" fill="none" marker-end="url(#w-arr-g)"/>
+      <!-- 5. MBR STP -> Non-Potable Reuse Hub -->
+      <path class="water-flow" d="M 660 264 H 556" stroke="${P.emerald}" stroke-width="3" fill="none" marker-end="url(#w-arr-g)"/>
+      <!-- 6. AHU Condensate -> Non-Potable Reuse Hub -->
+      <path class="water-flow" d="M 212 276 H 336" stroke="${P.emerald}" stroke-width="2.4" fill="none" marker-end="url(#w-arr-g)"/>
+      <!-- 7. Non-Potable Reuse Hub -> Building End-Use (return loop) -->
+      <path class="water-flow" d="M 446 216 V 132" stroke="${P.emerald}" stroke-width="2.8" fill="none" marker-end="url(#w-arr-g)"/>
+
+      <!-- Connector Labels with Opaque Masks -->
+      <rect x="234" y="44" width="76" height="16" fill="${P.bg}"/>
+      <text x="272" y="55" font-size="9" font-family="Fira Code, monospace" fill="${P.link}" text-anchor="middle">POTABLE FEED</text>
+
+      <rect x="572" y="60" width="72" height="16" fill="${P.bg}"/>
+      <text x="608" y="71" font-size="9" font-family="Fira Code, monospace" fill="${P.muted}" text-anchor="middle">90% SEWAGE</text>
+
+      <rect x="786" y="160" width="74" height="16" fill="${P.bg}"/>
+      <text x="823" y="171" font-size="9" font-family="Fira Code, monospace" fill="${P.emerald}" text-anchor="middle">92% YIELD</text>
+
+      <rect x="456" y="164" width="84" height="16" fill="${P.bg}"/>
+      <text x="498" y="175" font-size="9" font-family="Fira Code, monospace" fill="${P.emerald}" text-anchor="middle">FLUSH + CT</text>
+
+      <!-- Nodes -->
+      <!-- Node 1: Municipal Supply -->
+      <rect x="28" y="32" width="184" height="76" rx="6" fill="${P.surface}" stroke="${P.link}" stroke-width="1.5"/>
+      <text x="120" y="54" font-size="11.5" font-weight="600" font-family="Fira Sans, sans-serif" fill="${P.ink}" text-anchor="middle">Fresh Municipal Supply</text>
+      <text x="120" y="76" font-size="14" font-weight="700" font-family="Fira Code, monospace" fill="${P.link}" text-anchor="middle">${m.totalDryFreshKld.toFixed(1)} KLD</text>
+      <text x="120" y="94" font-size="9.2" font-family="Fira Code, monospace" fill="${P.muted}" text-anchor="middle">Dom ${m.domKld.toFixed(1)} + Gap ${m.dryFreshNonPot.toFixed(1)}</text>
+
+      <!-- Node 2: RWH Storage -->
+      <rect x="28" y="132" width="184" height="76" rx="6" fill="${P.surface}" stroke="${P.link}" stroke-width="1.2" stroke-dasharray="4 3"/>
+      <text x="120" y="154" font-size="11.5" font-weight="600" font-family="Fira Sans, sans-serif" fill="${P.ink}" text-anchor="middle">RWH Storage UGT (B2)</text>
+      <text x="120" y="176" font-size="13.5" font-weight="700" font-family="Fira Code, monospace" fill="${P.link}" text-anchor="middle">${fmt(m.annualRwhKl, 0)} KL/yr</text>
+      <text x="120" y="194" font-size="9.2" font-family="Fira Code, monospace" fill="${P.muted}" text-anchor="middle">Avg ${m.rwhDailyAvg.toFixed(1)} KLD · 4,475 m²</text>
+
+      <!-- Node 3: AHU Condensate -->
+      <rect x="28" y="236" width="184" height="76" rx="6" fill="${P.emeraldTint}" stroke="${P.emerald}" stroke-width="1.4"/>
+      <text x="120" y="258" font-size="11.5" font-weight="600" font-family="Fira Sans, sans-serif" fill="${P.ink}" text-anchor="middle">AHU Coil Condensate</text>
+      <text x="120" y="280" font-size="14" font-weight="700" font-family="Fira Code, monospace" fill="${P.emerald}" text-anchor="middle">${m.ahuCondKld.toFixed(1)} KLD</text>
+      <text x="120" y="298" font-size="9.2" font-family="Fira Code, monospace" fill="${P.muted}" text-anchor="middle">Low-TDS Soft CT Feed</text>
+
+      <!-- Node 4: Building End-Use -->
+      <rect x="336" y="32" width="220" height="96" rx="6" fill="${P.surface}" stroke="${P.borderStrong}" stroke-width="1.5"/>
+      <text x="446" y="54" font-size="12" font-weight="600" font-family="Fira Sans, sans-serif" fill="${P.ink}" text-anchor="middle">Building End-Use Demand</text>
+      <text x="446" y="75" font-size="10.5" font-family="Fira Code, monospace" fill="${P.ink}" text-anchor="middle">Dom ${m.domKld.toFixed(1)} · Flush ${m.flushKld.toFixed(1)} KLD</text>
+      <text x="446" y="94" font-size="10.5" font-family="Fira Code, monospace" fill="${P.accent}" text-anchor="middle">CT Makeup: ${m.ctMakeupKld.toFixed(1)} KLD</text>
+      <text x="446" y="114" font-size="9.2" font-family="Fira Code, monospace" fill="${P.muted}" text-anchor="middle">Low-Flow −${state.lowFlowPct}% · Land ${m.landKld.toFixed(1)} KLD</text>
+
+      <!-- Node 5: Sewage Collection -->
+      <rect x="660" y="36" width="232" height="84" rx="6" fill="${P.surface}" stroke="${P.muted}" stroke-width="1.4"/>
+      <text x="776" y="60" font-size="11.5" font-weight="600" font-family="Fira Sans, sans-serif" fill="${P.ink}" text-anchor="middle">Sewage Collection (90%)</text>
+      <text x="776" y="83" font-size="14" font-weight="700" font-family="Fira Code, monospace" fill="${P.ink}" text-anchor="middle">${m.sewageKld.toFixed(1)} KLD</text>
+      <text x="776" y="103" font-size="9.2" font-family="Fira Code, monospace" fill="${P.muted}" text-anchor="middle">Black + Greywater → B2 Plant</text>
+
+      <!-- Node 6: MBR + UF + UV STP (Focal ZLD) -->
+      <rect x="660" y="216" width="232" height="96" rx="6" fill="${P.emeraldTint}" stroke="${P.emerald}" stroke-width="1.7"/>
+      <text x="776" y="240" font-size="12" font-weight="600" font-family="Fira Sans, sans-serif" fill="${P.emerald}" text-anchor="middle">MBR + UF + UV STP (B2)</text>
+      <text x="776" y="263" font-size="14.5" font-weight="700" font-family="Fira Code, monospace" fill="${P.ink}" text-anchor="middle">${m.mbrKld.toFixed(1)} KLD Reclaimed</text>
+      <text x="776" y="282" font-size="9.5" font-family="Fira Code, monospace" fill="${P.muted}" text-anchor="middle">BOD &lt;5 mg/L · TSS &lt;1 mg/L</text>
+      <text x="776" y="300" font-size="9.5" font-weight="600" font-family="Fira Code, monospace" fill="${P.accent}" text-anchor="middle">SEWER DISCHARGE = 0.0 KLD (ZLD)</text>
+
+      <!-- Node 7: Non-Potable Reuse Hub -->
+      <rect x="336" y="216" width="220" height="96" rx="6" fill="${P.surface}" stroke="${P.emerald}" stroke-width="1.5"/>
+      <text x="446" y="240" font-size="11.5" font-weight="600" font-family="Fira Sans, sans-serif" fill="${P.ink}" text-anchor="middle">Non-Potable Reuse Hub</text>
+      <text x="446" y="261" font-size="10.5" font-family="Fira Code, monospace" fill="${P.emerald}" text-anchor="middle">100% Flush + Landscape Met</text>
+      <text x="446" y="280" font-size="10.5" font-family="Fira Code, monospace" fill="${P.ink}" text-anchor="middle">${state.dcs ? "District Cooling ETS (0 CT)" : `CT CoC ${state.coc} · ${state.dryTrimPct}% Dry Trim`}</text>
+      <text x="446" y="299" font-size="9.2" font-family="Fira Code, monospace" fill="${P.muted}" text-anchor="middle">Evap ${m.evapKld.toFixed(1)} + Blow ${m.blowdownKld.toFixed(1)} KLD</text>
+
+      <!-- Bottom Legend Strip -->
+      <line x1="28" y1="340" x2="892" y2="340" stroke="${P.border}" stroke-width="1"/>
+      <line x1="36" y1="362" x2="64" y2="362" stroke="${P.link}" stroke-width="2.5"/>
+      <text x="72" y="366" font-size="10" font-family="Fira Sans, sans-serif" fill="${P.muted}">Fresh / RWH Potable Stream</text>
+      <line x1="244" y1="362" x2="272" y2="362" stroke="${P.muted}" stroke-width="2.5"/>
+      <text x="280" y="366" font-size="10" font-family="Fira Sans, sans-serif" fill="${P.muted}">Raw Sewage to B2 STP</text>
+      <line x1="436" y1="362" x2="464" y2="362" stroke="${P.emerald}" stroke-width="2.5"/>
+      <text x="472" y="366" font-size="10" font-family="Fira Sans, sans-serif" fill="${P.muted}">Reclaimed MBR + AHU Condensate Closed Loop (0.0 KLD Outfall)</text>
+    `;
+    $("svg-water").innerHTML = svg;
+
+    $("tbl-water").innerHTML = `
+      <thead><tr><th>Water Stream</th><th class="num">KLD</th><th>Source / Disposition</th></tr></thead>
+      <tbody>
+        <tr><td>Potable Domestic</td><td class="num">${m.domKld.toFixed(1)}</td><td>Municipal / RO Drinking</td></tr>
+        <tr><td>WC / Urinal Flushing</td><td class="num">${m.flushKld.toFixed(1)}</td><td>100% MBR Reclaimed</td></tr>
+        <tr><td>Cooling Tower Makeup</td><td class="num">${m.ctMakeupKld.toFixed(1)}</td><td>${state.dcs ? "Eliminated via District Cooling ETS" : "MBR Surplus + Condensate + RWH"}</td></tr>
+        <tr><td>Landscape Drip</td><td class="num">${m.landKld.toFixed(1)}</td><td>100% MBR Reclaimed</td></tr>
+        <tr class="subtotal"><td style="color:var(--emerald)">MBR + UF + UV Yield (92%)</td><td class="num" style="color:var(--emerald)">${m.mbrKld.toFixed(1)}</td><td>Zero Sewer Discharge (0.0 KLD)</td></tr>
+        <tr><td style="color:var(--emerald)">AHU Coil Condensate</td><td class="num" style="color:var(--emerald)">${m.ahuCondKld.toFixed(1)}</td><td>High-Purity Soft CT Feed</td></tr>
+      </tbody>`;
+
+    $("water-notes").innerHTML = `
+      <p><strong style="color:var(--ink)">${state.city} RWH Catchment:</strong> <strong>${fmt(m.annualRwhKl, 0)} KL/yr</strong> captured from 4,475 m² effective roof/podium area (${m.c.rainMm} mm/yr rainfall, ${m.c.monsoonDays} monsoon days).</p>
+      <p style="margin-top:0.55rem"><strong style="color:var(--ink)">Dry-Season Non-Potable Deficit:</strong> Currently <strong>${m.dryFreshNonPot.toFixed(1)} KLD</strong>. Toggle <em>GIFT-Style District Cooling ETS</em> or push <em>CoC → 10</em> and <em>Adiabatic Trim → 50%</em> to drop non-potable fresh water makeup to zero in water-stressed Ahmedabad/Hyderabad.</p>`;
+  }
+
+  function renderRatings(m, a1a5_m2, pvPct) {
+    const ecbcRatio = m.adjEpi / m.c.epi.ecbc;
+    const ecbcTier = ecbcRatio <= 0.69 && pvPct >= 4 ? "SuperECBC" : ecbcRatio <= 0.87 && pvPct >= 2 ? "ECBC+" : ecbcRatio <= 1.0 && pvPct >= 1 ? "ECBC Compliant" : "Non-Compliant";
+
+    let igbc = 36;
+    igbc += state.ecbcTier === "superecbc" ? 15 : state.ecbcTier === "ecbc_plus" ? 12 : state.ecbcTier === "ecbc" ? 8 : 2;
+    igbc += pvPct >= 20 ? 7 : pvPct >= 10 ? 5 : pvPct >= 2 ? 2 : 0;
+    igbc += state.lowFlowPct >= 40 ? 12 : 6;
+    igbc += state.dcs || state.dryTrimPct >= 20 || state.coc >= 8 ? 5 : 3;
+    igbc += (state.subMix !== "OPC_100" ? 5 : 0) + (state.steel === "Scrap_Green_EAF" ? 5 : 2) + (state.lowFacade ? 3 : 0);
+    igbc += state.lowRef || state.dcs ? 2 : 0;
+    igbc = Math.min(96, igbc);
+    const igbcTier = igbc >= 75 ? "Platinum (≥75)" : igbc >= 60 ? "Gold (60–74)" : igbc >= 50 ? "Silver (50–59)" : "Certified";
+
+    let griha = 38;
+    griha += state.ecbcTier === "superecbc" ? 16 : state.ecbcTier === "ecbc_plus" ? 12 : 8;
+    griha += pvPct >= 10 ? 7 : pvPct >= 1 ? 3 : 0;
+    griha += state.lowFlowPct >= 40 ? 14 : 7;
+    griha += a1a5_m2 <= 380 ? 9 : a1a5_m2 <= 500 ? 5 : 1;
+    griha += state.ervEff >= 65 ? 4 : 1;
+    griha = Math.min(95, griha);
+    const grihaStar = griha >= 86 ? "5-Star (≥86)" : griha >= 71 ? "4-Star (71–85)" : griha >= 56 ? "3-Star" : "2-Star";
+
+    let leed = 34;
+    leed += state.ecbcTier === "superecbc" ? 18 : state.ecbcTier === "ecbc_plus" ? 14 : state.ecbcTier === "ecbc" ? 10 : 2;
+    leed += pvPct >= 10 ? 5 : pvPct >= 5 ? 3 : 1;
+    leed += state.lowFlowPct >= 45 ? 8 : 4;
+    leed += state.dcs || state.coc >= 10 ? 2 : state.coc >= 5 ? 1 : 0;
+    leed += a1a5_m2 <= 420 ? 5 : 2;
+    leed += (state.steel === "Scrap_Green_EAF" ? 3 : 1) + (state.lowFacade ? 2 : 0);
+    leed += state.ervEff >= 65 ? 3 : 1;
+    leed = Math.min(94, leed);
+    const leedTier = leed >= 80 ? "Platinum (≥80)" : leed >= 60 ? "Gold (60–79)" : leed >= 50 ? "Silver (50–59)" : "Certified";
+
+    const cards = [
+      {
+        name: "BEE ECBC 2017 (India Statutory)", tier: ecbcTier, pct: Math.min(100, (1.15 - ecbcRatio) * 140),
+        ok: ecbcTier !== "Non-Compliant",
+        items: [
+          `EPI Ratio = ${ecbcRatio.toFixed(2)} (Proposed ${m.adjEpi.toFixed(0)} vs Base ${m.c.epi.ecbc} kWh/m²/yr)`,
+          `On-Site RE = ${pvPct.toFixed(1)}% (SuperECBC mandates ≥4%)`,
+          `1,400×1,050 BIPV Spandrel U = 0.23 W/m²K (≤0.40 limit)`,
+          `ERV ${state.ervEff}% satisfies ECBC §5.2.4.1 enthalpy recovery`
+        ]
+      },
+      {
+        name: "IGBC Green New Buildings", tier: `${igbcTier} · ${igbc}/100`, pct: igbc,
+        ok: igbc >= 75,
+        items: [
+          `EE Cr 2 & 5: High-COP VFD + ${pvPct.toFixed(1)}% On-Site RE`,
+          `WC Cr: 100% B2 MBR STP reuse + RWH + ${state.lowFlowPct}% low-flow`,
+          `BMR Cr: ${CONCRETE[state.subMix].label} + ${CONCRETE[state.supMix].label}`,
+          `Net-Zero Energy add-on ready: ${state.ppaPct >= 70 ? "YES (PPA ≥70%)" : "Set Open-Access PPA ≥70%"}`
+        ]
+      },
+      {
+        name: "GRIHA v2019 (TERI / MNRE)", tier: `${grihaStar} · ${griha}/100`, pct: griha,
+        ok: griha >= 86,
+        items: [
+          `Crit. 8–11: Exceeds ECBC + ${fmt(m.totKwp, 0)} kWp on-site solar`,
+          `Crit. 19–20 Embodied Carbon: A1–A5 = ${a1a5_m2.toFixed(1)} kg/m² BUA`,
+          `Crit. 13–15 Water: Zero liquid discharge (0.0 KLD sewer)`,
+          `MoEFCC EIA 2006 Cat. 8(a) SEIAA mandatory (${fmt(m.totBua, 0)} m² BUA)`
+        ]
+      },
+      {
+        name: "LEED BD+C v4.1 (USGBC / GBCI)", tier: `${leedTier} · ${leed}/110`, pct: (leed / 110) * 100,
+        ok: leed >= 80,
+        items: [
+          `EAc2 + EAc5: ${state.ecbcTier.toUpperCase()} + 5/5 pts On-Site RE (${pvPct.toFixed(1)}%)`,
+          `MRc1 WBLCA (5 pts): >48% GWP cut vs MHR-140 BAU (OPC+BOF+B3)`,
+          `WEc3 Cooling Tower: ${state.dcs ? "2/2 pts (District Cooling ETS)" : `CoC ${state.coc} (${state.coc >= 10 ? "2/2 pts" : "1/2 pts"})`}`,
+          `EAp4 Refrigerant: ${state.dcs ? "Zero on-site chiller charge (ETS)" : state.lowRef ? "R-1234ze (GWP 7) passes" : "R-134a leakage penalty"}`
+        ]
+      }
+    ];
+
+    $("score-grid").innerHTML = cards.map(c => `
+      <div class="score-card">
+        <div class="score-top">
+          <div class="score-name">${c.name}</div>
+          <span class="score-tier ${c.ok ? "" : "warn"}">${c.tier}</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill ${c.ok ? "" : "accent"}" style="width:${Math.max(8, c.pct).toFixed(0)}%"></div></div>
+        <ul class="score-list">${c.items.map(i => `<li>• ${i}</li>`).join("")}</ul>
+      </div>`).join("");
+  }
+
+  // Theme Toggle
+  $("btn-theme").addEventListener("click", () => {
+    const html = document.documentElement;
+    const isDark = html.getAttribute("data-theme") === "dark";
+    html.setAttribute("data-theme", isDark ? "light" : "dark");
+    $("lbl-theme").textContent = isDark ? "Dark Editorial" : "Light Editorial";
+    $("icon-theme").innerHTML = isDark
+      ? `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>`
+      : `<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>`;
+    render();
+  });
+
+  // City Pills
+  document.querySelectorAll("#city-pills .city-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#city-pills .city-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      state.city = btn.dataset.city;
+      render();
+    });
+  });
+
+  // Parking Segmented Control
+  document.querySelectorAll("[data-parking]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-parking]").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      state.parking = btn.dataset.parking;
+      document.querySelectorAll("[data-preset]").forEach(b => b.classList.remove("active", "accent-btn"));
+      render();
+    });
+  });
+
+  // Tabs
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab-btn").forEach(b => { b.classList.remove("active"); b.setAttribute("aria-selected", "false"); });
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      btn.setAttribute("aria-selected", "true");
+      $("tab-" + btn.dataset.tab).classList.add("active");
+    });
+  });
+
+  // Presets (MHR-140 Default!)
+  const presets = {
+    mhr140: {
+      superGia: 55036.8, baseGia: 16934.4, parking: "B2_Stackers", slab: "PT_Flat",
+      l04: "Vierendeel_EAF", subMix: "GGBS_70", supMix: "LC3", steel: "Scrap_Green_EAF",
+      lowFacade: true, lowRef: true, ecbcTier: "superecbc", ervEff: 75,
+      roofPvPct: 100, bipvPct: 100, ppaPct: 0, gridMode: "dynamic", dcs: false,
+      lowFlowPct: 45, coc: 8, dryTrimPct: 20
+    },
+    mhr140_nz: {
+      superGia: 55036.8, baseGia: 16934.4, parking: "B2_Stackers", slab: "PT_Flat",
+      l04: "Vierendeel_EAF", subMix: "GGBS_70", supMix: "GGBS_50", steel: "Scrap_Green_EAF",
+      lowFacade: true, lowRef: true, ecbcTier: "superecbc", ervEff: 80,
+      roofPvPct: 100, bipvPct: 100, ppaPct: 100, gridMode: "dynamic", dcs: true,
+      lowFlowPct: 50, coc: 10, dryTrimPct: 50
+    },
+    mhr140_bau: {
+      superGia: 55036.8, baseGia: 16934.4, parking: "B3_Excavation", slab: "RC_Flat",
+      l04: "PT_Girder_OPC", subMix: "OPC_100", supMix: "OPC_100", steel: "BOF_Virgin",
+      lowFacade: false, lowRef: false, ecbcTier: "base", ervEff: 0,
+      roofPvPct: 0, bipvPct: 0, ppaPct: 0, gridMode: "static", dcs: false,
+      lowFlowPct: 0, coc: 3, dryTrimPct: 0
+    },
+    blr_far: {
+      city: "Bengaluru", superGia: 33962.0, baseGia: 16934.4, parking: "B2_Stackers", slab: "PT_Flat",
+      l04: "Vierendeel_EAF", subMix: "GGBS_70", supMix: "LC3", steel: "Scrap_Green_EAF",
+      lowFacade: true, lowRef: true, ecbcTier: "superecbc", ervEff: 75,
+      roofPvPct: 100, bipvPct: 100, ppaPct: 80, gridMode: "dynamic", dcs: false,
+      lowFlowPct: 45, coc: 8, dryTrimPct: 30
+    }
+  };
+
+  function syncControlsToState() {
+    $("in-super-gia").value = state.superGia;
+    $("in-base-gia").value = state.baseGia;
+    $("in-slab").value = state.slab;
+    $("in-l04").value = state.l04;
+    $("in-sub-mix").value = state.subMix;
+    $("in-sup-mix").value = state.supMix;
+    $("in-steel").value = state.steel;
+    $("in-low-facade").checked = state.lowFacade;
+    $("in-low-ref").checked = state.lowRef;
+    $("in-ecbc-tier").value = state.ecbcTier;
+    $("in-erv").value = state.ervEff;
+    $("in-roof-pv").value = state.roofPvPct;
+    $("in-bipv").value = state.bipvPct;
+    $("in-ppa").value = state.ppaPct;
+    $("in-grid-mode").value = state.gridMode;
+    $("in-dcs").checked = state.dcs;
+    $("in-lowflow").value = state.lowFlowPct;
+    $("in-coc").value = state.coc;
+    $("in-dry").value = state.dryTrimPct;
+
+    document.querySelectorAll("[data-parking]").forEach(b => {
+      b.classList.toggle("active", b.dataset.parking === state.parking);
+    });
+    document.querySelectorAll("#city-pills .city-btn").forEach(b => {
+      b.classList.toggle("active", b.dataset.city === state.city);
+    });
+  }
+
+  document.querySelectorAll("[data-preset]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-preset]").forEach(b => b.classList.remove("active", "accent-btn"));
+      btn.classList.add("active", "accent-btn");
+      Object.assign(state, presets[btn.dataset.preset]);
+      syncControlsToState();
+      render();
+    });
+  });
+
+  const bind = (id, key, isNum = true, isChk = false) => {
+    $(id).addEventListener("input", e => {
+      state[key] = isChk ? e.target.checked : (isNum ? Number(e.target.value) : e.target.value);
+      document.querySelectorAll("[data-preset]").forEach(b => b.classList.remove("active", "accent-btn"));
+      render();
+    });
+  };
+
+  bind("in-super-gia", "superGia");
+  bind("in-base-gia", "baseGia");
+  bind("in-slab", "slab", false);
+  bind("in-l04", "l04", false);
+  bind("in-sub-mix", "subMix", false);
+  bind("in-sup-mix", "supMix", false);
+  bind("in-steel", "steel", false);
+  bind("in-low-facade", "lowFacade", false, true);
+  bind("in-low-ref", "lowRef", false, true);
+  bind("in-ecbc-tier", "ecbcTier", false);
+  bind("in-erv", "ervEff");
+  bind("in-roof-pv", "roofPvPct");
+  bind("in-bipv", "bipvPct");
+  bind("in-ppa", "ppaPct");
+  bind("in-grid-mode", "gridMode", false);
+  bind("in-dcs", "dcs", false, true);
+  bind("in-lowflow", "lowFlowPct");
+  bind("in-coc", "coc");
+  bind("in-dry", "dryTrimPct");
+
+  $("btn-water-anim").addEventListener("click", () => {
+    const wrap = $("water-wrap");
+    wrap.classList.toggle("water-paused");
+    $("btn-water-anim").textContent = wrap.classList.contains("water-paused") ? "Resume Flow" : "Pause Flow";
+  });
+
+  syncControlsToState();
+  render();
+})();
+</script>
+</body>
+</html>

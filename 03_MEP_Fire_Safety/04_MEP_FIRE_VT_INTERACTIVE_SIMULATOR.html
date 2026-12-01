@@ -1,0 +1,2404 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MHR-140 // Track 03 MEP, Fire Life-Safety &amp; Vertical Transportation Simulator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Fira+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #09090b;
+    --surface: #111114;
+    --surface-2: #18181b;
+    --border: #27272a;
+    --border-strong: #3f3f46;
+    --text: #fafafa;
+    --muted: #a1a1aa;
+    --soft: #71717a;
+    --accent: #e05a36;
+    --accent-dim: rgba(224, 90, 54, 0.14);
+    --steel: #3b82f6;
+    --steel-dim: rgba(59, 130, 246, 0.14);
+    --slate-blue: #60a5fa;
+    --ok: #10b981;
+    --ok-dim: rgba(16, 185, 129, 0.14);
+    --warn: #d97706;
+    --warn-dim: rgba(217, 119, 6, 0.14);
+    --fail: #ef4444;
+    --fail-dim: rgba(239, 68, 68, 0.14);
+    --font-sans: 'Fira Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'Fira Code', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  [data-theme="light"] {
+    --bg: #f5f5f4;
+    --surface: #ffffff;
+    --surface-2: #fafaf9;
+    --border: #e4e4e7;
+    --border-strong: #d4d4d8;
+    --text: #18181b;
+    --muted: #52525b;
+    --soft: #71717a;
+    --accent: #bf4520;
+    --accent-dim: rgba(191, 69, 32, 0.10);
+    --steel: #2563eb;
+    --steel-dim: rgba(37, 99, 235, 0.10);
+    --slate-blue: #0284c7;
+    --ok: #047857;
+    --ok-dim: rgba(4, 120, 87, 0.10);
+    --warn: #b45309;
+    --warn-dim: rgba(180, 83, 9, 0.10);
+    --fail: #dc2626;
+    --fail-dim: rgba(220, 38, 38, 0.10);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 13.5px;
+    line-height: 1.45;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button, select, input {
+    font-family: inherit;
+  }
+
+  button:focus-visible, select:focus-visible, input:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+  }
+
+  /* Header */
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .brand {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+  }
+
+  .proto-chip {
+    background: var(--accent-dim);
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 1px 6px;
+    border-radius: 2px;
+    font-size: 10px;
+  }
+
+  h1 {
+    font-family: var(--font-mono);
+    font-size: 15.5px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .tabs {
+    display: flex;
+    gap: 2px;
+    background: var(--bg);
+    padding: 3px;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    flex-wrap: wrap;
+  }
+
+  .tab-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid transparent;
+    padding: 6px 11px;
+    border-radius: 2px;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 150ms ease, color 150ms ease, border-color 150ms ease;
+  }
+
+  .tab-btn svg { width: 14px; height: 14px; stroke-width: 1.8; flex-shrink: 0; }
+  .tab-btn:hover { color: var(--text); background: var(--surface-2); }
+  .tab-btn.active {
+    background: var(--accent);
+    color: #ffffff;
+    border-color: var(--accent);
+    font-weight: 600;
+  }
+
+  .theme-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 6px 10px;
+    border-radius: 3px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 150ms ease, background 150ms ease;
+  }
+  .theme-btn svg { width: 14px; height: 14px; stroke-width: 1.8; }
+  .theme-btn:hover { border-color: var(--accent); }
+
+  /* Datum Spec Strip */
+  .spec-strip {
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--border);
+    padding: 7px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .spec-strip span strong { color: var(--text); font-weight: 600; }
+  .spec-strip .sep { color: var(--border-strong); }
+
+  /* Main Layout */
+  main {
+    flex: 1;
+    padding: 16px 20px 24px;
+    max-width: 1560px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .module { display: none; }
+  .module.active {
+    display: grid;
+    grid-template-columns: 350px 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+
+  @media (max-width: 1080px) {
+    .module.active { grid-template-columns: 1fr; }
+  }
+
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 14px;
+  }
+
+  .panel-head {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .panel-head-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .panel-head-title svg { width: 14px; height: 14px; color: var(--accent); }
+
+  .control-group { margin-bottom: 12px; }
+  .control-group:last-child { margin-bottom: 0; }
+
+  .control-group label {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: var(--text);
+  }
+
+  .control-group label .val {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  select {
+    width: 100%;
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 7px 9px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: border-color 150ms ease;
+  }
+  select:hover { border-color: var(--border-strong); }
+
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--accent);
+    cursor: pointer;
+    height: 4px;
+  }
+
+  .btn-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+  .btn-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+
+  .ctrl-btn {
+    background: var(--surface-2);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 7px 8px;
+    border-radius: 2px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    cursor: pointer;
+    text-align: center;
+    transition: border-color 150ms ease, background 150ms ease, color 150ms ease;
+  }
+  .ctrl-btn:hover { color: var(--text); border-color: var(--border-strong); }
+  .ctrl-btn.active {
+    background: var(--accent-dim);
+    color: var(--accent);
+    border-color: var(--accent);
+    font-weight: 600;
+  }
+  .ctrl-btn.ok.active {
+    background: var(--ok-dim);
+    color: var(--ok);
+    border-color: var(--ok);
+  }
+  .ctrl-btn.danger.active {
+    background: var(--fail-dim);
+    color: var(--fail);
+    border-color: var(--fail);
+  }
+
+  /* Badges */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: 2px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    border: 1px solid transparent;
+  }
+  .badge.pass { background: var(--ok-dim); color: var(--ok); border-color: var(--ok); }
+  .badge.fail { background: var(--fail-dim); color: var(--fail); border-color: var(--fail); }
+  .badge.warn { background: var(--warn-dim); color: var(--warn); border-color: var(--warn); }
+
+  /* KPI Strip */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  @media (max-width: 820px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+
+  .kpi {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 10px 12px;
+  }
+  .kpi-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+  }
+  .kpi-val {
+    font-family: var(--font-mono);
+    font-size: 18px;
+    font-weight: 700;
+    margin-top: 3px;
+    color: var(--text);
+  }
+  .kpi-sub {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--soft);
+    margin-top: 2px;
+  }
+
+  /* Canvas Frame */
+  .canvas-frame {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .legend-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding: 8px 14px;
+    border-top: 1px solid var(--border);
+    background: var(--surface-2);
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--muted);
+  }
+  .leg-item { display: inline-flex; align-items: center; gap: 6px; }
+  .swatch { width: 10px; height: 10px; border-radius: 1px; display: inline-block; }
+
+  /* Callout / Note Boxes */
+  .callout {
+    margin-top: 10px;
+    padding: 9px 11px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 2px;
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+  .callout strong { color: var(--text); }
+  .callout.violation {
+    border-left-color: var(--fail);
+    background: var(--fail-dim);
+    color: var(--text);
+  }
+  .callout.ok {
+    border-left-color: var(--ok);
+  }
+
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 12px 0;
+  }
+
+  .mini-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    margin-top: 8px;
+  }
+  .mini-table th, .mini-table td {
+    text-align: left;
+    padding: 5px 6px;
+    border-bottom: 1px solid var(--border);
+  }
+  .mini-table th { color: var(--muted); font-weight: 600; font-size: 10px; text-transform: uppercase; }
+  .mini-table td.num { text-align: right; color: var(--text); }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="eyebrow">
+      <span class="proto-chip">MHR-140 LOCKED</span>
+      <span>Track 03 // MEP Services, Fire Life-Safety &amp; Vertical Transportation</span>
+    </div>
+    <h1>High-Rise MEP, Basement Smoke &amp; VT Engineering Simulator</h1>
+  </div>
+  <div class="header-right">
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="hvac" onclick="switchTab('hvac')" role="tab" aria-selected="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2v20M4.93 4.93l14.14 14.14M2 12h20M4.93 19.07 19.07 4.93"/></svg>
+        1. HVAC &amp; L17 PHE
+      </button>
+      <button class="tab-btn" data-tab="vt" onclick="switchTab('vt')" role="tab" aria-selected="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="4" y="2" width="16" height="20" rx="1"/><path d="M9 9l3-3 3 3M9 15l3 3 3-3"/></svg>
+        2. VT Traffic (CIBSE D)
+      </button>
+      <button class="tab-btn" data-tab="bsmt" onclick="switchTab('bsmt')" role="tab" aria-selected="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 7h18M3 12h18M3 17h18M8 3v18M16 3v18"/></svg>
+        3. B1/B2 3-Comp Smoke
+      </button>
+      <button class="tab-btn" data-tab="fire" onclick="switchTab('fire')" role="tab" aria-selected="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        4. Stair Press. &amp; Riser
+      </button>
+    </div>
+    <button class="theme-btn" id="themeToggle" onclick="toggleTheme()" aria-label="Toggle color theme">
+      <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      <span id="themeLabel">LIGHT</span>
+    </button>
+  </div>
+</header>
+
+<div class="spec-strip">
+  <span><strong>Superstructure GFA:</strong> 55,036.8 m&sup2; (FAR 5.27)</span>
+  <span class="sep">|</span>
+  <span><strong>Roof / Crown:</strong> +137.6 m / +140.0 m</span>
+  <span class="sep">|</span>
+  <span><strong>Sky-Lobby / PHE / Refuge:</strong> L17 (+72.0&ndash;77.6 m)</span>
+  <span class="sep">|</span>
+  <span><strong>B1/B2 Basement:</strong> 8,467.2 m&sup2;/lvl (3 &times; 2,822.4 m&sup2; comps)</span>
+  <span class="sep">|</span>
+  <span><strong>Excavation:</strong> B1 3.80 m + B2 4.00 m + Raft 1.40 m = &minus;9.20 m</span>
+</div>
+
+<main>
+  <!-- ==================== TAB 1: 4-CITY HVAC CHILLER & L17 TITANIUM PHE ==================== -->
+  <section id="tab-hvac" class="module active">
+    <aside class="panel">
+      <div class="panel-head">
+        <span class="panel-head-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg>
+          HVAC &amp; Pressure-Break Controls
+        </span>
+        <span class="badge pass" id="hvacCodeBadge">ECBC + PN16 PASS</span>
+      </div>
+
+      <div class="control-group">
+        <label>Candidate City (ECBC 2017 Climate &amp; CFO)</label>
+        <select id="hvacCity" onchange="updateHvac()">
+          <option value="mumbai">Mumbai &mdash; Warm-Humid (35.6&deg;C DB / 27.7&deg;C WB)</option>
+          <option value="ahmedabad">Ahmedabad &mdash; Hot-Dry (43.2&deg;C DB / 25.8&deg;C WB)</option>
+          <option value="hyderabad">Hyderabad &mdash; Composite (41.8&deg;C DB / 25.2&deg;C WB)</option>
+          <option value="bengaluru">Bengaluru &mdash; Temperate (34.4&deg;C DB / 22.2&deg;C WB)</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label>Cooling Plant Architecture</label>
+        <div class="btn-grid-2">
+          <button class="ctrl-btn active" data-plant="chiller" onclick="setHvacPlant('chiller')">WC Centrifugal</button>
+          <button class="ctrl-btn danger" data-plant="vrf" onclick="setHvacPlant('vrf')">Air-Cooled VRF</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label>L17 (+72.0&ndash;77.6 m) Titanium PHE Break</label>
+        <div class="btn-grid-2">
+          <button class="ctrl-btn ok active" data-phe="on" onclick="setHvacPhe(true)">PHE Active (2-Zone)</button>
+          <button class="ctrl-btn danger" data-phe="off" onclick="setHvacPhe(false)">Bypassed (1-Zone)</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label>75% Enthalpy ERV DOAS Wheel <span class="val" id="hvacErvVal">75% Active</span></label>
+        <input type="range" id="hvacErv" min="0" max="80" step="5" value="75" oninput="updateHvac()">
+      </div>
+
+      <div class="control-group">
+        <label>Chilled Water &Delta;T (Primary/Sec) <span class="val" id="hvacDtVal">6.0 &deg;C</span></label>
+        <input type="range" id="hvacDt" min="5.0" max="8.0" step="0.5" value="6.0" oninput="updateHvac()">
+      </div>
+
+      <div class="divider"></div>
+
+      <table class="mini-table">
+        <thead>
+          <tr><th>Hydraulic Loop</th><th class="num">Working P</th><th class="num">Rating</th></tr>
+        </thead>
+        <tbody id="hvacPressTable"></tbody>
+      </table>
+
+      <div class="callout" id="hvacCallout">
+        <strong>L17 Pressure Break (+72.0&ndash;77.6 m):</strong> Titanium PHE decouples Zone 1 (B1&rarr;L16) and Zone 2 (L18&rarr;L32) inside <strong>PN16</strong> while open-loop Condenser Water (B1&rarr;Crown +140.0 m) runs in <strong>PN25</strong> seamless steel.
+      </div>
+    </aside>
+
+    <div>
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-label">Net Peak Cooling Load</div>
+          <div class="kpi-val" id="hKpiTr">2,581 TR</div>
+          <div class="kpi-sub" id="hKpiTrSub">Gross 2,956 TR &minus; 375 TR ERV</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Plant COP / IPLV</div>
+          <div class="kpi-val" id="hKpiCop" style="color:var(--ok)">6.45 / 7.40</div>
+          <div class="kpi-sub" id="hKpiCopSub">R-1234ze | ECBC &ge;6.3 / 7.0</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Max CHW Working Pressure</div>
+          <div class="kpi-val" id="hKpiChwP">11.2 bar</div>
+          <div class="kpi-sub" id="hKpiChwPSub">PN16 Limit: 16.0 bar (L17 Break)</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">CW Riser Pressure (B1&rarr;Crown)</div>
+          <div class="kpi-val" id="hKpiCwP" style="color:var(--accent)">18.5 bar</div>
+          <div class="kpi-sub" id="hKpiCwPSub">PN25 Pipe Required (&le;25 bar)</div>
+        </div>
+      </div>
+
+      <div class="canvas-frame">
+        <canvas id="hvacCanvas" width="1100" height="600"></canvas>
+        <div class="legend-bar">
+          <span class="leg-item"><i class="swatch" style="background:#3b82f6"></i>Zone 1 CHW (B1&rarr;L17 PHE, PN16)</span>
+          <span class="leg-item"><i class="swatch" style="background:#60a5fa"></i>Zone 2 CHW (L17&rarr;L32, PN16)</span>
+          <span class="leg-item"><i class="swatch" style="background:#e05a36"></i>Condenser Water Riser (B1&rarr;Crown +140m, PN25)</span>
+          <span class="leg-item"><i class="swatch" style="background:#10b981"></i>L04 &amp; L17 Refuge / Sky-Lobby Decks</span>
+          <span class="leg-item"><i class="swatch" style="background:#ef4444"></i>PN16 Exceedance / ECBC Violation</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 2: ELEVATOR TRAFFIC & HANDLING CAPACITY (CIBSE D) ==================== -->
+  <section id="tab-vt" class="module">
+    <aside class="panel">
+      <div class="panel-head">
+        <span class="panel-head-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="4" y="2" width="16" height="20" rx="1"/><path d="M9 9l3-3 3 3M9 15l3 3 3-3"/></svg>
+          CIBSE Guide D Traffic Solver
+        </span>
+        <span class="badge pass" id="vtBadge">GRADE A PASS</span>
+      </div>
+
+      <div class="control-group">
+        <label>MHR-140 Locked Zone Presets</label>
+        <div class="btn-grid-2">
+          <button class="ctrl-btn" data-vtz="low" onclick="applyVtPreset('low')">Low-Rise L05&ndash;L16</button>
+          <button class="ctrl-btn active" data-vtz="high" onclick="applyVtPreset('high')">High-Rise L18&ndash;L32</button>
+          <button class="ctrl-btn" data-vtz="shuttle" onclick="applyVtPreset('shuttle')">Express Shuttle G&rarr;L17</button>
+          <button class="ctrl-btn" data-vtz="stacked" onclick="applyVtPreset('stacked')">Stacked Local L17&rarr;L32</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label>Dispatch Algorithm (Barney S-Factor)</label>
+        <div class="btn-grid-2">
+          <button class="ctrl-btn" data-disp="conv" onclick="setVtDispatch('conv')">Conventional (1.00&times;S)</button>
+          <button class="ctrl-btn ok active" data-disp="dcs" onclick="setVtDispatch('dcs')">Destination DCS (0.65&times;S)</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label>Cars in Bank (L) <span class="val" id="vtCarsVal">6 cars</span></label>
+        <input type="range" id="vtCars" min="3" max="8" step="1" value="6" oninput="updateVt()">
+      </div>
+
+      <div class="control-group">
+        <label>Floors Served (N) <span class="val" id="vtNVal">15 flrs</span></label>
+        <input type="range" id="vtN" min="1" max="20" step="1" value="15" oninput="updateVt()">
+      </div>
+
+      <div class="control-group">
+        <label>Express Blind Jump <span class="val" id="vtJumpVal">77.6 m</span></label>
+        <input type="range" id="vtJump" min="4" max="90" step="0.4" value="77.6" oninput="updateVt()">
+      </div>
+
+      <div class="control-group">
+        <label>Car Capacity &amp; Rated Speed</label>
+        <div class="btn-grid-2">
+          <select id="vtCap" onchange="updateVt()">
+            <option value="18">1,350 kg (18p)</option>
+            <option value="21" selected>1,600 kg (21p)</option>
+            <option value="26">2,000 kg (26p)</option>
+            <option value="42">Double-Deck (42p)</option>
+          </select>
+          <select id="vtSpeed" onchange="updateVt()">
+            <option value="2.5">2.5 m/s</option>
+            <option value="3.5">3.5 m/s</option>
+            <option value="5.0" selected>5.0 m/s</option>
+            <option value="6.0">6.0 m/s</option>
+            <option value="7.0">7.0 m/s</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label>Net Office Occupancy Density <span class="val" id="vtOccVal">10.0 m&sup2;/p</span></label>
+        <input type="range" id="vtOcc" min="8" max="14" step="0.5" value="10" oninput="updateVt()">
+      </div>
+
+      <div class="control-group">
+        <button class="ctrl-btn danger" style="width:100%" id="vtFireBtn" onclick="toggleVtFire()">ACTIVATE NBC PHASE I FIREMAN RECALL</button>
+      </div>
+
+      <div class="callout" id="vtCallout">
+        <strong>Core Reclamation:</strong> Express shuttles terminate at <strong>L17 (+72.0 m)</strong>, reclaiming <strong>+42.1 m&sup2;</strong> above L17 so High-Rise core stays at 16.1% of 1,411.2 m&sup2; plate.
+      </div>
+    </aside>
+
+    <div>
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-label">5-Min Handling Cap (HC5%)</div>
+          <div class="kpi-val" id="vtKpiHc" style="color:var(--ok)">13.40%</div>
+          <div class="kpi-sub" id="vtKpiHcSub">Target &ge; 12.0% | Pop: 1,410</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Waiting Interval (INT)</div>
+          <div class="kpi-val" id="vtKpiInt">26.7 s</div>
+          <div class="kpi-sub" id="vtKpiIntSub">RTT = 160.0 s | Target &le; 28 s</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Probable Stops (S) &amp; H</div>
+          <div class="kpi-val" id="vtKpiStops">6.69 stops</div>
+          <div class="kpi-sub" id="vtKpiStopsSub">Max Reversal H = 130.9 m</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Core Bank + 2 Fire Lifts</div>
+          <div class="kpi-val" id="vtKpiCore">55.2 m&sup2;</div>
+          <div class="kpi-sub" id="vtKpiCoreSub">3.9% of 1,411.2 m&sup2; HR plate</div>
+        </div>
+      </div>
+
+      <div class="canvas-frame">
+        <canvas id="vtCanvas" width="1100" height="600"></canvas>
+        <div class="legend-bar">
+          <span class="leg-item"><i class="swatch" style="background:#3b82f6"></i>Ascending Loaded Car</span>
+          <span class="leg-item"><i class="swatch" style="background:#60a5fa"></i>Descending Empty Car</span>
+          <span class="leg-item"><i class="swatch" style="background:#10b981"></i>Lobby Boarding / L17 Sky-Lobby</span>
+          <span class="leg-item"><i class="swatch" style="background:#ef4444"></i>2 &times; NBC Fireman/Service Lifts (2,000 kg @ 3.0 m/s, &lt;48 s top)</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 3: B1/B2 3-COMPARTMENT JET-FAN & SMOKE VISUALIZER ==================== -->
+  <section id="tab-bsmt" class="module">
+    <aside class="panel">
+      <div class="panel-head">
+        <span class="panel-head-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/></svg>
+          B1/B2 3-Compartment CFD
+        </span>
+        <span class="badge pass" id="bsmtBadge">6 ACH DCV</span>
+      </div>
+
+      <div class="control-group">
+        <label>Ventilation Mode (NBC Part 4 / BS 7346-7)</label>
+        <div class="btn-grid-2">
+          <button class="ctrl-btn" data-bmode="idle" onclick="setBsmtMode('idle')">Idle Purge (2 ACH)</button>
+          <button class="ctrl-btn active" data-bmode="dcv" onclick="setBsmtMode('dcv')">CO/NO2 DCV (6 ACH)</button>
+          <button class="ctrl-btn danger" data-bmode="fire" onclick="setBsmtMode('fire')">Fire Smoke (12 ACH)</button>
+          <button class="ctrl-btn danger" data-bmode="ev" onclick="setBsmtMode('ev')">EV Deluge (12 ACH)</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label>Basement Level (100.8 m &times; 84.0 m = 8,467.2 m&sup2;)</label>
+        <div class="btn-grid-2">
+          <button class="ctrl-btn active" data-blevel="B1" onclick="setBsmtLevel('B1')">B1 (&minus;3.80 m F2F)</button>
+          <button class="ctrl-btn" data-blevel="B2" onclick="setBsmtLevel('B2')">B2 (&minus;4.00 m F2F)</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label>NBC Cl. 3.4.6.3 Transformer / DG Placement Lock</label>
+        <div class="btn-grid-2">
+          <button class="ctrl-btn ok active" data-xfmr="B1" onclick="setXfmrLoc('B1')">Locked in B1 (Compliant)</button>
+          <button class="ctrl-btn danger" data-xfmr="B2" onclick="setXfmrLoc('B2')">Test Move to B2</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label>Jet-Fan Thrust Rating <span class="val" id="jfThrustVal">50 N (F300 120m)</span></label>
+        <input type="range" id="jfThrust" min="30" max="80" step="10" value="50" oninput="updateBsmt()">
+      </div>
+
+      <div class="control-group">
+        <label>Monsoon Intensity (Ramp Trench &amp; OWS)</label>
+        <select id="bsmtRain" onchange="updateBsmt()">
+          <option value="120">Mumbai &mdash; 120 mm/hr (532 LPM Peak)</option>
+          <option value="90">Hyderabad &mdash; 90 mm/hr (399 LPM)</option>
+          <option value="85">Ahmedabad &mdash; 85 mm/hr (377 LPM)</option>
+          <option value="75">Bengaluru &mdash; 75 mm/hr (333 LPM)</option>
+        </select>
+      </div>
+
+      <div class="callout" id="bsmtCallout">
+        <strong>NBC Cl. 4.5.2 Pass:</strong> 8,467.2 m&sup2; floor is divided into <strong>3 &times; 2,822.4 m&sup2;</strong> sprinklered compartments (&le; 3,000 m&sup2; limit) via two 2-hr FRR walls + shutters. Click inside Compartment A, B, or C to relocate the fire/CO hotspot.
+      </div>
+    </aside>
+
+    <div>
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-label">Level Smoke/Air Extract</div>
+          <div class="kpi-val" id="bKpiFlow">52.2 m&sup3;/s</div>
+          <div class="kpi-sub" id="bKpiFlowSub">17.4 m&sup3;/s per comp | 80% MU 41.8</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Compartment Size (NBC 4.5.2)</div>
+          <div class="kpi-val" style="color:var(--ok)">2,822.4 m&sup2;</div>
+          <div class="kpi-sub">3 &times; 2,822.4 m&sup2; (&le; 3,000 m&sup2; PASS)</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Active Hotspot / Sweep</div>
+          <div class="kpi-val" id="bKpiHot" style="color:var(--warn)">Comp B &middot; 38 ppm</div>
+          <div class="kpi-sub" id="bKpiHotSub">NO2 3.8 ppm | Sweep 1.25 m/s</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">NBC Cl. 3.4.6.3 Plant Lock</div>
+          <div class="kpi-val" id="bKpiLock" style="color:var(--ok)">B1 COMPLIANT</div>
+          <div class="kpi-sub" id="bKpiLockSub">3&times;2500 kVA + 2&times;DG | 2-hr + Bund</div>
+        </div>
+      </div>
+
+      <div class="canvas-frame">
+        <canvas id="bsmtCanvas" width="1100" height="600" style="cursor:crosshair"></canvas>
+        <div class="legend-bar">
+          <span class="leg-item"><i class="swatch" style="background:#e05a36"></i>2-hr Compartment Wall + Shutter (3 &times; 2,822.4 m&sup2;)</span>
+          <span class="leg-item"><i class="swatch" style="background:#10b981"></i>Make-Up Air (80%) &amp; 50 Pa Stair Lobbies</span>
+          <span class="leg-item"><i class="swatch" style="background:#3b82f6"></i>F300 Jet-Fan Thrust Cones</span>
+          <span class="leg-item"><i class="swatch" style="background:#d97706"></i>100% Extract Shafts (104.4 m&sup3;/s Fire)</span>
+          <span class="leg-item"><i class="swatch" style="background:#ef4444"></i>Active Fire / CO Plume / Ramp Curtain</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 4: STAIRCASE PRESSURIZATION & WET RISER HYDRAULICS ==================== -->
+  <section id="tab-fire" class="module">
+    <aside class="panel">
+      <div class="panel-head">
+        <span class="panel-head-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Pressurization &amp; Wet Riser Solver
+        </span>
+        <span class="badge pass" id="fireBadge">NBC PART 4 PASS</span>
+      </div>
+
+      <div class="control-group">
+        <label>Stairwell Door Scenario</label>
+        <div class="btn-grid-2">
+          <button class="ctrl-btn ok active" data-door="closed" onclick="setFireDoor('closed')">All Closed (50 Pa)</button>
+          <button class="ctrl-btn" data-door="open" onclick="setFireDoor('open')">Fire Door Open (25 Pa)</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label>Target Stairwell &Delta;P <span class="val" id="fDpVal">50 Pa</span></label>
+        <input type="range" id="fDp" min="20" max="75" step="1" value="50" oninput="updateFire()">
+      </div>
+
+      <div class="control-group">
+        <label>Door Closer Resistance (F<sub>c</sub>) <span class="val" id="fFcVal">40 N</span></label>
+        <input type="range" id="fFc" min="25" max="60" step="5" value="40" oninput="updateFire()">
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="control-group">
+        <label>Active Fire Floor (Wet Riser Demand) <span class="val" id="fFlrVal">L32 (+133.6 m)</span></label>
+        <input type="range" id="fFlr" min="0" max="32" step="1" value="32" oninput="updateFire()">
+      </div>
+
+      <div class="control-group">
+        <label>Landing Valve PRV Regulation</label>
+        <div class="btn-grid-2">
+          <button class="ctrl-btn ok active" data-prv="on" onclick="setFirePrv(true)">4.5 bar PRV Active</button>
+          <button class="ctrl-btn danger" data-prv="off" onclick="setFirePrv(false)">No PRV (Unregulated)</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label>Wet Riser Main Pipe &amp; Pump Duty</label>
+        <div class="btn-grid-2">
+          <select id="fPipe" onchange="updateFire()">
+            <option value="154" selected>DN 150 (154 mm ID)</option>
+            <option value="102">DN 100 (102 mm ID)</option>
+          </select>
+          <select id="fFlow" onchange="updateFire()">
+            <option value="2850" selected>2,850 LPM (1 Riser)</option>
+            <option value="5700">5,700 LPM (2 Risers)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="callout" id="fireCallout">
+        <strong>NBC Table 7 + Cl. 4.4.2.5:</strong> B2 houses <strong>200 m&sup3; Static Tank</strong> + 2&times;2,850 LPM Electric + 2,850 LPM Diesel + 2&times;180 LPM Jockey pumps. Roof terrace holds 20 m&sup3; tank. Door force strictly <strong>&le; 110 N</strong> via 55 Pa barometric relief damper.
+      </div>
+    </aside>
+
+    <div>
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-label">Door Opening Force (F<sub>open</sub>)</div>
+          <div class="kpi-val" id="fKpiForce" style="color:var(--ok)">98.3 N</div>
+          <div class="kpi-sub" id="fKpiForceSub">NBC Limit &le; 110 N (55 Pa relief)</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Pressurization VFD Fan</div>
+          <div class="kpi-val" id="fKpiFan">4.73 m&sup3;/s</div>
+          <div class="kpi-sub" id="fKpiFanSub">Closed: 50 Pa | Open: 1.0 m/s seal</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Pump Head Req. @ B2 (&minus;7.8 m)</div>
+          <div class="kpi-val" id="fKpiHead">18.1 bar</div>
+          <div class="kpi-sub" id="fKpiHeadSub">Static 14.3 + Fric 0.37 + 3.5 Res</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Active Floor Landing Pressure</div>
+          <div class="kpi-val" id="fKpiLv" style="color:var(--ok)">3.9 bar</div>
+          <div class="kpi-sub" id="fKpiLvSub">Safe Window: 3.5 &ndash; 7.0 bar</div>
+        </div>
+      </div>
+
+      <div class="canvas-frame">
+        <canvas id="fireCanvas" width="1100" height="600"></canvas>
+        <div class="legend-bar">
+          <span class="leg-item"><i class="swatch" style="background:#10b981"></i>Pressurized Stairwell (50 Pa Closed / 25 Pa Open)</span>
+          <span class="leg-item"><i class="swatch" style="background:#3b82f6"></i>Fire Lobby Buffer (25 Pa)</span>
+          <span class="leg-item"><i class="swatch" style="background:#e05a36"></i>Unregulated Static + Pump Curve (B2&rarr;L32)</span>
+          <span class="leg-item"><i class="swatch" style="background:#ef4444"></i>7.0 bar Hose Hazard / 110 N Door Force Limit</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+// =========================================================================
+// THEME, PALETTE & HI-DPI CANVAS HELPER
+// =========================================================================
+let activeTab = 'hvac';
+
+function toggleTheme() {
+  const html = document.documentElement;
+  const isLight = html.getAttribute('data-theme') === 'light';
+  html.setAttribute('data-theme', isLight ? 'dark' : 'light');
+  document.getElementById('themeLabel').textContent = isLight ? 'LIGHT' : 'DARK';
+  document.getElementById('themeIcon').innerHTML = isLight
+    ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>'
+    : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+}
+
+function switchTab(tab) {
+  activeTab = tab;
+  document.querySelectorAll('.tab-btn').forEach(b => {
+    const on = b.dataset.tab === tab;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  document.querySelectorAll('.module').forEach(m => m.classList.toggle('active', m.id === 'tab-' + tab));
+}
+
+function getPalette() {
+  const light = document.documentElement.getAttribute('data-theme') === 'light';
+  return {
+    bg: light ? '#ffffff' : '#111114',
+    bg2: light ? '#fafaf9' : '#18181b',
+    canvasBg: light ? '#f5f5f4' : '#09090b',
+    grid: light ? 'rgba(24,24,27,0.07)' : 'rgba(250,250,250,0.06)',
+    border: light ? '#d4d4d8' : '#27272a',
+    wall: light ? '#52525b' : '#52525b',
+    text: light ? '#18181b' : '#fafafa',
+    muted: light ? '#52525b' : '#a1a1aa',
+    soft: light ? '#71717a' : '#71717a',
+    accent: light ? '#bf4520' : '#e05a36',
+    steel: light ? '#2563eb' : '#3b82f6',
+    steel2: light ? '#0284c7' : '#60a5fa',
+    ok: light ? '#047857' : '#10b981',
+    warn: light ? '#b45309' : '#d97706',
+    fail: light ? '#dc2626' : '#ef4444'
+  };
+}
+
+function setupCanvas(id) {
+  const canvas = document.getElementById(id);
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const logW = 1100, logH = 600;
+  if (canvas.width !== logW * dpr || canvas.height !== logH * dpr) {
+    canvas.width = logW * dpr;
+    canvas.height = logH * dpr;
+  }
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return { ctx, W: logW, H: logH };
+}
+
+function drawFlowLine(ctx, x1, y1, x2, y2, color, t, dir, width) {
+  ctx.strokeStyle = color;
+  ctx.lineWidth = width;
+  ctx.beginPath();
+  ctx.moveTo(x1, y1);
+  ctx.lineTo(x2, y2);
+  ctx.stroke();
+  const dist = Math.hypot(x2 - x1, y2 - y1);
+  const count = Math.max(3, Math.floor(dist / 26));
+  ctx.fillStyle = '#ffffff';
+  for (let i = 0; i < count; i++) {
+    let frac = ((i / count) + (t * 0.28 * dir)) % 1;
+    if (frac < 0) frac += 1;
+    ctx.beginPath();
+    ctx.arc(x1 + (x2 - x1) * frac, y1 + (y2 - y1) * frac, 2.0, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+
+// =========================================================================
+// MODULE 1: 4-CITY HVAC CHILLER & L17 TITANIUM PHE PRESSURE-BREAK
+// =========================================================================
+const HVAC_CITIES = {
+  mumbai:    { name: 'Mumbai',    grossTr: 2956, ervMaxTr: 375, db: 35.6, wb: 27.7, ct: '32.0/37.0°C', cop: 6.35, iplv: 7.25, vrfCop: 2.95, refuge: 'DCPR 2034 (24m + every 7th) + Chute >70m' },
+  ahmedabad: { name: 'Ahmedabad', grossTr: 3160, ervMaxTr: 310, db: 43.2, wb: 25.8, ct: '30.0/35.0°C', cop: 6.45, iplv: 7.35, vrfCop: 2.55, refuge: 'NBC Cl.4.12.3 (>24m, every 15m)' },
+  hyderabad: { name: 'Hyderabad', grossTr: 2863, ervMaxTr: 265, db: 41.8, wb: 25.2, ct: '29.5/34.5°C', cop: 6.50, iplv: 7.45, vrfCop: 2.70, refuge: 'NBC + TSFSL (>24m, every 15m)' },
+  bengaluru: { name: 'Bengaluru', grossTr: 2349, ervMaxTr: 115, db: 34.4, wb: 22.2, ct: '27.0/32.0°C', cop: 6.75, iplv: 7.80, vrfCop: 3.30, refuge: 'NBC + KSFES (Economizer Bypass)' }
+};
+
+let hvacState = { city: 'mumbai', plant: 'chiller', pheOn: true, erv: 75, dt: 6.0, t: 0 };
+
+function setHvacPlant(p) {
+  hvacState.plant = p;
+  document.querySelectorAll('#tab-hvac [data-plant]').forEach(b => b.classList.toggle('active', b.dataset.plant === p));
+  updateHvac();
+}
+
+function setHvacPhe(on) {
+  hvacState.pheOn = on;
+  document.querySelectorAll('#tab-hvac [data-phe]').forEach(b => b.classList.toggle('active', (b.dataset.phe === 'on') === on));
+  updateHvac();
+}
+
+function updateHvac() {
+  hvacState.city = document.getElementById('hvacCity').value;
+  hvacState.erv = parseInt(document.getElementById('hvacErv').value, 10);
+  hvacState.dt = parseFloat(document.getElementById('hvacDt').value);
+
+  document.getElementById('hvacErvVal').textContent = hvacState.erv === 0 ? 'OFF (0%)' : `${hvacState.erv}% Eff.`;
+  document.getElementById('hvacDtVal').textContent = `${hvacState.dt.toFixed(1)} °C`;
+
+  const c = HVAC_CITIES[hvacState.city];
+  const ervSaved = Math.round(c.ervMaxTr * (hvacState.erv / 75));
+  const netTr = c.grossTr - ervSaved;
+  const kwr = netTr * 3.517;
+  const chwFlow = Math.round(kwr / (4.186 * hvacState.dt));
+
+  // Hydrostatic math locked to MHR-140: B1 = -3.8m, L17 PHE = +74.8m, Roof = +137.6m, Crown CT = +140.0m
+  const z1Static = (74.8 - (-3.8)) * 0.0981;       // 7.71 bar
+  const z1Work = +(z1Static + 3.5).toFixed(1);      // 11.2 bar
+  const z2Static = (137.6 - 74.8) * 0.0981;        // 6.16 bar
+  const z2Work = +(z2Static + 2.8).toFixed(1);      // 9.0 bar
+  const unbrokenStatic = (137.6 - (-3.8)) * 0.0981; // 13.87 bar
+  const unbrokenWork = +(unbrokenStatic + 4.0).toFixed(1); // 17.9 bar (>16 bar FAIL)
+  const cwStatic = (140.0 - (-3.8)) * 0.0976;       // 14.03 bar
+  const cwWork = +(cwStatic + 4.5).toFixed(1);      // 18.5 bar (<=25 bar PN25 PASS)
+
+  const maxChw = hvacState.pheOn ? z1Work : unbrokenWork;
+  const isVrf = hvacState.plant === 'vrf';
+
+  document.getElementById('hKpiTr').textContent = `${netTr.toLocaleString()} TR`;
+  document.getElementById('hKpiTrSub').textContent = `Gross ${c.grossTr.toLocaleString()} − ${ervSaved} TR ERV | ${chwFlow} L/s`;
+
+  const copEl = document.getElementById('hKpiCop');
+  if (isVrf) {
+    copEl.textContent = `${c.vrfCop.toFixed(2)} COP`;
+    copEl.style.color = 'var(--fail)';
+    document.getElementById('hKpiCopSub').textContent = `FAILS ECBC 2017 (>530 kWr 33% cap)`;
+  } else {
+    copEl.textContent = `${c.cop.toFixed(2)} / ${c.iplv.toFixed(2)}`;
+    copEl.style.color = 'var(--ok)';
+    document.getElementById('hKpiCopSub').textContent = `R-1234ze | CT ${c.ct} (ECBC PASS)`;
+  }
+
+  const chwEl = document.getElementById('hKpiChwP');
+  if (isVrf) {
+    chwEl.textContent = '141 m LIFT';
+    chwEl.style.color = 'var(--fail)';
+    document.getElementById('hKpiChwPSub').textContent = 'Exceeds 90 m VRF Refrigerant Limit';
+  } else {
+    chwEl.textContent = `${maxChw.toFixed(1)} bar`;
+    chwEl.style.color = maxChw <= 16.0 ? 'var(--ok)' : 'var(--fail)';
+    document.getElementById('hKpiChwPSub').textContent = hvacState.pheOn
+      ? `Zone 1: ${z1Work} | Zone 2: ${z2Work} bar (PN16 PASS)`
+      : `UNBROKEN > 16.0 bar PN16 BURST RISK!`;
+  }
+
+  document.getElementById('hKpiCwP').textContent = isVrf ? 'N/A (Air)' : `${cwWork.toFixed(1)} bar`;
+  document.getElementById('hKpiCwPSub').textContent = isVrf ? '43°C DB derates air-cooled VRF' : `143.8 m B1→Crown (PN25 Seamless)`;
+
+  const badge = document.getElementById('hvacCodeBadge');
+  const callout = document.getElementById('hvacCallout');
+  if (isVrf) {
+    badge.textContent = 'ECBC VRF FAIL';
+    badge.className = 'badge fail';
+    callout.className = 'callout violation';
+    callout.innerHTML = `<strong>ECBC 2017 Violation:</strong> Air-cooled VRF is capped at 33% for plants &gt;530 kWr (MHR-140 is ${Math.round(kwr).toLocaleString()} kWr) and fails 90 m vertical lift limit. Switch back to Water-Cooled Centrifugal.`;
+  } else if (!hvacState.pheOn) {
+    badge.textContent = 'PN16 OVERPRESSURE';
+    badge.className = 'badge fail';
+    callout.className = 'callout violation';
+    callout.innerHTML = `<strong>Hydrostatic Failure:</strong> Bypassing the <strong>L17 (+72.0&ndash;77.6 m) Titanium PHE</strong> exposes B1/Podium FCU coils &amp; valves to <strong>${unbrokenWork} bar</strong>, exceeding standard <strong>PN16 (16.0 bar)</strong> rating!`;
+  } else {
+    badge.textContent = 'ECBC + PN16 PASS';
+    badge.className = 'badge pass';
+    callout.className = 'callout ok';
+    callout.innerHTML = `<strong>MHR-140 Locked Plant (${c.name}):</strong> 3&times;1,000 TR + 1&times;500 TR Centrifugal in B1 (&minus;3.80 m). <strong>L17 PHE (+72.0&ndash;77.6 m)</strong> isolates Zone 1 (${z1Work} bar) &amp; Zone 2 (${z2Work} bar) inside PN16; CW riser rated PN25 (${cwWork} bar).`;
+  }
+
+  // Update pressure summary table
+  const tbody = document.getElementById('hvacPressTable');
+  tbody.innerHTML = isVrf ? `
+    <tr><td>VRF Refrigerant Lift</td><td class="num" style="color:var(--fail)">141.4 m</td><td class="num" style="color:var(--fail)">FAIL (&gt;90m)</td></tr>
+    <tr><td>ECBC Air-Cooled Share</td><td class="num" style="color:var(--fail)">100%</td><td class="num" style="color:var(--fail)">MAX 33%</td></tr>
+  ` : `
+    <tr><td>Zone 1 CHW (B1&rarr;L17)</td><td class="num">${(hvacState.pheOn ? z1Work : unbrokenWork).toFixed(1)} bar</td><td class="num" style="color:${hvacState.pheOn ? 'var(--ok)' : 'var(--fail)'}">${hvacState.pheOn ? 'PN16 PASS' : 'PN16 FAIL'}</td></tr>
+    <tr><td>Zone 2 CHW (L17&rarr;L32)</td><td class="num">${(hvacState.pheOn ? z2Work : 0).toFixed(1)} bar</td><td class="num" style="color:${hvacState.pheOn ? 'var(--ok)' : 'var(--muted)'}">${hvacState.pheOn ? 'PN16 PASS' : 'MERGED'}</td></tr>
+    <tr><td>Condenser Riser (B1&rarr;Crown)</td><td class="num">${cwWork.toFixed(1)} bar</td><td class="num" style="color:var(--accent)">PN25 PASS</td></tr>
+  `;
+
+  hvacState.calc = { z1Work, z2Work, unbrokenWork, cwWork, netTr, ervSaved, chwFlow, c };
+}
+
+function drawHvacCanvas(dt) {
+  const { ctx, W, H } = setupCanvas('hvacCanvas');
+  const col = getPalette();
+  hvacState.t += dt;
+  const { z1Work, z2Work, unbrokenWork, cwWork, netTr, ervSaved, chwFlow, c } = hvacState.calc;
+
+  ctx.fillStyle = col.canvasBg;
+  ctx.fillRect(0, 0, W, H);
+
+  // Blueprint grid
+  ctx.strokeStyle = col.grid;
+  ctx.lineWidth = 1;
+  for (let x = 0; x < W; x += 40) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+  for (let y = 0; y < H; y += 40) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+
+  // Elevation mapping: -9.2m (y=560) to +140.0m (y=46) => scale = 514 / 149.2 = 3.445 px/m
+  const elevToY = (m) => 528 - m * 3.44;
+  const yGround = elevToY(0);
+  const yB1 = elevToY(-3.8);
+  const yB2 = elevToY(-7.8);
+  const yRaft = elevToY(-9.2);
+  const yPod = elevToY(18.9);
+  const yL04 = elevToY(24.0);
+  const yL17Bot = elevToY(72.0);
+  const yL17Top = elevToY(77.6);
+  const yRoof = elevToY(137.6);
+  const yCrown = elevToY(140.0);
+
+  // Ground line
+  ctx.strokeStyle = col.ok;
+  ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(28, yGround); ctx.lineTo(590, yGround); ctx.stroke();
+
+  // Basement B1/B2 + Raft
+  ctx.fillStyle = col.bg2;
+  ctx.fillRect(150, yGround, 410, yRaft - yGround);
+  ctx.strokeStyle = col.wall;
+  ctx.lineWidth = 1.5;
+  ctx.strokeRect(150, yGround, 410, yRaft - yGround);
+  ctx.beginPath(); ctx.moveTo(150, yB1); ctx.lineTo(560, yB1); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(150, yB2); ctx.lineTo(560, yB2); ctx.stroke();
+
+  // Podium G-L03 (67.2m wide)
+  ctx.fillStyle = col.bg;
+  ctx.fillRect(195, yPod, 320, yGround - yPod);
+  ctx.strokeRect(195, yPod, 320, yGround - yPod);
+
+  // L04 Transfer / MEP / Refuge #1
+  ctx.fillStyle = 'rgba(16,185,129,0.14)';
+  ctx.fillRect(235, yL04, 240, yPod - yL04);
+  ctx.strokeStyle = col.ok;
+  ctx.strokeRect(235, yL04, 240, yPod - yL04);
+
+  // Low-Rise Tower L05-L16 (50.4m wide)
+  ctx.fillStyle = col.bg;
+  ctx.strokeStyle = col.wall;
+  ctx.fillRect(235, yL17Bot, 240, yL04 - yL17Bot);
+  ctx.strokeRect(235, yL17Bot, 240, yL04 - yL17Bot);
+
+  // L17 Sky-Lobby / Outrigger / Titanium PHE (+72.0 to +77.6m)
+  ctx.fillStyle = hvacState.pheOn ? 'rgba(59,130,246,0.18)' : 'rgba(239,68,68,0.16)';
+  ctx.fillRect(235, yL17Top, 240, yL17Bot - yL17Top);
+  ctx.strokeStyle = hvacState.pheOn ? col.steel : col.fail;
+  ctx.lineWidth = 1.5;
+  ctx.strokeRect(235, yL17Top, 240, yL17Bot - yL17Top);
+
+  // High-Rise Tower L18-L32 (42.0m wide — 1-bay 8.4m West setback!)
+  ctx.fillStyle = col.bg;
+  ctx.strokeStyle = col.wall;
+  ctx.fillRect(275, yRoof, 200, yL17Top - yRoof);
+  ctx.strokeRect(275, yRoof, 200, yL17Top - yRoof);
+
+  // Crown Parapet +140.0m
+  ctx.strokeStyle = col.accent;
+  ctx.strokeRect(275, yCrown, 200, yRoof - yCrown);
+
+  // Floor slab ticks
+  ctx.strokeStyle = col.grid;
+  ctx.lineWidth = 1;
+  for (let f = 5; f <= 16; f++) {
+    const fy = elevToY(24 + (f - 4) * 4);
+    ctx.beginPath(); ctx.moveTo(235, fy); ctx.lineTo(475, fy); ctx.stroke();
+  }
+  for (let f = 18; f <= 32; f++) {
+    const fy = elevToY(77.6 + (f - 17) * 4);
+    ctx.beginPath(); ctx.moveTo(275, fy); ctx.lineTo(475, fy); ctx.stroke();
+  }
+
+  // Central RC Core
+  ctx.fillStyle = 'rgba(113,113,122,0.18)';
+  ctx.fillRect(340, yRoof, 72, yB2 - yRoof);
+  ctx.strokeStyle = col.muted;
+  ctx.strokeRect(340, yRoof, 72, yB2 - yRoof);
+
+  // Roof Cooling Towers
+  ctx.fillStyle = col.bg2;
+  ctx.strokeStyle = col.accent;
+  ctx.lineWidth = 1.5;
+  ctx.fillRect(418, yCrown - 22, 68, 22);
+  ctx.strokeRect(418, yCrown - 22, 68, 22);
+  ctx.fillStyle = col.accent;
+  ctx.font = '600 9.5px "Fira Code", monospace';
+  ctx.fillText('CT +140m', 425, yCrown - 8);
+
+  // Elevation Ruler Labels (Left)
+  ctx.fillStyle = col.muted;
+  ctx.font = '500 10.5px "Fira Code", monospace';
+  const labels = [
+    ['CROWN +140.0m', yCrown + 4, col.accent],
+    ['ROOF +137.6m (L32)', yRoof + 11, col.muted],
+    ['L17 PHE +77.6m', yL17Top + 3, col.steel],
+    ['L17 SKY +72.0m', yL17Bot + 8, col.ok],
+    ['L04 REF +24.0m', yL04 + 4, col.ok],
+    ['PODIUM +18.9m', yPod + 11, col.muted],
+    ['GROUND ±0.00m', yGround - 4, col.ok],
+    ['B1 -3.80m', yB1 + 3, col.muted],
+    ['B2 -7.80m / -9.2m', yRaft + 2, col.soft]
+  ];
+  labels.forEach(([txt, y, cColor]) => {
+    ctx.fillStyle = cColor;
+    ctx.fillText(txt, 24, y);
+  });
+
+  // L04 & L17 Band Labels
+  ctx.font = '600 9.5px "Fira Code", monospace';
+  ctx.fillStyle = col.ok;
+  ctx.fillText('L04 VIERENDEEL + REFUGE #1', 244, (yPod + yL04) / 2 + 3);
+  ctx.fillStyle = hvacState.pheOn ? col.steel : col.fail;
+  ctx.fillText(hvacState.pheOn ? 'L17 SKY-LOBBY | TITANIUM PHE' : 'L17 PHE BYPASSED (1-ZONE)', 244, (yL17Bot + yL17Top) / 2 + 3);
+
+  // Draw Piping & Plant
+  const t = hvacState.t;
+  if (hvacState.plant === 'chiller') {
+    // B1 Chiller Plant Box
+    ctx.fillStyle = col.steel;
+    ctx.fillRect(420, yGround + 2, 132, yB1 - yGround - 3);
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '600 9px "Fira Code", monospace';
+    ctx.fillText('B1 CHILLERS 3500TR', 426, yGround + 11);
+
+    // Condenser Water Riser B1 -> Crown CT (PN25)
+    drawFlowLine(ctx, 452, yGround + 2, 452, yCrown - 2, col.accent, t, -1, 2.5);
+
+    if (hvacState.pheOn) {
+      // Zone 1 CHW B1 -> L17 PHE
+      drawFlowLine(ctx, 428, yGround + 2, 428, (yL17Bot + yL17Top) / 2, col.steel, t, -1, 3);
+      drawFlowLine(ctx, 437, (yL17Bot + yL17Top) / 2, 437, yGround + 2, col.steel2, t, 1, 2.5);
+      // Zone 2 CHW L17 PHE -> L32 Roof
+      drawFlowLine(ctx, 418, yL17Top, 418, yRoof + 6, col.steel2, t, -1, 2.5);
+      drawFlowLine(ctx, 426, yRoof + 6, 426, yL17Top, '#93c5fd', t, 1, 2);
+    } else {
+      // Unbroken CHW B1 -> L32 Roof (Overpressure Red!)
+      drawFlowLine(ctx, 428, yGround + 2, 428, yRoof + 6, col.fail, t, -1, 3.2);
+      drawFlowLine(ctx, 438, yRoof + 6, 438, yGround + 2, col.fail, t, 1, 2.5);
+    }
+  } else {
+    // VRF Violation Overlay
+    ctx.fillStyle = 'rgba(239,68,68,0.16)';
+    ctx.fillRect(275, yRoof, 200, yL17Top - yRoof);
+    ctx.fillStyle = col.fail;
+    ctx.font = '700 11px "Fira Code", monospace';
+    ctx.fillText('VRF >90m LIFT FAIL', 298, yRoof + 75);
+    ctx.fillText('ECBC 33% CAP FAIL', 302, yRoof + 95);
+  }
+
+  // ==================== RIGHT TELEMETRY: LIVE HYDROSTATIC BAR GRAPH ====================
+  const rx = 610, rw = 466;
+  ctx.fillStyle = col.bg;
+  ctx.strokeStyle = col.border;
+  ctx.lineWidth = 1;
+  ctx.fillRect(rx, 24, rw, 552);
+  ctx.strokeRect(rx, 24, rw, 552);
+
+  ctx.fillStyle = col.accent;
+  ctx.font = '700 11.5px "Fira Code", monospace';
+  ctx.fillText('LIVE HYDROSTATIC + PUMP WORKING PRESSURE (BAR)', rx + 16, 48);
+
+  // Horizontal Bar Chart comparing PN16 vs PN25
+  const bars = [
+    { label: 'Zone 1 CHW (B1 → L17)', val: hvacState.pheOn ? z1Work : unbrokenWork, limit: 16, limitLbl: 'PN16 (16 bar)', color: hvacState.pheOn ? col.steel : col.fail },
+    { label: 'Zone 2 CHW (L17 → L32)', val: hvacState.pheOn ? z2Work : 0, limit: 16, limitLbl: 'PN16 (16 bar)', color: col.steel2 },
+    { label: 'Unbroken 1-Zone Ref.', val: unbrokenWork, limit: 16, limitLbl: 'EXCEEDS PN16!', color: col.fail },
+    { label: 'CW Riser (B1 → +140m)', val: cwWork, limit: 25, limitLbl: 'PN25 (25 bar)', color: col.accent }
+  ];
+
+  const maxBar = 26;
+  const bx = rx + 16, bw = rw - 32;
+  bars.forEach((b, i) => {
+    const by = 74 + i * 54;
+    ctx.fillStyle = col.text;
+    ctx.font = '500 10.5px "Fira Code", monospace';
+    ctx.fillText(b.label, bx, by);
+    ctx.fillStyle = b.val > b.limit ? col.fail : col.text;
+    ctx.font = '700 11px "Fira Code", monospace';
+    ctx.fillText(`${b.val.toFixed(1)} bar`, bx + bw - 62, by);
+
+    // Track
+    ctx.fillStyle = col.bg2;
+    ctx.fillRect(bx, by + 7, bw, 16);
+    ctx.strokeStyle = col.border;
+    ctx.strokeRect(bx, by + 7, bw, 16);
+
+    // Value bar
+    const fw = Math.min(bw, (b.val / maxBar) * bw);
+    ctx.fillStyle = b.val > b.limit ? col.fail : b.color;
+    ctx.fillRect(bx, by + 7, fw, 16);
+
+    // PN16 & PN25 limit ticks
+    const limX = bx + (b.limit / maxBar) * bw;
+    ctx.strokeStyle = b.limit === 16 ? col.fail : col.ok;
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(limX, by + 4); ctx.lineTo(limX, by + 26); ctx.stroke();
+    ctx.lineWidth = 1;
+    ctx.fillStyle = col.soft;
+    ctx.font = '500 9.5px "Fira Code", monospace';
+    ctx.fillText(b.limitLbl, Math.min(bx + bw - 82, limX - 24), by + 36);
+  });
+
+  // Divider
+  ctx.strokeStyle = col.border;
+  ctx.beginPath(); ctx.moveTo(bx, 304); ctx.lineTo(bx + bw, 304); ctx.stroke();
+
+  // ERV Peak Shaving & Core Shaft Budget
+  ctx.fillStyle = col.text;
+  ctx.font = '700 11px "Fira Code", monospace';
+  ctx.fillText(`ERV PEAK SHAVING (${c.name.toUpperCase()} — 55,036.8 m² GFA)`, bx, 326);
+
+  const grossW = (c.grossTr / 3400) * bw;
+  const netW = (netTr / 3400) * bw;
+  ctx.fillStyle = col.bg2;
+  ctx.fillRect(bx, 336, bw, 18);
+  ctx.fillStyle = col.steel;
+  ctx.fillRect(bx, 336, netW, 18);
+  ctx.fillStyle = col.ok;
+  ctx.fillRect(bx + netW, 336, Math.max(0, grossW - netW), 18);
+  ctx.fillStyle = col.muted;
+  ctx.font = '500 10px "Fira Code", monospace';
+  ctx.fillText(`Net Chiller: ${netTr} TR (${chwFlow} L/s)   |   ERV Shaved: −${ervSaved} TR (${hvacState.erv}%)`, bx, 370);
+
+  // 8 Segregated Core Shafts (MHR-140 Locked: 17.13 m² Net)
+  ctx.strokeStyle = col.border;
+  ctx.beginPath(); ctx.moveTo(bx, 386); ctx.lineTo(bx + bw, 386); ctx.stroke();
+  ctx.fillStyle = col.accent;
+  ctx.font = '700 11px "Fira Code", monospace';
+  ctx.fillText('MHR-140 CORE RISER SHAFTS (8 SHAFTS = 17.13 m² NET)', bx, 408);
+
+  const shafts = [
+    ['SH-01 DOAS + Exh (L17 Split)', '3.52 m²', '2-hr FSD'],
+    ['SH-02 CHW Z1/Z2 + CW PN25',    '3.92 m²', '100mm Bund'],
+    ['SH-03 Wet Plumbing / ZLD',     '1.62 m²', 'Intum. Collar'],
+    ['SH-04 Power BBT (2500/1600A)', '2.20 m²', 'EI120 Seal'],
+    ['SH-05 ELV/BMS + SH-06 Life',   '1.59 m²', 'Segregated'],
+    ['SH-07 Wet Riser + SH-08 50Pa', '4.28 m²', '50Pa / F400']
+  ];
+  ctx.font = '500 10.5px "Fira Code", monospace';
+  shafts.forEach((s, idx) => {
+    const sy = 430 + idx * 21;
+    ctx.fillStyle = col.muted; ctx.fillText(s[0], bx, sy);
+    ctx.fillStyle = col.text;  ctx.fillText(s[1], bx + 255, sy);
+    ctx.fillStyle = col.ok;    ctx.fillText(s[2], bx + 335, sy);
+  });
+
+  ctx.fillStyle = col.soft;
+  ctx.font = '500 10px "Fira Code", monospace';
+  ctx.fillText(`Refuge Rule: ${c.refuge}`, bx, 564);
+}
+
+// =========================================================================
+// MODULE 2: ELEVATOR TRAFFIC & HANDLING CAPACITY (CIBSE GUIDE D)
+// =========================================================================
+let vtState = {
+  preset: 'high', dispatch: 'dcs', carsCount: 6, N: 15, jump: 77.6,
+  capPers: 21, speed: 5.0, occ: 10.0, plateGfa: 1411.2, plateNla: 1100,
+  fireRecall: false, cars: [], time: 0
+};
+
+function initVtCars() {
+  vtState.cars = [];
+  for (let i = 0; i < vtState.carsCount; i++) {
+    vtState.cars.push({ pos: i / vtState.carsCount });
+  }
+}
+
+function applyVtPreset(p) {
+  vtState.preset = p;
+  document.querySelectorAll('#tab-vt [data-vtz]').forEach(b => b.classList.toggle('active', b.dataset.vtz === p));
+  if (p === 'low') {
+    document.getElementById('vtCars').value = 6;
+    document.getElementById('vtN').value = 12;
+    document.getElementById('vtJump').value = 24.0;
+    document.getElementById('vtCap').value = '21';
+    document.getElementById('vtSpeed').value = '3.5';
+    vtState.plateGfa = 1693.4; vtState.plateNla = 1317;
+  } else if (p === 'high') {
+    document.getElementById('vtCars').value = 6;
+    document.getElementById('vtN').value = 15;
+    document.getElementById('vtJump').value = 77.6;
+    document.getElementById('vtCap').value = '21';
+    document.getElementById('vtSpeed').value = '5.0';
+    vtState.plateGfa = 1411.2; vtState.plateNla = 1100;
+  } else if (p === 'shuttle') {
+    document.getElementById('vtCars').value = 4;
+    document.getElementById('vtN').value = 1;
+    document.getElementById('vtJump').value = 72.0;
+    document.getElementById('vtCap').value = '26';
+    document.getElementById('vtSpeed').value = '6.0';
+    vtState.plateGfa = 1693.4; vtState.plateNla = 1100;
+  } else {
+    document.getElementById('vtCars').value = 6;
+    document.getElementById('vtN').value = 15;
+    document.getElementById('vtJump').value = 5.6;
+    document.getElementById('vtCap').value = '21';
+    document.getElementById('vtSpeed').value = '3.5';
+    vtState.plateGfa = 1411.2; vtState.plateNla = 1100;
+  }
+  updateVt();
+}
+
+function setVtDispatch(d) {
+  vtState.dispatch = d;
+  document.querySelectorAll('#tab-vt [data-disp]').forEach(b => b.classList.toggle('active', b.dataset.disp === d));
+  updateVt();
+}
+
+function toggleVtFire() {
+  vtState.fireRecall = !vtState.fireRecall;
+  const btn = document.getElementById('vtFireBtn');
+  btn.classList.toggle('active', vtState.fireRecall);
+  btn.textContent = vtState.fireRecall ? 'FIREMAN OVERRIDE ACTIVE (RESET)' : 'ACTIVATE NBC PHASE I FIREMAN RECALL';
+}
+
+function solveCibse(N, jump, carsCount, capPers, speed, pop, isDcs) {
+  const P = 0.80 * capPers;
+  let S, H_m;
+  if (N === 1) {
+    S = 1.0;
+    H_m = jump;
+  } else {
+    const S_conv = N * (1 - Math.pow(1 - 1 / N, P));
+    S = isDcs ? S_conv * 0.65 : S_conv;
+    let sumH = 0;
+    for (let i = 1; i < N; i++) sumH += Math.pow(i / N, P);
+    const H_flr = N - sumH;
+    H_m = jump + (H_flr - 1) * 4.0;
+  }
+  const a = speed >= 5.0 ? 1.2 : 1.0;
+  const j = 1.6;
+  const tDoor = capPers >= 26 ? 4.5 : 4.0;
+  const tp = N === 1 ? 0.9 : 1.0;
+  const tRun = 2 * (H_m / speed);
+  const tStops = (S + 1) * (tDoor + speed / a + a / j);
+  const tPax = 2 * P * tp;
+  const RTT = tRun + tStops + tPax;
+  const INT = RTT / carsCount;
+  const HC5 = ((300 * P * carsCount) / (RTT * pop)) * 100;
+  return { P, S, H_m, tRun, tStops, tPax, RTT, INT, HC5 };
+}
+
+function updateVt() {
+  vtState.carsCount = parseInt(document.getElementById('vtCars').value, 10);
+  vtState.N = parseInt(document.getElementById('vtN').value, 10);
+  vtState.jump = parseFloat(document.getElementById('vtJump').value);
+  vtState.capPers = parseInt(document.getElementById('vtCap').value, 10);
+  vtState.speed = parseFloat(document.getElementById('vtSpeed').value);
+  vtState.occ = parseFloat(document.getElementById('vtOcc').value);
+
+  document.getElementById('vtCarsVal').textContent = `${vtState.carsCount} cars`;
+  document.getElementById('vtNVal').textContent = vtState.N === 1 ? '1 stop (L17)' : `${vtState.N} flrs`;
+  document.getElementById('vtJumpVal').textContent = `${vtState.jump.toFixed(1)} m`;
+  document.getElementById('vtOccVal').textContent = `${vtState.occ.toFixed(1)} m²/p`;
+
+  // Population: for Express Shuttle to L17, it serves all 15 High-Rise floors (L18-L32)
+  const popPerFlr = Math.round((vtState.plateNla / vtState.occ) * 0.85);
+  const effFloors = vtState.N === 1 ? 15 : vtState.N;
+  const pop = effFloors * popPerFlr;
+
+  const res = solveCibse(vtState.N, vtState.jump, vtState.carsCount, vtState.capPers, vtState.speed, pop, vtState.dispatch === 'dcs');
+  const resConv = solveCibse(vtState.N, vtState.jump, vtState.carsCount, vtState.capPers, vtState.speed, pop, false);
+  const resDcs = solveCibse(vtState.N, vtState.jump, vtState.carsCount, vtState.capPers, vtState.speed, pop, true);
+
+  const shaftPerCar = vtState.capPers >= 40 ? 8.2 : (vtState.capPers >= 26 ? 7.6 : 6.7);
+  const totalCore = vtState.carsCount * shaftPerCar + 2 * 7.5;
+  const pctPlate = (totalCore / vtState.plateGfa) * 100;
+
+  document.getElementById('vtKpiHc').textContent = `${res.HC5.toFixed(2)}%`;
+  document.getElementById('vtKpiHc').style.color = res.HC5 >= 12.0 ? 'var(--ok)' : 'var(--fail)';
+  document.getElementById('vtKpiHcSub').textContent = `Target ≥ 12.0% | Pop: ${pop.toLocaleString()}`;
+
+  document.getElementById('vtKpiInt').textContent = `${res.INT.toFixed(1)} s`;
+  document.getElementById('vtKpiInt').style.color = res.INT <= 28.0 ? 'var(--ok)' : (res.INT <= 32 ? 'var(--warn)' : 'var(--fail)');
+  document.getElementById('vtKpiIntSub').textContent = `RTT = ${res.RTT.toFixed(1)} s | Target ≤ 28 s`;
+
+  document.getElementById('vtKpiStops').textContent = `${res.S.toFixed(2)} stops`;
+  document.getElementById('vtKpiStopsSub').textContent = `Max Reversal H = ${res.H_m.toFixed(1)} m`;
+
+  document.getElementById('vtKpiCore').textContent = `${totalCore.toFixed(1)} m²`;
+  document.getElementById('vtKpiCoreSub').textContent = `${pctPlate.toFixed(1)}% of ${vtState.plateGfa} m² plate`;
+
+  const pass = res.HC5 >= 12.0 && res.INT <= 30.0;
+  const badge = document.getElementById('vtBadge');
+  badge.textContent = pass ? 'GRADE A PASS' : 'CONGESTION FAIL';
+  badge.className = pass ? 'badge pass' : 'badge fail';
+
+  vtState.res = res;
+  vtState.resConv = resConv;
+  vtState.resDcs = resDcs;
+  vtState.pop = pop;
+  if (vtState.cars.length !== vtState.carsCount) initVtCars();
+}
+
+function drawVtCanvas(dt) {
+  const { ctx, W, H } = setupCanvas('vtCanvas');
+  const col = getPalette();
+  vtState.time += dt;
+  const { res, resConv, resDcs } = vtState;
+
+  ctx.fillStyle = col.canvasBg;
+  ctx.fillRect(0, 0, W, H);
+
+  const shaftTop = 48, shaftBot = 510, shaftH = shaftBot - shaftTop;
+  const startX = 92, shaftW = 48, gap = 12;
+  const expFrac = vtState.N === 1 ? 0.92 : Math.min(0.62, vtState.jump / (vtState.jump + vtState.N * 4.0));
+  const zoneBotY = shaftBot - expFrac * shaftH;
+
+  // Datum lines
+  ctx.strokeStyle = col.border;
+  ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(22, shaftBot); ctx.lineTo(695, shaftBot); ctx.stroke();
+  ctx.fillStyle = col.ok;
+  ctx.font = '600 10.5px "Fira Code", monospace';
+  ctx.fillText(vtState.preset === 'stacked' ? 'L17 +72m' : 'G ±0.0m', 18, shaftBot + 4);
+
+  ctx.strokeStyle = col.accent;
+  ctx.setLineDash([4, 4]);
+  ctx.beginPath(); ctx.moveTo(22, zoneBotY); ctx.lineTo(695, zoneBotY); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle = col.accent;
+  ctx.fillText(vtState.N === 1 ? 'L17 +72m' : 'ZONE L0', 18, zoneBotY + 4);
+  ctx.fillStyle = col.muted;
+  ctx.fillText(vtState.preset === 'low' ? 'L16 +72m' : (vtState.N === 1 ? 'L17 SKY' : 'L32 +137m'), 16, shaftTop + 8);
+
+  // Express Blind Zone
+  if (expFrac > 0.12) {
+    ctx.fillStyle = 'rgba(113,113,122,0.08)';
+    ctx.fillRect(startX - 6, zoneBotY, vtState.carsCount * (shaftW + gap), shaftBot - zoneBotY);
+    ctx.fillStyle = col.soft;
+    ctx.font = '500 10px "Fira Code", monospace';
+    ctx.fillText(`EXPRESS BLIND RUN (${vtState.jump.toFixed(1)} m)`, startX + 8, (zoneBotY + shaftBot) / 2);
+  }
+
+  // Passenger Shafts
+  for (let i = 0; i < vtState.carsCount; i++) {
+    const sx = startX + i * (shaftW + gap);
+    ctx.fillStyle = col.bg;
+    ctx.fillRect(sx, shaftTop, shaftW, shaftH);
+    ctx.strokeStyle = col.border;
+    ctx.lineWidth = 1;
+    ctx.strokeRect(sx, shaftTop, shaftW, shaftH);
+
+    const car = vtState.cars[i];
+    if (vtState.fireRecall) {
+      car.pos = Math.max(0, car.pos - dt * 0.30);
+    } else {
+      const cycSpeed = 1 / Math.max(12, (res.RTT || 150) / 14);
+      car.pos = (car.pos + dt * cycSpeed) % 1;
+    }
+
+    let hNorm = 0;
+    if (vtState.fireRecall) {
+      hNorm = car.pos;
+    } else if (car.pos < 0.12) {
+      hNorm = 0;
+    } else if (car.pos < 0.60) {
+      hNorm = (car.pos - 0.12) / 0.48;
+    } else {
+      hNorm = 1 - (car.pos - 0.60) / 0.40;
+    }
+
+    const carY = shaftBot - 28 - hNorm * (shaftH - 34);
+    const isUp = !vtState.fireRecall && car.pos >= 0.12 && car.pos < 0.60;
+    const isLoad = hNorm < 0.02;
+
+    ctx.fillStyle = vtState.fireRecall ? col.warn : (isLoad ? col.ok : (isUp ? col.steel : col.steel2));
+    ctx.fillRect(sx + 6, carY, shaftW - 12, 24);
+    if (vtState.capPers >= 40) ctx.fillRect(sx + 6, carY - 26, shaftW - 12, 22);
+
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '700 9.5px "Fira Code", monospace';
+    ctx.fillText(`P${i + 1}`, sx + 17, carY + 15);
+    ctx.fillStyle = col.muted;
+    ctx.font = '500 9.5px "Fira Code", monospace';
+    ctx.fillText(vtState.fireRecall ? 'PARK' : (isLoad ? 'LOAD' : (isUp ? 'UP' : 'DN')), sx + 12, shaftTop - 10);
+  }
+
+  // 2 Dedicated NBC Fireman / Service Lifts
+  const fStart = startX + vtState.carsCount * (shaftW + gap) + 20;
+  for (let f = 0; f < 2; f++) {
+    const fx = fStart + f * (shaftW + gap);
+    ctx.fillStyle = 'rgba(239,68,68,0.08)';
+    ctx.fillRect(fx, shaftTop, shaftW, shaftH);
+    ctx.strokeStyle = col.fail;
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(fx, shaftTop, shaftW, shaftH);
+
+    const fyNorm = vtState.fireRecall ? (0.5 + 0.45 * Math.sin(vtState.time * 1.2 + f * 1.6)) : 0;
+    const fY = shaftBot - 28 - fyNorm * (shaftH - 34);
+    ctx.fillStyle = vtState.fireRecall ? col.fail : col.soft;
+    ctx.fillRect(fx + 6, fY, shaftW - 12, 26);
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '700 9.5px "Fira Code", monospace';
+    ctx.fillText(`F${f + 1}`, fx + 17, fY + 16);
+    ctx.fillStyle = col.fail;
+    ctx.fillText('FIRE', fx + 10, shaftTop - 10);
+  }
+
+  // Lobby Queue Indicator
+  const qLen = vtState.fireRecall ? 0 : Math.min(40, Math.round(res.INT * 0.65));
+  ctx.fillStyle = col.muted;
+  ctx.font = '600 10.5px "Fira Code", monospace';
+  ctx.fillText(`LOBBY QUEUE (${qLen} pax @ ${res.INT.toFixed(1)}s interval):`, startX, shaftBot + 28);
+  ctx.fillStyle = res.INT <= 28 ? col.ok : col.fail;
+  for (let q = 0; q < qLen; q++) {
+    ctx.fillRect(startX + (q % 32) * 14, shaftBot + 38 + Math.floor(q / 32) * 12, 8, 8);
+  }
+
+  // ==================== RIGHT DIAGNOSTIC PANEL: CIBSE D & CONV VS DCS ====================
+  const rx = 716, rw = 360;
+  ctx.fillStyle = col.bg;
+  ctx.strokeStyle = col.border;
+  ctx.lineWidth = 1;
+  ctx.fillRect(rx, 24, rw, 552);
+  ctx.strokeRect(rx, 24, rw, 552);
+
+  ctx.fillStyle = col.accent;
+  ctx.font = '700 11.5px "Fira Code", monospace';
+  ctx.fillText('CIBSE GUIDE D // RTT & DCS DELTA', rx + 16, 48);
+
+  const bx = rx + 16, bw = rw - 32;
+  // Conventional vs DCS Comparison Bars
+  const compRows = [
+    { lbl: 'Conventional HC5%', val: resConv.HC5, max: 24, lim: 12, unit: '%' },
+    { lbl: 'Destination DCS HC5%', val: resDcs.HC5, max: 24, lim: 12, unit: '%' },
+    { lbl: 'Conventional Interval', val: resConv.INT, max: 45, lim: 28, unit: 's', inv: true },
+    { lbl: 'Destination DCS Interval', val: resDcs.INT, max: 45, lim: 28, unit: 's', inv: true }
+  ];
+
+  compRows.forEach((r, idx) => {
+    const ry = 72 + idx * 46;
+    const isPass = r.inv ? r.val <= r.lim : r.val >= r.lim;
+    ctx.fillStyle = col.text;
+    ctx.font = '500 10px "Fira Code", monospace';
+    ctx.fillText(r.lbl, bx, ry);
+    ctx.fillStyle = isPass ? col.ok : col.fail;
+    ctx.font = '700 10.5px "Fira Code", monospace';
+    ctx.fillText(`${r.val.toFixed(1)}${r.unit}`, bx + bw - 54, ry);
+
+    ctx.fillStyle = col.bg2;
+    ctx.fillRect(bx, ry + 6, bw, 14);
+    ctx.fillStyle = isPass ? col.ok : col.fail;
+    ctx.fillRect(bx, ry + 6, Math.min(bw, (r.val / r.max) * bw), 14);
+
+    const lx = bx + (r.lim / r.max) * bw;
+    ctx.strokeStyle = col.text;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(lx, ry + 3); ctx.lineTo(lx, ry + 23); ctx.stroke();
+    ctx.lineWidth = 1;
+  });
+
+  // RTT Formula Breakdown
+  ctx.strokeStyle = col.border;
+  ctx.beginPath(); ctx.moveTo(bx, 268); ctx.lineTo(bx + bw, 268); ctx.stroke();
+  ctx.fillStyle = col.text;
+  ctx.font = '700 11px "Fira Code", monospace';
+  ctx.fillText('BARNEY RTT EQUATION BREAKDOWN', bx, 290);
+
+  const lines = [
+    [`Express + Zone Run (2H/v)`, `${res.tRun.toFixed(1)} s`],
+    [`Stops Cycle ((S+1)·T_stop)`, `${res.tStops.toFixed(1)} s`],
+    [`Passenger Transfer (2P·t_p)`, `${res.tPax.toFixed(1)} s`],
+    [`Total Round Trip Time (RTT)`, `${res.RTT.toFixed(1)} s`],
+    [`Car Load @ 80% (P)`, `${res.P.toFixed(1)} pax`],
+    [`Probable Stops (S)`, `${res.S.toFixed(2)} stops`]
+  ];
+  ctx.font = '500 10.5px "Fira Code", monospace';
+  lines.forEach(([k, v], idx) => {
+    const ly = 314 + idx * 22;
+    ctx.fillStyle = idx === 3 ? col.text : col.muted;
+    ctx.fillText(k, bx, ly);
+    ctx.fillStyle = idx === 3 ? col.accent : col.text;
+    ctx.fillText(v, bx + bw - 68, ly);
+  });
+
+  // NBC Fireman Lift & Escalator Spec
+  ctx.strokeStyle = col.border;
+  ctx.beginPath(); ctx.moveTo(bx, 452); ctx.lineTo(bx + bw, 452); ctx.stroke();
+  ctx.fillStyle = col.fail;
+  ctx.font = '700 10.5px "Fira Code", monospace';
+  ctx.fillText('NBC PART 4 FIREMAN LIFTS (LOCKED)', bx, 474);
+  ctx.fillStyle = col.muted;
+  ctx.font = '500 10px "Fira Code", monospace';
+  const fireSpec = [
+    'Rule: 1 per 1,200 m² (Min 2 in core)',
+    'Spec: 2 × 2,000 kg @ 3.0 m/s (<48s top)',
+    'Lobby: 2-hr FRR @ 25–30 Pa + Sump Pit',
+    'Podium G–L03: 1,000 mm @ 30° Escalators'
+  ];
+  fireSpec.forEach((s, i) => ctx.fillText(s, bx, 496 + i * 19));
+}
+
+// =========================================================================
+// MODULE 3: B1/B2 3-COMPARTMENT JET-FAN & SMOKE VISUALIZER
+// =========================================================================
+let bsmtState = {
+  mode: 'dcv', level: 'B1', xfmrLoc: 'B1', thrust: 50, rain: 120,
+  fireX: 380, fireY: 260, particles: []
+};
+
+for (let i = 0; i < 180; i++) {
+  bsmtState.particles.push({
+    x: 60 + Math.random() * 680,
+    y: 60 + Math.random() * 440
+  });
+}
+
+function setBsmtMode(m) {
+  bsmtState.mode = m;
+  document.querySelectorAll('#tab-bsmt [data-bmode]').forEach(b => b.classList.toggle('active', b.dataset.bmode === m));
+  updateBsmt();
+}
+
+function setBsmtLevel(l) {
+  bsmtState.level = l;
+  document.querySelectorAll('#tab-bsmt [data-blevel]').forEach(b => b.classList.toggle('active', b.dataset.blevel === l));
+  updateBsmt();
+}
+
+function setXfmrLoc(loc) {
+  bsmtState.xfmrLoc = loc;
+  document.querySelectorAll('#tab-bsmt [data-xfmr]').forEach(b => b.classList.toggle('active', b.dataset.xfmr === loc));
+  updateBsmt();
+}
+
+function getHotspotComp() {
+  // Plan x: 50..740 (width 690 => 3 compartments of 230px each)
+  if (bsmtState.fireX < 50 + 230) return 'A';
+  if (bsmtState.fireX < 50 + 460) return 'B';
+  return 'C';
+}
+
+function updateBsmt() {
+  bsmtState.thrust = parseInt(document.getElementById('jfThrust').value, 10);
+  bsmtState.rain = parseInt(document.getElementById('bsmtRain').value, 10);
+  document.getElementById('jfThrustVal').textContent = `${bsmtState.thrust} N (F300 120m)`;
+
+  // MHR-140 Locked: 8,467.2 m²/lvl -> 31,329 m³ effective vent volume -> 104.4 m³/s @ 12 ACH!
+  const ach = bsmtState.mode === 'idle' ? 2 : (bsmtState.mode === 'dcv' ? 6 : 12);
+  const qTotal = (31328.6 * ach) / 3600; // 17.4 / 52.2 / 104.4 m³/s
+  const qComp = qTotal / 3;
+  const qMakeup = qTotal * 0.80;
+  const sweep = (0.72 + (bsmtState.thrust / 50) * 0.52 * (ach >= 12 ? 1.32 : 1.0)).toFixed(2);
+  const comp = getHotspotComp();
+
+  document.getElementById('bKpiFlow').textContent = `${qTotal.toFixed(1)} m³/s`;
+  document.getElementById('bKpiFlowSub').textContent = `${qComp.toFixed(1)} m³/s per comp | 80% MU ${qMakeup.toFixed(1)}`;
+
+  const badge = document.getElementById('bsmtBadge');
+  const hotEl = document.getElementById('bKpiHot');
+  const hotSub = document.getElementById('bKpiHotSub');
+
+  if (bsmtState.mode === 'idle') {
+    badge.textContent = '2 ACH IDLE'; badge.className = 'badge pass';
+    hotEl.textContent = `Comp ${comp} · 12 ppm`; hotEl.style.color = 'var(--ok)';
+    hotSub.textContent = `NO2 0.9 ppm | Sweep ${sweep} m/s`;
+  } else if (bsmtState.mode === 'dcv') {
+    badge.textContent = '6 ACH DCV'; badge.className = 'badge warn';
+    hotEl.textContent = `Comp ${comp} · 38 ppm`; hotEl.style.color = 'var(--warn)';
+    hotSub.textContent = `NO2 3.8 ppm | Sweep ${sweep} m/s`;
+  } else if (bsmtState.mode === 'fire') {
+    badge.textContent = '12 ACH SMOKE'; badge.className = 'badge fail';
+    hotEl.textContent = `Comp ${comp} · 310°C`; hotEl.style.color = 'var(--fail)';
+    hotSub.textContent = `104.4 m³/s Extract | Curtains Dropped`;
+  } else {
+    badge.textContent = 'EV FOAM DELUGE'; badge.className = 'badge fail';
+    hotEl.textContent = `EV · 480°C HF`; hotEl.style.color = 'var(--fail)';
+    hotSub.textContent = `8.1–12.2 mm/min Foam | 45 m³ Bypass`;
+  }
+
+  const lockEl = document.getElementById('bKpiLock');
+  const lockSub = document.getElementById('bKpiLockSub');
+  const callout = document.getElementById('bsmtCallout');
+  if (bsmtState.xfmrLoc === 'B2') {
+    lockEl.textContent = 'CL. 3.4.6.3 FAIL';
+    lockEl.style.color = 'var(--fail)';
+    lockSub.textContent = 'DG & Xfmr PROHIBITED in B2!';
+    callout.className = 'callout violation';
+    callout.innerHTML = `<strong>NBC Part 4 Cl. 3.4.6.3&ndash;3.4.6.4 VIOLATION:</strong> Dry Transformers (3&times;2,500 kVA) and DG Sets (2&times;2,000 kVA) are <strong>STRICTLY PROHIBITED in Basement B2</strong> due to egress, flood &amp; exhaust-flue hazards. Relocate to B1 immediately.`;
+  } else {
+    lockEl.textContent = 'B1 COMPLIANT';
+    lockEl.style.color = 'var(--ok)';
+    lockSub.textContent = '3×2500 kVA + 2×DG | 2-hr + Bund';
+    callout.className = 'callout ok';
+    callout.innerHTML = `<strong>NBC Cl. 4.5.2 Pass (${bsmtState.level}):</strong> 8,467.2 m&sup2; floor split into <strong>3 &times; 2,822.4 m&sup2;</strong> sprinklered compartments (&le;3,000 m&sup2;). Fire mode delivers <strong>104.4 m&sup3;/s @ 12 ACH</strong> (80% make-up = 83.5 m&sup3;/s). Click any compartment to move hotspot.`;
+  }
+}
+
+document.getElementById('bsmtCanvas').addEventListener('click', (e) => {
+  const rect = e.target.getBoundingClientRect();
+  const sx = (e.clientX - rect.left) * (1100 / rect.width);
+  const sy = (e.clientY - rect.top) * (600 / rect.height);
+  if (sx > 55 && sx < 735 && sy > 55 && sy < 515) {
+    bsmtState.fireX = sx;
+    bsmtState.fireY = sy;
+    updateBsmt();
+  }
+});
+
+function drawBsmtCanvas(dt) {
+  const { ctx, W, H } = setupCanvas('bsmtCanvas');
+  const col = getPalette();
+
+  ctx.fillStyle = col.canvasBg;
+  ctx.fillRect(0, 0, W, H);
+
+  // Plan outer boundary: 100.8 m x 84.0 m scaled to 690 x 470 px (at x=50, y=55)
+  const bx = 50, by = 55, bw = 690, bh = 470;
+  const cw = bw / 3; // 230 px per compartment (33.6 m each)
+  ctx.fillStyle = col.bg;
+  ctx.fillRect(bx, by, bw, bh);
+  ctx.strokeStyle = col.wall;
+  ctx.lineWidth = 2;
+  ctx.strokeRect(bx, by, bw, bh);
+
+  // 8.4m x 8.4m Structural Grid (12 x 10 bays)
+  ctx.strokeStyle = col.grid;
+  ctx.lineWidth = 1;
+  for (let i = 1; i < 12; i++) {
+    const gx = bx + (bw / 12) * i;
+    ctx.beginPath(); ctx.moveTo(gx, by); ctx.lineTo(gx, by + bh); ctx.stroke();
+  }
+  for (let j = 1; j < 10; j++) {
+    const gy = by + (bh / 10) * j;
+    ctx.beginPath(); ctx.moveTo(bx, gy); ctx.lineTo(bx + bw, gy); ctx.stroke();
+  }
+
+  // Two 2-hr FRR Compartment Walls dividing A | B | C (3 x 2,822.4 m²)
+  const isFire = bsmtState.mode === 'fire' || bsmtState.mode === 'ev';
+  [bx + cw, bx + cw * 2].forEach((wx) => {
+    ctx.strokeStyle = col.accent;
+    ctx.lineWidth = 2.5;
+    ctx.setLineDash(isFire ? [] : [8, 4]);
+    ctx.beginPath(); ctx.moveTo(wx, by); ctx.lineTo(wx, by + bh); ctx.stroke();
+    ctx.setLineDash([]);
+  });
+
+  // Compartment Header Labels
+  ['COMPARTMENT A (2,822.4 m²)', 'COMPARTMENT B (2,822.4 m²)', 'COMPARTMENT C (2,822.4 m²)'].forEach((lbl, idx) => {
+    ctx.fillStyle = col.muted;
+    ctx.font = '600 10px "Fira Code", monospace';
+    ctx.fillText(lbl, bx + idx * cw + 28, by - 10);
+  });
+
+  // Top: Make-Up Air Plenum (80% Supply)
+  ctx.fillStyle = 'rgba(16,185,129,0.16)';
+  ctx.fillRect(bx + 2, by + 2, bw - 4, 24);
+  ctx.fillStyle = col.ok;
+  ctx.font = '600 9.5px "Fira Code", monospace';
+  ctx.fillText('MAKE-UP AIR PLENUM (80% MECHANICAL SUPPLY — NEGATIVE PRESSURE LOCK)', bx + 135, by + 17);
+
+  // Bottom: F300 Smoke Extract Shafts (100% Extract)
+  ctx.fillStyle = 'rgba(217,119,6,0.18)';
+  ctx.fillRect(bx + 2, by + bh - 26, bw - 4, 24);
+  ctx.fillStyle = col.warn;
+  ctx.fillText('F300/F400 SMOKE EXTRACT PLENUMS (100% — 104.4 m³/s @ 12 ACH TOTAL / 34.8 m³/s EACH)', bx + 76, by + bh - 10);
+
+  // Central Tower RC Core inside Compartment B
+  ctx.fillStyle = 'rgba(113,113,122,0.22)';
+  ctx.fillRect(bx + cw + 42, by + 180, 146, 86);
+  ctx.strokeStyle = col.muted;
+  ctx.lineWidth = 1.5;
+  ctx.strokeRect(bx + cw + 42, by + 180, 146, 86);
+  ctx.fillStyle = col.text;
+  ctx.font = '600 9.5px "Fira Code", monospace';
+  ctx.fillText('TOWER CORE (22.4×12m)', bx + cw + 52, by + 216);
+  ctx.fillStyle = col.ok;
+  ctx.fillText('2× STAIRS (50 Pa)', bx + cw + 64, by + 234);
+
+  // Ramp Portal (Left side of Comp A)
+  ctx.fillStyle = isFire ? 'rgba(239,68,68,0.25)' : 'rgba(59,130,246,0.16)';
+  ctx.fillRect(bx + 6, by + 170, 34, 120);
+  ctx.strokeStyle = isFire ? col.fail : col.steel;
+  ctx.strokeRect(bx + 6, by + 170, 34, 120);
+  ctx.save();
+  ctx.translate(bx + 26, by + 275);
+  ctx.rotate(-Math.PI / 2);
+  ctx.fillStyle = isFire ? col.fail : col.steel;
+  ctx.font = '600 9px "Fira Code", monospace';
+  ctx.fillText(isFire ? 'RAMP CURTAIN SHUT' : 'DOUBLE-HELIX RAMP', 0, 0);
+  ctx.restore();
+
+  // Level-specific Plant Rooms
+  if (bsmtState.level === 'B1') {
+    const bad = bsmtState.xfmrLoc === 'B2';
+    ctx.fillStyle = bad ? 'rgba(113,113,122,0.12)' : 'rgba(217,119,6,0.18)';
+    ctx.fillRect(bx + cw * 2 + 24, by + 40, 188, 92);
+    ctx.strokeStyle = bad ? col.soft : col.warn;
+    ctx.strokeRect(bx + cw * 2 + 24, by + 40, 188, 92);
+    ctx.fillStyle = bad ? col.soft : col.warn;
+    ctx.font = '700 9.5px "Fira Code", monospace';
+    ctx.fillText('B1 XFMR + DG VAULT (2-HR)', bx + cw * 2 + 34, by + 62);
+    ctx.fillStyle = col.muted;
+    ctx.font = '500 9px "Fira Code", monospace';
+    ctx.fillText('3×2,500 kVA + 2×2,000 kVA DG', bx + cw * 2 + 34, by + 80);
+    ctx.fillText('110% HSD Bund + 300mm Sand', bx + cw * 2 + 34, by + 96);
+    ctx.fillText('3,500 TR Chiller Plant Adj.', bx + cw * 2 + 34, by + 112);
+
+    // B1 EV Zone
+    ctx.fillStyle = bsmtState.mode === 'ev' ? 'rgba(239,68,68,0.22)' : 'rgba(59,130,246,0.12)';
+    ctx.fillRect(bx + 20, by + 40, 190, 54);
+    ctx.strokeStyle = bsmtState.mode === 'ev' ? col.fail : col.steel;
+    ctx.strokeRect(bx + 20, by + 40, 190, 54);
+    ctx.fillStyle = bsmtState.mode === 'ev' ? col.fail : col.steel;
+    ctx.font = '600 9.5px "Fira Code", monospace';
+    ctx.fillText('B1: 46 EV BAYS + 9 RPwD', bx + 32, by + 63);
+    ctx.fillText('Foam-Water Deluge Zone', bx + 32, by + 80);
+  } else {
+    // B2 Plant: Fire Tank + Pumps + STP
+    ctx.fillStyle = 'rgba(239,68,68,0.14)';
+    ctx.fillRect(bx + cw * 2 + 24, by + 340, 188, 86);
+    ctx.strokeStyle = col.fail;
+    ctx.strokeRect(bx + cw * 2 + 24, by + 340, 188, 86);
+    ctx.fillStyle = col.fail;
+    ctx.font = '700 9.5px "Fira Code", monospace';
+    ctx.fillText('B2 FIRE PUMP + 200 m³ TANK', bx + cw * 2 + 34, by + 362);
+    ctx.fillStyle = col.muted;
+    ctx.font = '500 9px "Fira Code", monospace';
+    ctx.fillText('75.14 KLD MBR STP + OWS', bx + cw * 2 + 34, by + 380);
+    ctx.fillText('4.50 m Local Stacker Zone', bx + cw * 2 + 34, by + 398);
+
+    // B2 NBC 3.4.6.3 Violation Box if tested
+    if (bsmtState.xfmrLoc === 'B2') {
+      ctx.fillStyle = 'rgba(239,68,68,0.26)';
+      ctx.fillRect(bx + cw * 2 + 24, by + 40, 188, 88);
+      ctx.strokeStyle = col.fail;
+      ctx.lineWidth = 2;
+      ctx.strokeRect(bx + cw * 2 + 24, by + 40, 188, 88);
+      ctx.fillStyle = col.fail;
+      ctx.font = '700 10px "Fira Code", monospace';
+      ctx.fillText('NBC CL. 3.4.6.3 VIOLATION!', bx + cw * 2 + 34, by + 68);
+      ctx.fillText('XFMR & DG BANNED IN B2', bx + cw * 2 + 34, by + 90);
+    }
+  }
+
+  // Jet Fans (3 compartments x 2 columns x 3 rows = 18 visual units representing 36x50N array)
+  const speedScale = bsmtState.mode === 'idle' ? 0.45 : (bsmtState.mode === 'dcv' ? 0.9 : 1.55);
+  const coneLen = 28 + (bsmtState.thrust / 80) * 44 * speedScale;
+  const activeComp = getHotspotComp();
+
+  [0, 1, 2].forEach((ci) => {
+    const compLetter = ['A', 'B', 'C'][ci];
+    const isHotComp = isFire && compLetter === activeComp;
+    [0.32, 0.68].forEach((xf) => {
+      [130, 290, 390].forEach((yf) => {
+        const fx = bx + ci * cw + cw * xf;
+        const fy = by + yf;
+        // Skip fans inside core
+        if (ci === 1 && fy > by + 170 && fy < by + 280) return;
+
+        // Downward thrust cone (Top Make-up -> Bottom Extract)
+        ctx.fillStyle = isHotComp ? 'rgba(224,90,54,0.28)' : 'rgba(59,130,246,0.22)';
+        ctx.beginPath();
+        ctx.moveTo(fx - 5, fy + 10);
+        ctx.lineTo(fx - 15, fy + coneLen);
+        ctx.lineTo(fx + 15, fy + coneLen);
+        ctx.lineTo(fx + 5, fy + 10);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = isHotComp ? col.accent : col.steel;
+        ctx.fillRect(fx - 6, fy - 10, 12, 20);
+      });
+    });
+  });
+
+  // Hotspot & Smoke Particle Sweep (Top -> Bottom within active compartment!)
+  const hx = bsmtState.mode === 'ev' ? bx + 115 : bsmtState.fireX;
+  const hy = bsmtState.mode === 'ev' ? by + 68 : bsmtState.fireY;
+  const compIdx = hx < bx + cw ? 0 : (hx < bx + cw * 2 ? 1 : 2);
+  const cLeft = bx + compIdx * cw + 8;
+  const cRight = bx + (compIdx + 1) * cw - 8;
+
+  bsmtState.particles.forEach((p) => {
+    const vy = (55 + bsmtState.thrust * 1.2) * speedScale;
+    p.y += vy * dt;
+    if (p.y > by + bh - 26) {
+      if (isFire && Math.random() < 0.6) {
+        p.x = hx + (Math.random() - 0.5) * 32;
+        p.y = hy + (Math.random() - 0.3) * 18;
+      } else {
+        p.x = bx + 12 + Math.random() * (bw - 24);
+        p.y = by + 28;
+      }
+    }
+    const inActiveComp = p.x >= cLeft && p.x <= cRight;
+    const isPlume = inActiveComp && p.y >= hy - 14 && Math.abs(p.x - hx) < 62;
+    ctx.fillStyle = isFire
+      ? (isPlume ? 'rgba(239,68,68,0.82)' : 'rgba(59,130,246,0.35)')
+      : (bsmtState.mode === 'dcv' && isPlume ? 'rgba(217,119,6,0.75)' : 'rgba(16,185,129,0.45)');
+    ctx.fillRect(p.x, p.y, isPlume && isFire ? 4 : 2.5, isPlume && isFire ? 4 : 2.5);
+  });
+
+  // Hotspot Marker
+  ctx.strokeStyle = isFire ? col.fail : col.warn;
+  ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.arc(hx, hy, 15, 0, Math.PI * 2); ctx.stroke();
+  ctx.fillStyle = isFire ? 'rgba(239,68,68,0.28)' : 'rgba(217,119,6,0.22)';
+  ctx.fill();
+  ctx.fillStyle = col.text;
+  ctx.font = '700 9.5px "Fira Code", monospace';
+  ctx.fillText(isFire ? (bsmtState.mode === 'ev' ? 'EV FIRE' : 'CAR FIRE') : 'CO PEAK', hx - 24, hy - 20);
+
+  // ==================== RIGHT SPEC PANEL ====================
+  const rx = 762, rw = 314;
+  ctx.fillStyle = col.bg;
+  ctx.strokeStyle = col.border;
+  ctx.lineWidth = 1;
+  ctx.fillRect(rx, 55, rw, 470);
+  ctx.strokeRect(rx, 55, rw, 470);
+
+  ctx.fillStyle = col.accent;
+  ctx.font = '700 11px "Fira Code", monospace';
+  ctx.fillText('MHR-140 BASEMENT PARAMETERS', rx + 14, 80);
+
+  const stormLpm = Math.round((0.95 * bsmtState.rain * 280 / 3600) * 60);
+  const specLines = [
+    `Footprint: 100.8 × 84.0 m`,
+    `Area/Lvl:  8,467.2 m² (12×10 bays)`,
+    `Total B1+B2: 16,934.4 m²`,
+    `B1 F2F: 3.80 m (2.85 m clear)`,
+    `B2 F2F: 4.00 m (-9.20 m raft)`,
+    ``,
+    `NBC CL. 4.5.2 COMPARTMENTS:`,
+    `• 3 × 2,822.4 m² (≤ 3,000 m²)`,
+    `• 2-hr FRR walls + shutters`,
+    `• 6 ACH Normal: 52.2 m³/s`,
+    `• 12 ACH Fire:  104.4 m³/s`,
+    `• 80% Make-up:  83.5 m³/s`,
+    ``,
+    `HYDRAULICS & SUPPRESSION:`,
+    `• Ramp Runoff: ${stormLpm} LPM`,
+    `• Duplex Sump: 2 × 600 LPM`,
+    `• Coalescing OWS (<5 mg/L)`,
+    `• Fire Bypass: 45 m³ tank`,
+    `• OH-2 Sprinklers: 5.0 mm/min`,
+    `• EV Deluge: 8.1–12.2 mm/min`
+  ];
+
+  ctx.font = '500 10.5px "Fira Code", monospace';
+  specLines.forEach((line, idx) => {
+    ctx.fillStyle = line.endsWith(':') ? col.accent : col.muted;
+    ctx.fillText(line, rx + 14, 106 + idx * 20);
+  });
+}
+
+// =========================================================================
+// MODULE 4: STAIRCASE PRESSURIZATION & WET RISER HYDRAULIC HEAD CALCULATOR
+// =========================================================================
+let fireState = { door: 'closed', dp: 50, fc: 40, flr: 32, prv: true, pipeId: 154, flowLpm: 2850 };
+
+function setFireDoor(d) {
+  fireState.door = d;
+  document.querySelectorAll('#tab-fire [data-door]').forEach(b => b.classList.toggle('active', b.dataset.door === d));
+  document.getElementById('fDp').value = d === 'closed' ? 50 : 25;
+  updateFire();
+}
+
+function setFirePrv(on) {
+  fireState.prv = on;
+  document.querySelectorAll('#tab-fire [data-prv]').forEach(b => b.classList.toggle('active', (b.dataset.prv === 'on') === on));
+  updateFire();
+}
+
+function floorElev(f) {
+  if (f === 0) return 0;
+  if (f <= 3) return 5.4 + (f - 1) * 4.5;
+  if (f === 4) return 18.9;
+  if (f <= 16) return 24.0 + (f - 5) * 4.0;
+  if (f === 17) return 72.0;
+  return 77.6 + (f - 18) * 4.0;
+}
+
+function updateFire() {
+  fireState.dp = parseInt(document.getElementById('fDp').value, 10);
+  fireState.fc = parseInt(document.getElementById('fFc').value, 10);
+  fireState.flr = parseInt(document.getElementById('fFlr').value, 10);
+  fireState.pipeId = parseInt(document.getElementById('fPipe').value, 10);
+  fireState.flowLpm = parseInt(document.getElementById('fFlow').value, 10);
+
+  const flrZ = floorElev(fireState.flr);
+  document.getElementById('fDpVal').textContent = `${fireState.dp} Pa`;
+  document.getElementById('fFcVal').textContent = `${fireState.fc} N`;
+  document.getElementById('fFlrVal').textContent = `L${String(fireState.flr).padStart(2, '0')} (+${flrZ.toFixed(1)} m)`;
+
+  // 1. Staircase Door Opening Force (EN 12101-6 / NBC Part 4)
+  // F_open = F_c + (dP * A_d * W_d) / (2 * (W_d - d_h)); Door 1.0m x 2.1m, d_h = 0.10m
+  const fOpen = fireState.fc + (fireState.dp * 2.10 * 1.0) / (2 * 0.90);
+  const fPass = fOpen <= 110.0;
+
+  // VFD Fan Airflow: closed leakage across 32 doors + open door 1.0 m/s seal (2.1 m³/s)
+  const qLeak = 32 * 0.827 * 0.012 * Math.sqrt(fireState.dp);
+  const qOpen = fireState.door === 'open' ? 2.10 : 0;
+  const qFan = (qLeak + qOpen) * 1.25;
+  const qDesign = Math.max(4.73, qFan);
+
+  // 2. Wet Riser Hydraulics (B2 Pump @ -7.80 m to Roof +137.60 m)
+  const Q = fireState.flowLpm / 60000; // m³/s
+  const D = fireState.pipeId / 1000;   // m
+  const C = 120;
+  const hfPerM = 10.67 * Math.pow(Q, 1.852) / (Math.pow(C, 1.852) * Math.pow(D, 4.87)); // m/m
+  const totalLift = 137.6 - (-7.8); // 145.4 m
+  const eqLenRoof = totalLift * 1.25;
+  const fricRoofBar = (hfPerM * eqLenRoof) * 0.0981;
+  const staticRoofBar = totalLift * 0.0981;
+  const pumpDutyBar = staticRoofBar + fricRoofBar + 3.5; // Ensures >= 3.5 bar residual at roof
+
+  // Pressure at selected active fire floor
+  const liftFlr = flrZ - (-7.8);
+  const fricFlrBar = (hfPerM * liftFlr * 1.25) * 0.0981;
+  const rawLvBar = pumpDutyBar - (liftFlr * 0.0981) - fricFlrBar;
+  const effLvBar = fireState.prv ? Math.min(4.5, rawLvBar) : rawLvBar;
+  const lvSafe = effLvBar >= 3.5 && effLvBar <= 7.0;
+
+  const fEl = document.getElementById('fKpiForce');
+  fEl.textContent = `${fOpen.toFixed(1)} N`;
+  fEl.style.color = fPass ? 'var(--ok)' : 'var(--fail)';
+  document.getElementById('fKpiForceSub').textContent = fPass ? `≤ 110 N PASS (55 Pa relief)` : `> 110 N FAIL — Door Jam Risk!`;
+
+  document.getElementById('fKpiFan').textContent = `${qDesign.toFixed(2)} m³/s`;
+  document.getElementById('fKpiFanSub').textContent = fireState.door === 'open' ? `25 Pa + 1.0 m/s open air seal` : `50 Pa closed | ${qLeak.toFixed(2)} m³/s leak`;
+
+  document.getElementById('fKpiHead').textContent = `${pumpDutyBar.toFixed(1)} bar`;
+  document.getElementById('fKpiHeadSub').textContent = `Stat ${staticRoofBar.toFixed(1)} + Fric ${fricRoofBar.toFixed(2)} + 3.5 bar`;
+
+  const lvEl = document.getElementById('fKpiLv');
+  lvEl.textContent = `${effLvBar.toFixed(1)} bar`;
+  lvEl.style.color = lvSafe ? 'var(--ok)' : 'var(--fail)';
+  document.getElementById('fKpiLvSub').textContent = fireState.prv
+    ? `Raw ${rawLvBar.toFixed(1)} bar → PRV Capped ≤4.5`
+    : (rawLvBar > 7.0 ? `UNSAFE > 7.0 bar HOSE WHIP!` : `Unregulated (${rawLvBar.toFixed(1)} bar)`);
+
+  const allPass = fPass && lvSafe;
+  const badge = document.getElementById('fireBadge');
+  badge.textContent = allPass ? 'NBC PART 4 PASS' : 'LIFE-SAFETY FAIL';
+  badge.className = allPass ? 'badge pass' : 'badge fail';
+
+  const callout = document.getElementById('fireCallout');
+  if (!allPass) {
+    callout.className = 'callout violation';
+    callout.innerHTML = !fPass
+      ? `<strong>Door Force Exceeded (${fOpen.toFixed(1)} N &gt; 110 N):</strong> Occupants cannot push open the escape door! Cap stairwell &Delta;P at 50 Pa using a 55 Pa barometric relief damper.`
+      : `<strong>Landing Valve Overpressure (${effLvBar.toFixed(1)} bar &gt; 7.0 bar):</strong> High-pressure hydrant hoses at L${String(fireState.flr).padStart(2,'0')} cause dangerous nozzle whip. Enable <strong>4.5 bar PRV</strong> landing valves!`;
+  } else {
+    callout.className = 'callout ok';
+    callout.innerHTML = `<strong>Compliant Life-Safety Envelope:</strong> Stairwell &Delta;P = ${fireState.dp} Pa (F<sub>open</sub> = ${fOpen.toFixed(1)} N &le; 110 N). B2 Fire Pump (${pumpDutyBar.toFixed(1)} bar) guarantees &ge;3.5 bar at L32 while 4.5 bar PRVs protect lower floors.`;
+  }
+
+  fireState.calc = { fOpen, fPass, qDesign, pumpDutyBar, rawLvBar, effLvBar, hfPerM, flrZ };
+}
+
+function drawFireCanvas() {
+  const { ctx, W, H } = setupCanvas('fireCanvas');
+  const col = getPalette();
+  const { fOpen, fPass, pumpDutyBar, rawLvBar, effLvBar, hfPerM, flrZ } = fireState.calc;
+
+  ctx.fillStyle = col.canvasBg;
+  ctx.fillRect(0, 0, W, H);
+
+  // ==================== LEFT HALF: STAIRCASE PRESSURIZATION DIAGRAM ====================
+  const lx = 24, ly = 24, lw = 510, lh = 552;
+  ctx.fillStyle = col.bg;
+  ctx.strokeStyle = col.border;
+  ctx.lineWidth = 1;
+  ctx.fillRect(lx, ly, lw, lh);
+  ctx.strokeRect(lx, ly, lw, lh);
+
+  ctx.fillStyle = col.accent;
+  ctx.font = '700 11.5px "Fira Code", monospace';
+  ctx.fillText('STAIRCASE PRESSURIZATION & DOOR FORCE (NBC PART 4)', lx + 16, ly + 24);
+
+  // 3-Zone Pressure Cascade Diagram
+  const zY = ly + 56, zH = 190;
+  // Stairwell
+  ctx.fillStyle = 'rgba(16,185,129,0.16)';
+  ctx.fillRect(lx + 18, zY, 150, zH);
+  ctx.strokeStyle = col.ok;
+  ctx.lineWidth = 1.5;
+  ctx.strokeRect(lx + 18, zY, 150, zH);
+  ctx.fillStyle = col.ok;
+  ctx.font = '700 11px "Fira Code", monospace';
+  ctx.fillText('ESCAPE STAIR', lx + 42, zY + 26);
+  ctx.font = '700 22px "Fira Code", monospace';
+  ctx.fillText(`+${fireState.dp} Pa`, lx + 46, zY + 102);
+  ctx.font = '500 9.5px "Fira Code", monospace';
+  ctx.fillText('VFD Fan + 55 Pa Relief', lx + 26, zY + 166);
+
+  // Fire Lobby
+  const lobP = Math.round(fireState.dp * 0.5);
+  ctx.fillStyle = 'rgba(59,130,246,0.14)';
+  ctx.fillRect(lx + 178, zY, 140, zH);
+  ctx.strokeStyle = col.steel;
+  ctx.strokeRect(lx + 178, zY, 140, zH);
+  ctx.fillStyle = col.steel;
+  ctx.font = '700 11px "Fira Code", monospace';
+  ctx.fillText('FIRE LOBBY', lx + 204, zY + 26);
+  ctx.font = '700 22px "Fira Code", monospace';
+  ctx.fillText(`+${lobP} Pa`, lx + 206, zY + 102);
+  ctx.font = '500 9.5px "Fira Code", monospace';
+  ctx.fillText('2-hr FRR Vestibule', lx + 190, zY + 166);
+
+  // Fire Floor
+  ctx.fillStyle = 'rgba(239,68,68,0.14)';
+  ctx.fillRect(lx + 328, zY, 162, zH);
+  ctx.strokeStyle = col.fail;
+  ctx.strokeRect(lx + 328, zY, 162, zH);
+  ctx.fillStyle = col.fail;
+  ctx.font = '700 11px "Fira Code", monospace';
+  ctx.fillText(`FIRE FLOOR L${String(fireState.flr).padStart(2,'0')}`, lx + 350, zY + 26);
+  ctx.font = '700 22px "Fira Code", monospace';
+  ctx.fillText(`−10 Pa`, lx + 362, zY + 102);
+  ctx.font = '500 9.5px "Fira Code", monospace';
+  ctx.fillText('Smoke Extract Active', lx + 344, zY + 166);
+
+  // Airflow arrows between zones
+  ctx.fillStyle = col.ok;
+  ctx.font = '700 10px "Fira Code", monospace';
+  ctx.fillText(fireState.door === 'open' ? '1.0 m/s →' : 'Leak →', lx + 148, zY + 132);
+  ctx.fillText('→', lx + 318, zY + 132);
+
+  // Door Opening Force Gauge (0..140 N with 110 N limit)
+  const gy = ly + 286, gx = lx + 18, gw = lw - 36;
+  ctx.fillStyle = col.text;
+  ctx.font = '700 11px "Fira Code", monospace';
+  ctx.fillText('DOOR OPENING FORCE CHECK (F_open ≤ 110 N)', gx, gy);
+  ctx.fillStyle = fPass ? col.ok : col.fail;
+  ctx.fillText(`${fOpen.toFixed(1)} N`, gx + gw - 62, gy);
+
+  ctx.fillStyle = col.bg2;
+  ctx.fillRect(gx, gy + 10, gw, 22);
+  ctx.strokeStyle = col.border;
+  ctx.strokeRect(gx, gy + 10, gw, 22);
+  ctx.fillStyle = fPass ? col.ok : col.fail;
+  ctx.fillRect(gx, gy + 10, Math.min(gw, (fOpen / 140) * gw), 22);
+
+  const lim110 = gx + (110 / 140) * gw;
+  ctx.strokeStyle = col.fail;
+  ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(lim110, gy + 6); ctx.lineTo(lim110, gy + 38); ctx.stroke();
+  ctx.lineWidth = 1;
+  ctx.fillStyle = col.fail;
+  ctx.font = '600 10px "Fira Code", monospace';
+  ctx.fillText('110 N MAX LIMIT', lim110 - 52, gy + 50);
+
+  // Equation breakdown box
+  ctx.fillStyle = col.bg2;
+  ctx.strokeStyle = col.border;
+  ctx.fillRect(gx, gy + 70, gw, 168);
+  ctx.strokeRect(gx, gy + 70, gw, 168);
+  ctx.fillStyle = col.accent;
+  ctx.font = '700 10.5px "Fira Code", monospace';
+  ctx.fillText('EN 12101-6 / NBC PHYSICS MODEL', gx + 14, gy + 94);
+  ctx.fillStyle = col.muted;
+  ctx.font = '500 10.5px "Fira Code", monospace';
+  const eqs = [
+    `F_open = F_closer + (ΔP · A_door · W) / [2(W − d_h)]`,
+    `       = ${fireState.fc} N + (${fireState.dp} × 2.10 × 1.0) / 1.80 = ${fOpen.toFixed(1)} N`,
+    ``,
+    `Closed Stair (50 Pa): Smoke blocked; relief @ 55 Pa`,
+    `Open Door (25 Pa):    VFD boosts to 1.0 m/s air seal`,
+    `Stair Separation:     22.9 m (> 1/3 diagonal = 20.2 m)`
+  ];
+  eqs.forEach((l, i) => ctx.fillText(l, gx + 14, gy + 118 + i * 20));
+
+  // ==================== RIGHT HALF: WET RISER PRESSURE VS ELEVATION CHART ====================
+  const rx = 552, ry = 24, rw = 524, rh = 552;
+  ctx.fillStyle = col.bg;
+  ctx.strokeStyle = col.border;
+  ctx.lineWidth = 1;
+  ctx.fillRect(rx, ry, rw, rh);
+  ctx.strokeRect(rx, ry, rw, rh);
+
+  ctx.fillStyle = col.accent;
+  ctx.font = '700 11.5px "Fira Code", monospace';
+  ctx.fillText('WET RISER HYDRAULIC PROFILE (B2 −7.8m → L32 +137.6m)', rx + 16, ry + 24);
+
+  // Plot area
+  const px = rx + 68, py = ry + 52, pw = rw - 94, ph = 420;
+  ctx.fillStyle = col.bg2;
+  ctx.fillRect(px, py, pw, ph);
+  ctx.strokeStyle = col.border;
+  ctx.strokeRect(px, py, pw, ph);
+
+  const maxP = 22; // bar
+  const pToX = (p) => px + (Math.max(0, Math.min(maxP, p)) / maxP) * pw;
+  const zToY = (z) => py + ph - ((z - (-7.8)) / (140.0 - (-7.8))) * ph;
+
+  // Safe Landing Valve Band (3.5 to 7.0 bar)
+  ctx.fillStyle = 'rgba(16,185,129,0.12)';
+  ctx.fillRect(pToX(3.5), py, pToX(7.0) - pToX(3.5), ph);
+
+  // Vertical Pressure Grid (0..22 bar)
+  ctx.font = '500 9.5px "Fira Code", monospace';
+  for (let p = 0; p <= 20; p += 5) {
+    const gx2 = pToX(p);
+    ctx.strokeStyle = col.grid;
+    ctx.beginPath(); ctx.moveTo(gx2, py); ctx.lineTo(gx2, py + ph); ctx.stroke();
+    ctx.fillStyle = col.muted;
+    ctx.fillText(`${p} bar`, gx2 - 12, py + ph + 16);
+  }
+
+  // 3.5 bar & 7.0 bar limit lines
+  ctx.strokeStyle = col.ok;
+  ctx.setLineDash([4, 4]);
+  ctx.beginPath(); ctx.moveTo(pToX(3.5), py); ctx.lineTo(pToX(3.5), py + ph); ctx.stroke();
+  ctx.strokeStyle = col.fail;
+  ctx.beginPath(); ctx.moveTo(pToX(7.0), py); ctx.lineTo(pToX(7.0), py + ph); ctx.stroke();
+  ctx.setLineDash([]);
+
+  // Horizontal Elevation Grid
+  [[-7.8, 'B2'], [0, 'G'], [24, 'L04'], [72, 'L17'], [137.6, 'L32']].forEach(([z, lbl]) => {
+    const gy2 = zToY(z);
+    ctx.strokeStyle = col.grid;
+    ctx.beginPath(); ctx.moveTo(px, gy2); ctx.lineTo(px + pw, gy2); ctx.stroke();
+    ctx.fillStyle = col.muted;
+    ctx.fillText(lbl, px - 34, gy2 + 3);
+  });
+
+  // Unregulated Hydraulic Grade Line (B2 -> L32)
+  ctx.strokeStyle = col.accent;
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  for (let z = -7.8; z <= 137.6; z += 4) {
+    const lift = z - (-7.8);
+    const pAtZ = pumpDutyBar - (lift * 0.0981) - (hfPerM * lift * 1.25 * 0.0981);
+    const xx = pToX(pAtZ), yy = zToY(z);
+    if (z === -7.8) ctx.moveTo(xx, yy);
+    else ctx.lineTo(xx, yy);
+  }
+  ctx.stroke();
+
+  // PRV Regulated Landing Valve Curve (if PRV ON)
+  if (fireState.prv) {
+    ctx.strokeStyle = col.ok;
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    for (let z = 0; z <= 137.6; z += 4) {
+      const lift = z - (-7.8);
+      const rawP = pumpDutyBar - (lift * 0.0981) - (hfPerM * lift * 1.25 * 0.0981);
+      const regP = Math.min(4.5, rawP);
+      const xx = pToX(regP), yy = zToY(z);
+      if (z === 0) ctx.moveTo(xx, yy);
+      else ctx.lineTo(xx, yy);
+    }
+    ctx.stroke();
+  }
+
+  // Highlight Active Fire Floor Operating Point
+  const actY = zToY(flrZ);
+  const actX = pToX(effLvBar);
+  ctx.fillStyle = (effLvBar >= 3.5 && effLvBar <= 7.0) ? col.ok : col.fail;
+  ctx.beginPath(); ctx.arc(actX, actY, 6, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = col.text;
+  ctx.font = '700 10px "Fira Code", monospace';
+  ctx.fillText(`L${String(fireState.flr).padStart(2,'0')}: ${effLvBar.toFixed(1)} bar`, actX + 10, actY + 4);
+
+  // Footer note inside chart panel
+  ctx.fillStyle = col.muted;
+  ctx.font = '500 10px "Fira Code", monospace';
+  ctx.fillText(`NBC Table 7: 200 m³ B2 Tank + 20 m³ Roof | 2×2,850 LPM Main + 2,850 LPM Diesel`, rx + 16, ry + 518);
+  ctx.fillText(`Green Band = 3.5–7.0 bar Safe Hydrant Window | Riser Pipe: PN25 DN ${fireState.pipeId === 154 ? '150' : '100'}`, rx + 16, ry + 536);
+}
+
+// =========================================================================
+// MAIN ANIMATION LOOP & INIT
+// =========================================================================
+let lastTs = performance.now();
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function frame(ts) {
+  const dt = reducedMotion ? 0 : Math.min(0.05, (ts - lastTs) / 1000);
+  lastTs = ts;
+  if (activeTab === 'hvac') drawHvacCanvas(dt);
+  else if (activeTab === 'vt') drawVtCanvas(dt);
+  else if (activeTab === 'bsmt') drawBsmtCanvas(dt);
+  else if (activeTab === 'fire') drawFireCanvas();
+  requestAnimationFrame(frame);
+}
+
+updateHvac();
+initVtCars();
+updateVt();
+updateBsmt();
+updateFire();
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

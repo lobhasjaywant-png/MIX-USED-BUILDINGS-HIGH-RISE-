@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MHR-120 | 1:20 MEP Void Coordinator &amp; Podium Atrium Smoke Simulator</title>
+<style>
+  :root {
+    --bg: #0b111e; --panel: #121a2b; --panel-2: #182338;
+    --border: rgba(148,163,184,0.18); --text: #e2e8f0; --muted: #94a3b8;
+    --cyan: #06b6d4; --green: #10b981; --amber: #f59e0b; --red: #ef4444; --blue: #3b82f6;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  [data-theme="light"] {
+    --bg: #f1f5f9; --panel: #ffffff; --panel-2: #f8fafc;
+    --border: rgba(15,23,42,0.12); --text: #0f172a; --muted: #475569;
+    --cyan: #0284c7; --green: #059669; --amber: #d97706; --red: #dc2626; --blue: #2563eb;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: var(--sans); min-height: 100vh; display: flex; flex-direction: column; }
+  header { background: var(--panel); border-bottom: 1px solid var(--border); padding: 12px 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+  .eyebrow { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--cyan); }
+  h1 { font-size: 17px; font-weight: 700; }
+  .tabs { display: flex; gap: 6px; background: var(--bg); padding: 4px; border-radius: 8px; border: 1px solid var(--border); }
+  .tab-btn { background: transparent; color: var(--muted); border: none; padding: 7px 12px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; }
+  .tab-btn.active { background: var(--cyan); color: #fff; }
+  .theme-btn { background: var(--panel-2); color: var(--text); border: 1px solid var(--border); padding: 6px 10px; border-radius: 6px; font-family: var(--mono); font-size: 11.5px; cursor: pointer; }
+  main { flex: 1; padding: 16px 20px; max-width: 1460px; width: 100%; margin: 0 auto; }
+  .module { display: none; }
+  .module.active { display: grid; grid-template-columns: 320px 1fr; gap: 16px; align-items: start; }
+  @media (max-width: 980px) { .module.active { grid-template-columns: 1fr; } }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+  .card-title { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 10px; }
+  .pill-stack { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+  .pill-btn { background: var(--panel-2); color: var(--muted); border: 1px solid var(--border); padding: 8px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; text-align: left; }
+  .pill-btn.active { background: rgba(6,182,212,0.15); color: var(--cyan); border-color: var(--cyan); }
+  .pill-btn.danger.active { background: rgba(239,68,68,0.15); color: var(--red); border-color: var(--red); }
+  .control-group { margin-bottom: 12px; }
+  .control-group label { display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; margin-bottom: 5px; }
+  .control-group label span { font-family: var(--mono); color: var(--cyan); }
+  input[type="range"] { width: 100%; accent-color: var(--cyan); }
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 12px; }
+  @media (max-width: 800px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+  .kpi { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
+  .k-lbl { font-family: var(--mono); font-size: 10px; color: var(--muted); text-transform: uppercase; }
+  .k-val { font-family: var(--mono); font-size: 17px; font-weight: 700; margin-top: 2px; }
+  .k-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .canvas-wrap { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+  canvas { display: block; width: 100%; height: auto; }
+  .note-box { background: var(--panel-2); border-left: 3px solid var(--cyan); padding: 9px 11px; border-radius: 0 6px 6px 0; font-size: 11.5px; color: var(--muted); line-height: 1.5; }
+  .note-box strong { color: var(--text); }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <div class="eyebrow">Track 03 // Cross-Track Coordination (Tracks 01, 02, 04, 05)</div>
+    <h1>1:20 MEP Ceiling Void Coordinator &amp; Podium Atrium Smoke Simulator</h1>
+  </div>
+  <div style="display:flex;gap:8px;align-items:center">
+    <div class="tabs">
+      <button class="tab-btn active" data-t="void" onclick="switchTab('void')">1. 1:20 MEP Void &amp; Firestop</button>
+      <button class="tab-btn" data-t="atrium" onclick="switchTab('atrium')">2. Podium Atrium Smoke (NFPA 92)</button>
+    </div>
+    <button class="theme-btn" id="themeBtn" onclick="toggleTheme()">LIGHT</button>
+  </div>
+</header>
+
+<main>
+  <!-- MODULE 1: 1:20 MEP VOID -->
+  <section id="mod-void" class="module active">
+    <aside class="card">
+      <div class="card-title">Select 1:20 Architectural Condition</div>
+      <div class="pill-stack">
+        <button class="pill-btn active" data-v="office" onclick="setVoidMode('office')">1. Typical Office (4.0m F2F | 225mm PT Slab)</button>
+        <button class="pill-btn" data-v="basement" onclick="setVoidMode('basement')">2. Basement B1 (3.6m F2F | 450mm Band-Beam)</button>
+        <button class="pill-btn" data-v="truss" onclick="setVoidMode('truss')">3. L04/L18 Vierendeel Truss MEP Pass-Through</button>
+        <button class="pill-btn" data-v="facade" onclick="setVoidMode('facade')">4. Facade Slab-Edge 3-hr Safing + Window Sprink.</button>
+      </div>
+      <div class="note-box" id="voidNote">
+        <strong>Priority Hierarchy:</strong> Gravity drainage (1:40) &rarr; Primary DOAS duct (350mm) &rarr; Crossover CHW/Sprinkler/Cable Trays (150mm) &rarr; Terminal FCU/Lights (75mm grid). Yields <strong>3,150 mm clear</strong>!
+      </div>
+    </aside>
+
+    <div>
+      <div class="kpi-grid">
+        <div class="kpi"><div class="k-lbl">Floor-to-Floor</div><div class="k-val" id="vkF2f" style="color:var(--cyan)">4,000 mm</div><div class="k-sub" id="vkF2fSub">PT Flat Slab 225 mm</div></div>
+        <div class="kpi"><div class="k-lbl">MEP Service Zone</div><div class="k-val" id="vkMep" style="color:var(--amber)">550 mm</div><div class="k-sub" id="vkMepSub">350mm Duct + 150mm Cross</div></div>
+        <div class="kpi"><div class="k-lbl">Net Clear Height</div><div class="k-val" id="vkClr" style="color:var(--green)">3,150 mm</div><div class="k-sub" id="vkClrSub">Meets Grade-A &ge; 2.95 m</div></div>
+        <div class="kpi"><div class="k-lbl">Firestop / Isolation</div><div class="k-val" id="vkFire">2-hr FSD</div><div class="k-sub" id="vkFireSub">Intum. Collar + Bund Curb</div></div>
+      </div>
+      <div class="canvas-wrap"><canvas id="voidCanvas" width="1020" height="540"></canvas></div>
+    </div>
+  </section>
+
+  <!-- MODULE 2: ATRIUM SMOKE -->
+  <section id="mod-atrium" class="module">
+    <aside class="card">
+      <div class="card-title">NFPA 92 Atrium Smoke Control</div>
+      <div class="control-group">
+        <label>Retail Fire Convective HRR (Qc) <span id="qcVal">2,500 kW</span></label>
+        <input type="range" id="qcSlider" min="1500" max="5000" step="250" value="2500" oninput="updateAtrium()">
+      </div>
+      <div class="control-group">
+        <label>Atrium Clear Height (Z) <span id="zVal">15.0 m</span></label>
+        <input type="range" id="zSlider" min="10" max="18" step="0.5" value="15.0" oninput="updateAtrium()">
+      </div>
+      <div class="pill-stack">
+        <button class="pill-btn active" id="curtainBtn" onclick="toggleCurtains()">Motorized DH Smoke Curtains: DEPLOYED</button>
+      </div>
+      <div class="note-box" id="atriumNote">
+        <strong>NFPA 92 Proof:</strong> Deploying <strong>EN 12101-1 DH</strong> smoke curtains at L1–L3 shopfronts prevents a wide balcony spill plume, cutting required roof smoke extract by <strong>~59%</strong>!
+      </div>
+    </aside>
+
+    <div>
+      <div class="kpi-grid">
+        <div class="kpi"><div class="k-lbl">Smoke Mass Flow (M)</div><div class="k-val" id="akMass" style="color:var(--amber)">92.4 kg/s</div><div class="k-sub" id="akMassSub">Axisymmetric Plume</div></div>
+        <div class="kpi"><div class="k-lbl">Roof Extract Rate</div><div class="k-val" id="akExh" style="color:var(--red)">97.3 m&sup3;/s</div><div class="k-sub" id="akExhSub">4 &times; 25 m&sup3;/s F300 Fans</div></div>
+        <div class="kpi"><div class="k-lbl">Ground Make-Up (80%)</div><div class="k-val" id="akMake" style="color:var(--green)">77.8 m&sup3;/s</div><div class="k-sub">Velocity &lt; 1.0 m/s (No Shear)</div></div>
+        <div class="kpi"><div class="k-lbl">Smoke Layer Base</div><div class="k-val" id="akLayer" style="color:var(--cyan)">+15.5 m</div><div class="k-sub">3.0 m Top Reservoir Clear</div></div>
+      </div>
+      <div class="canvas-wrap"><canvas id="atriumCanvas" width="1020" height="540"></canvas></div>
+    </div>
+  </section>
+</main>
+
+<script>
+let tab = 'void', voidMode = 'office', curtains = true, tAnim = 0;
+let smokePts = Array.from({length: 130}, () => ({ x: 510, y: 460, vx: 0, vy: -80, r: 4 }));
+
+function toggleTheme() {
+  const html = document.documentElement;
+  const isLight = html.getAttribute('data-theme') === 'light';
+  html.setAttribute('data-theme', isLight ? 'dark' : 'light');
+  document.getElementById('themeBtn').textContent = isLight ? 'LIGHT' : 'DARK';
+}
+function switchTab(t) {
+  tab = t;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.t === t));
+  document.getElementById('mod-void').classList.toggle('active', t === 'void');
+  document.getElementById('mod-atrium').classList.toggle('active', t === 'atrium');
+}
+function col() {
+  const l = document.documentElement.getAttribute('data-theme') === 'light';
+  return {
+    bg: l ? '#f8fafc' : '#0f172a', card: l ? '#ffffff' : '#162033',
+    grid: l ? 'rgba(15,23,42,0.08)' : 'rgba(148,163,184,0.12)',
+    slab: l ? '#94a3b8' : '#475569', text: l ? '#0f172a' : '#e2e8f0',
+    muted: l ? '#475569' : '#94a3b8', cyan: l ? '#0284c7' : '#06b6d4',
+    green: l ? '#059669' : '#10b981', amber: l ? '#d97706' : '#f59e0b',
+    red: l ? '#dc2626' : '#ef4444', blue: l ? '#2563eb' : '#38bdf8'
+  };
+}
+
+function setVoidMode(m) {
+  voidMode = m;
+  document.querySelectorAll('[data-v]').forEach(b => b.classList.toggle('active', b.dataset.v === m));
+  const map = {
+    office:   ['4,000 mm', 'PT Flat Slab 225 mm', '550 mm', '350mm Duct + 150mm Cross', '3,150 mm', 'Meets Grade-A >= 2.95m', '2-hr FSD', 'Intum. Collar + Bund Curb', '<strong>Priority Hierarchy:</strong> Gravity drainage (1:40) &rarr; Primary DOAS duct (350mm) &rarr; Crossover CHW/Sprinkler/Cable Trays (150mm) &rarr; Terminal FCU/Lights (75mm grid). Yields <strong>3,150 mm clear</strong>!'],
+    basement: ['3,600 mm', '225mm Slab + 225mm Band', '200–320 mm', 'Jet Fans Between Beams', '2,950 mm', '>> 2,400 mm DCR Minimum', '4-hr FRR', 'Wire-Caged 68°C Heads', '<strong>B1/B2 Soffit Stack:</strong> 50 N F300 Jet Fans (280mm) tuck between 450mm PT band-beams (3,055mm clear). Crossing sprinkler/drain pipes under beams still leave <strong>2,950 mm clear</strong>!'],
+    truss:    ['5,400 mm', 'L04 / L18 Steel Vierendeel', '2,800 mm', 'Open Truss Panel Bays', 'STC 60+', 'Inertia Base + Springs', '2-hr Split', 'Refuge vs Plant Segregated', '<strong>L04/L18 Outrigger Pass-Through:</strong> Storey-deep Vierendeel panels (2.8m &times; 2.8m) let 1,600mm DOAS &amp; DN300/450 CHW/CW headers pass straight through over STC 60+ acoustic floating slabs.'],
+    facade:   ['4,000 mm', '125mm Slab-Edge Gap', '96 kg/m³', 'Compressed Stone-Wool', '3-hr EI', 'NBC Cl. 3.4.10.2 + Spray', '<= 600 mm', 'Perimeter Window Sprink.', '<strong>Facade Firestop (Track 04):</strong> 125mm perimeter gap packed w/ compressed 96 kg/m³ rockwool safing clipped to slab + 3mm elastomeric spray + window sprinkler &le; 600mm from DGU!']
+  };
+  const d = map[m];
+  document.getElementById('vkF2f').textContent = d[0]; document.getElementById('vkF2fSub').textContent = d[1];
+  document.getElementById('vkMep').textContent = d[2]; document.getElementById('vkMepSub').textContent = d[3];
+  document.getElementById('vkClr').textContent = d[4]; document.getElementById('vkClrSub').textContent = d[5];
+  document.getElementById('vkFire').textContent = d[6]; document.getElementById('vkFireSub').textContent = d[7];
+  document.getElementById('voidNote').innerHTML = d[8];
+}
+
+function drawVoidCanvas() {
+  const c = document.getElementById('voidCanvas'), ctx = c.getContext('2d'), C = col();
+  ctx.fillStyle = C.bg; ctx.fillRect(0, 0, c.width, c.height);
+  ctx.strokeStyle = C.grid; ctx.lineWidth = 1;
+  for (let x = 0; x < c.width; x += 40) { ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,c.height); ctx.stroke(); }
+  for (let y = 0; y < c.height; y += 40) { ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(c.width,y); ctx.stroke(); }
+
+  ctx.fillStyle = C.cyan; ctx.font = 'bold 13px ui-monospace, monospace';
+  if (voidMode === 'office') {
+    ctx.fillText('1:20 SECTION — TYPICAL OFFICE FLOOR (4,000 mm F2F | 225 mm PT FLAT SLAB)', 35, 36);
+    // Upper PT Slab
+    ctx.fillStyle = C.slab; ctx.fillRect(60, 70, 900, 48);
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 11px ui-monospace, monospace';
+    ctx.fillText('225 mm POST-TENSIONED FLAT SLAB (NO CORE-DRILLING NEAR TENDONS)', 250, 98);
+    // Primary DOAS Duct
+    ctx.fillStyle = 'rgba(6,182,212,0.28)'; ctx.strokeStyle = C.cyan; ctx.lineWidth = 2;
+    ctx.fillRect(140, 126, 260, 82); ctx.strokeRect(140, 126, 260, 82);
+    ctx.fillStyle = C.cyan; ctx.fillText('DOAS FRESH AIR (350×600)', 165, 172);
+    // Gravity Drain
+    ctx.fillStyle = 'rgba(16,185,129,0.28)'; ctx.strokeStyle = C.green;
+    ctx.fillRect(460, 134, 150, 34); ctx.strokeRect(460, 134, 150, 34);
+    ctx.fillStyle = C.green; ctx.fillText('GRAVITY DRAIN 1:40', 472, 155);
+    // Secondary Crossover: CHW + Sprinkler + Trays
+    ctx.fillStyle = 'rgba(59,130,246,0.28)'; ctx.strokeStyle = C.blue;
+    ctx.fillRect(100, 218, 780, 38); ctx.strokeRect(100, 218, 780, 38);
+    ctx.fillStyle = C.blue; ctx.fillText('CROSSOVER STRATUM (150 mm): CHW S/R + SPRINKLER MAIN + POWER/ELV TRAYS (300mm SEP.)', 135, 241);
+    // Terminal FCU in adjacent structural pocket
+    ctx.fillStyle = 'rgba(245,158,11,0.25)'; ctx.strokeStyle = C.amber;
+    ctx.fillRect(660, 140, 200, 62); ctx.strokeRect(660, 140, 200, 62);
+    ctx.fillStyle = C.amber; ctx.fillText('EC-MOTOR FCU (240mm)', 685, 176);
+    // Ceiling Grid
+    ctx.strokeStyle = C.text; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(60, 276); ctx.lineTo(960, 276); ctx.stroke();
+    ctx.fillStyle = C.text; ctx.fillText('ACOUSTIC CEILING PLANE (-850 mm) — 600×600 ACCESS + LED + SPRINKLER DROPS', 180, 298);
+    // Floor below
+    ctx.fillStyle = C.slab; ctx.fillRect(60, 470, 900, 40);
+    // Clear height arrow
+    ctx.strokeStyle = C.green; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(920, 278); ctx.lineTo(920, 468); ctx.stroke();
+    ctx.fillStyle = C.green; ctx.font = 'bold 13px ui-monospace, monospace';
+    ctx.fillText('3,150 mm CLEAR', 775, 380);
+  } else if (voidMode === 'basement') {
+    ctx.fillText('1:20 SECTION — BASEMENT B1 (3,600 mm F2F | 450 mm PT BAND-BEAM + JET FANS)', 35, 36);
+    ctx.fillStyle = C.slab;
+    ctx.fillRect(60, 70, 900, 46); // 225mm slab
+    ctx.fillRect(110, 116, 130, 50); // Band beam left
+    ctx.fillRect(760, 116, 130, 50); // Band beam right
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 11px ui-monospace, monospace';
+    ctx.fillText('450 mm PT BAND-BEAM (8.4 m GRID)', 75, 146);
+    ctx.fillText('450 mm PT BAND-BEAM', 755, 146);
+    // Slim Jet fan between beams
+    ctx.fillStyle = 'rgba(6,182,212,0.3)'; ctx.strokeStyle = C.cyan; ctx.lineWidth = 2;
+    ctx.fillRect(410, 122, 180, 58); ctx.strokeRect(410, 122, 180, 58);
+    ctx.fillStyle = C.cyan; ctx.fillText('50 N F300 JET FAN (280mm)', 418, 155);
+    // Crossing sprinkler & drain under band beam
+    ctx.fillStyle = 'rgba(239,68,68,0.28)'; ctx.strokeStyle = C.red;
+    ctx.fillRect(90, 174, 820, 34); ctx.strokeRect(90, 174, 820, 34);
+    ctx.fillStyle = C.red; ctx.fillText('OH-2 SPRINKLER MAIN (68°C WIRE-CAGED) + STORM/OWS DRAIN (>= 1.0m FROM JET CONE)', 140, 196);
+    ctx.fillStyle = C.slab; ctx.fillRect(60, 470, 900, 40);
+    ctx.strokeStyle = C.green; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(920, 210); ctx.lineTo(920, 468); ctx.stroke();
+    ctx.fillStyle = C.green; ctx.font = 'bold 13px ui-monospace, monospace';
+    ctx.fillText('2,950 mm MIN CLEAR (>> 2,400 mm)', 640, 345);
+  } else if (voidMode === 'truss') {
+    ctx.fillText('1:20 SECTION — L04 / L18 VIERENDEEL OUTRIGGER MEP PASS-THROUGH (5.4 m F2F)', 35, 36);
+    // Top & Bottom chords
+    ctx.fillStyle = C.slab; ctx.fillRect(60, 70, 900, 42); ctx.fillRect(60, 450, 900, 50);
+    ctx.fillStyle = C.amber;
+    ctx.fillRect(100, 112, 55, 338); ctx.fillRect(460, 112, 55, 338); ctx.fillRect(820, 112, 55, 338);
+    ctx.fillStyle = '#0f172a'; ctx.font = 'bold 10px ui-monospace, monospace';
+    ctx.fillText('E350', 112, 280); ctx.fillText('TRUSS', 470, 280); ctx.fillText('POST', 834, 280);
+    // Open bays carrying giant MEP
+    ctx.fillStyle = 'rgba(6,182,212,0.28)'; ctx.strokeStyle = C.cyan; ctx.lineWidth = 2;
+    ctx.fillRect(180, 150, 250, 130); ctx.strokeRect(180, 150, 250, 130);
+    ctx.fillStyle = C.cyan; ctx.font = 'bold 11px ui-monospace, monospace';
+    ctx.fillText('1600×900 DOAS TRUNK', 230, 220);
+    ctx.fillStyle = 'rgba(59,130,246,0.28)'; ctx.strokeStyle = C.blue;
+    ctx.fillRect(540, 165, 250, 95); ctx.strokeRect(540, 165, 250, 95);
+    ctx.fillStyle = C.blue; ctx.fillText('DN300/450 CHW & CW HEADERS', 565, 218);
+    // Floating inertia pad
+    ctx.fillStyle = C.green; ctx.fillRect(540, 418, 250, 32);
+    ctx.fillStyle = '#0f172a'; ctx.fillText('STC 60+ INERTIA BASE + SPRINGS', 558, 438);
+  } else {
+    ctx.fillText('1:20 DETAIL — FACADE SLAB-EDGE 3-HR FIRESTOP & WINDOW SPRINKLER (TRACK 04)', 35, 36);
+    ctx.fillStyle = C.slab; ctx.fillRect(80, 220, 480, 65);
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 11px ui-monospace, monospace';
+    ctx.fillText('225 mm PT FLOOR SLAB + HTA-CE CAST-IN ANCHOR', 130, 256);
+    // Safing 125mm gap
+    ctx.fillStyle = C.red; ctx.fillRect(560, 220, 75, 65);
+    ctx.fillStyle = '#fff'; ctx.fillText('3-HR', 578, 248); ctx.fillText('SAFING', 572, 265);
+    // Curtain wall mullion & DGU
+    ctx.fillStyle = C.cyan; ctx.fillRect(635, 80, 24, 390);
+    ctx.fillStyle = 'rgba(56,189,248,0.25)'; ctx.fillRect(665, 80, 22, 160); ctx.fillRect(665, 300, 22, 170);
+    ctx.fillStyle = C.amber; ctx.fillRect(665, 240, 22, 60); // BIPV spandrel
+    ctx.fillStyle = C.text;
+    ctx.fillText('125mm COMPRESSED 96 kg/m³ STONE WOOL + 3mm SPRAY', 560, 195);
+    ctx.fillStyle = C.amber; ctx.fillText('820 kWp BIPV SPANDREL (MLPE <30V/30s SHUTDOWN)', 675, 275);
+    // Window sprinkler
+    ctx.strokeStyle = C.red; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(220, 140); ctx.lineTo(510, 140); ctx.lineTo(510, 165); ctx.stroke();
+    ctx.fillStyle = C.red; ctx.beginPath(); ctx.arc(510, 170, 7, 0, Math.PI*2); ctx.fill();
+    ctx.fillText('WINDOW SPRINKLER (<= 600 mm FROM GLASS)', 240, 125);
+  }
+}
+
+function updateAtrium() {
+  const Qc = parseFloat(document.getElementById('qcSlider').value);
+  const Z = parseFloat(document.getElementById('zSlider').value);
+  document.getElementById('qcVal').textContent = `${Qc.toLocaleString()} kW`;
+  document.getElementById('zVal').textContent = `${Z.toFixed(1)} m`;
+
+  const rho = 0.95;
+  let M = 0;
+  if (curtains) {
+    M = 0.071 * Math.pow(Qc, 1/3) * Math.pow(Z, 5/3) + 0.0018 * Qc;
+    document.getElementById('akMassSub').textContent = 'Curtained Axisymmetric Plume';
+    document.getElementById('akExhSub').textContent = `${Math.ceil(M/rho/25)} × 25 m³/s F300 Fans`;
+  } else {
+    M = 0.36 * Math.pow(Qc * 64, 1/3) * (Z - 4.5 + 0.25 * 4.5);
+    document.getElementById('akMassSub').textContent = 'UN-CURTAINED Balcony Spill (8m)!';
+    document.getElementById('akExhSub').textContent = `${Math.ceil(M/rho/25)} × 25 m³/s F300 Fans (MASSIVE!)`;
+  }
+  const V = M / rho;
+  document.getElementById('akMass').textContent = `${M.toFixed(1)} kg/s`;
+  document.getElementById('akExh').textContent = `${V.toFixed(1)} m³/s`;
+  document.getElementById('akMake').textContent = `${(V * 0.80).toFixed(1)} m³/s`;
+  document.getElementById('akLayer').textContent = `+${(Z + 0.5).toFixed(1)} m`;
+}
+
+function toggleCurtains() {
+  curtains = !curtains;
+  const b = document.getElementById('curtainBtn');
+  b.textContent = curtains ? 'Motorized DH Smoke Curtains: DEPLOYED' : 'Smoke Curtains: OFF (Balcony Spill!)';
+  b.classList.toggle('active', curtains);
+  b.classList.toggle('danger', !curtains);
+  updateAtrium();
+}
+
+function drawAtriumCanvas(dt) {
+  const c = document.getElementById('atriumCanvas'), ctx = c.getContext('2d'), C = col();
+  ctx.fillStyle = C.bg; ctx.fillRect(0, 0, c.width, c.height);
+  const ax = 240, aw = 540, topY = 55, botY = 485;
+
+  // Retail floors L1-L3 left & right
+  ctx.fillStyle = C.card; ctx.strokeStyle = C.slab; ctx.lineWidth = 2;
+  [180, 280, 380].forEach((fy, idx) => {
+    ctx.fillRect(60, fy, 180, 16); ctx.strokeRect(60, fy, 180, 16);
+    ctx.fillRect(780, fy, 180, 16); ctx.strokeRect(780, fy, 180, 16);
+    ctx.fillStyle = C.muted; ctx.font = '10px ui-monospace, monospace';
+    ctx.fillText(`L${3-idx} RETAIL`, 70, fy - 6);
+    ctx.fillStyle = C.card;
+  });
+
+  // Ground floor
+  ctx.fillStyle = C.slab; ctx.fillRect(60, botY, 900, 24);
+  // Roof
+  ctx.fillRect(60, topY, 900, 20);
+  // Smoke reservoir band
+  ctx.fillStyle = 'rgba(239,68,68,0.16)';
+  ctx.fillRect(ax, topY + 20, aw, 75);
+  ctx.fillStyle = C.red; ctx.font = 'bold 11px ui-monospace, monospace';
+  ctx.fillText('3.0 m SMOKE RESERVOIR + ROOF F300 EXTRACT FANS', ax + 110, topY + 52);
+
+  // Motorized DH smoke curtains
+  if (curtains) {
+    ctx.fillStyle = C.cyan;
+    [196, 296, 396].forEach(cy => {
+      ctx.fillRect(ax - 2, cy, 8, 52);
+      ctx.fillRect(ax + aw - 6, cy, 8, 52);
+    });
+    ctx.fillStyle = C.cyan; ctx.fillText('DH SMOKE CURTAINS DEPLOYED', ax + 10, 228);
+  }
+
+  // Ground Make-up air arrows (<1.0 m/s)
+  ctx.strokeStyle = C.green; ctx.lineWidth = 3;
+  [[70, 455, 160, 455], [950, 455, 860, 455]].forEach(a => {
+    ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(a[2], a[3]); ctx.stroke();
+  });
+  ctx.fillStyle = C.green; ctx.fillText('MAKE-UP <1.0 m/s', 75, 442); ctx.fillText('MAKE-UP <1.0 m/s', 825, 442);
+
+  // Fire source
+  const fx = curtains ? 510 : 210;
+  const fy = curtains ? 475 : 374;
+  ctx.fillStyle = C.red; ctx.beginPath(); ctx.arc(fx, fy, 16, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = '#fff'; ctx.font = 'bold 10px ui-monospace, monospace';
+  ctx.fillText('FIRE', fx - 12, fy + 4);
+
+  // Smoke plume particles
+  const Qc = parseFloat(document.getElementById('qcSlider').value);
+  smokePts.forEach(p => {
+    p.y -= (90 + Qc * 0.015) * dt;
+    const spread = (botY - p.y) * (curtains ? 0.16 : 0.34);
+    p.x += (Math.random() - 0.5) * 45 * dt + (curtains ? 0 : 40 * dt);
+    if (p.y < topY + 25) {
+      p.y = fy - 5;
+      p.x = fx + (Math.random() - 0.5) * 24;
+    }
+    ctx.fillStyle = `rgba(239,68,68,${0.3 + 0.4 * ((p.y - topY)/400)})`;
+    ctx.beginPath(); ctx.arc(p.x, p.y, 4 + spread * 0.08, 0, Math.PI*2); ctx.fill();
+  });
+}
+
+let last = performance.now();
+function frame(ts) {
+  const dt = Math.min(0.05, (ts - last)/1000); last = ts; tAnim += dt;
+  if (tab === 'void') drawVoidCanvas();
+  else drawAtriumCanvas(dt);
+  requestAnimationFrame(frame);
+}
+setVoidMode('office');
+updateAtrium();
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

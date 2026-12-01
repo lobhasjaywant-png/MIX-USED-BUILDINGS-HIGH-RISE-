@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Track 01 · Mixed-Use Core &amp; Substructure Interface Architecture</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:       #f5f5f5;
+      --color-paper-2:     #ececec;
+      --color-ink:         #2d3142;
+      --color-muted:       #4f5d75;
+      --color-soft:        #5a6580;
+      --color-rule:        rgba(45,49,66,0.12);
+      --color-accent:      #bf4520;
+      --color-accent-tint: rgba(191,69,32,0.08);
+      --color-link:        #2e5aa8;
+      --font-sans:   'Geist', system-ui, sans-serif;
+      --font-serif:  'Instrument Serif', 'Noto Serif', 'Noto Serif KR', serif;
+      --font-mono:   'Geist Mono', ui-monospace, Menlo, monospace;
+    }
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      min-height: 100vh;
+      padding: 3rem 2rem;
+      color: var(--color-ink);
+    }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .header { margin-bottom: 2rem; }
+    .header-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.6rem;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 3vw + 1rem, 2.4rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      color: var(--color-ink);
+      margin-bottom: 0.5rem;
+    }
+    .subtitle {
+      font-family: var(--font-sans);
+      font-size: 0.98rem;
+      line-height: 1.55;
+      color: var(--color-muted);
+      max-width: 64ch;
+    }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    svg { width: 100%; min-width: 960px; display: block; }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr 0.9fr;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+    @media (max-width: 820px) { .cards { grid-template-columns: 1fr; } }
+    .card {
+      background: #ffffff;
+      border-radius: 6px;
+      border: 1px solid var(--color-rule);
+      padding: 1.25rem;
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid rgba(45,49,66,0.08);
+    }
+    .card-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+    .card-dot.coral { background: var(--color-accent); }
+    .card-dot.ink   { background: var(--color-ink); }
+    .card-dot.link  { background: var(--color-link); }
+    .card h3 { font-size: 0.875rem; font-weight: 600; color: var(--color-ink); }
+    .card ul { list-style: none; color: var(--color-muted); font-size: 0.8125rem; line-height: 1.55; }
+    .card li { margin-bottom: 0.35rem; padding-left: 0.875rem; position: relative; }
+    .card li::before { content: '—'; position: absolute; left: 0; color: rgba(45,49,66,0.28); font-size: 0.75rem; }
+    .footer {
+      margin-top: 2rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid rgba(45,49,66,0.10);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      color: var(--color-soft);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <p class="header-eyebrow">Architecture · Track 01 · Mixed-Use Coupling</p>
+      <h1>Basement-to-Tower Circulation, Grid &amp; Core Interface</h1>
+      <p class="subtitle">Vertical segregation of basement parking shuttles, retail podium spans, transfer/refuge decks, and sky-lobby shaft drop-offs on an aligned 8.4m × 16.8m super-bay structural grid.</p>
+    </div>
+
+    <div class="diagram-container">
+      <svg viewBox="0 0 960 624" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="core-interface-title core-interface-desc">
+        <title id="core-interface-title">Mixed-Use Core and Basement Interface Architecture</title>
+        <desc id="core-interface-desc">Architecture schematic showing vehicle and passenger flow from the two-level basement through the 50 Pa shuttle airlock, retail podium, transfer deck, low-rise core, and sky lobby to the high-rise tower.</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/>
+          </marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#bf4520"/>
+          </marker>
+          <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/>
+          </marker>
+        </defs>
+
+        <!-- Background -->
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+
+        <!-- Zones (painted BEFORE arrows and nodes) -->
+        <rect x="36" y="36" width="888" height="176" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+        <rect x="48" y="40" width="188" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="142" y="49" fill="#5a6580" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.14em">SUBSTRUCTURE · 8.4×16.8M GRID</text>
+
+        <rect x="36" y="244" width="888" height="296" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+        <rect x="48" y="248" width="212" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="154" y="257" fill="#5a6580" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.14em">SUPERSTRUCTURE · 50.4×33.6M TOWER</text>
+
+        <!-- Connectors (drawn BEFORE boxes; orthogonal only; 6-10px label mask gap) -->
+        <line x1="216" y1="132" x2="292" y2="132" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <rect x="236" y="110" width="36" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="254" y="119" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">1:10</text>
+
+        <line x1="452" y1="132" x2="532" y2="132" stroke="#bf4520" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+        <rect x="468" y="110" width="48" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="492" y="119" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">RPWD</text>
+
+        <line x1="764" y1="132" x2="712" y2="132" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+        <rect x="720" y="110" width="36" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="738" y="119" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">LIFT</text>
+
+        <line x1="622" y1="184" x2="622" y2="288" stroke="#bf4520" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+        <rect x="632" y="224" width="76" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="670" y="233" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">BMT SHUTTLE</text>
+
+        <line x1="532" y1="332" x2="452" y2="332" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <rect x="464" y="310" width="56" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="492" y="319" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">ALIGNED</text>
+
+        <line x1="292" y1="332" x2="216" y2="332" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+        <rect x="228" y="310" width="52" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="254" y="319" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">6 LOCAL</text>
+
+        <path d="M 622,376 V 464 Q 622,472 614,472 H 452" fill="none" stroke="#bf4520" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+        <rect x="500" y="450" width="76" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="538" y="459" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">4 SHUTTLES</text>
+
+        <line x1="136" y1="376" x2="136" y2="428" stroke="#4f5d75" stroke-width="1.0" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+        <rect x="144" y="396" width="56" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="172" y="405" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">STACKED</text>
+
+        <line x1="292" y1="472" x2="216" y2="472" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+        <rect x="226" y="450" width="56" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="254" y="459" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">RECLAIMS</text>
+
+        <!-- Node 1: Ramp -->
+        <rect x="56" y="80" width="160" height="104" rx="6" fill="#f5f5f5"/>
+        <rect x="56" y="80" width="160" height="104" rx="6" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/>
+        <rect x="64" y="88" width="36" height="12" rx="2" fill="transparent" stroke="rgba(90,101,128,0.40)" stroke-width="0.8"/>
+        <text x="82" y="97" fill="#5a6580" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">RAMP</text>
+        <text x="136" y="130" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">1:10 Helix Ramp</text>
+        <text x="136" y="148" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">3.5m trans · 2.4m clr</text>
+
+        <!-- Node 2: B1 Parking & EV -->
+        <rect x="292" y="80" width="160" height="104" rx="6" fill="#f5f5f5"/>
+        <rect x="292" y="80" width="160" height="104" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <rect x="300" y="88" width="28" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+        <text x="314" y="97" fill="#2d3142" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">B1</text>
+        <text x="372" y="130" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">EV &amp; RPwD Bays</text>
+        <text x="372" y="148" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">230 ECS · 20% EV</text>
+
+        <!-- Node 3: 50 Pa Shuttle Airlock (FOCAL 1) -->
+        <rect x="532" y="80" width="180" height="104" rx="6" fill="#f5f5f5"/>
+        <rect x="532" y="80" width="180" height="104" rx="6" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+        <rect x="540" y="88" width="48" height="12" rx="2" fill="transparent" stroke="rgba(191,69,32,0.50)" stroke-width="0.8"/>
+        <text x="564" y="97" fill="#bf4520" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">AIRLOCK</text>
+        <text x="622" y="130" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">50 Pa Shuttle Lobby</text>
+        <text x="622" y="148" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">2h fire · B2–G only</text>
+
+        <!-- Node 4: B2 Plant & Stackers -->
+        <rect x="764" y="80" width="140" height="104" rx="6" fill="#f5f5f5"/>
+        <rect x="764" y="80" width="140" height="104" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+        <rect x="772" y="88" width="28" height="12" rx="2" fill="transparent" stroke="rgba(79,93,117,0.50)" stroke-width="0.8"/>
+        <text x="786" y="97" fill="#4f5d75" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">B2</text>
+        <text x="834" y="130" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Plant &amp; Stackers</text>
+        <text x="834" y="148" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">1050m² · 200+ ECS</text>
+
+        <!-- Node 5: G-L3 Retail Podium -->
+        <rect x="532" y="288" width="180" height="88" rx="6" fill="#f5f5f5"/>
+        <rect x="532" y="288" width="180" height="88" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <rect x="540" y="296" width="44" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+        <text x="562" y="305" fill="#2d3142" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">PODIUM</text>
+        <text x="622" y="334" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">G–L3 Retail Podium</text>
+        <text x="622" y="352" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">84×67.2m · seg lobbies</text>
+
+        <!-- Node 6: L04 Transfer & Refuge -->
+        <rect x="292" y="288" width="160" height="88" rx="6" fill="#f5f5f5"/>
+        <rect x="292" y="288" width="160" height="88" rx="6" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+        <rect x="300" y="296" width="36" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.22)" stroke-width="0.8"/>
+        <text x="318" y="305" fill="#5a6580" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">DECK</text>
+        <text x="372" y="334" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">L04 Transfer Deck</text>
+        <text x="372" y="352" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Refuge #1 · STC 60+</text>
+
+        <!-- Node 7: L05-L16 Low-Rise Tower -->
+        <rect x="56" y="288" width="160" height="88" rx="6" fill="#f5f5f5"/>
+        <rect x="56" y="288" width="160" height="88" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <rect x="64" y="296" width="44" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+        <text x="86" y="305" fill="#2d3142" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">ZONE A</text>
+        <text x="136" y="334" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">L05–L16 Low-Rise</text>
+        <text x="136" y="352" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">12 shafts · NTG 78.3%</text>
+
+        <!-- Node 8: L17 Sky Lobby (FOCAL 2) -->
+        <rect x="292" y="428" width="160" height="88" rx="6" fill="#f5f5f5"/>
+        <rect x="292" y="428" width="160" height="88" rx="6" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+        <rect x="300" y="436" width="32" height="12" rx="2" fill="transparent" stroke="rgba(191,69,32,0.50)" stroke-width="0.8"/>
+        <text x="316" y="445" fill="#bf4520" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">SKY</text>
+        <text x="372" y="474" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">L17 Sky Lobby</text>
+        <text x="372" y="492" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Outrigger · Refuge</text>
+
+        <!-- Node 9: L18-L31 High-Rise Tower -->
+        <rect x="56" y="428" width="160" height="88" rx="6" fill="#f5f5f5"/>
+        <rect x="56" y="428" width="160" height="88" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <rect x="64" y="436" width="44" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+        <text x="86" y="445" fill="#2d3142" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">ZONE B</text>
+        <text x="136" y="474" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">L18–L31 High-Rise</text>
+        <text x="136" y="492" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">+42m² reclaim · 78.5%</text>
+
+        <!-- Legend Strip (bottom 60px) -->
+        <line x1="36" y1="564" x2="924" y2="564" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+        <text x="36" y="582" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">LEGEND</text>
+
+        <rect x="116" y="573" width="14" height="10" rx="2" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+        <text x="136" y="582" fill="#4f5d75" font-size="9" font-family="'Geist', system-ui, sans-serif">Focal transfer interface</text>
+
+        <rect x="288" y="573" width="14" height="10" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="308" y="582" fill="#4f5d75" font-size="9" font-family="'Geist', system-ui, sans-serif">Program zone</text>
+
+        <line x1="416" y1="578" x2="436" y2="578" stroke="#bf4520" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+        <text x="444" y="582" fill="#4f5d75" font-size="9" font-family="'Geist', system-ui, sans-serif">Express / shuttle transfer</text>
+
+        <line x1="612" y1="578" x2="632" y2="578" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+        <text x="640" y="582" fill="#4f5d75" font-size="9" font-family="'Geist', system-ui, sans-serif">Local lift bank</text>
+
+        <line x1="752" y1="578" x2="772" y2="578" stroke="#4f5d75" stroke-width="1.0" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+        <text x="780" y="582" fill="#4f5d75" font-size="9" font-family="'Geist', system-ui, sans-serif">Structural / shaft link</text>
+      </svg>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-dot coral"></span>
+          <h3>Segregated Shuttle Airlocks</h3>
+        </div>
+        <ul>
+          <li>Basement cars feed B2–G shuttles only; high-rise express shafts stop at Ground.</li>
+          <li>50 Pa pressurized 2-hr lobby prevents basement smoke stack-effect migration.</li>
+          <li>EV bays restricted to B1 perimeter for fire-tender hose reach &amp; jet-fan extract.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-dot ink"></span>
+          <h3>8.4m × 16.8m Grid Continuity</h3>
+        </div>
+        <ul>
+          <li>2×8.4m double bay fits 5.0m stall + 6.0m two-way aisle + 5.0m stall + 0.8m col.</li>
+          <li>Zero columns in drive aisles; tower perimeter drops directly to basement raft.</li>
+          <li>Avoids soft-storey transfer penalties in Seismic Zone III (Mumbai / Ahmedabad).</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-dot link"></span>
+          <h3>Sky-Lobby Shaft Reclaim</h3>
+        </div>
+        <ul>
+          <li>6 High-Rise local cars stack vertically over the 6 Low-Rise local shafts at L17.</li>
+          <li>4 Express Shuttle shafts terminate at L17, reclaiming +42.1 m² above L18.</li>
+          <li>Maintains 78.3%–81.4% NTG across both Low-Rise and stepped-back High-Rise zones.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>Track 01 · 01_Typology_Core · Mixed-Use High-Rise Studio</span>
+      <span>Skin: Diagram Design Editorial Default · Preset: doc-inline (960×624)</span>
+    </div>
+  </div>
+</body>
+</html>

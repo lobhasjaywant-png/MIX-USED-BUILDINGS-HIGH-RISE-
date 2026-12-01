@@ -1,0 +1,2297 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MHR-140 Facade &amp; Envelope Physics Workbench — Solar, 140m Wind &amp; Unitized Firestop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Fira+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root,
+  [data-theme="dark"] {
+    --bg: #09090b;
+    --surface: #111114;
+    --surface-2: #18181b;
+    --surface-3: #222227;
+    --ink: #fafafa;
+    --ink-2: #d4d4d8;
+    --muted: #a1a1aa;
+    --border: #27272a;
+    --border-strong: #3f3f46;
+    --accent: #e05a36;
+    --accent-ink: #ffffff;
+    --accent-soft: rgba(224, 90, 54, 0.14);
+    --pass: #22c55e;
+    --pass-bg: rgba(34, 197, 94, 0.14);
+    --warn: #eab308;
+    --warn-bg: rgba(234, 179, 8, 0.14);
+    --fail: #ef4444;
+    --fail-bg: rgba(239, 68, 68, 0.14);
+    --info: #3b82f6;
+    --info-bg: rgba(59, 130, 246, 0.14);
+    --svg-bg: #0d0d10;
+    --svg-sky-day: #141c2b;
+    --svg-sky-night: #09090b;
+    --svg-zone-1: #111c17;
+    --svg-zone-2: #1c1a12;
+    --svg-zone-3: #141418;
+    --svg-grid: #27272a;
+    --svg-slab: #3f3f46;
+    --svg-slab-stroke: #71717a;
+    --svg-glass: #38bdf8;
+    --svg-wool: #ca8a04;
+    --svg-wool-fill: rgba(202, 138, 4, 0.24);
+    --mono: "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --sans: "Fira Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+
+  [data-theme="light"] {
+    --bg: #f5f5f4;
+    --surface: #ffffff;
+    --surface-2: #eceae7;
+    --surface-3: #e2dfdb;
+    --ink: #18181b;
+    --ink-2: #27272a;
+    --muted: #52525b;
+    --border: #d6d3d1;
+    --border-strong: #a8a29e;
+    --accent: #bf4520;
+    --accent-ink: #ffffff;
+    --accent-soft: rgba(191, 69, 32, 0.10);
+    --pass: #15803d;
+    --pass-bg: rgba(21, 128, 61, 0.12);
+    --warn: #a16207;
+    --warn-bg: rgba(161, 98, 7, 0.12);
+    --fail: #b91c1c;
+    --fail-bg: rgba(185, 28, 28, 0.12);
+    --info: #1d4ed8;
+    --info-bg: rgba(29, 78, 216, 0.10);
+    --svg-bg: #fafaf9;
+    --svg-sky-day: #eff6ff;
+    --svg-sky-night: #18181b;
+    --svg-zone-1: #ecfdf5;
+    --svg-zone-2: #fefce8;
+    --svg-zone-3: #f4f4f5;
+    --svg-grid: #d6d3d1;
+    --svg-slab: #a8a29e;
+    --svg-slab-stroke: #52525b;
+    --svg-glass: #0284c7;
+    --svg-wool: #a16207;
+    --svg-wool-fill: rgba(234, 179, 8, 0.28);
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 13px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button, input, select {
+    font-family: inherit;
+  }
+
+  button:focus-visible,
+  select:focus-visible,
+  input:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* HEADER */
+  .topbar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 20px;
+  }
+  .topbar-inner {
+    max-width: 1560px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .brand-block { min-width: 260px; }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .topbar h1 {
+    margin: 3px 0 0;
+    font-family: var(--mono);
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+  .city-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .pill-btn {
+    border: 1px solid var(--border-strong);
+    background: var(--surface-2);
+    color: var(--ink);
+    padding: 6px 11px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: left;
+    transition: background 180ms ease, border-color 180ms ease, color 180ms ease;
+  }
+  .pill-btn:hover {
+    background: var(--surface-3);
+    border-color: var(--ink);
+  }
+  .pill-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+  .pill-sub {
+    display: block;
+    font-family: var(--mono);
+    font-size: 9.5px;
+    font-weight: 400;
+    opacity: 0.85;
+  }
+
+  .theme-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface-2);
+    color: var(--ink);
+    padding: 7px 11px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    transition: background 180ms ease, border-color 180ms ease;
+  }
+  .theme-btn:hover {
+    background: var(--surface-3);
+    border-color: var(--accent);
+  }
+  .icon {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+    display: inline-block;
+    vertical-align: middle;
+  }
+
+  /* MODULE NAV */
+  .module-nav {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 20px;
+  }
+  .module-nav-inner {
+    max-width: 1560px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .nav-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px;
+  }
+  .nav-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: var(--muted);
+    padding: 11px 16px;
+    cursor: pointer;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    transition: color 180ms ease, border-color 180ms ease, background 180ms ease;
+  }
+  .nav-tab:hover {
+    color: var(--ink);
+    background: var(--surface-2);
+  }
+  .nav-tab.active {
+    color: var(--ink);
+    border-bottom-color: var(--accent);
+  }
+  .spec-strip {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 6px 0;
+  }
+  .spec-strip strong { color: var(--ink); font-weight: 600; }
+
+  /* MAIN LAYOUT */
+  .workspace {
+    max-width: 1560px;
+    margin: 0 auto;
+    padding: 16px 20px 32px;
+  }
+  .module-pane { display: none; }
+  .module-pane.active { display: block; }
+
+  .grid-sidebar {
+    display: grid;
+    grid-template-columns: 330px 1fr;
+    gap: 14px;
+    align-items: start;
+  }
+  .grid-inspector {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 14px;
+    align-items: start;
+  }
+  @media (max-width: 1120px) {
+    .grid-sidebar, .grid-inspector { grid-template-columns: 1fr; }
+  }
+
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 14px;
+  }
+  .panel-h {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    margin: 0 0 12px 0;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .panel-h .h-val {
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  /* CONTROLS */
+  .ctrl-group { margin-bottom: 12px; }
+  .ctrl-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--ink-2);
+    margin-bottom: 4px;
+  }
+  .ctrl-val {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--accent);
+    cursor: pointer;
+    margin: 2px 0;
+  }
+  select {
+    width: 100%;
+    padding: 7px 9px;
+    border: 1px solid var(--border-strong);
+    border-radius: 3px;
+    background: var(--surface-2);
+    color: var(--ink);
+    font-size: 12px;
+    cursor: pointer;
+    transition: border-color 180ms ease;
+  }
+  select:hover { border-color: var(--ink); }
+
+  .seg-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+  }
+  .seg-row-3 { grid-template-columns: repeat(3, 1fr); }
+  .seg-row-2 { grid-template-columns: repeat(2, 1fr); }
+  .seg-btn {
+    padding: 6px 6px;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    border: 1px solid var(--border-strong);
+    background: var(--surface-2);
+    color: var(--ink-2);
+    border-radius: 3px;
+    cursor: pointer;
+    text-align: center;
+    transition: background 160ms ease, border-color 160ms ease, color 160ms ease;
+  }
+  .seg-btn:hover { background: var(--surface-3); color: var(--ink); }
+  .seg-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  .play-bar {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    margin-top: 6px;
+  }
+  .action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 7px 10px;
+    border: 1px solid var(--border-strong);
+    border-radius: 3px;
+    background: var(--surface-2);
+    color: var(--ink);
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    flex: 1;
+    transition: background 160ms ease, border-color 160ms ease;
+  }
+  .action-btn:hover { border-color: var(--accent); background: var(--surface-3); }
+  .action-btn.running {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--ink-2);
+    margin-top: 8px;
+    cursor: pointer;
+  }
+  .toggle-row input { accent-color: var(--accent); cursor: pointer; }
+
+  .note-box {
+    margin-top: 12px;
+    padding: 9px 11px;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    background: var(--accent-soft);
+    font-size: 11.5px;
+    color: var(--ink);
+    border-radius: 2px;
+  }
+
+  /* KPI CARDS */
+  .viz-col {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .kpi-strip-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  @media (max-width: 1280px) {
+    .kpi-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 720px) {
+    .kpi-strip, .kpi-strip-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .kpi-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 10px 12px;
+  }
+  .kpi-card .k-lbl {
+    font-family: var(--mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .kpi-card .k-num {
+    font-family: var(--mono);
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 3px 0;
+  }
+  .kpi-card .k-sub {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 1px 6px;
+    border-radius: 2px;
+    font-family: var(--mono);
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .b-pass { background: var(--pass-bg); color: var(--pass); border: 1px solid var(--pass); }
+  .b-warn { background: var(--warn-bg); color: var(--warn); border: 1px solid var(--warn); }
+  .b-fail { background: var(--fail-bg); color: var(--fail); border: 1px solid var(--fail); }
+  .b-info { background: var(--info-bg); color: var(--info); border: 1px solid var(--info); }
+
+  /* CANVAS & TABLES */
+  .canvas-row {
+    display: grid;
+    grid-template-columns: 1.38fr 1fr;
+    gap: 14px;
+  }
+  .bottom-row {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 14px;
+  }
+  @media (max-width: 1120px) {
+    .canvas-row, .bottom-row { grid-template-columns: 1fr; }
+  }
+  .svg-wrap {
+    width: 100%;
+    overflow: hidden;
+    background: var(--svg-bg);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+  }
+  svg { display: block; width: 100%; height: auto; }
+
+  .table-scroll { overflow-x: auto; }
+  table.matrix {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11.5px;
+  }
+  table.matrix th, table.matrix td {
+    border-bottom: 1px solid var(--border);
+    padding: 7px 8px;
+    text-align: left;
+  }
+  table.matrix th {
+    font-family: var(--mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    background: var(--surface-2);
+  }
+  table.matrix td.num {
+    font-family: var(--mono);
+    text-align: right;
+  }
+  table.matrix tr.hl {
+    background: var(--accent-soft);
+  }
+
+  /* SECTION INSPECTOR */
+  .mode-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .mode-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface-2);
+    color: var(--ink-2);
+    padding: 6px 10px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    transition: background 160ms ease, border-color 160ms ease, color 160ms ease;
+  }
+  .mode-btn:hover { background: var(--surface-3); color: var(--ink); }
+  .mode-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+  .slider-inline {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .slider-inline input { width: 100px; }
+
+  .hotspot { cursor: pointer; }
+  .hotspot circle { transition: r 150ms ease; }
+  .hotspot:hover circle { stroke: var(--accent); stroke-width: 2.5px; }
+
+  .spec-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+  .spec-title {
+    font-family: var(--mono);
+    font-size: 13.5px;
+    font-weight: 700;
+    margin: 0 0 4px;
+    color: var(--ink);
+  }
+  .spec-code {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    color: var(--accent);
+    font-weight: 600;
+    display: block;
+    margin-bottom: 8px;
+  }
+  .spec-desc { font-size: 12px; color: var(--ink-2); }
+  .spec-kv {
+    display: grid;
+    grid-template-columns: 118px 1fr;
+    gap: 5px 8px;
+    font-size: 11.5px;
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+  }
+  .spec-kv .k { color: var(--muted); font-weight: 600; }
+  .spec-kv .v { font-family: var(--mono); color: var(--ink); font-size: 11px; }
+
+  .part-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 4px;
+    max-height: 360px;
+    overflow-y: auto;
+  }
+  .part-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    background: var(--surface-2);
+    color: var(--ink-2);
+    cursor: pointer;
+    font-size: 11.5px;
+    text-align: left;
+    transition: background 150ms ease, border-color 150ms ease;
+  }
+  .part-item:hover { background: var(--surface-3); color: var(--ink); }
+  .part-item.active {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .part-num {
+    width: 21px;
+    height: 21px;
+    border-radius: 2px;
+    background: var(--surface-3);
+    border: 1px solid var(--border-strong);
+    color: var(--ink);
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .part-item.active .part-num {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  .telemetry-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-top: 10px;
+  }
+  @media (max-width: 720px) {
+    .telemetry-bar { grid-template-columns: repeat(2, 1fr); }
+  }
+  .tel-box {
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 7px 9px;
+    background: var(--surface-2);
+  }
+  .tel-box span {
+    display: block;
+    font-family: var(--mono);
+    font-size: 9.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .tel-box strong {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-block">
+      <div class="eyebrow">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>
+        <span>Track 04 &middot; MHR-140 Unified Prototype &middot; 1,400 &times; 4,000 mm</span>
+      </div>
+      <h1>Facade &amp; Envelope Physics Workbench</h1>
+    </div>
+
+    <div class="header-actions">
+      <div class="city-pills" id="cityPills" role="group" aria-label="Candidate City Selection"></div>
+      <button id="themeToggle" class="theme-btn" type="button" aria-label="Toggle dark and light theme">
+        <svg id="themeIcon" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <span id="themeLabel">Light</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<nav class="module-nav" aria-label="Workbench Modules">
+  <div class="module-nav-inner">
+    <div class="nav-tabs" id="moduleTabs" role="tablist">
+      <button class="nav-tab active" data-mod="solar" role="tab" aria-selected="true">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        01 / Solar Shading &amp; ECBC 2017 SEF
+      </button>
+      <button class="nav-tab" data-mod="wind" role="tab" aria-selected="false">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17.7 7.7A2.5 2.5 0 1 1 19.5 12H2M9.6 4.6A2 2 0 1 1 11 8H2M12.6 19.4A2 2 0 1 0 14 16H2"/></svg>
+        02 / 140m Wind Suction &amp; Mullion I_xx
+      </button>
+      <button class="nav-tab" data-mod="section" role="tab" aria-selected="false">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        03 / Unitized CW &amp; 3-Hr Firestop Section
+      </button>
+    </div>
+    <div class="spec-strip">
+      <span>Grid: <strong>8.4 m / 6 = 1,400 mm</strong></span>
+      <span>F2F: <strong>4,000 mm</strong> (2,950 Vision + 1,050 BIPV)</span>
+      <span>Crown: <strong>+140.0 m</strong> (L17 Outrigger +72.0 m)</span>
+    </div>
+  </div>
+</nav>
+
+<main class="workspace">
+
+  <!-- ========================================================= -->
+  <!-- MODULE 01: SOLAR SHADING & ECBC 2017 SEF / SHGC_EQ        -->
+  <!-- ========================================================= -->
+  <section id="mod-solar" class="module-pane active">
+    <div class="grid-sidebar">
+      <div class="panel">
+        <div class="panel-h">1. Solar Geometry &amp; Orientation <span id="solarTimeBadge" class="h-val">--:--</span></div>
+
+        <div class="ctrl-group">
+          <div class="ctrl-label"><span>Solar Date Event</span><span class="ctrl-val" id="declVal">&delta; = +18.0&deg;</span></div>
+          <select id="dateSel">
+            <option value="172">Jun 21 &mdash; Summer Solstice (North Zenith Shift)</option>
+            <option value="213" selected>Aug 01 &mdash; Monsoon/Summer Overheating Peak</option>
+            <option value="80">Mar 21 &mdash; Vernal / Autumn Equinox</option>
+            <option value="355">Dec 21 &mdash; Winter Solstice (Low South Sun)</option>
+          </select>
+        </div>
+
+        <div class="ctrl-group">
+          <div class="ctrl-label"><span>IST Clock Time</span><span class="ctrl-val" id="clockLbl">14:30 IST</span></div>
+          <input type="range" id="timeSlider" min="6.0" max="18.5" step="0.1" value="14.5" />
+          <div class="play-bar">
+            <button id="playBtn" class="action-btn" type="button">
+              <svg id="playIcon" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              <span id="playLbl">Animate Sun</span>
+            </button>
+            <select id="speedSel" style="width:76px;" aria-label="Animation speed">
+              <option value="0.06">1x</option>
+              <option value="0.14" selected>2x</option>
+              <option value="0.28">4x</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="ctrl-group">
+          <div class="ctrl-label"><span>Facade Orientation</span><span class="ctrl-val" id="oriDegLbl">270&deg; (W)</span></div>
+          <div class="seg-row" id="oriBtns">
+            <button class="seg-btn" data-az="0" data-ecbc="North" type="button">N</button>
+            <button class="seg-btn" data-az="90" data-ecbc="East" type="button">E</button>
+            <button class="seg-btn" data-az="180" data-ecbc="South" type="button">S</button>
+            <button class="seg-btn active" data-az="270" data-ecbc="West" type="button">W</button>
+          </div>
+          <input type="range" id="azSlider" min="0" max="355" step="5" value="270" style="margin-top:6px;" aria-label="Facade azimuth degrees" />
+        </div>
+
+        <div class="panel-h" style="margin-top:16px;">2. ECBC 2017 Tier &amp; Glazing</div>
+
+        <div class="ctrl-group">
+          <div class="ctrl-label"><span>Compliance Tier</span><span class="ctrl-val" id="tierRuleLbl">SHGC &le; 0.25</span></div>
+          <div class="seg-row seg-row-3" id="tierBtns">
+            <button class="seg-btn" data-tier="ECBC" type="button">ECBC</button>
+            <button class="seg-btn active" data-tier="ECBC+" type="button">ECBC+</button>
+            <button class="seg-btn" data-tier="SuperECBC" type="button">SuperECBC</button>
+          </div>
+        </div>
+
+        <div class="ctrl-group">
+          <div class="ctrl-label"><span>IGU Glazing Assembly</span></div>
+          <select id="glassPreset">
+            <option value="0.70,79,2.80">Clear Double Air (6-12Air-6) | SHGC 0.70 / VLT 79%</option>
+            <option value="0.33,66,1.50">Solar Low-E DGU (66/33) | SHGC 0.33 / VLT 66%</option>
+            <option value="0.27,56,1.40" selected>MHR-140 Double-Silver Acoustic (10-16Ar-10.76) | 0.27 / 56%</option>
+            <option value="0.23,51,1.35">Triple-Silver High-Selectivity SNX | SHGC 0.23 / VLT 51%</option>
+            <option value="0.18,36,1.30">Heavy Solar Control Low-E | SHGC 0.18 / VLT 36%</option>
+            <option value="0.12,18,1.35">Electrochromic Dynamic (Tinted) | SHGC 0.12 / VLT 18%</option>
+          </select>
+        </div>
+
+        <div class="ctrl-group">
+          <div class="ctrl-label"><span>Unshaded Glass SHGC</span><span class="ctrl-val" id="shgcLbl">0.27</span></div>
+          <input type="range" id="shgcSlider" min="0.12" max="0.70" step="0.01" value="0.27" />
+        </div>
+        <div class="ctrl-group">
+          <div class="ctrl-label"><span>Glass VLT (%)</span><span class="ctrl-val" id="vltLbl">56%</span></div>
+          <input type="range" id="vltSlider" min="18" max="80" step="1" value="56" />
+        </div>
+        <div class="ctrl-group">
+          <div class="ctrl-label"><span>Window-to-Wall Ratio (WWR)</span><span class="ctrl-val" id="wwrLbl">35%</span></div>
+          <input type="range" id="wwrSlider" min="20" max="60" step="1" value="35" />
+        </div>
+
+        <div class="panel-h" style="margin-top:16px;">3. External Shading &amp; Light Shelf</div>
+
+        <div class="ctrl-group">
+          <div class="ctrl-label"><span>Shading Topology</span></div>
+          <select id="shadeType">
+            <option value="None">None (Unshaded Unitized CW)</option>
+            <option value="OH">Horizontal Overhang Canopy</option>
+            <option value="Fin">Vertical Fins (1,400 mm Module Pitch)</option>
+            <option value="OH+Fin" selected>Egg-Crate (Overhang + Vertical Fins)</option>
+            <option value="Kinetic">Kinetic Sun-Tracking Louvers</option>
+          </select>
+        </div>
+
+        <div class="ctrl-group">
+          <div class="ctrl-label"><span>Projection Factor (PF)</span><span class="ctrl-val" id="pfLbl">0.55</span></div>
+          <input type="range" id="pfSlider" min="0.00" max="0.80" step="0.05" value="0.55" />
+        </div>
+
+        <label class="toggle-row">
+          <input type="checkbox" id="lightShelfChk" checked />
+          <span>2.2 m AFL Interior/Exterior Light Shelf (&rho;=0.85)</span>
+        </label>
+
+        <div id="cityNote" class="note-box"></div>
+      </div>
+
+      <div class="viz-col">
+        <div class="kpi-strip">
+          <div class="kpi-card">
+            <div class="k-lbl">ECBC Eq. SHGC</div>
+            <div class="k-num" id="kpiEqShgc">0.14</div>
+            <div class="k-sub" id="kpiShgcSub">Cap &le; 0.25</div>
+          </div>
+          <div class="kpi-card">
+            <div class="k-lbl">ECBC SEF</div>
+            <div class="k-num" id="kpiSef">1.92</div>
+            <div class="k-sub" id="kpiSefSub">Table 4-12</div>
+          </div>
+          <div class="kpi-card">
+            <div class="k-lbl">Selectivity LSG</div>
+            <div class="k-num" id="kpiLsg">2.07</div>
+            <div class="k-sub" id="kpiVltSub">VLT 56%</div>
+          </div>
+          <div class="kpi-card">
+            <div class="k-lbl">Instant Shading</div>
+            <div class="k-num" id="kpiShadePct">84%</div>
+            <div class="k-sub" id="kpiProfSub">&alpha;_p = 42&deg;</div>
+          </div>
+          <div class="kpi-card">
+            <div class="k-lbl">Est. Office UDI</div>
+            <div class="k-num" id="kpiUdi">64%</div>
+            <div class="k-sub" id="kpiUdiSub">ECBC+ &ge;50%</div>
+          </div>
+          <div class="kpi-card">
+            <div class="k-lbl">Glare DGP / Flux</div>
+            <div class="k-num" id="kpiDgp">0.29</div>
+            <div class="k-sub" id="kpiCoolSub">OK &middot; 98 W/m&sup2;</div>
+          </div>
+        </div>
+
+        <div class="canvas-row">
+          <div class="panel">
+            <div class="panel-h">
+              <span>MHR-140 Section (4.0m F2F) &amp; Plan (2 &times; 1,400mm Module) Raytracer</span>
+              <span class="h-val" id="sunPosReadout">Alt 41.2&deg; | Az 265&deg;</span>
+            </div>
+            <div class="svg-wrap">
+              <svg id="baySvg" viewBox="0 0 720 430" role="img" aria-labelledby="bay-title"><title id="bay-title">MHR-140 Section and Plan Solar Raytracer</title><g id="bayStage"></g></svg>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-h">
+              <span>Stereographic Sun-Path &amp; Shading Mask</span>
+              <span class="h-val" id="latBandBadge">Lat &ge; 15&deg;N</span>
+            </div>
+            <div class="svg-wrap">
+              <svg id="sunPathSvg" viewBox="0 0 420 430" role="img" aria-labelledby="sun-title"><title id="sun-title">Stereographic Sun-Path and Shading Mask</title><g id="sunStage"></g></svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="bottom-row">
+          <div class="panel">
+            <div class="panel-h">
+              <span>Diurnal Solar Heat Gain Profile (06:00 &ndash; 18:00 IST)</span>
+              <span class="h-val" id="peakSaveLbl">Peak Cut: --</span>
+            </div>
+            <div class="svg-wrap">
+              <svg id="chartSvg" viewBox="0 0 600 225" role="img" aria-labelledby="chart-title"><title id="chart-title">Diurnal Solar Heat Gain Profile</title><g id="chartStage"></g></svg>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-h">
+              <span>4-Orientation ECBC 2017 Compliance Matrix</span>
+              <span class="h-val" id="wwrCheckBadge">WWR 35%</span>
+            </div>
+            <div class="table-scroll">
+              <table class="matrix" id="auditTable">
+                <thead>
+                  <tr>
+                    <th>Orient.</th>
+                    <th style="text-align:right">SEF</th>
+                    <th style="text-align:right">Eq. SHGC</th>
+                    <th style="text-align:right">ECBC Cap</th>
+                    <th style="text-align:right">Status</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- MODULE 02: 140m WIND PRESSURE & MULLION I_XX CALCULATOR   -->
+  <!-- ========================================================= -->
+  <section id="mod-wind" class="module-pane">
+    <div class="grid-sidebar">
+      <div class="panel">
+        <div class="panel-h">IS 875 (Pt 3):2015 &amp; Mullion Sizing <span class="h-val" id="wCityTag">Mumbai</span></div>
+
+        <div class="ctrl-group">
+          <div class="ctrl-label"><span>Terrain Category (Table 2)</span></div>
+          <select id="wCat">
+            <option value="2">Category 2 &mdash; Open Coast / Airport Corridor</option>
+            <option value="3" selected>Category 3 &mdash; Urban Fringe Towers (MHR-140 Baseline)</option>
+            <option value="4">Category 4 &mdash; Dense CBD High-Rise Core</option>
+          </select>
+        </div>
+
+        <div class="ctrl-group">
+          <div class="ctrl-label"><span>Evaluation Height z (m)</span><span class="ctrl-val" id="wZLbl">140 m</span></div>
+          <input type="range" id="wZ" min="15" max="140" step="1" value="140" />
+          <div class="seg-row" style="margin-top:6px;">
+            <button class="seg-btn w-jump" data-z="24" data-l="5100" type="button">L04 +24m</button>
+            <button class="seg-btn w-jump" data-z="72" data-l="5600" type="button">L17 +72m</button>
+            <button class="seg-btn w-jump" data-z="90" data-l="4000" type="button">Old 90m</button>
+            <button class="seg-btn w-jump active" data-z="140" data-l="4000" type="button">Crown 140m</button>
+          </div>
+        </div>
+
+        <div class="ctrl-group">
+          <div class="ctrl-label"><span>Unitized Module Width B (8.4m / 6)</span><span class="ctrl-val" id="wBLbl">1,400 mm</span></div>
+          <input type="range" id="wB" min="1200" max="1600" step="50" value="1400" />
+        </div>
+
+        <div class="ctrl-group">
+          <div class="ctrl-label"><span>Floor-to-Floor Mullion Span L</span><span class="ctrl-val" id="wLLbl">4,000 mm</span></div>
+          <input type="range" id="wL" min="3600" max="5600" step="100" value="4000" />
+        </div>
+
+        <div class="ctrl-group">
+          <div class="ctrl-label"><span>Deflection Limit Criterion</span></div>
+          <div class="seg-row seg-row-2" id="wDeflMode">
+            <button class="seg-btn active" data-mode="cap19" type="button">min(L/175, 19mm)</button>
+            <button class="seg-btn" data-mode="l175" type="button">Pure L/175</button>
+          </div>
+        </div>
+
+        <div class="ctrl-group">
+          <div class="ctrl-label"><span>Provided Split-Mullion I_xx (Alu 6063-T6)</span><span class="ctrl-val" id="wIprovLbl">920 cm&sup4;</span></div>
+          <input type="range" id="wIprov" min="400" max="1600" step="20" value="920" />
+        </div>
+
+        <div id="wNote" class="note-box"></div>
+      </div>
+
+      <div class="viz-col">
+        <div class="kpi-strip kpi-strip-4">
+          <div class="kpi-card">
+            <div class="k-lbl">Corner Suction p_net (1.4&times;p_z)</div>
+            <div class="k-num" id="wPnet">2.47 kPa</div>
+            <div class="k-sub" id="wVzSub">Vz = 54.2 m/s (k2=1.232)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="k-lbl">Required Mullion I_xx</div>
+            <div class="k-num" id="wIreq">880 cm&sup4;</div>
+            <div class="k-sub" id="wIsub">Provided 920 cm&sup4;</div>
+          </div>
+          <div class="kpi-card">
+            <div class="k-lbl">Predicted Deflection &delta;</div>
+            <div class="k-num" id="wDefl">18.2 mm</div>
+            <div class="k-sub" id="wDeflSub">Limit 19.0 mm</div>
+          </div>
+          <div class="kpi-card">
+            <div class="k-lbl">SSG Bite / Drift (0.004h)</div>
+            <div class="k-num" id="wBite">12.3 mm</div>
+            <div class="k-sub" id="wDriftSub">Drift 16.0 mm &middot; H/500</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-h">
+            <span>IS 875 Pt 3 Wind Pressure Profile (0 &ndash; 140.0 m MHR-140 Crown)</span>
+            <span class="h-val" id="wDelta90Badge">+8.3% vs Old 90m Calc</span>
+          </div>
+          <div class="svg-wrap">
+            <svg id="wSvg" viewBox="0 0 880 340" role="img" aria-labelledby="w-title"><title id="w-title">MHR-140 Full-Height Wind Pressure Profile</title><g id="wStage"></g></svg>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-h">
+            <span>4-City Crown (+140.0 m) Facade Wind &amp; Mullion Comparison Matrix</span>
+            <span class="h-val" id="wMatrixSpec">B=1,400mm &middot; L=4,000mm &middot; Cat 3</span>
+          </div>
+          <div class="table-scroll">
+            <table class="matrix" id="windMatrix">
+              <thead>
+                <tr>
+                  <th>City (Seismic)</th>
+                  <th style="text-align:right">V_b (m/s)</th>
+                  <th style="text-align:right">V_z @ z</th>
+                  <th style="text-align:right">p_z (kPa)</th>
+                  <th style="text-align:right">Corner p_net</th>
+                  <th style="text-align:right">Req. I_xx</th>
+                  <th style="text-align:right">SSG Bite</th>
+                  <th style="text-align:right">Mullion Section</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- MODULE 03: UNITIZED CW & 3-HR FIRESTOP SECTION INSPECTOR  -->
+  <!-- ========================================================= -->
+  <section id="mod-section" class="module-pane">
+    <div class="grid-inspector">
+      <div class="panel">
+        <div class="mode-bar">
+          <div class="seg-row seg-row-2" id="zoneBtns" style="min-width:260px;">
+            <button class="seg-btn active" data-zone="typ" type="button">Typical L05&ndash;L32 (30mm)</button>
+            <button class="seg-btn" data-zone="l17" type="button">L17 Outrigger +72m (36mm)</button>
+          </div>
+
+          <button class="mode-btn active" data-mode="inspect" type="button">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            Inspect
+          </button>
+          <button class="mode-btn" data-mode="seismic" type="button">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12h4l3-7 4 14 3-7h6"/></svg>
+            Seismic Drift
+          </button>
+          <button class="mode-btn" data-mode="fire" type="button">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+            3-Hr Fire
+          </button>
+          <button class="mode-btn" data-mode="rain" type="button">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+            PER + Vapor
+          </button>
+          <button class="mode-btn" data-mode="thermal" type="button">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg>
+            Thermal &Delta;T
+          </button>
+
+          <div class="slider-inline">
+            <label for="ampSlider">Amp</label>
+            <input type="range" id="ampSlider" min="0.2" max="1.5" step="0.1" value="1.0" />
+          </div>
+        </div>
+
+        <div class="svg-wrap">
+          <svg id="secSvg" viewBox="0 0 920 620" role="img" aria-labelledby="sec-title">
+            <title id="sec-title">MHR-140 Unitized Curtain Wall and 3-Hour Slab-Edge Firestop Section</title>
+            <defs>
+              <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444" />
+              </marker>
+            </defs>
+            <g id="secStage"></g>
+          </svg>
+        </div>
+
+        <div class="telemetry-bar">
+          <div class="tel-box"><span>Curtain Wall U_cw</span><strong id="telU">1.27 W/m&sup2;K</strong></div>
+          <div class="tel-box"><span>Spandrel BIPV U_p</span><strong id="telBipv">0.23 W/m&sup2;K &middot; 260 Wp</strong></div>
+          <div class="tel-box"><span>Firestop Assembly</span><strong id="telFire">3-Hr NBC Cl. 3.4.10.2</strong></div>
+          <div class="tel-box"><span>Live Joint Telemetry</span><strong id="telState">Static Equilibrium</strong></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-h">
+          <span>Component Spec Inspector</span>
+          <span class="h-val" id="sysBadge">CW-01 (TYP)</span>
+        </div>
+
+        <div class="spec-card">
+          <h2 class="spec-title" id="specTitle">Select a Callout</h2>
+          <span class="spec-code" id="specCode">--</span>
+          <div class="spec-desc" id="specDesc">Click any numbered callout on the wall section or choose an assembly layer below.</div>
+          <div class="spec-kv" id="specKv"></div>
+        </div>
+
+        <div class="panel-h"><span>Annotated Assembly Index (12 Callouts)</span></div>
+        <div class="part-list" id="partList"></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+(function() {
+  // =========================================================
+  // LOCKED MHR-140 4-CITY DATASET (DESIGN_PARAMETERS.md §1B)
+  // =========================================================
+  const CITIES = {
+    Mumbai: {
+      lat: 19.076, lon: 72.878, cz: "Warm-Humid", vb: 44, seis: "III", Z: 0.16, clearness: 0.72,
+      vaporPa: "+2,543 Pa",
+      note: "Warm-Humid coastal monsoon (Vb=44 m/s, Zone III, 19.1\u00B0N). At +140 m crown, corner wind suction reaches 2.47 kPa (+8.3% over 90 m). Exterior aluminum-foil VCL is mandatory to arrest +2,543 Pa inward monsoon vapor drive."
+    },
+    Ahmedabad: {
+      lat: 23.023, lon: 72.571, cz: "Hot-Dry", vb: 39, seis: "III", Z: 0.16, clearness: 0.86,
+      vaporPa: "-410 Pa (Dry)",
+      note: "Hot-Dry high-irradiance climate (Vb=39 m/s, Zone III, 23.0\u00B0N). Deep West egg-crate shading (PF \u2265 0.60) and 30 mm telescopic stack joint accommodate \u0394T=62\u00B0C aluminum thermal cycling."
+    },
+    Hyderabad: {
+      lat: 17.385, lon: 78.487, cz: "Composite", vb: 44, seis: "II", Z: 0.10, clearness: 0.80,
+      vaporPa: "+1,680 Pa",
+      note: "Composite summer/monsoon peak (Vb=44 m/s, Zone II, 17.4\u00B0N). Matches Mumbai 2.47 kPa crown wind suction at +140 m; requires steel-reinforced split mullion above 750 cm\u2074 and E/W egg-crate fins."
+    },
+    Bengaluru: {
+      lat: 12.972, lon: 77.595, cz: "Temperate", vb: 33, seis: "II", Z: 0.10, clearness: 0.75,
+      vaporPa: "+980 Pa",
+      note: "Temperate Lat 13.0\u00B0N (<15\u00B0N)! ECBC Table 4-13 applies and STRICT North SHGC_eq \u2264 0.25 (ECBC+/SuperECBC) is enforced because May\u2013Aug sun passes strongly North of zenith. Wind governs lightly (1.39 kPa @ 140 m)."
+    }
+  };
+
+  // Verified ECBC 2017 Table 4-12 (Lat >= 15 N) and Table 4-13 (Lat < 15 N)
+  const SEF_GE15 = {
+    North: { "OH+Fin": [-0.03,-0.23,1.09,0.99], OH: [-0.02,-0.10,0.43,0.99], Fin: [0.14,-0.39,0.62,0.99] },
+    East:  { "OH+Fin": [4.49,-6.35,4.70,0.52],  OH: [-0.05,0.42,0.66,1.02],  Fin: [0.12,-0.35,0.57,0.99] },
+    South: { "OH+Fin": [-4.09,8.14,-0.73,1.32], OH: [-1.01,1.91,0.24,1.12],  Fin: [0.53,-1.35,1.48,0.88] },
+    West:  { "OH+Fin": [-1.21,3.92,-0.56,1.28], OH: [1.52,-2.51,2.30,0.76],  Fin: [0.02,-0.15,0.46,1.01] }
+  };
+  const SEF_LT15 = {
+    North: { "OH+Fin": [-0.09,-0.29,1.41,1.05], OH: [-0.05,-0.10,0.54,1.02], Fin: [0.10,-0.40,0.77,1.01] },
+    East:  { "OH+Fin": [-0.55,0.89,1.28,0.97],  OH: [-0.62,0.88,0.51,1.02],  Fin: [0.15,-0.41,0.56,0.98] },
+    South: { "OH+Fin": [-4.09,6.98,-1.92,1.41], OH: [-2.49,4.89,-2.45,1.43], Fin: [1.57,-3.35,2.62,0.59] },
+    West:  { "OH+Fin": [-1.99,3.82,-0.19,1.18], OH: [-0.16,0.10,0.89,0.97],  Fin: [0.06,-0.22,0.48,0.99] }
+  };
+
+  // IS 875 (Part 3):2015 Table 2 k2 height factor
+  const K2_TABLE = {
+    2: [[10,1.00],[15,1.05],[20,1.07],[30,1.12],[50,1.17],[100,1.24],[150,1.27]],
+    3: [[10,0.91],[15,0.97],[20,1.01],[30,1.06],[50,1.12],[100,1.20],[150,1.24]],
+    4: [[10,0.80],[15,0.80],[20,0.85],[30,0.91],[50,1.00],[100,1.10],[150,1.15]]
+  };
+
+  const SECTION_PARTS = [
+    { id: 1, x: 472, y: 318, name: "225 mm PT RC Slab Edge (3-Hr REI)", code: "MHR-140 §1B | NBC Part 4 Table 22 | IS 456",
+      desc: "Locked MHR-140 225 mm post-tensioned flat slab edge (50% GGBS / LC3 M60) forming the 3-hour fire compartment boundary. Terminates 125 mm clear of unitized mullion back face.",
+      kv: { "Slab Depth": "225 mm PT Slab (3-Hr REI)", "Perimeter Gap": "125 mm nominal (100\u2013150 mm tol.)", "Clear Ceiling": "3,150 mm (4,000 F2F - 225 - 550 - 75)" } },
+    { id: 2, x: 430, y: 298, name: "Cast-In HTA-CE 52/34 Anchor Channel", code: "EN 1992-4 | Hot-Dip Galvanized Embed",
+      desc: "Cast-in serrated anchor channel embedded at 1,400 mm unitized module centers (6 per 8.4 m structural bay) tied to top PT slab reinforcement.",
+      kv: { "Channel": "HTA-CE 52/34 HDG + M16 T-Bolts", "Module Pitch": "1,400 mm c/c (= 8.4 m / 6)", "Crown WL (140m)": "6.92 kN SLS / 10.38 kN ULS" } },
+    { id: 3, x: 374, y: 300, name: "3D Adjustable Serrated Hook Bracket", code: "6061-T6 / SS304 + PTFE Vertical Slide",
+      desc: "Allows \u00B125 mm X/Y/Z leveling during crane-free floor erection. Upper hook carries dead load (60 kg/m\u00B2); lower wind-pin slides vertically for thermal & shortening travel.",
+      kv: { "Alignment Tol.": "\u00B125 mm X / Y / Z", "Seismic Racking": "\u00B122 mm lateral slot (IS 1893)", "Isolation": "HDPE/Nylon thermal & galvanic shim" } },
+    { id: 4, x: 325, y: 332, name: "96 kg/m\u00B3 Compressed Rockwool Safing", code: "NBC 2016 Pt 4 Cl. 3.4.10.2(b) | IS 18190",
+      desc: "160 mm wide Euroclass A1 stone wool (96 kg/m\u00B3) compressed 25% into the 125 mm slab-edge gap on galvanized Z-clips @ 300 mm c/c, preventing vertical floor-to-floor flame leap.",
+      kv: { "Density / Melt": "96 kg/m\u00B3 | >1,000\u00B0C melt", "Compression": "25%\u201333% horizontal fit", "Fire Rating": "3-Hr EI (ASTM E2307 / IS 18190)" } },
+    { id: 5, x: 325, y: 288, name: "Elastomeric Intumescent Smoke Sealant", code: "UL 2079 / ASTM E2307 Smoke Barrier",
+      desc: "3.0 mm wet (1.5 mm dry) elastomeric intumescent firestop spray overlapping 25 mm onto PT slab top and GI spandrel backpan. Flexes with \u00B125% cyclic seismic/wind joint movement.",
+      kv: { "Film Thickness": "3.0 mm WFT / 1.5 mm DFT", "Overlap": "\u226525 mm slab & GI backpan", "Movement Cap": "\u00B125% cyclic drift" } },
+    { id: 6, x: 244, y: 248, name: "30 mm Telescopic Stack Joint (36 mm @ L17)", code: "PER 3-Stage Rainscreen | BS EN 13830",
+      desc: "Interlocking male-female horizontal transom stack joint absorbing \u00B15.7 mm thermal travel, \u00B18 mm live slab deflection, and \u00B116 mm seismic drift. Upgraded to 36 mm CW-02 lap at L17 (+72 m) outrigger to absorb 25\u201335 mm differential column shortening.",
+      kv: { "Typical Lap": "30 mm (\u226512 mm min engagement)", "L17 Outrigger": "36 mm CW-02 differential lap", "Water Tightness": "Zero leak @ 750 Pa (AAMA 501.1)" } },
+    { id: 7, x: 256, y: 120, name: "34 mm PA66-GF25 Polyamide Thermal Break", code: "ISO 10077 | ECBC+ / SuperECBC Frame",
+      desc: "Twin 34 mm glass-fiber reinforced polyamide-66 struts isolate solar-heated exterior mullions (72\u00B0C Ahmedabad) from conditioned interior aluminum (24\u00B0C), preventing interior condensation.",
+      kv: { "Strut Depth": "34 mm PA66-GF25", "Frame U_f": "2.10 W/m\u00B2K (U_cw = 1.27)", "Condensation": "f_Rsi \u2265 0.72" } },
+    { id: 8, x: 228, y: 120, name: "2,950 mm Vision Acoustic Low-E IGU", code: "10 HS + 16 Ar + 10.76 Ac.PVB | Swisspacer",
+      desc: "High-selectivity double-silver Low-E DGU with warm-edge spacer (\u03C8=0.032 W/mK) and 15\u00D76 mm Dow 983 SSG bite + dead-load setting chairs. Achieves Rw 42 dB / OITC 35 dB.",
+      kv: { "Vision Height": "2,950 mm (of 4,000 mm F2F)", "Optics": "Ug=1.40 | SHGC=0.27 | VLT=56%", "SSG Bite": "15 mm \u00D7 6 mm (\u226512.3 mm @ 140m)" } },
+    { id: 9, x: 222, y: 356, name: "1,050 mm Ventilated BIPV Spandrel + 120 mm Wool", code: "Track 05 Coupled | 260 Wp STC | MLPE <30V",
+      desc: "1,400 \u00D7 1,050 mm glass-glass BIPV spandrel module (260 Wp STC / 228.8 W @ 65\u00B0C, Voc 39.6 V) backed by ventilated air gap, 120 mm stone wool (U_p=0.23 W/m\u00B2K), GI backpan, and FCC rapid shutdown (<30 V / 30 s).",
+      kv: { "BIPV Module": "1,400 \u00D7 1,050 mm (260 Wp)", "Thermal U_p": "0.23 W/m\u00B2K (120 mm wool)", "Fire Safety": "Dual-MPPT MLPE <30 V / 30 s" } },
+    { id: 10, x: 245, y: 398, name: "Exterior Aluminum-Foil Hygrothermal VCL", code: "ISO 13788 Glaser | Warm-Humid Inward Drive",
+      desc: "Continuous exterior-side aluminum foil vapor control layer on the warm side of 120 mm spandrel rockwool. Blocks Mumbai +2,543 Pa inward monsoon vapor drive from condensing on cold interior backpan.",
+      kv: { "Placement": "Exterior (warm) face of wool", "Vapor Drive": "+2,543 Pa Mumbai monsoon", "Interior Finish": "Vapor-open emulsion (no vinyl)" } },
+    { id: 11, x: 356, y: 454, name: "Perimeter Window-Wetting Sprinkler (\u2264600 mm)", code: "NBC 2016 Pt 4 Cl. 3.4.10.2(a)",
+      desc: "Quick-response sprinkler dropped through acoustic ceiling within 600 mm of inner glazing face @ 2.0 m centers to wet glass and prevent thermal blowout during compartment fire.",
+      kv: { "Max Offset": "\u2264600 mm from inner glass", "Spacing": "1.8\u20132.4 m c/c along perimeter", "Ceiling Void": "550 mm MEP + 75 mm ceiling" } },
+    { id: 12, x: 228, y: 512, name: "1,000 \u00D7 1,000 mm Fireman Access Panel", code: "NBC 2016 Pt 4 Cl. 3.4.10.2(c)",
+      desc: "Outward-opening smoke-exhaust and rescue access hatch every \u226410 m along tower perimeter, operable handle at 1.2\u20131.5 m AFL, marked in 25 mm reflective lettering.",
+      kv: { "Clear Opening": "1,000 mm \u00D7 1,000 mm", "Max Spacing": "10.0 m c/c per floor", "Handle Height": "1,200\u20131,500 mm AFL" } }
+  ];
+
+  // =========================================================
+  // SHARED STATE
+  // =========================================================
+  const state = {
+    theme: "dark",
+    activeMod: "solar",
+    city: "Mumbai",
+    // Module 01: Solar
+    dayOfYear: 213,
+    clockHour: 14.5,
+    wallAz: 270,
+    tier: "ECBC+",
+    shgc: 0.27,
+    vlt: 56,
+    uVal: 1.40,
+    wwr: 35,
+    shadeType: "OH+Fin",
+    pf: 0.55,
+    lightShelf: true,
+    playing: false,
+    // Module 02: Wind
+    wCat: 3,
+    wZ: 140,
+    wB: 1400,
+    wL: 4000,
+    wDeflMode: "cap19",
+    wIprov: 920,
+    // Module 03: Section
+    secZone: "typ", // "typ" (30mm) or "l17" (36mm)
+    secMode: "inspect",
+    secPartId: 6,
+    secAmp: 1.0,
+    secPhase: 0
+  };
+
+  const rad = d => d * Math.PI / 180;
+  const deg = r => r * 180 / Math.PI;
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+
+  function cssVar(name) {
+    return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  }
+
+  function svgEl(tag, attrs, text) {
+    const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for (const [k, v] of Object.entries(attrs || {})) el.setAttribute(k, v);
+    if (text !== undefined) el.textContent = text;
+    return el;
+  }
+
+  // =========================================================
+  // THEME TOGGLE & MODULE NAVIGATION
+  // =========================================================
+  const themeBtn = document.getElementById("themeToggle");
+  const themeLbl = document.getElementById("themeLabel");
+  const themeIcon = document.getElementById("themeIcon");
+  themeBtn.onclick = () => {
+    state.theme = state.theme === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", state.theme);
+    themeLbl.textContent = state.theme === "dark" ? "Light" : "Dark";
+    themeIcon.innerHTML = state.theme === "dark"
+      ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>'
+      : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+    updateAll();
+  };
+
+  document.querySelectorAll("#moduleTabs .nav-tab").forEach(btn => {
+    btn.onclick = () => {
+      state.activeMod = btn.dataset.mod;
+      document.querySelectorAll("#moduleTabs .nav-tab").forEach(b => {
+        const on = b === btn;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      document.querySelectorAll(".module-pane").forEach(p => {
+        p.classList.toggle("active", p.id === "mod-" + state.activeMod);
+      });
+      updateAll();
+    };
+  });
+
+  // Build 4-City Pills
+  const cityWrap = document.getElementById("cityPills");
+  Object.entries(CITIES).forEach(([name, c]) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "pill-btn" + (name === state.city ? " active" : "");
+    btn.innerHTML = `${name}<span class="pill-sub">${c.vb} m/s &middot; Z-${c.seis} &middot; ${c.lat.toFixed(1)}&deg;N</span>`;
+    btn.onclick = () => {
+      state.city = name;
+      document.querySelectorAll(".pill-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      updateAll();
+    };
+    cityWrap.appendChild(btn);
+  });
+
+  // =========================================================
+  // MODULE 01: SOLAR GEOMETRY & ECBC 2017 ENGINE
+  // =========================================================
+  function solarPos(latDeg, lonDeg, n, clockHr) {
+    const declDeg = 23.45 * Math.sin(rad(360 * (284 + n) / 365));
+    const B = rad(360 * (n - 81) / 364);
+    const eotMin = 9.87 * Math.sin(2 * B) - 7.53 * Math.cos(B) - 1.5 * Math.sin(B);
+    const solarHr = clockHr + (eotMin + 4 * (lonDeg - 82.5)) / 60;
+    const omegaDeg = 15 * (solarHr - 12);
+    const phi = rad(latDeg), delta = rad(declDeg), omega = rad(omegaDeg);
+    const sinAlt = Math.sin(phi)*Math.sin(delta) + Math.cos(phi)*Math.cos(delta)*Math.cos(omega);
+    const altDeg = deg(Math.asin(clamp(sinAlt, -1, 1)));
+    let cosAzFromN = (Math.sin(delta) - Math.sin(phi)*sinAlt) / (Math.cos(phi)*Math.cos(rad(altDeg)) + 1e-9);
+    cosAzFromN = clamp(cosAzFromN, -1, 1);
+    let azDeg = deg(Math.acos(cosAzFromN));
+    if (omegaDeg > 0) azDeg = 360 - azDeg;
+    return { altDeg, azDeg, declDeg, solarHr };
+  }
+
+  function nearestCardinal(az) {
+    const a = ((az % 360) + 360) % 360;
+    if (a >= 315 || a < 45) return "North";
+    if (a >= 45 && a < 135) return "East";
+    if (a >= 135 && a < 225) return "South";
+    return "West";
+  }
+
+  function calcSEF(latDeg, oriCardinal, shadeType, pf) {
+    if (shadeType === "None" || pf < 0.02) return 1.0;
+    if (shadeType === "Kinetic") return 1.0 + 2.4 * clamp(pf, 0.25, 0.80);
+    const pfClamped = clamp(pf, 0.25, 1.0);
+    const tbl = (latDeg >= 15.0 ? SEF_GE15 : SEF_LT15)[oriCardinal];
+    const c = tbl[shadeType] || tbl["OH+Fin"];
+    let val = c[0]*pfClamped**3 + c[1]*pfClamped**2 + c[2]*pfClamped + c[3];
+    if (pf < 0.25) {
+      const v25 = c[0]*0.25**3 + c[1]*0.25**2 + c[2]*0.25 + c[3];
+      val = 1.0 + (pf / 0.25) * (v25 - 1.0);
+    }
+    return Math.max(1.0, val);
+  }
+
+  function shgcLimit(latDeg, oriCardinal, tier) {
+    const nonNorth = (tier === "ECBC") ? 0.27 : 0.25;
+    if (oriCardinal === "North") {
+      // Strictly enforce Bengaluru <15 N North SHGC <= 0.25 (ECBC+/SuperECBC) / 0.27 (ECBC)
+      return latDeg < 15.0 ? nonNorth : 0.50;
+    }
+    return nonNorth;
+  }
+
+  function fmtHr(h) {
+    const hh = Math.floor(h);
+    const mm = Math.round((h - hh) * 60);
+    const hh2 = mm === 60 ? hh + 1 : hh;
+    const mm2 = mm === 60 ? 0 : mm;
+    return String(hh2).padStart(2, "0") + ":" + String(mm2).padStart(2, "0");
+  }
+
+  function instantaneousShading(pos, wallAz, shadeType, pf) {
+    if (pos.altDeg <= 0) return { sunlit: false, gammaRel: 180, profAlt: 0, sf: 1.0, incCos: 0 };
+    let dAz = pos.azDeg - wallAz;
+    while (dAz > 180) dAz -= 360;
+    while (dAz < -180) dAz += 360;
+    const absRel = Math.abs(dAz);
+    if (absRel >= 89.5) return { sunlit: false, gammaRel: dAz, profAlt: 0, sf: 1.0, incCos: 0 };
+    const cosRel = Math.cos(rad(absRel));
+    const incCos = Math.cos(rad(pos.altDeg)) * cosRel;
+    const tanProf = Math.tan(rad(pos.altDeg)) / cosRel;
+    const profAlt = deg(Math.atan(tanProf));
+
+    let sfOh = 0, sfFin = 0;
+    if (shadeType === "OH" || shadeType === "OH+Fin") sfOh = clamp(pf * tanProf, 0, 1);
+    if (shadeType === "Fin" || shadeType === "OH+Fin") sfFin = clamp(pf * Math.tan(rad(absRel)), 0, 1);
+    if (shadeType === "Kinetic") {
+      sfOh = clamp(0.65 + 0.30 * pf, 0, 0.95);
+      sfFin = 0.20;
+    }
+    const sf = 1.0 - (1.0 - sfOh) * (1.0 - sfFin);
+    return { sunlit: true, gammaRel: dAz, profAlt, sf, incCos };
+  }
+
+  // Bind Solar Controls
+  document.getElementById("dateSel").onchange = e => { state.dayOfYear = +e.target.value; updateSolar(); };
+  document.getElementById("timeSlider").oninput = e => { state.clockHour = +e.target.value; updateSolar(); };
+  document.getElementById("azSlider").oninput = e => { state.wallAz = +e.target.value; syncOriBtns(); updateSolar(); };
+  document.querySelectorAll("#oriBtns .seg-btn").forEach(b => {
+    b.onclick = () => {
+      state.wallAz = +b.dataset.az;
+      document.getElementById("azSlider").value = state.wallAz;
+      syncOriBtns();
+      updateSolar();
+    };
+  });
+  function syncOriBtns() {
+    const card = nearestCardinal(state.wallAz);
+    document.querySelectorAll("#oriBtns .seg-btn").forEach(b => b.classList.toggle("active", b.dataset.ecbc === card));
+  }
+  document.querySelectorAll("#tierBtns .seg-btn").forEach(b => {
+    b.onclick = () => {
+      state.tier = b.dataset.tier;
+      document.querySelectorAll("#tierBtns .seg-btn").forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      updateSolar();
+    };
+  });
+  document.getElementById("glassPreset").onchange = e => {
+    const [shgc, vlt, u] = e.target.value.split(",").map(Number);
+    state.shgc = shgc; state.vlt = vlt; state.uVal = u;
+    document.getElementById("shgcSlider").value = shgc;
+    document.getElementById("vltSlider").value = vlt;
+    updateSolar();
+  };
+  document.getElementById("shgcSlider").oninput = e => { state.shgc = +e.target.value; updateSolar(); };
+  document.getElementById("vltSlider").oninput = e => { state.vlt = +e.target.value; updateSolar(); };
+  document.getElementById("wwrSlider").oninput = e => { state.wwr = +e.target.value; updateSolar(); };
+  document.getElementById("shadeType").onchange = e => { state.shadeType = e.target.value; updateSolar(); };
+  document.getElementById("pfSlider").oninput = e => { state.pf = +e.target.value; updateSolar(); };
+  document.getElementById("lightShelfChk").onchange = e => { state.lightShelf = e.target.checked; updateSolar(); };
+
+  let sunRaf = null;
+  const playBtn = document.getElementById("playBtn");
+  const playIcon = document.getElementById("playIcon");
+  const playLbl = document.getElementById("playLbl");
+  playBtn.onclick = () => {
+    state.playing = !state.playing;
+    playBtn.classList.toggle("running", state.playing);
+    playLbl.textContent = state.playing ? "Pause Sun" : "Animate Sun";
+    playIcon.innerHTML = state.playing
+      ? '<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>'
+      : '<polygon points="6 4 20 12 6 20 6 4"/>';
+    if (state.playing) sunTick();
+    else cancelAnimationFrame(sunRaf);
+  };
+  function sunTick() {
+    if (!state.playing) return;
+    const spd = +document.getElementById("speedSel").value;
+    state.clockHour += spd;
+    if (state.clockHour > 18.5) state.clockHour = 6.0;
+    document.getElementById("timeSlider").value = state.clockHour.toFixed(1);
+    updateSolar();
+    sunRaf = requestAnimationFrame(sunTick);
+  }
+
+  function updateSolar() {
+    const city = CITIES[state.city];
+    const pos = solarPos(city.lat, city.lon, state.dayOfYear, state.clockHour);
+    const card = nearestCardinal(state.wallAz);
+    const sef = calcSEF(city.lat, card, state.shadeType, state.pf);
+    const eqShgc = state.shgc / sef;
+    const cap = shgcLimit(city.lat, card, state.tier);
+    const shgcPass = eqShgc <= cap + 1e-4;
+    const wwrPass = state.wwr <= 40;
+    const vltPass = state.vlt >= 27;
+    const lsg = (state.vlt / 100) / state.shgc;
+    const inst = instantaneousShading(pos, state.wallAz, state.shadeType, state.pf);
+
+    const effVlt = (state.vlt / 100) * (state.wwr / 100);
+    const shelfBoost = state.lightShelf ? 11 : 0;
+    const shadeDiff = state.shadeType === "None" ? -6 : (1 - Math.min(state.pf, 1) * 0.22) * 8;
+    const udiPct = clamp(Math.round(28 + effVlt * 135 + shelfBoost + shadeDiff - Math.max(0, effVlt - 0.32) * 45), 18, 88);
+    const udiTarget = state.tier === "ECBC" ? 40 : (state.tier === "ECBC+" ? 50 : 60);
+    const udiPass = udiPct >= udiTarget;
+
+    const sinA = Math.max(0, Math.sin(rad(pos.altDeg)));
+    const dni = pos.altDeg > 0 ? 920 * city.clearness * Math.exp(-0.18 / Math.max(0.08, sinA)) : 0;
+    const dhi = pos.altDeg > 0 ? 110 + 90 * (1 - city.clearness) * sinA : 0;
+    const incBeam = inst.sunlit ? dni * inst.incCos : 0;
+    const incDiff = 0.5 * dhi + 0.1 * (dni * sinA + dhi);
+    const shadedGain = (incBeam * (1 - inst.sf) + incDiff * (1 - 0.35 * state.pf)) * state.shgc * (state.wwr / 100);
+
+    const evLux = Math.round((incBeam * (1 - inst.sf) * 0.35 + incDiff * 0.55) * (state.vlt / 100) * (state.wwr / 40) * 95);
+    const dgp = clamp(6.22e-5 * evLux + 0.184, 0.19, 0.62);
+
+    document.getElementById("declVal").innerHTML = `&delta; = ${pos.declDeg >= 0 ? "+" : ""}${pos.declDeg.toFixed(1)}&deg;`;
+    document.getElementById("clockLbl").textContent = `${fmtHr(state.clockHour)} IST`;
+    document.getElementById("solarTimeBadge").textContent = `Solar ${fmtHr(pos.solarHr)}`;
+    document.getElementById("oriDegLbl").textContent = `${state.wallAz}\u00B0 (${card[0]})`;
+    document.getElementById("tierRuleLbl").textContent = `${card} Cap \u2264 ${cap.toFixed(2)}`;
+    document.getElementById("shgcLbl").textContent = state.shgc.toFixed(2);
+    document.getElementById("vltLbl").textContent = `${state.vlt}%`;
+    document.getElementById("wwrLbl").textContent = `${state.wwr}%`;
+    document.getElementById("pfLbl").textContent = state.pf.toFixed(2);
+    document.getElementById("cityNote").textContent = city.note;
+    document.getElementById("latBandBadge").textContent = city.lat >= 15
+      ? `Lat ${city.lat.toFixed(1)}\u00B0N (\u226515\u00B0N T4-12)`
+      : `Lat ${city.lat.toFixed(1)}\u00B0N (<15\u00B0N STRICT N)`;
+
+    document.getElementById("kpiEqShgc").textContent = eqShgc.toFixed(2);
+    document.getElementById("kpiShgcSub").innerHTML = `<span>Cap &le;${cap.toFixed(2)}</span><span class="badge ${shgcPass ? "b-pass" : "b-fail"}">${shgcPass ? "PASS" : "FAIL"}</span>`;
+    document.getElementById("kpiSef").textContent = sef.toFixed(2);
+    document.getElementById("kpiSefSub").textContent = `${city.lat >= 15 ? "T4-12" : "T4-13"} (${card})`;
+    document.getElementById("kpiLsg").textContent = lsg.toFixed(2);
+    document.getElementById("kpiVltSub").innerHTML = `<span>VLT ${state.vlt}%</span><span class="badge ${vltPass ? "b-pass" : "b-fail"}">${vltPass ? "\u226527%" : "<27%"}</span>`;
+    document.getElementById("kpiShadePct").textContent = pos.altDeg <= 0 ? "Night" : (inst.sunlit ? `${Math.round(inst.sf * 100)}%` : "Self");
+    document.getElementById("kpiProfSub").textContent = pos.altDeg <= 0 ? "Below horizon" : (inst.sunlit ? `\u03B1_p = ${inst.profAlt.toFixed(1)}\u00B0` : "Behind wall");
+    document.getElementById("kpiUdi").textContent = `${udiPct}%`;
+    document.getElementById("kpiUdiSub").innerHTML = `<span>${state.tier} &ge;${udiTarget}%</span><span class="badge ${udiPass ? "b-pass" : "b-warn"}">${udiPass ? "PASS" : "LOW"}</span>`;
+    document.getElementById("kpiDgp").textContent = dgp.toFixed(2);
+    const dgpCls = dgp < 0.35 ? "b-pass" : (dgp < 0.40 ? "b-warn" : "b-fail");
+    const dgpTxt = dgp < 0.35 ? "OK" : (dgp < 0.40 ? "PERC" : "GLARE");
+    document.getElementById("kpiCoolSub").innerHTML = `<span class="badge ${dgpCls}">${dgpTxt}</span><span>${Math.round(shadedGain)} W/m&sup2;</span>`;
+    document.getElementById("sunPosReadout").textContent = `Alt ${Math.max(0, pos.altDeg).toFixed(1)}\u00B0 | Az ${pos.azDeg.toFixed(0)}\u00B0`;
+    document.getElementById("wwrCheckBadge").innerHTML = `WWR ${state.wwr}% <span class="badge ${wwrPass ? "b-pass" : "b-warn"}">${wwrPass ? "Prescriptive" : "WBP >40%"}</span>`;
+
+    drawBayRaytracer(pos, inst);
+    drawSunPath(city, pos);
+    drawDiurnalChart(city);
+    drawAuditTable(city);
+  }
+
+  function drawBayRaytracer(pos, inst) {
+    const svg = document.getElementById("bayStage");
+    svg.innerHTML = "";
+    const ink = cssVar("--ink");
+    const muted = cssVar("--muted");
+    const accent = cssVar("--accent");
+    const grid = cssVar("--svg-grid");
+    const slab = cssVar("--svg-slab");
+    const glass = cssVar("--svg-glass");
+
+    // MHR-140 Section: 4,000 mm F2F = 160 px (1m = 40px)
+    // Upper PT slab (225mm = 9px) at y:54..63; MEP void (550mm=22px)+75mm ceiling -> ceilH = 88 (3.15m clear = 126px -> floorY = 214)
+    // Wait: 4.0m = 160px -> floorY = 218, upper slab top = 58, slab bottom = 67, ceilH = 92 (3.15m clear = 126px)
+    const fx = 180, floorY = 218, slabTop = 58, slabBot = 67, ceilH = 92;
+    // Locked 2,950 mm max vision (118 px) + 1,050 mm BIPV spandrel (42 px)
+    const winTop = ceilH;
+    const maxVisionPx = 118; // 2.95 m
+    const winH_m = clamp(2.95 * (state.wwr / 60), 0.90, 2.95);
+    const sillY = Math.min(floorY - 10, winTop + winH_m * 40);
+    const winPx = sillY - winTop;
+
+    // Sky & Interior daylight zones (12m depth = 480px)
+    svg.appendChild(svgEl("rect", { x: 10, y: 14, width: fx - 10, height: floorY - 14, fill: pos.altDeg > 0 ? cssVar("--svg-sky-day") : cssVar("--svg-sky-night") }));
+    const z1 = 180, z2 = 120, z3 = 180;
+    svg.appendChild(svgEl("rect", { x: fx, y: ceilH, width: z1, height: floorY - ceilH, fill: cssVar("--svg-zone-1") }));
+    svg.appendChild(svgEl("rect", { x: fx + z1, y: ceilH, width: z2, height: floorY - ceilH, fill: cssVar("--svg-zone-2") }));
+    svg.appendChild(svgEl("rect", { x: fx + z1 + z2, y: ceilH, width: z3, height: floorY - ceilH, fill: cssVar("--svg-zone-3") }));
+
+    svg.appendChild(svgEl("text", { x: fx + 8, y: floorY - 7, "font-size": 9.5, fill: cssVar("--pass"), "font-family": "Fira Code, monospace" }, "Z1 DAYLIT (0\u20134.5m)"));
+    svg.appendChild(svgEl("text", { x: fx + z1 + 8, y: floorY - 7, "font-size": 9.5, fill: cssVar("--warn"), "font-family": "Fira Code, monospace" }, "Z2 TRANS. (4.5\u20137.5m)"));
+    svg.appendChild(svgEl("text", { x: fx + z1 + z2 + 8, y: floorY - 7, "font-size": 9.5, fill: muted, "font-family": "Fira Code, monospace" }, "Z3 CORE (7.5\u201312m)"));
+
+    // Slabs (225mm PT) & Ceiling (550mm MEP + 75mm ceiling = 3,150mm clear)
+    svg.appendChild(svgEl("rect", { x: fx - 6, y: slabTop, width: 492, height: 10, fill: slab }));
+    svg.appendChild(svgEl("rect", { x: fx - 6, y: floorY, width: 492, height: 10, fill: slab }));
+    svg.appendChild(svgEl("line", { x1: fx, y1: ceilH, x2: fx + 480, y2: ceilH, stroke: muted, "stroke-width": 1.2, "stroke-dasharray": "4,3" }));
+    svg.appendChild(svgEl("text", { x: fx + 315, y: ceilH - 6, "font-size": 9, fill: muted, "font-family": "Fira Code, monospace" }, "550mm MEP + 75mm Ceil (3,150mm Clr)"));
+    svg.appendChild(svgEl("text", { x: fx + 492, y: 145, "font-size": 9, fill: muted, "font-family": "Fira Code, monospace", transform: `rotate(90, ${fx + 492}, 145)`, "text-anchor": "middle" }, "4,000 mm F2F"));
+
+    // Spandrel (BIPV 1,050 mm) & Vision Glass (2,950 mm max)
+    svg.appendChild(svgEl("rect", { x: fx - 4, y: slabBot, width: 8, height: ceilH - slabBot, fill: accent, "fill-opacity": 0.75 }));
+    svg.appendChild(svgEl("rect", { x: fx - 4, y: sillY, width: 8, height: floorY - sillY, fill: accent, "fill-opacity": 0.75 }));
+    svg.appendChild(svgEl("rect", { x: fx - 3, y: winTop, width: 6, height: winPx, fill: glass, "fill-opacity": 0.45, stroke: glass, "stroke-width": 1.5 }));
+
+    // Light Shelf at 2.2m AFL (floorY - 88)
+    const shelfY = floorY - 88;
+    if (state.lightShelf && winPx > 55) {
+      svg.appendChild(svgEl("rect", { x: fx - 24, y: shelfY - 2.5, width: 48, height: 5, fill: ink, "fill-opacity": 0.85 }));
+      svg.appendChild(svgEl("text", { x: fx + 28, y: shelfY + 3, "font-size": 9, fill: glass, "font-family": "Fira Code, monospace" }, "Light Shelf 2.2m"));
+    }
+
+    // Overhang / Kinetic Shading
+    const ohLen = (state.shadeType === "OH" || state.shadeType === "OH+Fin" || state.shadeType === "Kinetic") ? clamp(state.pf * winPx, 0, 115) : 0;
+    if (ohLen > 2) {
+      if (state.shadeType === "Kinetic") {
+        const nL = 5;
+        const tilt = inst.sunlit ? clamp(90 - inst.profAlt, 15, 75) : 10;
+        for (let i = 0; i < nL; i++) {
+          const ly = winTop + 10 + i * ((winPx - 18) / nL);
+          const dx = 14 * Math.cos(rad(tilt)), dy = 14 * Math.sin(rad(tilt));
+          svg.appendChild(svgEl("line", { x1: fx - 14 - dx/2, y1: ly - dy/2, x2: fx - 14 + dx/2, y2: ly + dy/2, stroke: accent, "stroke-width": 3, "stroke-linecap": "round" }));
+        }
+      } else {
+        svg.appendChild(svgEl("rect", { x: fx - ohLen, y: winTop - 4, width: ohLen, height: 5, fill: accent }));
+        svg.appendChild(svgEl("text", { x: fx - ohLen, y: winTop - 9, "font-size": 9, fill: accent, "font-family": "Fira Code, monospace" }, `PF=${state.pf.toFixed(2)} (${(state.pf * (winPx/40)).toFixed(2)}m)`));
+      }
+    }
+
+    // Sun Rays in Section
+    if (pos.altDeg > 0 && inst.sunlit) {
+      const slope = Math.tan(rad(clamp(inst.profAlt, 2, 86)));
+      for (let i = 0; i < 6; i++) {
+        const targetY = winTop + 6 + (i / 5) * (winPx - 10);
+        const startX = 20;
+        const startY = targetY - (fx - startX) * slope;
+        let blocked = false;
+        if (ohLen > 2 && state.shadeType !== "Kinetic") {
+          const yAtTip = targetY - ohLen * slope;
+          if (yAtTip >= winTop - 4 && (targetY - winTop) <= ohLen * slope + 2) blocked = true;
+        }
+        if (state.shadeType === "Kinetic" && inst.sf > 0.7) blocked = (i % 4 !== 0);
+        svg.appendChild(svgEl("line", {
+          x1: startX, y1: Math.max(16, startY), x2: fx - 3, y2: targetY,
+          stroke: blocked ? grid : "#f59e0b", "stroke-width": blocked ? 1 : 1.8,
+          "stroke-dasharray": blocked ? "3,3" : "none", "stroke-opacity": blocked ? 0.8 : 0.9
+        }));
+        if (!blocked) {
+          if (state.lightShelf && targetY < shelfY && targetY > winTop) {
+            const bounceX = fx + 120;
+            svg.appendChild(svgEl("line", { x1: fx + 3, y1: targetY, x2: bounceX, y2: ceilH + 2, stroke: glass, "stroke-width": 1.4, "stroke-dasharray": "4,2" }));
+            svg.appendChild(svgEl("line", { x1: bounceX, y1: ceilH + 2, x2: bounceX + 135, y2: floorY - 26, stroke: glass, "stroke-width": 1.1, "stroke-opacity": 0.65, "stroke-dasharray": "4,2" }));
+          } else {
+            const dxFloor = (floorY - targetY) / Math.max(0.05, slope);
+            const endX = Math.min(fx + 475, fx + dxFloor);
+            const endY = targetY + (endX - fx) * slope;
+            svg.appendChild(svgEl("line", { x1: fx + 3, y1: targetY, x2: endX, y2: endY, stroke: "#f59e0b", "stroke-width": 1.6, "stroke-opacity": 0.75 }));
+          }
+        }
+      }
+      svg.appendChild(svgEl("circle", { cx: 32, cy: 34, r: 9, fill: "#f59e0b" }));
+      svg.appendChild(svgEl("text", { x: 48, y: 38, "font-size": 10, fill: "#f59e0b", "font-weight": 600, "font-family": "Fira Code, monospace" }, `\u03B1_p=${inst.profAlt.toFixed(1)}\u00B0 | Shaded ${Math.round(inst.sf*100)}%`));
+    } else {
+      svg.appendChild(svgEl("text", { x: 20, y: 38, "font-size": 10, fill: muted, "font-family": "Fira Code, monospace" }, pos.altDeg <= 0 ? "Nighttime (No Solar Beam)" : "Sun Behind Facade (Diffuse Only)"));
+    }
+
+    // Bottom Plan View: MHR-140 Locked 2 x 1,400 mm Dual Module (= 2,800 mm; 8.4 m / 6)
+    const py0 = 282, pyMid = 346, bayHalf = 48; // 1.4m module = 48px
+    svg.appendChild(svgEl("text", { x: 14, y: 272, "font-size": 10, "font-weight": 600, fill: muted, "font-family": "Fira Code, monospace" }, "PLAN VIEW: 2 \u00D7 1,400 MM UNITIZED MODULE (8.4 M / 6) + VERTICAL FINS"));
+    svg.appendChild(svgEl("rect", { x: fx, y: py0, width: 480, height: 128, fill: cssVar("--svg-zone-3"), stroke: grid }));
+    svg.appendChild(svgEl("line", { x1: fx, y1: pyMid - bayHalf, x2: fx, y2: pyMid + bayHalf, stroke: glass, "stroke-width": 4.5 }));
+
+    const finDepth = (state.shadeType === "Fin" || state.shadeType === "OH+Fin") ? clamp(state.pf * 48, 0, 72) : 0;
+    if (finDepth > 2) {
+      [-bayHalf, 0, bayHalf].forEach(dy => {
+        svg.appendChild(svgEl("rect", { x: fx - finDepth, y: pyMid + dy - 2.5, width: finDepth, height: 5, fill: accent }));
+      });
+      svg.appendChild(svgEl("text", { x: fx - finDepth - 6, y: pyMid - bayHalf - 6, "text-anchor": "end", "font-size": 9, fill: accent, "font-family": "Fira Code, monospace" }, `Fin ${(state.pf * 1.4).toFixed(2)}m`));
+    }
+    svg.appendChild(svgEl("text", { x: fx + 10, y: pyMid - 20, "font-size": 9, fill: muted, "font-family": "Fira Code, monospace" }, "1,400 mm"));
+    svg.appendChild(svgEl("text", { x: fx + 10, y: pyMid + 28, "font-size": 9, fill: muted, "font-family": "Fira Code, monospace" }, "1,400 mm"));
+
+    if (pos.altDeg > 0 && inst.sunlit) {
+      const gRad = rad(inst.gammaRel);
+      const tanG = Math.tan(gRad);
+      for (let k = -3; k <= 3; k++) {
+        const ty = pyMid + k * 14;
+        const sx = 36;
+        const sy = ty - (fx - sx) * tanG;
+        let finHit = false;
+        if (finDepth > 2) {
+          const modY = ((ty - (pyMid - bayHalf)) % bayHalf + bayHalf) % bayHalf;
+          const distFromFin = gRad > 0 ? modY : (bayHalf - modY);
+          if (distFromFin < finDepth * Math.abs(tanG)) finHit = true;
+        }
+        svg.appendChild(svgEl("line", {
+          x1: sx, y1: clamp(sy, 276, 418), x2: fx, y2: ty,
+          stroke: finHit ? grid : "#f59e0b", "stroke-width": finHit ? 1 : 1.6,
+          "stroke-dasharray": finHit ? "3,3" : "none"
+        }));
+        if (!finHit) {
+          const ex = fx + 150;
+          const ey = ty + 150 * tanG;
+          svg.appendChild(svgEl("line", { x1: fx, y1: ty, x2: ex, y2: clamp(ey, py0, 410), stroke: "#f59e0b", "stroke-width": 1.4, "stroke-opacity": 0.65 }));
+        }
+      }
+    }
+  }
+
+  function drawSunPath(city, pos) {
+    const svg = document.getElementById("sunStage");
+    svg.innerHTML = "";
+    const cx = 210, cy = 208, R = 168;
+    const grid = cssVar("--svg-grid");
+    const muted = cssVar("--muted");
+    const ink = cssVar("--ink");
+    const accent = cssVar("--accent");
+
+    const pt = (alt, az) => {
+      const r = R * (90 - clamp(alt, 0, 90)) / 90;
+      const a = rad(az - 90);
+      return [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+    };
+
+    [0, 30, 60].forEach(alt => {
+      const r = R * (90 - alt) / 90;
+      svg.appendChild(svgEl("circle", { cx, cy, r, fill: alt === 0 ? cssVar("--surface") : "none", stroke: alt === 0 ? cssVar("--border-strong") : grid, "stroke-width": alt === 0 ? 1.5 : 1 }));
+      svg.appendChild(svgEl("text", { x: cx + 4, y: cy - r + 11, "font-size": 9, fill: muted, "font-family": "Fira Code, monospace" }, `${alt}\u00B0`));
+    });
+    [[0,"N"],[90,"E"],[180,"S"],[270,"W"]].forEach(([az, lbl]) => {
+      const [x1, y1] = pt(0, az);
+      const [x2, y2] = pt(0, az + 180);
+      if (az < 180) svg.appendChild(svgEl("line", { x1, y1, x2, y2, stroke: grid }));
+      const [lx, ly] = pt(-9, az);
+      svg.appendChild(svgEl("text", { x: lx, y: ly + 4, "text-anchor": "middle", "font-size": 11.5, "font-weight": 700, fill: ink, "font-family": "Fira Code, monospace" }, lbl));
+    });
+
+    if (state.shadeType !== "None" && state.pf > 0.02) {
+      if (state.shadeType === "Kinetic") {
+        const kPts = [];
+        for (let d = -90; d <= 90; d += 5) kPts.push(pt(0, state.wallAz + d));
+        kPts.push([cx, cy]);
+        svg.appendChild(svgEl("polygon", { points: kPts.map(p => p.map(v => v.toFixed(1)).join(",")).join(" "), fill: accent, "fill-opacity": 0.22, stroke: accent, "stroke-width": 1.2 }));
+      } else {
+        if (state.shadeType === "OH" || state.shadeType === "OH+Fin") {
+          const ohAltCutoff = deg(Math.atan(1 / Math.max(0.01, state.pf)));
+          const ohPts = [];
+          for (let d = -90; d <= 90; d += 4) {
+            const altLim = deg(Math.atan(Math.tan(rad(ohAltCutoff)) * Math.max(0, Math.cos(rad(d)))));
+            ohPts.push(pt(altLim, state.wallAz + d));
+          }
+          ohPts.push([cx, cy]);
+          svg.appendChild(svgEl("polygon", { points: ohPts.map(p => p.map(v => v.toFixed(1)).join(",")).join(" "), fill: accent, "fill-opacity": 0.22, stroke: accent, "stroke-width": 1.2 }));
+        }
+        if (state.shadeType === "Fin" || state.shadeType === "OH+Fin") {
+          const finAzCutoff = deg(Math.atan(1 / Math.max(0.01, state.pf)));
+          if (finAzCutoff < 89) {
+            [[-90, -finAzCutoff], [finAzCutoff, 90]].forEach(([aStart, aEnd]) => {
+              const fPts = [[cx, cy]];
+              for (let d = aStart; d <= aEnd; d += 4) fPts.push(pt(0, state.wallAz + d));
+              fPts.push(pt(0, state.wallAz + aEnd));
+              svg.appendChild(svgEl("polygon", { points: fPts.map(p => p.map(v => v.toFixed(1)).join(",")).join(" "), fill: accent, "fill-opacity": 0.22, stroke: accent, "stroke-width": 1.2 }));
+            });
+          }
+        }
+      }
+    }
+
+    const [nx, ny] = pt(0, state.wallAz);
+    svg.appendChild(svgEl("line", { x1: cx, y1: cy, x2: nx, y2: ny, stroke: cssVar("--info"), "stroke-width": 1.8, "stroke-dasharray": "4,3" }));
+
+    [[172, cssVar("--fail")], [80, cssVar("--info")], [355, cssVar("--pass")]].forEach(([doy, col]) => {
+      const pts = [];
+      for (let h = 5.2; h <= 19.2; h += 0.25) {
+        const p = solarPos(city.lat, city.lon, doy, h);
+        if (p.altDeg > 0) pts.push(pt(p.altDeg, p.azDeg));
+      }
+      if (pts.length > 1) {
+        svg.appendChild(svgEl("polyline", { points: pts.map(p => p.map(v => v.toFixed(1)).join(",")).join(" "), fill: "none", stroke: col, "stroke-width": doy === state.dayOfYear ? 2.4 : 1.3 }));
+      }
+    });
+
+    if (state.dayOfYear === 213) {
+      const pts = [];
+      for (let h = 5.2; h <= 19.2; h += 0.25) {
+        const p = solarPos(city.lat, city.lon, 213, h);
+        if (p.altDeg > 0) pts.push(pt(p.altDeg, p.azDeg));
+      }
+      svg.appendChild(svgEl("polyline", { points: pts.map(p => p.map(v => v.toFixed(1)).join(",")).join(" "), fill: "none", stroke: "#f59e0b", "stroke-width": 2.4 }));
+    }
+
+    if (pos.altDeg > 0) {
+      const [sx, sy] = pt(pos.altDeg, pos.azDeg);
+      svg.appendChild(svgEl("circle", { cx: sx, cy: sy, r: 6.5, fill: "#f59e0b", stroke: ink, "stroke-width": 1.5 }));
+    }
+
+    svg.appendChild(svgEl("text", { x: 14, y: 416, "font-size": 9.5, fill: cssVar("--fail"), "font-family": "Fira Code, monospace" }, "-- Jun 21"));
+    svg.appendChild(svgEl("text", { x: 96, y: 416, "font-size": 9.5, fill: cssVar("--info"), "font-family": "Fira Code, monospace" }, "-- Equinox"));
+    svg.appendChild(svgEl("text", { x: 184, y: 416, "font-size": 9.5, fill: cssVar("--pass"), "font-family": "Fira Code, monospace" }, "-- Dec 21"));
+    svg.appendChild(svgEl("text", { x: 266, y: 416, "font-size": 9.5, fill: accent, "font-family": "Fira Code, monospace" }, "[Mask] Shading"));
+  }
+
+  function drawDiurnalChart(city) {
+    const svg = document.getElementById("chartStage");
+    svg.innerHTML = "";
+    const x0 = 48, y0 = 18, w = 532, h = 168, maxW = 550;
+    const grid = cssVar("--svg-grid");
+    const muted = cssVar("--muted");
+    const pass = cssVar("--pass");
+    const fail = cssVar("--fail");
+
+    [0, 150, 300, 450].forEach(val => {
+      const y = y0 + h - (val / maxW) * h;
+      svg.appendChild(svgEl("line", { x1: x0, y1: y, x2: x0 + w, y2: y, stroke: grid }));
+      svg.appendChild(svgEl("text", { x: x0 - 6, y: y + 3, "text-anchor": "end", "font-size": 9.5, fill: muted, "font-family": "Fira Code, monospace" }, `${val}`));
+    });
+    svg.appendChild(svgEl("text", { x: 8, y: y0 + 10, "font-size": 9.5, fill: muted, "font-family": "Fira Code, monospace" }, "W/m\u00B2"));
+
+    const ptsRaw = [], ptsShaded = [];
+    let maxRaw = 0, maxSh = 0;
+    for (let hr = 6; hr <= 18; hr += 0.25) {
+      const p = solarPos(city.lat, city.lon, state.dayOfYear, hr);
+      const ins = instantaneousShading(p, state.wallAz, state.shadeType, state.pf);
+      const sinA = Math.max(0, Math.sin(rad(p.altDeg)));
+      const dni = p.altDeg > 0 ? 920 * city.clearness * Math.exp(-0.18 / Math.max(0.08, sinA)) : 0;
+      const dhi = p.altDeg > 0 ? 110 + 90 * (1 - city.clearness) * sinA : 0;
+      const beam = ins.sunlit ? dni * ins.incCos : 0;
+      const diff = 0.5 * dhi + 0.1 * (dni * sinA + dhi);
+      const qRaw = (beam + diff) * state.shgc * (state.wwr / 100);
+      const qSh = (beam * (1 - ins.sf) + diff * (1 - 0.35 * state.pf)) * state.shgc * (state.wwr / 100);
+      if (qRaw > maxRaw) maxRaw = qRaw;
+      if (qSh > maxSh) maxSh = qSh;
+      const px = x0 + ((hr - 6) / 12) * w;
+      ptsRaw.push([px, y0 + h - clamp(qRaw / maxW, 0, 1) * h]);
+      ptsShaded.push([px, y0 + h - clamp(qSh / maxW, 0, 1) * h]);
+    }
+    document.getElementById("peakSaveLbl").textContent = `Peak Cut: ${Math.round(maxRaw)} \u2192 ${Math.round(maxSh)} W/m\u00B2`;
+
+    const areaD = `M ${ptsShaded[0][0]} ${y0 + h} ` + ptsShaded.map(p => `L ${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(" ") + ` L ${ptsShaded[ptsShaded.length-1][0]} ${y0 + h} Z`;
+    svg.appendChild(svgEl("path", { d: areaD, fill: pass, "fill-opacity": 0.14 }));
+    svg.appendChild(svgEl("polyline", { points: ptsRaw.map(p => p.map(v => v.toFixed(1)).join(",")).join(" "), fill: "none", stroke: fail, "stroke-width": 1.6, "stroke-dasharray": "5,3" }));
+    svg.appendChild(svgEl("polyline", { points: ptsShaded.map(p => p.map(v => v.toFixed(1)).join(",")).join(" "), fill: "none", stroke: pass, "stroke-width": 2.2 }));
+
+    const cx = x0 + clamp((state.clockHour - 6) / 12, 0, 1) * w;
+    svg.appendChild(svgEl("line", { x1: cx, y1: y0, x2: cx, y2: y0 + h, stroke: cssVar("--accent"), "stroke-width": 1.5 }));
+
+    for (let hr = 6; hr <= 18; hr += 2) {
+      const tx = x0 + ((hr - 6) / 12) * w;
+      svg.appendChild(svgEl("text", { x: tx, y: y0 + h + 15, "text-anchor": "middle", "font-size": 9.5, fill: muted, "font-family": "Fira Code, monospace" }, `${String(hr).padStart(2,"0")}:00`));
+    }
+    svg.appendChild(svgEl("text", { x: x0 + 6, y: y0 + 12, "font-size": 9.5, fill: fail, "font-family": "Fira Code, monospace" }, "--- Unshaded Gain"));
+    svg.appendChild(svgEl("text", { x: x0 + 155, y: y0 + 12, "font-size": 9.5, fill: pass, "font-family": "Fira Code, monospace" }, "___ Shaded Gain"));
+  }
+
+  function drawAuditTable(city) {
+    const tbody = document.querySelector("#auditTable tbody");
+    tbody.innerHTML = "";
+    const activeCard = nearestCardinal(state.wallAz);
+    ["North", "East", "South", "West"].forEach(ori => {
+      const sef = calcSEF(city.lat, ori, state.shadeType, state.pf);
+      const eq = state.shgc / sef;
+      const cap = shgcLimit(city.lat, ori, state.tier);
+      const ok = eq <= cap + 1e-4;
+      const tr = document.createElement("tr");
+      if (ori === activeCard) tr.className = "hl";
+      tr.innerHTML = `
+        <td><strong>${ori}</strong>${ori === "North" && city.lat < 15 ? ' <span class="badge b-warn">&lt;15&deg;N</span>' : ""}</td>
+        <td class="num">${sef.toFixed(2)}</td>
+        <td class="num"><strong>${eq.toFixed(2)}</strong></td>
+        <td class="num">&le; ${cap.toFixed(2)}</td>
+        <td class="num"><span class="badge ${ok ? "b-pass" : "b-fail"}">${ok ? "PASS" : "FAIL"}</span></td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  // =========================================================
+  // MODULE 02: 140m WIND PRESSURE & MULLION I_XX CALCULATOR
+  // =========================================================
+  function k2Val(cat, z) {
+    const tbl = K2_TABLE[cat];
+    if (z <= tbl[0][0]) return tbl[0][1];
+    for (let i = 1; i < tbl.length; i++) {
+      if (z <= tbl[i][0]) {
+        const [z0, k0] = tbl[i - 1], [z1, k1] = tbl[i];
+        return k0 + ((z - z0) / (z1 - z0)) * (k1 - k0);
+      }
+    }
+    return tbl[tbl.length - 1][1];
+  }
+
+  function calcWindMetrics(vb, cat, z, B, L, deflMode, iProv) {
+    const k2 = k2Val(cat, z);
+    const Vz = vb * k2; // k1=1.0, k3=1.0, k4=1.0
+    const pz = 0.6 * Vz * Vz / 1000; // kPa
+    const pCorner = 1.4 * pz; // Zone 5 corner suction (|Cpe - Cpi| = 1.4)
+    const q = pCorner * 1e-3 * B; // N/mm UDL on mullion
+    const allowDefl = deflMode === "cap19" ? Math.min(L / 175, 19.0) : (L / 175);
+    const E_alu = 69000; // MPa (Alu 6063-T6)
+    const iReq = (5 * q * Math.pow(L, 4)) / (384 * E_alu * allowDefl) / 1e4; // cm4
+    const predDefl = (5 * q * Math.pow(L, 4)) / (384 * E_alu * (iProv * 1e4)); // mm
+    const bite = Math.max(6.0, (pCorner * 1e-3 * B) / (2 * 0.14)); // mm (sigma_allow = 0.14 MPa)
+    const driftSeis = 0.004 * L; // IS 1893 limit
+    const driftWind = L / 500; // H/500 inter-storey wind drift
+    return { k2, Vz, pz, pCorner, allowDefl, iReq, predDefl, bite, driftSeis, driftWind };
+  }
+
+  // Bind Wind Controls
+  document.getElementById("wCat").onchange = e => { state.wCat = +e.target.value; updateWind(); };
+  document.getElementById("wZ").oninput = e => {
+    state.wZ = +e.target.value;
+    document.querySelectorAll(".w-jump").forEach(b => b.classList.toggle("active", +b.dataset.z === state.wZ));
+    updateWind();
+  };
+  document.querySelectorAll(".w-jump").forEach(b => {
+    b.onclick = () => {
+      state.wZ = +b.dataset.z;
+      state.wL = +b.dataset.l;
+      document.getElementById("wZ").value = state.wZ;
+      document.getElementById("wL").value = state.wL;
+      document.querySelectorAll(".w-jump").forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      updateWind();
+    };
+  });
+  document.getElementById("wB").oninput = e => { state.wB = +e.target.value; updateWind(); };
+  document.getElementById("wL").oninput = e => { state.wL = +e.target.value; updateWind(); };
+  document.getElementById("wIprov").oninput = e => { state.wIprov = +e.target.value; updateWind(); };
+  document.querySelectorAll("#wDeflMode .seg-btn").forEach(b => {
+    b.onclick = () => {
+      state.wDeflMode = b.dataset.mode;
+      document.querySelectorAll("#wDeflMode .seg-btn").forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      updateWind();
+    };
+  });
+
+  function updateWind() {
+    const city = CITIES[state.city];
+    const m = calcWindMetrics(city.vb, state.wCat, state.wZ, state.wB, state.wL, state.wDeflMode, state.wIprov);
+    const m90 = calcWindMetrics(city.vb, state.wCat, 90, state.wB, state.wL, state.wDeflMode, state.wIprov);
+    const pctVs90 = ((m.pCorner - m90.pCorner) / m90.pCorner) * 100;
+    const deflPass = m.predDefl <= m.allowDefl + 0.05;
+
+    document.getElementById("wCityTag").textContent = `${state.city} (${city.vb} m/s)`;
+    document.getElementById("wZLbl").textContent = `${state.wZ} m`;
+    document.getElementById("wBLbl").textContent = `${state.wB.toLocaleString()} mm`;
+    document.getElementById("wLLbl").textContent = `${state.wL.toLocaleString()} mm`;
+    document.getElementById("wIprovLbl").textContent = `${state.wIprov} cm\u2074`;
+
+    document.getElementById("wPnet").textContent = `${m.pCorner.toFixed(2)} kPa`;
+    document.getElementById("wVzSub").textContent = `Vz = ${m.Vz.toFixed(1)} m/s (k2=${m.k2.toFixed(3)})`;
+    document.getElementById("wIreq").textContent = `${m.iReq.toFixed(0)} cm\u2074`;
+    document.getElementById("wIsub").innerHTML = `<span>Prov ${state.wIprov} cm\u2074</span><span class="badge ${m.iReq <= state.wIprov ? "b-pass" : "b-fail"}">${m.iReq <= state.wIprov ? "PASS" : "UPGRADE"}</span>`;
+    document.getElementById("wDefl").textContent = `${m.predDefl.toFixed(1)} mm`;
+    document.getElementById("wDeflSub").innerHTML = `<span>Cap ${m.allowDefl.toFixed(1)} mm</span><span class="badge ${deflPass ? "b-pass" : "b-fail"}">${deflPass ? "OK" : "EXCEEDS"}</span>`;
+    document.getElementById("wBite").textContent = `${m.bite.toFixed(1)} mm`;
+    document.getElementById("wDriftSub").textContent = `Seis ${m.driftSeis.toFixed(1)}mm | Wind ${m.driftWind.toFixed(1)}mm`;
+    document.getElementById("wDelta90Badge").textContent = `${pctVs90 >= 0 ? "+" : ""}${pctVs90.toFixed(1)}% vs Old 90m (${m90.pCorner.toFixed(2)} kPa)`;
+    document.getElementById("wMatrixSpec").textContent = `z=${state.wZ}m \u00B7 B=${state.wB}mm \u00B7 L=${state.wL}mm \u00B7 Cat ${state.wCat}`;
+
+    document.getElementById("wNote").textContent =
+      `${state.city} @ z=${state.wZ} m (Cat ${state.wCat}): Corner suction ${m.pCorner.toFixed(2)} kPa requires I_xx \u2265 ${m.iReq.toFixed(0)} cm\u2074 on 1,400 mm module. ` +
+      (m.iReq > 750 ? "Exceeds standard extruded split-mullion (750 cm\u2074) \u2014 specify internal galvanized steel stiffener box." : "Achievable with standard 180 mm extruded 6063-T6 split-mullion.");
+
+    drawWindProfile(city, m, m90);
+    drawWindMatrix();
+  }
+
+  function drawWindProfile(city, m, m90) {
+    const svg = document.getElementById("wStage");
+    svg.innerHTML = "";
+    const x0 = 76, y0 = 26, w = 760, h = 272;
+    const maxP = 3.2;
+    const grid = cssVar("--svg-grid");
+    const muted = cssVar("--muted");
+    const ink = cssVar("--ink");
+    const accent = cssVar("--accent");
+    const info = cssVar("--info");
+    const pass = cssVar("--pass");
+
+    // Vertical Pressure Grid
+    [0, 0.8, 1.6, 2.4, 3.2].forEach(p => {
+      const xx = x0 + (p / maxP) * w;
+      svg.appendChild(svgEl("line", { x1: xx, y1: y0, x2: xx, y2: y0 + h, stroke: grid }));
+      svg.appendChild(svgEl("text", { x: xx, y: y0 + h + 18, "text-anchor": "middle", "font-size": 10, fill: muted, "font-family": "Fira Code, monospace" }, `${p.toFixed(1)} kPa`));
+    });
+
+    // Horizontal Height Landmarks (MHR-140)
+    const landmarks = [
+      [18.9, "Podium +18.9m"],
+      [24.0, "L04 Transfer +24m"],
+      [72.0, "L17 Outrigger +72m"],
+      [90.0, "Old 90m Calc"],
+      [140.0, "Crown +140.0m"]
+    ];
+    const yOf = z => y0 + h - ((z - 10) / 130) * h;
+
+    landmarks.forEach(([z, lbl]) => {
+      const yy = yOf(z);
+      const isOld = z === 90;
+      svg.appendChild(svgEl("line", { x1: x0, y1: yy, x2: x0 + w, y2: yy, stroke: isOld ? cssVar("--warn") : grid, "stroke-dasharray": isOld ? "4,4" : "2,3" }));
+      svg.appendChild(svgEl("text", { x: x0 - 8, y: yy + 3, "text-anchor": "end", "font-size": 9, fill: isOld ? cssVar("--warn") : muted, "font-family": "Fira Code, monospace" }, `${z}m`));
+      svg.appendChild(svgEl("text", { x: x0 + w - 4, y: yy - 4, "text-anchor": "end", "font-size": 9, fill: isOld ? cssVar("--warn") : muted, "font-family": "Fira Code, monospace" }, lbl));
+    });
+
+    // Curves p_z and 1.4*p_z
+    const ptsPz = [], ptsPc = [];
+    for (let hh = 10; hh <= 140; hh += 2) {
+      const vk = city.vb * k2Val(state.wCat, hh);
+      const p0 = 0.6 * vk * vk / 1000;
+      const py = yOf(hh);
+      ptsPz.push(`${(x0 + (p0 / maxP) * w).toFixed(1)},${py.toFixed(1)}`);
+      ptsPc.push(`${(x0 + (1.4 * p0 / maxP) * w).toFixed(1)},${py.toFixed(1)}`);
+    }
+    svg.appendChild(svgEl("polyline", { points: ptsPz.join(" "), fill: "none", stroke: info, "stroke-width": 2.2 }));
+    svg.appendChild(svgEl("polyline", { points: ptsPc.join(" "), fill: "none", stroke: accent, "stroke-width": 2.6 }));
+
+    // Old 90m Marker
+    const y90 = yOf(90);
+    svg.appendChild(svgEl("circle", { cx: x0 + (m90.pCorner / maxP) * w, cy: y90, r: 4.5, fill: cssVar("--warn") }));
+
+    // Active z Marker
+    const cy = yOf(state.wZ);
+    const cx = x0 + (m.pCorner / maxP) * w;
+    svg.appendChild(svgEl("line", { x1: x0, y1: cy, x2: cx, y2: cy, stroke: pass, "stroke-width": 1.6, "stroke-dasharray": "4,3" }));
+    svg.appendChild(svgEl("circle", { cx, cy, r: 6.5, fill: accent, stroke: ink, "stroke-width": 2 }));
+    svg.appendChild(svgEl("text", { x: cx + 10, y: cy + 4, "font-size": 10.5, "font-weight": 700, fill: ink, "font-family": "Fira Code, monospace" }, `${m.pCorner.toFixed(2)} kPa @ ${state.wZ}m`));
+
+    // Legend
+    svg.appendChild(svgEl("text", { x: x0 + 8, y: 17, "font-size": 10, fill: info, "font-family": "Fira Code, monospace" }, "___ Base Design Pressure p_z(z)"));
+    svg.appendChild(svgEl("text", { x: x0 + 245, y: 17, "font-size": 10, fill: accent, "font-family": "Fira Code, monospace" }, "___ Corner Suction 1.4 \u00D7 p_z(z)"));
+  }
+
+  function drawWindMatrix() {
+    const tbody = document.querySelector("#windMatrix tbody");
+    tbody.innerHTML = "";
+    Object.entries(CITIES).forEach(([name, c]) => {
+      const m = calcWindMetrics(c.vb, state.wCat, state.wZ, state.wB, state.wL, state.wDeflMode, state.wIprov);
+      const steel = m.iReq > 750;
+      const tr = document.createElement("tr");
+      if (name === state.city) tr.className = "hl";
+      tr.innerHTML = `
+        <td><strong>${name}</strong> <span style="color:var(--muted);font-family:var(--mono);font-size:10px;">Z-${c.seis}</span></td>
+        <td class="num">${c.vb}</td>
+        <td class="num">${m.Vz.toFixed(1)} m/s</td>
+        <td class="num">${m.pz.toFixed(2)}</td>
+        <td class="num"><strong>${m.pCorner.toFixed(2)} kPa</strong></td>
+        <td class="num"><strong>${m.iReq.toFixed(0)} cm&sup4;</strong></td>
+        <td class="num">${m.bite.toFixed(1)} mm</td>
+        <td class="num"><span class="badge ${steel ? "b-warn" : "b-pass"}">${steel ? "Alu + Steel Insert" : "Std 180mm Alu"}</span></td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  // =========================================================
+  // MODULE 03: UNITIZED CW & 3-HR FIRESTOP SECTION INSPECTOR
+  // =========================================================
+  document.querySelectorAll("#zoneBtns .seg-btn").forEach(b => {
+    b.onclick = () => {
+      state.secZone = b.dataset.zone;
+      document.querySelectorAll("#zoneBtns .seg-btn").forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      updateSectionInspector();
+      renderSection();
+    };
+  });
+
+  document.querySelectorAll(".mode-btn").forEach(b => {
+    b.onclick = () => {
+      state.secMode = b.dataset.mode;
+      document.querySelectorAll(".mode-btn").forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      renderSection();
+    };
+  });
+
+  document.getElementById("ampSlider").oninput = e => {
+    state.secAmp = +e.target.value;
+    renderSection();
+  };
+
+  function updateSectionInspector() {
+    const isL17 = state.secZone === "l17";
+    document.getElementById("sysBadge").textContent = isL17 ? "CW-02 (L17 +72m)" : "CW-01 (TYP L05-L32)";
+    const list = document.getElementById("partList");
+    list.innerHTML = "";
+    SECTION_PARTS.forEach(p => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "part-item" + (p.id === state.secPartId ? " active" : "");
+      btn.innerHTML = `<span class="part-num">${p.id}</span><span>${p.name}</span>`;
+      btn.onclick = () => {
+        state.secPartId = p.id;
+        updateSectionInspector();
+        renderSection();
+      };
+      list.appendChild(btn);
+    });
+
+    const p = SECTION_PARTS.find(x => x.id === state.secPartId) || SECTION_PARTS[0];
+    document.getElementById("specTitle").textContent = `${p.id}. ${p.name}`;
+    document.getElementById("specCode").textContent = p.code;
+    document.getElementById("specDesc").textContent = p.desc;
+    const kv = document.getElementById("specKv");
+    kv.innerHTML = "";
+    Object.entries(p.kv).forEach(([k, v]) => {
+      kv.innerHTML += `<div class="k">${k}</div><div class="v">${v}</div>`;
+    });
+  }
+
+  function renderSection() {
+    const svg = document.getElementById("secStage");
+    svg.innerHTML = "";
+    const isL17 = state.secZone === "l17";
+    const amp = state.secAmp;
+    const city = CITIES[state.city];
+
+    const ink = cssVar("--ink");
+    const muted = cssVar("--muted");
+    const accent = cssVar("--accent");
+    const slab = cssVar("--svg-slab");
+    const slabStroke = cssVar("--svg-slab-stroke");
+    const glass = cssVar("--svg-glass");
+    const fail = cssVar("--fail");
+    const pass = cssVar("--pass");
+    const warn = cssVar("--warn");
+    const info = cssVar("--info");
+
+    let driftX = 0, thermY = 0, fireLvl = 0, rainFlow = 0;
+    const stackLap = isL17 ? 36 : 30;
+    if (state.secMode === "seismic") {
+      driftX = Math.sin(state.secPhase * 2.4) * 16 * amp;
+      document.getElementById("telState").textContent = `Drift \u0394=${(driftX).toFixed(1)}mm (0.004h=16.0mm)`;
+    } else if (state.secMode === "thermal") {
+      thermY = Math.sin(state.secPhase * 1.6) * (isL17 ? 8.5 : 5.7) * amp;
+      document.getElementById("telState").textContent = `Stack Travel ${(stackLap / 2 + thermY).toFixed(1)} / ${stackLap} mm`;
+    } else if (state.secMode === "fire") {
+      fireLvl = (0.65 + 0.35 * Math.sin(state.secPhase * 4.0)) * amp;
+      document.getElementById("telState").textContent = "3-Hr Safing + 600mm Sprinkler Active";
+    } else if (state.secMode === "rain") {
+      rainFlow = (state.secPhase * 40) % 100;
+      document.getElementById("telState").textContent = `${state.city} ${city.vaporPa} Vapor Drive`;
+    } else {
+      document.getElementById("telState").textContent = isL17 ? "L17 Outrigger 36mm Lap" : "Static Equilibrium (30mm Lap)";
+    }
+
+    // Background Split: Exterior vs Interior
+    svg.appendChild(svgEl("rect", { x: 0, y: 0, width: 252, height: 620, fill: cssVar("--svg-sky-day") }));
+    svg.appendChild(svgEl("rect", { x: 252, y: 0, width: 668, height: 620, fill: cssVar("--svg-bg") }));
+
+    // Zone Headers
+    svg.appendChild(svgEl("text", { x: 20, y: 24, "font-size": 11, "font-weight": 700, fill: info, "font-family": "Fira Code, monospace" }, `EXTERIOR (${state.city.toUpperCase()} \u00B7 ${city.vb} m/s)`));
+    svg.appendChild(svgEl("text", { x: 420, y: 24, "font-size": 11, "font-weight": 700, fill: muted, "font-family": "Fira Code, monospace" }, isL17 ? "L17 OUTRIGGER / SKY-LOBBY (+72.0m \u00B7 5.6m F2F)" : "TYPICAL TOWER FLOOR (4.0m F2F \u00B7 1,400mm MODULE)"));
+
+    // Structural PT Slab & Ceiling (shifts with seismic drift)
+    const slabG = svgEl("g", { transform: `translate(${driftX.toFixed(1)}, 0)` });
+    slabG.appendChild(svgEl("rect", { x: 390, y: 258, width: 515, height: 18, fill: cssVar("--surface-3"), stroke: slabStroke }));
+    slabG.appendChild(svgEl("text", { x: 525, y: 271, "font-size": 9.5, fill: ink, "font-family": "Fira Code, monospace" }, "120mm Raised Access Floor (FFL)"));
+    // 225 mm PT Slab (or L17 Outrigger Edge Beam)
+    const slabH = isL17 ? 104 : 84;
+    slabG.appendChild(svgEl("rect", { x: 390, y: 276, width: 515, height: slabH, fill: slab, stroke: slabStroke, "stroke-width": 1.5 }));
+    for (let rx = 415; rx < 890; rx += 55) {
+      slabG.appendChild(svgEl("circle", { cx: rx, cy: 290, r: 3, fill: ink, "fill-opacity": 0.65 }));
+      slabG.appendChild(svgEl("circle", { cx: rx, cy: 276 + slabH - 14, r: 3, fill: ink, "fill-opacity": 0.65 }));
+    }
+    slabG.appendChild(svgEl("text", { x: 515, y: 276 + slabH / 2 + 4, "font-size": 11, "font-weight": 700, fill: ink, "font-family": "Fira Code, monospace" }, isL17 ? "L17 OUTRIGGER EDGE BEAM + 225mm PT SLAB" : "225mm PT RC SLAB EDGE (3-HR REI)"));
+    // Cast-in Halfen Channel
+    slabG.appendChild(svgEl("rect", { x: 420, y: 276, width: 20, height: 30, fill: ink, stroke: accent, "stroke-width": 1.2 }));
+    // Suspended Ceiling
+    slabG.appendChild(svgEl("line", { x1: 375, y1: 428, x2: 905, y2: 428, stroke: muted, "stroke-width": 1.8, "stroke-dasharray": "6,3" }));
+    slabG.appendChild(svgEl("text", { x: 515, y: 420, "font-size": 9.5, fill: muted, "font-family": "Fira Code, monospace" }, "550mm MEP Zone + 75mm Acoustic Ceiling (3,150mm Clr)"));
+    // Light Shelf
+    slabG.appendChild(svgEl("rect", { x: 272, y: 145, width: 120, height: 7, fill: ink, "fill-opacity": 0.8 }));
+    slabG.appendChild(svgEl("text", { x: 276, y: 138, "font-size": 9.5, fill: glass, "font-family": "Fira Code, monospace" }, "Light Shelf 2.2m AFL"));
+    svg.appendChild(slabG);
+
+    // Upper Unitized Vision Assembly (racks with upper slab + thermal elongation)
+    const upG = svgEl("g", { transform: `translate(${(driftX * 0.65).toFixed(1)}, ${(-thermY * 0.5).toFixed(1)})` });
+    upG.appendChild(svgEl("rect", { x: 214, y: 40, width: 54, height: 192, fill: cssVar("--surface-3"), stroke: slabStroke }));
+    upG.appendChild(svgEl("rect", { x: 248, y: 40, width: 14, height: 192, fill: "#18181b", stroke: accent, "stroke-width": 1 })); // 34mm PA66 thermal break
+    // 10 HS + 16 Ar + 10.76 Ac.PVB
+    upG.appendChild(svgEl("rect", { x: 218, y: 42, width: 9, height: 186, fill: glass, "fill-opacity": 0.55, stroke: glass }));
+    upG.appendChild(svgEl("rect", { x: 235, y: 42, width: 9, height: 186, fill: glass, "fill-opacity": 0.35, stroke: glass }));
+    upG.appendChild(svgEl("rect", { x: 227, y: 218, width: 8, height: 10, fill: pass })); // Swisspacer warm edge
+    // External Shading Outrigger + FRP Thermal Break Pad
+    upG.appendChild(svgEl("rect", { x: 96, y: 74, width: 118, height: 9, fill: accent }));
+    upG.appendChild(svgEl("rect", { x: 204, y: 70, width: 10, height: 17, fill: warn, stroke: ink }));
+    svg.appendChild(upG);
+
+    // Telescopic Stack Joint (30 mm typ / 36 mm L17 outrigger)
+    const jH = isL17 ? 38 : 32;
+    svg.appendChild(svgEl("rect", { x: 214, y: 232, width: 56, height: jH, fill: cssVar("--surface-2"), stroke: accent, "stroke-width": 1.5 }));
+    svg.appendChild(svgEl("path", { d: `M 224 235 L 224 ${232 + jH - 3} M 244 235 L 244 ${232 + jH - 3}`, stroke: ink, "stroke-width": 2.5 }));
+    [224, 244, 262].forEach(gx => svg.appendChild(svgEl("circle", { cx: gx, cy: 232 + jH / 2, r: 3.5, fill: accent })));
+    svg.appendChild(svgEl("text", { x: 20, y: 252, "font-size": 10, "font-weight": 700, fill: accent, "font-family": "Fira Code, monospace" }, isL17 ? "CW-02 36mm OUTRIGGER LAP \u2192" : "CW-01 30mm STACK JOINT \u2192"));
+
+    // Hook Bracket (Slab Channel -> Mullion)
+    svg.appendChild(svgEl("path", { d: `M ${(424 + driftX).toFixed(1)} 292 L 365 292 L 365 312 L 270 312 L 270 296 Z`, fill: slabStroke, stroke: ink }));
+
+    // 1,050 mm Ventilated BIPV Spandrel Zone (y: 270..428)
+    svg.appendChild(svgEl("rect", { x: 214, y: 270, width: 56, height: 158, fill: cssVar("--surface-2"), stroke: slabStroke }));
+    // BIPV Glass-Glass Laminate (outer plane)
+    svg.appendChild(svgEl("rect", { x: 218, y: 274, width: 8, height: 150, fill: info, "fill-opacity": 0.8, stroke: ink }));
+    // 120mm Rockwool Insulation + Exterior Foil VCL (red line on warm exterior face!)
+    svg.appendChild(svgEl("rect", { x: 240, y: 274, width: 25, height: 150, fill: cssVar("--svg-wool-fill"), stroke: cssVar("--svg-wool") }));
+    svg.appendChild(svgEl("line", { x1: 240, y1: 274, x2: 240, y2: 424, stroke: fail, "stroke-width": 3 }));
+    // GI Backpan + Steel Fire Stiffener
+    svg.appendChild(svgEl("rect", { x: 265, y: 274, width: 5, height: 150, fill: slabStroke }));
+    svg.appendChild(svgEl("rect", { x: 270, y: 316, width: 14, height: 14, fill: ink }));
+    svg.appendChild(svgEl("text", { x: 20, y: 358, "font-size": 9.5, "font-weight": 600, fill: info, "font-family": "Fira Code, monospace" }, "1,050mm BIPV 260Wp \u2192"));
+    svg.appendChild(svgEl("text", { x: 20, y: 374, "font-size": 9, fill: muted, "font-family": "Fira Code, monospace" }, "MLPE <30V / 30s"));
+
+    // 3-Hr Slab-Edge Firestop Safing (96 kg/m3 rockwool + elastomeric spray)
+    const gapRight = 390 + driftX;
+    svg.appendChild(svgEl("rect", { x: 270, y: 298, width: Math.max(40, gapRight - 270), height: 64, fill: cssVar("--svg-wool-fill"), stroke: cssVar("--svg-wool"), "stroke-dasharray": "4,2" }));
+    svg.appendChild(svgEl("path", { d: `M 274 362 L ${gapRight} 362 L ${gapRight} 348`, fill: "none", stroke: ink, "stroke-width": 2 }));
+    svg.appendChild(svgEl("rect", { x: 268, y: 288, width: Math.max(46, gapRight - 262), height: 9, fill: fail, rx: 1 }));
+
+    // Lower Floor Vision + 1000x1000 Fire Access Panel + 600mm Sprinkler
+    svg.appendChild(svgEl("rect", { x: 214, y: 428, width: 54, height: 174, fill: cssVar("--surface-3"), stroke: slabStroke }));
+    const openAngle = state.secMode === "fire" ? -14 * fireLvl : -4;
+    const panelG = svgEl("g", { transform: `rotate(${openAngle.toFixed(1)}, 224, 440)` });
+    panelG.appendChild(svgEl("rect", { x: 218, y: 440, width: 22, height: 128, fill: glass, "fill-opacity": 0.5, stroke: fail, "stroke-width": 1.8 }));
+    svg.appendChild(panelG);
+    svg.appendChild(svgEl("text", { x: 20, y: 516, "font-size": 9.5, "font-weight": 700, fill: fail, "font-family": "Fira Code, monospace" }, "FIRE PANEL 1000\u00D71000 \u2192"));
+
+    // Perimeter Sprinkler <=600mm
+    const spX = 355 + driftX * 0.4;
+    svg.appendChild(svgEl("line", { x1: spX, y1: 428, x2: spX, y2: 452, stroke: fail, "stroke-width": 2.2 }));
+    svg.appendChild(svgEl("circle", { cx: spX, cy: 455, r: 4.5, fill: fail }));
+    svg.appendChild(svgEl("text", { x: spX + 12, y: 459, "font-size": 9.5, fill: fail, "font-weight": 600, "font-family": "Fira Code, monospace" }, "Sprinkler \u2264600mm"));
+
+    // Physics Overlays
+    if (state.secMode === "fire") {
+      const flameH = 85 + 32 * fireLvl;
+      svg.appendChild(svgEl("path", {
+        d: `M 284 602 Q 274 ${602 - flameH * 0.6} 312 ${602 - flameH} Q 348 ${602 - flameH * 0.5} 376 602 Z`,
+        fill: accent, "fill-opacity": 0.35 + 0.25 * fireLvl, stroke: fail, "stroke-width": 1.5
+      }));
+      svg.appendChild(svgEl("text", { x: 292, y: 536, "font-size": 10.5, "font-weight": 700, fill: fail, "font-family": "Fira Code, monospace" }, "COMPARTMENT FIRE (900\u00B0C)"));
+      for (let k = -3; k <= 3; k++) {
+        svg.appendChild(svgEl("line", { x1: spX, y1: 459, x2: 268, y2: 496 + k * 14, stroke: glass, "stroke-width": 1.4, "stroke-dasharray": "4,3" }));
+      }
+    }
+    if (state.secMode === "rain") {
+      for (let i = 0; i < 6; i++) {
+        const rx = 30 + ((rainFlow * 1.8 + i * 32) % 170);
+        const ry = 76 + ((rainFlow * 2.1 + i * 74) % 440);
+        svg.appendChild(svgEl("line", { x1: rx, y1: ry, x2: rx + 16, y2: ry + 9, stroke: info, "stroke-width": 1.8 }));
+      }
+      svg.appendChild(svgEl("path", { d: "M 86 196 L 208 196", stroke: fail, "stroke-width": 2.6, "marker-end": "url(#arrRed)" }));
+      svg.appendChild(svgEl("text", { x: 18, y: 186, "font-size": 10, "font-weight": 700, fill: fail, "font-family": "Fira Code, monospace" }, `${state.city} ${city.vaporPa} Drive`));
+      svg.appendChild(svgEl("text", { x: 18, y: 210, "font-size": 9.5, fill: muted, "font-family": "Fira Code, monospace" }, "Blocked by Exterior Foil VCL"));
+    }
+    if (state.secMode === "seismic") {
+      svg.appendChild(svgEl("text", { x: 420, y: 244, "font-size": 11, "font-weight": 700, fill: accent, "font-family": "Fira Code, monospace" }, `\u2194 IS 1893 DRIFT: \u0394 = ${driftX.toFixed(1)} mm (0.004 \u00D7 4,000 = 16.0 mm)`));
+    }
+
+    // Interactive Callout Hotspots
+    SECTION_PARTS.forEach(p => {
+      const sel = p.id === state.secPartId;
+      const g = svgEl("g", { class: "hotspot" });
+      g.appendChild(svgEl("circle", {
+        cx: p.x, cy: p.y, r: sel ? 13 : 11,
+        fill: sel ? accent : cssVar("--surface"),
+        stroke: sel ? ink : accent,
+        "stroke-width": sel ? 2 : 1.6
+      }));
+      g.appendChild(svgEl("text", {
+        x: p.x, y: p.y + 4, "text-anchor": "middle",
+        "font-size": 10.5, "font-weight": 700,
+        fill: sel ? "#ffffff" : ink,
+        "font-family": "Fira Code, monospace"
+      }, String(p.id)));
+      g.onclick = () => {
+        state.secPartId = p.id;
+        updateSectionInspector();
+        renderSection();
+      };
+      svg.appendChild(g);
+    });
+  }
+
+  function secLoop() {
+    if (state.activeMod === "section" && state.secMode !== "inspect") {
+      state.secPhase += 0.04;
+      renderSection();
+    }
+    requestAnimationFrame(secLoop);
+  }
+
+  function updateAll() {
+    updateSolar();
+    updateWind();
+    updateSectionInspector();
+    renderSection();
+  }
+
+  updateAll();
+  requestAnimationFrame(secLoop);
+})();
+</script>
+</body>
+</html>

@@ -152,6 +152,11 @@
     </div>
   </div>
   <div class="hdr-actions">
+    <a class="btn active" href="graphify-out/graph.html" target="_blank" rel="noopener">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
+      Knowledge Graph
+    </a>
+    <a class="btn" href="#modulesSection">All 7 Modules</a>
     <button class="btn" id="themeBtn" aria-label="Toggle Light/Dark Theme">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
       Theme
@@ -303,6 +308,14 @@
         <tbody id="matrixBody"></tbody>
       </table>
     </div>
+  </section>
+
+  <!-- 5. Full 7-Track Deep Simulators & Technical Guides Library -->
+  <section class="panel" id="modulesSection">
+    <div class="eyebrow">07 · Deep Engineering Simulators, Visualizers &amp; Technical Guides</div>
+    <div class="panel-title">All 7 Specialized Modules + Knowledge Graph (Open-Source Library)</div>
+    <p class="panel-sub">Launch any standalone interactive HTML simulator, section inspector, or engineering reference guide below (based on the converged 140 m MHR-140 reference benchmark).</p>
+    <div class="split-3" id="modulesGrid" style="margin-top:16px;"></div>
   </section>
 </main>
 
@@ -602,6 +615,93 @@ document.getElementById("themeBtn").addEventListener("click", () => {
 renderCitySelector();
 renderMatrix();
 updateAll();
+
+const MODULES = [
+  {
+    code: "MODULE 01", title: "Typology, Core & Basement Geometry",
+    links: [
+      { label: "Stacking, Core & Basement Visualizer", href: "01_Typology_Core/02_Stacking_Core_Basement_Interactive_Visualizer.html", tag: "SIM" },
+      { label: "Typology & Core Interface Diagram", href: "01_Typology_Core/03_Typology_Core_Interface_Diagram.html", tag: "SVG" },
+      { label: "Core & Basement Technical Guide", href: "01_Typology_Core/01_Mixed_Use_Core_and_Basement_Technical_Guide.md", tag: "MD" }
+    ]
+  },
+  {
+    code: "MODULE 02", title: "Structures, Tectonics & Deep Excavation",
+    links: [
+      { label: "Tectonics & Excavation Visualizer", href: "02_Structures_Tectonics/structural_tectonics_excavation_visualizer.html", tag: "SIM" },
+      { label: "Structural Load-Path Diagram", href: "02_Structures_Tectonics/structural_load_path_diagram.html", tag: "SVG" },
+      { label: "Structures & Deep Excavation Guide", href: "02_Structures_Tectonics/High_Rise_Structures_Tectonics_and_Deep_Excavation_Guide.md", tag: "MD" }
+    ]
+  },
+  {
+    code: "MODULE 03", title: "MEP Services, VT & Fire/Life Safety",
+    links: [
+      { label: "MEP, Fire & Elevator Simulator", href: "03_MEP_Fire_Safety/04_MEP_FIRE_VT_INTERACTIVE_SIMULATOR.html", tag: "SIM" },
+      { label: "Ceiling Void & Atrium Smoke Explorer", href: "03_MEP_Fire_Safety/06_CEILING_VOID_AND_ATRIUM_SMOKE_EXPLORER.html", tag: "SIM" },
+      { label: "High-Rise MEP Zoning & Shafts", href: "03_MEP_Fire_Safety/01_HIGH_RISE_MEP_ZONING_AND_SHAFTS.md", tag: "MD" },
+      { label: "Basement MEP & Fire Safety", href: "03_MEP_Fire_Safety/02_BASEMENT_MEP_AND_FIRE_LIFE_SAFETY.md", tag: "MD" }
+    ]
+  },
+  {
+    code: "MODULE 04", title: "High-Performance Facade & Envelope",
+    links: [
+      { label: "Solar Shading, SHGC & 140m Wind Sim", href: "04_Facade_Envelope/03_Solar_Shading_SHGC_VLT_Simulator.html", tag: "SIM" },
+      { label: "Unitized Curtain Wall & Firestop Section", href: "04_Facade_Envelope/04_Unitized_CurtainWall_Firestop_Section.html", tag: "SIM" },
+      { label: "Facade Physics: Wind, Acoustic & Vapor Lab", href: "04_Facade_Envelope/06_Facade_Physics_Wind_Acoustic_Hygrothermal_Lab.html", tag: "SIM" },
+      { label: "Facade Engineering Technical Guide", href: "04_Facade_Envelope/01_Facade_Engineering_Technical_Guide.md", tag: "MD" }
+    ]
+  },
+  {
+    code: "MODULE 05", title: "Sustainability, Renewables & Carbon",
+    links: [
+      { label: "Whole-Life Carbon & BIPV Dashboard", href: "05_Sustainability_Carbon/03_Whole_Life_Carbon_and_BIPV_Dashboard.html", tag: "SIM" },
+      { label: "Carbon & Energy Sankey Schematic", href: "05_Sustainability_Carbon/04_Carbon_and_Energy_Sankey_Schematic.html", tag: "SVG" },
+      { label: "Integrated Sustainability Architecture", href: "05_Sustainability_Carbon/06_Integrated_Sustainability_System_Architecture.html", tag: "SIM" },
+      { label: "Whole-Life Carbon & Materials Guide", href: "05_Sustainability_Carbon/01_Whole_Life_Carbon_and_Materials_Guide.md", tag: "MD" }
+    ]
+  },
+  {
+    code: "MODULE 06", title: "Building Codes & India Compliance",
+    links: [
+      { label: "Multi-City Compliance & Feasibility Sim", href: "06_Building_Codes_Compliance/03_4City_Compliance_Feasibility_Visualizer.html", tag: "SIM" },
+      { label: "India High-Rise Code Matrix", href: "06_Building_Codes_Compliance/01_India_4City_MixedUse_HighRise_Code_Matrix.md", tag: "MD" },
+      { label: "Pre-Design Statutory Checklist", href: "06_Building_Codes_Compliance/02_PreDesign_Statutory_Compliance_Checklist.md", tag: "MD" },
+      { label: "Python High-Rise Code Solver (.py)", href: "06_Building_Codes_Compliance/04_India_HighRise_Code_Solver.py", tag: "PY" }
+    ]
+  },
+  {
+    code: "MODULE 07", title: "Benchmark Precedents & Teardowns",
+    links: [
+      { label: "Precedent Tectonic Explorer (1:1 Scale)", href: "07_Precedents_Case_Studies/precedent_tectonic_explorer.html", tag: "SIM" },
+      { label: "Podium-Tower Exploded Tectonics", href: "07_Precedents_Case_Studies/podium_tower_tectonic_exploded.html", tag: "SVG" },
+      { label: "Precedent Radar Comparison", href: "07_Precedents_Case_Studies/precedent_radar_comparison.html", tag: "SVG" },
+      { label: "Precedent Teardown & Matrix", href: "07_Precedents_Case_Studies/00_PRECEDENT_TEARDOWN_AND_COMPARATIVE_MATRIX.md", tag: "MD" }
+    ]
+  },
+  {
+    code: "GRAPHIFY", title: "Interactive Knowledge Graph & Reference",
+    links: [
+      { label: "Graphify Interactive Mind Map (314 Nodes)", href: "graphify-out/graph.html", tag: "GRAPH" },
+      { label: "Knowledge Graph Audit Report", href: "graphify-out/GRAPH_REPORT.md", tag: "MD" },
+      { label: "Converged Reference Parameters (MHR-140)", href: "REFERENCE_PARAMETERS.md", tag: "MD" }
+    ]
+  }
+];
+
+document.getElementById("modulesGrid").innerHTML = MODULES.map(m => `
+  <div style="border:1px solid var(--border); border-radius:6px; padding:14px; background:var(--surface-2); display:flex; flex-direction:column; gap:10px;">
+    <div style="font-family:var(--font-mono); font-size:0.7rem; color:var(--accent); font-weight:600;">${m.code}</div>
+    <div style="font-weight:650; font-size:0.95rem;">${m.title}</div>
+    <div style="display:flex; flex-direction:column; gap:6px; margin-top:auto;">
+      ${m.links.map(l => `
+        <a href="${l.href}" target="_blank" rel="noopener" style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:7px 9px; border-radius:5px; border:1px solid var(--border); background:var(--surface); color:var(--text); text-decoration:none; font-size:0.79rem;">
+          <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${l.label}</span>
+          <span class="badge ${l.tag === 'SIM' || l.tag === 'GRAPH' ? 'pass' : 'neutral'}">${l.tag}</span>
+        </a>
+      `).join("")}
+    </div>
+  </div>
+`).join("");
 </script>
 </body>
 </html>

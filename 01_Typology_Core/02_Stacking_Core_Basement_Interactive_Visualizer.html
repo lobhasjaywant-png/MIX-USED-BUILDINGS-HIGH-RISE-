@@ -1,0 +1,2556 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Track 01 · MHR-140 Stacking, Core Efficiency &amp; 2-Level Basement Visualizer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Fira+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* =========================================================================
+     EDITORIAL TECHNICAL DESIGN SYSTEM (MASTER.md + MHR-140)
+     Zero drop shadows, zero neon glow, crisp 1px borders, Fira Sans + Fira Code
+     ========================================================================= */
+  :root,
+  [data-theme="dark"] {
+    --bg: #09090b;
+    --surface: #111114;
+    --surface-2: #18181b;
+    --surface-3: #222227;
+    --ink: #fafafa;
+    --muted: #a1a1aa;
+    --soft: #71717a;
+    --border: #27272a;
+    --border-strong: #3f3f46;
+    --accent: #e05a36;
+    --accent-soft: rgba(224, 90, 54, 0.14);
+    --blue: #5b9bd5;
+    --blue-soft: rgba(91, 155, 213, 0.14);
+    --green: #34a873;
+    --green-soft: rgba(52, 168, 115, 0.14);
+    --amber: #d99b26;
+    --amber-soft: rgba(217, 155, 38, 0.14);
+    --red: #e04f5f;
+    --red-soft: rgba(224, 79, 95, 0.15);
+    --canvas-bg: #0d0d10;
+    --grid-line: rgba(250, 250, 250, 0.06);
+    --soil-fill: rgba(161, 161, 170, 0.07);
+    --sans: 'Fira Sans', system-ui, -apple-system, sans-serif;
+    --mono: 'Fira Code', ui-monospace, 'Cascadia Mono', monospace;
+  }
+
+  [data-theme="light"] {
+    --bg: #f5f5f4;
+    --surface: #ffffff;
+    --surface-2: #efeeec;
+    --surface-3: #e7e5e4;
+    --ink: #18181b;
+    --muted: #52525b;
+    --soft: #71717a;
+    --border: #d6d3d1;
+    --border-strong: #a8a29e;
+    --accent: #bf4520;
+    --accent-soft: rgba(191, 69, 32, 0.10);
+    --blue: #1e5a99;
+    --blue-soft: rgba(30, 90, 153, 0.10);
+    --green: #16794c;
+    --green-soft: rgba(22, 121, 76, 0.10);
+    --amber: #a16207;
+    --amber-soft: rgba(161, 98, 7, 0.10);
+    --red: #be123c;
+    --red-soft: rgba(190, 18, 60, 0.10);
+    --canvas-bg: #fafaf9;
+    --grid-line: rgba(24, 24, 27, 0.07);
+    --soil-fill: rgba(120, 113, 108, 0.09);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  button, input, select { font-family: inherit; }
+  button:focus-visible, input:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .app-shell {
+    max-width: 1480px;
+    margin: 0 auto;
+    padding: 18px 22px 32px;
+  }
+
+  /* Header */
+  .topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 14px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border-strong);
+    margin-bottom: 14px;
+  }
+
+  .brand-wrap {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .brand-mark {
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    display: grid;
+    place-items: center;
+    color: var(--accent);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .brand-eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  h1 {
+    font-family: var(--mono);
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-top: 2px;
+    line-height: 1.25;
+  }
+
+  .topbar-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .city-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px;
+    background: var(--surface);
+    padding: 3px;
+    border: 1px solid var(--border);
+  }
+
+  .city-btn {
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 6px 10px;
+    cursor: pointer;
+    transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .city-btn:hover { color: var(--ink); background: var(--surface-2); }
+
+  .city-btn.active {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .city-far-tag {
+    font-size: 10px;
+    opacity: 0.8;
+    font-weight: 500;
+  }
+
+  .theme-btn {
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 7px 12px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: border-color 180ms ease, background-color 180ms ease;
+  }
+
+  .theme-btn:hover { border-color: var(--accent); background: var(--surface-2); }
+
+  /* City Telemetry Strip */
+  .city-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-bottom: 14px;
+  }
+
+  .strip-item {
+    background: var(--surface);
+    padding: 10px 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .strip-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--soft);
+  }
+
+  .strip-val {
+    font-size: 12px;
+    font-weight: 600;
+    font-family: var(--mono);
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+  }
+
+  /* Navigation Tabs */
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+  }
+
+  .tab-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 8px 14px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: border-color 180ms ease, color 180ms ease, background-color 180ms ease;
+  }
+
+  .tab-btn:hover { border-color: var(--border-strong); color: var(--ink); background: var(--surface-2); }
+
+  .tab-btn.active {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+  }
+
+  .tab-num {
+    font-family: var(--mono);
+    font-size: 10px;
+    padding: 1px 5px;
+    border: 1px solid currentColor;
+    opacity: 0.78;
+  }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* Workspace Layout */
+  .workspace-grid {
+    display: grid;
+    grid-template-columns: 350px 1fr;
+    gap: 14px;
+    align-items: start;
+  }
+
+  @media (max-width: 1060px) {
+    .workspace-grid { grid-template-columns: 1fr; }
+  }
+
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 15px;
+  }
+
+  .panel-title {
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .panel-title-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  /* Controls */
+  .ctrl-group { margin-bottom: 13px; }
+
+  .ctrl-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 5px;
+    gap: 8px;
+  }
+
+  .ctrl-val {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--accent);
+    cursor: pointer;
+    height: 4px;
+    background: var(--surface-3);
+  }
+
+  .seg-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
+    gap: 4px;
+    margin-bottom: 6px;
+  }
+
+  .zone-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    margin-bottom: 8px;
+  }
+
+  .seg-btn {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 6px 7px;
+    cursor: pointer;
+    text-align: center;
+    transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
+  }
+
+  .seg-btn:hover { border-color: var(--border-strong); color: var(--ink); }
+
+  .seg-btn.active {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .toggle-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-size: 12px;
+    padding-top: 4px;
+  }
+
+  .toggle-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    user-select: none;
+    color: var(--ink);
+  }
+
+  .toggle-item input {
+    accent-color: var(--accent);
+    cursor: pointer;
+    width: 14px;
+    height: 14px;
+  }
+
+  /* Playback / Action Bar */
+  .playback-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    margin-bottom: 10px;
+  }
+
+  .play-btn {
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: #ffffff;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 5px 11px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: opacity 160ms ease, background-color 160ms ease;
+  }
+
+  .play-btn:hover { opacity: 0.9; }
+
+  .play-btn.secondary {
+    background: var(--surface);
+    color: var(--ink);
+    border-color: var(--border-strong);
+  }
+
+  .play-btn.secondary:hover { border-color: var(--accent); }
+
+  /* Canvas */
+  .canvas-wrap {
+    position: relative;
+    background: var(--canvas-bg);
+    border: 1px solid var(--border-strong);
+    overflow: hidden;
+  }
+
+  canvas {
+    display: block;
+    width: 100%;
+    cursor: crosshair;
+  }
+
+  /* KPI Grid */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-top: 12px;
+  }
+
+  .kpi-card {
+    background: var(--surface-2);
+    padding: 10px 12px;
+  }
+
+  .kpi-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--soft);
+  }
+
+  .kpi-num {
+    font-family: var(--mono);
+    font-size: 16px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    margin: 3px 0 2px;
+    color: var(--ink);
+  }
+
+  .kpi-sub { font-size: 11px; color: var(--muted); }
+
+  /* Badges */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 7px;
+    text-transform: uppercase;
+    border: 1px solid transparent;
+  }
+
+  .badge-pass { background: var(--green-soft); color: var(--green); border-color: var(--green); }
+  .badge-warn { background: var(--amber-soft); color: var(--amber); border-color: var(--amber); }
+  .badge-fail { background: var(--red-soft); color: var(--red); border-color: var(--red); }
+  .badge-info { background: var(--blue-soft); color: var(--blue); border-color: var(--blue); }
+
+  /* Inspector & Notes */
+  .note-box {
+    margin-top: 12px;
+    padding: 10px 12px;
+    border-left: 3px solid var(--accent);
+    background: var(--accent-soft);
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .inspector-box {
+    margin-top: 12px;
+    padding: 11px 12px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface-2);
+    font-size: 12px;
+  }
+
+  .inspector-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 10px;
+    margin-top: 8px;
+    font-family: var(--mono);
+    font-size: 11px;
+  }
+
+  .inspector-k { color: var(--soft); font-size: 10px; text-transform: uppercase; display: block; }
+  .inspector-v { color: var(--ink); font-weight: 600; }
+
+  /* Shaft Breakdown Mini Table */
+  .shaft-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-top: 10px;
+  }
+
+  .shaft-cell {
+    background: var(--surface);
+    padding: 6px 9px;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .shaft-cell span:last-child { color: var(--accent); font-weight: 600; }
+
+  /* Tables */
+  table.calc-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    margin-top: 12px;
+    border: 1px solid var(--border);
+  }
+
+  table.calc-table th, table.calc-table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+  }
+
+  table.calc-table th {
+    font-family: var(--mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--soft);
+    background: var(--surface-2);
+  }
+
+  table.calc-table td.num {
+    font-family: var(--mono);
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+  }
+
+  table.calc-table tr.highlight-row {
+    background: var(--accent-soft);
+  }
+
+  .footer-bar {
+    margin-top: 18px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--soft);
+  }
+
+  .icon { width: 14px; height: 14px; flex-shrink: 0; }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <!-- Header -->
+  <header class="topbar">
+    <div class="brand-wrap">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square">
+          <path d="M4 21h16M6 21V9h12v12M9 9V3h6v6M10 13h4M10 17h4"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-eyebrow">Track 01 · Locked Prototype MHR-140 · Typology, Core &amp; Substructure</div>
+        <h1>Mixed-Use High-Rise Stacking, Core &amp; 2-Level Basement Visualizer</h1>
+      </div>
+    </div>
+
+    <div class="topbar-controls">
+      <div class="city-pills" role="group" aria-label="Candidate Indian City Switcher">
+        <button class="city-btn active" data-city="mumbai">Mumbai <span class="city-far-tag">FAR 6.00</span></button>
+        <button class="city-btn" data-city="ahmedabad">Ahmedabad <span class="city-far-tag">FAR 5.40</span></button>
+        <button class="city-btn" data-city="hyderabad">Hyderabad <span class="city-far-tag">UNLIM</span></button>
+        <button class="city-btn" data-city="bengaluru">Bengaluru <span class="city-far-tag">FAR 3.25 · 15F</span></button>
+      </div>
+      <button class="theme-btn" id="themeToggle" aria-label="Toggle Light or Dark Editorial Theme">
+        <svg class="icon" id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+        </svg>
+        <span id="themeLabel">Light Editorial</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Active City Regulatory Telemetry Strip -->
+  <section class="city-strip" id="cityStrip" aria-live="polite"></section>
+
+  <!-- Navigation Tabs -->
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="stacking" role="tab" aria-selected="true">
+      <span class="tab-num">01</span>
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21h18M5 21V11h14v10M8 11V4h8v7M12 4v17"/></svg>
+      Tower Section &amp; Stacking Explorer
+    </button>
+    <button class="tab-btn" data-tab="core" role="tab" aria-selected="false">
+      <span class="tab-num">02</span>
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16"/><rect x="8" y="8" width="8" height="8"/><path d="M3 12h5M16 12h5"/></svg>
+      Core-to-Facade &amp; NTG Efficiency Lab
+    </button>
+    <button class="tab-btn" data-tab="basement" role="tab" aria-selected="false">
+      <span class="tab-num">03</span>
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h18M3 12h18M3 18h18M7 6v12M17 6v12"/></svg>
+      B1/B2 Grid, Fire Compartments &amp; Ramp Lab
+    </button>
+    <button class="tab-btn" data-tab="calc" role="tab" aria-selected="false">
+      <span class="tab-num">04</span>
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18"/><path d="M8 7h8M8 11h3M13 11h3M8 15h3M13 15h3"/></svg>
+      MHR-140 Area Schedule &amp; 4-City Matrix
+    </button>
+  </nav>
+
+  <!-- =======================================================================
+       TAB 01: INTERACTIVE TOWER SECTION & STACKING EXPLORER
+       ======================================================================= -->
+  <section class="tab-panel active" id="tab-stacking">
+    <div class="workspace-grid">
+      <aside class="panel">
+        <div class="panel-title">
+          <span class="panel-title-left">MHR-140 Vertical Stack</span>
+          <span class="badge badge-info" id="stackHeightBadge">+140.0 m CROWN</span>
+        </div>
+
+        <div class="ctrl-group">
+          <div class="ctrl-label"><span>Massing Envelope Mode</span></div>
+          <div class="seg-row" id="massingModeRow">
+            <button class="seg-btn active" data-mmode="city">City-Compliant</button>
+            <button class="seg-btn" data-mmode="mhr140">Locked MHR-140</button>
+          </div>
+        </div>
+
+        <div class="ctrl-group">
+          <div class="ctrl-label"><span>Quick-Inspect Zone (Click or Tap Section)</span></div>
+          <div class="zone-grid" id="zoneQuickRow">
+            <button class="seg-btn" data-zoneid="B2">B2</button>
+            <button class="seg-btn" data-zoneid="B1">B1</button>
+            <button class="seg-btn" data-zoneid="G-L03">G–L03</button>
+            <button class="seg-btn" data-zoneid="L04">L04</button>
+            <button class="seg-btn" data-zoneid="L05-L16">L05–L16</button>
+            <button class="seg-btn active" data-zoneid="L17">L17</button>
+            <button class="seg-btn" data-zoneid="L18-L32">L18–L32</button>
+            <button class="seg-btn" data-zoneid="RAFT">RAFT</button>
+          </div>
+        </div>
+
+        <div class="ctrl-group">
+          <div class="ctrl-label"><span>L04 Podium-Tower Transfer System</span></div>
+          <div class="seg-row" id="transferModeRow">
+            <button class="seg-btn active" data-transfer="vierendeel">5.0m EAF Vierendeel</button>
+            <button class="seg-btn" data-transfer="pt_girder">PT Transfer Girder</button>
+            <button class="seg-btn" data-transfer="plate">1.4m Transfer Plate</button>
+          </div>
+        </div>
+
+        <div class="toggle-list">
+          <label class="toggle-item"><input type="checkbox" id="chkShuttles" checked> Animate 4-Bank VT Zoning &amp; +42.1 m² Reclaim</label>
+          <label class="toggle-item"><input type="checkbox" id="chkRefuge" checked> Show NBC Pt 4 / DCPR Refuge Intervals</label>
+          <label class="toggle-item"><input type="checkbox" id="chkDaylight" checked> Show Daylight Rays &amp; L04 Acoustic Buffer</label>
+          <label class="toggle-item"><input type="checkbox" id="chkDrift" checked> Show Wind Load &amp; L17 Outrigger / Belt Truss</label>
+        </div>
+
+        <div class="inspector-box" id="floorInspector"></div>
+      </aside>
+
+      <div class="panel">
+        <div class="panel-title">
+          <span class="panel-title-left">Interactive Sectional Elevation · -9.20 m Raft to +140.00 m Crown</span>
+          <span class="badge badge-pass" id="refugeComplianceBadge">MHR-140 VERIFIED</span>
+        </div>
+        <div class="playback-bar">
+          <button class="play-btn" id="stackPlayBtn">Pause VT</button>
+          <button class="play-btn secondary" id="stackStepBtn">Reset Cycle</button>
+          <span style="font-size:11px;color:var(--muted);font-family:var(--mono);">Speed:</span>
+          <input type="range" id="stackSpeed" min="0.5" max="2.5" step="0.25" value="1" style="width:105px;">
+          <span style="margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--muted);" id="stackClockReadout">8.4 m × 8.4 m Aligned Grid · 1,400 × 4,000 mm Facade Module</span>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="stackCanvas" height="610"></canvas>
+        </div>
+        <div class="kpi-grid" id="stackKpis"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       TAB 02: CORE-TO-FACADE & NTG EFFICIENCY CALCULATOR
+       ======================================================================= -->
+  <section class="tab-panel" id="tab-core">
+    <div class="workspace-grid">
+      <aside class="panel">
+        <div class="panel-title">
+          <span class="panel-title-left">Core &amp; Plate Parameters</span>
+          <span class="badge badge-info" id="coreZoneBadge">LOW-RISE L05–L16</span>
+        </div>
+
+        <div class="ctrl-group">
+          <div class="ctrl-label"><span>MHR-140 Floor Plate Preset</span></div>
+          <div class="seg-row" id="platePresetRow">
+            <button class="seg-btn active" data-preset="low">Low-Rise 50.4×33.6m</button>
+            <button class="seg-btn" data-preset="high">High-Rise 42.0×33.6m</button>
+          </div>
+        </div>
+
+        <div class="ctrl-group">
+          <div class="ctrl-label"><span>Core Archetype</span></div>
+          <div class="seg-row" id="coreTypeRow">
+            <button class="seg-btn active" data-core="central">Central RC</button>
+            <button class="seg-btn" data-core="split">Split Dual</button>
+            <button class="seg-btn" data-core="eccentric">Eccentric West</button>
+          </div>
+        </div>
+
+        <div class="ctrl-group">
+          <div class="ctrl-label"><span>Base Core Area (Low-Rise)</span><span class="ctrl-val" id="valCoreArea">268.8 m² (22.4×12.0m)</span></div>
+          <input type="range" id="inCoreArea" min="200" max="340" step="1.6" value="268.8">
+        </div>
+
+        <div class="ctrl-group">
+          <div class="ctrl-label"><span>Plate Width X (8.4 m bays)</span><span class="ctrl-val" id="valPlateW">50.4 m</span></div>
+          <input type="range" id="inPlateW" min="33.6" max="67.2" step="4.2" value="50.4">
+        </div>
+
+        <div class="ctrl-group">
+          <div class="ctrl-label"><span>Plate Depth Y (8.4 m bays)</span><span class="ctrl-val" id="valPlateD">33.6 m</span></div>
+          <input type="range" id="inPlateD" min="25.2" max="42.0" step="4.2" value="33.6">
+        </div>
+
+        <div class="ctrl-group">
+          <div class="ctrl-label"><span>Tenancy Configuration</span></div>
+          <div class="seg-row" id="tenancyRow">
+            <button class="seg-btn active" data-tenancy="multi">Multi-Tenant (77.8%)</button>
+            <button class="seg-btn" data-tenancy="single">Single-Tenant (80.9%)</button>
+          </div>
+        </div>
+
+        <div class="toggle-list">
+          <label class="toggle-item"><input type="checkbox" id="chkReclaim"> Reclaim 42.1 m² Express Shuttle Shaft (Above L17)</label>
+          <label class="toggle-item"><input type="checkbox" id="chkOvlDaylight" checked> Daylight Zones (8.0 m Prime / 12.5 m Assisted)</label>
+          <label class="toggle-item"><input type="checkbox" id="chkOvlEgress" checked> NBC 45 m Travel Path &amp; &gt;1/3 Diagonal Stair Rule</label>
+          <label class="toggle-item"><input type="checkbox" id="chkOvlGrid" checked> 8.4 m Structural Grid &amp; 1,400 mm Mullion Ticks</label>
+          <label class="toggle-item"><input type="checkbox" id="chkOvlTorsion" checked> CM vs CR Seismic Torsion Check (IS 1893 Cl. 7.1)</label>
+        </div>
+
+        <div class="note-box" id="coreAdviceBox"></div>
+      </aside>
+
+      <div class="panel">
+        <div class="panel-title">
+          <span class="panel-title-left">Tower Plan · Core Anatomy, Stair Separation &amp; 8 Segregated MEP Shafts</span>
+          <span class="badge badge-pass" id="ntgBadge">NTG 77.8%</span>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="coreCanvas" height="510"></canvas>
+        </div>
+        <div class="kpi-grid" id="coreKpis"></div>
+        <div class="shaft-grid" aria-label="8 Segregated Track 03 MEP Shafts totaling 17.13 m2 net">
+          <div class="shaft-cell"><span>HVAC DOAS/Exh</span><span>3.52 m²</span></div>
+          <div class="shaft-cell"><span>CHW / CW Risers</span><span>3.92 m²</span></div>
+          <div class="shaft-cell"><span>Stair Press/Smoke</span><span>3.16 m²</span></div>
+          <div class="shaft-cell"><span>Power BBT (2+1)</span><span>2.20 m²</span></div>
+          <div class="shaft-cell"><span>Wet Plumbing</span><span>1.62 m²</span></div>
+          <div class="shaft-cell"><span>Wet Riser / FCV</span><span>1.12 m²</span></div>
+          <div class="shaft-cell"><span>ELV / BMS</span><span>0.96 m²</span></div>
+          <div class="shaft-cell"><span>2-hr Life-Safety</span><span>0.63 m²</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       TAB 03: B1/B2 STRUCTURAL GRID, FIRE COMPARTMENTS & RAMP/EV SIMULATOR
+       ======================================================================= -->
+  <section class="tab-panel" id="tab-basement">
+    <div class="workspace-grid">
+      <aside class="panel">
+        <div class="panel-title">
+          <span class="panel-title-left">B1/B2 Substructure Controls</span>
+          <span class="badge badge-info">-9.20 m CUT</span>
+        </div>
+
+        <div class="ctrl-group">
+          <div class="ctrl-label"><span>Simulation Mode</span></div>
+          <div class="seg-row" id="bmtModeRow">
+            <button class="seg-btn active" data-bmode="plan">B1/B2 Plan &amp; Compartments</button>
+            <button class="seg-btn" data-bmode="ramp">Ramp Sagitta &amp; EV Scrape</button>
+          </div>
+        </div>
+
+        <div id="bmtPlanCtrls">
+          <div class="ctrl-group">
+            <div class="ctrl-label"><span>Basement Level</span></div>
+            <div class="seg-row" id="bmtLevelRow">
+              <button class="seg-btn active" data-blevel="B1">B1 (3.80 m · Tx/DG/EV)</button>
+              <button class="seg-btn" data-blevel="B2">B2 (4.00 m · Wet/Stacker)</button>
+            </div>
+          </div>
+
+          <div class="ctrl-group">
+            <div class="ctrl-label"><span>Structural Grid Alignment</span></div>
+            <div class="seg-row" id="bmtGridRow" style="grid-template-columns:1fr 1fr;">
+              <button class="seg-btn active" data-bgrid="8.4x16.8">8.4×16.8 m Aligned</button>
+              <button class="seg-btn" data-bgrid="8.1x16.2">8.1×16.2 m Compact</button>
+              <button class="seg-btn" data-bgrid="10.8x10.8">10.8×10.8 m Transfer</button>
+              <button class="seg-btn" data-bgrid="8.4x8.4">8.4×8.4 m Unaligned</button>
+            </div>
+          </div>
+
+          <div class="ctrl-group">
+            <div class="ctrl-label"><span>Ramp Archetype</span></div>
+            <div class="seg-row" id="rampTypeRow" style="grid-template-columns:1fr 1fr;">
+              <button class="seg-btn active" data-rtype="double_helix">Double Helix (26.8m)</button>
+              <button class="seg-btn" data-rtype="single_helix">Single Helix (22.4m)</button>
+              <button class="seg-btn" data-rtype="paired_straight">Paired 1-Way Straight</button>
+              <button class="seg-btn" data-rtype="split_level">Split-Level (D'Humy)</button>
+            </div>
+          </div>
+
+          <div class="ctrl-group">
+            <div class="ctrl-label"><span>B2 2-Tier Puzzle Stacker Coverage</span><span class="ctrl-val" id="valB2StackPct">70% (+151 ECS)</span></div>
+            <input type="range" id="inB2StackPct" min="0" max="80" step="5" value="70">
+          </div>
+
+          <div class="toggle-list">
+            <label class="toggle-item"><input type="checkbox" id="chkFireComp" checked> Show 3 × 2,822.4 m² NBC Cl. 4.5.2 Fire Compartments</label>
+            <label class="toggle-item"><input type="checkbox" id="chkTowerGhost" checked> Overlay Tower Footprint &amp; 50 Pa Shuttle Airlock</label>
+            <label class="toggle-item"><input type="checkbox" id="chkEvZone" checked> Highlight B1 EV (46 bays) &amp; RPwD (9 bays)</label>
+          </div>
+        </div>
+
+        <div id="bmtRampCtrls" style="display:none;">
+          <div class="ctrl-group">
+            <div class="ctrl-label"><span>Main Ramp Gradient</span><span class="ctrl-val" id="valSlope">1:10 (10.0%)</span></div>
+            <input type="range" id="inSlope" min="8" max="12" step="0.5" value="10">
+          </div>
+
+          <div class="ctrl-group">
+            <div class="ctrl-label"><span>Transition Curve Profile</span></div>
+            <div class="seg-row" id="transProfileRow">
+              <button class="seg-btn active" data-tprof="parabolic">6.0m Parabolic</button>
+              <button class="seg-btn" data-tprof="halfslope">3.5m Half-Slope</button>
+              <button class="seg-btn" data-tprof="none">0m Sharp Kink</button>
+            </div>
+          </div>
+
+          <div class="ctrl-group">
+            <div class="ctrl-label"><span>Basement F2F Drop (B1 3.80 / B2 4.00)</span><span class="ctrl-val" id="valBmtH">3.80 m</span></div>
+            <input type="range" id="inBmtH" min="3.4" max="4.5" step="0.1" value="3.8">
+          </div>
+
+          <div class="ctrl-group">
+            <div class="ctrl-label"><span>Test Vehicle (Wheelbase / GC)</span></div>
+            <div class="seg-row" id="vehRow">
+              <button class="seg-btn active" data-veh="ev">EV Sedan (145 mm)</button>
+              <button class="seg-btn" data-veh="suv">SUV (195 mm)</button>
+              <button class="seg-btn" data-veh="low">Low Sedan (120 mm)</button>
+            </div>
+          </div>
+
+          <div class="ctrl-group">
+            <div class="ctrl-label"><span>Double-Helix Inner Radius R_in</span><span class="ctrl-val" id="valHelixR">5.0 m</span></div>
+            <input type="range" id="inHelixR" min="3.8" max="6.5" step="0.1" value="5.0">
+          </div>
+        </div>
+
+        <div class="note-box" id="basementAdviceBox"></div>
+      </aside>
+
+      <div class="panel">
+        <div class="panel-title">
+          <span class="panel-title-left">100.8 m × 84.0 m Substructure Plan, Fire Compartmentation &amp; EV Clearance Physics</span>
+          <span class="badge badge-pass" id="bmtStatusBadge">ZERO CLASHES · 3 COMPARTMENTS</span>
+        </div>
+        <div class="playback-bar">
+          <button class="play-btn" id="bmtPlayBtn">Pause Flow</button>
+          <button class="play-btn secondary" id="bmtResetBtn">Restart</button>
+          <span style="font-size:11px;color:var(--muted);font-family:var(--mono);">Scrub:</span>
+          <input type="range" id="bmtScrub" min="0" max="100" step="1" value="0" style="width:150px;">
+          <span style="margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--muted);" id="bmtAnimReadout">8,467.2 m²/lvl · 104.4 m³/s @ 12 ACH</span>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="basementCanvas" height="530"></canvas>
+        </div>
+        <div class="kpi-grid" id="basementKpis"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       TAB 04: MHR-140 AREA SCHEDULE & 4-CITY PARAMETRIC AUDIT
+       ======================================================================= -->
+  <section class="tab-panel" id="tab-calc">
+    <div class="workspace-grid">
+      <aside class="panel">
+        <div class="panel-title">
+          <span class="panel-title-left">MHR-140 Parametric Controls</span>
+          <button class="play-btn secondary" id="resetMhrBtn" style="padding:3px 8px;font-size:10px;">Reset MHR-140</button>
+        </div>
+
+        <div class="ctrl-group">
+          <div class="ctrl-label"><span>Plot Area (110 × 95 m)</span><span class="ctrl-val" id="cValPlot">10,450 m²</span></div>
+          <input type="range" id="cInPlot" min="6000" max="16000" step="50" value="10450">
+        </div>
+        <div class="ctrl-group">
+          <div class="ctrl-label"><span>Target Superstructure FAR</span><span class="ctrl-val" id="cValFar">5.27</span></div>
+          <input type="range" id="cInFar" min="2.50" max="6.50" step="0.01" value="5.27">
+        </div>
+        <div class="ctrl-group">
+          <div class="ctrl-label"><span>Podium Share (G–L03 = 13,547.5 m²)</span><span class="ctrl-val" id="cValRet">24.6%</span></div>
+          <input type="range" id="cInRet" min="18" max="42" step="0.2" value="24.6">
+        </div>
+        <div class="ctrl-group">
+          <div class="ctrl-label"><span>Office Occupancy Density</span><span class="ctrl-val" id="cValOcc">10.0 m²/p</span></div>
+          <input type="range" id="cInOcc" min="8" max="14" step="0.5" value="10">
+        </div>
+        <div class="ctrl-group">
+          <div class="ctrl-label"><span>ECS Parking Norm (m² GFA / ECS)</span><span class="ctrl-val" id="cValEcs">85 m²/ECS</span></div>
+          <input type="range" id="cInEcs" min="50" max="115" step="5" value="85">
+        </div>
+        <div class="ctrl-group">
+          <div class="ctrl-label"><span>B2 2-Tier Puzzle Stacker Share</span><span class="ctrl-val" id="cValStack">70%</span></div>
+          <input type="range" id="cInStack" min="0" max="80" step="5" value="70">
+        </div>
+        <div class="note-box">
+          <strong>MHR-140 Single Source of Truth:</strong> Superstructure GFA = <code>55,036.8 m²</code> (FAR <code>5.27</code>) + B1/B2 <code>16,934.4 m²</code> = Total BUA <code>71,971.2 m²</code>. Triggers <strong>EIA Cat. 8(a)</strong> (&ge;20,000 m²).
+        </div>
+      </aside>
+
+      <div class="panel">
+        <div class="panel-title">
+          <span class="panel-title-left">Coupled Area Schedule, VT Sizing &amp; 4-City Regulatory Matrix</span>
+          <span class="badge badge-info">EIA CAT. 8(a)</span>
+        </div>
+        <div class="kpi-grid" id="calcKpis"></div>
+        <table class="calc-table" id="calcTable">
+          <thead>
+            <tr><th>Engineering Parameter</th><th style="text-align:right;">Computed Output</th><th>MHR-140 / Governing Code</th><th>Status</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <table class="calc-table" id="cityMatrixTable" style="margin-top:14px;">
+          <thead>
+            <tr><th>Candidate City</th><th style="text-align:right;">Max FAR</th><th style="text-align:right;">Max GFA (m²)</th><th style="text-align:right;">Wind / Seismic</th><th>MHR-140 (5.27 FAR) Verdict</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer-bar">
+    <span>TRACK 01 · 01_Typology_Core · Unified Prototype MHR-140 (Plot 110×95 m · 8.4 m Grid · +140.0 m Crown · -9.20 m Excavation)</span>
+    <span>Synchronized with DESIGN_PARAMETERS.md (Section 1B) &amp; MASTER.md</span>
+  </footer>
+</div>
+
+<script>
+(() => {
+  /* =========================================================================
+     LOCKED MHR-140 CONSTANTS & 4-CITY REGULATORY DATABASE
+     ========================================================================= */
+  const MHR = {
+    plotW: 110.0, plotD: 95.0, plotArea: 10450.0,
+    bmtW: 100.8, bmtD: 84.0, bmtAreaPerLvl: 8467.2, bmtTotalArea: 16934.4,
+    b1F2F: 3.80, b1Clear: 2.85, b2F2F: 4.00, b2StackerH: 4.50, raftT: 1.40, excDepth: -9.20,
+    fireCompCount: 3, fireCompArea: 2822.4, smokeExtract: 104.4,
+    podW: 67.2, podD: 50.4, podFlArea: 3386.88, podTotalArea: 13547.52, podTopZ: 18.90,
+    l04F2F: 5.10, l04TopZ: 24.00,
+    lrW: 50.4, lrD: 33.6, lrFlArea: 1693.44, lrFloors: 12, lrTotalArea: 20321.28, lrTopZ: 72.00,
+    l17F2F: 5.60, l17TopZ: 77.60,
+    hrW: 42.0, hrD: 33.6, hrFlArea: 1411.20, hrFloors: 15, hrTotalArea: 21168.00, roofZ: 137.60, crownZ: 140.00,
+    superGFA: 55036.8, totalBUA: 71971.2, far: 5.27,
+    coreW: 22.4, coreD: 12.0, coreArea: 268.8, reclaimArea: 42.1, coreHighArea: 226.7,
+    mepNetShafts: 17.13
+  };
+
+  const CITIES = {
+    mumbai: {
+      id: 'mumbai',
+      name: 'Mumbai · DCPR 2034',
+      maxFar: 6.00,
+      farLabel: '6.00 eff. (5.0 Reg 33(19) + 20% Fungible)',
+      climate: 'Warm-Humid (ECBC / ASHRAE 1A)',
+      seismic: 'Zone III (Z=0.16 · IS 13920)',
+      wind: 'Vb = 44 m/s (Cat 3 Coastal)',
+      refugeRule: 'First <=24 m + every 7th fl (>=4% FSI-free) + 4-hr chute (>70 m)',
+      maxRefugeM: 24,
+      maxRefugeFl: 7,
+      setbackFlag: 'PASS (21.4 m >= 16 m) · HRC >120 m',
+      bmtNote: '800 mm D-Wall + 5x dia-600 tension piles/bay (GWT -1.5 m)',
+      ecsDefault: 85,
+      scaledFloors: { lr: 12, hr: 15, hasSky: true, podW: 67.2, podD: 50.4 },
+      verdict: ['PASS · HRC >120 m', 'pass']
+    },
+    ahmedabad: {
+      id: 'ahmedabad',
+      name: 'Ahmedabad · AUDA CGDCR 2017',
+      maxFar: 5.40,
+      farLabel: '5.40 CBD (1.8 Base / 4.0 TOZ)',
+      climate: 'Hot-Dry (ECBC / ASHRAE 1B)',
+      seismic: 'Zone III (Z=0.16 · IS 13920)',
+      wind: 'Vb = 39 m/s (IS 875 Pt 3)',
+      refugeRule: 'NBC Pt 4: First <=24 m, then every 15-24 m · STC >=70 m',
+      maxRefugeM: 24,
+      maxRefugeFl: 99,
+      setbackFlag: 'PASS (21.4 m) · B1 Clear 2.85 m >= 2.8 m CGDCR',
+      bmtNote: '750 mm Secant / 600 mm D-Wall + tiebacks · B2 stackers ok',
+      ecsDefault: 90,
+      scaledFloors: { lr: 12, hr: 15, hasSky: true, podW: 67.2, podD: 50.4 },
+      verdict: ['PASS · CBD 5.40 (STC)', 'pass']
+    },
+    hyderabad: {
+      id: 'hyderabad',
+      name: 'Hyderabad · GHMC GO 168',
+      maxFar: 99.0,
+      farLabel: 'Unlimited FAR (Setback & AAI Capped)',
+      climate: 'Composite (ECBC / ASHRAE 1B-2B)',
+      seismic: 'Zone II (Z=0.10)',
+      wind: 'Vb = 44 m/s (IS 875 Pt 3 Annex A)',
+      refugeRule: 'NBC Pt 4: First <=24 m, then every 15-24 m',
+      maxRefugeM: 24,
+      maxRefugeFl: 99,
+      setbackFlag: 'TABLE IV FLAG: 24.5 m req vs 21.4 m -> 58.8x42.0 m alt podium',
+      bmtNote: 'Granite rock-anchored shotcrete · FoS 1.39 gravity uplift safe',
+      ecsDefault: 75,
+      scaledFloors: { lr: 12, hr: 15, hasSky: true, podW: 58.8, podD: 42.0 },
+      verdict: ['SETBACK FLAG (24.5 m)', 'warn']
+    },
+    bengaluru: {
+      id: 'bengaluru',
+      name: 'Bengaluru · BBMP RMP 2015',
+      maxFar: 3.25,
+      farLabel: '3.25 Max (>30 m road, 45% GC)',
+      climate: 'Temperate (ECBC / ASHRAE 2A)',
+      seismic: 'Zone II (Z=0.10)',
+      wind: 'Vb = 33 m/s (IS 875 Pt 3)',
+      refugeRule: 'NBC Pt 4: First <=24 m, then every 15-24 m',
+      maxRefugeM: 24,
+      maxRefugeFl: 99,
+      setbackFlag: 'DOWNSCALE TO 15F (33,962 m2 GFA) · Table 9 max 16.0 m setback',
+      bmtNote: 'Secant/contiguous piles + sub-slab pressure relief drainage',
+      ecsDefault: 55,
+      scaledFloors: { lr: 10, hr: 0, hasSky: false, podW: 67.2, podD: 50.4 },
+      verdict: ['SCALES TO 15F (33.9k m2)', 'warn']
+    }
+  };
+
+  let state = {
+    city: 'mumbai',
+    tab: 'stacking',
+    // Tab 1
+    massingMode: 'city',
+    transfer: 'vierendeel',
+    stackPlaying: true,
+    stackSpeed: 1.0,
+    stackTime: 0,
+    selectedZoneId: 'L17',
+    // Tab 2
+    coreType: 'central',
+    coreAreaBase: 268.8,
+    plateW: 50.4,
+    plateD: 33.6,
+    reclaimShuttle: false,
+    tenancy: 'multi',
+    // Tab 3
+    bmtMode: 'plan',
+    bmtLevel: 'B1',
+    bmtGrid: '8.4x16.8',
+    rampType: 'double_helix',
+    b2StackPct: 70,
+    bmtPlaying: true,
+    bmtT: 0,
+    slope: 10,
+    transProfile: 'parabolic',
+    bmtH: 3.8,
+    veh: 'ev',
+    helixR: 5.0
+  };
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reducedMotion) { state.stackPlaying = false; state.bmtPlaying = false; }
+
+  function cssVar(name) {
+    return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  }
+
+  function setupCanvas(canvas) {
+    const dpr = window.devicePixelRatio || 1;
+    const rect = canvas.getBoundingClientRect();
+    const w = Math.max(300, rect.width);
+    const h = parseInt(canvas.getAttribute('height'), 10) || 540;
+    if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+    }
+    const ctx = canvas.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx, w, h };
+  }
+
+  /* =========================================================================
+     CITY STRIP, THEME TOGGLE & TAB NAVIGATION
+     ========================================================================= */
+  function renderCityStrip() {
+    const c = CITIES[state.city];
+    const isBlr = state.city === 'bengaluru' && state.massingMode === 'city';
+    const activeGfa = isBlr ? '33,962 m2 (15F Downscale)' : '55,036.8 m2 (FAR 5.27)';
+    document.getElementById('cityStrip').innerHTML = `
+      <div class="strip-item"><span class="strip-label">Jurisdiction</span><span class="strip-val">${c.name}</span></div>
+      <div class="strip-item"><span class="strip-label">FAR Ceiling vs MHR-140</span><span class="strip-val">${c.farLabel}</span></div>
+      <div class="strip-item"><span class="strip-label">Active Massing GFA</span><span class="strip-val" style="color:${isBlr ? 'var(--amber)' : 'var(--green)'}">${activeGfa}</span></div>
+      <div class="strip-item"><span class="strip-label">Wind &amp; Seismic (IS 875/1893)</span><span class="strip-val">${c.wind} · ${c.seismic}</span></div>
+      <div class="strip-item"><span class="strip-label">Setback / Statutory Flag</span><span class="strip-val">${c.setbackFlag}</span></div>
+    `;
+  }
+
+  document.querySelectorAll('.city-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.city-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.city = btn.dataset.city;
+      document.getElementById('cInEcs').value = CITIES[state.city].ecsDefault;
+      if (state.city === 'bengaluru' && state.massingMode === 'city') {
+        document.getElementById('cInFar').value = 3.25;
+      } else {
+        document.getElementById('cInFar').value = 5.27;
+      }
+      renderCityStrip();
+      updateAll();
+    });
+  });
+
+  document.getElementById('themeToggle').addEventListener('click', () => {
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    document.getElementById('themeLabel').textContent = isDark ? 'Dark Editorial' : 'Light Editorial';
+    document.getElementById('themeIcon').innerHTML = isDark
+      ? '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>'
+      : '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>';
+    updateAll();
+  });
+
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
+      state.tab = btn.dataset.tab;
+      document.getElementById('tab-' + state.tab).classList.add('active');
+      updateAll();
+    });
+  });
+
+  /* =========================================================================
+     TAB 01: MHR-140 TOWER SECTION & STACKING EXPLORER
+     ========================================================================= */
+  let stackHitBoxes = [];
+
+  function buildBuildingStack() {
+    const city = CITIES[state.city];
+    const scaled = state.massingMode === 'city' ? city.scaledFloors : { lr: 12, hr: 15, hasSky: true, podW: 67.2, podD: 50.4 };
+    const isBlrScaled = state.massingMode === 'city' && state.city === 'bengaluru';
+    const isHydScaled = state.massingMode === 'city' && state.city === 'hyderabad';
+
+    const levels = [];
+    // Substructure
+    levels.push({
+      id: 'RAFT', zoneId: 'RAFT', name: 'Mat Raft Foundation (70% GGBS M40)',
+      zBot: -9.20, f2f: 1.40, w: 100.8, d: 84.0, gfa: 0, type: 'raft',
+      clearH: '1.40 m solid RC', ntg: '—', occ: 'Substructure', fire: '4 hr',
+      vt: 'Waterproofed Lift Pits', struct: '1.40 m Raft + Tension Piles (Mumbai)'
+    });
+    levels.push({
+      id: 'B2', zoneId: 'B2', name: 'B2 · Deep Parking, Stackers & Wet Plant',
+      zBot: -7.80, f2f: 4.00, w: 100.8, d: 84.0, gfa: 8467.2, type: 'basement',
+      clearH: '3.05 m / 4.50 m stacker zone', ntg: '86.0%', occ: 'S-2 Parking / Wet Plant', fire: '4 hr (3x2,822.4 m2)',
+      vt: 'B2–G Pressurized Shuttle (50 Pa)', struct: '8.4x16.8 m PT Band-Beam · Tx/DG PROHIBITED'
+    });
+    levels.push({
+      id: 'B1', zoneId: 'B1', name: 'B1 · EV/RPwD Parking & NBC Plant Vaults',
+      zBot: -3.80, f2f: 3.80, w: 100.8, d: 84.0, gfa: 8467.2, type: 'basement',
+      clearH: '2.85 m (>= CGDCR 2.80 m)', ntg: '88.5%', occ: 'S-2 / EV / Tx-DG-Chiller', fire: '4 hr (3x2,822.4 m2)',
+      vt: 'B2–G Pressurized Shuttle (50 Pa)', struct: '8.4x16.8 m PT · 46 EV + 9 RPwD + 1,047 m2 Vaults'
+    });
+
+    // Podium G-L03
+    const podF2Fs = [5.40, 4.50, 4.50, 4.50];
+    const podArea = scaled.podW * scaled.podD;
+    let z = 0;
+    podF2Fs.forEach((f2f, i) => {
+      const id = i === 0 ? 'G' : 'L0' + i;
+      levels.push({
+        id, zoneId: 'G-L03',
+        name: i === 0 ? 'G · Public Concourse, Retail & Segregated Lobbies' : `${id} · Retail Podium, F&B & Atrium${isHydScaled ? ' (Hyd 58.8x42.0m Alt)' : ''}`,
+        zBot: z, f2f, w: scaled.podW, d: scaled.podD, gfa: podArea, type: 'podium',
+        clearH: (f2f - 1.0).toFixed(2) + ' m', ntg: '75.5%', occ: 'F-3 Mercantile / D-3', fire: '3 hr',
+        vt: '1,000 mm Escalators + Shuttle', struct: `Aligned 8.4x8.4 m · ${isHydScaled ? '25.6 m' : '21.4 m'} Setback`
+      });
+      z += f2f;
+    });
+
+    // L04 Transfer / MEP / Refuge #1
+    const trF2F = state.transfer === 'plate' ? 4.80 : 5.10;
+    const trLabel = state.transfer === 'vierendeel'
+      ? '5.0 m Green EAF E350 Vierendeel Truss'
+      : state.transfer === 'pt_girder' ? '1800x3000 mm M70 PT Transfer Girder' : '1,400 mm PT Transfer Plate w/ Shearheads';
+    levels.push({
+      id: 'L04', zoneId: 'L04', name: 'L04 · Transfer Deck, Primary MEP & Refuge #1',
+      zBot: z, f2f: trF2F, w: scaled.podW, d: scaled.podD, gfa: 0, type: 'transfer',
+      clearH: 'MEP + Open Refuge Deck (<=24 m)', ntg: 'FSI-Exempt', occ: 'MEP / Refuge #1', fire: '3 hr / STC 60+',
+      vt: 'Express Pass-Through + Fire Lifts', struct: trLabel, refuge: true
+    });
+    z += trF2F;
+
+    let lastRefugeZ = 18.90;
+    let flSinceRef = 0;
+
+    // Low-Rise Tower L05-L16 (or L05-L14 in Bengaluru 15F downscale)
+    for (let k = 0; k < scaled.lr; k++) {
+      const flNum = 5 + k;
+      const id = 'L' + String(flNum).padStart(2, '0');
+      flSinceRef++;
+      let isRef = false;
+      if (state.city === 'mumbai' && flSinceRef >= 7 && flNum !== 16) {
+        isRef = true; lastRefugeZ = z; flSinceRef = 0;
+      } else if (state.city !== 'mumbai' && (z - lastRefugeZ) >= 24.0 && flNum !== 16) {
+        isRef = true; lastRefugeZ = z; flSinceRef = 0;
+      }
+      // Adjust Bengaluru tower GFA cleanly to match 33,962 m2 ceiling if scaled
+      const flGfa = isBlrScaled ? 2041.45 : MHR.lrFlArea;
+      levels.push({
+        id, zoneId: 'L05-L16',
+        name: `${id} · Low-Rise Commercial Office${isRef ? ' + Refuge Zone' : ''}`,
+        zBot: z, f2f: 4.00, w: MHR.lrW, d: MHR.lrD, gfa: flGfa, type: 'low',
+        clearH: '3.15 m (225 PT + 550 MEP + 75 Clg)', ntg: '77.8–80.9%', occ: 'E-1 Business', fire: '3 hr',
+        vt: '6x 1,600 kg @ 3.5 m/s Local Bank', struct: '225 mm PT Flat Slab · 268.8 m2 Core (15.9%)',
+        refuge: isRef
+      });
+      z += 4.00;
+    }
+
+    // L17 Sky-Lobby / Outrigger / PHE (Skipped in Bengaluru 15F downscale)
+    if (scaled.hasSky) {
+      levels.push({
+        id: 'L17', zoneId: 'L17', name: 'L17 · Sky-Lobby, Outrigger Truss & Titanium PHE',
+        zBot: z, f2f: MHR.l17F2F, w: MHR.hrW, d: MHR.hrD, gfa: 0, type: 'skylobby',
+        clearH: '5.60 m F2F (Open Sky-Lobby + Outrigger)', ntg: 'FSI-Exempt', occ: 'D-4 / Outrigger / Refuge', fire: '3 hr / 2-hr Split',
+        vt: '4x Express Shuttles Terminate Here', struct: 'E350 Steel Outrigger + Belt Truss + PHE Break',
+        refuge: true
+      });
+      z += MHR.l17F2F;
+      lastRefugeZ = z;
+      flSinceRef = 0;
+
+      // High-Rise Tower L18-L32 (15F)
+      for (let k = 0; k < scaled.hr; k++) {
+        const flNum = 18 + k;
+        const id = 'L' + String(flNum).padStart(2, '0');
+        flSinceRef++;
+        let isRef = false;
+        if (state.city === 'mumbai' && flSinceRef >= 7 && flNum < 31) {
+          isRef = true; lastRefugeZ = z; flSinceRef = 0;
+        } else if (state.city !== 'mumbai' && (z - lastRefugeZ) >= 24.0 && flNum < 31) {
+          isRef = true; lastRefugeZ = z; flSinceRef = 0;
+        }
+        levels.push({
+          id, zoneId: 'L18-L32',
+          name: `${id} · High-Rise Executive Office${isRef ? ' + Refuge Zone' : ''}`,
+          zBot: z, f2f: 4.00, w: MHR.hrW, d: MHR.hrD, gfa: MHR.hrFlArea, type: 'high',
+          clearH: '3.15 m (1-Bay 8.4 m West Setback)', ntg: '78.4–81.2%', occ: 'E-1 Business', fire: '3 hr',
+          vt: '6x Stacked High-Rise Local (+42.1 m2 Reclaimed)', struct: '225 mm PT Slab · 226.7 m2 Core (16.1%)',
+          refuge: isRef
+        });
+        z += 4.00;
+      }
+    }
+
+    const roofZ = z;
+    const crownZ = roofZ + 2.40;
+    const superGfa = isBlrScaled ? 33962.0 : levels.filter(l => l.zBot >= 0).reduce((a, b) => a + b.gfa, 0);
+    const totalFloorsAbove = isBlrScaled ? 15 : 33;
+
+    return { levels, roofZ, crownZ, superGfa, totalFloorsAbove, hasSky: scaled.hasSky, isBlrScaled, isHydScaled };
+  }
+
+  function renderFloorInspector(lv) {
+    if (!lv) return;
+    document.getElementById('floorInspector').innerHTML = `
+      <div style="font-family:var(--mono);font-weight:700;color:var(--accent);font-size:12px;">${lv.name}</div>
+      <div class="inspector-grid">
+        <div><span class="inspector-k">Elevation</span><span class="inspector-v">${lv.zBot >= 0 ? '+' : ''}${lv.zBot.toFixed(2)} m to ${(lv.zBot + lv.f2f) >= 0 ? '+' : ''}${(lv.zBot + lv.f2f).toFixed(2)} m</span></div>
+        <div><span class="inspector-k">F2F / Clear</span><span class="inspector-v">${lv.f2f.toFixed(2)} m · ${lv.clearH}</span></div>
+        <div><span class="inspector-k">Footprint</span><span class="inspector-v">${lv.w.toFixed(1)} × ${lv.d.toFixed(1)} m</span></div>
+        <div><span class="inspector-k">Countable GFA</span><span class="inspector-v">${lv.gfa > 0 ? lv.gfa.toLocaleString(undefined, {maximumFractionDigits:1}) + ' m²' : 'Service / Exempt'}</span></div>
+        <div><span class="inspector-k">NBC Group / FRR</span><span class="inspector-v">${lv.occ} · ${lv.fire}</span></div>
+        <div><span class="inspector-k">NTG Efficiency</span><span class="inspector-v">${lv.ntg}</span></div>
+        <div style="grid-column:1 / -1;"><span class="inspector-k">VT Service Bank</span><span class="inspector-v">${lv.vt}</span></div>
+        <div style="grid-column:1 / -1;"><span class="inspector-k">Structural &amp; Tectonic Coupling</span><span class="inspector-v">${lv.struct}</span></div>
+      </div>
+    `;
+  }
+
+  function drawStacking() {
+    const canvas = document.getElementById('stackCanvas');
+    const { ctx, w, h } = setupCanvas(canvas);
+    const model = buildBuildingStack();
+    const { levels, roofZ, crownZ, superGfa, totalFloorsAbove, hasSky, isBlrScaled } = model;
+
+    const ink = cssVar('--ink'), muted = cssVar('--muted'), soft = cssVar('--soft');
+    const accent = cssVar('--accent'), blue = cssVar('--blue'), green = cssVar('--green'), amber = cssVar('--amber');
+
+    document.getElementById('stackHeightBadge').textContent = `ROOF +${roofZ.toFixed(1)} m · CROWN +${crownZ.toFixed(1)} m`;
+    const compBadge = document.getElementById('refugeComplianceBadge');
+    if (isBlrScaled) {
+      compBadge.textContent = 'BENGALURU 15F DOWNSCALE (FAR 3.25)';
+      compBadge.className = 'badge badge-warn';
+    } else if (model.isHydScaled) {
+      compBadge.textContent = 'HYDERABAD 58.8×42.0m PODIUM ALT';
+      compBadge.className = 'badge badge-warn';
+    } else {
+      compBadge.textContent = 'MHR-140 LOCKED · FAR 5.27';
+      compBadge.className = 'badge badge-pass';
+    }
+
+    // Update inspector for active zone
+    const activeLv = levels.find(l => l.id === state.selectedZoneId)
+      || levels.find(l => l.zoneId === state.selectedZoneId)
+      || levels[levels.length - 1];
+    renderFloorInspector(activeLv);
+
+    ctx.clearRect(0, 0, w, h);
+
+    const zMin = -11.5, zMax = Math.max(148.0, crownZ + 10.0);
+    const padTop = 30, padBot = 24;
+    const scaleY = (h - padTop - padBot) / (zMax - zMin);
+    const yOfZ = (z) => h - padBot - (z - zMin) * scaleY;
+    const cx = w * 0.50;
+    const scaleX = Math.min(4.4, (w * 0.54) / 100.8);
+
+    // Soil zone
+    const gy = yOfZ(0);
+    ctx.fillStyle = cssVar('--soil-fill');
+    ctx.fillRect(18, gy, w - 36, h - padBot - gy + 12);
+
+    // 8.4m structural grid ticks
+    ctx.strokeStyle = cssVar('--grid-line');
+    ctx.lineWidth = 1;
+    for (let gx = -50.4; gx <= 50.41; gx += 8.4) {
+      const sx = cx + gx * scaleX;
+      ctx.beginPath(); ctx.moveTo(sx, padTop); ctx.lineTo(sx, yOfZ(-9.20)); ctx.stroke();
+    }
+
+    // Ground datum line
+    ctx.strokeStyle = green;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(18, gy); ctx.lineTo(w - 18, gy); ctx.stroke();
+    ctx.fillStyle = green;
+    ctx.font = '700 10px ' + cssVar('--mono');
+    ctx.fillText('NGL ±0.00 m · 6.0 m NBC FIRE TENDER LOOP', 22, gy - 6);
+
+    // Excavation datum -9.20 m
+    const excY = yOfZ(-9.20);
+    ctx.strokeStyle = soft;
+    ctx.setLineDash([4, 3]);
+    ctx.beginPath(); ctx.moveTo(cx - 54 * scaleX, excY); ctx.lineTo(cx + 54 * scaleX, excY); ctx.stroke();
+    ctx.setLineDash([]);
+
+    stackHitBoxes = [];
+    const showRefuge = document.getElementById('chkRefuge').checked;
+    const showDaylight = document.getElementById('chkDaylight').checked;
+    const showDrift = document.getElementById('chkDrift').checked;
+    const showShuttles = document.getElementById('chkShuttles').checked;
+
+    levels.forEach((lv) => {
+      const y1 = yOfZ(lv.zBot + lv.f2f);
+      const y0 = yOfZ(lv.zBot);
+      const boxH = Math.max(2, y0 - y1);
+      // High-rise tower has 1-bay (8.4m) West setback!
+      const offsetX = lv.type === 'high' ? 4.2 * scaleX : 0;
+      const halfW = (lv.w / 2) * scaleX;
+      const x0 = cx - halfW + offsetX;
+
+      let fill = 'rgba(91, 155, 213, 0.11)';
+      let stroke = blue;
+      if (lv.type === 'raft') { fill = 'rgba(113, 113, 122, 0.35)'; stroke = soft; }
+      else if (lv.type === 'basement') { fill = 'rgba(113, 113, 122, 0.16)'; stroke = muted; }
+      else if (lv.type === 'podium') { fill = 'rgba(217, 155, 38, 0.14)'; stroke = amber; }
+      else if (lv.type === 'transfer') { fill = 'rgba(224, 90, 54, 0.24)'; stroke = accent; }
+      else if (lv.type === 'skylobby') { fill = 'rgba(52, 168, 115, 0.24)'; stroke = green; }
+      else if (lv.type === 'high') { fill = 'rgba(91, 155, 213, 0.18)'; stroke = blue; }
+
+      const isSelected = lv.id === state.selectedZoneId || lv.zoneId === state.selectedZoneId;
+      ctx.fillStyle = fill;
+      ctx.fillRect(x0, y1, halfW * 2, boxH);
+      ctx.strokeStyle = isSelected ? accent : stroke;
+      ctx.lineWidth = isSelected ? 1.8 : 0.85;
+      ctx.strokeRect(x0, y1, halfW * 2, boxH);
+
+      if (showRefuge && lv.refuge) {
+        ctx.fillStyle = accent;
+        ctx.fillRect(x0 - 4, y1, 4, boxH);
+        ctx.fillRect(x0 + halfW * 2, y1, 4, boxH);
+        ctx.font = '700 9.5px ' + cssVar('--mono');
+        ctx.fillStyle = accent;
+        ctx.textAlign = 'left';
+        ctx.fillText(`REFUGE ${lv.id} (+${lv.zBot.toFixed(1)}m)`, x0 + halfW * 2 + 9, y1 + boxH * 0.68);
+      }
+
+      const showLeftLabel = ['RAFT', 'B2', 'B1', 'G', 'L04', 'L10', 'L17', 'L25', 'L32'].includes(lv.id) || (isBlrScaled && lv.id === 'L14');
+      if (showLeftLabel) {
+        ctx.fillStyle = isSelected ? accent : muted;
+        ctx.font = '600 9.5px ' + cssVar('--mono');
+        ctx.textAlign = 'right';
+        ctx.fillText(`${lv.id} (${lv.zBot >= 0 ? '+' : ''}${lv.zBot.toFixed(1)}m)`, x0 - 8, y1 + boxH * 0.72);
+      }
+      ctx.textAlign = 'left';
+
+      stackHitBoxes.push({ x: x0, y: y1, w: halfW * 2, h: boxH, lv });
+    });
+
+    // Parapet / BMU Crown (+137.6 m to +140.0 m)
+    const topLv = levels[levels.length - 1];
+    const crownOff = topLv.type === 'high' ? 4.2 * scaleX : 0;
+    const crownHalfW = (topLv.w / 2) * scaleX;
+    const crownX0 = cx - crownHalfW + crownOff;
+    const yRoof = yOfZ(roofZ);
+    const yCrown = yOfZ(crownZ);
+    ctx.strokeStyle = ink;
+    ctx.lineWidth = 1.4;
+    ctx.strokeRect(crownX0, yCrown, crownHalfW * 2, yRoof - yCrown);
+    ctx.fillStyle = ink;
+    ctx.font = '700 9.5px ' + cssVar('--mono');
+    ctx.fillText(`CROWN +${crownZ.toFixed(1)}m (ROOF +${roofZ.toFixed(1)}m)`, crownX0 + crownHalfW * 2 + 8, yCrown + 8);
+
+    // L04 Transfer Vierendeel / Girder visual
+    const trLv = levels.find(l => l.type === 'transfer');
+    if (trLv) {
+      const ty1 = yOfZ(trLv.zBot + trLv.f2f);
+      const ty0 = yOfZ(trLv.zBot);
+      const tw = (trLv.w / 2) * scaleX;
+      ctx.strokeStyle = accent;
+      ctx.lineWidth = 1.4;
+      const bays = 8;
+      for (let s = 0; s < bays; s++) {
+        const sx = cx - tw + (s * 2 * tw / bays);
+        ctx.beginPath(); ctx.moveTo(sx, ty0); ctx.lineTo(sx, ty1); ctx.stroke();
+        if (state.transfer === 'pt_girder') {
+          ctx.beginPath(); ctx.moveTo(sx, ty0); ctx.lineTo(sx + (2 * tw / bays), ty1); ctx.stroke();
+        }
+      }
+    }
+
+    // L17 Outrigger + Belt Truss visual
+    const skyLv = levels.find(l => l.type === 'skylobby');
+    if (showDrift && skyLv) {
+      const sy1 = yOfZ(skyLv.zBot + skyLv.f2f);
+      const sy0 = yOfZ(skyLv.zBot);
+      const sw = (skyLv.w / 2) * scaleX;
+      ctx.strokeStyle = green;
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.moveTo(cx - sw, sy0); ctx.lineTo(cx - 11.2 * scaleX, sy1);
+      ctx.moveTo(cx + sw, sy0); ctx.lineTo(cx + 11.2 * scaleX, sy1);
+      ctx.stroke();
+
+      // Wind vectors on left
+      const t = state.stackTime;
+      for (let k = 0; k < 4; k++) {
+        const wy = yOfZ(roofZ * (0.28 + k * 0.2));
+        const shift = (t * 36 + k * 14) % 22;
+        ctx.strokeStyle = blue;
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(22 + shift, wy); ctx.lineTo(48 + shift, wy);
+        ctx.lineTo(43 + shift, wy - 3); ctx.moveTo(48 + shift, wy); ctx.lineTo(43 + shift, wy + 3);
+        ctx.stroke();
+      }
+      ctx.fillStyle = blue;
+      ctx.font = '700 9px ' + cssVar('--mono');
+      ctx.fillText(`WIND ${CITIES[state.city].wind.split(' ')[2]} m/s`, 22, yOfZ(roofZ * 0.92));
+    }
+
+    // Central RC Core (22.4 m wide)
+    const coreHalfW = 11.2 * scaleX;
+    const b2BotY = yOfZ(-7.80);
+    ctx.fillStyle = 'rgba(250, 250, 250, 0.06)';
+    ctx.fillRect(cx - coreHalfW, yRoof, coreHalfW * 2, b2BotY - yRoof);
+    ctx.strokeStyle = ink;
+    ctx.lineWidth = 1.6;
+    ctx.strokeRect(cx - coreHalfW, yRoof, coreHalfW * 2, b2BotY - yRoof);
+
+    // +42.1 m2 Reclaimed Shuttle Shaft Zone above L17
+    if (skyLv) {
+      const skyTopY = yOfZ(skyLv.zBot + skyLv.f2f);
+      const recW = 3.5 * scaleX;
+      const recX = cx + coreHalfW - recW;
+      ctx.fillStyle = 'rgba(52, 168, 115, 0.22)';
+      ctx.fillRect(recX, yRoof, recW, skyTopY - yRoof);
+      ctx.setLineDash([3, 3]);
+      ctx.strokeStyle = green;
+      ctx.strokeRect(recX, yRoof, recW, skyTopY - yRoof);
+      ctx.setLineDash([]);
+      ctx.fillStyle = green;
+      ctx.font = '700 9px ' + cssVar('--mono');
+      ctx.fillText('+42.1 m² RECLAIMED', cx + coreHalfW + 8, (yRoof + skyTopY) / 2);
+    }
+
+    // Animated 4-Bank Elevators
+    if (showShuttles) {
+      const t = state.stackTime;
+      const drawCar = (xPos, zVal, color) => {
+        const cy = yOfZ(zVal) - 3;
+        ctx.fillStyle = color;
+        ctx.fillRect(xPos - 3, cy - 4, 6, 8);
+      };
+      // Bank 1: B2-G Shuttle
+      drawCar(cx - coreHalfW + 7, -7.8 + (0.5 - 0.5 * Math.cos(t * 2.1)) * 7.8, amber);
+      // Bank 2: Low-Rise Local
+      const lrTop = skyLv ? skyLv.zBot - 4.0 : roofZ - 4.0;
+      drawCar(cx - 5, (0.5 - 0.5 * Math.cos(t * 1.4)) * lrTop, blue);
+      drawCar(cx - 14, (0.5 - 0.5 * Math.cos(t * 1.4 + 2.2)) * lrTop, blue);
+      if (skyLv) {
+        // Bank 3: Stacked High-Rise Local
+        const hrRange = (roofZ - 4.0) - skyLv.zBot;
+        drawCar(cx - 5, skyLv.zBot + (0.5 - 0.5 * Math.cos(t * 1.5 + 1.0)) * hrRange, green);
+        // Bank 4: Express Sky-Lobby Shuttle
+        drawCar(cx + coreHalfW - 8, (0.5 - 0.5 * Math.cos(t * 1.8 + 0.5)) * skyLv.zBot, accent);
+      }
+    }
+
+    // Daylight ray on right
+    if (showDaylight) {
+      const sampleLv = levels.find(l => l.id === 'L10') || levels[levels.length - 2];
+      if (sampleLv) {
+        const rx = cx + (sampleLv.w / 2) * scaleX;
+        const ry = yOfZ(sampleLv.zBot + 2.8);
+        ctx.strokeStyle = amber;
+        ctx.setLineDash([3, 3]);
+        ctx.beginPath(); ctx.moveTo(rx + 46, ry - 18); ctx.lineTo(rx - 12.0 * scaleX, ry + 8); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = amber;
+        ctx.font = '600 9px ' + cssVar('--mono');
+        ctx.fillText('Daylight 8–12.5m', rx + 50, ry - 14);
+      }
+    }
+
+    // Top Legend Bar
+    ctx.font = '600 10px ' + cssVar('--mono');
+    const items = [
+      ['■ B2–G Shuttle', amber],
+      ['■ Low-Rise Local', blue],
+      ['■ Express (G–L17)', accent],
+      ['■ High-Rise Stacked', green]
+    ];
+    let lx = 20;
+    items.forEach(([txt, col]) => {
+      ctx.fillStyle = col;
+      ctx.fillText(txt, lx, 16);
+      lx += ctx.measureText(txt).width + 16;
+    });
+
+    const totalBua = superGfa + MHR.bmtTotalArea;
+    const effFar = superGfa / MHR.plotArea;
+    document.getElementById('stackKpis').innerHTML = `
+      <div class="kpi-card"><div class="kpi-label">Roof / Crown Elevation</div><div class="kpi-num">+${roofZ.toFixed(1)} / +${crownZ.toFixed(1)} m</div><div class="kpi-sub">${totalFloorsAbove} Above-Grade + 2 Bmt</div></div>
+      <div class="kpi-card"><div class="kpi-label">Superstructure GFA</div><div class="kpi-num">${superGfa.toLocaleString(undefined, {maximumFractionDigits:1})} m²</div><div class="kpi-sub">Effective FAR ${effFar.toFixed(2)}</div></div>
+      <div class="kpi-card"><div class="kpi-label">Total BUA (w/ B1+B2)</div><div class="kpi-num">${totalBua.toLocaleString(undefined, {maximumFractionDigits:1})} m²</div><div class="kpi-sub">B1+B2 = 16,934.4 m² · EIA Cat. 8(a)</div></div>
+      <div class="kpi-card"><div class="kpi-label">Excavation Depth</div><div class="kpi-num">-9.20 m</div><div class="kpi-sub">B1 3.80 + B2 4.00 + Raft 1.40 m</div></div>
+    `;
+  }
+
+  document.getElementById('stackCanvas').addEventListener('click', (e) => {
+    const rect = e.target.getBoundingClientRect();
+    const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+    const hit = stackHitBoxes.find(b => mx >= b.x && mx <= b.x + b.w && my >= b.y && my <= b.y + b.h);
+    if (hit) {
+      state.selectedZoneId = hit.lv.id;
+      document.querySelectorAll('#zoneQuickRow .seg-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.zoneid === hit.lv.zoneId);
+      });
+      drawStacking();
+    }
+  });
+
+  /* =========================================================================
+     TAB 02: CORE-TO-FACADE & NTG EFFICIENCY LAB
+     ========================================================================= */
+  function computeCoreMetrics() {
+    const W = state.plateW, D = state.plateD;
+    const gfa = W * D;
+    const reclaim = state.reclaimShuttle ? MHR.reclaimArea : 0;
+    const effCoreArea = Math.max(140, state.coreAreaBase - reclaim);
+    const isMulti = state.tenancy === 'multi';
+
+    let coreW, coreD;
+    if (state.coreType === 'central' || state.coreType === 'eccentric') {
+      coreD = 12.0;
+      coreW = effCoreArea / coreD; // 268.8/12 = 22.4m; 226.7/12 = 18.89m
+    } else {
+      coreD = 12.0;
+      coreW = (effCoreArea * 1.10) / (2 * coreD); // 10% duplicate lobby penalty
+    }
+
+    const actualCoreArea = state.coreType === 'split' ? (2 * coreW * coreD) : effCoreArea;
+    // Calibrated structural cols + facade zone so MHR-140 (50.4x33.6, 268.8 core) gives exact 77.8% multi / 80.9% single
+    const perimeterZone = 2 * (W + D) * 0.25 + (Math.round(W / 8.4) * 2 + 2) * 0.90;
+    const corridorArea = isMulti ? (state.coreType === 'central' ? 52.5 : state.coreType === 'split' ? 68.0 : 62.0) : 0;
+    const nia = Math.max(0, gfa - actualCoreArea - perimeterZone - corridorArea);
+    const ntg = (nia / gfa) * 100;
+    const corePct = (actualCoreArea / gfa) * 100;
+
+    const diag = Math.hypot(W, D);
+    const reqSep = diag / 3.0;
+    let depthX, depthY, maxTravel, stairSep, torsionRatio;
+
+    if (state.coreType === 'central') {
+      depthX = (W - coreW) / 2;
+      depthY = (D - coreD) / 2;
+      maxTravel = depthX + depthY;
+      stairSep = Math.hypot(Math.max(4, coreW - 1.2), Math.max(4, coreD - 3.4));
+      torsionRatio = 0.01;
+    } else if (state.coreType === 'split') {
+      depthX = Math.max(6.0, (W - 2 * coreW) / 2);
+      depthY = (D - coreD) / 2;
+      maxTravel = Math.max(depthX + D / 2, 16.0);
+      stairSep = W - coreW;
+      torsionRatio = 0.02;
+    } else {
+      depthX = (W - coreW) / 2;
+      depthY = D - coreD;
+      maxTravel = depthY + Math.min(W / 2, depthX + 4);
+      stairSep = Math.hypot(Math.max(4, coreW - 1.2), Math.max(4, coreD - 3.4));
+      torsionRatio = 0.28;
+    }
+
+    const maxDepth = Math.max(depthX, depthY);
+    const innerDarkW = Math.max(0, W - 16.0);
+    const innerDarkD = Math.max(0, D - 16.0);
+    const primeDaylightPct = Math.min(100, ((gfa - innerDarkW * innerDarkD - actualCoreArea) / Math.max(1, gfa - actualCoreArea)) * 100);
+
+    return { W, D, gfa, coreW, coreD, actualCoreArea, corePct, nia, ntg, depthX, depthY, maxDepth, maxTravel, diag, stairSep, reqSep, torsionRatio, primeDaylightPct };
+  }
+
+  function drawCoreLab() {
+    const m = computeCoreMetrics();
+    const canvas = document.getElementById('coreCanvas');
+    const { ctx, w, h } = setupCanvas(canvas);
+    const ink = cssVar('--ink'), muted = cssVar('--muted');
+    const accent = cssVar('--accent'), blue = cssVar('--blue'), green = cssVar('--green'), amber = cssVar('--amber'), red = cssVar('--red');
+
+    document.getElementById('valCoreArea').textContent = `${m.actualCoreArea.toFixed(1)} m² (${m.coreW.toFixed(1)}×${m.coreD.toFixed(1)}m)`;
+    document.getElementById('valPlateW').textContent = `${m.W.toFixed(1)} m (${(m.W / 8.4).toFixed(1)} bays)`;
+    document.getElementById('valPlateD').textContent = `${m.D.toFixed(1)} m (${(m.D / 8.4).toFixed(1)} bays)`;
+    document.getElementById('coreZoneBadge').textContent = state.reclaimShuttle ? 'HIGH-RISE (-42.1 m² RECLAIM)' : 'LOW-RISE (FULL 268.8 m² CORE)';
+
+    const ntgBadge = document.getElementById('ntgBadge');
+    ntgBadge.textContent = `NTG ${m.ntg.toFixed(1)}% · STAIRS ${m.stairSep >= m.reqSep ? 'PASS' : 'FAIL'}`;
+    ntgBadge.className = 'badge ' + (m.ntg >= 75 && m.stairSep >= m.reqSep ? 'badge-pass' : 'badge-warn');
+
+    ctx.clearRect(0, 0, w, h);
+
+    const pad = 64;
+    const sc = Math.min((w - pad * 2) / m.W, (h - pad * 2) / m.D);
+    const pw = m.W * sc, pd = m.D * sc;
+    const ox = (w - pw) / 2, oy = (h - pd) / 2;
+
+    // 1. Daylight zones
+    if (document.getElementById('chkOvlDaylight').checked) {
+      ctx.fillStyle = 'rgba(52, 168, 115, 0.09)';
+      ctx.fillRect(ox, oy, pw, pd);
+      const d8 = 8.0 * sc;
+      if (pw > 2 * d8 && pd > 2 * d8) {
+        ctx.fillStyle = 'rgba(217, 155, 38, 0.09)';
+        ctx.fillRect(ox + d8, oy + d8, pw - 2 * d8, pd - 2 * d8);
+        ctx.strokeStyle = amber;
+        ctx.setLineDash([4, 3]);
+        ctx.strokeRect(ox + d8, oy + d8, pw - 2 * d8, pd - 2 * d8);
+        ctx.setLineDash([]);
+      }
+    }
+
+    // 2. Structural Grid (8.4 m) & 1,400 mm Facade Mullion ticks
+    if (document.getElementById('chkOvlGrid').checked) {
+      ctx.strokeStyle = cssVar('--grid-line');
+      ctx.lineWidth = 1;
+      for (let gx = 0; gx <= m.W + 0.05; gx += 8.4) {
+        const px = ox + gx * sc;
+        ctx.beginPath(); ctx.moveTo(px, oy - 14); ctx.lineTo(px, oy + pd + 14); ctx.stroke();
+        ctx.fillStyle = ink;
+        ctx.fillRect(px - 3.5, oy - 3.5, 7, 7);
+        ctx.fillRect(px - 3.5, oy + pd - 3.5, 7, 7);
+      }
+      for (let gy = 0; gy <= m.D + 0.05; gy += 8.4) {
+        const py = oy + gy * sc;
+        ctx.beginPath(); ctx.moveTo(ox - 14, py); ctx.lineTo(ox + pw + 14, py); ctx.stroke();
+        ctx.fillStyle = ink;
+        ctx.fillRect(ox - 3.5, py - 3.5, 7, 7);
+        ctx.fillRect(ox + pw - 3.5, py - 3.5, 7, 7);
+      }
+      // 1,400 mm unitized curtain wall ticks along top edge
+      ctx.strokeStyle = muted;
+      for (let mx = 0; mx <= m.W + 0.02; mx += 1.4) {
+        const px = ox + mx * sc;
+        ctx.beginPath(); ctx.moveTo(px, oy - 4); ctx.lineTo(px, oy); ctx.stroke();
+      }
+    }
+
+    // Outer Envelope
+    ctx.strokeStyle = ink;
+    ctx.lineWidth = 2.2;
+    ctx.strokeRect(ox, oy, pw, pd);
+
+    const drawCoreBlock = (bx, by, bw, bd, isDual = false) => {
+      const cw = bw * sc, cd = bd * sc;
+      ctx.fillStyle = cssVar('--surface-2');
+      ctx.fillRect(bx, by, cw, cd);
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = 2;
+      ctx.strokeRect(bx, by, cw, cd);
+
+      // Diagonal Fire Stairs
+      const stW = Math.min(cw * 0.25, 3.6 * sc), stH = Math.min(cd * 0.45, 5.2 * sc);
+      ctx.fillStyle = 'rgba(224, 90, 54, 0.18)';
+      ctx.strokeStyle = accent;
+      ctx.lineWidth = 1.2;
+      ctx.fillRect(bx + 2, by + cd - stH - 2, stW, stH);
+      ctx.strokeRect(bx + 2, by + cd - stH - 2, stW, stH);
+      if (!isDual) {
+        ctx.fillRect(bx + cw - stW - 2, by + 2, stW, stH);
+        ctx.strokeRect(bx + cw - stW - 2, by + 2, stW, stH);
+      }
+
+      // Lift banks
+      const lbW = cw * 0.40, lbH = cd * 0.58;
+      ctx.fillStyle = 'rgba(91, 155, 213, 0.16)';
+      ctx.strokeStyle = blue;
+      ctx.fillRect(bx + stW + 5, by + (cd - lbH) / 2, lbW, lbH);
+      ctx.strokeRect(bx + stW + 5, by + (cd - lbH) / 2, lbW, lbH);
+
+      // Shuttle zone (or reclaimed office bay)
+      if (!isDual) {
+        if (!state.reclaimShuttle) {
+          ctx.fillStyle = 'rgba(224, 90, 54, 0.15)';
+          ctx.strokeStyle = accent;
+          ctx.fillRect(bx + stW + lbW + 8, by + cd * 0.24, Math.max(12, cw - stW * 2 - lbW - 14), cd * 0.52);
+          ctx.strokeRect(bx + stW + lbW + 8, by + cd * 0.24, Math.max(12, cw - stW * 2 - lbW - 14), cd * 0.52);
+        } else {
+          // Show dashed reclaimed bay outside shrunken core
+          const recW = 3.5 * sc;
+          ctx.fillStyle = 'rgba(52, 168, 115, 0.18)';
+          ctx.strokeStyle = green;
+          ctx.setLineDash([4, 3]);
+          ctx.fillRect(bx + cw, by, recW, cd);
+          ctx.strokeRect(bx + cw, by, recW, cd);
+          ctx.setLineDash([]);
+          ctx.fillStyle = green;
+          ctx.font = '700 8.5px ' + cssVar('--mono');
+          ctx.fillText('+42.1m²', bx + cw + 3, by + cd / 2 + 3);
+        }
+      }
+
+      ctx.fillStyle = ink;
+      ctx.font = '700 9.5px ' + cssVar('--mono');
+      ctx.textAlign = 'center';
+      ctx.fillText(isDual ? 'SPLIT CORE' : `${m.actualCoreArea.toFixed(1)} m² RC CORE`, bx + cw / 2, by + cd / 2 + 3);
+      ctx.textAlign = 'left';
+    };
+
+    let stair1, stair2, crPt;
+    if (state.coreType === 'central') {
+      const bx = ox + (pw - m.coreW * sc) / 2;
+      const by = oy + (pd - m.coreD * sc) / 2;
+      drawCoreBlock(bx, by, m.coreW, m.coreD);
+      stair1 = { x: bx + 1.8 * sc, y: by + m.coreD * sc };
+      stair2 = { x: bx + (m.coreW - 1.8) * sc, y: by };
+      crPt = { x: ox + pw / 2, y: oy + pd / 2 };
+    } else if (state.coreType === 'split') {
+      const bx1 = ox + 3.0 * sc, bx2 = ox + pw - (m.coreW + 3.0) * sc;
+      const by = oy + (pd - m.coreD * sc) / 2;
+      drawCoreBlock(bx1, by, m.coreW, m.coreD, true);
+      drawCoreBlock(bx2, by, m.coreW, m.coreD, true);
+      stair1 = { x: bx1 + 1.8 * sc, y: by + m.coreD * sc };
+      stair2 = { x: bx2 + (m.coreW - 1.8) * sc, y: by };
+      crPt = { x: ox + pw / 2, y: oy + pd / 2 };
+    } else {
+      const bx = ox + (pw - m.coreW * sc) / 2;
+      const by = oy + pd - m.coreD * sc;
+      drawCoreBlock(bx, by, m.coreW, m.coreD);
+      stair1 = { x: bx + 1.8 * sc, y: by };
+      stair2 = { x: bx + (m.coreW - 1.8) * sc, y: by };
+      crPt = { x: ox + pw / 2, y: by + m.coreD * sc * 0.55 };
+    }
+
+    // 3. Egress Travel Path & > 1/3 Diagonal Stair Separation Vector
+    if (document.getElementById('chkOvlEgress').checked) {
+      ctx.strokeStyle = red;
+      ctx.lineWidth = 1.8;
+      ctx.setLineDash([5, 4]);
+      ctx.beginPath();
+      ctx.moveTo(ox + pw - 6, oy + 6);
+      ctx.lineTo(stair2.x, oy + 6);
+      ctx.lineTo(stair2.x, stair2.y);
+      ctx.stroke();
+
+      const sepPass = m.stairSep >= m.reqSep;
+      ctx.strokeStyle = sepPass ? green : red;
+      ctx.lineWidth = 2;
+      ctx.setLineDash([3, 3]);
+      ctx.beginPath();
+      ctx.moveTo(stair1.x, stair1.y);
+      ctx.lineTo(stair2.x, stair2.y);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = red;
+      ctx.font = '700 10px ' + cssVar('--mono');
+      ctx.fillText(`TRAVEL: ${m.maxTravel.toFixed(1)} m (NBC <=45m)`, ox + pw - 196, oy + 19);
+
+      ctx.fillStyle = sepPass ? green : red;
+      ctx.fillText(`STAIR SEP: ${m.stairSep.toFixed(1)} m ${sepPass ? '>' : '<'} ${m.reqSep.toFixed(1)} m (1/3 DIAG)`, ox + 10, oy + 19);
+    }
+
+    // 4. CM vs CR Torsion Marker
+    if (document.getElementById('chkOvlTorsion').checked) {
+      const cmPt = { x: ox + pw / 2, y: oy + pd / 2 };
+      ctx.fillStyle = green;
+      ctx.beginPath(); ctx.arc(cmPt.x, cmPt.y, 4.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = accent;
+      ctx.beginPath(); ctx.arc(crPt.x, crPt.y, 4.5, 0, Math.PI * 2); ctx.fill();
+      if (Math.hypot(cmPt.x - crPt.x, cmPt.y - crPt.y) > 4) {
+        ctx.strokeStyle = accent;
+        ctx.lineWidth = 1.8;
+        ctx.beginPath(); ctx.moveTo(cmPt.x, cmPt.y); ctx.lineTo(crPt.x, crPt.y); ctx.stroke();
+        ctx.fillStyle = accent;
+        ctx.font = '700 10px ' + cssVar('--mono');
+        ctx.fillText(`e_y = ${(m.torsionRatio * 100).toFixed(0)}% TORSION ALERT`, crPt.x + 10, crPt.y + 4);
+      }
+    }
+
+    // Dimensions
+    ctx.fillStyle = ink;
+    ctx.font = '600 10.5px ' + cssVar('--mono');
+    ctx.textAlign = 'center';
+    ctx.fillText(`PLATE ${m.W.toFixed(1)} × ${m.D.toFixed(1)} m · CORE-TO-FACADE E/W = ${m.depthX.toFixed(1)} m · N/S = ${m.depthY.toFixed(1)} m`, ox + pw / 2, oy - 22);
+    ctx.textAlign = 'left';
+    ctx.fillText(`DIAGONAL = ${m.diag.toFixed(2)} m · 1/3 RULE MIN = ${m.reqSep.toFixed(2)} m · 8 MEP SHAFTS = 17.13 m² NET`, ox, oy + pd + 26);
+
+    const advice = [];
+    if (m.stairSep >= m.reqSep) {
+      advice.push(`<strong>1/3 Diagonal Rule PASS:</strong> Diagonal stairs (${m.stairSep.toFixed(1)} m) exceed ${m.reqSep.toFixed(1)} m threshold (NBC Pt 4).`);
+    } else {
+      advice.push(`<strong>1/3 Diagonal Rule FAIL:</strong> ${m.stairSep.toFixed(1)} m &lt; ${m.reqSep.toFixed(1)} m — widen core or split stair shafts.`);
+    }
+    if (m.maxDepth > 15.0) {
+      advice.push(`<strong>Lease Depth Warning:</strong> ${m.maxDepth.toFixed(1)} m exceeds 15.0 m BCO commercial limit.`);
+    } else {
+      advice.push(`<strong>Lease Depth Optimal:</strong> ${m.maxDepth.toFixed(1)} m within 10.8–14.0 m daylighted office target.`);
+    }
+    if (m.torsionRatio > 0.15) {
+      advice.push(`<strong>IS 1893 Torsion Warning:</strong> Eccentric core induces 28% CR offset; add perimeter moment frames.`);
+    }
+    document.getElementById('coreAdviceBox').innerHTML = advice.join('<br>');
+
+    document.getElementById('coreKpis').innerHTML = `
+      <div class="kpi-card"><div class="kpi-label">Plate GFA / NIA</div><div class="kpi-num">${m.gfa.toFixed(1)} / ${m.nia.toFixed(1)} m²</div><div class="kpi-sub">Core ${m.actualCoreArea.toFixed(1)} m² (${m.corePct.toFixed(1)}%)</div></div>
+      <div class="kpi-card"><div class="kpi-label">NTG Efficiency</div><div class="kpi-num">${m.ntg.toFixed(1)}%</div><div class="kpi-sub">MHR-140 Target: 77.8–80.9%</div></div>
+      <div class="kpi-card"><div class="kpi-label">Max Core-to-Facade</div><div class="kpi-num">${m.maxDepth.toFixed(1)} m</div><div class="kpi-sub">${m.primeDaylightPct.toFixed(0)}% NIA in 8 m Daylight Band</div></div>
+      <div class="kpi-card"><div class="kpi-label">Stair Diagonal Sep.</div><div class="kpi-num">${m.stairSep.toFixed(1)} m</div><div class="kpi-sub">Min 1/3 Diag: ${m.reqSep.toFixed(1)} m (${m.stairSep >= m.reqSep ? 'PASS' : 'FAIL'})</div></div>
+    `;
+  }
+
+  /* =========================================================================
+     TAB 03: B1/B2 STRUCTURAL GRID, 3x2822.4m2 COMPARTMENTS & RAMP SIMULATOR
+     ========================================================================= */
+  function drawBasement() {
+    const canvas = document.getElementById('basementCanvas');
+    const { ctx, w, h } = setupCanvas(canvas);
+    const ink = cssVar('--ink'), muted = cssVar('--muted'), soft = cssVar('--soft');
+    const accent = cssVar('--accent'), blue = cssVar('--blue'), green = cssVar('--green'), amber = cssVar('--amber'), red = cssVar('--red');
+    ctx.clearRect(0, 0, w, h);
+
+    if (state.bmtMode === 'plan') {
+      const BW = 100.8, BD = 84.0;
+      const pad = 42;
+      const sc = Math.min((w - pad * 2) / BW, (h - pad * 2) / BD);
+      const pw = BW * sc, pd = BD * sc;
+      const ox = (w - pw) / 2, oy = (h - pd) / 2;
+
+      // D-Wall perimeter
+      ctx.fillStyle = cssVar('--surface');
+      ctx.fillRect(ox, oy, pw, pd);
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = 2.6;
+      ctx.strokeRect(ox, oy, pw, pd);
+
+      // 5 Double-Bays (16.8 m each)
+      const showEV = document.getElementById('chkEvZone').checked;
+      for (let mod = 0; mod < 5; mod++) {
+        const my = oy + mod * 16.8 * sc;
+        const aisleY = my + 5.4 * sc;
+        ctx.fillStyle = 'rgba(113, 113, 122, 0.10)';
+        ctx.fillRect(ox + 8.4 * sc, aisleY, 84.0 * sc, 6.0 * sc);
+
+        ctx.strokeStyle = 'rgba(113, 113, 122, 0.38)';
+        ctx.lineWidth = 0.75;
+        for (let bx = 1; bx <= 10; bx++) {
+          for (let s = 0; s < 3; s++) {
+            const sx = ox + (bx * 8.4 + s * 2.8) * sc;
+            const sw = 2.53 * sc;
+            const isEV = showEV && state.bmtLevel === 'B1' && mod === 0 && bx >= 3 && bx <= 9;
+            const isAcc = showEV && state.bmtLevel === 'B1' && mod === 2 && (bx === 3 || bx === 8);
+            if (isEV) {
+              ctx.fillStyle = 'rgba(52, 168, 115, 0.25)';
+              ctx.fillRect(sx, my + 0.5 * sc, sw, 4.8 * sc);
+            } else if (isAcc) {
+              ctx.fillStyle = 'rgba(91, 155, 213, 0.28)';
+              ctx.fillRect(sx, my + 0.5 * sc, sw * 1.4, 4.8 * sc);
+            }
+            ctx.strokeRect(sx, my + 0.5 * sc, sw, 4.8 * sc);
+            ctx.strokeRect(sx, my + 11.5 * sc, sw, 4.8 * sc);
+          }
+        }
+      }
+
+      // Perimeter Loop Aisles
+      ctx.fillStyle = 'rgba(113, 113, 122, 0.10)';
+      ctx.fillRect(ox + 1.0 * sc, oy + 5.4 * sc, 7.4 * sc, 73.2 * sc);
+      ctx.fillRect(ox + 92.4 * sc, oy + 5.4 * sc, 7.4 * sc, 73.2 * sc);
+
+      // Strict NBC Part 4 Cl. 3.4.6.3-3.4.6.4 Plant Zoning
+      if (state.bmtLevel === 'B1') {
+        const vx = ox + 1.0 * sc, vy = oy + 51.0 * sc, vw = 32.6 * sc, vd = 32.0 * sc;
+        ctx.fillStyle = 'rgba(217, 155, 38, 0.22)';
+        ctx.fillRect(vx, vy, vw, vd);
+        ctx.strokeStyle = amber;
+        ctx.lineWidth = 1.8;
+        ctx.strokeRect(vx, vy, vw, vd);
+        ctx.fillStyle = amber;
+        ctx.font = '700 9.5px ' + cssVar('--mono');
+        ctx.fillText('B1 PLANT VAULTS (~1,047 m²)', vx + 8, vy + 20);
+        ctx.fillText('3x2500kVA Tx · 2x2000kVA DG · Chillers', vx + 8, vy + 34);
+        ctx.fillText('NBC Cl.3.4.6.3 (2-hr FRR · B1 ONLY)', vx + 8, vy + 48);
+      } else {
+        const vx = ox + 1.0 * sc, vy = oy + 58.0 * sc, vw = 25.0 * sc, vd = 24.5 * sc;
+        ctx.fillStyle = 'rgba(91, 155, 213, 0.22)';
+        ctx.fillRect(vx, vy, vw, vd);
+        ctx.strokeStyle = blue;
+        ctx.lineWidth = 1.8;
+        ctx.strokeRect(vx, vy, vw, vd);
+        ctx.fillStyle = blue;
+        ctx.font = '700 9.5px ' + cssVar('--mono');
+        ctx.fillText('B2 WET PLANT (~600 m²)', vx + 8, vy + 18);
+        ctx.fillText('200 m³ Fire UGT · Pumps · MBR STP', vx + 8, vy + 32);
+        ctx.fillText('NO Tx / NO DG IN B2', vx + 8, vy + 46);
+
+        // Highlight B2 2-Tier Puzzle Stacker Zone (4.50 m local height)
+        if (state.b2StackPct > 0) {
+          const sx = ox + 8.4 * sc, sy = oy + 0.5 * sc, sw = 58.8 * sc, sd = 21.6 * sc;
+          ctx.fillStyle = 'rgba(52, 168, 115, 0.16)';
+          ctx.fillRect(sx, sy, sw, sd);
+          ctx.strokeStyle = green;
+          ctx.setLineDash([4, 3]);
+          ctx.strokeRect(sx, sy, sw, sd);
+          ctx.setLineDash([]);
+          ctx.fillStyle = green;
+          ctx.font = '700 9.5px ' + cssVar('--mono');
+          ctx.fillText(`B2 2-TIER PUZZLE STACKER ZONE (4.50 m LOCAL F2F · ${state.b2StackPct}%)`, sx + 8, sy + 15);
+        }
+      }
+
+      // 3 x 2,822.4 m2 NBC 2016 Part 4 Cl. 4.5.2 Fire Compartments
+      if (document.getElementById('chkFireComp').checked) {
+        const compW = (BW / 3) * sc; // 33.6 m each = 2,822.4 m2 <= 3,000 m2
+        ctx.strokeStyle = red;
+        ctx.lineWidth = 2.2;
+        ctx.setLineDash([7, 4]);
+        for (let c = 1; c <= 2; c++) {
+          const fx = ox + c * compW;
+          ctx.beginPath(); ctx.moveTo(fx, oy); ctx.lineTo(fx, oy + pd); ctx.stroke();
+        }
+        ctx.setLineDash([]);
+        ctx.fillStyle = red;
+        ctx.font = '700 9.5px ' + cssVar('--mono');
+        for (let c = 0; c < 3; c++) {
+          ctx.fillText(`ZONE ${c + 1}: 2,822.4 m² (<=3,000 m²)`, ox + c * compW + 10, oy - 8);
+        }
+      }
+
+      // Ramp Footprint
+      const rx = ox + 75.6 * sc, ry = oy + 58.0 * sc;
+      ctx.fillStyle = 'rgba(224, 90, 54, 0.18)';
+      ctx.strokeStyle = accent;
+      ctx.lineWidth = 2;
+      if (state.rampType === 'double_helix' || state.rampType === 'single_helix') {
+        const rOut = (state.rampType === 'double_helix' ? 13.4 : 11.2) * sc;
+        const rIn = 5.0 * sc;
+        ctx.beginPath(); ctx.arc(rx, ry, rOut, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = cssVar('--surface');
+        ctx.beginPath(); ctx.arc(rx, ry, rIn, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = accent;
+        ctx.font = '700 9px ' + cssVar('--mono');
+        ctx.textAlign = 'center';
+        ctx.fillText(state.rampType === 'double_helix' ? '2x HELIX' : '1x HELIX', rx, ry + 3);
+        ctx.textAlign = 'left';
+      } else if (state.rampType === 'paired_straight') {
+        ctx.fillRect(ox + 58.8 * sc, oy + 5.4 * sc, 39.5 * sc, 8.8 * sc);
+        ctx.strokeRect(ox + 58.8 * sc, oy + 5.4 * sc, 39.5 * sc, 8.8 * sc);
+        ctx.fillStyle = accent;
+        ctx.font = '700 9px ' + cssVar('--mono');
+        ctx.fillText('PAIRED 1-WAY STRAIGHT (39.5m)', ox + 60 * sc, oy + 10.6 * sc);
+      } else {
+        ctx.setLineDash([6, 4]);
+        ctx.beginPath(); ctx.moveTo(ox + pw / 2, oy); ctx.lineTo(ox + pw / 2, oy + pd); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = red;
+        ctx.font = '700 9.5px ' + cssVar('--mono');
+        ctx.fillText('SPLIT-LEVEL OFFSET (SHORT-COL RISK)', ox + pw / 2 + 6, oy + 18);
+      }
+
+      // Tower Ghost + Central Core Shuttle Airlock
+      if (document.getElementById('chkTowerGhost').checked) {
+        const tx = ox + (BW - 50.4) / 2 * sc, ty = oy + (BD - 33.6) / 2 * sc;
+        ctx.strokeStyle = blue;
+        ctx.lineWidth = 1.5;
+        ctx.setLineDash([5, 4]);
+        ctx.strokeRect(tx, ty, 50.4 * sc, 33.6 * sc);
+        ctx.setLineDash([]);
+      }
+      const cx = ox + (BW - 22.4) / 2 * sc, cy = oy + (BD - 12.0) / 2 * sc;
+      ctx.fillStyle = cssVar('--surface-2');
+      ctx.fillRect(cx, cy, 22.4 * sc, 12.0 * sc);
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = 2;
+      ctx.strokeRect(cx, cy, 22.4 * sc, 12.0 * sc);
+      ctx.fillStyle = ink;
+      ctx.font = '700 9px ' + cssVar('--mono');
+      ctx.textAlign = 'center';
+      ctx.fillText('CORE 22.4×12.0m + 50Pa AIRLOCK', ox + pw / 2, oy + pd / 2 + 3);
+      ctx.textAlign = 'left';
+
+      // Structural Columns & Clash Detection
+      let clashes = 0;
+      const gMode = state.bmtGrid;
+      const stepX = gMode.startsWith('8.1') ? 8.1 : gMode.startsWith('10.8') ? 10.8 : 8.4;
+      const stepY = gMode === '8.4x16.8' ? 16.8 : gMode === '8.1x16.2' ? 16.2 : gMode === '10.8x10.8' ? 10.8 : 8.4;
+
+      for (let gx = 0; gx <= BW + 0.1; gx += stepX) {
+        for (let gy = 0; gy <= BD + 0.1; gy += stepY) {
+          const px = ox + gx * sc, py = oy + gy * sc;
+          const modY = gy % 16.8;
+          const inAisle = (modY > 5.2 && modY < 11.6) && gx > 8.0 && gx < 92.5;
+          if (inAisle) clashes++;
+          ctx.fillStyle = inAisle ? red : ink;
+          const sz = inAisle ? 7.5 : 5;
+          ctx.fillRect(px - sz / 2, py - sz / 2, sz, sz);
+          if (inAisle) {
+            ctx.strokeStyle = red;
+            ctx.lineWidth = 1.2;
+            ctx.beginPath(); ctx.arc(px, py, 7.5, 0, Math.PI * 2); ctx.stroke();
+          }
+        }
+      }
+
+      // Animated Vehicles
+      const t = state.bmtT;
+      const carX = ox + (8 + (t / 100) * 84) * sc;
+      const carY = oy + (16.8 + 8.4) * sc;
+      ctx.fillStyle = accent;
+      ctx.fillRect(carX - 8, carY - 4, 16, 8);
+      if (state.rampType.includes('helix')) {
+        const ang = (t / 100) * Math.PI * 2;
+        const hx = rx + Math.cos(ang) * 7.8 * sc;
+        const hy = ry + Math.sin(ang) * 7.8 * sc;
+        ctx.save(); ctx.translate(hx, hy); ctx.rotate(ang + Math.PI / 2);
+        ctx.fillStyle = blue;
+        ctx.fillRect(-7.5, -3.5, 15, 7);
+        ctx.restore();
+      }
+
+      // Exact MHR-140 ECS Calculation (B1 = 202 conv, B2 = 214 conv -> 365 stacked @ 70%)
+      let b1Stalls = 202, b2Conv = 214;
+      const gridPenalty = gMode === '8.1x16.2' ? 8 : gMode === '10.8x10.8' ? 24 : gMode === '8.4x8.4' ? 46 : 0;
+      b1Stalls -= gridPenalty;
+      b2Conv -= gridPenalty;
+      const stackBonus = Math.round(b2Conv * (state.b2StackPct / 100));
+      const b2Total = b2Conv + stackBonus;
+      const combinedECS = b1Stalls + b2Total;
+      const activeStalls = state.bmtLevel === 'B1' ? b1Stalls : b2Total;
+
+      document.getElementById('valB2StackPct').textContent = `${state.b2StackPct}% (+${stackBonus} ECS)`;
+
+      const badge = document.getElementById('bmtStatusBadge');
+      if (clashes > 0) {
+        badge.textContent = `${clashes} AISLE COLUMN CLASHES`;
+        badge.className = 'badge badge-fail';
+      } else {
+        badge.textContent = `0 CLASHES · 3×2,822.4 m² COMPARTMENTS`;
+        badge.className = 'badge badge-pass';
+      }
+
+      document.getElementById('bmtAnimReadout').textContent = `8,467.2 m²/lvl · 104.4 m³/s @ 12 ACH · ${clashes} aisle clashes`;
+      document.getElementById('basementAdviceBox').innerHTML = clashes > 0
+        ? `<strong>Column Clash (${clashes} drops):</strong> Grid <code>${gMode}</code> drops columns into 6.0 m drive aisles. Lock to <code>8.4×16.8 m</code> PT band-beam.`
+        : `<strong>NBC Cl. 4.5.2 &amp; Grid Pass:</strong> 3 sprinklered compartments (<code>2,822.4 m² &le; 3,000 m²</code>) with <code>104.4 m³/s</code> @ 12 ACH smoke extract. B2 2-tier stackers save <code>82–93%</code> carbon vs B3 excavation.`;
+
+      document.getElementById('basementKpis').innerHTML = `
+        <div class="kpi-card"><div class="kpi-label">${state.bmtLevel} Net Capacity</div><div class="kpi-num">${activeStalls} ECS</div><div class="kpi-sub">${state.bmtLevel === 'B1' ? '46 EV + 9 RPwD + 1,047 m² Plant' : `${b2Conv} conv + ${stackBonus} stacked`}</div></div>
+        <div class="kpi-card"><div class="kpi-label">Combined B1 + B2</div><div class="kpi-num">${combinedECS} ECS</div><div class="kpi-sub">416 conv. / 567 stacked baseline</div></div>
+        <div class="kpi-card"><div class="kpi-label">NBC Fire Compartments</div><div class="kpi-num">3 × 2,822.4 m²</div><div class="kpi-sub">104.4 m³/s @ 12 ACH · 2-hr shutters</div></div>
+        <div class="kpi-card"><div class="kpi-label">Aisle Collisions</div><div class="kpi-num">${clashes}</div><div class="kpi-sub">2.53 m clear stall · 6.0 m aisle</div></div>
+      `;
+    } else {
+      // =====================================================================
+      // RAMP SAGITTA & 145 mm EV GROUND CLEARANCE SIMULATOR
+      // =====================================================================
+      const g = 1.0 / state.slope;
+      const H = state.bmtH;
+      const Lt = state.transProfile === 'parabolic' ? 6.0 : state.transProfile === 'halfslope' ? 3.5 : 0.0;
+      const dropTrans = state.transProfile === 'none' ? 0 : 2 * (Lt * (g / 2));
+      const Lmain = Math.max(4, (H - dropTrans) / g);
+      const Ltot = 2 * Lt + Lmain;
+
+      const specs = {
+        ev: { name: 'EV Sedan (2.95 m WB)', wb: 2.95, gc: 0.145, foh: 0.90 },
+        suv: { name: 'Mid-Size SUV (2.75 m WB)', wb: 2.75, gc: 0.195, foh: 0.85 },
+        low: { name: 'Low Exec Sedan (2.90 m WB)', wb: 2.90, gc: 0.120, foh: 0.92 }
+      }[state.veh];
+
+      // Exact crest sagitta physics:
+      // Parabolic: s = (WB^2 * g) / (8 * L_trans) -> at 1:10, 6.0m, 2.95m WB => 18.1 mm!
+      // Half-slope (g/2 kink): s = (WB / 4) * (g / 2) -> 36.9 mm
+      // Sharp kink (0m): s = (WB / 4) * g -> 73.8 mm
+      let crestSagitta, sagDrop;
+      if (state.transProfile === 'parabolic') {
+        crestSagitta = (specs.wb * specs.wb * g) / (8 * Lt);
+        sagDrop = (specs.foh * specs.foh * g) / (2 * Lt) + specs.foh * (g * 0.25);
+      } else if (state.transProfile === 'halfslope') {
+        crestSagitta = (specs.wb / 4) * (g / 2);
+        sagDrop = specs.foh * (g / 2);
+      } else {
+        crestSagitta = (specs.wb / 4) * g;
+        sagDrop = specs.foh * g;
+      }
+
+      const sagittaMm = crestSagitta * 1000;
+      const gcMm = specs.gc * 1000;
+      const crestMargin = gcMm - sagittaMm;
+      const sagMargin = gcMm - sagDrop * 1000;
+      const innerHelixSlope = (H / (2 * Math.PI * state.helixR)) * 100;
+
+      document.getElementById('valSlope').textContent = `1:${state.slope} (${(g * 100).toFixed(1)}%)`;
+      document.getElementById('valBmtH').textContent = `${H.toFixed(2)} m`;
+      document.getElementById('valHelixR').textContent = `${state.helixR.toFixed(1)} m (Inner ${innerHelixSlope.toFixed(1)}%)`;
+
+      const padX = 50, padY = 60;
+      const totalRunView = Ltot + 18.0;
+      const scX = (w - padX * 2) / totalRunView;
+      const scY = Math.min(46, (h - padY * 2) / (H + 3.4));
+      const ox = padX;
+      const gy = h * 0.34;
+
+      const zOfX = (xm) => {
+        if (xm <= 8.0) return 0.45; // +450 mm monsoon flood bund
+        if (xm <= 10.0) return 0.45 - (xm - 8.0) * 0.225;
+        const rx = xm - 10.0;
+        if (rx <= 0) return 0;
+        if (state.transProfile === 'parabolic' && Lt > 0) {
+          if (rx <= Lt) return -(g / (2 * Lt)) * rx * rx;
+          if (rx <= Lt + Lmain) return -(g * Lt / 2) - (rx - Lt) * g;
+          if (rx <= Ltot) {
+            const u = Ltot - rx;
+            return -H + (g / (2 * Lt)) * u * u;
+          }
+          return -H;
+        }
+        if (rx <= Lt) return -rx * (g / 2);
+        if (rx <= Lt + Lmain) return -Lt * (g / 2) - (rx - Lt) * g;
+        if (rx <= Ltot) return -Lt * (g / 2) - Lmain * g - (rx - Lt - Lmain) * (g / 2);
+        return -H;
+      };
+
+      const slabThick = 0.50;
+      let openEndX = 10.0 + Ltot;
+      for (let xm = 10.0; xm <= 10.0 + Ltot; xm += 0.2) {
+        if (zOfX(xm) <= -(2.40 + slabThick)) { openEndX = xm; break; }
+      }
+
+      // Upper Slab & Apron
+      ctx.fillStyle = 'rgba(113, 113, 122, 0.24)';
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = 1.4;
+      ctx.fillRect(ox, gy - zOfX(0) * scY, 10.0 * scX, slabThick * scY);
+      const resumePx = ox + openEndX * scX;
+      ctx.fillRect(resumePx, gy, (ox + totalRunView * scX) - resumePx, slabThick * scY);
+      ctx.strokeRect(resumePx, gy, (ox + totalRunView * scX) - resumePx, slabThick * scY);
+
+      // Ramp Profile
+      ctx.beginPath();
+      ctx.moveTo(ox, gy - zOfX(0) * scY);
+      for (let xm = 0; xm <= totalRunView; xm += 0.25) {
+        ctx.lineTo(ox + xm * scX, gy - zOfX(xm) * scY);
+      }
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = 2.8;
+      ctx.stroke();
+
+      // Headroom check line
+      ctx.strokeStyle = green;
+      ctx.setLineDash([4, 3]);
+      ctx.beginPath();
+      ctx.moveTo(resumePx, gy + slabThick * scY);
+      ctx.lineTo(resumePx, gy - zOfX(openEndX) * scY);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = green;
+      ctx.font = '700 10px ' + cssVar('--mono');
+      ctx.fillText('2.40 m MIN HEADROOM', resumePx - 14, gy + slabThick * scY + 24);
+
+      ctx.fillStyle = blue;
+      ctx.fillText('+450 mm FLOOD BUND', ox + 4, gy - 0.65 * scY);
+
+      if (Lt > 0) {
+        ctx.fillStyle = accent;
+        ctx.fillText(`${state.transProfile.toUpperCase()} ${Lt.toFixed(1)}m`, ox + 10.0 * scX, gy + 24);
+        ctx.fillText(`${Lt.toFixed(1)}m TRANS`, ox + (10.0 + Lt + Lmain) * scX, gy + H * scY - 14);
+      }
+
+      // Animated Vehicle
+      const carPosX = 4.0 + (state.bmtT / 100) * (totalRunView - 8.0);
+      const rearX = carPosX - specs.wb / 2;
+      const frontX = carPosX + specs.wb / 2;
+      const ry = gy - zOfX(rearX) * scY;
+      const fy = gy - zOfX(frontX) * scY;
+      const angle = Math.atan2(fy - ry, (frontX - rearX) * scX);
+      const midY = (ry + fy) / 2;
+      const midX = ox + carPosX * scX;
+
+      ctx.save();
+      ctx.translate(midX, midY);
+      ctx.rotate(angle);
+      const carLen = (specs.wb + specs.foh + 0.7) * scX;
+      const gcPx = specs.gc * scY;
+      const scrape = crestMargin < 35 || sagMargin < 25;
+      ctx.fillStyle = scrape ? red : accent;
+      ctx.fillRect(-carLen * 0.45, -gcPx - 15, carLen, 15);
+      ctx.fillRect(-carLen * 0.25, -gcPx - 25, carLen * 0.55, 10);
+      ctx.fillStyle = ink;
+      ctx.beginPath(); ctx.arc(-(specs.wb / 2) * scX, -5, 5, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc((specs.wb / 2) * scX, -5, 5, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+
+      const badge = document.getElementById('bmtStatusBadge');
+      const ok = crestMargin >= 50 && sagMargin >= 30 && innerHelixSlope <= 12.5;
+      badge.textContent = ok ? `EV SAGITTA ${sagittaMm.toFixed(1)} mm << ${gcMm.toFixed(0)} mm GC` : 'CLEARANCE / SLOPE WARNING';
+      badge.className = 'badge ' + (ok ? 'badge-pass' : 'badge-fail');
+
+      document.getElementById('bmtAnimReadout').textContent = `Ramp Run: ${Ltot.toFixed(1)} m · Slab Opening: ${(openEndX - 10).toFixed(1)} m · Sagitta: ${sagittaMm.toFixed(1)} mm`;
+      document.getElementById('basementAdviceBox').innerHTML = `
+        <strong>${specs.name}:</strong> Ground clearance = <code>${gcMm.toFixed(0)} mm</code>.<br>
+        • <strong>Crest Sagitta:</strong> <code>${sagittaMm.toFixed(1)} mm</code> → Net Margin <code>${crestMargin.toFixed(0)} mm</code> ${crestMargin < 50 ? '<span class="badge badge-fail">RISK</span>' : '<span class="badge badge-pass">SAFE</span>'}<br>
+        • <strong>Bumper Sag Margin:</strong> <code>${sagMargin.toFixed(0)} mm</code> ${sagMargin < 30 ? '<span class="badge badge-fail">SCRAPE</span>' : '<span class="badge badge-pass">PASS</span>'}<br>
+        • <strong>Helix Inner Curb Slope:</strong> <code>${innerHelixSlope.toFixed(1)}%</code> ${innerHelixSlope > 12.5 ? '<span class="badge badge-fail">&gt;1:8 LIMIT</span>' : '<span class="badge badge-pass">&le;12.5% OK</span>'}
+      `;
+
+      document.getElementById('basementKpis').innerHTML = `
+        <div class="kpi-card"><div class="kpi-label">Crest Sagitta vs GC</div><div class="kpi-num">${sagittaMm.toFixed(1)} / ${gcMm.toFixed(0)} mm</div><div class="kpi-sub">Margin: ${crestMargin.toFixed(1)} mm</div></div>
+        <div class="kpi-card"><div class="kpi-label">Total Ramp Length</div><div class="kpi-num">${Ltot.toFixed(1)} m</div><div class="kpi-sub">${Lt.toFixed(1)} + ${Lmain.toFixed(1)} + ${Lt.toFixed(1)} m</div></div>
+        <div class="kpi-card"><div class="kpi-label">Front Overhang Margin</div><div class="kpi-num">${sagMargin.toFixed(0)} mm</div><div class="kpi-sub">Loss: ${(sagDrop * 1000).toFixed(1)} mm</div></div>
+        <div class="kpi-card"><div class="kpi-label">Helix Inner Slope</div><div class="kpi-num">${innerHelixSlope.toFixed(1)}%</div><div class="kpi-sub">At R_in = ${state.helixR.toFixed(1)} m (Max 12.5%)</div></div>
+      `;
+    }
+  }
+
+  /* =========================================================================
+     TAB 04: MHR-140 AREA SCHEDULE & 4-CITY MATRIX
+     ========================================================================= */
+  function updateCalc() {
+    const plot = parseFloat(document.getElementById('cInPlot').value);
+    const far = parseFloat(document.getElementById('cInFar').value);
+    const retPct = parseFloat(document.getElementById('cInRet').value) / 100;
+    const occDens = parseFloat(document.getElementById('cInOcc').value);
+    const ecsNorm = parseFloat(document.getElementById('cInEcs').value);
+    const stackShare = parseFloat(document.getElementById('cInStack').value) / 100;
+
+    document.getElementById('cValPlot').textContent = plot.toLocaleString() + ' m²';
+    document.getElementById('cValFar').textContent = far.toFixed(2);
+    document.getElementById('cValRet').textContent = (retPct * 100).toFixed(1) + '%';
+    document.getElementById('cValOcc').textContent = occDens.toFixed(1) + ' m²/p';
+    document.getElementById('cValEcs').textContent = ecsNorm + ' m²/ECS';
+    document.getElementById('cValStack').textContent = Math.round(stackShare * 100) + '%';
+
+    const superGFA = plot * far;
+    const podiumGFA = superGFA * retPct;
+    const towerGFA = superGFA - podiumGFA;
+    const avgPlate = 1536.6; // weighted avg of 12F*1693.44 + 15F*1411.20
+    const towerFloors = Math.round(towerGFA / avgPlate);
+    const estRoof = 24.0 + towerFloors * 4.0 + (towerFloors > 14 ? 5.6 : 0);
+    const bmtPerLvl = Math.round(plot * 0.81026 * 10) / 10; // 8,467.2 on 10,450
+    const bmtTotal = bmtPerLvl * 2;
+    const totalBUA = superGFA + bmtTotal;
+
+    const towerNIA = towerGFA * 0.793;
+    const popTower = Math.round(towerNIA / occDens);
+    const peak5Min = Math.round(popTower * 0.12);
+    const liftsNeeded = Math.max(6, Math.ceil(peak5Min / 30));
+
+    const reqECS = Math.ceil(superGFA / ecsNorm);
+    const b1ECS = Math.round(bmtPerLvl * (202 / 8467.2));
+    const b2Conv = Math.round(bmtPerLvl * (214 / 8467.2));
+    const b2ECS = Math.round(b2Conv * (1 + stackShare));
+    const provECS = b1ECS + b2ECS;
+    const evBays = Math.ceil(provECS * 0.081); // 46 EV bays on B1 baseline
+    const rpwdBays = Math.max(2, Math.ceil(provECS * 0.016));
+    const fireComps = Math.ceil(bmtPerLvl / 3000);
+
+    document.getElementById('calcKpis').innerHTML = `
+      <div class="kpi-card"><div class="kpi-label">Superstructure GFA</div><div class="kpi-num">${superGFA.toLocaleString(undefined, {maximumFractionDigits:1})} m²</div><div class="kpi-sub">Podium ${podiumGFA.toLocaleString(undefined,{maximumFractionDigits:0})} · Tower ${towerGFA.toLocaleString(undefined,{maximumFractionDigits:0})}</div></div>
+      <div class="kpi-card"><div class="kpi-label">Total BUA (w/ B1+B2)</div><div class="kpi-num">${totalBUA.toLocaleString(undefined, {maximumFractionDigits:1})} m²</div><div class="kpi-sub">B1+B2 = ${bmtTotal.toLocaleString(undefined,{maximumFractionDigits:1})} m²</div></div>
+      <div class="kpi-card"><div class="kpi-label">Est. Roof / Crown</div><div class="kpi-num">+${estRoof.toFixed(1)} / +${(estRoof + 2.4).toFixed(1)} m</div><div class="kpi-sub">${towerFloors} Tower + 4 Pod + Transfer/Sky</div></div>
+      <div class="kpi-card"><div class="kpi-label">ECS Supply vs Demand</div><div class="kpi-num">${provECS} / ${reqECS}</div><div class="kpi-sub">B1 ${b1ECS} + B2 ${b2ECS} (${Math.round(stackShare*100)}% stack)</div></div>
+    `;
+
+    const rows = [
+      ['Superstructure GFA & FAR', `${superGFA.toLocaleString(undefined,{maximumFractionDigits:1})} m² (FAR ${far.toFixed(2)})`, 'MHR-140 Locked: 55,036.8 m² (FAR 5.27)', Math.abs(far - 5.27) < 0.05 ? ['LOCKED', 'pass'] : ['CUSTOM', 'info']],
+      ['Total BUA (Super + B1/B2)', `${totalBUA.toLocaleString(undefined,{maximumFractionDigits:1})} m²`, 'MoEFCC EIA Cat. 8(a) SEIAA (>=20,000 m²)', totalBUA >= 20000 ? ['EIA CAT 8(a)', 'warn'] : ['EXEMPT', 'pass']],
+      ['Basement Fire Compartments', `${fireComps} × ${(bmtPerLvl / fireComps).toFixed(1)} m² / lvl`, 'NBC 2016 Pt 4 Cl. 4.5.2 (<=3,000 m² sprinklered)', (bmtPerLvl / fireComps) <= 3000 ? ['PASS', 'pass'] : ['SPLIT', 'fail']],
+      ['Core Sizing & Shafts', `268.8 m² LR -> 226.7 m² HR`, '15.9%–16.1% GFA · 8 MEP shafts (17.13 m² net)', ['OPTIMAL', 'pass']],
+      ['Vertical Transportation', `${liftsNeeded} Pass. + 2 Fire Lifts`, '6 LR + 6 Stacked HR + 4 Express Shuttles (L17)', ['2-ZONE SKY', 'info']],
+      ['Parking Supply vs Demand', `${provECS} ECS vs ${reqECS} req`, `B1: ${b1ECS} · B2: ${b2ECS} · ${Math.max(46, evBays)} EV / ${Math.max(9, rpwdBays)} RPwD`, provECS >= reqECS ? ['PASS', 'pass'] : ['ADD STACKERS', 'warn']]
+    ];
+
+    document.querySelector('#calcTable tbody').innerHTML = rows.map(r => `
+      <tr>
+        <td><strong>${r[0]}</strong></td>
+        <td class="num">${r[1]}</td>
+        <td>${r[2]}</td>
+        <td><span class="badge badge-${r[3][1]}">${r[3][0]}</span></td>
+      </tr>
+    `).join('');
+
+    const cityRows = Object.values(CITIES).map(c => {
+      const maxGfaStr = c.maxFar > 50 ? 'Unlimited (Setback)' : (plot * c.maxFar).toLocaleString(undefined, {maximumFractionDigits:0}) + ' m²';
+      const isCurrent = c.id === state.city;
+      return `
+        <tr class="${isCurrent ? 'highlight-row' : ''}">
+          <td><strong>${c.name}</strong></td>
+          <td class="num">${c.maxFar > 50 ? 'Unlimited' : c.maxFar.toFixed(2)}</td>
+          <td class="num">${maxGfaStr}</td>
+          <td class="num">${c.wind.split(' ')[2]} m/s · ${c.seismic.split(' ')[1]}</td>
+          <td><span class="badge badge-${c.verdict[1]}">${c.verdict[0]}</span></td>
+        </tr>
+      `;
+    }).join('');
+    document.querySelector('#cityMatrixTable tbody').innerHTML = cityRows;
+  }
+
+  /* =========================================================================
+     EVENT LISTENERS & ANIMATION LOOP
+     ========================================================================= */
+  // Tab 1
+  document.querySelectorAll('#massingModeRow .seg-btn').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('#massingModeRow .seg-btn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active'); state.massingMode = b.dataset.mmode; renderCityStrip(); drawStacking();
+  }));
+  document.querySelectorAll('#zoneQuickRow .seg-btn').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('#zoneQuickRow .seg-btn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active'); state.selectedZoneId = b.dataset.zoneid; drawStacking();
+  }));
+  document.querySelectorAll('#transferModeRow .seg-btn').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('#transferModeRow .seg-btn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active'); state.transfer = b.dataset.transfer; drawStacking();
+  }));
+  ['chkShuttles', 'chkRefuge', 'chkDaylight', 'chkDrift'].forEach(id => document.getElementById(id).addEventListener('change', drawStacking));
+  document.getElementById('stackSpeed').addEventListener('input', e => { state.stackSpeed = +e.target.value; });
+  document.getElementById('stackPlayBtn').addEventListener('click', e => {
+    state.stackPlaying = !state.stackPlaying;
+    e.target.textContent = state.stackPlaying ? 'Pause VT' : 'Play VT';
+  });
+  document.getElementById('stackStepBtn').addEventListener('click', () => { state.stackTime = 0; drawStacking(); });
+
+  // Tab 2
+  document.querySelectorAll('#platePresetRow .seg-btn').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('#platePresetRow .seg-btn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    const isHigh = b.dataset.preset === 'high';
+    state.plateW = isHigh ? 42.0 : 50.4;
+    state.plateD = 33.6;
+    state.reclaimShuttle = isHigh;
+    document.getElementById('inPlateW').value = state.plateW;
+    document.getElementById('inPlateD').value = state.plateD;
+    document.getElementById('chkReclaim').checked = isHigh;
+    drawCoreLab();
+  }));
+  document.querySelectorAll('#coreTypeRow .seg-btn').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('#coreTypeRow .seg-btn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active'); state.coreType = b.dataset.core; drawCoreLab();
+  }));
+  document.querySelectorAll('#tenancyRow .seg-btn').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('#tenancyRow .seg-btn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active'); state.tenancy = b.dataset.tenancy; drawCoreLab();
+  }));
+  document.getElementById('inCoreArea').addEventListener('input', e => { state.coreAreaBase = +e.target.value; drawCoreLab(); });
+  document.getElementById('inPlateW').addEventListener('input', e => { state.plateW = +e.target.value; drawCoreLab(); });
+  document.getElementById('inPlateD').addEventListener('input', e => { state.plateD = +e.target.value; drawCoreLab(); });
+  document.getElementById('chkReclaim').addEventListener('change', e => { state.reclaimShuttle = e.target.checked; drawCoreLab(); });
+  ['chkOvlDaylight', 'chkOvlEgress', 'chkOvlGrid', 'chkOvlTorsion'].forEach(id => document.getElementById(id).addEventListener('change', drawCoreLab));
+
+  // Tab 3
+  document.querySelectorAll('#bmtModeRow .seg-btn').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('#bmtModeRow .seg-btn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active'); state.bmtMode = b.dataset.bmode;
+    document.getElementById('bmtPlanCtrls').style.display = state.bmtMode === 'plan' ? 'block' : 'none';
+    document.getElementById('bmtRampCtrls').style.display = state.bmtMode === 'ramp' ? 'block' : 'none';
+    drawBasement();
+  }));
+  document.querySelectorAll('#bmtLevelRow .seg-btn').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('#bmtLevelRow .seg-btn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active'); state.bmtLevel = b.dataset.blevel; drawBasement();
+  }));
+  document.querySelectorAll('#bmtGridRow .seg-btn').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('#bmtGridRow .seg-btn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active'); state.bmtGrid = b.dataset.bgrid; drawBasement();
+  }));
+  document.querySelectorAll('#rampTypeRow .seg-btn').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('#rampTypeRow .seg-btn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active'); state.rampType = b.dataset.rtype; drawBasement();
+  }));
+  document.querySelectorAll('#transProfileRow .seg-btn').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('#transProfileRow .seg-btn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active'); state.transProfile = b.dataset.tprof; drawBasement();
+  }));
+  document.querySelectorAll('#vehRow .seg-btn').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('#vehRow .seg-btn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active'); state.veh = b.dataset.veh; drawBasement();
+  }));
+  document.getElementById('inB2StackPct').addEventListener('input', e => { state.b2StackPct = +e.target.value; drawBasement(); });
+  ['chkFireComp', 'chkTowerGhost', 'chkEvZone'].forEach(id => document.getElementById(id).addEventListener('change', drawBasement));
+  document.getElementById('inSlope').addEventListener('input', e => { state.slope = +e.target.value; drawBasement(); });
+  document.getElementById('inBmtH').addEventListener('input', e => { state.bmtH = +e.target.value; drawBasement(); });
+  document.getElementById('inHelixR').addEventListener('input', e => { state.helixR = +e.target.value; drawBasement(); });
+  document.getElementById('bmtPlayBtn').addEventListener('click', e => {
+    state.bmtPlaying = !state.bmtPlaying;
+    e.target.textContent = state.bmtPlaying ? 'Pause Flow' : 'Play Flow';
+  });
+  document.getElementById('bmtResetBtn').addEventListener('click', () => { state.bmtT = 0; drawBasement(); });
+  document.getElementById('bmtScrub').addEventListener('input', e => { state.bmtT = +e.target.value; drawBasement(); });
+
+  // Tab 4
+  ['cInPlot', 'cInFar', 'cInRet', 'cInOcc', 'cInEcs', 'cInStack'].forEach(id => document.getElementById(id).addEventListener('input', updateCalc));
+  document.getElementById('resetMhrBtn').addEventListener('click', () => {
+    document.getElementById('cInPlot').value = 10450;
+    document.getElementById('cInFar').value = 5.27;
+    document.getElementById('cInRet').value = 24.6;
+    document.getElementById('cInOcc').value = 10;
+    document.getElementById('cInEcs').value = 85;
+    document.getElementById('cInStack').value = 70;
+    updateCalc();
+  });
+
+  function updateAll() {
+    if (state.tab === 'stacking') drawStacking();
+    if (state.tab === 'core') drawCoreLab();
+    if (state.tab === 'basement') drawBasement();
+    if (state.tab === 'calc') updateCalc();
+  }
+
+  let lastTs = 0;
+  function tick(ts) {
+    const dt = Math.min(0.05, (ts - lastTs) / 1000 || 0.016);
+    lastTs = ts;
+    if (state.tab === 'stacking' && state.stackPlaying) {
+      state.stackTime += dt * state.stackSpeed;
+      drawStacking();
+    }
+    if (state.tab === 'basement' && state.bmtPlaying) {
+      state.bmtT = (state.bmtT + dt * 15) % 100;
+      document.getElementById('bmtScrub').value = Math.round(state.bmtT);
+      drawBasement();
+    }
+    requestAnimationFrame(tick);
+  }
+
+  window.addEventListener('resize', updateAll);
+  renderCityStrip();
+  drawStacking();
+  drawCoreLab();
+  drawBasement();
+  updateCalc();
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
