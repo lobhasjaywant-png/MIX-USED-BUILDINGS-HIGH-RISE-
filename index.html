@@ -7,8 +7,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/antigravity-sim.css">
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script src="assets/antigravity-sim.js" defer></script>
 <style>
   :root {
     --bg: #07080b;
@@ -170,33 +172,63 @@
   .stat-v { font-family: var(--font-mono); font-size: 1.25rem; font-weight: 600; }
   .stat-k { font-size: 0.78rem; color: var(--muted); }
 
-  /* 3D Isometric Hero Configurator */
+  /* 3D Volumetric Extruded Architectural Massing Tower */
   .iso-card { padding: 22px; display: flex; flex-direction: column; gap: 12px; }
   .iso-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
   .iso-stage {
-    position: relative; height: 260px; display: grid; place-items: center;
+    position: relative; height: 270px; display: grid; place-items: center;
     perspective: 950px; overflow: hidden;
     border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2);
   }
   .iso-stack {
-    position: relative; width: 138px; height: 138px;
+    position: relative; width: 136px; height: 136px;
     transform-style: preserve-3d;
-    transform: rotateX(58deg) rotateZ(-42deg);
-    transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+    transform: rotateX(58deg) rotateZ(-40deg);
+    transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
   }
   .iso-stack.flat { transform: rotateX(0deg) rotateZ(0deg) scale(1.06); }
-  .iso-layer {
-    position: absolute; inset: 0; border-radius: 7px;
-    border: 1px solid var(--border-strong); background: var(--surface);
-    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-    display: flex; align-items: center; justify-content: center;
-    font-family: var(--font-mono); font-size: 0.68rem; font-weight: 600; color: var(--text);
-    transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease, background-color 180ms ease;
-    cursor: pointer; text-align: center; padding: 6px;
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+  .iso-ground {
+    position: absolute; inset: -24px; border-radius: 8px;
+    border: 1px dashed var(--accent);
+    background: repeating-linear-gradient(0deg, transparent 0 15px, var(--grid-line) 15px 16px),
+                repeating-linear-gradient(90deg, transparent 0 15px, var(--grid-line) 15px 16px);
+    transform: translateZ(14px);
+    pointer-events: none;
   }
-  .iso-layer:hover, .iso-layer.selected { border-color: var(--accent); background: var(--accent-soft); }
-  .iso-layer.selected { color: var(--accent); }
+  .iso-prism {
+    position: absolute; left: 50%; top: 50%;
+    transform-style: preserve-3d;
+    transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+    cursor: pointer;
+  }
+  .iso-face {
+    position: absolute; inset: 0;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    transition: border-color 180ms ease, background-color 180ms ease;
+  }
+  .iso-prism:hover .iso-face, .iso-prism.selected .iso-face {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .iso-face.top {
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-mono); font-size: 0.65rem; font-weight: 600;
+    color: var(--text); text-align: center; padding: 4px;
+    transform: translateZ(var(--h));
+  }
+  .iso-prism.selected .iso-face.top { color: var(--accent); }
+  .iso-face.front {
+    height: var(--h); top: auto; bottom: 0;
+    transform-origin: bottom; transform: rotateX(-90deg);
+    opacity: 0.82;
+  }
+  .iso-face.right {
+    width: var(--h); left: auto; right: 0;
+    transform-origin: right; transform: rotateY(90deg);
+    opacity: 0.68;
+  }
   .iso-readout {
     padding: 12px 14px; border: 1px solid var(--border); border-radius: 8px;
     background: var(--surface-2); display: flex; justify-content: space-between; align-items: center; gap: 12px;
@@ -404,14 +436,27 @@
           <button class="btn" id="flatBtn" onclick="toggleFlat()" style="min-height:34px;padding:0 10px;font-size:0.78rem;">Plan</button>
         </div>
       </div>
-      <div class="iso-stage">
+      <div class="iso-stage" id="isoStageBox">
         <div class="iso-stack" id="isoStack">
-          <div class="iso-layer" data-z="0" data-ez="-28" data-idx="0" onclick="selectStratum(0)" style="transform:translateZ(0px)">B1/B2 (-9.2m)</div>
-          <div class="iso-layer" data-z="20" data-ez="2" data-idx="1" onclick="selectStratum(1)" style="transform:translateZ(20px)">Podium G–L03</div>
-          <div class="iso-layer" data-z="40" data-ez="32" data-idx="2" onclick="selectStratum(2)" style="transform:translateZ(40px)">L04 Transfer</div>
-          <div class="iso-layer" data-z="60" data-ez="62" data-idx="3" onclick="selectStratum(3)" style="transform:translateZ(60px) scale(0.84)">Low-Rise L05–16</div>
-          <div class="iso-layer selected" data-z="80" data-ez="92" data-idx="4" onclick="selectStratum(4)" style="transform:translateZ(80px) scale(0.82)">L17 Outrigger</div>
-          <div class="iso-layer" data-z="100" data-ez="122" data-idx="5" onclick="selectStratum(5)" style="transform:translateZ(100px) scale(0.72)">Crown +140m</div>
+          <div class="iso-ground"></div>
+          <div class="iso-prism" data-idx="0" data-z="-14" data-ez="-46" onclick="selectStratum(0)" style="width:136px;height:136px;margin:-68px 0 0 -68px;--h:20px;transform:translateZ(-14px)">
+            <div class="iso-face top">B1/B2 (-9.2m)</div><div class="iso-face front"></div><div class="iso-face right"></div>
+          </div>
+          <div class="iso-prism" data-idx="1" data-z="14" data-ez="0" onclick="selectStratum(1)" style="width:116px;height:106px;margin:-53px 0 0 -58px;--h:18px;transform:translateZ(14px)">
+            <div class="iso-face top">Podium G–L03</div><div class="iso-face front"></div><div class="iso-face right"></div>
+          </div>
+          <div class="iso-prism" data-idx="2" data-z="34" data-ez="32" onclick="selectStratum(2)" style="width:94px;height:82px;margin:-41px 0 0 -47px;--h:12px;transform:translateZ(34px)">
+            <div class="iso-face top">L04 Transfer</div><div class="iso-face front"></div><div class="iso-face right"></div>
+          </div>
+          <div class="iso-prism" data-idx="3" data-z="48" data-ez="58" onclick="selectStratum(3)" style="width:86px;height:74px;margin:-37px 0 0 -43px;--h:28px;transform:translateZ(48px)">
+            <div class="iso-face top">Low-Rise L05–16</div><div class="iso-face front"></div><div class="iso-face right"></div>
+          </div>
+          <div class="iso-prism selected" data-idx="4" data-z="78" data-ez="100" onclick="selectStratum(4)" style="width:84px;height:72px;margin:-36px 0 0 -42px;--h:12px;transform:translateZ(78px)">
+            <div class="iso-face top">L17 Outrigger</div><div class="iso-face front"></div><div class="iso-face right"></div>
+          </div>
+          <div class="iso-prism" data-idx="5" data-z="92" data-ez="126" onclick="selectStratum(5)" style="width:70px;height:72px;margin:-36px 0 0 -35px;--h:32px;transform:translateZ(92px)">
+            <div class="iso-face top">Crown +140m</div><div class="iso-face front"></div><div class="iso-face right"></div>
+          </div>
         </div>
       </div>
       <div class="iso-readout" id="isoReadout">
@@ -749,7 +794,7 @@ let isFlat = false;
 let activeFilter = "ALL";
 
 function selectStratum(idx) {
-  document.querySelectorAll(".iso-layer").forEach((el, i) => el.classList.toggle("selected", i === idx));
+  document.querySelectorAll(".iso-prism").forEach((el, i) => el.classList.toggle("selected", i === idx));
   const s = STRATA[idx];
   document.getElementById("isoTitle").textContent = s.title;
   document.getElementById("isoSub").textContent = s.sub;
@@ -759,19 +804,35 @@ function selectStratum(idx) {
 function toggleExplode() {
   isExploded = !isExploded;
   document.getElementById("explodeBtn").textContent = isExploded ? "Collapse" : "Explode";
-  document.querySelectorAll(".iso-layer").forEach(el => {
+  document.querySelectorAll(".iso-prism").forEach(el => {
     const z = isExploded ? el.dataset.ez : el.dataset.z;
-    const scaleMatch = el.style.transform.match(/scale\([^)]+\)/);
-    const sc = scaleMatch ? " " + scaleMatch[0] : "";
-    el.style.transform = `translateZ(${z}px)${sc}`;
+    el.style.transform = `translateZ(${z}px)`;
   });
 }
 
 function toggleFlat() {
   isFlat = !isFlat;
-  document.getElementById("isoStack").classList.toggle("flat", isFlat);
+  const st = document.getElementById("isoStack");
+  st.classList.toggle("flat", isFlat);
+  st.style.transform = "";
   document.getElementById("flatBtn").textContent = isFlat ? "Isometric" : "Plan";
 }
+
+(() => {
+  const box = document.getElementById("isoStageBox");
+  const st = document.getElementById("isoStack");
+  if (!box || !st || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  box.addEventListener("mousemove", (e) => {
+    if (isFlat) return;
+    const r = box.getBoundingClientRect();
+    const dx = ((e.clientX - r.left) / r.width - 0.5) * 24;
+    const dy = ((e.clientY - r.top) / r.height - 0.5) * -14;
+    st.style.transform = `rotateX(${58 + dy}deg) rotateZ(${-40 + dx}deg)`;
+  });
+  box.addEventListener("mouseleave", () => {
+    if (!isFlat) st.style.transform = "";
+  });
+})();
 
 function toggleMatrix() {
   const wrap = document.getElementById("matrixWrap");
