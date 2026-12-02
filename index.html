@@ -559,10 +559,10 @@
         <a class="btn" href="graphify-out/graph.html">Open Knowledge Graph</a>
       </div>
       <div class="hero-stats">
-        <div class="hero-stat-pill"><div class="stat-v">55,036.8 m²</div><div class="stat-k">GFA</div></div>
-        <div class="hero-stat-pill"><div class="stat-v">71,971.2 m²</div><div class="stat-k">BUA</div></div>
-        <div class="hero-stat-pill"><div class="stat-v">+140.0 m</div><div class="stat-k">Crown</div></div>
-        <div class="hero-stat-pill"><div class="stat-v">FAR 5.27</div><div class="stat-k">MHR-140 Benchmark</div></div>
+        <div class="hero-stat-pill"><div class="stat-v" id="heroGfa">55,036.8 m²</div><div class="stat-k">GFA</div></div>
+        <div class="hero-stat-pill"><div class="stat-v" id="heroBua">71,971.2 m²</div><div class="stat-k">BUA</div></div>
+        <div class="hero-stat-pill"><div class="stat-v" id="heroCrown">+140.0 m</div><div class="stat-k" id="heroCrownLbl">Crown · 32F</div></div>
+        <div class="hero-stat-pill"><div class="stat-v" id="heroFar">FAR 5.27</div><div class="stat-k" id="heroFarLbl">Mumbai · Live</div></div>
       </div>
     </div>
 
@@ -663,6 +663,7 @@
       <div class="lab-tabs" role="tablist">
         <button class="lab-tab active" id="tabBtnMass" onclick="switchLab('mass')">Massing, Wind &amp; Basement</button>
         <button class="lab-tab" id="tabBtnEnv" onclick="switchLab('env')">Envelope &amp; Embodied Carbon</button>
+        <button class="lab-tab" type="button" onclick="resetMhr140()" title="Reset sliders to MHR-140 benchmark">Reset MHR-140</button>
       </div>
     </div>
 
@@ -1299,6 +1300,59 @@ function updateAll() {
     <div class="kpi"><div class="kpi-k">Basement Fire (NBC)</div><div class="kpi-v">${compartments} × ${Math.round(compArea)} m²</div><div class="kpi-d">${smokeExtractM3s.toFixed(1)} m³/s @ 12 ACH / lvl</div></div>
   `;
 
+  // Sync top Hero Stat Pills + 3D Tower Hero live with Quick-Calc & City
+  const hGfa = document.getElementById("heroGfa");
+  const hBua = document.getElementById("heroBua");
+  const hCrown = document.getElementById("heroCrown");
+  const hCrownLbl = document.getElementById("heroCrownLbl");
+  const hFar = document.getElementById("heroFar");
+  const hFarLbl = document.getElementById("heroFarLbl");
+  if (hGfa) hGfa.textContent = `${Math.round(gfa).toLocaleString()} m²`;
+  if (hBua) hBua.textContent = `${Math.round(totalBua).toLocaleString()} m²`;
+  if (hCrown) hCrown.textContent = `+${heightCrown.toFixed(1)} m`;
+  if (hCrownLbl) hCrownLbl.textContent = `Crown · ${floors}F · ${baseLvls}B`;
+  if (hFar) {
+    hFar.textContent = `FAR ${far.toFixed(2)}`;
+    hFar.style.color = farPass ? "var(--pass)" : "var(--fail)";
+  }
+  if (hFarLbl) hFarLbl.textContent = `${c.name} (Cap ${fmtFar(effFarMax)})`;
+
+  // Sync STRATA readout & CSS fallback prisms
+  if (typeof STRATA !== "undefined" && STRATA.length >= 6) {
+    STRATA[0].title = `B1–B${baseLvls} · Substructure (-${cutDepth.toFixed(1)} m)`;
+    STRATA[0].sub = `${Math.round(baseAreaPerLvl).toLocaleString()} m²/lvl · ${compartments} × ${Math.round(compArea).toLocaleString()} m² · ${smokeExtractM3s.toFixed(1)} m³/s`;
+    STRATA[1].title = `G–L0${podiumFloors} · Podium (+${podiumH.toFixed(1)} m)`;
+    STRATA[1].sub = `${Math.round(podiumPlate).toLocaleString()} m² plate · ${c.name} · 6.0 m Fire Loop`;
+    STRATA[2].title = `L0${podiumFloors + 1} · Transfer & Refuge (+${(podiumH + 5.1).toFixed(1)} m)`;
+    STRATA[3].title = `Low-Rise Tower · ${Math.round(plate).toLocaleString()} m²/plate`;
+    STRATA[3].sub = `${floors}F total · FAR ${far.toFixed(2)} (${farPass ? "Compliant" : "Exceeds Cap"})`;
+    STRATA[4].title = hasSkyLobby ? `Mid-Rise Outrigger & Sky-Lobby (+${(heightCrown * 0.55).toFixed(1)} m)` : `Mid-Rise Refuge & PHE Zone`;
+    STRATA[5].title = `High-Rise Tower & Crown (+${heightCrown.toFixed(1)} m)`;
+    STRATA[5].sub = `${c.name} · ${cornerSuction.toFixed(2)} kPa corner wind suction · ${Math.round(gfa).toLocaleString()} m² GFA`;
+    if (typeof selectedStratumIdx === "number" && STRATA[selectedStratumIdx]) {
+      const it = document.getElementById("isoTitle"), isub = document.getElementById("isoSub");
+      if (it) it.textContent = STRATA[selectedStratumIdx].title;
+      if (isub) isub.textContent = STRATA[selectedStratumIdx].sub;
+    }
+  }
+  const hScale = Math.max(0.45, Math.min(1.65, heightCrown / 140));
+  document.querySelectorAll("#isoStack .iso-prism").forEach((el, idx) => {
+    const baseZ = [-14, 12, 30, 44, 72, 85][idx] ?? 0;
+    const zVal = isExploded ? parseFloat(el.dataset.ez || baseZ) : Math.round(baseZ * hScale);
+    if (!isExploded) el.dataset.z = zVal;
+    el.style.transform = `translateZ(${zVal}px)`;
+  });
+
+  const heroPayload = {
+    plot, road, floors, podiumFloors, towerFloors, plate, podiumPlate,
+    baseLvls, baseAreaPerLvl, compartments, heightCrown, podiumH, cutDepth,
+    far, farPass, cornerSuction, cityName: c.name
+  };
+  window.__pendingHeroParams = heroPayload;
+  if (typeof window.updateThreeHero === "function") {
+    window.updateThreeHero(heroPayload);
+  }
+
   const flags = [];
   flags.push(farPass ? `<span class="badge pass">FAR COMPLIANT (${c.name})</span>` : `<span class="badge fail">FAR EXCEEDS ${c.name.toUpperCase()} CAP (${fmtFar(effFarMax)})</span>`);
   if (c.id === "ahmedabad" && road >= 30 && road < 36) flags.push(`<span class="badge warn">AHMEDABAD CBD 5.40 TYP. ≥36 m ROW (TOZ 4.00 @ 30 m)</span>`);
@@ -1517,6 +1571,17 @@ function renderModules() {
 
 function selectCity(id) {
   activeCityId = id;
+  renderCitySelector();
+  updateAll();
+}
+
+function resetMhr140() {
+  const defaults = { sPlot: 10450, sRoad: 30, sFloors: 32, sPlate: 1550, sBase: 2, sBCov: 80 };
+  Object.entries(defaults).forEach(([id, val]) => {
+    const el = document.getElementById(id);
+    if (el) el.value = val;
+  });
+  activeCityId = "mumbai";
   renderCitySelector();
   updateAll();
 }

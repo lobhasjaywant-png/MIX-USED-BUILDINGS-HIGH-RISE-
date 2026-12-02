@@ -58,6 +58,7 @@ async function initThreeHero() {
   ground.rotation.x = -Math.PI / 2;
   scene.add(ground);
 
+  const siteLoopMat = new THREE.LineBasicMaterial({ color: 0x0b66a8, transparent: true, opacity: 0.55 });
   const siteLoop = new THREE.LineLoop(
     new THREE.BufferGeometry().setFromPoints([
       new THREE.Vector3(-5.5, 0.02, -4.75),
@@ -65,7 +66,7 @@ async function initThreeHero() {
       new THREE.Vector3(5.5, 0.02, 4.75),
       new THREE.Vector3(-5.5, 0.02, 4.75)
     ]),
-    new THREE.LineBasicMaterial({ color: 0x0b66a8, transparent: true, opacity: 0.55 })
+    siteLoopMat
   );
   scene.add(siteLoop);
 
@@ -122,9 +123,81 @@ async function initThreeHero() {
   // State & Camera Controls
   let yaw = -0.68, pitch = 0.42, dist = 27.5;
   let targetYaw = yaw, targetPitch = pitch, targetDist = dist;
+  let targetY = 6.8;
   let explodeTarget = 0, explodeCur = 0;
   let dragging = false, lastX = 0, lastY = 0;
   let hoveredIdx = -1;
+
+  function applyLiveParams(p) {
+    if (!p) return;
+    const baseH = Math.max(0.35, (p.cutDepth || 9.2) * 0.1);
+    const baseSide = Math.max(5.5, Math.min(11.8, Math.sqrt(p.baseAreaPerLvl || 8467) * 0.105));
+    const podH = Math.max(0.8, (p.podiumH || 18.9) * 0.1);
+    const podSide = Math.max(4.0, Math.min(9.5, Math.sqrt(p.podiumPlate || 3386) * 0.105));
+    const twrSide = Math.max(2.6, Math.min(7.2, Math.sqrt(p.plate || 1550) * 0.11));
+    const twrW = twrSide * 1.18;
+    const twrD = twrSide * 0.85;
+    const xferH = 0.51;
+    const hasSky = (p.towerFloors || 28) > 13;
+    const skyH = hasSky ? 0.56 : 0.30;
+    const remTwrH = Math.max(1.2, ((p.heightCrown || 140) * 0.1) - podH - xferH - skyH);
+    const lowH = hasSky ? remTwrH * 0.44 : remTwrH * 0.55;
+    const highH = Math.max(0.8, remTwrH - lowH);
+
+    const y0 = baseH * 0.5;
+    const y1 = podH * 0.5;
+    const y2 = podH + xferH * 0.5;
+    const y3 = podH + xferH + lowH * 0.5;
+    const y4 = podH + xferH + lowH + skyH * 0.5;
+    const y5 = podH + xferH + lowH + skyH + highH * 0.5;
+
+    const next = [
+      { w: baseSide * 1.08, d: baseSide * 0.92, h: baseH, x: 0, y: y0, ey: -1.4 - baseH * 0.4,
+        title: `B1–B${p.baseLvls || 2} · Substructure (-${(p.cutDepth || 9.2).toFixed(1)} m)`,
+        sub: `${Math.round(p.baseAreaPerLvl || 8467).toLocaleString()} m²/lvl · ${p.compartments || 3} NBC compartments` },
+      { w: podSide * 1.14, d: podSide * 0.88, h: podH, x: 0, y: y1, ey: y1 + 0.2,
+        title: `G–L0${p.podiumFloors || 3} · Podium (+${(p.podiumH || 18.9).toFixed(1)} m)`,
+        sub: `${Math.round(p.podiumPlate || 3386).toLocaleString()} m² plate · ${p.cityName || "Mumbai"}` },
+      { w: twrW, d: twrD, h: xferH, x: 0, y: y2, ey: y2 + 1.0,
+        title: `L0${(p.podiumFloors || 3) + 1} · Transfer & Refuge (+${(p.podiumH + 5.1).toFixed(1)} m)`,
+        sub: `5.0 m E350 Steel Truss · Acoustic & fire buffer` },
+      { w: twrW, d: twrD, h: lowH, x: 0, y: y3, ey: y3 + 1.8,
+        title: `Low-Rise Tower · ${Math.round(p.plate || 1550).toLocaleString()} m²/plate`,
+        sub: `${p.floors || 32}F total · FAR ${(p.far || 5.27).toFixed(2)} (${p.farPass === false ? "Exceeds Cap" : "Compliant"})` },
+      { w: twrW, d: twrD, h: skyH, x: 0, y: y4, ey: y4 + 2.8,
+        title: hasSky ? `Mid-Rise Outrigger & Sky-Lobby` : `Mid-Rise Refuge & MEP Zone`,
+        sub: hasSky ? `5.60 m F2F · E350 outrigger + PHE pressure break` : `Refuge deck + intermediate PHE break` },
+      { w: twrW * 0.84, d: twrD, h: highH, x: twrW * 0.08, y: y5, ey: y5 + 4.0,
+        title: `High-Rise & Crown (+${(p.heightCrown || 140).toFixed(1)} m)`,
+        sub: `${p.cityName || "Mumbai"} · ${(p.cornerSuction || 2.1).toFixed(2)} kPa corner wind suction` }
+    ];
+
+    next.forEach((n, i) => {
+      const tm = tierMeshes[i];
+      if (!tm) return;
+      tm.grp.scale.set(n.w / tm.spec.w, n.h / tm.spec.h, n.d / tm.spec.d);
+      tm.grp.position.x = n.x;
+      tm.liveY = n.y;
+      tm.liveEy = n.ey;
+      tm.box.userData.spec = { ...tm.spec, title: n.title, sub: n.sub };
+    });
+
+    const totalH = (p.heightCrown || 140) * 0.1;
+    coreLow.scale.y = Math.max(0.25, (totalH * 0.58) / 8.7);
+    coreLow.position.y = totalH * 0.29;
+    coreHigh.scale.y = Math.max(0.2, (totalH * 0.42) / 6.0);
+    coreHigh.position.y = totalH * 0.79;
+    coreHigh.position.x = twrW * 0.04;
+
+    targetY = Math.max(3.6, Math.min(11.0, totalH * 0.48));
+    siteLoopMat.color.setHex(p.farPass === false ? 0xf87171 : 0x0b66a8);
+    siteLoopMat.opacity = p.farPass === false ? 0.85 : 0.55;
+  }
+
+  window.updateThreeHero = applyLiveParams;
+  if (window.__pendingHeroParams) {
+    applyLiveParams(window.__pendingHeroParams);
+  }
 
   const raycaster = new THREE.Raycaster();
   const pointer = new THREE.Vector2(-9, -9);
@@ -251,8 +324,12 @@ async function initThreeHero() {
     dist += (targetDist - dist) * 0.12;
     explodeCur += (explodeTarget - explodeCur) * 0.14;
 
+    target.y += (targetY - target.y) * 0.12;
+
     tierMeshes.forEach((t) => {
-      const yTarget = t.spec.y + (t.spec.ey - t.spec.y) * explodeCur;
+      const baseY = t.liveY !== undefined ? t.liveY : t.spec.y;
+      const expY = t.liveEy !== undefined ? t.liveEy : t.spec.ey;
+      const yTarget = baseY + (expY - baseY) * explodeCur;
       t.grp.position.y = yTarget;
       const isHov = hoveredIdx === t.spec.idx;
       t.mat.opacity = isHov ? Math.min(0.85, t.spec.op + 0.25) : t.spec.op;
