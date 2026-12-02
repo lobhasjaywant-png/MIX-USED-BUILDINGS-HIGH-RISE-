@@ -269,6 +269,18 @@ button:active {
   cursor: pointer;
 }
 
+.lg-back-pill svg,
+.back-link svg,
+.lg-guide-pill svg,
+.lg-drawer-close svg {
+  width: 15px !important;
+  height: 15px !important;
+  max-width: 15px !important;
+  max-height: 15px !important;
+  flex-shrink: 0 !important;
+  display: block !important;
+}
+
 .lg-drawer-backdrop {
   position: fixed;
   inset: 0;
