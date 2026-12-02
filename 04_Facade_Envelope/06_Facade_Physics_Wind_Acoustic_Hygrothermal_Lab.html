@@ -3004,7 +3004,7 @@
     const cosY = Math.cos(cam.yaw), sinY = Math.sin(cam.yaw);
     const cosP = Math.cos(cam.pitch), sinP = Math.sin(cam.pitch);
     const camDist = 6200;
-    const scale = 0.092 * cam.zoom;
+    const scale = Math.max(0.115, H / 1650) * cam.zoom;
     const cx = W * 0.50;
     const cy = H * 0.52;
     const zCenter = modH * 0.50;

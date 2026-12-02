@@ -1986,32 +1986,37 @@
     const scale = Math.min(W, H_px) / 3150.0 * state.cam.zoom;
     const dPersp = 6800.0;
     const tx = 580, ty = 340, tz = 110;
+    const camPos = [
+      tx + dPersp * cpCam * syCam,
+      ty - dPersp * cpCam * cyCam,
+      tz + dPersp * spCam
+    ];
+    let fx = tx - camPos[0], fy = ty - camPos[1], fz = tz - camPos[2];
+    const fl = Math.hypot(fx, fy, fz) || 1;
+    fx /= fl; fy /= fl; fz /= fl;
+    let rx = fy, ry = -fx, rz = 0;
+    let rl = Math.hypot(rx, ry, rz);
+    if (rl < 1e-4) { rx = cyCam; ry = syCam; rz = 0; rl = 1; }
+    rx /= rl; ry /= rl; rz /= rl;
+    const ux = ry * fz - rz * fy;
+    const uy = rz * fx - rx * fz;
+    const uz = rx * fy - ry * fx;
 
     function project(x, y, z) {
-      const dx = x - tx, dy = y - ty, dz = z - tz;
-      const x1 = dx * cyCam - dy * syCam;
-      const y1 = dx * syCam + dy * cyCam;
-      const y2 = y1 * cpCam - dz * spCam;
-      const z2 = y1 * spCam + dz * cpCam;
-      const persp = dPersp / Math.max(950, dPersp - y2);
+      const dx = x - camPos[0], dy = y - camPos[1], dz = z - camPos[2];
+      const xc = dx * rx + dy * ry + dz * rz;
+      const yc = dx * ux + dy * uy + dz * uz;
+      const zc = dx * fx + dy * fy + dz * fz;
+      const persp = dPersp / Math.max(950, zc);
       return {
-        sx: W * 0.50 + x1 * scale * persp,
-        sy: H_px * 0.54 - z2 * scale * persp,
-        depth: y2
+        sx: W * 0.50 + xc * scale * persp,
+        sy: H_px * 0.54 - yc * scale * persp,
+        depth: zc
       };
     }
 
     function isFront(nx, ny, nz, fcx, fcy, fcz) {
-      const dx = fcx - tx, dy = fcy - ty, dz = fcz - tz;
-      const rx = dx * cyCam - dy * syCam;
-      const ry = dx * syCam + dy * cyCam;
-      const rz = dz;
-      const vx = -rx / dPersp;
-      const vy = -cpCam - ry / dPersp;
-      const vz = spCam - rz / dPersp;
-      const nrx = nx * cyCam - ny * syCam;
-      const nry = nx * syCam + ny * cyCam;
-      return (nrx * vx + nry * vy + nz * vz) > 0;
+      return (nx * (camPos[0] - fcx) + ny * (camPos[1] - fcy) + nz * (camPos[2] - fcz)) > 0;
     }
 
     const prims = [];

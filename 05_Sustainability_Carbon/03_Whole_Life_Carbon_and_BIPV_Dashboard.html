@@ -715,7 +715,7 @@
     #canvas-3d-tower {
       display: block;
       width: 100%;
-      height: 440px;
+      height: 490px;
       cursor: grab;
       touch-action: none;
     }
@@ -2339,20 +2339,41 @@
     return `rgba(${r},${g},${b},${alpha})`;
   }
 
-  function project3D(x, y, z, cx, cy, scale) {
-    const zc = z - 66;
-    const cyaw = Math.cos(cam3d.yaw), syaw = Math.sin(cam3d.yaw);
-    const x1 = x * cyaw - y * syaw;
-    const y1 = x * syaw + y * cyaw;
+  function makeCam3D(targetZ) {
+    const camDist = 360;
     const cp = Math.cos(cam3d.pitch), sp = Math.sin(cam3d.pitch);
-    const y2 = y1 * cp - zc * sp;
-    const z2 = y1 * sp + zc * cp;
-    const dist = 460;
-    const persp = dist / Math.max(120, dist - y2);
+    const cy = Math.cos(cam3d.yaw), sy = Math.sin(cam3d.yaw);
+    const camPos = [
+      camDist * cp * sy,
+      -camDist * cp * cy,
+      targetZ + camDist * sp
+    ];
+    const tx = 0, ty = 0, tz = targetZ;
+    let fx = tx - camPos[0], fy = ty - camPos[1], fz = tz - camPos[2];
+    const fl = Math.hypot(fx, fy, fz) || 1;
+    fx /= fl; fy /= fl; fz /= fl;
+    // camRight = normalize(camFwd x [0,0,1])
+    let rx = fy * 1 - fz * 0, ry = fz * 0 - fx * 1, rz = 0;
+    let rl = Math.hypot(rx, ry, rz);
+    if (rl < 1e-4) { rx = cy; ry = sy; rz = 0; rl = 1; }
+    rx /= rl; ry /= rl; rz /= rl;
+    // camUp = camRight x camFwd
+    const ux = ry * fz - rz * fy;
+    const uy = rz * fx - rx * fz;
+    const uz = rx * fy - ry * fx;
+    return { camDist, camPos, fwd: [fx, fy, fz], right: [rx, ry, rz], up: [ux, uy, uz] };
+  }
+
+  function project3D(x, y, z, cx, cy, scale, cam) {
+    const dx = x - cam.camPos[0], dy = y - cam.camPos[1], dz = z - cam.camPos[2];
+    const xc = dx * cam.right[0] + dy * cam.right[1] + dz * cam.right[2];
+    const yc = dx * cam.up[0] + dy * cam.up[1] + dz * cam.up[2];
+    const zc = dx * cam.fwd[0] + dy * cam.fwd[1] + dz * cam.fwd[2];
+    const persp = cam.camDist / Math.max(40, zc);
     return {
-      sx: cx + x1 * scale * persp,
-      sy: cy - z2 * scale * persp,
-      depth: y2
+      sx: cx + xc * scale * persp,
+      sy: cy - yc * scale * persp,
+      depth: zc
     };
   }
 
@@ -2375,9 +2396,9 @@
 
     const model = m || latestModel || computeModel();
     const P = getPalette();
-    const rect = canvas.getBoundingClientRect ? canvas.getBoundingClientRect() : { width: 820, height: 440 };
+    const rect = canvas.getBoundingClientRect ? canvas.getBoundingClientRect() : { width: 820, height: 480 };
     const W = Math.max(320, rect.width || 820);
-    const H = Math.max(260, rect.height || 440);
+    const H = Math.max(320, rect.height || 480);
     const dpr = Math.min(2, window.devicePixelRatio || 1);
     if (canvas.width !== Math.round(W * dpr) || canvas.height !== Math.round(H * dpr)) {
       canvas.width = Math.round(W * dpr);
@@ -2386,19 +2407,20 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
 
-    const cx = W * 0.5;
-    const cy = H * 0.53;
-    const scale = Math.min(W, H) / 195 * cam3d.zoom;
     const exp = (state.explodePct / 100) * 14;
+    const cam = makeCam3D(66 + exp * 2.0);
+    const cx = W * 0.5;
+    const cy = H * 0.52;
+    const scale = Math.min(W, H) / 235 * cam3d.zoom;
     const c = model.c;
     const isDark = document.documentElement.getAttribute("data-theme") === "dark";
 
     // Ground Plot (110 x 95 m)
     const plotPts = [
-      project3D(-55, -47.5, 0, cx, cy, scale),
-      project3D( 55, -47.5, 0, cx, cy, scale),
-      project3D( 55,  47.5, 0, cx, cy, scale),
-      project3D(-55,  47.5, 0, cx, cy, scale)
+      project3D(-55, -47.5, 0, cx, cy, scale, cam),
+      project3D( 55, -47.5, 0, cx, cy, scale, cam),
+      project3D( 55,  47.5, 0, cx, cy, scale, cam),
+      project3D(-55,  47.5, 0, cx, cy, scale, cam)
     ];
     ctx.beginPath();
     plotPts.forEach((p, i) => i === 0 ? ctx.moveTo(p.sx, p.sy) : ctx.lineTo(p.sx, p.sy));
@@ -2421,7 +2443,7 @@
       { lbl: "E", x: 62, y: 0 },
       { lbl: "W", x: -62, y: 0 }
     ].forEach(pt => {
-      const p = project3D(pt.x, pt.y, 0, cx, cy, scale);
+      const p = project3D(pt.x, pt.y, 0, cx, cy, scale, cam);
       ctx.fillText(pt.lbl, p.sx, p.sy + 4);
     });
 
@@ -2474,24 +2496,26 @@
     const lines3d = [];
     const zoneAnchors = {};
 
-    function addBox(x0, x1, y0, y1, z0, z1, opts) {
-      const v = [
-        [x0, y0, z0], [x1, y0, z0], [x1, y1, z0], [x0, y1, z0],
-        [x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]
-      ].map(([x, y, z]) => project3D(x, y, z, cx, cy, scale));
+    function isFrontFace(fc, fn) {
+      return (fn[0] * (cam.camPos[0] - fc[0]) + fn[1] * (cam.camPos[1] - fc[1]) + fn[2] * (cam.camPos[2] - fc[2])) > 0;
+    }
 
-      zoneAnchors[opts.zoneId] = project3D(x1 + 2, (y0 + y1) / 2, (z0 + z1) / 2, cx, cy, scale);
+    function addBox(x0, x1, y0, y1, z0, z1, opts) {
+      const mx = (x0 + x1) * 0.5, my = (y0 + y1) * 0.5, mz = (z0 + z1) * 0.5;
+      zoneAnchors[opts.zoneId] = project3D(x1 + 2, my, mz, cx, cy, scale, cam);
 
       const isHov = hovered3dId === opts.zoneId;
       const quads = [
-        { idx: [0, 1, 5, 4], fill: opts.sideFill },
-        { idx: [1, 2, 6, 5], fill: opts.sideFill },
-        { idx: [2, 3, 7, 6], fill: opts.sideFill },
-        { idx: [3, 0, 4, 7], fill: opts.sideFill },
-        { idx: [4, 5, 6, 7], fill: opts.topFill }
+        { pts3: [[x0,y0,z0],[x1,y0,z0],[x1,y0,z1],[x0,y0,z1]], n: [0,-1,0], c: [mx,y0,mz], fill: opts.frontFill || opts.sideFill },
+        { pts3: [[x1,y0,z0],[x1,y1,z0],[x1,y1,z1],[x1,y0,z1]], n: [1,0,0],  c: [x1,my,mz], fill: opts.sideFill },
+        { pts3: [[x1,y1,z0],[x0,y1,z0],[x0,y1,z1],[x1,y1,z1]], n: [0,1,0],  c: [mx,y1,mz], fill: opts.backFill || opts.sideFill },
+        { pts3: [[x0,y1,z0],[x0,y0,z0],[x0,y0,z1],[x0,y1,z1]], n: [-1,0,0], c: [x0,my,mz], fill: opts.frontFill || opts.sideFill },
+        { pts3: [[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]], n: [0,0,1],  c: [mx,my,z1], fill: opts.topFill },
+        { pts3: [[x0,y1,z0],[x1,y1,z0],[x1,y0,z0],[x0,y0,z0]], n: [0,0,-1], c: [mx,my,z0], fill: opts.sideFill }
       ];
       quads.forEach(q => {
-        const pts = q.idx.map(i => v[i]);
+        if (!isFrontFace(q.c, q.n)) return;
+        const pts = q.pts3.map(([x, y, z]) => project3D(x, y, z, cx, cy, scale, cam));
         const depth = pts.reduce((s, p) => s + p.depth, 0) / 4;
         faces.push({
           pts, depth,
@@ -2506,55 +2530,65 @@
     function addBipvBands(x0, x1, y0, y1, zStart, floors, f2f, dirs, zoneId) {
       if (state.bipvPct <= 0) return;
       const spH = 1.05;
-      for (let f = 0; f < floors; f++) {
-        const zb = zStart + f * f2f;
-        const zt = zb + spH;
-        dirs.forEach(d => {
+      const mx = (x0 + x1) * 0.5, my = (y0 + y1) * 0.5;
+      dirs.forEach(d => {
+        let n, cBase;
+        if (d === "S") { n = [0, -1, 0]; cBase = [mx, y0 - 0.14, zStart]; }
+        else if (d === "E") { n = [1, 0, 0]; cBase = [x1 + 0.14, my, zStart]; }
+        else if (d === "W") { n = [-1, 0, 0]; cBase = [x0 - 0.14, my, zStart]; }
+        else { n = [0, 1, 0]; cBase = [mx, y1 + 0.14, zStart]; }
+        if (!isFrontFace(cBase, n)) return;
+
+        for (let f = 0; f < floors; f++) {
+          const zb = zStart + f * f2f;
+          const zt = zb + spH;
           let pts3d, irr;
           if (d === "S") {
-            pts3d = [[x0, y0 - 0.12, zb], [x1, y0 - 0.12, zb], [x1, y0 - 0.12, zt], [x0, y0 - 0.12, zt]];
+            pts3d = [[x0, y0 - 0.14, zb], [x1, y0 - 0.14, zb], [x1, y0 - 0.14, zt], [x0, y0 - 0.14, zt]];
             irr = c.sVert;
           } else if (d === "E") {
-            pts3d = [[x1 + 0.12, y0, zb], [x1 + 0.12, y1, zb], [x1 + 0.12, y1, zt], [x1 + 0.12, y0, zt]];
+            pts3d = [[x1 + 0.14, y0, zb], [x1 + 0.14, y1, zb], [x1 + 0.14, y1, zt], [x1 + 0.14, y0, zt]];
             irr = c.eVert;
           } else if (d === "W") {
-            pts3d = [[x0 - 0.12, y1, zb], [x0 - 0.12, y0, zb], [x0 - 0.12, y0, zt], [x0 - 0.12, y1, zt]];
+            pts3d = [[x0 - 0.14, y1, zb], [x0 - 0.14, y0, zb], [x0 - 0.14, y0, zt], [x0 - 0.14, y1, zt]];
             irr = c.wVert;
           } else {
-            pts3d = [[x1, y1 + 0.12, zb], [x0, y1 + 0.12, zb], [x0, y1 + 0.12, zt], [x1, y1 + 0.12, zt]];
+            pts3d = [[x1, y1 + 0.14, zb], [x0, y1 + 0.14, zb], [x0, y1 + 0.14, zt], [x1, y1 + 0.14, zt]];
             irr = c.nVert;
           }
-          const pts = pts3d.map(([x, y, z]) => project3D(x, y, z, cx, cy, scale));
-          const depth = pts.reduce((s, p) => s + p.depth, 0) / 4 + 0.5;
+          const pts = pts3d.map(([x, y, z]) => project3D(x, y, z, cx, cy, scale, cam));
+          const depth = pts.reduce((s, p) => s + p.depth, 0) / 4 - 0.4;
           const fill = state.heatmap
-            ? irrToHeatmapColor(irr, 0.88)
-            : (d === "N" ? "rgba(113,113,122,0.72)" : "rgba(184,80,40,0.82)");
-          faces.push({ pts, depth, fill, stroke: isDark ? "rgba(255,255,255,0.2)" : "rgba(24,24,27,0.2)", lw: 0.6, zoneId });
-        });
-      }
+            ? irrToHeatmapColor(irr, 0.90)
+            : (d === "N" ? "rgba(113,113,122,0.78)" : "rgba(184,80,40,0.88)");
+          faces.push({ pts, depth, fill, stroke: isDark ? "rgba(255,255,255,0.22)" : "rgba(24,24,27,0.22)", lw: 0.6, zoneId });
+        }
+      });
     }
 
-    const baseWall = isDark ? "rgba(42, 46, 56, 0.90)" : "rgba(226, 224, 218, 0.92)";
-    const topWall = isDark ? "rgba(58, 63, 76, 0.94)" : "rgba(244, 243, 239, 0.96)";
-    const glassWall = isDark ? "rgba(59, 130, 246, 0.34)" : "rgba(29, 78, 216, 0.22)";
-    const glassTop = isDark ? "rgba(70, 90, 120, 0.88)" : "rgba(226, 234, 246, 0.94)";
+    const baseWall = isDark ? "rgba(42, 46, 56, 0.96)" : "rgba(226, 224, 218, 0.98)";
+    const baseFront = isDark ? "rgba(52, 57, 68, 0.96)" : "rgba(238, 236, 231, 0.98)";
+    const topWall = isDark ? "rgba(64, 70, 84, 0.98)" : "rgba(248, 247, 244, 0.98)";
+    const glassWall = isDark ? "rgba(59, 130, 246, 0.72)" : "rgba(191, 219, 254, 0.88)";
+    const glassFront = isDark ? "rgba(75, 145, 252, 0.78)" : "rgba(219, 234, 254, 0.92)";
+    const glassTop = isDark ? "rgba(82, 102, 134, 0.96)" : "rgba(239, 246, 255, 0.98)";
     const activeDirs = state.northBipv ? ["S", "E", "W", "N"] : ["S", "E", "W"];
 
     // 1. Podium
-    addBox(-33.6, 33.6, -25.2, 25.2, 0, 18.9, { zoneId: "podium", sideFill: baseWall, topFill: topWall, stroke: P.borderStrong, lw: 1.1 });
+    addBox(-33.6, 33.6, -25.2, 25.2, 0, 18.9, { zoneId: "podium", frontFill: baseFront, sideFill: baseWall, topFill: topWall, stroke: P.borderStrong, lw: 1.1 });
     addBipvBands(-33.6, 33.6, -25.2, 25.2, 5.4, 3, 4.5, activeDirs, "podium");
 
     if (state.roofPvPct > 0) {
       const pvPts = [[-31, -23.5, 19.3], [31, -23.5, 19.3], [31, -18.5, 19.3], [-31, -18.5, 19.3]]
-        .map(([x, y, z]) => project3D(x, y, z, cx, cy, scale));
-      faces.push({ pts: pvPts, depth: pvPts.reduce((s, p) => s + p.depth, 0) / 4 + 0.6, fill: "rgba(29, 78, 216, 0.85)", stroke: P.link, lw: 1, zoneId: "podium" });
+        .map(([x, y, z]) => project3D(x, y, z, cx, cy, scale, cam));
+      faces.push({ pts: pvPts, depth: pvPts.reduce((s, p) => s + p.depth, 0) / 4 - 0.6, fill: "rgba(29, 78, 216, 0.88)", stroke: P.link, lw: 1, zoneId: "podium" });
     }
 
     // 2. L04 Transfer
     const zL04 = 18.9 + exp * 1.0;
     addBox(-25.2, 25.2, -16.8, 16.8, zL04, zL04 + 5.1, {
       zoneId: "l04",
-      sideFill: isDark ? "rgba(217,107,67,0.22)" : "rgba(184,80,40,0.18)",
+      sideFill: isDark ? "rgba(217,107,67,0.45)" : "rgba(246,220,208,0.96)",
       topFill: topWall, stroke: P.accent, lw: 1.2
     });
     for (let bx = -25.2; bx < 25.2; bx += 8.4) {
@@ -2564,14 +2598,14 @@
 
     // 3. Low-Rise Tower
     const zLR = 24.0 + exp * 2.0;
-    addBox(-25.2, 25.2, -16.8, 16.8, zLR, zLR + 48.0, { zoneId: "lowrise", sideFill: glassWall, topFill: glassTop, stroke: P.borderStrong, lw: 1.0 });
+    addBox(-25.2, 25.2, -16.8, 16.8, zLR, zLR + 48.0, { zoneId: "lowrise", frontFill: glassFront, sideFill: glassWall, topFill: glassTop, stroke: P.borderStrong, lw: 1.0 });
     addBipvBands(-25.2, 25.2, -16.8, 16.8, zLR, 12, 4.0, activeDirs, "lowrise");
 
     // 4. L17 Outrigger
     const zL17 = 72.0 + exp * 3.0;
     addBox(-25.2, 25.2, -16.8, 16.8, zL17, zL17 + 5.6, {
       zoneId: "l17",
-      sideFill: isDark ? "rgba(34,197,94,0.22)" : "rgba(21,128,61,0.18)",
+      sideFill: isDark ? "rgba(34,197,94,0.45)" : "rgba(220,242,226,0.96)",
       topFill: topWall, stroke: P.emerald, lw: 1.2
     });
     for (let bx = -25.2; bx < 25.2; bx += 8.4) {
@@ -2580,12 +2614,12 @@
 
     // 5. High-Rise Tower
     const zHR = 77.6 + exp * 4.0;
-    addBox(-16.8, 25.2, -16.8, 16.8, zHR, zHR + 60.0, { zoneId: "highrise", sideFill: glassWall, topFill: glassTop, stroke: P.borderStrong, lw: 1.0 });
+    addBox(-16.8, 25.2, -16.8, 16.8, zHR, zHR + 60.0, { zoneId: "highrise", frontFill: glassFront, sideFill: glassWall, topFill: glassTop, stroke: P.borderStrong, lw: 1.0 });
     addBipvBands(-16.8, 25.2, -16.8, 16.8, zHR, 15, 4.0, activeDirs, "highrise");
 
     // 6. Crown + Rooftop PV
     const zCr = zHR + 60.0 + exp * 4.5;
-    addBox(-16.8, 25.2, -16.8, 16.8, zCr, zCr + 2.4, { zoneId: "roofpv", sideFill: baseWall, topFill: topWall, stroke: P.borderStrong, lw: 1.1 });
+    addBox(-16.8, 25.2, -16.8, 16.8, zCr, zCr + 2.4, { zoneId: "roofpv", frontFill: baseFront, sideFill: baseWall, topFill: topWall, stroke: P.borderStrong, lw: 1.1 });
     if (state.roofPvPct > 0) {
       const cols = 4, rows = 3;
       for (let r = 0; r < rows; r++) {
@@ -2593,13 +2627,14 @@
           const px0 = -13 + k * 9.0, px1 = px0 + 7.2;
           const py0 = -13 + r * 9.0, py1 = py0 + 7.0;
           const pv = [[px0, py0, zCr + 2.6], [px1, py0, zCr + 2.6], [px1, py1, zCr + 3.8], [px0, py1, zCr + 3.8]]
-            .map(([x, y, z]) => project3D(x, y, z, cx, cy, scale));
-          faces.push({ pts: pv, depth: pv.reduce((s, p) => s + p.depth, 0) / 4 + 0.8, fill: "rgba(29, 78, 216, 0.90)", stroke: "#93C5FD", lw: 0.9, zoneId: "roofpv" });
+            .map(([x, y, z]) => project3D(x, y, z, cx, cy, scale, cam));
+          faces.push({ pts: pv, depth: pv.reduce((s, p) => s + p.depth, 0) / 4 - 0.6, fill: "rgba(29, 78, 216, 0.90)", stroke: "#93C5FD", lw: 0.9, zoneId: "roofpv" });
         }
       }
     }
 
-    faces.sort((a, b) => a.depth - b.depth);
+    // Painter's algorithm: descending distance (farthest first, nearest last)
+    faces.sort((a, b) => b.depth - a.depth);
 
     // Record hitRegions[] in draw order (later entries are closer to camera)
     hitRegions.tower3d = faces.map(f => {
@@ -2626,8 +2661,8 @@
     });
 
     lines3d.forEach(l => {
-      const pa = project3D(l.a[0], l.a[1], l.a[2], cx, cy, scale);
-      const pb = project3D(l.b[0], l.b[1], l.b[2], cx, cy, scale);
+      const pa = project3D(l.a[0], l.a[1], l.a[2], cx, cy, scale, cam);
+      const pb = project3D(l.b[0], l.b[1], l.b[2], cx, cy, scale, cam);
       ctx.beginPath();
       ctx.moveTo(pa.sx, pa.sy);
       ctx.lineTo(pb.sx, pb.sy);
@@ -2640,16 +2675,16 @@
     const latRad = (c.lat * Math.PI) / 180;
     const hrAngle = (cam3d.sunPhase - 0.5) * Math.PI * 0.85;
     const sunAlt = Math.max(0.32, (Math.PI / 2 - latRad) * Math.cos(hrAngle * 0.65));
-    const sunR = 88;
+    const sunR = 82;
     const sunX = sunR * Math.sin(hrAngle);
     const sunY = -sunR * Math.cos(hrAngle) * Math.sin(latRad + 0.25);
-    const sunZ = 75 + sunR * Math.sin(sunAlt) * 0.85;
+    const sunZ = 75 + sunR * Math.sin(sunAlt) * 0.80;
 
     ctx.beginPath();
     for (let i = 0; i <= 24; i++) {
       const ha = (i / 24 - 0.5) * Math.PI * 0.85;
       const sa = Math.max(0.32, (Math.PI / 2 - latRad) * Math.cos(ha * 0.65));
-      const pt = project3D(sunR * Math.sin(ha), -sunR * Math.cos(ha) * Math.sin(latRad + 0.25), 75 + sunR * Math.sin(sa) * 0.85, cx, cy, scale);
+      const pt = project3D(sunR * Math.sin(ha), -sunR * Math.cos(ha) * Math.sin(latRad + 0.25), 75 + sunR * Math.sin(sa) * 0.80, cx, cy, scale, cam);
       if (i === 0) ctx.moveTo(pt.sx, pt.sy); else ctx.lineTo(pt.sx, pt.sy);
     }
     ctx.strokeStyle = "rgba(180, 83, 9, 0.35)";
@@ -2658,8 +2693,8 @@
     ctx.stroke();
     ctx.setLineDash([]);
 
-    const pSun = project3D(sunX, sunY, sunZ, cx, cy, scale);
-    const pTarget = project3D(4, 0, 82 + exp * 2.5, cx, cy, scale);
+    const pSun = project3D(sunX, sunY, sunZ, cx, cy, scale, cam);
+    const pTarget = project3D(4, 0, 82 + exp * 2.5, cx, cy, scale, cam);
     ctx.beginPath();
     ctx.moveTo(pSun.sx, pSun.sy);
     ctx.lineTo(pTarget.sx, pTarget.sy);

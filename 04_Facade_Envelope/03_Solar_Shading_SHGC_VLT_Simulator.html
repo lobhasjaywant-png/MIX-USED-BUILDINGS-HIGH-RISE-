@@ -1540,6 +1540,7 @@
   }
 
   const tooltipEl = document.getElementById("canvasTooltip");
+  if (tooltipEl && tooltipEl.parentElement !== document.body) document.body.appendChild(tooltipEl);
   function showTooltip(hit, clientX, clientY) {
     if (!hit) {
       tooltipEl.classList.remove("visible");
@@ -2188,7 +2189,7 @@
 
     document.getElementById("kpiWind").textContent = `${wm.pCorner.toFixed(2)} kPa`;
     const needSteel = wm.iReq > 750;
-    document.getElementById("kpiWindSub").innerHTML = `<span>Req I_xx ${wm.iReq.toFixed(0)} cm&sup4;</span><span class="badge ${needSteel ? "b-warn" : "b-pass"}">${needSteel ? "Steel Stiffened" : "PASS \u00B7 Alu 6063-T6"}</span>`;
+    document.getElementById("kpiWindSub").innerHTML = `<span>Req I_xx ${wm.iReq.toFixed(0)} cm\u2074</span><span class="badge ${needSteel ? "b-warn" : "b-pass"}">${needSteel ? "Steel Stiffened" : "PASS \u00B7 Alu 6063-T6"}</span>`;
 
     document.getElementById("sunPosReadout").textContent = `Alt ${Math.max(0, pos.altDeg).toFixed(1)}\u00B0 | Az ${pos.azDeg.toFixed(0)}\u00B0 | \u03B1_p ${shadeData.profAlt.toFixed(1)}\u00B0`;
     document.getElementById("latBandBadge").textContent = city.lat >= 15 ? `Lat ${city.lat.toFixed(1)}\u00B0N (\u226515\u00B0N T4-12)` : `Lat ${city.lat.toFixed(1)}\u00B0N (<15\u00B0N T4-13)`;
