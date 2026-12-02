@@ -284,6 +284,21 @@
       height: auto;
       max-height: 185px;
     }
+    @keyframes svgDashFlow {
+      to { stroke-dashoffset: -28; }
+    }
+    @keyframes svgGentlePulse {
+      0%, 100% { opacity: 0.78; }
+      50% { opacity: 1; }
+    }
+    .vis-box svg path[stroke-dasharray],
+    .vis-box svg line[stroke-dasharray],
+    .vis-box svg rect[stroke-dasharray] {
+      animation: svgDashFlow 1.8s linear infinite;
+    }
+    .vis-box svg circle {
+      animation: svgGentlePulse 2.4s ease-in-out infinite;
+    }
     .vis-cap {
       margin-top: 6px;
       font-family: 'Fira Code', monospace;
@@ -310,13 +325,75 @@
       font-size: 14px;
       line-height: 1.62;
     }
-    .tut-card ol {
-      padding-left: 18px;
+    .check-list {
+      list-style: none;
+      padding: 0;
       display: flex;
       flex-direction: column;
       gap: 8px;
+    }
+    .check-btn {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      min-height: 38px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--lg-surface);
+      color: var(--ink);
+      font-family: inherit;
       font-size: 13.5px;
-      line-height: 1.55;
+      line-height: 1.5;
+      cursor: pointer;
+      transition: transform 140ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)), border-color 140ms ease, background-color 140ms ease;
+    }
+    .check-btn:active { transform: scale(0.985); }
+    .check-btn.done {
+      border-color: rgba(21, 128, 61, 0.38);
+      background: rgba(21, 128, 61, 0.08);
+    }
+    .check-box {
+      flex-shrink: 0;
+      width: 19px;
+      height: 19px;
+      margin-top: 2px;
+      border-radius: 5px;
+      border: 1.5px solid var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 140ms ease, border-color 140ms ease;
+    }
+    .check-btn.done .check-box {
+      background: var(--sage);
+      border-color: var(--sage);
+      color: #ffffff;
+    }
+    .prog-pill {
+      font-family: 'Fira Code', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(21, 128, 61, 0.12);
+      color: var(--sage);
+    }
+    .step-done-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--sage);
+      display: inline-block;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .vis-box svg path[stroke-dasharray],
+      .vis-box svg line[stroke-dasharray],
+      .vis-box svg rect[stroke-dasharray],
+      .vis-box svg circle { animation: none !important; }
+      .check-btn { transition: border-color 140ms ease, background-color 140ms ease !important; }
     }
 
     /* Expandable Full Markdown Guide Accordion */
@@ -483,6 +560,7 @@
       <section class="tut-pane panel" aria-label="Step-by-Step Illustrated Tutorial">
         <div class="tut-meta-row">
           <span class="tut-scale" id="stepScale">STEP 1 · MACRO</span>
+          <span class="prog-pill" id="stepProgPill">0 / 3 Done</span>
         </div>
         <h2 class="tut-heading" id="stepTitle">Step Title</h2>
 
@@ -498,7 +576,7 @@
 
         <div class="tut-card">
           <h3>Follow Along in the Visualiser</h3>
-          <ol id="stepActions"></ol>
+          <ul class="check-list" id="stepActions"></ul>
         </div>
 
         <details class="md-accordion" id="mdAccordion">
@@ -1011,9 +1089,17 @@
         modSwitcher.appendChild(b);
       });
 
+      const PROG_KEY = "mhr140-progress";
+      let progressMap = {};
+      try { progressMap = JSON.parse(localStorage.getItem(PROG_KEY) || "{}") || {}; } catch (_) {}
+      function saveProg() { try { localStorage.setItem(PROG_KEY, JSON.stringify(progressMap)); } catch (_) {} }
+      const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let hasRenderedOnce = false;
+
       function renderAll() {
         const mod = CURRICULUM[activeModIdx];
         const step = mod.steps[activeStepIdx] || mod.steps[0];
+        const stepKey = `${mod.id}:${activeStepIdx}`;
 
         document.getElementById("modTitle").textContent = mod.title;
         document.getElementById("modScale").textContent = mod.scale;
@@ -1028,14 +1114,17 @@
           window.history.replaceState({}, "", u.toString());
         } catch (_) {}
 
-        // Stepper bar
+        // Stepper bar with completion dots
         const stepper = document.getElementById("stepperBar");
         stepper.innerHTML = "";
         mod.steps.forEach((s, idx) => {
+          const k = `${mod.id}:${idx}`;
+          const doneCount = (progressMap[k] || []).length;
+          const allDone = doneCount >= s.actions.length && s.actions.length > 0;
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = "step-chip" + (idx === activeStepIdx ? " active" : "");
-          btn.innerHTML = `<span class="step-tag">0${idx + 1}</span><span>${esc(s.title)}</span>`;
+          btn.innerHTML = `<span class="step-tag">0${idx + 1}</span><span>${esc(s.title)}</span>${allDone ? '<span class="step-done-dot" title="Completed"></span>' : ''}`;
           btn.addEventListener("click", () => { activeStepIdx = idx; renderAll(); });
           stepper.appendChild(btn);
         });
@@ -1046,7 +1135,44 @@
         document.getElementById("stepVisual").innerHTML = VISUALS[step.visual] || VISUALS.stacking;
         document.getElementById("stepVisCap").textContent = step.visCap;
         document.getElementById("stepWhy").textContent = step.why;
-        document.getElementById("stepActions").innerHTML = step.actions.map(a => `<li>${esc(a)}</li>`).join("");
+
+        // Interactive Checkable Follow-Along Steps
+        const doneArr = Array.isArray(progressMap[stepKey]) ? progressMap[stepKey] : [];
+        const actionsEl = document.getElementById("stepActions");
+        actionsEl.innerHTML = "";
+        step.actions.forEach((a, idx) => {
+          const isDone = doneArr.includes(idx);
+          const li = document.createElement("li");
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "check-btn" + (isDone ? " done" : "");
+          btn.setAttribute("aria-pressed", String(isDone));
+          btn.innerHTML = `<span class="check-box">${isDone ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>' : ''}</span><span>${esc(a)}</span>`;
+          btn.addEventListener("click", () => {
+            const set = new Set(Array.isArray(progressMap[stepKey]) ? progressMap[stepKey] : []);
+            if (set.has(idx)) set.delete(idx); else set.add(idx);
+            progressMap[stepKey] = Array.from(set);
+            saveProg();
+            renderAll();
+          });
+          li.appendChild(btn);
+          actionsEl.appendChild(li);
+        });
+        document.getElementById("stepProgPill").textContent = `${doneArr.length} / ${step.actions.length} Done`;
+
+        // Smooth interruptible WAAPI transition on step switch
+        if (hasRenderedOnce) {
+          const pane = document.querySelector(".tut-pane");
+          if (pane && pane.animate) {
+            pane.animate(
+              reducedMotion
+                ? [{ opacity: 0.6 }, { opacity: 1 }]
+                : [{ opacity: 0.45, transform: "translateY(8px)" }, { opacity: 1, transform: "translateY(0)" }],
+              { duration: 200, easing: "cubic-bezier(0.23, 1, 0.32, 1)" }
+            );
+          }
+        }
+        hasRenderedOnce = true;
 
         // Deep Guide Accordion
         const acc = document.getElementById("mdAccordion");

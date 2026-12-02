@@ -1,5 +1,8 @@
 /* Apple WWDC25 Liquid Glass Design System — MHR-140 Architectural Workbench */
 :root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
   --lg-surface: rgba(22, 24, 32, 0.72);
   --lg-surface-2: rgba(30, 33, 44, 0.78);
   --lg-blur: blur(22px) saturate(185%);
@@ -454,10 +457,20 @@ input[type="range"]::-moz-range-thumb {
   opacity: 0.88;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .lg-glass, .panel, .card, .kpi, .kpi-card, .ag-pill-opt, .tab-btn, .mode-btn, .lg-back-pill, .back-link {
-    transition: none !important;
+@media (hover: hover) and (pointer: fine) {
+  .kpi:hover, .kpi-card:hover { transform: translateY(-2px); }
+  .tab-btn:hover, .mode-btn:hover, .city-tab:hover, .btn:hover, .preset-btn:hover, .ag-pill-opt:hover, .lg-back-pill:hover, .back-link:hover, .lg-guide-pill:hover {
+    transform: translateY(-1px);
   }
+  input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.12); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lg-glass, .panel, .card, .kpi, .kpi-card, .ag-pill-opt, .tab-btn, .mode-btn, .lg-back-pill, .back-link, .lg-guide-pill {
+    transition: opacity 150ms ease, border-color 150ms ease, background-color 150ms ease !important;
+    transform: none !important;
+  }
+  .lg-drawer { transition: opacity 150ms ease !important; }
 }
 
 html.ag-embedded .back-link,

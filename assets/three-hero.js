@@ -1,0 +1,265 @@
+/* Three.js WebGL Hero Tower for MHR-140 Workbench (graceful fallback to CSS #isoStack if offline) */
+const THREE_URL = "https://unpkg.com/three@0.160.0/build/three.module.js";
+
+const TIER_SPECS = [
+  { idx: 0, mod: "01", title: "B1 / B2 · Substructure (-9.20 m)", sub: "100.8 × 84.0 m · 3 × 2,822.4 m² compartments · 104.4 m³/s", w: 10.08, d: 8.40, h: 0.92, x: 0, y: 0.46, ey: -1.4, color: 0x64748b, op: 0.38 },
+  { idx: 1, mod: "06", title: "G–L03 · Podium (+18.9 m)", sub: "67.2 × 50.4 m · 8.4 × 16.8 m PT bays · 6.0 m Fire Loop", w: 6.72, d: 5.04, h: 1.89, x: 0, y: 1.87, ey: 0.4, color: 0x94a3b8, op: 0.44 },
+  { idx: 2, mod: "02", title: "L04 · Transfer & Refuge #1 (+24.0 m)", sub: "5.0 m E350 Steel Vierendeel Truss · STC 60+ acoustic buffer", w: 5.04, d: 3.36, h: 0.51, x: 0, y: 3.08, ey: 2.3, color: 0xb85028, op: 0.62 },
+  { idx: 3, mod: "04", title: "L05–L16 · Low-Rise Tower (+72.0 m)", sub: "50.4 × 33.6 m · 84.1% plate NTG · 1,400 × 4,000 mm BIPV CW", w: 5.04, d: 3.36, h: 4.80, x: 0, y: 5.75, ey: 5.5, color: 0x3b82f6, op: 0.34, bipv: 12 },
+  { idx: 4, mod: "03", title: "L17 · Outrigger, Skylobby & PHE (+77.6 m)", sub: "5.60 m F2F · E350 outrigger + Titanium PHE pressure break", w: 5.04, d: 3.36, h: 0.56, x: 0, y: 8.44, ey: 8.9, color: 0x15803d, op: 0.62 },
+  { idx: 5, mod: "05", title: "L18–L32 · High-Rise & Crown (+140.0 m)", sub: "42.0 × 33.6 m (8.4 m West setback) · +42.1 m² core reclaim", w: 4.20, d: 3.36, h: 6.24, x: 0.42, y: 11.86, ey: 12.8, color: 0x2563eb, op: 0.36, bipv: 15 }
+];
+
+async function initThreeHero() {
+  const stage = document.getElementById("isoStageBox");
+  const cssStack = document.getElementById("isoStack");
+  if (!stage || !cssStack) return;
+
+  let THREE;
+  try {
+    THREE = await import(THREE_URL);
+  } catch (_) {
+    return; // Offline / CDN unreachable -> keep 6-face CSS 3D fallback seamlessly
+  }
+
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
+  } catch (_) {
+    return;
+  }
+
+  const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const w0 = Math.max(300, stage.clientWidth || 460);
+  const h0 = Math.max(300, stage.clientHeight || 420);
+  renderer.setPixelRatio(dpr);
+  renderer.setSize(w0, h0, false);
+  renderer.domElement.style.cssText = "position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none;z-index:2;";
+
+  cssStack.style.display = "none";
+  stage.appendChild(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(35, w0 / h0, 0.1, 120);
+  const target = new THREE.Vector3(0, 6.8, 0);
+
+  // Architectural studio lighting
+  const amb = new THREE.AmbientLight(0xffffff, 0.85);
+  const key = new THREE.DirectionalLight(0xfff7ed, 1.35);
+  key.position.set(14, 24, 16);
+  const rim = new THREE.DirectionalLight(0x93c5fd, 0.75);
+  rim.position.set(-16, 12, -14);
+  scene.add(amb, key, rim);
+
+  // Site Datum (110 x 95 m) + 6.0 m Fire Tender Perimeter Loop
+  const groundMat = new THREE.MeshBasicMaterial({ color: 0x64748b, transparent: true, opacity: 0.08, side: THREE.DoubleSide });
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(11.0, 9.5), groundMat);
+  ground.rotation.x = -Math.PI / 2;
+  scene.add(ground);
+
+  const siteLoop = new THREE.LineLoop(
+    new THREE.BufferGeometry().setFromPoints([
+      new THREE.Vector3(-5.5, 0.02, -4.75),
+      new THREE.Vector3(5.5, 0.02, -4.75),
+      new THREE.Vector3(5.5, 0.02, 4.75),
+      new THREE.Vector3(-5.5, 0.02, 4.75)
+    ]),
+    new THREE.LineBasicMaterial({ color: 0xb85028, transparent: true, opacity: 0.45 })
+  );
+  scene.add(siteLoop);
+
+  // Internal Terracotta RC Core Spine (22.4 x 12.0 m stepping above L17 for +42.1 m2 reclaim)
+  const coreMat = new THREE.MeshPhysicalMaterial({ color: 0xb85028, roughness: 0.42, metalness: 0.08, transparent: true, opacity: 0.88 });
+  const coreLow = new THREE.Mesh(new THREE.BoxGeometry(2.24, 8.7, 1.20), coreMat);
+  coreLow.position.set(0, 4.35, 0);
+  const coreHigh = new THREE.Mesh(new THREE.BoxGeometry(1.89, 6.0, 1.20), coreMat);
+  coreHigh.position.set(0.18, 11.7, 0);
+  scene.add(coreLow, coreHigh);
+
+  const tierMeshes = [];
+  const edgeMats = [];
+  const bipvMat = new THREE.MeshBasicMaterial({ color: 0xb85028, transparent: true, opacity: 0.65 });
+
+  TIER_SPECS.forEach((t) => {
+    const grp = new THREE.Group();
+    grp.position.set(t.x, t.y, 0);
+    grp.userData = { spec: t, baseY: t.y, expY: t.ey };
+
+    const mat = new THREE.MeshPhysicalMaterial({
+      color: t.color,
+      transparent: true,
+      opacity: t.op,
+      roughness: 0.14,
+      metalness: 0.05,
+      transmission: 0.25,
+      depthWrite: false
+    });
+    const box = new THREE.Mesh(new THREE.BoxGeometry(t.w, t.h, t.d), mat);
+    box.userData = { idx: t.idx, spec: t };
+    grp.add(box);
+
+    const eMat = new THREE.LineBasicMaterial({ color: 0x1e293b, transparent: true, opacity: 0.32 });
+    edgeMats.push(eMat);
+    const edges = new THREE.LineSegments(new THREE.EdgesGeometry(box.geometry), eMat);
+    grp.add(edges);
+
+    // Subtle BIPV Spandrel horizontal lines on tower envelopes
+    if (t.bipv) {
+      const step = t.h / t.bipv;
+      for (let f = 0; f < t.bipv; f++) {
+        const yOff = -t.h * 0.5 + f * step + step * 0.14;
+        const band = new THREE.Mesh(new THREE.BoxGeometry(t.w + 0.03, 0.08, t.d + 0.03), bipvMat);
+        band.position.y = yOff;
+        grp.add(band);
+      }
+    }
+
+    scene.add(grp);
+    tierMeshes.push({ grp, box, mat, eMat, spec: t });
+  });
+
+  // State & Camera Controls
+  let yaw = -0.68, pitch = 0.42, dist = 27.5;
+  let targetYaw = yaw, targetPitch = pitch, targetDist = dist;
+  let explodeTarget = 0, explodeCur = 0;
+  let dragging = false, lastX = 0, lastY = 0;
+  let hoveredIdx = -1;
+
+  const raycaster = new THREE.Raycaster();
+  const pointer = new THREE.Vector2(-9, -9);
+
+  const tipEl = document.getElementById("strataTooltip") || document.getElementById("isoHoverTip");
+  const tipTitle = document.getElementById("tooltipTitle") || document.getElementById("isoHoverTitle");
+  const tipMeta = document.getElementById("tooltipMeta") || document.getElementById("isoHoverSub");
+
+  function syncThemeMaterials() {
+    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    edgeMats.forEach(m => { m.color.setHex(isDark ? 0xe2e8f0 : 0x1e293b); });
+    groundMat.opacity = isDark ? 0.14 : 0.08;
+  }
+  syncThemeMaterials();
+  new MutationObserver(syncThemeMaterials).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
+  // Hook existing Explode & Plan buttons
+  const expBtn = document.getElementById("explodeBtn");
+  if (expBtn) {
+    expBtn.addEventListener("click", () => {
+      explodeTarget = explodeTarget > 0.5 ? 0 : 1;
+      targetDist = explodeTarget > 0.5 ? 31.0 : 27.5;
+    });
+  }
+  const flatBtn = document.getElementById("flatBtn");
+  if (flatBtn) {
+    flatBtn.addEventListener("click", () => {
+      const top = targetPitch < 1.05;
+      targetPitch = top ? 1.42 : 0.42;
+      targetYaw = top ? 0.0 : -0.68;
+    });
+  }
+
+  const dom = renderer.domElement;
+  dom.addEventListener("pointerdown", (e) => {
+    dragging = true;
+    lastX = e.clientX;
+    lastY = e.clientY;
+    dom.style.cursor = "grabbing";
+  });
+
+  window.addEventListener("pointerup", () => {
+    dragging = false;
+    dom.style.cursor = "grab";
+  });
+
+  dom.addEventListener("pointermove", (e) => {
+    const rect = dom.getBoundingClientRect();
+    if (dragging) {
+      targetYaw -= (e.clientX - lastX) * 0.008;
+      targetPitch = Math.max(0.08, Math.min(1.48, targetPitch + (e.clientY - lastY) * 0.006));
+      lastX = e.clientX;
+      lastY = e.clientY;
+    }
+    pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+    pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+
+    raycaster.setFromCamera(pointer, camera);
+    const hits = raycaster.intersectObjects(tierMeshes.map(t => t.box), false);
+    if (hits.length > 0) {
+      const sp = hits[0].object.userData.spec;
+      hoveredIdx = sp.idx;
+      dom.style.cursor = dragging ? "grabbing" : "pointer";
+      if (tipEl && tipTitle && tipMeta) {
+        tipTitle.textContent = sp.title;
+        tipMeta.textContent = sp.sub;
+        tipEl.style.left = Math.min(rect.width - 230, Math.max(12, e.clientX - rect.left + 14)) + "px";
+        tipEl.style.top = Math.min(rect.height - 84, Math.max(12, e.clientY - rect.top - 18)) + "px";
+        tipEl.classList.add("visible");
+      }
+    } else {
+      hoveredIdx = -1;
+      dom.style.cursor = dragging ? "grabbing" : "grab";
+      if (tipEl) tipEl.classList.remove("visible");
+    }
+  });
+
+  dom.addEventListener("pointerleave", () => {
+    hoveredIdx = -1;
+    if (tipEl) tipEl.classList.remove("visible");
+  });
+
+  dom.addEventListener("click", (e) => {
+    if (Math.abs(e.clientX - lastX) > 4 || Math.abs(e.clientY - lastY) > 4) return;
+    if (hoveredIdx >= 0 && typeof window.selectStratum === "function") {
+      window.selectStratum(hoveredIdx);
+    }
+  });
+
+  dom.addEventListener("wheel", (e) => {
+    e.preventDefault();
+    targetDist = Math.max(14, Math.min(36, targetDist + e.deltaY * 0.015));
+  }, { passive: false });
+
+  function onResize() {
+    const rw = Math.max(300, stage.clientWidth || 460);
+    const rh = Math.max(300, stage.clientHeight || 420);
+    camera.aspect = rw / rh;
+    camera.updateProjectionMatrix();
+    renderer.setSize(rw, rh, false);
+  }
+  window.addEventListener("resize", onResize);
+
+  function tick() {
+    requestAnimationFrame(tick);
+    if (!reduced && !dragging && hoveredIdx < 0) {
+      targetYaw += 0.0018;
+    }
+    yaw += (targetYaw - yaw) * 0.12;
+    pitch += (targetPitch - pitch) * 0.12;
+    dist += (targetDist - dist) * 0.12;
+    explodeCur += (explodeTarget - explodeCur) * 0.14;
+
+    tierMeshes.forEach((t) => {
+      const yTarget = t.spec.y + (t.spec.ey - t.spec.y) * explodeCur;
+      t.grp.position.y = yTarget;
+      const isHov = hoveredIdx === t.spec.idx;
+      t.mat.opacity = isHov ? Math.min(0.85, t.spec.op + 0.25) : t.spec.op;
+      t.eMat.opacity = isHov ? 0.85 : 0.32;
+    });
+
+    const cy = Math.cos(pitch);
+    camera.position.set(
+      dist * cy * Math.sin(yaw),
+      target.y + dist * Math.sin(pitch) - 2.0,
+      dist * cy * Math.cos(yaw)
+    );
+    camera.lookAt(target);
+    renderer.render(scene, camera);
+  }
+  tick();
+}
+
+if (document.readyState === "loading") {
+  window.addEventListener("DOMContentLoaded", initThreeHero);
+} else {
+  initThreeHero();
+}
