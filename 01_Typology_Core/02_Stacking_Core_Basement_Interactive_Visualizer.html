@@ -626,6 +626,7 @@
     position: relative;
     background: var(--canvas-bg);
     flex: 1 1 auto;
+    min-height: 460px;
   }
 
   .canvas-wrap.bordered {
@@ -638,6 +639,12 @@
     display: block;
     width: 100%;
     cursor: crosshair;
+  }
+
+  #stackCanvas,
+  #stack3dCanvas {
+    height: 460px;
+    min-height: 420px;
   }
 
   #stack3dCanvas {

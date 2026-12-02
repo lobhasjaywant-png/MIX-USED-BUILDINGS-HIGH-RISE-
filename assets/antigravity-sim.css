@@ -547,7 +547,42 @@ html.ag-embedded .topbar {
   margin-bottom: 8px !important;
 }
 
+/* Global Canvas Min-Height Protection (prevents collapse inside embedded iframes & hidden tabs) */
+#stackCanvas,
+#stack3dCanvas,
+#core3dCanvas,
+#canvas3dSite,
+#twinCanvas,
+#facade3dCanvas,
+#cw3dCanvas,
+#dsfCanvas,
+#canvas-3d-tower,
+#sysCanvas,
+#skyline-3d-canvas {
+  min-height: 420px;
+}
+
+.stage-2d-pane .canvas-wrap,
+.stage-3d-pane .canvas-wrap {
+  min-height: 420px;
+}
+
 @media (max-width: 768px) {
+  #stackCanvas,
+  #stack3dCanvas,
+  #core3dCanvas,
+  #canvas3dSite,
+  #twinCanvas,
+  #facade3dCanvas,
+  #cw3dCanvas,
+  #dsfCanvas,
+  #canvas-3d-tower,
+  #sysCanvas,
+  #skyline-3d-canvas,
+  .stage-2d-pane .canvas-wrap,
+  .stage-3d-pane .canvas-wrap {
+    min-height: 320px;
+  }
   input[type="range"]::-webkit-slider-thumb { width: 24px; height: 24px; }
   .ag-pill-opt { min-height: 44px; font-size: 13px; }
   .lg-back-pill, .back-link { min-height: 44px; }
