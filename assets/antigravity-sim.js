@@ -2,6 +2,16 @@
 (function () {
   const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const THEME_KEY = "mhr140-theme";
+  const isEmbedded = (window.self !== window.top) || /[?&]embed=1\b/.test(window.location.search || "");
+  if (isEmbedded) document.documentElement.classList.add("ag-embedded");
+
+  window.addEventListener("message", (e) => {
+    if (e && e.data && e.data.type === "mhr140-theme" && (e.data.theme === "light" || e.data.theme === "dark")) {
+      document.documentElement.setAttribute("data-theme", e.data.theme);
+      try { localStorage.setItem(THEME_KEY, e.data.theme); } catch (_) {}
+      window.dispatchEvent(new Event("resize"));
+    }
+  });
 
   // Sync saved theme across same-tab navigation
   try {
@@ -284,8 +294,10 @@
   window.addEventListener("DOMContentLoaded", () => {
     initThemeSync();
     initBackdrop();
-    ensureBackButton();
-    initLearnDrawer();
+    if (!isEmbedded) {
+      ensureBackButton();
+      initLearnDrawer();
+    }
     enhanceSelectsToPills();
     enhanceRanges();
     setTimeout(initGsapMotion, 40);

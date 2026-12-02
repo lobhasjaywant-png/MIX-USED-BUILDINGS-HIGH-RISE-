@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MHR-140 Guided Module — Macro-to-Micro Tutorial &amp; Live Visualiser</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/antigravity-sim.css" />
+  <script src="assets/antigravity-sim.js" defer></script>
+  <style>
+    :root {
+      --bg: #eef1f6;
+      --ink: #18181b;
+      --muted: #52525b;
+      --accent: #b85028;
+      --cobalt: #1d4ed8;
+      --sage: #15803d;
+      --border: rgba(15, 23, 42, 0.10);
+    }
+    html[data-theme="dark"] {
+      --bg: #0b0d13;
+      --ink: #f4f4f5;
+      --muted: #a1a1aa;
+      --accent: #e06d44;
+      --cobalt: #60a5fa;
+      --sage: #4ade80;
+      --border: rgba(255, 255, 255, 0.14);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { overflow-x: clip; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: var(--ink);
+      background: var(--bg);
+      min-height: 100vh;
+    }
+
+    .app-wrap {
+      max-width: 1560px;
+      margin: 0 auto;
+      padding: 12px 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-height: 100vh;
+    }
+
+    /* Top Liquid Glass Header */
+    .mod-header {
+      padding: 10px 16px;
+      border-radius: 16px;
+      border: 1px solid var(--lg-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .h-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+    .h-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .mod-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .scale-badge {
+      font-family: 'Fira Code', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(184, 80, 40, 0.12);
+      color: var(--accent);
+      border: 1px solid rgba(184, 80, 40, 0.25);
+      white-space: nowrap;
+    }
+
+    .h-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .mod-pills {
+      display: flex;
+      gap: 4px;
+      padding: 3px;
+      border-radius: 10px;
+      background: var(--lg-surface-2);
+      border: 1px solid var(--border);
+    }
+    .mod-pill {
+      min-height: 32px;
+      padding: 4px 9px;
+      border-radius: 7px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: 'Fira Code', monospace;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .mod-pill.active {
+      background: var(--ag-accent);
+      color: var(--ag-accent-ink);
+    }
+
+    .layout-seg {
+      display: flex;
+      gap: 4px;
+      padding: 3px;
+      border-radius: 10px;
+      background: var(--lg-surface-2);
+      border: 1px solid var(--border);
+    }
+    .seg-btn {
+      min-height: 32px;
+      padding: 4px 10px;
+      border-radius: 7px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .seg-btn.active {
+      background: var(--ag-accent);
+      color: var(--ag-accent-ink);
+    }
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--ag-border-hi);
+      background: var(--lg-surface-2);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Subdivision Stepper Bar (Visible ONLY inside opened module) */
+    .stepper-bar {
+      padding: 8px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--lg-border);
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .step-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 34px;
+      padding: 5px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--lg-surface-2);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .step-chip.active {
+      background: var(--ag-accent);
+      color: var(--ag-accent-ink);
+      border-color: var(--ag-accent);
+      font-weight: 600;
+    }
+    .step-tag {
+      font-family: 'Fira Code', monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      opacity: 0.78;
+    }
+
+    /* Mobile Switcher */
+    .mobile-tabs {
+      display: none;
+      gap: 6px;
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--lg-border);
+    }
+    .mob-tab {
+      flex: 1;
+      min-height: 44px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+    .mob-tab.active {
+      background: var(--ag-accent);
+      color: var(--ag-accent-ink);
+    }
+
+    /* Side-by-Side Split Workspace */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(290px, 34%) minmax(0, 1fr);
+      gap: 12px;
+      flex: 1;
+      min-height: 680px;
+      align-items: stretch;
+    }
+    .split-grid.mode-sim { grid-template-columns: 1fr; }
+    .split-grid.mode-sim .tut-pane { display: none; }
+    .split-grid.mode-guide { grid-template-columns: 1fr; }
+    .split-grid.mode-guide .sim-pane { display: none; }
+
+    /* Left Pane: Illustrated Guided Tutorial */
+    .tut-pane {
+      border-radius: 16px;
+      border: 1px solid var(--lg-border);
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-height: calc(100vh - 148px);
+      overflow-y: auto;
+    }
+    .tut-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tut-scale {
+      font-family: 'Fira Code', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--cobalt);
+    }
+    .tut-heading {
+      font-family: 'Outfit', sans-serif;
+      font-size: 21px;
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+    }
+
+    /* Vector Architectural Illustration Card */
+    .vis-box {
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--lg-surface-2);
+      padding: 12px 14px;
+    }
+    .vis-box svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 185px;
+    }
+    .vis-cap {
+      margin-top: 6px;
+      font-family: 'Fira Code', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .tut-card {
+      padding: 13px 15px;
+      border-radius: 12px;
+      background: var(--lg-surface-2);
+      border: 1px solid var(--border);
+    }
+    .tut-card h3 {
+      font-family: 'Fira Code', monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .tut-card p {
+      font-size: 14px;
+      line-height: 1.62;
+    }
+    .tut-card ol {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13.5px;
+      line-height: 1.55;
+    }
+
+    /* Expandable Full Markdown Guide Accordion */
+    .md-accordion {
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--lg-surface-2);
+      overflow: hidden;
+    }
+    .md-accordion summary {
+      padding: 11px 14px;
+      font-weight: 600;
+      font-size: 13.5px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      list-style: none;
+    }
+    .md-accordion summary::-webkit-details-marker { display: none; }
+    .md-acc-body {
+      padding: 12px 15px 16px;
+      border-top: 1px solid var(--border);
+      font-size: 13.5px;
+      line-height: 1.65;
+      max-height: 420px;
+      overflow-y: auto;
+    }
+    .md-acc-body h1, .md-acc-body h2, .md-acc-body h3 {
+      font-family: 'Outfit', sans-serif;
+      margin: 14px 0 6px;
+    }
+    .md-acc-body h1 { font-size: 1.18rem; margin-top: 0; }
+    .md-acc-body h2 { font-size: 1.05rem; }
+    .md-acc-body h3 { font-size: 0.96rem; color: var(--cobalt); }
+    .md-acc-body p { margin-bottom: 10px; }
+    .md-acc-body ul, .md-acc-body ol { margin: 0 0 10px 18px; }
+    .md-acc-body table { width: 100%; border-collapse: collapse; font-size: 12px; margin: 10px 0; display: block; overflow-x: auto; }
+    .md-acc-body th, .md-acc-body td { padding: 6px 8px; border-bottom: 1px solid var(--border); text-align: left; }
+    .md-acc-body code { font-family: 'Fira Code', monospace; font-size: 0.85em; padding: 1px 5px; border-radius: 5px; background: var(--ag-accent-soft); }
+    .md-full-link {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--cobalt);
+      text-decoration: underline;
+    }
+
+    .tut-footer-nav {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .nav-step-btn {
+      min-height: 40px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--ag-border-hi);
+      background: var(--lg-surface-2);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .nav-step-btn.primary {
+      background: var(--ag-accent);
+      color: var(--ag-accent-ink);
+      border-color: var(--ag-accent);
+    }
+    .nav-step-btn:disabled { opacity: 0.4; cursor: default; }
+
+    /* Right Pane: Live Interactive Simulator */
+    .sim-pane {
+      border-radius: 16px;
+      border: 1px solid var(--lg-border);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      min-height: calc(100vh - 148px);
+    }
+    .sim-toolbar {
+      padding: 8px 14px;
+      border-bottom: 1px solid var(--border);
+      background: var(--lg-surface-2);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .sim-tb-label {
+      font-family: 'Fira Code', monospace;
+      font-size: 11.5px;
+      color: var(--muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .sim-standalone {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--cobalt);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .sim-frame {
+      flex: 1;
+      width: 100%;
+      min-height: 620px;
+      border: none;
+      background: transparent;
+    }
+
+    @media (max-width: 860px) {
+      .layout-seg { display: none; }
+      .mobile-tabs { display: flex; }
+      .split-grid { grid-template-columns: 1fr; min-height: auto; }
+      .tut-pane { max-height: none; }
+      .sim-pane { min-height: 76vh; }
+      .split-grid.mob-show-sim .tut-pane { display: none; }
+      .split-grid:not(.mob-show-sim) .sim-pane { display: none; }
+      .step-chip, .nav-step-btn, .theme-btn { min-height: 44px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-wrap">
+    <header class="mod-header panel">
+      <div class="h-left">
+        <a class="back-link" href="index.html">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+          <span>All Modules</span>
+        </a>
+        <div class="h-title-wrap">
+          <h1 class="mod-title" id="modTitle">Loading Module...</h1>
+          <span class="scale-badge" id="modScale">MACRO &rarr; MICRO</span>
+        </div>
+      </div>
+      <div class="h-right">
+        <div class="mod-pills" id="modSwitcher" aria-label="Switch Module"></div>
+        <div class="layout-seg" role="group" aria-label="Workspace Layout">
+          <button type="button" class="seg-btn active" data-layout="split">Split View</button>
+          <button type="button" class="seg-btn" data-layout="sim">Focus Sim</button>
+          <button type="button" class="seg-btn" data-layout="guide">Focus Guide</button>
+        </div>
+        <button type="button" class="theme-btn" id="themeToggleBtn" aria-label="Toggle theme">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/></svg>
+          <span id="themeLbl">Dark</span>
+        </button>
+      </div>
+    </header>
+
+    <nav class="stepper-bar panel" id="stepperBar" aria-label="Macro to Micro Module Steps"></nav>
+
+    <div class="mobile-tabs panel" role="tablist">
+      <button type="button" class="mob-tab active" data-mob="tut">Guided Tutorial</button>
+      <button type="button" class="mob-tab" data-mob="sim">Live 3D Visualiser</button>
+    </div>
+
+    <main class="split-grid" id="splitGrid">
+      <section class="tut-pane panel" aria-label="Step-by-Step Illustrated Tutorial">
+        <div class="tut-meta-row">
+          <span class="tut-scale" id="stepScale">STEP 1 · MACRO</span>
+        </div>
+        <h2 class="tut-heading" id="stepTitle">Step Title</h2>
+
+        <div class="vis-box">
+          <div id="stepVisual"></div>
+          <div class="vis-cap" id="stepVisCap"></div>
+        </div>
+
+        <div class="tut-card">
+          <h3>Architectural Intuition</h3>
+          <p id="stepWhy"></p>
+        </div>
+
+        <div class="tut-card">
+          <h3>Follow Along in the Visualiser</h3>
+          <ol id="stepActions"></ol>
+        </div>
+
+        <details class="md-accordion" id="mdAccordion">
+          <summary>
+            <span id="mdAccTitle">Read Deep Technical Guide (.md)</span>
+            <span style="font-family:'Fira Code',monospace;font-size:11px;color:var(--muted);">EXPAND</span>
+          </summary>
+          <div class="md-acc-body" id="mdAccBody">
+            <p>Expand to load the full reference tutorial.</p>
+          </div>
+        </details>
+
+        <div class="tut-footer-nav">
+          <button type="button" class="nav-step-btn" id="prevStepBtn">&larr; Previous Step</button>
+          <button type="button" class="nav-step-btn primary" id="nextStepBtn">Next Step &rarr;</button>
+        </div>
+      </section>
+
+      <section class="sim-pane panel" aria-label="Interactive Architectural Visualiser">
+        <div class="sim-toolbar">
+          <span class="sim-tb-label" id="simPathLabel">Visualiser</span>
+          <a class="sim-standalone" id="simStandaloneLink" href="#">Open Fullscreen &rarr;</a>
+        </div>
+        <iframe class="sim-frame" id="simFrame" title="Interactive Architectural Simulator"></iframe>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const SVG_COMMON = 'viewBox="0 0 320 140" fill="none" xmlns="http://www.w3.org/2000/svg"';
+      const VISUALS = {
+        stacking: `<svg ${SVG_COMMON}>
+          <rect x="40" y="106" width="240" height="22" rx="2" stroke="currentColor" stroke-width="1.3" fill="rgba(29,78,216,0.08)"/>
+          <rect x="75" y="78" width="170" height="28" rx="2" stroke="currentColor" stroke-width="1.3" fill="rgba(24,24,27,0.06)"/>
+          <rect x="102" y="42" width="116" height="36" rx="2" stroke="currentColor" stroke-width="1.3" fill="rgba(29,78,216,0.10)"/>
+          <rect x="118" y="14" width="96" height="28" rx="2" stroke="currentColor" stroke-width="1.3" fill="rgba(29,78,216,0.14)"/>
+          <rect x="148" y="14" width="24" height="114" stroke="#b85028" stroke-width="1.6" fill="rgba(184,80,40,0.16)"/>
+          <rect x="164" y="14" width="8" height="28" fill="rgba(21,128,61,0.38)" stroke="#15803d" stroke-width="1"/>
+          <line x1="25" y1="106" x2="295" y2="106" stroke="#b85028" stroke-dasharray="4 3" stroke-width="1.1"/>
+          <text x="48" y="121" font-family="Fira Code,monospace" font-size="9" fill="currentColor">B1/B2 3x2,822m²</text>
+          <text x="178" y="29" font-family="Fira Code,monospace" font-size="9" fill="#15803d">+42.1m² Reclaim</text>
+          <text x="232" y="101" font-family="Fira Code,monospace" font-size="9" fill="#b85028">G (0.0m)</text>
+        </svg>`,
+        core: `<svg ${SVG_COMMON}>
+          <rect x="52" y="22" width="216" height="96" rx="3" stroke="currentColor" stroke-width="1.4" fill="rgba(29,78,216,0.06)"/>
+          <rect x="116" y="46" width="88" height="48" rx="2" stroke="#b85028" stroke-width="1.6" fill="rgba(184,80,40,0.14)"/>
+          <line x1="116" y1="46" x2="204" y2="94" stroke="#15803d" stroke-dasharray="4 3" stroke-width="1.4"/>
+          <line x1="52" y1="22" x2="268" y2="118" stroke="currentColor" stroke-dasharray="2 3" stroke-opacity="0.45"/>
+          <circle cx="116" cy="46" r="4" fill="#15803d"/><circle cx="204" cy="94" r="4" fill="#15803d"/>
+          <text x="60" y="36" font-family="Fira Code,monospace" font-size="9" fill="currentColor">50.4 x 33.6 m Plate (84% NTG)</text>
+          <text x="122" y="73" font-family="Fira Code,monospace" font-size="9" fill="#b85028">22.4x12m Core</text>
+          <text x="150" y="110" font-family="Fira Code,monospace" font-size="9" fill="#15803d">Stair Diag >= 1/3</text>
+        </svg>`,
+        loadpath: `<svg ${SVG_COMMON}>
+          <line x1="48" y1="118" x2="272" y2="118" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M130 18 L130 118 M190 18 L190 118" stroke="#1d4ed8" stroke-width="2"/>
+          <path d="M90 88 L230 88 L230 118 M90 88 L90 118" stroke="currentColor" stroke-width="1.4"/>
+          <rect x="90" y="76" width="140" height="12" fill="rgba(184,80,40,0.22)" stroke="#b85028" stroke-width="1.3"/>
+          <rect x="115" y="42" width="90" height="10" fill="rgba(21,128,61,0.22)" stroke="#15803d" stroke-width="1.3"/>
+          <path d="M40 35 L78 35 M40 55 L78 55" stroke="#b85028" stroke-width="1.4"/>
+          <text x="220" y="49" font-family="Fira Code,monospace" font-size="9" fill="#15803d">L17 Outrigger</text>
+          <text x="236" y="85" font-family="Fira Code,monospace" font-size="9" fill="#b85028">L04 Transfer</text>
+        </svg>`,
+        struct3d: `<svg ${SVG_COMMON}>
+          <path d="M150 16 Q165 55 156 104" stroke="#b85028" stroke-dasharray="4 3" stroke-width="1.6"/>
+          <path d="M150 16 C140 42 162 68 150 104" stroke="#15803d" stroke-width="2.2"/>
+          <rect x="112" y="48" width="76" height="8" stroke="#15803d" fill="rgba(21,128,61,0.22)"/>
+          <line x1="80" y1="104" x2="240" y2="104" stroke="currentColor" stroke-width="1.4"/>
+          <line x1="100" y1="104" x2="100" y2="130" stroke="#1d4ed8" stroke-width="2"/>
+          <line x1="220" y1="104" x2="220" y2="130" stroke="#1d4ed8" stroke-width="2"/>
+          <text x="195" y="54" font-family="Fira Code,monospace" font-size="9" fill="#15803d">Drift <= H/500</text>
+          <text x="106" y="126" font-family="Fira Code,monospace" font-size="9" fill="#1d4ed8">IS 2911 Uplift Piles</text>
+        </svg>`,
+        mepvt: `<svg ${SVG_COMMON}>
+          <rect x="70" y="96" width="180" height="28" stroke="currentColor" fill="rgba(29,78,216,0.08)"/>
+          <line x1="115" y1="16" x2="115" y2="96" stroke="#1d4ed8" stroke-width="2.2"/>
+          <line x1="160" y1="16" x2="160" y2="96" stroke="#b85028" stroke-width="2.2"/>
+          <line x1="205" y1="16" x2="205" y2="96" stroke="#15803d" stroke-width="2.2"/>
+          <rect x="96" y="52" width="128" height="12" fill="rgba(255,255,255,0.85)" stroke="#b85028" stroke-width="1.4"/>
+          <text x="104" y="61" font-family="Fira Code,monospace" font-size="8.5" fill="#b85028">L17 Titanium PHE (< 16 bar)</text>
+          <text x="76" y="114" font-family="Fira Code,monospace" font-size="9" fill="currentColor">B1 Plantroom + 12 ACH Extract</text>
+        </svg>`,
+        voidsmoke: `<svg ${SVG_COMMON}>
+          <rect x="36" y="20" width="248" height="16" fill="rgba(24,24,27,0.12)" stroke="currentColor"/>
+          <rect x="36" y="36" width="248" height="44" fill="rgba(29,78,216,0.07)" stroke="#1d4ed8" stroke-dasharray="3 3"/>
+          <rect x="64" y="42" width="76" height="26" fill="rgba(184,80,40,0.18)" stroke="#b85028"/>
+          <circle cx="185" cy="56" r="11" fill="rgba(21,128,61,0.18)" stroke="#15803d"/>
+          <line x1="36" y1="80" x2="284" y2="80" stroke="currentColor" stroke-width="1.6"/>
+          <text x="70" y="58" font-family="Fira Code,monospace" font-size="8.5" fill="#b85028">Supply Duct</text>
+          <text x="168" y="60" font-family="Fira Code,monospace" font-size="8.5" fill="#15803d">CHW</text>
+          <text x="42" y="102" font-family="Fira Code,monospace" font-size="9" fill="currentColor">900 mm Coordinated MEP Void + Smoke Layer</text>
+        </svg>`,
+        solar: `<svg ${SVG_COMMON}>
+          <line x1="205" y1="22" x2="205" y2="122" stroke="currentColor" stroke-width="2"/>
+          <line x1="145" y1="42" x2="205" y2="42" stroke="#b85028" stroke-width="3"/>
+          <line x1="70" y1="16" x2="205" y2="92" stroke="#d97706" stroke-width="1.6" stroke-dasharray="4 3"/>
+          <rect x="202" y="42" width="6" height="50" fill="rgba(29,78,216,0.35)"/>
+          <circle cx="62" cy="18" r="8" fill="#d97706"/>
+          <text x="92" y="36" font-family="Fira Code,monospace" font-size="9" fill="#b85028">Overhang PF</text>
+          <text x="216" y="70" font-family="Fira Code,monospace" font-size="9" fill="#1d4ed8">Shaded Vision</text>
+        </svg>`,
+        dsf: `<svg ${SVG_COMMON}>
+          <line x1="78" y1="20" x2="78" y2="118" stroke="#1d4ed8" stroke-width="2"/>
+          <line x1="112" y1="20" x2="112" y2="118" stroke="currentColor" stroke-width="2"/>
+          <rect x="78" y="20" width="34" height="98" fill="rgba(184,80,40,0.08)"/>
+          <path d="M95 112 C90 80 100 50 95 22" stroke="#b85028" stroke-width="1.8" stroke-dasharray="4 3"/>
+          <polygon points="112,96 270,96 270,118 112,118" fill="rgba(21,128,61,0.16)" stroke="currentColor"/>
+          <text x="116" y="110" font-family="Fira Code,monospace" font-size="8.5" fill="#15803d">12.6 m Daylight Plate (DF%)</text>
+          <text x="32" y="68" font-family="Fira Code,monospace" font-size="8.5" fill="#b85028">Stack</text>
+        </svg>`,
+        glaser: `<svg ${SVG_COMMON}>
+          <rect x="110" y="22" width="16" height="92" fill="rgba(29,78,216,0.18)" stroke="#1d4ed8"/>
+          <rect x="126" y="22" width="54" height="92" fill="rgba(21,128,61,0.12)" stroke="#15803d"/>
+          <rect x="180" y="22" width="8" height="92" fill="#b85028"/>
+          <path d="M52 38 L110 46 L180 86 L256 92" stroke="#b85028" stroke-width="2"/>
+          <path d="M52 58 L110 62 L180 78 L256 80" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="4 2"/>
+          <text x="38" y="32" font-family="Fira Code,monospace" font-size="8.5" fill="#b85028">Outdoor Vapor (Monsoon)</text>
+          <text x="196" y="70" font-family="Fira Code,monospace" font-size="8.5" fill="currentColor">VCL Warm/Ext Side</text>
+        </svg>`,
+        cwdetail: `<svg ${SVG_COMMON}>
+          <rect x="165" y="48" width="98" height="32" fill="rgba(24,24,27,0.14)" stroke="currentColor" stroke-width="1.4"/>
+          <rect x="115" y="48" width="50" height="32" fill="rgba(184,80,40,0.28)" stroke="#b85028" stroke-width="1.4"/>
+          <rect x="98" y="18" width="16" height="106" fill="rgba(29,78,216,0.24)" stroke="#1d4ed8" stroke-width="1.4"/>
+          <line x1="88" y1="64" x2="122" y2="64" stroke="#b85028" stroke-width="1.5"/>
+          <text x="174" y="68" font-family="Fira Code,monospace" font-size="8.5" fill="currentColor">200mm RC Slab</text>
+          <text x="114" y="40" font-family="Fira Code,monospace" font-size="8.5" fill="#b85028">3-Hr Safing</text>
+          <text x="34" y="96" font-family="Fira Code,monospace" font-size="8.5" fill="#1d4ed8">+-22mm Drift</text>
+        </svg>`,
+        sankey: `<svg ${SVG_COMMON}>
+          <rect x="34" y="24" width="42" height="92" rx="3" fill="rgba(184,80,40,0.22)" stroke="#b85028"/>
+          <path d="M76 42 C135 42 145 34 210 34" stroke="#b85028" stroke-width="8" stroke-opacity="0.45"/>
+          <path d="M76 74 C135 74 145 78 210 78" stroke="#1d4ed8" stroke-width="6" stroke-opacity="0.45"/>
+          <path d="M76 102 C135 102 145 108 210 108" stroke="#15803d" stroke-width="5" stroke-opacity="0.45"/>
+          <text x="218" y="38" font-family="Fira Code,monospace" font-size="8.5" fill="#b85028">Cooling + Fans</text>
+          <text x="218" y="82" font-family="Fira Code,monospace" font-size="8.5" fill="#1d4ed8">Lighting + Plugs</text>
+          <text x="218" y="112" font-family="Fira Code,monospace" font-size="8.5" fill="#15803d">BIPV Offset</text>
+        </svg>`,
+        zldloop: `<svg ${SVG_COMMON}>
+          <circle cx="96" cy="70" r="34" stroke="#b85028" stroke-width="2" fill="rgba(184,80,40,0.08)"/>
+          <circle cx="224" cy="70" r="34" stroke="#1d4ed8" stroke-width="2" fill="rgba(29,78,216,0.08)"/>
+          <path d="M130 56 C155 44 165 44 190 56" stroke="#15803d" stroke-width="2" marker-end=""/>
+          <path d="M190 84 C165 96 155 96 130 84" stroke="#1d4ed8" stroke-width="2"/>
+          <text x="72" y="73" font-family="Fira Code,monospace" font-size="8.5" fill="#b85028">PV + HVAC</text>
+          <text x="200" y="73" font-family="Fira Code,monospace" font-size="8.5" fill="#1d4ed8">MBR + ZLD</text>
+        </svg>`,
+        wlc: `<svg ${SVG_COMMON}>
+          <rect x="48" y="48" width="44" height="66" fill="rgba(184,80,40,0.28)" stroke="#b85028"/>
+          <rect x="108" y="28" width="44" height="86" fill="rgba(29,78,216,0.24)" stroke="#1d4ed8"/>
+          <rect x="168" y="90" width="44" height="24" fill="rgba(24,24,27,0.14)" stroke="currentColor"/>
+          <rect x="228" y="78" width="44" height="36" fill="rgba(21,128,61,0.24)" stroke="#15803d"/>
+          <text x="50" y="128" font-family="Fira Code,monospace" font-size="8.5" fill="currentColor">A1-A5</text>
+          <text x="116" y="128" font-family="Fira Code,monospace" font-size="8.5" fill="currentColor">B6</text>
+          <text x="172" y="128" font-family="Fira Code,monospace" font-size="8.5" fill="currentColor">C1-C4</text>
+          <text x="234" y="128" font-family="Fira Code,monospace" font-size="8.5" fill="#15803d">Mod D</text>
+        </svg>`,
+        codes: `<svg ${SVG_COMMON}>
+          <rect x="46" y="24" width="228" height="92" stroke="currentColor" stroke-dasharray="4 3" fill="none"/>
+          <rect x="64" y="38" width="192" height="64" stroke="#b85028" stroke-width="1.6" fill="rgba(184,80,40,0.06)"/>
+          <rect x="92" y="52" width="136" height="36" stroke="#1d4ed8" stroke-width="1.6" fill="rgba(29,78,216,0.12)"/>
+          <text x="72" y="34" font-family="Fira Code,monospace" font-size="8.5" fill="#b85028">6.0 m Fire Tender Loop (R=9m)</text>
+          <text x="114" y="73" font-family="Fira Code,monospace" font-size="8.5" fill="#1d4ed8">FAR Envelope</text>
+        </svg>`,
+        skyline: `<svg ${SVG_COMMON}>
+          <rect x="42" y="58" width="28" height="62" fill="rgba(29,78,216,0.18)" stroke="#1d4ed8"/>
+          <rect x="88" y="32" width="32" height="88" fill="rgba(184,80,40,0.22)" stroke="#b85028"/>
+          <rect x="142" y="18" width="30" height="102" fill="rgba(24,24,27,0.12)" stroke="currentColor"/>
+          <rect x="194" y="42" width="34" height="78" fill="rgba(21,128,61,0.18)" stroke="#15803d"/>
+          <rect x="248" y="24" width="30" height="96" fill="rgba(29,78,216,0.18)" stroke="#1d4ed8"/>
+          <text x="86" y="132" font-family="Fira Code,monospace" font-size="8.5" fill="#b85028">MHR-140 (+140m)</text>
+        </svg>`,
+        radar: `<svg ${SVG_COMMON}>
+          <polygon points="160,18 228,58 202,118 118,118 92,58" stroke="currentColor" stroke-opacity="0.3" fill="none"/>
+          <polygon points="160,36 206,64 190,104 130,104 114,64" stroke="#b85028" stroke-width="1.8" fill="rgba(184,80,40,0.18)"/>
+          <text x="136" y="14" font-family="Fira Code,monospace" font-size="8.5" fill="currentColor">0-100 Normalized Radar</text>
+        </svg>`
+      };
+
+      const CURRICULUM = [
+        {
+          id: "01",
+          title: "Module 01 · Typology, Core & Basement",
+          scale: "MACRO → MESO",
+          steps: [
+            {
+              scale: "Step 1 · MACRO MASSING & CORE",
+              title: "Stepped Tower Stacking, Core Reclaim & Basement",
+              visual: "stacking",
+              visCap: "MHR-140 Section: B2/B1 (-9.20 m) → Podium → L04 Transfer → L17 Skylobby (+42.1 m² reclaim) → +140.0 m Crown",
+              why: "Tall mixed-use towers lose floor efficiency if low-rise elevator shafts continue needlessly to the roof. Splitting elevators at the L17 skylobby (+72.0 m) reclaims 42.1 m² per floor above L17, while basement levels B1 and B2 must be compartmentalized <= 3,000 m² each under NBC Part 4.",
+              actions: [
+                "Switch the right visualiser to 3D Orbit and drag to inspect the stepped Podium (G-L03) and High-Rise West setback.",
+                "Toggle L17 Express Skylobby vs single bank to watch the green +42.1 m² reclaimed zone appear on floors L18-L32.",
+                "Inspect the Ramp Sagitta tab and verify 150 mm sedan underbody clearance at 1:10 gradient."
+              ],
+              sim: "01_Typology_Core/02_Stacking_Core_Basement_Interactive_Visualizer.html",
+              doc: "01_Typology_Core/01_Mixed_Use_Core_and_Basement_Technical_Guide.md"
+            },
+            {
+              scale: "Step 2 · MESO PLATE LOGIC",
+              title: "Core-to-Plate Interface & Diagonal Egress",
+              visual: "core",
+              visCap: "22.4 × 12.0 m Central RC Core · 84.1% LR / 83.9% HR NTG · >= 1/3 Floor Diagonal Exit Separation",
+              why: "Floor-plate depth and exit placement govern daylight reach and fire egress. Sprinklered high-rises under NBC Cl. 4.4.2.4.2 require pressurized staircases separated by at least 1/3 of the floor diagonal.",
+              actions: [
+                "Click each structural and circulation ring on the interface diagram to trace how core dimensions lock into the 8.4 x 8.4 m bay grid.",
+                "Check the reconciliation between stair core separation and net-to-gross leasable yield."
+              ],
+              sim: "01_Typology_Core/03_Typology_Core_Interface_Diagram.html",
+              doc: "01_Typology_Core/04_Core_Dimensioning_and_CrossTrack_Reconciliation.md"
+            }
+          ]
+        },
+        {
+          id: "02",
+          title: "Module 02 · Structures, Tectonics & Excavation",
+          scale: "MACRO → MICRO",
+          steps: [
+            {
+              scale: "Step 1 · MACRO LOAD PATHS",
+              title: "Gravity & Lateral Load Transfer Architecture",
+              visual: "loadpath",
+              visCap: "Gravity columns → L04 Vierendeel Transfer → B1/B2 Substructure | Wind & Seismic → Core + L17 Outrigger",
+              why: "Column-free 8.4 x 16.8 m podium retail bays cannot align directly with 8.4 x 8.4 m office bays above. Understanding the global load path first clarifies why L04 needs a deep transfer and L17 needs an outrigger.",
+              actions: [
+                "Trace gravity loads down to the L04 transfer deck and lateral wind/seismic shear from the core to perimeter mega-columns.",
+                "Hover diagram nodes to inspect how tributary areas double below L04."
+              ],
+              sim: "02_Structures_Tectonics/structural_load_path_diagram.html",
+              doc: "02_Structures_Tectonics/High_Rise_Structures_Tectonics_and_Deep_Excavation_Guide.md"
+            },
+            {
+              scale: "Step 2 · MESO/MICRO TECTONICS",
+              title: "L17 Outrigger Drift, L04 Truss & -9.20 m Excavation",
+              visual: "struct3d",
+              visCap: "IS 16700 H/500 = 280 mm Drift Limit · L04 Axial Chord Force M/z · IS 2911 Tension Piles",
+              why: "An unbraced core bends like a cantilever. Coupling it to perimeter columns at L17 creates reverse curvature and cuts drift by over 65%. Below ground, a -9.20 m raft requires -22.0 m D-walls and tension piles against hydrostatic uplift.",
+              actions: [
+                "Compare Bare Core vs L17 Outrigger under Mumbai 44 m/s and Delhi 47 m/s wind in Lab 1.",
+                "Switch L04 between 5.0 m Vierendeel Steel and 2.4 m PT Deep Girder in Lab 2 to compare shear vs chord forces.",
+                "Raise the Groundwater Table in Lab 3 to observe IS 2911 tension pile activation."
+              ],
+              sim: "02_Structures_Tectonics/structural_tectonics_excavation_visualizer.html",
+              doc: "02_Structures_Tectonics/High_Rise_Structures_Tectonics_and_Deep_Excavation_Guide.md"
+            }
+          ]
+        },
+        {
+          id: "03",
+          title: "Module 03 · MEP, Vertical Transport & Fire Safety",
+          scale: "MACRO → MICRO",
+          steps: [
+            {
+              scale: "Step 1 · MACRO ZONING & VT",
+              title: "L17 PHE Break, Double-Deck Shuttles & 12 ACH Smoke",
+              visual: "mepvt",
+              visCap: "B1 Dry Transformers/DG (NBC Cl. 3.4.6) → 8 Risers → L17 Titanium PHE (< 16 bar) → 104.4 m³/s Extract",
+              why: "Direct chilled-water risers over 70 m exceed PN16 valve limits (>17 bar). A Titanium PHE break at L17 keeps system pressures safe. Simultaneously, CIBSE Guide D shuttle elevators and EN 12101-6 pressurized stairs protect life safety.",
+              actions: [
+                "Switch between VT Traffic, MEP/PHE Hydronics, and Basement Smoke modes in the 3D Core canvas.",
+                "Verify stair pressurization stays at 50 Pa while keeping door opening force <= 100 N.",
+                "Confirm transformers and DG remain locked strictly in B1 per NBC Cl. 3.4.6.3-4."
+              ],
+              sim: "03_MEP_Fire_Safety/04_MEP_FIRE_VT_INTERACTIVE_SIMULATOR.html",
+              doc: "03_MEP_Fire_Safety/01_HIGH_RISE_MEP_ZONING_AND_SHAFTS.md"
+            },
+            {
+              scale: "Step 2 · MICRO PLENUM & SMOKE",
+              title: "900 mm Ceiling Void Coordination & Atrium Smoke",
+              visual: "voidsmoke",
+              visCap: "900 mm MEP Plenum · Structural Beam Soffit vs Ducts/Sprinklers · Atrium Buoyancy Plume",
+              why: "Floor-to-floor heights fail when structural beams clash with supply ducts and sloped drainage. Coordinated 900 mm plenums preserve a clean 3.15 m clear office height and unobstructed smoke-control make-up.",
+              actions: [
+                "Inspect each service layer inside the 900 mm ceiling void.",
+                "Test how atrium smoke exhaust rate responds to fire heat-release rate and clear height."
+              ],
+              sim: "03_MEP_Fire_Safety/06_CEILING_VOID_AND_ATRIUM_SMOKE_EXPLORER.html",
+              doc: "03_MEP_Fire_Safety/02_BASEMENT_MEP_AND_FIRE_LIFE_SAFETY.md"
+            }
+          ]
+        },
+        {
+          id: "04",
+          title: "Module 04 · High-Performance Facade & Envelope",
+          scale: "MACRO → MESO → MICRO",
+          steps: [
+            {
+              scale: "Step 1 · MACRO SOLAR CONTROL",
+              title: "Solar Shading Geometry, ECBC SHGC & 140 m Wind",
+              visual: "solar",
+              visCap: "ECBC 2017 Tables 4-12/4-13 · PF = Depth / Glass Height · SHGC_eff = SHGC / SEF",
+              why: "Before detailing glass layers, external shading orientation decides cooling load. West and South-West facades in Indian latitudes receive low-angle afternoon sun, where combined overhangs + vertical fins multiply ECBC Shading Equivalent Factor (SEF).",
+              actions: [
+                "Switch City and Orientation (try West vs North) and drag Overhang Depth from 0 to 900 mm.",
+                "Hover over the 3D Vision Glass and Overhang to inspect shaded percentage and SHGC_eff.",
+                "Click Scenario Presets (MHR-140 Mumbai vs Delhi Extreme) to compare compliance."
+              ],
+              sim: "04_Facade_Envelope/03_Solar_Shading_SHGC_VLT_Simulator.html",
+              doc: "04_Facade_Envelope/01_Facade_Engineering_Technical_Guide.md"
+            },
+            {
+              scale: "Step 2 · MESO CAVITY & DAYLIGHT",
+              title: "Double-Skin Facade (DSF) Thermal Stack & Daylight",
+              visual: "dsf",
+              visCap: "ISO 15099 Stack Buoyancy Velocity · Venetian Blind Angle · BRE Digest 309 Daylight Factor across 12.6 m Plate",
+              why: "In high-rise offices, blocking solar heat often starves interior desks of natural daylight. A ventilated Double-Skin Facade traps solar heat inside an outer cavity, exhausting it via thermal buoyancy while an angled blind bounces usable daylight deep into the 12.6 m floor plate.",
+              actions: [
+                "Compare Unitized Single-Skin vs Box-Window DSF and watch Stack Velocity and Cavity Heat Extracted jump.",
+                "Sweep the Venetian Blind Angle (0 deg to 75 deg) and watch the 3D Daylight Plate contours shift.",
+                "Open the 2D Plot tab to verify 2% Daylight Factor depth penetration."
+              ],
+              sim: "04_Facade_Envelope/07_DSF_Thermal_Stack_and_Daylight_Simulator.html",
+              doc: "04_Facade_Envelope/01_Facade_Engineering_Technical_Guide.md"
+            },
+            {
+              scale: "Step 3 · MESO ENVELOPE PHYSICS",
+              title: "Hygrothermal Glaser Dew-Point, Wind & Acoustic OITC",
+              visual: "glaser",
+              visCap: "ISO 13788 Monsoon Vapor Reversal · IS 875 Pt 3 Mullion I_xx · ASTM E1332 OITC",
+              why: "Cold-climate textbooks place vapor barriers indoors—but in Mumbai's warm-humid monsoon (34 deg C / 85% RH outside vs 23 deg C AC inside), vapor drives INWARD. Placing the VCL on the wrong side causes hidden interstitial condensation inside spandrel insulation.",
+              actions: [
+                "On the Glaser tab, toggle VCL Side between Interior and Exterior under Mumbai Monsoon to cure condensation.",
+                "Switch to Wind & Mullion (140 m) and increase Mullion Depth until deflection meets L/175.",
+                "Switch to Acoustic OITC and compare standard DGU vs laminated acoustic PVB glazing."
+              ],
+              sim: "04_Facade_Envelope/06_Facade_Physics_Wind_Acoustic_Hygrothermal_Lab.html",
+              doc: "04_Facade_Envelope/01_Facade_Engineering_Technical_Guide.md"
+            },
+            {
+              scale: "Step 4 · MICRO SECTION DETAIL",
+              title: "Unitized Curtain-Wall, ±22 mm Drift & 3-Hr Firestop",
+              visual: "cwdetail",
+              visCap: "1,400 x 4,000 mm Unitized Module · 30/36 mm Stack Joint · ASTM E2307 3-Hr Safing",
+              why: "At 140 m, concrete floors sway +-22 mm relative to each other and expand thermally. A factory-unitized male/female split mullion with a 30/36 mm telescopic stack joint absorbs movement, while compressed 100 kg/m³ mineral wool safing stops fire leapfrogging between floors.",
+              actions: [
+                "Drag Explode Assembly to separate the 3D corner cutaway layers and hover any part for specs.",
+                "Animate Inter-Storey Drift (+-22 mm) to see how the horizontal stack joint decouples racking.",
+                "Switch to the 2D CAD Detail Section tab and hover the Halfen cast-in anchor and PA66 thermal break."
+              ],
+              sim: "04_Facade_Envelope/04_Unitized_CurtainWall_Firestop_Section.html",
+              doc: "04_Facade_Envelope/02_Facade_Section_Detailing_Tutorial.md"
+            }
+          ]
+        },
+        {
+          id: "05",
+          title: "Module 05 · Sustainability, Renewables & Carbon",
+          scale: "MACRO → MICRO",
+          steps: [
+            {
+              scale: "Step 1 · MACRO ENERGY & CARBON FLOW",
+              title: "Building Energy & Whole-Life Carbon Sankey",
+              visual: "sankey",
+              visCap: "SuperECBC Load Streams → BIPV + Rooftop PV Offset → Upfront vs Operational Carbon",
+              why: "Seeing total energy and carbon flows side-by-side prevents optimizing one metric at the expense of another—for example, heavy triple glazing saves minor cooling energy while spiking embodied aluminum/glass carbon.",
+              actions: [
+                "Trace the dominant energy streams (HVAC cooling, lighting, equipment) vs onsite solar generation.",
+                "Compare operational B6 grid intensity against upfront A1-A5 structural concrete."
+              ],
+              sim: "05_Sustainability_Carbon/04_Carbon_and_Energy_Sankey_Schematic.html",
+              doc: "05_Sustainability_Carbon/01_Whole_Life_Carbon_and_Materials_Guide.md"
+            },
+            {
+              scale: "Step 2 · MESO CLOSED-LOOP SYSTEMS",
+              title: "Integrated Energy & Zero Liquid Discharge (ZLD) Loop",
+              visual: "zldloop",
+              visCap: "Rooftop/BIPV Microgrid + High-COP ERV Loop paired with MBR STP + Cooling Reuse (0.0 KLD Sewer)",
+              why: "In dense urban towers, energy and water systems interlock: cooling towers consume huge make-up water, which closed-loop MBR sewage treatment and rainwater harvesting can supply completely, achieving Zero Liquid Discharge.",
+              actions: [
+                "Click ECBC Code Baseline vs MHR-140 Converged vs Net-Zero Stretch presets.",
+                "Hover over the 3D Energy and Water nodes to inspect live MWh/yr and KLD mass flows.",
+                "Filter between Energy Loop and Water ZLD Loop to isolate each closed circuit."
+              ],
+              sim: "05_Sustainability_Carbon/06_Integrated_Sustainability_System_Architecture.html",
+              doc: "05_Sustainability_Carbon/02_Renewables_HeatRecovery_Water_ZLD_and_Frameworks.md"
+            },
+            {
+              scale: "Step 3 · MICRO TAKEOFF & 260 Wp BIPV",
+              title: "EN 15978 Carbon Takeoff, 260 Wp BIPV & Water Balance",
+              visual: "wlc",
+              visCap: "M60/M50/M40 + GGBS SCM% · 1,400 x 1,050 mm BIPV Spandrel NOCT Derate · LETI <= 350",
+              why: "Swapping 50-70% Ordinary Portland Cement with GGBS/slag and specifying recycled EAF Fe550D rebar drops upfront A1-A5 embodied carbon into the LETI/RIBA 2030 target band, while 3,358 facade BIPV spandrels offset ~19% of building load.",
+              actions: [
+                "On Tab 1 (Whole-Life Carbon), compare OPC Baseline vs Max BIPV + 70% GGBS.",
+                "Switch to Tab 2 (3D BIPV Tower & Yield), hover over Low-Rise and High-Rise faces, and toggle North BIPV.",
+                "Switch to Tab 3 (ZLD Water Balance) to verify 0.0 KLD municipal sewer discharge."
+              ],
+              sim: "05_Sustainability_Carbon/03_Whole_Life_Carbon_and_BIPV_Dashboard.html",
+              doc: "05_Sustainability_Carbon/05_Converged_140m_Detail_Tutorial_and_BIPV_Specs.md"
+            }
+          ]
+        },
+        {
+          id: "06",
+          title: "Module 06 · Building Codes & India Compliance",
+          scale: "MACRO → MICRO",
+          steps: [
+            {
+              scale: "Step 1 · MACRO STATUTORY ENVELOPE",
+              title: "4-City FAR, Setbacks & 6.0 m Fire Tender Loop",
+              visual: "codes",
+              visCap: "Mumbai DCPR 2034 · Delhi MPD 2041 · Bengaluru BBMP RMP 2015 · Hyderabad GO 168",
+              why: "An architectural prototype valid in Mumbai (FAR 6.00) violates Bengaluru (FAR 3.25) and Hyderabad's deep Table IV setbacks unless stepped down. Meanwhile, the 6.0 m perimeter fire tender loop and 9.0 m outer turning radius (NBC Pt 4) are mandatory everywhere.",
+              actions: [
+                "Switch between Mumbai, Delhi, Bengaluru, and Hyderabad to watch the 3D Allowable FAR Shell resize.",
+                "Hover the 6.0 m Fire Tender Loop and Setback Zones in 3D to check exact clearances.",
+                "Test the Bengaluru FAR Cap and Hyderabad Setback Fix presets."
+              ],
+              sim: "06_Building_Codes_Compliance/03_4City_Compliance_Feasibility_Visualizer.html",
+              doc: "06_Building_Codes_Compliance/01_India_4City_MixedUse_HighRise_Code_Matrix.md"
+            }
+          ]
+        },
+        {
+          id: "07",
+          title: "Module 07 · Benchmark Precedents & Synthesis",
+          scale: "MACRO → MESO",
+          steps: [
+            {
+              scale: "Step 1 · MACRO TECTONIC EXPLOSION",
+              title: "Exploded Podium-Tower Tectonic Synthesis",
+              visual: "stacking",
+              visCap: "Integrated MHR-140 Assembly: Substructure + Podium + L04/L17 Decks + Unitized BIPV Envelope",
+              why: "Good tall-building architecture is not separate silos—structure, fire refuge, MEP pressure breaks, and facade spandrels converge on the exact same datum floors (L04 and L17).",
+              actions: [
+                "Inspect how structural, MEP, and facade layers lock together vertically along the 140 m section."
+              ],
+              sim: "07_Precedents_Case_Studies/podium_tower_tectonic_exploded.html",
+              doc: "07_Precedents_Case_Studies/00_PRECEDENT_TEARDOWN_AND_COMPARATIVE_MATRIX.md"
+            },
+            {
+              scale: "Step 2 · MESO 3D SKYLINE COMPARISON",
+              title: "1:1 Precedent Skyline & Normalized Performance Radar",
+              visual: "skyline",
+              visCap: "MHR-140 (+140 m) vs Kohinoor (203 m), GIFT (122 m), WTC Blr (128 m), CapitaSpring (280 m), Shard (309.6 m)",
+              why: "Benchmarking MHR-140 directly against real Indian and global high-rises proves whether its 84.1% plate efficiency, 15.9% core ratio, and daylight depth outperform regional norms.",
+              actions: [
+                "Orbit the 3D Skyline and toggle Core & Structural X-Ray to compare eccentric vs central cores.",
+                "Hover any tower to inspect exact GFA, height, structural system, and NTG efficiency.",
+                "Open the Radar tab to compare the 0-100 normalized composite performance profiles."
+              ],
+              sim: "07_Precedents_Case_Studies/precedent_tectonic_explorer.html",
+              doc: "07_Precedents_Case_Studies/00_PRECEDENT_TEARDOWN_AND_COMPARATIVE_MATRIX.md"
+            },
+            {
+              scale: "Step 3 · SYNTHESIS RADAR MATRIX",
+              title: "Multi-Criteria Benchmark Radar Comparison",
+              visual: "radar",
+              visCap: "0-100 Normalized Composite Rubric Across Structural, Spatial, Facade & Carbon Metrics",
+              why: "Visualizing all KPIs on one radar exposes design trade-offs clearly—such as how aggressive BIPV and SCM concrete boost carbon scores without sacrificing floor-plate efficiency.",
+              actions: [
+                "Compare MHR-140's polygon directly against Indian and international benchmark towers."
+              ],
+              sim: "07_Precedents_Case_Studies/precedent_radar_comparison.html",
+              doc: "07_Precedents_Case_Studies/00_PRECEDENT_TEARDOWN_AND_COMPARATIVE_MATRIX.md"
+            }
+          ]
+        }
+      ];
+
+      function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+      function cleanLatex(expr) {
+        return expr.replace(/\\text\{([^}]*)\}/g, "$1").replace(/\^\\circ/g, "°").replace(/\\circ/g, "°")
+          .replace(/\\Delta/g, "Δ").replace(/\\alpha/g, "α").replace(/\\times/g, "×").replace(/\\le/g, "≤")
+          .replace(/\\ge/g, "≥").replace(/\\pm/g, "±").replace(/_\{([^}]+)\}/g, "<sub>$1</sub>")
+          .replace(/_([A-Za-z0-9]+)/g, "<sub>$1</sub>");
+      }
+      function inlineFmt(s) {
+        return esc(s)
+          .replace(/`([^`]+)`/g, "<code>$1</code>")
+          .replace(/\$([^$\n]{1,80})\$/g, (_, e) => `<span>${cleanLatex(e)}</span>`)
+          .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+          .replace(/\*([^*]+)\*/g, "<em>$1</em>");
+      }
+      function miniMarkdown(md) {
+        const lines = md.replace(/\r\n/g, "\n").split("\n").slice(0, 180);
+        const out = [];
+        for (let i = 0; i < lines.length; i++) {
+          const l = lines[i];
+          if (!l.trim()) continue;
+          const hm = l.match(/^(#{1,3})\s+(.+)$/);
+          if (hm) { out.push(`<h${hm[1].length}>${inlineFmt(hm[2])}</h${hm[1].length}>`); continue; }
+          if (l.includes("|") && i + 1 < lines.length && /^\s*\|?[\s:-]+\|/.test(lines[i + 1])) {
+            const row = r => r.trim().replace(/^\||\|$/g, "").split("|").map(c => c.trim());
+            const hdr = row(l); i += 2;
+            const body = [];
+            while (i < lines.length && lines[i].includes("|") && lines[i].trim()) { body.push(row(lines[i])); i++; }
+            i--;
+            out.push(`<table><thead><tr>${hdr.map(h => `<th>${inlineFmt(h)}</th>`).join("")}</tr></thead><tbody>${body.map(r => `<tr>${hdr.map((_, k) => `<td>${inlineFmt(r[k] || "")}</td>`).join("")}</tr>`).join("")}</tbody></table>`);
+            continue;
+          }
+          if (/^\s*[-*]\s+/.test(l)) { out.push(`<ul><li>${inlineFmt(l.replace(/^\s*[-*]\s+/, ""))}</li></ul>`); continue; }
+          out.push(`<p>${inlineFmt(l.trim())}</p>`);
+        }
+        return out.join("\n");
+      }
+
+      const params = new URLSearchParams(window.location.search);
+      let activeModIdx = Math.max(0, CURRICULUM.findIndex(m => m.id === (params.get("m") || "01")));
+      let activeStepIdx = Math.max(0, Math.min((CURRICULUM[activeModIdx].steps.length - 1), parseInt(params.get("step") || "0", 10) || 0));
+
+      const modSwitcher = document.getElementById("modSwitcher");
+      CURRICULUM.forEach((m, idx) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "mod-pill";
+        b.textContent = "M" + m.id;
+        b.title = m.title;
+        b.addEventListener("click", () => { activeModIdx = idx; activeStepIdx = 0; renderAll(); });
+        modSwitcher.appendChild(b);
+      });
+
+      function renderAll() {
+        const mod = CURRICULUM[activeModIdx];
+        const step = mod.steps[activeStepIdx] || mod.steps[0];
+
+        document.getElementById("modTitle").textContent = mod.title;
+        document.getElementById("modScale").textContent = mod.scale;
+        document.title = `${mod.title} — MHR-140 Guided Module`;
+        modSwitcher.querySelectorAll(".mod-pill").forEach((b, i) => b.classList.toggle("active", i === activeModIdx));
+
+        // Update URL cleanly without reload
+        try {
+          const u = new URL(window.location.href);
+          u.searchParams.set("m", mod.id);
+          u.searchParams.set("step", String(activeStepIdx));
+          window.history.replaceState({}, "", u.toString());
+        } catch (_) {}
+
+        // Stepper bar
+        const stepper = document.getElementById("stepperBar");
+        stepper.innerHTML = "";
+        mod.steps.forEach((s, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "step-chip" + (idx === activeStepIdx ? " active" : "");
+          btn.innerHTML = `<span class="step-tag">0${idx + 1}</span><span>${esc(s.title)}</span>`;
+          btn.addEventListener("click", () => { activeStepIdx = idx; renderAll(); });
+          stepper.appendChild(btn);
+        });
+
+        // Left Tutorial Pane
+        document.getElementById("stepScale").textContent = step.scale;
+        document.getElementById("stepTitle").textContent = step.title;
+        document.getElementById("stepVisual").innerHTML = VISUALS[step.visual] || VISUALS.stacking;
+        document.getElementById("stepVisCap").textContent = step.visCap;
+        document.getElementById("stepWhy").textContent = step.why;
+        document.getElementById("stepActions").innerHTML = step.actions.map(a => `<li>${esc(a)}</li>`).join("");
+
+        // Deep Guide Accordion
+        const acc = document.getElementById("mdAccordion");
+        acc.open = false;
+        acc.dataset.loadedDoc = "";
+        document.getElementById("mdAccTitle").textContent = `Deep Technical Guide (${step.doc.split("/").pop()})`;
+        document.getElementById("mdAccBody").innerHTML = `<p>Expand to load the full code breakdown inline, or <a class="md-full-link" href="learn.html?doc=${encodeURIComponent(step.doc)}">open full Tutorial Reader &rarr;</a></p>`;
+
+        // Prev / Next buttons
+        const prevBtn = document.getElementById("prevStepBtn");
+        const nextBtn = document.getElementById("nextStepBtn");
+        prevBtn.disabled = (activeModIdx === 0 && activeStepIdx === 0);
+        if (activeStepIdx < mod.steps.length - 1) {
+          nextBtn.textContent = "Next Step →";
+        } else if (activeModIdx < CURRICULUM.length - 1) {
+          nextBtn.textContent = `Next: Module ${CURRICULUM[activeModIdx + 1].id} →`;
+        } else {
+          nextBtn.textContent = "Back to Module 01 →";
+        }
+
+        // Right Simulator Iframe
+        const frame = document.getElementById("simFrame");
+        const embedUrl = step.sim + (step.sim.includes("?") ? "&" : "?") + "embed=1";
+        if (frame.getAttribute("src") !== embedUrl) {
+          frame.setAttribute("src", embedUrl);
+        }
+        document.getElementById("simPathLabel").textContent = step.sim;
+        document.getElementById("simStandaloneLink").href = step.sim;
+      }
+
+      document.getElementById("mdAccordion").addEventListener("toggle", (e) => {
+        const acc = e.currentTarget;
+        if (!acc.open) return;
+        const step = CURRICULUM[activeModIdx].steps[activeStepIdx];
+        if (acc.dataset.loadedDoc === step.doc) return;
+        acc.dataset.loadedDoc = step.doc;
+        const body = document.getElementById("mdAccBody");
+        body.innerHTML = "<p>Loading reference guide...</p>";
+        fetch(step.doc).then(r => { if (!r.ok) throw new Error(); return r.text(); })
+          .then(md => {
+            body.innerHTML = miniMarkdown(md) + `<a class="md-full-link" href="learn.html?doc=${encodeURIComponent(step.doc)}">Open full Tutorial Reader (${esc(step.doc)}) &rarr;</a>`;
+          })
+          .catch(() => {
+            body.innerHTML = `<p>Could not fetch <code>${esc(step.doc)}</code>. <a class="md-full-link" href="learn.html?doc=${encodeURIComponent(step.doc)}">Open in Tutorial Reader &rarr;</a></p>`;
+          });
+      });
+
+      document.getElementById("prevStepBtn").addEventListener("click", () => {
+        if (activeStepIdx > 0) activeStepIdx--;
+        else if (activeModIdx > 0) { activeModIdx--; activeStepIdx = CURRICULUM[activeModIdx].steps.length - 1; }
+        renderAll();
+      });
+      document.getElementById("nextStepBtn").addEventListener("click", () => {
+        const mod = CURRICULUM[activeModIdx];
+        if (activeStepIdx < mod.steps.length - 1) activeStepIdx++;
+        else if (activeModIdx < CURRICULUM.length - 1) { activeModIdx++; activeStepIdx = 0; }
+        else { activeModIdx = 0; activeStepIdx = 0; }
+        renderAll();
+      });
+
+      // Desktop layout switch (Split / Focus Sim / Focus Guide)
+      const splitGrid = document.getElementById("splitGrid");
+      document.querySelectorAll(".seg-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".seg-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          splitGrid.classList.remove("mode-sim", "mode-guide");
+          if (btn.dataset.layout === "sim") splitGrid.classList.add("mode-sim");
+          if (btn.dataset.layout === "guide") splitGrid.classList.add("mode-guide");
+          setTimeout(() => {
+            try { document.getElementById("simFrame").contentWindow.dispatchEvent(new Event("resize")); } catch (_) {}
+          }, 50);
+        });
+      });
+
+      // Mobile view switch
+      document.querySelectorAll(".mob-tab").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".mob-tab").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          splitGrid.classList.toggle("mob-show-sim", btn.dataset.mob === "sim");
+        });
+      });
+
+      // Theme toggle + broadcast to embedded iframe
+      const tBtn = document.getElementById("themeToggleBtn");
+      const tLbl = document.getElementById("themeLbl");
+      function syncTheme() {
+        const cur = document.documentElement.getAttribute("data-theme") || "light";
+        tLbl.textContent = cur === "dark" ? "Light" : "Dark";
+        try {
+          document.getElementById("simFrame").contentWindow.postMessage({ type: "mhr140-theme", theme: cur }, "*");
+        } catch (_) {}
+      }
+      tBtn.addEventListener("click", () => {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        syncTheme();
+      });
+
+      renderAll();
+      syncTheme();
+    })();
+  </script>
+</body>
+</html>
