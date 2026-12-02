@@ -3,61 +3,62 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Track 05 · MHR-140 Whole-Life Carbon, BIPV &amp; Water ZLD Workbench</title>
+  <title>Track 05 · MHR-140 Whole-Life Carbon, 3D BIPV &amp; Water ZLD Workbench</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Fira+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root, [data-theme="dark"] {
       --bg: #09090b;
-      --surface: #111114;
-      --surface-2: #18181b;
+      --surface: rgba(17, 17, 22, 0.78);
+      --surface-2: rgba(24, 24, 29, 0.84);
       --ink: #fafafa;
-      --muted: #a1a1aa;
-      --soft: #71717a;
-      --border: #27272a;
-      --border-strong: #3f3f46;
+      --muted: #b4b4be;
+      --soft: #8e8e99;
+      --border: rgba(255, 255, 255, 0.11);
+      --border-strong: rgba(255, 255, 255, 0.22);
       --accent: #e05a36;
-      --accent-tint: rgba(224, 90, 54, 0.14);
+      --accent-tint: rgba(224, 90, 54, 0.16);
       --emerald: #10b981;
-      --emerald-tint: rgba(16, 185, 129, 0.14);
+      --emerald-tint: rgba(16, 185, 129, 0.15);
       --link: #60a5fa;
-      --link-tint: rgba(96, 165, 250, 0.14);
+      --link-tint: rgba(96, 165, 250, 0.15);
       --amber: #f59e0b;
-      --amber-tint: rgba(245, 158, 11, 0.14);
+      --amber-tint: rgba(245, 158, 11, 0.15);
       --bar-struct: #d4d4d8;
       --bar-mid: #71717a;
       --bar-soft: #52525b;
       --grid-line: rgba(250, 250, 250, 0.08);
-      --svg-bg: #0c0c0f;
-      --font-sans: 'Fira Sans', system-ui, -apple-system, sans-serif;
+      --svg-bg: #0c0c10;
+      --font-display: 'Outfit', system-ui, -apple-system, sans-serif;
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
       --font-mono: 'Fira Code', ui-monospace, SFMono-Regular, monospace;
     }
 
     [data-theme="light"] {
-      --bg: #f5f5f4;
-      --surface: #ffffff;
-      --surface-2: #eceae5;
+      --bg: #f4f4f1;
+      --surface: rgba(255, 255, 255, 0.82);
+      --surface-2: rgba(243, 241, 236, 0.90);
       --ink: #18181b;
-      --muted: #52525b;
-      --soft: #71717a;
-      --border: #e4e4e7;
-      --border-strong: #d4d4d8;
+      --muted: #4b4b53;
+      --soft: #64646d;
+      --border: rgba(24, 24, 27, 0.12);
+      --border-strong: rgba(24, 24, 27, 0.24);
       --accent: #bf4520;
-      --accent-tint: rgba(191, 69, 32, 0.10);
-      --emerald: #1f6f5b;
-      --emerald-tint: rgba(31, 111, 91, 0.11);
-      --link: #2563eb;
-      --link-tint: rgba(37, 99, 235, 0.10);
+      --accent-tint: rgba(191, 69, 32, 0.11);
+      --emerald: #156e57;
+      --emerald-tint: rgba(21, 110, 87, 0.11);
+      --link: #1d4ed8;
+      --link-tint: rgba(29, 78, 216, 0.10);
       --amber: #b45309;
       --amber-tint: rgba(180, 83, 9, 0.11);
       --bar-struct: #27272a;
       --bar-mid: #52525b;
       --bar-soft: #a1a1aa;
       --grid-line: rgba(24, 24, 27, 0.09);
-      --svg-bg: #fafaf9;
+      --svg-bg: #fafaf8;
     }
 
     body {
@@ -102,8 +103,8 @@
     }
     .eyebrow {
       font-family: var(--font-mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.1em;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--muted);
     }
@@ -112,33 +113,33 @@
       align-items: center;
       gap: 0.35rem;
       font-family: var(--font-mono);
-      font-size: 0.68rem;
+      font-size: 0.78rem;
       font-weight: 600;
-      padding: 0.15rem 0.5rem;
+      padding: 0.22rem 0.6rem;
       border: 1px solid var(--accent);
       color: var(--accent);
       background: var(--accent-tint);
-      border-radius: 3px;
+      border-radius: 6px;
     }
     h1 {
-      font-family: var(--font-mono);
-      font-size: clamp(1.3rem, 2.2vw, 1.85rem);
-      font-weight: 600;
+      font-family: var(--font-display);
+      font-size: clamp(1.45rem, 2.5vw, 2.05rem);
+      font-weight: 700;
       letter-spacing: -0.025em;
-      line-height: 1.2;
+      line-height: 1.18;
       color: var(--ink);
     }
     .subtitle {
-      font-size: 0.86rem;
+      font-size: 0.9rem;
       color: var(--muted);
-      margin-top: 0.35rem;
+      margin-top: 0.4rem;
     }
 
     .header-actions {
       display: flex;
       flex-direction: column;
       align-items: flex-end;
-      gap: 0.55rem;
+      gap: 0.6rem;
     }
     @media (max-width: 960px) {
       .header-actions { align-items: flex-start; width: 100%; }
@@ -152,20 +153,24 @@
     .preset-bar {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.4rem;
+      gap: 0.45rem;
       align-items: center;
     }
     .btn {
       display: inline-flex;
       align-items: center;
-      gap: 0.35rem;
+      justify-content: center;
+      gap: 0.4rem;
+      min-height: 44px;
       font-family: var(--font-mono);
-      font-size: 0.72rem;
+      font-size: 0.78rem;
       font-weight: 500;
-      padding: 0.42rem 0.72rem;
+      padding: 0.5rem 0.85rem;
       border: 1px solid var(--border-strong);
-      border-radius: 4px;
+      border-radius: 8px;
       background: var(--surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       color: var(--ink);
       cursor: pointer;
       transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
@@ -187,14 +192,16 @@
     .spec-strip {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.5rem 1.25rem;
-      padding: 0.65rem 0.9rem;
+      gap: 0.55rem 1.35rem;
+      padding: 0.75rem 1rem;
       background: var(--surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--border);
-      border-radius: 4px;
-      margin-bottom: 1rem;
+      border-radius: 10px;
+      margin-bottom: 1.1rem;
       font-family: var(--font-mono);
-      font-size: 0.72rem;
+      font-size: 0.8rem;
       color: var(--muted);
     }
     .spec-strip strong { color: var(--ink); font-weight: 600; }
@@ -207,18 +214,20 @@
     .kpi-grid {
       display: grid;
       grid-template-columns: 1.15fr 1fr 1fr 1fr 1fr;
-      gap: 0.75rem;
-      margin-bottom: 1.15rem;
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
     }
     @media (max-width: 1120px) { .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-    @media (max-width: 680px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 440px) { .kpi-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 960px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 540px) { .kpi-grid { grid-template-columns: 1fr; } }
 
     .kpi {
       background: var(--surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      padding: 1rem 1.1rem;
     }
     .kpi.focal {
       border-color: var(--accent);
@@ -228,34 +237,35 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 0.4rem;
+      gap: 0.45rem;
     }
     .kpi-label {
       font-family: var(--font-mono);
-      font-size: 0.67rem;
+      font-size: 0.78rem;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       color: var(--muted);
     }
     .kpi-val {
-      font-family: var(--font-mono);
-      font-size: 1.45rem;
-      font-weight: 600;
-      margin: 0.25rem 0 0.2rem;
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 700;
+      margin: 0.3rem 0 0.25rem;
       color: var(--ink);
       line-height: 1.15;
     }
-    .kpi-val small { font-size: 0.76rem; font-weight: 400; color: var(--muted); }
+    .kpi-val small { font-size: 0.82rem; font-weight: 500; color: var(--muted); }
     .kpi-sub {
-      font-size: 0.76rem;
+      font-size: 0.81rem;
       color: var(--muted);
+      line-height: 1.4;
     }
     .badge {
       display: inline-block;
       font-family: var(--font-mono);
-      font-size: 0.64rem;
-      padding: 0.12rem 0.42rem;
-      border-radius: 3px;
+      font-size: 0.75rem;
+      padding: 0.16rem 0.48rem;
+      border-radius: 5px;
       font-weight: 600;
       vertical-align: middle;
     }
@@ -267,51 +277,54 @@
     /* Main Workspace Grid */
     .workspace {
       display: grid;
-      grid-template-columns: 350px minmax(0, 1fr);
-      gap: 1.1rem;
+      grid-template-columns: 370px minmax(0, 1fr);
+      gap: 1.25rem;
       align-items: start;
     }
-    @media (max-width: 1060px) { .workspace { grid-template-columns: 1fr; } }
+    @media (max-width: 960px) { .workspace { grid-template-columns: 1fr; } }
 
     /* Control Panel */
     .controls {
       background: var(--surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 1rem 1.05rem;
+      border-radius: 10px;
+      padding: 1.15rem 1.2rem;
     }
     .ctrl-section {
-      padding-bottom: 0.9rem;
-      margin-bottom: 0.9rem;
+      padding-bottom: 1rem;
+      margin-bottom: 1rem;
       border-bottom: 1px solid var(--border);
     }
     .ctrl-section:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
     .ctrl-title {
       display: flex;
       align-items: center;
-      gap: 0.4rem;
+      gap: 0.45rem;
       font-family: var(--font-mono);
-      font-size: 0.69rem;
+      font-size: 0.8rem;
       font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.09em;
+      letter-spacing: 0.07em;
       color: var(--accent);
-      margin-bottom: 0.65rem;
+      margin-bottom: 0.75rem;
     }
     .city-pills {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 0.45rem;
+      gap: 0.5rem;
     }
     .city-btn {
       text-align: left;
-      padding: 0.48rem 0.58rem;
+      min-height: 48px;
+      padding: 0.55rem 0.7rem;
       border: 1px solid var(--border-strong);
       background: var(--surface-2);
-      border-radius: 4px;
+      border-radius: 8px;
       cursor: pointer;
       font-family: var(--font-sans);
-      font-size: 0.8rem;
+      font-size: 0.86rem;
       font-weight: 600;
       color: var(--ink);
       transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
@@ -320,10 +333,10 @@
     .city-btn span {
       display: block;
       font-family: var(--font-mono);
-      font-size: 0.63rem;
+      font-size: 0.76rem;
       font-weight: 400;
       color: var(--muted);
-      margin-top: 0.1rem;
+      margin-top: 0.15rem;
     }
     .city-btn.active {
       background: var(--ink);
@@ -334,21 +347,21 @@
     [data-theme="dark"] .city-btn.active span { color: #52525b; }
     [data-theme="light"] .city-btn.active span { color: #d4d4d8; }
 
-    .field { margin-bottom: 0.7rem; }
+    .field { margin-bottom: 0.8rem; }
     .field:last-child { margin-bottom: 0; }
     .field label {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
       gap: 0.5rem;
-      font-size: 0.78rem;
+      font-size: 0.82rem;
       font-weight: 500;
       color: var(--ink);
-      margin-bottom: 0.25rem;
+      margin-bottom: 0.35rem;
     }
     .field label .val {
       font-family: var(--font-mono);
-      font-size: 0.73rem;
+      font-size: 0.8rem;
       color: var(--link);
       font-weight: 600;
       white-space: nowrap;
@@ -356,10 +369,11 @@
     select, input[type="range"] { width: 100%; }
     select {
       font-family: var(--font-sans);
-      font-size: 0.79rem;
-      padding: 0.4rem 0.5rem;
+      font-size: 0.84rem;
+      min-height: 44px;
+      padding: 0.5rem 0.65rem;
       border: 1px solid var(--border-strong);
-      border-radius: 4px;
+      border-radius: 8px;
       background: var(--surface-2);
       color: var(--ink);
       cursor: pointer;
@@ -375,23 +389,25 @@
       justify-content: space-between;
       align-items: center;
       gap: 0.5rem;
-      font-size: 0.78rem;
+      min-height: 44px;
+      font-size: 0.82rem;
       color: var(--ink);
-      padding: 0.32rem 0;
+      padding: 0.35rem 0;
       cursor: pointer;
     }
-    .toggle-row input { width: 15px; height: 15px; accent-color: var(--accent); cursor: pointer; }
+    .toggle-row input { width: 18px; height: 18px; accent-color: var(--accent); cursor: pointer; flex-shrink: 0; }
     .seg-group {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 0.35rem;
+      gap: 0.45rem;
     }
     .seg-btn {
+      min-height: 44px;
       font-family: var(--font-mono);
-      font-size: 0.69rem;
-      padding: 0.4rem 0.45rem;
+      font-size: 0.78rem;
+      padding: 0.48rem 0.55rem;
       border: 1px solid var(--border-strong);
-      border-radius: 4px;
+      border-radius: 8px;
       background: var(--surface-2);
       color: var(--muted);
       cursor: pointer;
@@ -406,16 +422,16 @@
       font-weight: 600;
     }
     .delta-callout {
-      margin-top: 0.45rem;
-      padding: 0.45rem 0.6rem;
+      margin-top: 0.55rem;
+      padding: 0.55rem 0.7rem;
       border: 1px solid var(--border);
       border-left: 3px solid var(--emerald);
       background: var(--surface-2);
-      border-radius: 3px;
+      border-radius: 6px;
       font-family: var(--font-mono);
-      font-size: 0.69rem;
+      font-size: 0.78rem;
       color: var(--muted);
-      line-height: 1.4;
+      line-height: 1.45;
     }
     .delta-callout.warn { border-left-color: var(--accent); }
     .delta-callout strong { color: var(--ink); }
@@ -423,27 +439,30 @@
     /* Right Visualization Stage */
     .stage {
       background: var(--surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 1.1rem 1.2rem;
+      border-radius: 10px;
+      padding: 1.25rem 1.35rem;
     }
     .tabs {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.4rem;
+      gap: 0.45rem;
       border-bottom: 1px solid var(--border);
-      padding-bottom: 0.75rem;
-      margin-bottom: 1rem;
+      padding-bottom: 0.8rem;
+      margin-bottom: 1.1rem;
     }
     .tab-btn {
       display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
+      gap: 0.45rem;
+      min-height: 44px;
       font-family: var(--font-mono);
-      font-size: 0.73rem;
-      padding: 0.45rem 0.85rem;
+      font-size: 0.8rem;
+      padding: 0.5rem 0.95rem;
       border: 1px solid var(--border);
-      border-radius: 4px;
+      border-radius: 8px;
       background: var(--surface-2);
       color: var(--muted);
       cursor: pointer;
@@ -463,18 +482,18 @@
       justify-content: space-between;
       align-items: baseline;
       flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 0.75rem;
+      gap: 0.55rem;
+      margin-bottom: 0.85rem;
     }
     .viz-title {
-      font-family: var(--font-mono);
-      font-size: 1.05rem;
-      font-weight: 600;
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
       color: var(--ink);
     }
     .viz-note {
       font-family: var(--font-mono);
-      font-size: 0.71rem;
+      font-size: 0.78rem;
       color: var(--muted);
     }
     .svg-wrap {
@@ -482,48 +501,125 @@
       overflow-x: auto;
       background: var(--svg-bg);
       border: 1px solid var(--border);
-      border-radius: 5px;
-      padding: 0.5rem;
+      border-radius: 8px;
+      padding: 0.65rem;
     }
     .svg-wrap svg {
       width: 100%;
       display: block;
     }
-    .svg-wrap svg.wide-svg { min-width: 780px; }
-    .svg-wrap svg.sub-svg { min-width: 420px; }
+    .svg-wrap svg.wide-svg { min-width: 720px; }
+    .svg-wrap svg.sub-svg { min-width: 380px; }
+
+    /* True 3D Tower Massing Viewport */
+    .tower3d-card {
+      background: var(--svg-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.85rem;
+      margin-bottom: 1rem;
+    }
+    .tower3d-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 0.75rem;
+    }
+    .tower3d-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      align-items: center;
+    }
+    .tower3d-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.1rem;
+      align-items: center;
+    }
+    .tower3d-slider-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink);
+      min-width: 210px;
+    }
+    .tower3d-slider-wrap input[type="range"] { width: 110px; }
+    .tower3d-canvas-wrap {
+      position: relative;
+      width: 100%;
+      height: 440px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: radial-gradient(circle at 50% 30%, rgba(224, 90, 54, 0.08), transparent 68%);
+      touch-action: none;
+    }
+    @media (max-width: 680px) {
+      .tower3d-canvas-wrap { height: 350px; }
+    }
+    #canvas-3d-tower {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+    }
+    #canvas-3d-tower:active { cursor: grabbing; }
+    .tower3d-hud {
+      position: absolute;
+      left: 12px;
+      bottom: 12px;
+      pointer-events: none;
+      background: var(--surface);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.45rem 0.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .tower3d-hud strong { color: var(--ink); }
 
     .split-2 {
       display: grid;
       grid-template-columns: 1.12fr 0.88fr;
-      gap: 0.95rem;
-      margin-top: 0.95rem;
+      gap: 1rem;
+      margin-top: 1rem;
     }
-    @media (max-width: 920px) { .split-2 { grid-template-columns: 1fr; } }
+    @media (max-width: 960px) { .split-2 { grid-template-columns: 1fr; } }
 
     .subcard {
       background: var(--surface-2);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--border);
-      border-radius: 5px;
-      padding: 0.9rem 1rem;
+      border-radius: 10px;
+      padding: 1rem 1.1rem;
     }
     .subcard h3 {
       font-family: var(--font-mono);
-      font-size: 0.71rem;
+      font-size: 0.8rem;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.07em;
       color: var(--ink);
-      margin-bottom: 0.6rem;
-      padding-bottom: 0.42rem;
+      margin-bottom: 0.7rem;
+      padding-bottom: 0.48rem;
       border-bottom: 1px solid var(--border);
     }
 
     table.data-tbl {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.78rem;
+      font-size: 0.82rem;
     }
     table.data-tbl th, table.data-tbl td {
-      padding: 0.4rem 0.35rem;
+      padding: 0.45rem 0.4rem;
       border-bottom: 1px solid var(--border);
       text-align: left;
       color: var(--ink);
@@ -531,7 +627,7 @@
     table.data-tbl tr:last-child td { border-bottom: none; }
     table.data-tbl th {
       font-family: var(--font-mono);
-      font-size: 0.67rem;
+      font-size: 0.78rem;
       text-transform: uppercase;
       color: var(--muted);
       font-weight: 600;
@@ -549,56 +645,61 @@
     .bipv-spec-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 0.55rem;
-      margin-top: 0.9rem;
+      gap: 0.65rem;
+      margin-top: 1rem;
     }
-    @media (max-width: 760px) { .bipv-spec-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 960px) { .bipv-spec-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 520px) { .bipv-spec-grid { grid-template-columns: 1fr; } }
     .mini-spec {
       background: var(--surface-2);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--border);
-      border-radius: 4px;
-      padding: 0.6rem 0.7rem;
+      border-radius: 8px;
+      padding: 0.72rem 0.85rem;
     }
     .mini-spec-k {
       font-family: var(--font-mono);
-      font-size: 0.64rem;
+      font-size: 0.78rem;
       text-transform: uppercase;
       color: var(--muted);
     }
     .mini-spec-v {
       font-family: var(--font-mono);
-      font-size: 0.88rem;
+      font-size: 0.94rem;
       font-weight: 600;
       color: var(--ink);
-      margin-top: 0.15rem;
+      margin-top: 0.2rem;
     }
 
     .score-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.85rem;
+      gap: 0.95rem;
     }
-    @media (max-width: 760px) { .score-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 960px) { .score-grid { grid-template-columns: 1fr; } }
     .score-card {
       background: var(--surface-2);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--border);
-      border-radius: 5px;
-      padding: 0.95rem 1.05rem;
+      border-radius: 10px;
+      padding: 1.05rem 1.15rem;
     }
     .score-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 0.5rem;
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.55rem;
     }
-    .score-name { font-weight: 600; font-size: 0.9rem; color: var(--ink); }
+    .score-name { font-family: var(--font-display); font-weight: 700; font-size: 0.98rem; color: var(--ink); }
     .score-tier {
       font-family: var(--font-mono);
-      font-size: 0.7rem;
+      font-size: 0.78rem;
       font-weight: 600;
-      padding: 0.18rem 0.5rem;
-      border-radius: 3px;
+      padding: 0.2rem 0.55rem;
+      border-radius: 5px;
       background: var(--emerald-tint);
       color: var(--emerald);
       border: 1px solid var(--emerald);
@@ -610,11 +711,11 @@
       border-color: var(--accent);
     }
     .progress-bar {
-      height: 7px;
+      height: 8px;
       background: var(--border);
-      border-radius: 3px;
+      border-radius: 4px;
       overflow: hidden;
-      margin: 0.45rem 0;
+      margin: 0.5rem 0;
     }
     .progress-fill {
       height: 100%;
@@ -624,11 +725,12 @@
     .progress-fill.accent { background: var(--accent); }
     .score-list {
       list-style: none;
-      font-size: 0.77rem;
+      font-size: 0.82rem;
       color: var(--muted);
-      margin-top: 0.45rem;
+      margin-top: 0.5rem;
+      line-height: 1.5;
     }
-    .score-list li { margin-bottom: 0.25rem; }
+    .score-list li { margin-bottom: 0.3rem; }
 
     /* Animated water flow */
     @keyframes flowDash {
@@ -645,16 +747,16 @@
     }
 
     .footer-bar {
-      margin-top: 1.25rem;
-      padding-top: 0.75rem;
+      margin-top: 1.35rem;
+      padding-top: 0.85rem;
       border-top: 1px solid var(--border);
       font-family: var(--font-mono);
-      font-size: 0.7rem;
+      font-size: 0.78rem;
       color: var(--muted);
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 0.5rem;
+      gap: 0.55rem;
     }
   </style>
 
@@ -795,39 +897,39 @@ svg { max-width: 100%; height: auto; }
     <div class="kpi focal">
       <div class="kpi-head">
         <span class="kpi-label">Upfront Carbon (A1–A5)</span>
-        <span id="kpi-leti-badge" class="badge badge-ok">LETI ≤350</span>
+        <span id="kpi-leti-badge" class="badge badge-amber">RIBA 2025 ONLY</span>
       </div>
-      <div class="kpi-val" id="kpi-a1a5">348.5 <small>kgCO₂e/m²</small></div>
-      <div class="kpi-sub" id="kpi-a1a5-sub">25,082 tCO₂e · Target ≤350 kg/m² BUA</div>
+      <div class="kpi-val" id="kpi-a1a5">357.7 <small>kgCO₂e/m²</small></div>
+      <div class="kpi-sub" id="kpi-a1a5-sub">25,747 tCO₂e · LETI Cap ≤350 kg/m²</div>
     </div>
     <div class="kpi">
       <div class="kpi-head">
         <span class="kpi-label">B1–B2 Substructure Share</span>
       </div>
-      <div class="kpi-val" id="kpi-sub-share">43.7%</div>
+      <div class="kpi-val" id="kpi-sub-share">43.8%</div>
       <div class="kpi-sub" id="kpi-sub-val">5,802 tCO₂e of structural A1–A3</div>
     </div>
     <div class="kpi">
       <div class="kpi-head">
         <span class="kpi-label">60-Yr Whole-Life Carbon</span>
       </div>
-      <div class="kpi-val" id="kpi-wlc">1,385 <small>kgCO₂e/m²</small></div>
-      <div class="kpi-sub" id="kpi-wlc-sub">Embodied: 42.1% · Mod D: −2,990 t</div>
+      <div class="kpi-val" id="kpi-wlc">1,453 <small>kgCO₂e/m²</small></div>
+      <div class="kpi-sub" id="kpi-wlc-sub">Embodied: 41.3% · Mod D: −3,507 t</div>
     </div>
     <div class="kpi">
       <div class="kpi-head">
         <span class="kpi-label">On-Site PV + BIPV Offset</span>
       </div>
-      <div class="kpi-val" id="kpi-pv">22.4%</div>
-      <div class="kpi-sub" id="kpi-pv-sub">1,240 MWh/yr (1,193 kWp installed)</div>
+      <div class="kpi-val" id="kpi-pv">18.9%</div>
+      <div class="kpi-sub" id="kpi-pv-sub">1,034 MWh/yr (1,193 kWp)</div>
     </div>
     <div class="kpi">
       <div class="kpi-head">
-        <span class="kpi-label">Net Fresh Water / ZLD</span>
+        <span class="kpi-label">Net Municipal Water / ZLD</span>
         <span class="badge badge-ok">0.0 KLD Sewer</span>
       </div>
-      <div class="kpi-val" id="kpi-water">92.4 <small>KLD</small></div>
-      <div class="kpi-sub" id="kpi-erv-sub">ERV Peak Shaving: 491.0 TR</div>
+      <div class="kpi-val" id="kpi-water">50.5 <small>KLD</small></div>
+      <div class="kpi-sub" id="kpi-erv-sub">Dry Peak: 62.5 · RWH: 12.0 KLD · ERV: 491.0 TR</div>
     </div>
   </section>
 
@@ -916,12 +1018,20 @@ svg { max-width: 100%; height: auto; }
           </select>
         </div>
         <div class="field">
+          <label for="in-scm">Superstructure SCM Replacement <span class="val" id="val-scm">50%</span></label>
+          <input type="range" id="in-scm" min="0" max="70" step="5" value="50">
+        </div>
+        <div class="field">
           <label for="in-steel">Reinforcement &amp; Outrigger Steel Route</label>
           <select id="in-steel">
             <option value="Scrap_Green_EAF" selected>≥85% Scrap Green EAF (~580 kgCO₂e/t)</option>
             <option value="DRI_Coal_EAF">Coal-DRI EAF (~1,950 kgCO₂e/t · India Trap)</option>
             <option value="BOF_Virgin">Virgin BF-BOF (~2,450 kgCO₂e/t)</option>
           </select>
+        </div>
+        <div class="field">
+          <label for="in-rebar-recycled">Fe550D Recycled Rebar Share <span class="val" id="val-rebar-recycled">85%</span></label>
+          <input type="range" id="in-rebar-recycled" min="0" max="95" step="5" value="85">
         </div>
         <label class="toggle-row">
           <span>Low-Carbon Facade (≥75% Recycled Al)</span>
@@ -967,9 +1077,14 @@ svg { max-width: 100%; height: auto; }
           <label for="in-grid-mode">60-Yr India CEA Grid Trajectory</label>
           <select id="in-grid-mode">
             <option value="dynamic" selected>Dynamic CEA Decarb (Avg 0.229 tCO₂e/MWh)</option>
-            <option value="static">Static 2024 CEA Delivered (0.820 tCO₂e/MWh)</option>
+            <option value="static_exbus">Static CEA v20 Ex-Bus (0.716 tCO₂e/MWh)</option>
+            <option value="static">Static CEA Delivered +T&amp;D (0.820 tCO₂e/MWh)</option>
           </select>
         </div>
+        <label class="toggle-row">
+          <span>Include North Facade BIPV (Low Yield)</span>
+          <input type="checkbox" id="in-north-bipv">
+        </label>
         <label class="toggle-row">
           <span>GIFT-Style District Cooling ETS (+95 kWp Roof PV)</span>
           <input type="checkbox" id="in-dcs">
@@ -1005,7 +1120,7 @@ svg { max-width: 100%; height: auto; }
         </button>
         <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="bipv">
           <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-          2 · 4-City BIPV &amp; Energy Balance
+          2 · 3D BIPV Massing &amp; Energy
         </button>
         <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="water">
           <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
@@ -1045,10 +1160,50 @@ svg { max-width: 100%; height: auto; }
             <table class="data-tbl" id="tbl-wlc"></table>
           </div>
         </div>
+
+        <div class="subcard" style="margin-top: 1rem;">
+          <h3>A1–A3 Quantity Takeoff: M60 / M50 / M40 Concrete, Fe550D Rebar, E350 Steel &amp; Unitized CW</h3>
+          <table class="data-tbl" id="tbl-takeoff"></table>
+        </div>
       </div>
 
-      <!-- TAB 2: BIPV & Monthly Energy -->
+      <!-- TAB 2: 3D BIPV Tower Massing & Monthly Energy -->
       <div class="tab-panel" id="tab-bipv">
+        <div class="viz-header">
+          <h2 class="viz-title">3D Projected MHR-140 Tower Massing &amp; BIPV Solar Irradiance</h2>
+          <span class="viz-note" id="tower3d-subtitle">Drag to orbit · Scroll or buttons to zoom · Podium 67.2×50.4 m → Crown +140.0 m</span>
+        </div>
+
+        <div class="tower3d-card">
+          <div class="tower3d-toolbar">
+            <div class="tower3d-presets" role="group" aria-label="3D camera presets">
+              <button class="btn active accent-btn" type="button" data-cam="iso">Iso Sun</button>
+              <button class="btn" type="button" data-cam="sw">South-West BIPV</button>
+              <button class="btn" type="button" data-cam="roof">Roof PV Plan</button>
+              <button class="btn" type="button" id="btn-3d-zoom-in" aria-label="Zoom in 3D view">+</button>
+              <button class="btn" type="button" id="btn-3d-zoom-out" aria-label="Zoom out 3D view">−</button>
+              <button class="btn" type="button" id="btn-3d-sun">Sun: Anim</button>
+            </div>
+            <div class="tower3d-controls">
+              <label class="tower3d-slider-wrap" for="in-explode">
+                <span>Explode Zones</span>
+                <input type="range" id="in-explode" min="0" max="100" step="5" value="0">
+                <span id="val-explode">0%</span>
+              </label>
+              <label class="toggle-row" style="min-height:44px;padding:0;">
+                <span>BIPV Irradiance Heatmap</span>
+                <input type="checkbox" id="in-heatmap" checked>
+              </label>
+            </div>
+          </div>
+          <div class="tower3d-canvas-wrap">
+            <canvas id="canvas-3d-tower" aria-label="Interactive 3D projected MHR-140 tower massing with BIPV spandrels and solar irradiance heatmap"></canvas>
+            <div class="tower3d-hud" id="tower3d-hud">
+              <strong>MHR-140</strong> · Drag to orbit · Scroll to zoom
+            </div>
+          </div>
+        </div>
+
         <div class="viz-header">
           <h2 class="viz-title">12-Month Energy Balance: SuperECBC Demand vs Roof PV + BIPV + PPA</h2>
           <span class="viz-note" id="bipv-subtitle">Mumbai (19.08°N) · Roof + Podium PV &amp; 1,400×1,050 mm BIPV Spandrels</span>
@@ -1063,15 +1218,15 @@ svg { max-width: 100%; height: auto; }
         <div class="bipv-spec-grid">
           <div class="mini-spec">
             <div class="mini-spec-k">Unitized BIPV Module</div>
-            <div class="mini-spec-v">1,400 × 1,050 mm</div>
+            <div class="mini-spec-v">1,400 × 1,050 mm · 260 Wp</div>
           </div>
           <div class="mini-spec">
-            <div class="mini-spec-k">STC / Hot Cell (65°C)</div>
-            <div class="mini-spec-v">260 Wp / 228.8 W</div>
+            <div class="mini-spec-k">NOCT Derated Output</div>
+            <div class="mini-spec-v" id="spec-noct">228.8 W @ 65°C (−12.0%)</div>
           </div>
           <div class="mini-spec">
-            <div class="mini-spec-k">MLPE Rapid Shutdown</div>
-            <div class="mini-spec-v">&lt;30 V in 30 s (AC)</div>
+            <div class="mini-spec-k">System Loss &amp; MLPE</div>
+            <div class="mini-spec-v">14% Inv/Wire · &lt;30 V / 30 s</div>
           </div>
           <div class="mini-spec">
             <div class="mini-spec-k">Spandrel U / Firestop</div>
@@ -1083,11 +1238,12 @@ svg { max-width: 100%; height: auto; }
           <div class="subcard">
             <h3>Annual Solar Yield by Surface &amp; Facade Orientation</h3>
             <div class="svg-wrap" style="border:none;padding:0;background:transparent">
-              <svg id="svg-orient" class="sub-svg" viewBox="0 0 480 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="orient-svg-title orient-svg-desc">
+              <svg id="svg-orient" class="sub-svg" viewBox="0 0 480 198" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="orient-svg-title orient-svg-desc">
                 <title id="orient-svg-title">Solar Yield by Facade Orientation</title>
                 <desc id="orient-svg-desc">Horizontal bar chart comparing annual MWh generation from Roof PV and South, East, West, and Podium BIPV spandrels.</desc>
               </svg>
             </div>
+            <p id="orient-note" style="font-size:0.75rem;color:var(--muted);margin-top:0.55rem;line-height:1.45"></p>
           </div>
           <div class="subcard">
             <h3>Energy, ERV Psychrometrics &amp; Open-Access Summary</h3>
@@ -1157,17 +1313,17 @@ svg { max-width: 100%; height: auto; }
   };
 
   const L04_TRANSFER = {
-    Vierendeel_EAF: { t: 292,  label: "5.0 m Green EAF Vierendeel Truss" },
-    Vierendeel_BOF: { t: 1148, label: "5.0 m Virgin BOF Vierendeel Truss" },
-    PT_Girder_LowC: { t: 584,  label: "1800×3000 PT Girder (Low-C M70)" },
-    PT_Girder_OPC:  { t: 1254, label: "1800×3000 PT Girder (OPC M70)" }
+    Vierendeel_EAF: { t: 292,  steelT: 449, concM3: 0,    label: "5.0 m Green EAF Vierendeel Truss" },
+    Vierendeel_BOF: { t: 1148, steelT: 450, concM3: 0,    label: "5.0 m Virgin BOF Vierendeel Truss" },
+    PT_Girder_LowC: { t: 584,  steelT: 180, concM3: 1400, label: "1800×3000 PT Girder (Low-C M70)" },
+    PT_Girder_OPC:  { t: 1254, steelT: 180, concM3: 1400, label: "1800×3000 PT Girder (OPC M70)" }
   };
 
   const CITIES = {
     Mumbai: {
       lat: 19.08, zone: "Warm-Humid", seismic: "Zone III", wind: "44 m/s",
       dcrNote: "DCPR 2034 FAR 6.00 PASS · Triggers HRC >120 m",
-      ghi: 1825, pvRoofYield: 1520, sVert: 760, eVert: 890, wVert: 930,
+      ghi: 1825, pvRoofYield: 1520, sVert: 760, eVert: 890, wVert: 930, nVert: 340, tCellPeak: 63,
       epi: { base: 188, ecbc: 141, ecbc_plus: 122, superecbc: 94 },
       oatDb: 33.5, wOut: 21.6, rainMm: 2300, monsoonDays: 105, condRate: 1.15,
       pvMo:   [0.095,0.092,0.102,0.098,0.095,0.056,0.048,0.052,0.068,0.095,0.098,0.101],
@@ -1177,7 +1333,7 @@ svg { max-width: 100%; height: auto; }
     Ahmedabad: {
       lat: 23.02, zone: "Hot-Dry", seismic: "Zone III", wind: "39 m/s",
       dcrNote: "CGDCR CBD FAR 5.40 PASS (5.27) · STC ≥70 m",
-      ghi: 2080, pvRoofYield: 1720, sVert: 940, eVert: 1020, wVert: 1060,
+      ghi: 2080, pvRoofYield: 1720, sVert: 940, eVert: 1020, wVert: 1060, nVert: 310, tCellPeak: 68,
       epi: { base: 195, ecbc: 146, ecbc_plus: 127, superecbc: 97 },
       oatDb: 43.0, wOut: 10.4, rainMm: 780, monsoonDays: 45, condRate: 0.25,
       pvMo:   [0.084,0.085,0.099,0.102,0.106,0.086,0.062,0.064,0.080,0.088,0.074,0.070],
@@ -1187,7 +1343,7 @@ svg { max-width: 100%; height: auto; }
     Hyderabad: {
       lat: 17.39, zone: "Composite", seismic: "Zone II", wind: "44 m/s",
       dcrNote: "Unlimited FAR · Table IV 24.5 m Setback Flag",
-      ghi: 1980, pvRoofYield: 1660, sVert: 810, eVert: 960, wVert: 990,
+      ghi: 1980, pvRoofYield: 1660, sVert: 810, eVert: 960, wVert: 990, nVert: 350, tCellPeak: 66,
       epi: { base: 176, ecbc: 132, ecbc_plus: 114, superecbc: 88 },
       oatDb: 39.5, wOut: 11.1, rainMm: 800, monsoonDays: 60, condRate: 0.35,
       pvMo:   [0.090,0.090,0.100,0.098,0.098,0.072,0.064,0.066,0.076,0.084,0.082,0.080],
@@ -1197,7 +1353,7 @@ svg { max-width: 100%; height: auto; }
     Bengaluru: {
       lat: 12.97, zone: "Temperate", seismic: "Zone II", wind: "33 m/s",
       dcrNote: "RMP 2015 Base FAR 3.25 → Scale to 33,962 m² (15F)",
-      ghi: 1910, pvRoofYield: 1610, sVert: 690, eVert: 920, wVert: 940,
+      ghi: 1910, pvRoofYield: 1610, sVert: 690, eVert: 920, wVert: 940, nVert: 410, tCellPeak: 60,
       epi: { base: 152, ecbc: 114, ecbc_plus: 99, superecbc: 76 },
       oatDb: 33.0, wOut: 10.2, rainMm: 970, monsoonDays: 70, condRate: 0.40,
       pvMo:   [0.092,0.092,0.104,0.096,0.088,0.066,0.064,0.068,0.076,0.082,0.082,0.090],
@@ -1216,19 +1372,24 @@ svg { max-width: 100%; height: auto; }
     l04: "Vierendeel_EAF",
     subMix: "GGBS_70",
     supMix: "LC3",
+    scmPct: 50,
     steel: "Scrap_Green_EAF",
+    rebarRecycledPct: 85,
     lowFacade: true,
     lowRef: true,
     ecbcTier: "superecbc",
     ervEff: 75,
     roofPvPct: 100,
     bipvPct: 100,
+    northBipv: false,
     ppaPct: 0,
     gridMode: "dynamic",
     dcs: false,
     lowFlowPct: 45,
     coc: 8,
-    dryTrimPct: 20
+    dryTrimPct: 20,
+    explodePct: 0,
+    heatmap: true
   };
 
   const $ = id => document.getElementById(id);
@@ -1266,11 +1427,17 @@ svg { max-width: 100%; height: auto; }
     const supScale = state.superGia / 42000;
     const subScale = state.baseGia / 13000;
     const mhrScale = state.superGia / 55036.8;
+    const mhrSubScale = state.baseGia / 16934.4;
     const totBua = state.superGia + state.baseGia;
     const RSP = 60;
 
     // 1. Structure Takeoff (MHR-140 calibrated: 225 mm PT slabs, 22.4x12 m RC core, explicit L04 transfer & L17 outriggers)
     const sr = STEEL[state.steel];
+    // Fe550D rebar ECF responsive to recycled scrap share (2,450 at 0% -> 580 at 85% -> 480 at 95%)
+    const rebarEcf = state.steel === "DRI_Coal_EAF"
+      ? Math.round(2450 - (state.rebarRecycledPct / 85) * 500)
+      : Math.round(2450 - (state.rebarRecycledPct / 85) * (2450 - 580));
+
     const subC_base = 19402 * subScale;
     const subR_base = 2425 * subScale;
     let subC, subR, supSlabC, supSlabR, supPT, supCoreC, supCoreR, secT, deckT;
@@ -1292,34 +1459,62 @@ svg { max-width: 100%; height: auto; }
       secT = 2184 * supScale; deckT = 462 * supScale;
     }
 
-    // Parking Strategy: B2 2-tier stackers (+252 t Green EAF) vs B3 Excavation (4,818 m3 concrete + 619 t rebar + haulage)
-    const b3ConcT = 4818 * CONCRETE[state.subMix].M40 / 1000;
-    const b3RebT  = 619 * sr.rebar / 1000;
-    const b3HaulT = 236; // 30,500 m3 rock/soil excavation & haulage
+    // Concrete grade ECFs: M40 (substructure), M50 (PT slabs), M60 (core/columns) with SCM% replacement
+    const scmFrac = state.scmPct / 100;
+    const m40Ecf = CONCRETE[state.subMix].M40;
+    const m50Ecf = state.supMix === "LC3" && state.scmPct === 50
+      ? 265
+      : Math.round(440 * (1 - 0.81 * scmFrac));
+    const m60Ecf = state.supMix === "LC3" && state.scmPct === 50
+      ? 300
+      : Math.round(495 * (1 - 0.79 * scmFrac));
+
+    // Parking Strategy: B2 2-tier stackers (174 t / +252 t Green EAF) vs B3 Excavation (4,818 m3 concrete + 619 t rebar + haulage)
+    const b3ConcM3 = 4818 * mhrSubScale;
+    const b3RebTon = 619 * mhrSubScale;
+    const b3ConcT = b3ConcM3 * m40Ecf / 1000;
+    const b3RebT  = b3RebTon * rebarEcf / 1000;
+    const b3HaulT = 236 * mhrSubScale; // 30,500 m3 rock/soil excavation & haulage
     const b3TotalT = b3ConcT + b3RebT + b3HaulT;
-    const stackerT = state.steel === "BOF_Virgin" ? 445 : state.steel === "DRI_Coal_EAF" ? 360 : 252;
+    const stackerSteelT = 174 * mhrSubScale;
+    const stackerT = (state.steel === "BOF_Virgin" ? 445 : state.steel === "DRI_Coal_EAF" ? 360 : 252) * mhrSubScale;
     const parkingDeltaT = state.parking === "B2_Stackers" ? stackerT : b3TotalT;
 
-    const subConcT = subC * CONCRETE[state.subMix].M40 / 1000;
-    const subRebT  = subR * sr.rebar / 1000;
+    const subConcT = subC * m40Ecf / 1000;
+    const subRebT  = subR * rebarEcf / 1000;
     const subTotalT = subConcT + subRebT + parkingDeltaT;
 
-    // L04 Transfer + L17/0.68H Outriggers
-    const l04T = L04_TRANSFER[state.l04].t * mhrScale;
+    // L04 Transfer + L17/0.68H Outriggers (E350 structural steel)
+    const l04Spec = L04_TRANSFER[state.l04];
+    const l04T = l04Spec.t * mhrScale;
+    const l04SteelT = l04Spec.steelT * mhrScale;
+    const l04ConcM3 = l04Spec.concM3 * mhrScale;
     const outriggerT = sr.outriggerT * mhrScale;
+    const outriggerSteelT = 646 * mhrScale;
 
-    const supSlabConcT = supSlabC * CONCRETE[state.supMix].M40 / 1000;
-    const supCoreConcT = supCoreC * CONCRETE[state.supMix].M55 / 1000;
-    const supSteelT = ((supSlabR + supCoreR) * sr.rebar + supPT * sr.pt + secT * sr.section + deckT * sr.deck) / 1000;
+    const supSlabConcT = supSlabC * m50Ecf / 1000;
+    const supCoreConcT = supCoreC * m60Ecf / 1000;
+    const supSteelT = ((supSlabR + supCoreR) * rebarEcf + supPT * sr.pt + secT * sr.section + deckT * sr.deck) / 1000;
     const supStructT = supSlabConcT + supCoreConcT + supSteelT + l04T + outriggerT;
     const structA1A3 = subTotalT + supStructT;
 
-    // Facade + 1,400x1,050 mm BIPV Spandrels + Roof PV
+    // Facade (1,400 x 4,000 mm unitized CW = 24,027 m2 at MHR-140) + 1,400x1,050 mm BIPV Spandrels + Roof PV
+    const cwAreaM2 = 24027 * mhrScale;
     const baseRoofKwp = 320 + (state.dcs ? 95 : 0); // +450 m2 roof PV when DCS eliminates cooling towers
     const roofKwp = baseRoofKwp * (state.roofPvPct / 100);
-    // MHR-140 S/E/W spandrels: 882 S + 648 E + 648 W + 1,180 Podium/Screen = 3,358 modules @ 260 Wp = 873.1 kWp
-    const bipvModules = Math.round(3358 * mhrScale * (state.bipvPct / 100));
-    const bipvKwp = bipvModules * 0.260;
+    // MHR-140 S/E/W spandrels: 882 S + 648 E + 648 W + 1,180 Podium/Screen = 3,358 modules @ 260 Wp = 873.08 kWp (+ optional 882 N)
+    const modS = Math.round(882 * mhrScale * (state.bipvPct / 100));
+    const modE = Math.round(648 * mhrScale * (state.bipvPct / 100));
+    const modW = Math.round(648 * mhrScale * (state.bipvPct / 100));
+    const modN = state.northBipv ? Math.round(882 * mhrScale * (state.bipvPct / 100)) : 0;
+    const modPod = Math.round(1180 * mhrScale * (state.bipvPct / 100));
+    const bipvModules = modS + modE + modW + modN + modPod;
+    const bipvS_kwp = modS * 0.260;
+    const bipvE_kwp = modE * 0.260;
+    const bipvW_kwp = modW * 0.260;
+    const bipvN_kwp = modN * 0.260;
+    const bipvPod_kwp = modPod * 0.260;
+    const bipvKwp = bipvS_kwp + bipvE_kwp + bipvW_kwp + bipvN_kwp + bipvPod_kwp;
     const totKwp = roofKwp + bipvKwp;
 
     const baseFacadeT = (state.lowFacade ? 1940 : 2795) * supScale;
@@ -1330,8 +1525,9 @@ svg { max-width: 100%; height: auto; }
     const totA1A3 = structA1A3 + facadeA1A3 + mepA1A3 + finA1A3;
 
     // A4 + A5
-    const totConcM3 = subC + supSlabC + supCoreC + (state.parking === "B3_Excavation" ? 4818 : 0);
-    const totSteelT = subR + supSlabR + supCoreR + supPT + secT + deckT + (state.parking === "B3_Excavation" ? 619 : 174);
+    const totConcM3 = subC + supSlabC + supCoreC + l04ConcM3 + (state.parking === "B3_Excavation" ? b3ConcM3 : 0);
+    const totRebarT = subR + supSlabR + supCoreR + (state.parking === "B3_Excavation" ? b3RebTon : 0);
+    const totSteelT = totRebarT + supPT + secT + deckT + l04SteelT + outriggerSteelT + (state.parking === "B2_Stackers" ? stackerSteelT : 0);
     const a4T = (totConcM3 * 3.8 + totSteelT * 45) / 1000 + 0.035 * (facadeA1A3 + mepA1A3 + finA1A3);
     const a5T = 17.5 * totBua / 1000 + 0.032 * totA1A3;
     const upfrontA1A5 = totA1A3 + a4T + a5T;
@@ -1346,7 +1542,7 @@ svg { max-width: 100%; height: auto; }
     const b4b5T = 2.0 * mepA1A3 + 0.40 * baseFacadeT + 1.8 * finA1A3 + pvEmbodiedT;
     const b1b5T = b1T + b2b3T + b4b5T;
 
-    // 2. Energy, ERV & BIPV
+    // 2. Energy, ERV & BIPV (with NOCT Temperature Derating + 14% Inverter/Wiring Loss)
     const hIn = 47.82;
     const hOut = 1.006 * c.oatDb + (c.wOut / 1000) * (2501 + 1.86 * c.oatDb);
     const mDot = 42.6 * supScale;
@@ -1362,29 +1558,32 @@ svg { max-width: 100%; height: auto; }
     const superMwh = adjEpi * state.superGia / 1000;
     const totalDemandMwh = superMwh + baseBldgMwh;
 
-    // Solar yields by orientation (MHR-140 module counts)
-    const PR_FACADE = 0.74;
+    // NOCT Thermal Derating: P_derated = P_STC * [1 + gamma_P * (T_cell - 25)], gamma_P = -0.0030/K
+    const gammaP = -0.0030;
+    const pDeratedPeak = 260 * (1 + gammaP * (c.tCellPeak - 25));
+    const deratePct = (1 - pDeratedPeak / 260) * 100;
+    const tCellAnnual = c.oatDb + 14; // Annual weighted operating cell temp
+    const etaTemp = 1 + gammaP * (tCellAnnual - 25);
+    const etaSys = 0.86; // 14% inverter, MPPT, DC/AC wiring & soiling loss
+    const PR_FACADE = Math.max(0.68, Math.min(0.78, etaTemp * etaSys * 0.93)); // incl. ~7% urban horizon factor
     const roofMwh = roofKwp * c.pvRoofYield / 1000;
-    const bipvS_kwp = 882 * 0.260 * mhrScale * (state.bipvPct / 100);
-    const bipvE_kwp = 648 * 0.260 * mhrScale * (state.bipvPct / 100);
-    const bipvW_kwp = 648 * 0.260 * mhrScale * (state.bipvPct / 100);
-    const bipvPod_kwp = 1180 * 0.260 * mhrScale * (state.bipvPct / 100);
 
     const bipvS_Mwh   = bipvS_kwp * c.sVert * PR_FACADE / 1000;
     const bipvE_Mwh   = bipvE_kwp * c.eVert * PR_FACADE / 1000;
     const bipvW_Mwh   = bipvW_kwp * c.wVert * PR_FACADE / 1000;
+    const bipvN_Mwh   = bipvN_kwp * c.nVert * PR_FACADE / 1000;
     const bipvPod_Mwh = bipvPod_kwp * ((c.sVert + c.wVert) / 2) * PR_FACADE / 1000;
-    const bipvTotalMwh = bipvS_Mwh + bipvE_Mwh + bipvW_Mwh + bipvPod_Mwh;
+    const bipvTotalMwh = bipvS_Mwh + bipvE_Mwh + bipvW_Mwh + bipvN_Mwh + bipvPod_Mwh;
     const onsitePvMwh = roofMwh + bipvTotalMwh;
 
     const residualAfterOnsite = Math.max(0, totalDemandMwh - onsitePvMwh);
     const ppaMwh = residualAfterOnsite * (state.ppaPct / 100);
     const netGridMwh = Math.max(0, residualAfterOnsite - ppaMwh);
 
-    const gridEF = state.gridMode === "dynamic" ? 0.229 : 0.820;
+    const gridEF = state.gridMode === "dynamic" ? 0.229 : (state.gridMode === "static_exbus" ? 0.716 : 0.820);
     const b6T = netGridMwh * gridEF * RSP;
 
-    // 3. Water & B7
+    // 3. Water & B7 (Exact Closed-Loop ZLD Mass Balance: Supply - Demand = 0.0 KLD)
     const occFactor = supScale;
     const lfMult = 1 - (state.lowFlowPct / 100);
     const domKld = (3000 * 20 + 2000 * 5) * occFactor * lfMult / 1000;
@@ -1396,7 +1595,8 @@ svg { max-width: 100%; height: auto; }
     const evapBase = state.dcs ? 0 : (state.ecbcTier === "base" ? 121.5 : state.ecbcTier === "ecbc" ? 102 : state.ecbcTier === "ecbc_plus" ? 90 : 81.0) * supScale;
     const evapKld = evapBase * (1 - state.dryTrimPct / 100);
     const blowdownKld = state.dcs ? 0 : evapKld / (state.coc - 1);
-    const ctMakeupKld = state.dcs ? 0 : (evapKld + blowdownKld + 0.1 * (1 - state.dryTrimPct / 100));
+    const driftKld = state.dcs ? 0 : 0.1 * (1 - state.dryTrimPct / 100);
+    const ctMakeupKld = state.dcs ? 0 : (evapKld + blowdownKld + driftKld);
 
     const ahuCondKld = (c.condRate * state.superGia / 1000) * (state.ecbcTier === "base" ? 1.15 : 1.0);
     const nonPotDemand = flushKld + landKld + ctMakeupKld;
@@ -1407,8 +1607,14 @@ svg { max-width: 100%; height: auto; }
     const effCatchment = 4475; // m2 effective catchment on 10,450 m2 plot
     const annualRwhKl = effCatchment * (c.rainMm / 1000) * 0.85;
     const rwhDailyAvg = annualRwhKl / 365;
+    const rwhUsedKld = Math.min(dryFreshNonPot, rwhDailyAvg);
+    const annualFreshNonPot = Math.max(0, dryFreshNonPot - rwhUsedKld);
+    const totalAnnualFreshKld = domKld + annualFreshNonPot;
+    const reclaimedSurplusKld = Math.max(0, nonPotSupplied - nonPotDemand);
+    const totalWaterDemandKld = domKld + nonPotDemand;
+    const totalWaterSupplyKld = totalAnnualFreshKld + rwhUsedKld + mbrKld + ahuCondKld - reclaimedSurplusKld;
 
-    const b7T = (totalDryFreshKld * 0.365 * 1.2) * RSP * gridEF;
+    const b7T = (totalAnnualFreshKld * 0.365 * 1.2) * RSP * gridEF;
     const c1c4T = 0.035 * totA1A3 + 12.0 * totBua / 1000;
     const modDT = -(totSteelT * 0.45 + totConcM3 * 0.012);
 
@@ -1417,19 +1623,27 @@ svg { max-width: 100%; height: auto; }
 
     return {
       c, totBua, subTotalT, supStructT, structA1A3, l04T, outriggerT, parkingDeltaT, b3TotalT, stackerT,
-      facadeA1A3, mepA1A3, finA1A3, totA1A3, a4T, a5T, upfrontA1A5,
+      facadeA1A3, baseFacadeT, mepA1A3, finA1A3, totA1A3, a4T, a5T, upfrontA1A5,
+      m40Ecf, m50Ecf, m60Ecf, rebarEcf, subC, supSlabC, supCoreC, totRebarT, l04SteelT, outriggerSteelT, cwAreaM2, totConcM3, totSteelT,
       b1T, b2b3T, b4b5T, b1b5T, b6T, b7T, c1c4T, modDT, totalWlcT, totEmbodiedT, gridEF,
       adjEpi, totalDemandMwh, superMwh, baseBldgMwh,
-      roofKwp, bipvKwp, bipvModules, totKwp, roofMwh, bipvS_Mwh, bipvE_Mwh, bipvW_Mwh, bipvPod_Mwh, bipvTotalMwh, onsitePvMwh,
+      pDeratedPeak, deratePct, etaSys, PR_FACADE,
+      roofKwp, bipvKwp, bipvModules, modS, modE, modW, modN, modPod, bipvS_kwp, bipvE_kwp, bipvW_kwp, bipvN_kwp, bipvPod_kwp,
+      totKwp, roofMwh, bipvS_Mwh, bipvE_Mwh, bipvW_Mwh, bipvN_Mwh, bipvPod_Mwh, bipvTotalMwh, onsitePvMwh,
       ppaMwh, netGridMwh, oaPeakKw, ervSavedKw, ervSavedTR,
-      domKld, flushKld, landKld, ctMakeupKld, evapKld, blowdownKld, sewageKld, mbrKld, ahuCondKld,
-      nonPotDemand, nonPotSupplied, dryFreshNonPot, totalDryFreshKld, annualRwhKl, rwhDailyAvg
+      domKld, flushKld, landKld, ctMakeupKld, evapKld, blowdownKld, driftKld, sewageKld, mbrKld, ahuCondKld,
+      nonPotDemand, nonPotSupplied, dryFreshNonPot, totalDryFreshKld, annualRwhKl, rwhDailyAvg,
+      rwhUsedKld, annualFreshNonPot, totalAnnualFreshKld, reclaimedSurplusKld, totalWaterDemandKld, totalWaterSupplyKld
     };
   }
 
+  let latestModel = null;
+
   function render() {
     const m = computeModel();
+    latestModel = m;
     const a1a5_m2 = m.upfrontA1A5 * 1000 / m.totBua;
+    const a1a5_gfa = m.upfrontA1A5 * 1000 / state.superGia;
     const subShare = m.subTotalT / m.structA1A3 * 100;
     const wlc_m2 = m.totalWlcT * 1000 / m.totBua;
     const embShare = m.totEmbodiedT / m.totalWlcT * 100;
@@ -1440,19 +1654,22 @@ svg { max-width: 100%; height: auto; }
     $("strip-city-flag").innerHTML = `<span class="spec-flag">${state.city}:</span> ${m.c.dcrNote}`;
 
     // KPIs
-    $("kpi-a1a5").innerHTML = `${a1a5_m2.toFixed(1)} <small>kgCO₂e/m²</small>`;
+    $("kpi-a1a5").innerHTML = `${a1a5_m2.toFixed(1)} <small>kgCO₂e/m² BUA</small>`;
     const letiBadge = $("kpi-leti-badge");
-    if (a1a5_m2 <= 350.5) {
+    if (a1a5_m2 <= 350.0) {
       letiBadge.className = "badge badge-ok";
       letiBadge.textContent = "LETI 2030 PASS";
-    } else if (a1a5_m2 <= 450) {
+    } else if (a1a5_m2 <= 500.0) {
       letiBadge.className = "badge badge-amber";
-      letiBadge.textContent = "RIBA 2025 ONLY";
+      letiBadge.textContent = "RIBA 2030 (≤500)";
+    } else if (a1a5_m2 <= 600.0) {
+      letiBadge.className = "badge badge-amber";
+      letiBadge.textContent = "LETI / RIBA ≤600";
     } else {
       letiBadge.className = "badge badge-warn";
       letiBadge.textContent = "EXCEEDS CAP";
     }
-    $("kpi-a1a5-sub").textContent = `${fmt(m.upfrontA1A5)} tCO₂e · LETI Cap ≤350 kg/m²`;
+    $("kpi-a1a5-sub").textContent = `${fmt(m.upfrontA1A5)} t · ${a1a5_gfa.toFixed(1)} kg/m² GFA`;
 
     $("kpi-sub-share").textContent = `${subShare.toFixed(1)}%`;
     $("kpi-sub-val").textContent = `${fmt(m.subTotalT)} tCO₂e of structural A1–A3`;
@@ -1463,12 +1680,14 @@ svg { max-width: 100%; height: auto; }
     $("kpi-pv").textContent = `${pvPct.toFixed(1)}%`;
     $("kpi-pv-sub").textContent = `${fmt(m.onsitePvMwh, 0)} MWh/yr (${fmt(m.totKwp, 0)} kWp)`;
 
-    $("kpi-water").innerHTML = `${m.totalDryFreshKld.toFixed(1)} <small>KLD</small>`;
-    $("kpi-erv-sub").textContent = `ERV Shaving: ${m.ervSavedTR.toFixed(1)} TR · Cond: ${m.ahuCondKld.toFixed(1)} KLD`;
+    $("kpi-water").innerHTML = `${m.totalAnnualFreshKld.toFixed(1)} <small>KLD</small>`;
+    $("kpi-erv-sub").textContent = `Dry Peak: ${m.totalDryFreshKld.toFixed(1)} · RWH: ${m.rwhUsedKld.toFixed(1)} KLD · ERV: ${m.ervSavedTR.toFixed(1)} TR`;
 
     // Control value labels
     $("val-super-gia").textContent = `${fmt(state.superGia, 1)} m²`;
     $("val-base-gia").textContent = `${fmt(state.baseGia, 1)} m²`;
+    $("val-scm").textContent = `${state.scmPct}%`;
+    $("val-rebar-recycled").textContent = `${state.rebarRecycledPct}%`;
     $("val-erv").textContent = `${state.ervEff}%`;
     $("val-roof-pv").textContent = `${state.roofPvPct}% (${fmt(m.roofKwp, 0)} kWp)`;
     $("val-bipv").textContent = `${state.bipvPct}% (${fmt(m.bipvKwp, 0)} kWp)`;
@@ -1476,6 +1695,8 @@ svg { max-width: 100%; height: auto; }
     $("val-lowflow").textContent = `${state.lowFlowPct}%`;
     $("val-coc").textContent = `${state.coc}.0`;
     $("val-dry").textContent = `${state.dryTrimPct}%`;
+    $("val-explode").textContent = `${state.explodePct}%`;
+    $("spec-noct").textContent = `${m.pDeratedPeak.toFixed(1)} W @ ${m.c.tCellPeak}°C (−${m.deratePct.toFixed(1)}%)`;
 
     // Parking savings callout
     const savedT = m.b3TotalT - m.stackerT;
@@ -1493,6 +1714,7 @@ svg { max-width: 100%; height: auto; }
     renderMonthlyChart(m);
     renderWaterDiagram(m);
     renderRatings(m, a1a5_m2, pvPct);
+    if (typeof draw3DTower === "function") draw3DTower(m);
   }
 
   function renderWLCChart(m, a1a5_m2, wlc_m2) {
@@ -1566,7 +1788,7 @@ svg { max-width: 100%; height: auto; }
       { lbl: "Tower + L04 + Outrig", v: m.supStructT * 1000 / m.totBua, col: P.barStruct },
       { lbl: "Facade + BIPV + MEP", v: (m.facadeA1A3 + m.mepA1A3) * 1000 / m.totBua, col: P.barMid },
       { lbl: "Finishes + A4–A5", v: (m.finA1A3 + m.a4T + m.a5T) * 1000 / m.totBua, col: P.barSoft },
-      { lbl: "TOTAL UPFRONT A1–A5", v: a1a5_m2, col: a1a5_m2 <= 350.5 ? P.emerald : P.accent }
+      { lbl: "TOTAL UPFRONT A1–A5", v: a1a5_m2, col: a1a5_m2 <= 350.0 ? P.emerald : P.accent }
     ];
 
     let usvg = `<title id="upfront-svg-title">Upfront Embodied Carbon Breakdown vs LETI 2030</title>
@@ -1574,9 +1796,9 @@ svg { max-width: 100%; height: auto; }
     const x350 = uL + 350 * uScale;
     const x450 = uL + 450 * uScale;
     usvg += `<line x1="${x350.toFixed(1)}" y1="18" x2="${x350.toFixed(1)}" y2="190" stroke="${P.emerald}" stroke-dasharray="4 3" stroke-width="1.3"/>`;
-    usvg += `<text x="${x350.toFixed(1)}" y="12" fill="${P.emerald}" font-size="9" font-weight="600" font-family="Fira Code, monospace" text-anchor="middle">LETI 350</text>`;
+    usvg += `<text x="${(x350 - 3).toFixed(1)}" y="12" fill="${P.emerald}" font-size="9" font-weight="600" font-family="Fira Code, monospace" text-anchor="end">LETI ≤350</text>`;
     usvg += `<line x1="${x450.toFixed(1)}" y1="18" x2="${x450.toFixed(1)}" y2="190" stroke="${P.amber}" stroke-dasharray="4 3" stroke-width="1.3"/>`;
-    usvg += `<text x="${x450.toFixed(1)}" y="12" fill="${P.amber}" font-size="9" font-weight="600" font-family="Fira Code, monospace" text-anchor="middle">RIBA 450</text>`;
+    usvg += `<text x="${(x450 + 3).toFixed(1)}" y="12" fill="${P.amber}" font-size="9" font-weight="600" font-family="Fira Code, monospace" text-anchor="start">RIBA ≤450</text>`;
 
     rows.forEach((r, i) => {
       const y = 30 + i * 32;
@@ -1589,18 +1811,30 @@ svg { max-width: 100%; height: auto; }
 
     // Ledger table
     $("tbl-wlc").innerHTML = `
-      <thead><tr><th>EN 15978 Module</th><th class="num">tCO₂e</th><th class="num">kg/m²</th></tr></thead>
+      <thead><tr><th>EN 15978 Module</th><th class="num">tCO₂e</th><th class="num">kg/m² BUA</th><th class="num">kg/m² GFA</th></tr></thead>
       <tbody>
-        <tr><td>A1–A3 Substructure (${state.parking === "B2_Stackers" ? "B2 Stackers" : "B3 Cut"})</td><td class="num">${fmt(m.subTotalT)}</td><td class="num">${(m.subTotalT * 1000 / m.totBua).toFixed(1)}</td></tr>
-        <tr><td>A1–A3 Superstructure + L04 (${fmt(m.l04T)} t) + Outrig</td><td class="num">${fmt(m.supStructT)}</td><td class="num">${(m.supStructT * 1000 / m.totBua).toFixed(1)}</td></tr>
-        <tr><td>A1–A3 Facade, BIPV, MEP, Finishes</td><td class="num">${fmt(m.facadeA1A3 + m.mepA1A3 + m.finA1A3)}</td><td class="num">${((m.facadeA1A3 + m.mepA1A3 + m.finA1A3) * 1000 / m.totBua).toFixed(1)}</td></tr>
-        <tr><td>A4 Transport + A5 Site Process</td><td class="num">${fmt(m.a4T + m.a5T)}</td><td class="num">${((m.a4T + m.a5T) * 1000 / m.totBua).toFixed(1)}</td></tr>
-        <tr class="subtotal"><td>Subtotal Upfront (A1–A5)</td><td class="num">${fmt(m.upfrontA1A5)}</td><td class="num">${a1a5_m2.toFixed(1)}</td></tr>
-        <tr><td>B1–B5 Refrigerant, Maint., Repl.</td><td class="num">${fmt(m.b1b5T)}</td><td class="num">${(m.b1b5T * 1000 / m.totBua).toFixed(1)}</td></tr>
-        <tr><td>B6 Operational Energy (60 yrs)</td><td class="num">${fmt(m.b6T)}</td><td class="num">${(m.b6T * 1000 / m.totBua).toFixed(1)}</td></tr>
-        <tr><td>B7 Water + C1–C4 End-of-Life</td><td class="num">${fmt(m.b7T + m.c1c4T)}</td><td class="num">${((m.b7T + m.c1c4T) * 1000 / m.totBua).toFixed(1)}</td></tr>
-        <tr class="subtotal"><td>Total WLC (A1–C4)</td><td class="num">${fmt(m.totalWlcT)}</td><td class="num">${wlc_m2.toFixed(1)}</td></tr>
-        <tr><td style="color:var(--emerald)">Module D (Beyond Boundary Credit)</td><td class="num" style="color:var(--emerald)">${fmt(m.modDT)}</td><td class="num" style="color:var(--emerald)">${(m.modDT * 1000 / m.totBua).toFixed(1)}</td></tr>
+        <tr><td>A1–A3 Substructure (${state.parking === "B2_Stackers" ? "B2 Stackers" : "B3 Cut"})</td><td class="num">${fmt(m.subTotalT)}</td><td class="num">${(m.subTotalT * 1000 / m.totBua).toFixed(1)}</td><td class="num">${(m.subTotalT * 1000 / state.superGia).toFixed(1)}</td></tr>
+        <tr><td>A1–A3 Superstructure + L04 (${fmt(m.l04T)} t) + Outrig</td><td class="num">${fmt(m.supStructT)}</td><td class="num">${(m.supStructT * 1000 / m.totBua).toFixed(1)}</td><td class="num">${(m.supStructT * 1000 / state.superGia).toFixed(1)}</td></tr>
+        <tr><td>A1–A3 Facade, BIPV, MEP, Finishes</td><td class="num">${fmt(m.facadeA1A3 + m.mepA1A3 + m.finA1A3)}</td><td class="num">${((m.facadeA1A3 + m.mepA1A3 + m.finA1A3) * 1000 / m.totBua).toFixed(1)}</td><td class="num">${((m.facadeA1A3 + m.mepA1A3 + m.finA1A3) * 1000 / state.superGia).toFixed(1)}</td></tr>
+        <tr><td>A4 Transport + A5 Site Process</td><td class="num">${fmt(m.a4T + m.a5T)}</td><td class="num">${((m.a4T + m.a5T) * 1000 / m.totBua).toFixed(1)}</td><td class="num">${((m.a4T + m.a5T) * 1000 / state.superGia).toFixed(1)}</td></tr>
+        <tr class="subtotal"><td>Subtotal Upfront (A1–A5)</td><td class="num">${fmt(m.upfrontA1A5)}</td><td class="num">${a1a5_m2.toFixed(1)}</td><td class="num">${(m.upfrontA1A5 * 1000 / state.superGia).toFixed(1)}</td></tr>
+        <tr><td>B1–B5 Refrigerant, Maint., Repl.</td><td class="num">${fmt(m.b1b5T)}</td><td class="num">${(m.b1b5T * 1000 / m.totBua).toFixed(1)}</td><td class="num">${(m.b1b5T * 1000 / state.superGia).toFixed(1)}</td></tr>
+        <tr><td>B6 Operational Energy (60 yrs)</td><td class="num">${fmt(m.b6T)}</td><td class="num">${(m.b6T * 1000 / m.totBua).toFixed(1)}</td><td class="num">${(m.b6T * 1000 / state.superGia).toFixed(1)}</td></tr>
+        <tr><td>B7 Water + C1–C4 End-of-Life</td><td class="num">${fmt(m.b7T + m.c1c4T)}</td><td class="num">${((m.b7T + m.c1c4T) * 1000 / m.totBua).toFixed(1)}</td><td class="num">${((m.b7T + m.c1c4T) * 1000 / state.superGia).toFixed(1)}</td></tr>
+        <tr class="subtotal"><td>Total WLC (A1–C4)</td><td class="num">${fmt(m.totalWlcT)}</td><td class="num">${wlc_m2.toFixed(1)}</td><td class="num">${(m.totalWlcT * 1000 / state.superGia).toFixed(1)}</td></tr>
+        <tr><td style="color:var(--emerald)">Module D (Beyond Boundary Credit)</td><td class="num" style="color:var(--emerald)">${fmt(m.modDT)}</td><td class="num" style="color:var(--emerald)">${(m.modDT * 1000 / m.totBua).toFixed(1)}</td><td class="num" style="color:var(--emerald)">${(m.modDT * 1000 / state.superGia).toFixed(1)}</td></tr>
+      </tbody>`;
+
+    // A1-A3 Quantity Takeoff Table
+    $("tbl-takeoff").innerHTML = `
+      <thead><tr><th>Element / Material Spec</th><th class="num">Quantity</th><th>Unit</th><th class="num">ECF</th><th class="num">A1–A3 (tCO₂e)</th></tr></thead>
+      <tbody>
+        <tr><td>Substructure Concrete (M40 · ${CONCRETE[state.subMix].label})</td><td class="num">${fmt(m.subC, 0)}</td><td>m³</td><td class="num">${m.m40Ecf} kg/m³</td><td class="num">${fmt(m.subC * m.m40Ecf / 1000)}</td></tr>
+        <tr><td>Superstructure PT Slabs (M50 · ${state.scmPct}% SCM)</td><td class="num">${fmt(m.supSlabC, 0)}</td><td>m³</td><td class="num">${m.m50Ecf} kg/m³</td><td class="num">${fmt(m.supSlabC * m.m50Ecf / 1000)}</td></tr>
+        <tr><td>Core &amp; Columns (M60 · ${state.scmPct}% SCM)</td><td class="num">${fmt(m.supCoreC, 0)}</td><td>m³</td><td class="num">${m.m60Ecf} kg/m³</td><td class="num">${fmt(m.supCoreC * m.m60Ecf / 1000)}</td></tr>
+        <tr><td>Fe550D Reinforcement (${state.rebarRecycledPct}% Recycled Share)</td><td class="num">${fmt(m.totRebarT, 0)}</td><td>t</td><td class="num">${m.rebarEcf} kg/t</td><td class="num">${fmt(m.totRebarT * m.rebarEcf / 1000)}</td></tr>
+        <tr><td>L04 Transfer &amp; L17 Outrigger E350 Steel</td><td class="num">${fmt(m.l04SteelT + m.outriggerSteelT, 0)}</td><td>t</td><td class="num">${state.l04 === "Vierendeel_EAF" ? "650" : "2,550"} kg/t</td><td class="num">${fmt(m.l04T + m.outriggerT)}</td></tr>
+        <tr><td>Unitized Curtain Wall (1,400×4,000 mm) + BIPV</td><td class="num">${fmt(m.cwAreaM2, 0)}</td><td>m²</td><td class="num">${(m.facadeA1A3 * 1000 / m.cwAreaM2).toFixed(0)} kg/m²</td><td class="num">${fmt(m.facadeA1A3)}</td></tr>
       </tbody>`;
   }
 
@@ -1666,24 +1900,27 @@ svg { max-width: 100%; height: auto; }
     // Orientation chart
     const orients = [
       { lbl: "Roof + Canopy PV", v: m.roofMwh, col: P.link },
-      { lbl: "South BIPV (882 mod)", v: m.bipvS_Mwh, col: P.accent },
-      { lbl: "East BIPV (648 mod)", v: m.bipvE_Mwh, col: P.barStruct },
-      { lbl: "West BIPV (648 mod)", v: m.bipvW_Mwh, col: P.barMid },
-      { lbl: "Podium/L04/L17 Fins", v: m.bipvPod_Mwh, col: P.emerald }
+      { lbl: `South BIPV (${m.modS} mod)`, v: m.bipvS_Mwh, col: P.accent },
+      { lbl: `East BIPV (${m.modE} mod)`, v: m.bipvE_Mwh, col: P.barStruct },
+      { lbl: `West BIPV (${m.modW} mod)`, v: m.bipvW_Mwh, col: P.barMid },
+      { lbl: `Podium/L04/L17 (${m.modPod})`, v: m.bipvPod_Mwh, col: P.emerald }
     ];
+    if (state.northBipv) {
+      orients.push({ lbl: `North BIPV (${m.modN} mod)`, v: m.bipvN_Mwh, col: P.soft });
+    }
     const oMax = Math.max(520, ...orients.map(o => o.v)) * 1.18;
     const oScale = 250 / oMax;
     let osvg = `<title id="orient-svg-title">Solar Yield by Facade Orientation</title>
                 <desc id="orient-svg-desc">Annual MWh output split by Roof PV and South, East, West, and Podium BIPV surfaces.</desc>`;
     orients.forEach((o, i) => {
-      const y = 14 + i * 36;
+      const y = 12 + i * 36;
       const w = Math.max(2, o.v * oScale);
       osvg += `<text x="142" y="${y + 15}" fill="${P.ink}" font-size="10.5" font-weight="500" font-family="Fira Sans, sans-serif" text-anchor="end">${o.lbl}</text>`;
       osvg += `<rect x="152" y="${y}" width="${w.toFixed(1)}" height="21" rx="2" fill="${o.col}"/>`;
       osvg += `<text x="${(159 + w).toFixed(1)}" y="${y + 15}" fill="${P.ink}" font-size="10.5" font-family="Fira Code, monospace" font-weight="600">${o.v.toFixed(1)} MWh</text>`;
     });
-    osvg += `<text x="12" y="210" fill="${P.muted}" font-size="9.5" font-family="Fira Sans, sans-serif">${c.note}</text>`;
     $("svg-orient").innerHTML = osvg;
+    $("orient-note").textContent = `${state.city}: ${c.note}`;
 
     $("tbl-energy").innerHTML = `
       <thead><tr><th>Parameter</th><th class="num">Value</th><th>Unit</th></tr></thead>
@@ -1701,7 +1938,7 @@ svg { max-width: 100%; height: auto; }
 
   function renderWaterDiagram(m) {
     const P = getPalette();
-    $("water-subtitle").textContent = `${state.city} · Non-Potable Demand: ${m.nonPotDemand.toFixed(1)} KLD · Reclaimed + Condensate: ${m.nonPotSupplied.toFixed(1)} KLD`;
+    $("water-subtitle").textContent = `${state.city} · Total Demand: ${m.totalWaterDemandKld.toFixed(1)} KLD · Annual Net Fresh: ${m.totalAnnualFreshKld.toFixed(1)} KLD · Sewer: 0.0 KLD`;
 
     // Clean orthogonal connector schematic with r=8 elbows, opaque label masks, and distinct fan attach points
     const svg = `
@@ -1746,15 +1983,15 @@ svg { max-width: 100%; height: auto; }
       <!-- Nodes -->
       <!-- Node 1: Municipal Supply -->
       <rect x="28" y="32" width="184" height="76" rx="6" fill="${P.surface}" stroke="${P.link}" stroke-width="1.5"/>
-      <text x="120" y="54" font-size="11.5" font-weight="600" font-family="Fira Sans, sans-serif" fill="${P.ink}" text-anchor="middle">Fresh Municipal Supply</text>
-      <text x="120" y="76" font-size="14" font-weight="700" font-family="Fira Code, monospace" fill="${P.link}" text-anchor="middle">${m.totalDryFreshKld.toFixed(1)} KLD</text>
-      <text x="120" y="94" font-size="9.2" font-family="Fira Code, monospace" fill="${P.muted}" text-anchor="middle">Dom ${m.domKld.toFixed(1)} + Gap ${m.dryFreshNonPot.toFixed(1)}</text>
+      <text x="120" y="54" font-size="11.5" font-weight="600" font-family="Fira Sans, sans-serif" fill="${P.ink}" text-anchor="middle">Net Municipal Fresh</text>
+      <text x="120" y="76" font-size="14" font-weight="700" font-family="Fira Code, monospace" fill="${P.link}" text-anchor="middle">${m.totalAnnualFreshKld.toFixed(1)} KLD</text>
+      <text x="120" y="94" font-size="9" font-family="Fira Code, monospace" fill="${P.muted}" text-anchor="middle">Dom ${m.domKld.toFixed(1)} + Gap ${m.annualFreshNonPot.toFixed(1)} (Dry ${m.totalDryFreshKld.toFixed(1)})</text>
 
       <!-- Node 2: RWH Storage -->
       <rect x="28" y="132" width="184" height="76" rx="6" fill="${P.surface}" stroke="${P.link}" stroke-width="1.2" stroke-dasharray="4 3"/>
       <text x="120" y="154" font-size="11.5" font-weight="600" font-family="Fira Sans, sans-serif" fill="${P.ink}" text-anchor="middle">RWH Storage UGT (B2)</text>
-      <text x="120" y="176" font-size="13.5" font-weight="700" font-family="Fira Code, monospace" fill="${P.link}" text-anchor="middle">${fmt(m.annualRwhKl, 0)} KL/yr</text>
-      <text x="120" y="194" font-size="9.2" font-family="Fira Code, monospace" fill="${P.muted}" text-anchor="middle">Avg ${m.rwhDailyAvg.toFixed(1)} KLD · 4,475 m²</text>
+      <text x="120" y="176" font-size="13.5" font-weight="700" font-family="Fira Code, monospace" fill="${P.link}" text-anchor="middle">${m.rwhUsedKld.toFixed(1)} KLD Used</text>
+      <text x="120" y="194" font-size="9" font-family="Fira Code, monospace" fill="${P.muted}" text-anchor="middle">${fmt(m.annualRwhKl, 0)} KL/yr (${m.rwhDailyAvg.toFixed(1)} KLD avail)</text>
 
       <!-- Node 3: AHU Condensate -->
       <rect x="28" y="236" width="184" height="76" rx="6" fill="${P.emeraldTint}" stroke="${P.emerald}" stroke-width="1.4"/>
@@ -1767,7 +2004,7 @@ svg { max-width: 100%; height: auto; }
       <text x="446" y="54" font-size="12" font-weight="600" font-family="Fira Sans, sans-serif" fill="${P.ink}" text-anchor="middle">Building End-Use Demand</text>
       <text x="446" y="75" font-size="10.5" font-family="Fira Code, monospace" fill="${P.ink}" text-anchor="middle">Dom ${m.domKld.toFixed(1)} · Flush ${m.flushKld.toFixed(1)} KLD</text>
       <text x="446" y="94" font-size="10.5" font-family="Fira Code, monospace" fill="${P.accent}" text-anchor="middle">CT Makeup: ${m.ctMakeupKld.toFixed(1)} KLD</text>
-      <text x="446" y="114" font-size="9.2" font-family="Fira Code, monospace" fill="${P.muted}" text-anchor="middle">Low-Flow −${state.lowFlowPct}% · Land ${m.landKld.toFixed(1)} KLD</text>
+      <text x="446" y="114" font-size="9.2" font-family="Fira Code, monospace" fill="${P.muted}" text-anchor="middle">Land ${m.landKld.toFixed(1)} · Total ${m.totalWaterDemandKld.toFixed(1)} KLD</text>
 
       <!-- Node 5: Sewage Collection -->
       <rect x="660" y="36" width="232" height="84" rx="6" fill="${P.surface}" stroke="${P.muted}" stroke-width="1.4"/>
@@ -1785,35 +2022,40 @@ svg { max-width: 100%; height: auto; }
       <!-- Node 7: Non-Potable Reuse Hub -->
       <rect x="336" y="216" width="220" height="96" rx="6" fill="${P.surface}" stroke="${P.emerald}" stroke-width="1.5"/>
       <text x="446" y="240" font-size="11.5" font-weight="600" font-family="Fira Sans, sans-serif" fill="${P.ink}" text-anchor="middle">Non-Potable Reuse Hub</text>
-      <text x="446" y="261" font-size="10.5" font-family="Fira Code, monospace" fill="${P.emerald}" text-anchor="middle">100% Flush + Landscape Met</text>
+      <text x="446" y="261" font-size="10" font-family="Fira Code, monospace" fill="${P.emerald}" text-anchor="middle">${m.reclaimedSurplusKld > 0.05 ? `Demand Met · +${m.reclaimedSurplusKld.toFixed(1)} KLD Surplus` : `Reclaimed ${m.nonPotSupplied.toFixed(1)} / ${m.nonPotDemand.toFixed(1)} KLD`}</text>
       <text x="446" y="280" font-size="10.5" font-family="Fira Code, monospace" fill="${P.ink}" text-anchor="middle">${state.dcs ? "District Cooling ETS (0 CT)" : `CT CoC ${state.coc} · ${state.dryTrimPct}% Dry Trim`}</text>
-      <text x="446" y="299" font-size="9.2" font-family="Fira Code, monospace" fill="${P.muted}" text-anchor="middle">Evap ${m.evapKld.toFixed(1)} + Blow ${m.blowdownKld.toFixed(1)} KLD</text>
+      <text x="446" y="299" font-size="9.2" font-family="Fira Code, monospace" fill="${P.muted}" text-anchor="middle">${state.dcs ? "Surplus → Recharge / RO / ETS" : `Evap ${m.evapKld.toFixed(1)} + Blow ${m.blowdownKld.toFixed(1)} KLD`}</text>
 
       <!-- Bottom Legend Strip -->
       <line x1="28" y1="340" x2="892" y2="340" stroke="${P.border}" stroke-width="1"/>
       <line x1="36" y1="362" x2="64" y2="362" stroke="${P.link}" stroke-width="2.5"/>
-      <text x="72" y="366" font-size="10" font-family="Fira Sans, sans-serif" fill="${P.muted}">Fresh / RWH Potable Stream</text>
-      <line x1="244" y1="362" x2="272" y2="362" stroke="${P.muted}" stroke-width="2.5"/>
-      <text x="280" y="366" font-size="10" font-family="Fira Sans, sans-serif" fill="${P.muted}">Raw Sewage to B2 STP</text>
-      <line x1="436" y1="362" x2="464" y2="362" stroke="${P.emerald}" stroke-width="2.5"/>
-      <text x="472" y="366" font-size="10" font-family="Fira Sans, sans-serif" fill="${P.muted}">Reclaimed MBR + AHU Condensate Closed Loop (0.0 KLD Outfall)</text>
+      <text x="72" y="366" font-size="10" font-family="Fira Sans, sans-serif" fill="${P.muted}">Fresh / RWH Stream</text>
+      <line x1="220" y1="362" x2="248" y2="362" stroke="${P.muted}" stroke-width="2.5"/>
+      <text x="256" y="366" font-size="10" font-family="Fira Sans, sans-serif" fill="${P.muted}">Raw Sewage (90% of Dom+Flush)</text>
+      <line x1="464" y1="362" x2="492" y2="362" stroke="${P.emerald}" stroke-width="2.5"/>
+      <text x="500" y="366" font-size="10" font-family="Fira Sans, sans-serif" fill="${P.muted}">Closed-Loop MBR + Condensate (0.0 KLD Sewer Outfall)</text>
     `;
     $("svg-water").innerHTML = svg;
 
     $("tbl-water").innerHTML = `
-      <thead><tr><th>Water Stream</th><th class="num">KLD</th><th>Source / Disposition</th></tr></thead>
+      <thead><tr><th>Mass Balance Stream</th><th class="num">KLD</th><th>Role / Disposition</th></tr></thead>
       <tbody>
         <tr><td>Potable Domestic</td><td class="num">${m.domKld.toFixed(1)}</td><td>Municipal / RO Drinking</td></tr>
-        <tr><td>WC / Urinal Flushing</td><td class="num">${m.flushKld.toFixed(1)}</td><td>100% MBR Reclaimed</td></tr>
-        <tr><td>Cooling Tower Makeup</td><td class="num">${m.ctMakeupKld.toFixed(1)}</td><td>${state.dcs ? "Eliminated via District Cooling ETS" : "MBR Surplus + Condensate + RWH"}</td></tr>
-        <tr><td>Landscape Drip</td><td class="num">${m.landKld.toFixed(1)}</td><td>100% MBR Reclaimed</td></tr>
-        <tr class="subtotal"><td style="color:var(--emerald)">MBR + UF + UV Yield (92%)</td><td class="num" style="color:var(--emerald)">${m.mbrKld.toFixed(1)}</td><td>Zero Sewer Discharge (0.0 KLD)</td></tr>
-        <tr><td style="color:var(--emerald)">AHU Coil Condensate</td><td class="num" style="color:var(--emerald)">${m.ahuCondKld.toFixed(1)}</td><td>High-Purity Soft CT Feed</td></tr>
+        <tr><td>WC / Urinal Flushing</td><td class="num">${m.flushKld.toFixed(1)}</td><td>Non-Potable Reuse</td></tr>
+        <tr><td>Cooling Tower Makeup</td><td class="num">${m.ctMakeupKld.toFixed(1)}</td><td>${state.dcs ? "Eliminated via District Cooling ETS" : `Evap ${m.evapKld.toFixed(1)} + Blow ${m.blowdownKld.toFixed(1)} + Drift ${m.driftKld.toFixed(1)}`}</td></tr>
+        <tr><td>Landscape Drip (~2,733 m²)</td><td class="num">${m.landKld.toFixed(1)}</td><td>Non-Potable Reuse</td></tr>
+        <tr class="subtotal"><td>Total End-Use Demand</td><td class="num">${m.totalWaterDemandKld.toFixed(1)}</td><td>100% Accounted</td></tr>
+        <tr><td>Net Municipal Fresh (Annual Avg)</td><td class="num">${m.totalAnnualFreshKld.toFixed(1)}</td><td>Dom ${m.domKld.toFixed(1)} + Non-Pot Gap ${m.annualFreshNonPot.toFixed(1)}</td></tr>
+        <tr><td>RWH Storage Used (B2 UGT)</td><td class="num">${m.rwhUsedKld.toFixed(1)}</td><td>From ${m.rwhDailyAvg.toFixed(1)} KLD annual RWH (${fmt(m.annualRwhKl, 0)} KL/yr)</td></tr>
+        <tr><td style="color:var(--emerald)">MBR + UF + UV STP Yield (92%)</td><td class="num" style="color:var(--emerald)">${m.mbrKld.toFixed(1)}</td><td>92% × ${m.sewageKld.toFixed(1)} KLD sewage</td></tr>
+        <tr><td style="color:var(--emerald)">AHU Coil Condensate</td><td class="num" style="color:var(--emerald)">${m.ahuCondKld.toFixed(1)}</td><td>Low-TDS Cooling/Reuse Feed</td></tr>
+        ${m.reclaimedSurplusKld > 0.05 ? `<tr><td style="color:var(--amber)">Less: Reclaimed Surplus Export</td><td class="num" style="color:var(--amber)">−${m.reclaimedSurplusKld.toFixed(1)}</td><td>To Groundwater Recharge / RO Polishing / ETS</td></tr>` : ""}
+        <tr class="subtotal"><td>Net Balanced Supply</td><td class="num">${m.totalWaterSupplyKld.toFixed(1)}</td><td>Sewer Discharge = 0.0 KLD (ZLD)</td></tr>
       </tbody>`;
 
     $("water-notes").innerHTML = `
-      <p><strong style="color:var(--ink)">${state.city} RWH Catchment:</strong> <strong>${fmt(m.annualRwhKl, 0)} KL/yr</strong> captured from 4,475 m² effective roof/podium area (${m.c.rainMm} mm/yr rainfall, ${m.c.monsoonDays} monsoon days).</p>
-      <p style="margin-top:0.55rem"><strong style="color:var(--ink)">Dry-Season Non-Potable Deficit:</strong> Currently <strong>${m.dryFreshNonPot.toFixed(1)} KLD</strong>. Toggle <em>GIFT-Style District Cooling ETS</em> or push <em>CoC → 10</em> and <em>Adiabatic Trim → 50%</em> to drop non-potable fresh water makeup to zero in water-stressed Ahmedabad/Hyderabad.</p>`;
+      <p><strong style="color:var(--ink)">Mass Balance Closure:</strong> Municipal (${m.totalAnnualFreshKld.toFixed(1)}) + RWH (${m.rwhUsedKld.toFixed(1)}) + MBR STP (${m.mbrKld.toFixed(1)}) + Condensate (${m.ahuCondKld.toFixed(1)})${m.reclaimedSurplusKld > 0.05 ? ` − Surplus (${m.reclaimedSurplusKld.toFixed(1)})` : ""} = <strong>${m.totalWaterSupplyKld.toFixed(1)} KLD</strong> ≡ Total Demand (<strong>${m.totalWaterDemandKld.toFixed(1)} KLD</strong>). Residual sewer discharge: <strong>0.0 KLD</strong>.</p>
+      <p style="margin-top:0.55rem"><strong style="color:var(--ink)">${state.city} RWH &amp; Dry-Season Peak:</strong> <strong>${fmt(m.annualRwhKl, 0)} KL/yr</strong> (${m.rwhDailyAvg.toFixed(1)} KLD avg) from 4,475 m² catchment (${m.c.rainMm} mm/yr). Without stored RWH on peak dry days, non-potable gap is <strong>${m.dryFreshNonPot.toFixed(1)} KLD</strong> (Total Dry Fresh = <strong>${m.totalDryFreshKld.toFixed(1)} KLD</strong>).</p>`;
   }
 
   function renderRatings(m, a1a5_m2, pvPct) {
@@ -1937,6 +2179,405 @@ svg { max-width: 100%; height: auto; }
     });
   });
 
+  // =========================================================================
+  // TRUE 3D PROJECTED ORBIT / ISOMETRIC TOWER MASSING ENGINE (MHR-140)
+  // =========================================================================
+  const cam3d = {
+    yaw: -0.66,   // radians around Z
+    pitch: 0.44,  // radians tilt
+    zoom: 1.0,
+    sunPhase: 0.58,
+    sunAnim: !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches),
+    dragging: false,
+    lastX: 0,
+    lastY: 0
+  };
+  const CAM_PRESETS = {
+    iso:  { yaw: -0.66, pitch: 0.44, zoom: 1.0 },
+    sw:   { yaw: -2.28, pitch: 0.34, zoom: 1.1 },
+    roof: { yaw: -0.26, pitch: 1.32, zoom: 1.08 }
+  };
+
+  function irrToHeatmapColor(irr, alpha) {
+    // Map 300..1100 kWh/m2/yr -> Slate-Blue (#3b82f6) -> Amber (#f59e0b) -> Solar Coral (#f97316 / #ef4444)
+    const t = Math.max(0, Math.min(1, (irr - 300) / 800));
+    let r, g, b;
+    if (t < 0.5) {
+      const k = t * 2;
+      r = Math.round(59 + k * (245 - 59));
+      g = Math.round(130 + k * (158 - 130));
+      b = Math.round(246 + k * (11 - 246));
+    } else {
+      const k = (t - 0.5) * 2;
+      r = Math.round(245 + k * (239 - 245));
+      g = Math.round(158 + k * (68 - 158));
+      b = Math.round(11 + k * (44 - 11));
+    }
+    return `rgba(${r},${g},${b},${alpha})`;
+  }
+
+  function project3D(x, y, z, cx, cy, scale) {
+    // World: x (+East), y (+North), z (+Up, centered around z=68 m)
+    const zc = z - 66;
+    const cyaw = Math.cos(cam3d.yaw), syaw = Math.sin(cam3d.yaw);
+    const x1 = x * cyaw - y * syaw;
+    const y1 = x * syaw + y * cyaw;
+    const cp = Math.cos(cam3d.pitch), sp = Math.sin(cam3d.pitch);
+    const y2 = y1 * cp - zc * sp;
+    const z2 = y1 * sp + zc * cp;
+    // Perspective projection (camera distance 460 m)
+    const dist = 460;
+    const persp = dist / Math.max(120, dist - y2);
+    return {
+      sx: cx + x1 * scale * persp,
+      sy: cy - z2 * scale * persp,
+      depth: y2
+    };
+  }
+
+  function draw3DTower(m) {
+    const canvas = $("canvas-3d-tower");
+    if (!canvas || !canvas.getContext) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const model = m || latestModel || computeModel();
+    const P = getPalette();
+    const rect = canvas.getBoundingClientRect ? canvas.getBoundingClientRect() : { width: 820, height: 440 };
+    const W = Math.max(320, rect.width || 820);
+    const H = Math.max(260, rect.height || 440);
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    if (canvas.width !== Math.round(W * dpr) || canvas.height !== Math.round(H * dpr)) {
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(H * dpr);
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+
+    const cx = W * 0.5;
+    const cy = H * 0.53;
+    const scale = Math.min(W, H) / 195 * cam3d.zoom;
+    const exp = (state.explodePct / 100) * 14; // explode vertical gap in meters
+    const c = model.c;
+    const isDark = document.documentElement.getAttribute("data-theme") !== "light";
+
+    // 1. Ground Plot (110 x 95 m) + Compass Axes
+    const plotPts = [
+      project3D(-55, -47.5, 0, cx, cy, scale),
+      project3D( 55, -47.5, 0, cx, cy, scale),
+      project3D( 55,  47.5, 0, cx, cy, scale),
+      project3D(-55,  47.5, 0, cx, cy, scale)
+    ];
+    ctx.beginPath();
+    plotPts.forEach((p, i) => i === 0 ? ctx.moveTo(p.sx, p.sy) : ctx.lineTo(p.sx, p.sy));
+    ctx.closePath();
+    ctx.fillStyle = isDark ? "rgba(255,255,255,0.03)" : "rgba(0,0,0,0.04)";
+    ctx.fill();
+    ctx.strokeStyle = P.borderStrong;
+    ctx.lineWidth = 1.2;
+    ctx.setLineDash([5, 4]);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Cardinal markers
+    ctx.font = "600 12px 'Fira Code', monospace";
+    ctx.fillStyle = P.muted;
+    ctx.textAlign = "center";
+    [
+      { lbl: "N", x: 0, y: 56 },
+      { lbl: "S (BIPV)", x: 0, y: -56 },
+      { lbl: "E (BIPV)", x: 63, y: 0 },
+      { lbl: "W (BIPV)", x: -63, y: 0 }
+    ].forEach(pt => {
+      const p = project3D(pt.x, pt.y, 0, cx, cy, scale);
+      ctx.fillText(pt.lbl, p.sx, p.sy + 4);
+    });
+
+    // 2. Collect 3D Faces for Painter's Algorithm (Back-to-Front)
+    const faces = [];
+    const lines3d = [];
+
+    function addBox(x0, x1, y0, y1, z0, z1, opts) {
+      const v = [
+        [x0, y0, z0], [x1, y0, z0], [x1, y1, z0], [x0, y1, z0],
+        [x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]
+      ].map(([x, y, z]) => project3D(x, y, z, cx, cy, scale));
+
+      const quads = [
+        { idx: [0, 1, 5, 4], dir: "S", fill: opts.sFill || opts.sideFill },
+        { idx: [1, 2, 6, 5], dir: "E", fill: opts.eFill || opts.sideFill },
+        { idx: [2, 3, 7, 6], dir: "N", fill: opts.nFill || opts.sideFill },
+        { idx: [3, 0, 4, 7], dir: "W", fill: opts.wFill || opts.sideFill },
+        { idx: [4, 5, 6, 7], dir: "TOP", fill: opts.topFill }
+      ];
+      quads.forEach(q => {
+        const pts = q.idx.map(i => v[i]);
+        const depth = pts.reduce((s, p) => s + p.depth, 0) / 4;
+        faces.push({ pts, depth, fill: q.fill, stroke: opts.stroke || P.borderStrong, lw: opts.lw || 1 });
+      });
+    }
+
+    function addBipvBands(x0, x1, y0, y1, zStart, floors, f2f, dirs) {
+      if (state.bipvPct <= 0) return;
+      const spH = 1.05; // 1,050 mm spandrel height
+      for (let f = 0; f < floors; f++) {
+        const zb = zStart + f * f2f;
+        const zt = zb + spH;
+        dirs.forEach(d => {
+          let pts3d, irr;
+          if (d === "S") {
+            pts3d = [[x0, y0 - 0.12, zb], [x1, y0 - 0.12, zb], [x1, y0 - 0.12, zt], [x0, y0 - 0.12, zt]];
+            irr = c.sVert;
+          } else if (d === "E") {
+            pts3d = [[x1 + 0.12, y0, zb], [x1 + 0.12, y1, zb], [x1 + 0.12, y1, zt], [x1 + 0.12, y0, zt]];
+            irr = c.eVert;
+          } else if (d === "W") {
+            pts3d = [[x0 - 0.12, y1, zb], [x0 - 0.12, y0, zb], [x0 - 0.12, y0, zt], [x0 - 0.12, y1, zt]];
+            irr = c.wVert;
+          } else {
+            pts3d = [[x1, y1 + 0.12, zb], [x0, y1 + 0.12, zb], [x0, y1 + 0.12, zt], [x1, y1 + 0.12, zt]];
+            irr = c.nVert;
+          }
+          const pts = pts3d.map(([x, y, z]) => project3D(x, y, z, cx, cy, scale));
+          const depth = pts.reduce((s, p) => s + p.depth, 0) / 4 + 0.5;
+          const fill = state.heatmap
+            ? irrToHeatmapColor(irr, 0.88)
+            : (d === "N" ? "rgba(100,116,139,0.72)" : "rgba(224,90,54,0.82)");
+          faces.push({ pts, depth, fill, stroke: isDark ? "rgba(255,255,255,0.22)" : "rgba(0,0,0,0.22)", lw: 0.6 });
+        });
+      }
+    }
+
+    const baseWall = isDark ? "rgba(38, 42, 54, 0.88)" : "rgba(215, 220, 228, 0.88)";
+    const topWall = isDark ? "rgba(54, 60, 76, 0.92)" : "rgba(235, 238, 242, 0.94)";
+    const glassWall = isDark ? "rgba(56, 118, 168, 0.42)" : "rgba(96, 165, 250, 0.34)";
+    const glassTop = isDark ? "rgba(70, 90, 120, 0.86)" : "rgba(220, 232, 248, 0.92)";
+    const activeDirs = state.northBipv ? ["S", "E", "W", "N"] : ["S", "E", "W"];
+
+    // Zone 1: Podium (67.2 x 50.4 m, 0 to 18.9 m)
+    addBox(-33.6, 33.6, -25.2, 25.2, 0, 18.9, {
+      sideFill: baseWall, topFill: topWall, stroke: P.borderStrong, lw: 1.1
+    });
+    addBipvBands(-33.6, 33.6, -25.2, 25.2, 5.4, 3, 4.5, activeDirs);
+
+    // Podium Canopy PV (at z = 19.2 m on South/West exposed podium deck)
+    if (state.roofPvPct > 0) {
+      const pvPts = [[-31, -23.5, 19.3], [31, -23.5, 19.3], [31, -18.5, 19.3], [-31, -18.5, 19.3]]
+        .map(([x, y, z]) => project3D(x, y, z, cx, cy, scale));
+      faces.push({ pts: pvPts, depth: pvPts.reduce((s, p) => s + p.depth, 0) / 4 + 0.6, fill: "rgba(37, 99, 235, 0.84)", stroke: P.link, lw: 1 });
+    }
+
+    // Zone 2: L04 Transfer Truss (50.4 x 33.6 m, 18.9 to 24.0 m)
+    const zL04 = 18.9 + exp * 1.0;
+    addBox(-25.2, 25.2, -16.8, 16.8, zL04, zL04 + 5.1, {
+      sideFill: isDark ? "rgba(224,90,54,0.22)" : "rgba(191,69,32,0.18)",
+      topFill: topWall, stroke: P.accent, lw: 1.2
+    });
+    for (let bx = -25.2; bx < 25.2; bx += 8.4) {
+      lines3d.push({ a: [bx, -16.8, zL04], b: [bx + 8.4, -16.8, zL04 + 5.1], col: P.accent, lw: 1.3 });
+      lines3d.push({ a: [bx + 8.4, -16.8, zL04], b: [bx, -16.8, zL04 + 5.1], col: P.accent, lw: 1.3 });
+    }
+
+    // Zone 3: Low-Rise Tower (50.4 x 33.6 m, 24.0 to 72.0 m, 12F)
+    const zLR = 24.0 + exp * 2.0;
+    addBox(-25.2, 25.2, -16.8, 16.8, zLR, zLR + 48.0, {
+      sideFill: glassWall, topFill: glassTop, stroke: P.borderStrong, lw: 1.0
+    });
+    addBipvBands(-25.2, 25.2, -16.8, 16.8, zLR, 12, 4.0, activeDirs);
+
+    // Zone 4: L17 Outrigger / PHE (50.4 x 33.6 m, 72.0 to 77.6 m)
+    const zL17 = 72.0 + exp * 3.0;
+    addBox(-25.2, 25.2, -16.8, 16.8, zL17, zL17 + 5.6, {
+      sideFill: isDark ? "rgba(16,185,129,0.24)" : "rgba(21,110,87,0.20)",
+      topFill: topWall, stroke: P.emerald, lw: 1.2
+    });
+    for (let bx = -25.2; bx < 25.2; bx += 8.4) {
+      lines3d.push({ a: [bx, -16.8, zL17], b: [bx + 8.4, -16.8, zL17 + 5.6], col: P.emerald, lw: 1.3 });
+    }
+
+    // Zone 5: High-Rise Tower (42.0 x 33.6 m, 8.4 m West setback -> x in [-16.8, +25.2], 77.6 to 137.6 m, 15F)
+    const zHR = 77.6 + exp * 4.0;
+    addBox(-16.8, 25.2, -16.8, 16.8, zHR, zHR + 60.0, {
+      sideFill: glassWall, topFill: glassTop, stroke: P.borderStrong, lw: 1.0
+    });
+    addBipvBands(-16.8, 25.2, -16.8, 16.8, zHR, 15, 4.0, activeDirs);
+
+    // Zone 6: Crown (+137.6 to +140.0 m) + Rooftop PV Array
+    const zCr = zHR + 60.0 + exp * 4.5;
+    addBox(-16.8, 25.2, -16.8, 16.8, zCr, zCr + 2.4, {
+      sideFill: baseWall, topFill: topWall, stroke: P.borderStrong, lw: 1.1
+    });
+    if (state.roofPvPct > 0) {
+      const cols = 4, rows = 3;
+      for (let r = 0; r < rows; r++) {
+        for (let k = 0; k < cols; k++) {
+          const px0 = -13 + k * 9.0, px1 = px0 + 7.2;
+          const py0 = -13 + r * 9.0, py1 = py0 + 7.0;
+          const pv = [[px0, py0, zCr + 2.6], [px1, py0, zCr + 2.6], [px1, py1, zCr + 3.8], [px0, py1, zCr + 3.8]]
+            .map(([x, y, z]) => project3D(x, y, z, cx, cy, scale));
+          faces.push({ pts: pv, depth: pv.reduce((s, p) => s + p.depth, 0) / 4 + 0.8, fill: "rgba(37, 99, 235, 0.90)", stroke: "#93c5fd", lw: 0.9 });
+        }
+      }
+    }
+
+    // Sort all faces back-to-front
+    faces.sort((a, b) => a.depth - b.depth);
+    faces.forEach(f => {
+      ctx.beginPath();
+      f.pts.forEach((p, i) => i === 0 ? ctx.moveTo(p.sx, p.sy) : ctx.lineTo(p.sx, p.sy));
+      ctx.closePath();
+      ctx.fillStyle = f.fill;
+      ctx.fill();
+      ctx.strokeStyle = f.stroke;
+      ctx.lineWidth = f.lw;
+      ctx.stroke();
+    });
+
+    // Truss lines
+    lines3d.forEach(l => {
+      const pa = project3D(l.a[0], l.a[1], l.a[2], cx, cy, scale);
+      const pb = project3D(l.b[0], l.b[1], l.b[2], cx, cy, scale);
+      ctx.beginPath();
+      ctx.moveTo(pa.sx, pa.sy);
+      ctx.lineTo(pb.sx, pb.sy);
+      ctx.strokeStyle = l.col;
+      ctx.lineWidth = l.lw;
+      ctx.stroke();
+    });
+
+    // 3. Animated 3D Sun-Vector Indicator (latitude-aware)
+    const latRad = (c.lat * Math.PI) / 180;
+    const hrAngle = (cam3d.sunPhase - 0.5) * Math.PI * 0.85; // East -> Noon -> West
+    const sunAlt = Math.max(0.32, (Math.PI / 2 - latRad) * Math.cos(hrAngle * 0.65));
+    const sunR = 88;
+    const sunX = sunR * Math.sin(hrAngle);
+    const sunY = -sunR * Math.cos(hrAngle) * Math.sin(latRad + 0.25);
+    const sunZ = 75 + sunR * Math.sin(sunAlt) * 0.85;
+
+    // Sun arc
+    ctx.beginPath();
+    for (let i = 0; i <= 24; i++) {
+      const pPhase = i / 24;
+      const ha = (pPhase - 0.5) * Math.PI * 0.85;
+      const sa = Math.max(0.32, (Math.PI / 2 - latRad) * Math.cos(ha * 0.65));
+      const pt = project3D(sunR * Math.sin(ha), -sunR * Math.cos(ha) * Math.sin(latRad + 0.25), 75 + sunR * Math.sin(sa) * 0.85, cx, cy, scale);
+      if (i === 0) ctx.moveTo(pt.sx, pt.sy); else ctx.lineTo(pt.sx, pt.sy);
+    }
+    ctx.strokeStyle = "rgba(245, 158, 11, 0.45)";
+    ctx.lineWidth = 1.4;
+    ctx.setLineDash([4, 4]);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    const pSun = project3D(sunX, sunY, sunZ, cx, cy, scale);
+    const pTarget = project3D(4, 0, 82 + exp * 2.5, cx, cy, scale);
+    ctx.beginPath();
+    ctx.moveTo(pSun.sx, pSun.sy);
+    ctx.lineTo(pTarget.sx, pTarget.sy);
+    ctx.strokeStyle = P.amber;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.arc(pSun.sx, pSun.sy, 8, 0, Math.PI * 2);
+    ctx.fillStyle = "#f59e0b";
+    ctx.fill();
+    ctx.strokeStyle = "#fef3c7";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // 4. Heatmap Legend Overlay (top-right)
+    if (state.heatmap) {
+      const lx = W - 186, ly = 14, lw = 170;
+      ctx.fillStyle = isDark ? "rgba(17,17,22,0.82)" : "rgba(255,255,255,0.88)";
+      ctx.strokeStyle = P.borderStrong;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.roundRect ? ctx.roundRect(lx, ly, lw, 68, 8) : ctx.rect(lx, ly, lw, 68);
+      ctx.fill();
+      ctx.stroke();
+      ctx.font = "600 11.5px 'Fira Code', monospace";
+      ctx.fillStyle = P.ink;
+      ctx.textAlign = "left";
+      ctx.fillText("BIPV IRRADIANCE", lx + 10, ly + 18);
+      for (let i = 0; i < 140; i++) {
+        ctx.fillStyle = irrToHeatmapColor(300 + (i / 140) * 800, 0.95);
+        ctx.fillRect(lx + 10 + i, ly + 26, 2, 10);
+      }
+      ctx.font = "500 10.5px 'Fira Code', monospace";
+      ctx.fillStyle = P.muted;
+      ctx.fillText("300", lx + 10, ly + 52);
+      ctx.fillText("1100 kWh/m²", lx + 82, ly + 52);
+    }
+
+    $("tower3d-hud").innerHTML =
+      `<strong>${state.city} (${c.lat}°N)</strong> · S ${c.sVert} · E ${c.eVert} · W ${c.wVert} kWh/m²·yr · <strong>${fmt(model.totKwp, 0)} kWp</strong>`;
+  }
+
+  // 3D Orbit Pointer & Wheel Interactions
+  (function bind3DCanvas() {
+    const canvas = $("canvas-3d-tower");
+    if (!canvas) return;
+    canvas.addEventListener("pointerdown", e => {
+      cam3d.dragging = true;
+      cam3d.lastX = e.clientX;
+      cam3d.lastY = e.clientY;
+      if (canvas.setPointerCapture) canvas.setPointerCapture(e.pointerId);
+    });
+    canvas.addEventListener("pointermove", e => {
+      if (!cam3d.dragging) return;
+      const dx = e.clientX - cam3d.lastX;
+      const dy = e.clientY - cam3d.lastY;
+      cam3d.lastX = e.clientX;
+      cam3d.lastY = e.clientY;
+      cam3d.yaw += dx * 0.009;
+      cam3d.pitch = Math.max(0.08, Math.min(1.45, cam3d.pitch + dy * 0.008));
+      document.querySelectorAll("[data-cam]").forEach(b => b.classList.remove("active", "accent-btn"));
+      draw3DTower(latestModel);
+    });
+    const endDrag = () => { cam3d.dragging = false; };
+    canvas.addEventListener("pointerup", endDrag);
+    canvas.addEventListener("pointercancel", endDrag);
+    canvas.addEventListener("wheel", e => {
+      e.preventDefault();
+      cam3d.zoom = Math.max(0.55, Math.min(2.0, cam3d.zoom * (e.deltaY > 0 ? 0.92 : 1.08)));
+      draw3DTower(latestModel);
+    }, { passive: false });
+
+    if (window.ResizeObserver) {
+      new ResizeObserver(() => draw3DTower(latestModel)).observe(canvas.parentElement);
+    }
+  })();
+
+  // Sun-vector animation loop (guarded by prefers-reduced-motion)
+  let sunRaf = null;
+  function tickSun() {
+    if (cam3d.sunAnim && $("tab-bipv").classList.contains("active")) {
+      cam3d.sunPhase = (cam3d.sunPhase + 0.0035) % 1.0;
+      draw3DTower(latestModel);
+    }
+    sunRaf = requestAnimationFrame(tickSun);
+  }
+  if (typeof requestAnimationFrame === "function") {
+    sunRaf = requestAnimationFrame(tickSun);
+  }
+
+  document.querySelectorAll("[data-cam]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-cam]").forEach(b => b.classList.remove("active", "accent-btn"));
+      btn.classList.add("active", "accent-btn");
+      Object.assign(cam3d, CAM_PRESETS[btn.dataset.cam]);
+      draw3DTower(latestModel);
+    });
+  });
+  $("btn-3d-zoom-in").addEventListener("click", () => { cam3d.zoom = Math.min(2.0, cam3d.zoom * 1.14); draw3DTower(latestModel); });
+  $("btn-3d-zoom-out").addEventListener("click", () => { cam3d.zoom = Math.max(0.55, cam3d.zoom * 0.88); draw3DTower(latestModel); });
+  $("btn-3d-sun").addEventListener("click", () => {
+    cam3d.sunAnim = !cam3d.sunAnim;
+    $("btn-3d-sun").textContent = cam3d.sunAnim ? "Sun: Anim" : "Sun: Paused";
+  });
+  if (!cam3d.sunAnim) $("btn-3d-sun").textContent = "Sun: Static";
+
   // Tabs
   document.querySelectorAll(".tab-btn").forEach(btn => {
     btn.addEventListener("click", () => {
@@ -1945,6 +2586,7 @@ svg { max-width: 100%; height: auto; }
       btn.classList.add("active");
       btn.setAttribute("aria-selected", "true");
       $("tab-" + btn.dataset.tab).classList.add("active");
+      if (btn.dataset.tab === "bipv") draw3DTower(latestModel);
     });
   });
 
@@ -1952,61 +2594,80 @@ svg { max-width: 100%; height: auto; }
   const presets = {
     mhr140: {
       superGia: 55036.8, baseGia: 16934.4, parking: "B2_Stackers", slab: "PT_Flat",
-      l04: "Vierendeel_EAF", subMix: "GGBS_70", supMix: "LC3", steel: "Scrap_Green_EAF",
+      l04: "Vierendeel_EAF", subMix: "GGBS_70", supMix: "LC3", scmPct: 50, steel: "Scrap_Green_EAF", rebarRecycledPct: 85,
       lowFacade: true, lowRef: true, ecbcTier: "superecbc", ervEff: 75,
-      roofPvPct: 100, bipvPct: 100, ppaPct: 0, gridMode: "dynamic", dcs: false,
+      roofPvPct: 100, bipvPct: 100, northBipv: false, ppaPct: 0, gridMode: "dynamic", dcs: false,
       lowFlowPct: 45, coc: 8, dryTrimPct: 20
     },
     mhr140_nz: {
       superGia: 55036.8, baseGia: 16934.4, parking: "B2_Stackers", slab: "PT_Flat",
-      l04: "Vierendeel_EAF", subMix: "GGBS_70", supMix: "GGBS_50", steel: "Scrap_Green_EAF",
+      l04: "Vierendeel_EAF", subMix: "GGBS_70", supMix: "GGBS_50", scmPct: 55, steel: "Scrap_Green_EAF", rebarRecycledPct: 90,
       lowFacade: true, lowRef: true, ecbcTier: "superecbc", ervEff: 80,
-      roofPvPct: 100, bipvPct: 100, ppaPct: 100, gridMode: "dynamic", dcs: true,
+      roofPvPct: 100, bipvPct: 100, northBipv: false, ppaPct: 100, gridMode: "dynamic", dcs: true,
       lowFlowPct: 50, coc: 10, dryTrimPct: 50
     },
     mhr140_bau: {
       superGia: 55036.8, baseGia: 16934.4, parking: "B3_Excavation", slab: "RC_Flat",
-      l04: "PT_Girder_OPC", subMix: "OPC_100", supMix: "OPC_100", steel: "BOF_Virgin",
+      l04: "PT_Girder_OPC", subMix: "OPC_100", supMix: "OPC_100", scmPct: 0, steel: "BOF_Virgin", rebarRecycledPct: 15,
       lowFacade: false, lowRef: false, ecbcTier: "base", ervEff: 0,
-      roofPvPct: 0, bipvPct: 0, ppaPct: 0, gridMode: "static", dcs: false,
+      roofPvPct: 0, bipvPct: 0, northBipv: false, ppaPct: 0, gridMode: "static", dcs: false,
       lowFlowPct: 0, coc: 3, dryTrimPct: 0
     },
     blr_far: {
       city: "Bengaluru", superGia: 33962.0, baseGia: 16934.4, parking: "B2_Stackers", slab: "PT_Flat",
-      l04: "Vierendeel_EAF", subMix: "GGBS_70", supMix: "LC3", steel: "Scrap_Green_EAF",
+      l04: "Vierendeel_EAF", subMix: "GGBS_70", supMix: "LC3", scmPct: 50, steel: "Scrap_Green_EAF", rebarRecycledPct: 85,
       lowFacade: true, lowRef: true, ecbcTier: "superecbc", ervEff: 75,
-      roofPvPct: 100, bipvPct: 100, ppaPct: 80, gridMode: "dynamic", dcs: false,
+      roofPvPct: 100, bipvPct: 100, northBipv: true, ppaPct: 80, gridMode: "dynamic", dcs: false,
       lowFlowPct: 45, coc: 8, dryTrimPct: 30
     }
   };
 
+  let isSyncing = false;
   function syncControlsToState() {
-    $("in-super-gia").value = state.superGia;
-    $("in-base-gia").value = state.baseGia;
-    $("in-slab").value = state.slab;
-    $("in-l04").value = state.l04;
-    $("in-sub-mix").value = state.subMix;
-    $("in-sup-mix").value = state.supMix;
-    $("in-steel").value = state.steel;
-    $("in-low-facade").checked = state.lowFacade;
-    $("in-low-ref").checked = state.lowRef;
-    $("in-ecbc-tier").value = state.ecbcTier;
-    $("in-erv").value = state.ervEff;
-    $("in-roof-pv").value = state.roofPvPct;
-    $("in-bipv").value = state.bipvPct;
-    $("in-ppa").value = state.ppaPct;
-    $("in-grid-mode").value = state.gridMode;
-    $("in-dcs").checked = state.dcs;
-    $("in-lowflow").value = state.lowFlowPct;
-    $("in-coc").value = state.coc;
-    $("in-dry").value = state.dryTrimPct;
+    isSyncing = true;
+    try {
+      $("in-super-gia").value = state.superGia;
+      $("in-base-gia").value = state.baseGia;
+      $("in-slab").value = state.slab;
+      $("in-l04").value = state.l04;
+      $("in-sub-mix").value = state.subMix;
+      $("in-sup-mix").value = state.supMix;
+      $("in-scm").value = state.scmPct;
+      $("in-steel").value = state.steel;
+      $("in-rebar-recycled").value = state.rebarRecycledPct;
+      $("in-low-facade").checked = state.lowFacade;
+      $("in-low-ref").checked = state.lowRef;
+      $("in-ecbc-tier").value = state.ecbcTier;
+      $("in-erv").value = state.ervEff;
+      $("in-roof-pv").value = state.roofPvPct;
+      $("in-bipv").value = state.bipvPct;
+      $("in-north-bipv").checked = state.northBipv;
+      $("in-ppa").value = state.ppaPct;
+      $("in-grid-mode").value = state.gridMode;
+      $("in-dcs").checked = state.dcs;
+      $("in-lowflow").value = state.lowFlowPct;
+      $("in-coc").value = state.coc;
+      $("in-dry").value = state.dryTrimPct;
+      $("in-explode").value = state.explodePct;
+      $("in-heatmap").checked = state.heatmap;
 
-    document.querySelectorAll("[data-parking]").forEach(b => {
-      b.classList.toggle("active", b.dataset.parking === state.parking);
-    });
-    document.querySelectorAll("#city-pills .city-btn").forEach(b => {
-      b.classList.toggle("active", b.dataset.city === state.city);
-    });
+      // Sync Antigravity pill groups and range slider progress bars
+      ["in-slab", "in-l04", "in-sub-mix", "in-sup-mix", "in-steel", "in-ecbc-tier", "in-grid-mode"].forEach(id => {
+        $(id).dispatchEvent(new Event("change", { bubbles: true }));
+      });
+      ["in-super-gia", "in-base-gia", "in-scm", "in-rebar-recycled", "in-erv", "in-roof-pv", "in-bipv", "in-ppa", "in-lowflow", "in-coc", "in-dry", "in-explode"].forEach(id => {
+        $(id).dispatchEvent(new Event("input", { bubbles: true }));
+      });
+
+      document.querySelectorAll("[data-parking]").forEach(b => {
+        b.classList.toggle("active", b.dataset.parking === state.parking);
+      });
+      document.querySelectorAll("#city-pills .city-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.city === state.city);
+      });
+    } finally {
+      isSyncing = false;
+    }
   }
 
   document.querySelectorAll("[data-preset]").forEach(btn => {
@@ -2019,12 +2680,16 @@ svg { max-width: 100%; height: auto; }
     });
   });
 
-  const bind = (id, key, isNum = true, isChk = false) => {
-    $(id).addEventListener("input", e => {
+  const bind = (id, key, isNum = true, isChk = false, onAfter) => {
+    const handler = e => {
+      if (isSyncing) return;
       state[key] = isChk ? e.target.checked : (isNum ? Number(e.target.value) : e.target.value);
+      if (onAfter) onAfter(state[key]);
       document.querySelectorAll("[data-preset]").forEach(b => b.classList.remove("active", "accent-btn"));
       render();
-    });
+    };
+    $(id).addEventListener("input", handler);
+    $(id).addEventListener("change", handler);
   };
 
   bind("in-super-gia", "superGia");
@@ -2032,20 +2697,37 @@ svg { max-width: 100%; height: auto; }
   bind("in-slab", "slab", false);
   bind("in-l04", "l04", false);
   bind("in-sub-mix", "subMix", false);
-  bind("in-sup-mix", "supMix", false);
-  bind("in-steel", "steel", false);
+  bind("in-sup-mix", "supMix", false, false, v => {
+    const map = { OPC_100: 0, PFA_35: 35, GGBS_50: 50, GGBS_70: 70, LC3: 50 };
+    if (map[v] !== undefined) {
+      state.scmPct = map[v];
+      $("in-scm").value = state.scmPct;
+    }
+  });
+  bind("in-scm", "scmPct");
+  bind("in-steel", "steel", false, false, v => {
+    const map = { BOF_Virgin: 15, DRI_Coal_EAF: 35, Scrap_Green_EAF: 85 };
+    if (map[v] !== undefined) {
+      state.rebarRecycledPct = map[v];
+      $("in-rebar-recycled").value = state.rebarRecycledPct;
+    }
+  });
+  bind("in-rebar-recycled", "rebarRecycledPct");
   bind("in-low-facade", "lowFacade", false, true);
   bind("in-low-ref", "lowRef", false, true);
   bind("in-ecbc-tier", "ecbcTier", false);
   bind("in-erv", "ervEff");
   bind("in-roof-pv", "roofPvPct");
   bind("in-bipv", "bipvPct");
+  bind("in-north-bipv", "northBipv", false, true);
   bind("in-ppa", "ppaPct");
   bind("in-grid-mode", "gridMode", false);
   bind("in-dcs", "dcs", false, true);
   bind("in-lowflow", "lowFlowPct");
   bind("in-coc", "coc");
   bind("in-dry", "dryTrimPct");
+  bind("in-explode", "explodePct");
+  bind("in-heatmap", "heatmap", false, true);
 
   $("btn-water-anim").addEventListener("click", () => {
     const wrap = $("water-wrap");
@@ -2081,11 +2763,31 @@ svg { max-width: 100%; height: auto; }
         <figcaption class="arch-tut-figcap">Upfront Embodied (A1–A5) vs. 60-Yr Operational Carbon</figcaption>
       </figure>
       <ol class="arch-tut-steps">
-        <li><span class="arch-tut-step-n">01 · Cut Upfront Carbon Below 350 kgCO₂e/m²</span>In Tab 1, switch OPC concrete + BOF steel to 70% GGBS substructure, 50% GGBS/LC³ superstructure, and ≥85% Scrap Green EAF steel to watch A1–A5 drop under the LETI 2030 cap.</li>
-<li><span class="arch-tut-step-n">02 · Check B2 Stackers vs. B3 Excavation</span>Toggle B2 2-tier puzzle stackers vs. digging a 3rd basement to see the 82 to 93% substructure embodied carbon savings.</li>
-<li><span class="arch-tut-step-n">03 · Size On-Site BIPV & Open-Access PPA</span>In Tab 2, test 1,400×1,050 mm S/E/W BIPV spandrels + roof PV across the 4 Indian cities and compare against SuperECBC EPI targets.</li>
-<li><span class="arch-tut-step-n">04 · Close the Water Loop (ZLD)</span>In Tab 3, adjust Cooling Tower CoC and AHU condensate recovery to hold zero sewer discharge (0.0 KLD).</li>
+        <li><span class="arch-tut-step-n">01 · A1–A3 &amp; A1–A5 Upfront Carbon</span>Compare M60/M50/M40 concrete (SCM%), Fe550D recycled rebar share, E350 L04/L17 steel, and 1,400×4,000 mm unitized CW normalized to GFA (55,036.8 m²) and BUA (71,971.2 m²) vs LETI / RIBA 2030 (≤350 / ≤500 / ≤600 kgCO₂e/m²).</li>
+        <li><span class="arch-tut-step-n">02 · 3D BIPV Massing &amp; NOCT Derating</span>Orbit the 3D MHR-140 massing (Podium 67.2×50.4 m → Crown +140.0 m), explode zones, and inspect S/E/W BIPV spandrels (260 Wp STC, <code>P_derated = P_STC × [1 + γ_P(T_cell − 25)]</code>, 14% inverter/wiring loss).</li>
+        <li><span class="arch-tut-step-n">03 · B6 Grid Decarbonization &amp; Module D</span>Switch between dynamic CEA trajectory (0.716 ex-bus / 0.820 delivered → 0.229 tCO₂e/MWh 60-yr avg) and static factors; Module D circularity credits are reported separately per EN 15978.</li>
+        <li><span class="arch-tut-step-n">04 · ZLD Water Balance (NBC Pt 9 / IGBC)</span>Balance potable + MBR STP (92% recovery) + AHU condensate + RWH (10,450 m² plot) against flushing + landscape + cooling tower makeup (<code>B = E / (CoC − 1)</code>) to verify 0.0 KLD sewer outfall.</li>
       </ol>
+    </div>
+    <div class="arch-refs-block" id="live-formulas-strip">
+      <div class="arch-refs-title">Governing Engineering Equations</div>
+      <ul class="arch-refs-list">
+        <li>WLC (60-yr): C_WLC = Σ(A1–A3) + A4 + A5 + Σ(B1–B7) + Σ(C1–C4); Module D separate</li>
+        <li>NOCT Derating: P_derated = P_STC × [1 + γ_P × (T_cell − 25)], γ_P = −0.30%/K, η_sys = 0.86 (14% loss)</li>
+        <li>CEA Trajectory: 0.716 tCO₂/MWh (ex-bus) / 0.820 (delivered) → 0.229 tCO₂e/MWh (60-yr avg)</li>
+        <li>ZLD Mass Balance: Q_fresh + Q_RWH + Q_MBR + Q_cond − Q_surplus = Q_dom + Q_flush + Q_land + Q_CT</li>
+      </ul>
+    </div>
+    <div class="arch-refs-block">
+      <div class="arch-refs-title">Technical References &amp; Cited Standards</div>
+      <ul class="arch-refs-list">
+        <li><strong>EN 15978:2011 &amp; RICS Whole Life Carbon (2nd Ed.):</strong> 60-year RSP lifecycle modules (A1–A5, B1–B7, C1–C4) &amp; separate Module D.</li>
+        <li><strong>LETI Climate Emergency Design Guide &amp; RIBA 2030:</strong> Commercial upfront embodied carbon caps (≤350 / ≤500 / ≤600 kgCO₂e/m²).</li>
+        <li><strong>CEA CO₂ Baseline Database (v19/v20, MoP India):</strong> 0.716 ex-bus / 0.820 delivered → 0.229 tCO₂e/MWh long-term grid trajectory.</li>
+        <li><strong>ECBC 2017 &amp; Green Energy Open Access Rules 2022:</strong> SuperECBC EPI targets, §5.2.4.1 ERV, and 100 kW captive RE PPA wheeling.</li>
+        <li><strong>IEC 61215 / 61730 &amp; BIS IS 18189:2023 (LC³):</strong> PV module qualification/safety, MLPE rapid shutdown (&lt;30 V/30 s), and SCM concrete mixes.</li>
+        <li><strong>NBC 2016 Pt 9 / IGBC &amp; GRIHA v2019 / LEED BD+C v4.1:</strong> LPCD water demand, CoC 6–10 ZLD loop, and whole-building LCA credits.</li>
+      </ul>
     </div>
   </div>
 </footer>

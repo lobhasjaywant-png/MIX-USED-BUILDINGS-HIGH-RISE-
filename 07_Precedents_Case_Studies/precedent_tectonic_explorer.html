@@ -6,24 +6,25 @@
   <title>MHR-140 vs. Precedents · Tectonic &amp; Engineering Benchmark Explorer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Fira+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root, [data-theme="dark"] {
       --bg: #09090b;
-      --surface: #111114;
-      --surface-2: #18181b;
+      --surface: rgba(17, 17, 21, 0.78);
+      --surface-solid: #111114;
+      --surface-2: rgba(24, 24, 29, 0.86);
       --ink: #fafafa;
-      --muted: #a1a1aa;
-      --soft: #71717a;
-      --border: #27272a;
-      --border-strong: #3f3f46;
+      --muted: #b4b4bd;
+      --soft: #9a9aa6;
+      --border: rgba(255, 255, 255, 0.11);
+      --border-strong: rgba(255, 255, 255, 0.24);
       --accent: #e05a36;
       --accent-tint: rgba(224, 90, 54, 0.14);
-      --accent-border: rgba(224, 90, 54, 0.45);
+      --accent-border: rgba(224, 90, 54, 0.48);
       --steel: #6897d6;
-      --steel-tint: rgba(104, 151, 214, 0.13);
+      --steel-tint: rgba(104, 151, 214, 0.14);
       --sage: #6fa37b;
       --sage-tint: rgba(111, 163, 123, 0.14);
       --ochre: #d19a47;
@@ -34,32 +35,34 @@
       --svg-pod: rgba(209, 154, 71, 0.11);
       --svg-tower: #18181b;
       --svg-core: rgba(224, 90, 54, 0.18);
-      --font-sans: 'Fira Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --font-display: 'Outfit', system-ui, -apple-system, sans-serif;
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
       --font-mono: 'Fira Code', ui-monospace, 'Cascadia Mono', Consolas, monospace;
     }
 
     [data-theme="light"] {
-      --bg: #f5f5f4;
-      --surface: #ffffff;
-      --surface-2: #ecebe9;
+      --bg: #f4f3f0;
+      --surface: rgba(255, 255, 255, 0.84);
+      --surface-solid: #ffffff;
+      --surface-2: rgba(240, 239, 235, 0.92);
       --ink: #18181b;
-      --muted: #52525b;
-      --soft: #71717a;
-      --border: #d6d3d1;
-      --border-strong: #a8a29e;
+      --muted: #4a4a52;
+      --soft: #63636c;
+      --border: rgba(24, 24, 27, 0.12);
+      --border-strong: rgba(24, 24, 27, 0.28);
       --accent: #bf4520;
-      --accent-tint: rgba(191, 69, 32, 0.09);
-      --accent-border: rgba(191, 69, 32, 0.42);
+      --accent-tint: rgba(191, 69, 32, 0.1);
+      --accent-border: rgba(191, 69, 32, 0.45);
       --steel: #2e5aa8;
-      --steel-tint: rgba(46, 90, 168, 0.09);
-      --sage: #4a6b44;
-      --sage-tint: rgba(74, 107, 68, 0.11);
-      --ochre: #9c6c23;
-      --ochre-tint: rgba(156, 108, 35, 0.11);
+      --steel-tint: rgba(46, 90, 168, 0.1);
+      --sage: #3f663a;
+      --sage-tint: rgba(63, 102, 58, 0.12);
+      --ochre: #96651c;
+      --ochre-tint: rgba(150, 101, 28, 0.12);
       --svg-grid: rgba(24, 24, 27, 0.08);
-      --svg-grid-strong: rgba(24, 24, 27, 0.2);
-      --svg-sub: rgba(24, 24, 27, 0.045);
-      --svg-pod: rgba(156, 108, 35, 0.12);
+      --svg-grid-strong: rgba(24, 24, 27, 0.22);
+      --svg-sub: rgba(24, 24, 27, 0.05);
+      --svg-pod: rgba(150, 101, 28, 0.12);
       --svg-tower: #ffffff;
       --svg-core: rgba(191, 69, 32, 0.14);
     }
@@ -95,9 +98,9 @@
     }
     .eyebrow {
       font-family: var(--font-mono);
-      font-size: 0.72rem;
+      font-size: 0.785rem;
       font-weight: 500;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--accent);
       margin-bottom: 0.45rem;
@@ -106,17 +109,17 @@
       gap: 0.45rem;
     }
     h1 {
-      font-family: var(--font-mono);
-      font-size: clamp(1.35rem, 2.4vw, 1.95rem);
-      font-weight: 600;
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 2.6vw, 2.15rem);
+      font-weight: 700;
       letter-spacing: -0.025em;
-      line-height: 1.18;
+      line-height: 1.15;
       color: var(--ink);
     }
     .subtitle {
       color: var(--muted);
-      font-size: 0.9rem;
-      max-width: 72ch;
+      font-size: 0.94rem;
+      max-width: 74ch;
       margin-top: 0.45rem;
     }
     .header-right {
@@ -133,14 +136,16 @@
     }
     .badge {
       font-family: var(--font-mono);
-      font-size: 0.69rem;
-      letter-spacing: 0.04em;
-      padding: 0.3rem 0.6rem;
-      border-radius: 3px;
+      font-size: 0.785rem;
+      letter-spacing: 0.03em;
+      padding: 0.35rem 0.68rem;
+      border-radius: 6px;
       background: var(--surface);
       border: 1px solid var(--border);
       color: var(--muted);
       white-space: nowrap;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
     }
     .badge.focal {
       background: var(--accent-tint);
@@ -153,15 +158,17 @@
     .theme-btn {
       display: inline-flex;
       align-items: center;
-      gap: 0.45rem;
-      min-height: 36px;
-      padding: 0.35rem 0.75rem;
+      gap: 0.5rem;
+      min-height: 44px;
+      padding: 0.45rem 0.9rem;
       border: 1px solid var(--border-strong);
-      border-radius: 4px;
+      border-radius: 8px;
       background: var(--surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       color: var(--ink);
       font-family: var(--font-mono);
-      font-size: 0.72rem;
+      font-size: 0.79rem;
       font-weight: 500;
       cursor: pointer;
       transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
@@ -171,8 +178,8 @@
       color: var(--accent);
     }
     .icon-svg {
-      width: 14px;
-      height: 14px;
+      width: 15px;
+      height: 15px;
       flex-shrink: 0;
       stroke: currentColor;
       fill: none;
@@ -184,58 +191,62 @@
     /* MHR-140 Locked Spec Ribbon */
     .mhr-ribbon {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
       gap: 1px;
       background: var(--border);
       border: 1px solid var(--border);
-      border-radius: 4px;
+      border-radius: 10px;
       overflow: hidden;
-      margin-bottom: 1.25rem;
+      margin-bottom: 1.35rem;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
     }
     .mhr-cell {
       background: var(--surface);
-      padding: 0.65rem 0.85rem;
+      padding: 0.78rem 0.95rem;
     }
     .mhr-cell.lead {
       background: var(--accent-tint);
     }
     .mhr-cell-k {
       font-family: var(--font-mono);
-      font-size: 0.65rem;
+      font-size: 0.785rem;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.05em;
       color: var(--soft);
     }
-    .mhr-cell.lead .mhr-cell-k { color: var(--accent); }
+    .mhr-cell.lead .mhr-cell-k { color: var(--accent); font-weight: 600; }
     .mhr-cell-v {
       font-family: var(--font-mono);
-      font-size: 0.86rem;
+      font-size: 0.9rem;
       font-weight: 600;
       color: var(--ink);
-      margin-top: 0.15rem;
+      margin-top: 0.2rem;
     }
 
     /* Primary Tabs */
     .tab-nav {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.45rem;
+      gap: 0.5rem;
       margin-bottom: 1.35rem;
       border-bottom: 1px solid var(--border);
-      padding-bottom: 0.85rem;
+      padding-bottom: 0.9rem;
     }
     .tab-btn {
       display: inline-flex;
       align-items: center;
-      gap: 0.45rem;
-      min-height: 40px;
-      padding: 0.5rem 0.95rem;
+      gap: 0.5rem;
+      min-height: 44px;
+      padding: 0.55rem 1.05rem;
       border: 1px solid var(--border);
-      border-radius: 4px;
+      border-radius: 8px;
       background: var(--surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       color: var(--muted);
       font-family: var(--font-mono);
-      font-size: 0.77rem;
+      font-size: 0.81rem;
       font-weight: 500;
       cursor: pointer;
       transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease;
@@ -276,17 +287,19 @@
       flex-direction: column;
       gap: 1.25rem;
     }
-    @media (max-width: 1060px) {
-      .workspace-grid, .workspace-equal { grid-template-columns: 1fr; }
+    @media (max-width: 960px) {
+      .workspace-grid, .workspace-equal { grid-template-columns: 1fr !important; }
       .header-right { align-items: flex-start; }
       .badge-strip { justify-content: flex-start; }
     }
 
     .panel {
       background: var(--surface);
+      backdrop-filter: blur(12px) saturate(135%);
+      -webkit-backdrop-filter: blur(12px) saturate(135%);
       border: 1px solid var(--border);
-      border-radius: 4px;
-      padding: 1.2rem;
+      border-radius: 10px;
+      padding: 1.35rem;
     }
     .panel-header {
       display: flex;
@@ -294,22 +307,22 @@
       align-items: flex-start;
       flex-wrap: wrap;
       gap: 0.75rem;
-      padding-bottom: 0.85rem;
-      margin-bottom: 1rem;
+      padding-bottom: 0.9rem;
+      margin-bottom: 1.05rem;
       border-bottom: 1px solid var(--border);
     }
     .panel-title {
-      font-family: var(--font-mono);
-      font-size: 0.92rem;
+      font-family: var(--font-display);
+      font-size: 1.08rem;
       font-weight: 600;
       color: var(--ink);
-      letter-spacing: -0.01em;
+      letter-spacing: -0.015em;
     }
     .panel-sub {
       font-family: var(--font-sans);
-      font-size: 0.8rem;
+      font-size: 0.85rem;
       color: var(--muted);
-      margin-top: 0.15rem;
+      margin-top: 0.2rem;
     }
 
     /* Precedent Selector Bars */
@@ -324,14 +337,14 @@
       border-radius: 4px;
     }
     .prec-btn {
-      min-height: 42px;
-      padding: 0.4rem 0.8rem;
-      border-radius: 3px;
+      min-height: 44px;
+      padding: 0.45rem 0.85rem;
+      border-radius: 7px;
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--ink);
       font-family: var(--font-mono);
-      font-size: 0.74rem;
+      font-size: 0.785rem;
       font-weight: 500;
       cursor: pointer;
       display: flex;
@@ -342,10 +355,10 @@
       transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
     }
     .prec-btn span.meta {
-      font-size: 0.64rem;
+      font-size: 0.75rem;
       font-weight: 400;
       color: var(--soft);
-      margin-top: 1px;
+      margin-top: 2px;
     }
     .prec-btn:hover { border-color: var(--border-strong); }
     .prec-btn.active {
@@ -369,14 +382,14 @@
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
-      min-height: 34px;
-      padding: 0.3rem 0.65rem;
+      min-height: 44px;
+      padding: 0.4rem 0.78rem;
       border: 1px solid var(--border);
-      border-radius: 3px;
+      border-radius: 7px;
       background: var(--surface-2);
       color: var(--muted);
       font-family: var(--font-mono);
-      font-size: 0.72rem;
+      font-size: 0.785rem;
       cursor: pointer;
       transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
     }
@@ -483,15 +496,16 @@
     .ctrl-btn {
       display: inline-flex;
       align-items: center;
-      gap: 0.35rem;
-      min-height: 36px;
-      padding: 0.35rem 0.75rem;
-      border-radius: 3px;
+      justify-content: center;
+      gap: 0.4rem;
+      min-height: 44px;
+      padding: 0.45rem 0.85rem;
+      border-radius: 7px;
       border: 1px solid var(--border-strong);
       background: var(--surface-2);
       color: var(--ink);
       font-family: var(--font-mono);
-      font-size: 0.72rem;
+      font-size: 0.785rem;
       font-weight: 500;
       cursor: pointer;
       transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
@@ -505,18 +519,18 @@
     .overlay-pills, .zone-pills {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.4rem;
+      gap: 0.45rem;
       margin-bottom: 0.85rem;
     }
     .ov-btn, .zone-pill {
-      min-height: 34px;
-      padding: 0.3rem 0.68rem;
-      border-radius: 3px;
+      min-height: 44px;
+      padding: 0.45rem 0.85rem;
+      border-radius: 7px;
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--muted);
       font-family: var(--font-mono);
-      font-size: 0.71rem;
+      font-size: 0.785rem;
       cursor: pointer;
       transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
     }
@@ -532,6 +546,45 @@
       border-color: var(--accent);
       color: var(--accent);
       font-weight: 600;
+    }
+
+    /* 3D Skyline Canvas Stage */
+    .skyline-3d-wrap {
+      position: relative;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    #skyline-3d-canvas {
+      display: block;
+      width: 100%;
+      height: 450px;
+      cursor: grab;
+      touch-action: none;
+    }
+    #skyline-3d-canvas:active { cursor: grabbing; }
+    .skyline-3d-hud {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.65rem 0.9rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface-2);
+      font-family: var(--font-mono);
+      font-size: 0.785rem;
+      color: var(--muted);
+    }
+    .skyline-3d-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.85rem;
+    }
+    @media (max-width: 960px) {
+      #skyline-3d-canvas { height: 360px; }
     }
 
     /* SVG Container */
@@ -594,14 +647,14 @@
     .kpi-card {
       background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 3px;
-      padding: 0.65rem 0.8rem;
+      border-radius: 8px;
+      padding: 0.75rem 0.9rem;
     }
     .kpi-label {
       font-family: var(--font-mono);
-      font-size: 0.64rem;
+      font-size: 0.785rem;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.05em;
       color: var(--soft);
     }
     .kpi-val {
@@ -656,20 +709,20 @@
     .field label {
       display: block;
       font-family: var(--font-mono);
-      font-size: 0.67rem;
+      font-size: 0.785rem;
       text-transform: uppercase;
-      letter-spacing: 0.07em;
+      letter-spacing: 0.05em;
       color: var(--soft);
-      margin-bottom: 0.3rem;
+      margin-bottom: 0.35rem;
     }
     .field select, .field input[type="range"] {
       width: 100%;
-      min-height: 38px;
+      min-height: 44px;
       font-family: var(--font-sans);
-      font-size: 0.82rem;
-      padding: 0.35rem 0.55rem;
+      font-size: 0.86rem;
+      padding: 0.45rem 0.65rem;
       border: 1px solid var(--border-strong);
-      border-radius: 3px;
+      border-radius: 7px;
       background: var(--surface-2);
       color: var(--ink);
       cursor: pointer;
@@ -714,14 +767,14 @@
     .radar-chk {
       display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
-      min-height: 34px;
-      padding: 0.25rem 0.6rem;
+      gap: 0.45rem;
+      min-height: 44px;
+      padding: 0.4rem 0.78rem;
       border: 1px solid var(--border);
-      border-radius: 3px;
+      border-radius: 7px;
       background: var(--surface-2);
       font-family: var(--font-mono);
-      font-size: 0.72rem;
+      font-size: 0.785rem;
       color: var(--ink);
       cursor: pointer;
       transition: border-color 150ms ease;
@@ -861,7 +914,7 @@ svg { max-width: 100%; height: auto; }
         <span>Track 07 · Precedents &amp; Tectonic Benchmark Workbench</span>
       </div>
       <h1>MHR-140 vs. 6 High-Rise Precedents</h1>
-      <p class="subtitle">Direct architectural-engineering benchmark of the locked <strong>MHR-140 Unified Studio Prototype</strong> (140 m crown, 55,037 m² GFA, 71,971 m² BUA, 8.4×16.8 m grid, 2B -9.2 m, L04 E350 Vierendeel + L17 Outrigger, 1,400 mm BIPV curtain wall, ≤350 kgCO₂e/m²) against 6 Indian and global reference towers.</p>
+      <p class="subtitle">Direct architectural-engineering benchmark of the locked <strong>MHR-140 Unified Reference Prototype</strong> (+137.6 m roof / +140.0 m crown, 55,036.8 m² GFA, 71,971.2 m² BUA, 8.4×16.8 m grid, 2B -9.2 m, L04 E350 Vierendeel + L17 Outrigger, 84.1% LR / 83.9% HR plate NTG, 1,400 mm BIPV curtain wall, ≤350 kgCO₂e/m²) against 6 Indian and global reference towers.</p>
     </div>
     <div class="header-right">
       <button type="button" class="theme-btn" id="theme-toggle" aria-label="Toggle dark or light theme">
@@ -882,11 +935,11 @@ svg { max-width: 100%; height: auto; }
   <section class="mhr-ribbon" aria-label="MHR-140 locked prototype parameters">
     <div class="mhr-cell lead">
       <div class="mhr-cell-k">Unified Prototype</div>
-      <div class="mhr-cell-v">MHR-140 · 140.0 m</div>
+      <div class="mhr-cell-v">MHR-140 · +140.0 m (+137.6 m Roof)</div>
     </div>
     <div class="mhr-cell">
       <div class="mhr-cell-k">GFA / Total BUA</div>
-      <div class="mhr-cell-v">55,037 / 71,971 m²</div>
+      <div class="mhr-cell-v">55,036.8 / 71,971.2 m²</div>
     </div>
     <div class="mhr-cell">
       <div class="mhr-cell-k">Grid / Substructure</div>
@@ -897,8 +950,8 @@ svg { max-width: 100%; height: auto; }
       <div class="mhr-cell-v">L04 Vierendeel + L17 Outr.</div>
     </div>
     <div class="mhr-cell">
-      <div class="mhr-cell-k">Core % / NTG %</div>
-      <div class="mhr-cell-v">15.9–16.1% / 77.8–80.9%</div>
+      <div class="mhr-cell-k">Core % / Plate NTG</div>
+      <div class="mhr-cell-v">15.9% LR · 84.1% / 83.9% NTG</div>
     </div>
     <div class="mhr-cell">
       <div class="mhr-cell-k">Envelope &amp; Carbon</div>
@@ -931,6 +984,33 @@ svg { max-width: 100%; height: auto; }
   <!-- ===================================================================== -->
   <section id="tab-compare" class="tab-panel active" role="tabpanel">
     <div class="stack-gap">
+
+      <!-- (0) True 3D Skyline & Tectonic Massing Comparison Canvas -->
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <div class="panel-title">True-Scale 3D Skyline &amp; Tectonic Massing Comparison (Projected 3D Orbit)</div>
+            <div class="panel-sub">Drag to orbit · Scroll or use controls to zoom · Compare MHR-140 (+140.0 m) podium setbacks, sky-gardens/refuge levels &amp; internal core spines against all 6 precedents</div>
+          </div>
+          <div class="controls-row">
+            <button type="button" class="ctrl-btn active" id="cam-iso">Iso Skyline</button>
+            <button type="button" class="ctrl-btn" id="cam-side">Side Elevation</button>
+            <button type="button" class="ctrl-btn" id="cam-top">Top Footprint</button>
+            <button type="button" class="ctrl-btn" id="btn-3d-explode">Explode / Isolate Selected</button>
+            <button type="button" class="ctrl-btn active" id="btn-3d-xray">Core &amp; Structural X-Ray</button>
+            <button type="button" class="ctrl-btn" id="btn-3d-zoom-in" aria-label="Zoom in 3D view">+</button>
+            <button type="button" class="ctrl-btn" id="btn-3d-zoom-out" aria-label="Zoom out 3D view">-</button>
+          </div>
+        </div>
+        <div class="skyline-3d-wrap">
+          <canvas id="skyline-3d-canvas" aria-label="Interactive 3D projected skyline and tectonic massing comparison"></canvas>
+          <div class="skyline-3d-hud">
+            <span id="skyline-3d-status">View: Iso Skyline · Full 7-Tower Portfolio · X-Ray: ON</span>
+            <span id="skyline-3d-coords">Yaw: -33° · Pitch: +20° · Zoom: 100%</span>
+          </div>
+        </div>
+        <div class="skyline-3d-legend" id="skyline-3d-legend"></div>
+      </div>
 
       <!-- (b) Interactive SVG Scale-Matched Elevation & Core-Plate Overlay -->
       <div class="workspace-grid" style="grid-template-columns: 1.38fr 0.92fr;">
@@ -1045,7 +1125,7 @@ svg { max-width: 100%; height: auto; }
       <aside class="panel" id="sec-inspector">
         <div class="panel-header">
           <div>
-            <div class="panel-title" id="insp-name">MHR-140 Unified Studio Prototype</div>
+            <div class="panel-title" id="insp-name">MHR-140 Unified Reference Prototype</div>
             <div class="panel-sub" id="insp-loc">4-City India Calibrated · 140.0 m Crown</div>
           </div>
           <span class="badge focal" id="insp-rating">SuperECBC + IGBC Plat.</span>
@@ -1196,8 +1276,8 @@ svg { max-width: 100%; height: auto; }
         <div class="panel">
           <div class="panel-header">
             <div>
-              <div class="panel-title">Interactive 6-Axis Performance Radar</div>
-              <div class="panel-sub">Hover any vertex or axis node for exact normalized score &amp; engineering metric breakdown</div>
+              <div class="panel-title">Interactive 6-Axis Performance Radar (0–100 Normalized Composite Index)</div>
+              <div class="panel-sub">0–100 Normalized Composite Index synthesized from [V] specs &amp; [C/E] qualitative-quantitative benchmarks — NOT raw physical units</div>
             </div>
             <div class="controls-row">
               <button type="button" class="ctrl-btn" id="radar-all">All 7</button>
@@ -1209,7 +1289,7 @@ svg { max-width: 100%; height: auto; }
 
           <div class="svg-box" id="radar-svg-wrap">
             <svg id="live-radar-svg" viewBox="0 0 540 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="live-radar-title">
-              <title id="live-radar-title">Interactive 6-axis precedent performance radar chart</title>
+              <title id="live-radar-title">Interactive 6-axis 0-100 normalized composite index radar chart</title>
             </svg>
             <div class="svg-tooltip" id="radar-tooltip"></div>
           </div>
@@ -1218,22 +1298,22 @@ svg { max-width: 100%; height: auto; }
         <div class="panel">
           <div class="panel-header">
             <div>
-              <div class="panel-title">Scoring Rubric &amp; MHR-140 Benchmark Synthesis</div>
-              <div class="panel-sub">Transparent 0–10 engineering rubric linked to DESIGN_PARAMETERS.md Section 1B</div>
+              <div class="panel-title">0–100 Normalized Composite Index Rubric &amp; MHR-140 Synthesis</div>
+              <div class="panel-sub">Normalized qualitative-quantitative benchmark rubric (not raw physical measurements) linked to REFERENCE_PARAMETERS.md §1B</div>
             </div>
           </div>
 
           <ul class="detail-list">
-            <li><strong>Structure &amp; Lateral (0–10):</strong> Lateral stiffness-to-height, drift damping, and transfer efficiency. <em>MHR-140 (9.1)</em> combines L04 E350 Vierendeel + L17 Outrigger (-70.6% wind drift, clears IS 16700 H/500 = 280 mm).</li>
-            <li><strong>Core &amp; NTG Efficiency (0–10):</strong> Core-to-GFA compactness (≤18%), NTG yield (≥78%), and daylight lease depth (≤14 m). <em>MHR-140 (9.3)</em> achieves 15.9–16.1% core, 77.8–80.9% NTG, and 10.8–14.0 m depth.</li>
-            <li><strong>Facade &amp; Solar (0–10):</strong> U-value, SHGC_eq, WWR discipline, and BIPV/shading integration. <em>MHR-140 (9.2)</em> delivers 1,400 mm unitized BIPV curtain wall (U_cw 1.27, SHGC_eq ≤0.25, WWR 32–36%, 820 kWp spandrels).</li>
-            <li><strong>MEP &amp; Refuge (0–10):</strong> Pressure-break zoning, sky-lobby/refuge integration, ventilation &amp; VT efficiency. <em>MHR-140 (9.0)</em> integrates L04 + L17 Titanium PHE pressure break, open sky-lobby refuge, 75% ERV, and DCS-ready ETS.</li>
-            <li><strong>Embodied Carbon (0–10):</strong> Upfront A1–A5 kgCO₂e/m² BUA via SCM concrete, EAF steel, and avoiding B3 excavation. <em>MHR-140 (9.5)</em> hits ≤350 kgCO₂e/m² (LETI 2030 cap) using 70%/50% GGBS/LC³, ≥85% scrap EAF steel, and B2 stackers.</li>
-            <li><strong>Operational &amp; ZLD (0–10):</strong> SuperECBC EPI, on-site renewables, water circularity, and rating tier. <em>MHR-140 (9.3)</em> targets EPI 76–97 kWh/m²a, 1,080 kWp PV (21.8–27.1% offset) + Open Access PPA, and 0.0 KLD ZLD.</li>
+            <li><strong>Structure &amp; Lateral (0–100 Index):</strong> Lateral stiffness-to-height, drift damping, and transfer efficiency. <em>MHR-140 (91/100)</em> combines L04 E350 Vierendeel + L17 Outrigger (-70.6% wind drift, clears IS 16700 H/500 = 280 mm).</li>
+            <li><strong>Core &amp; NTG Efficiency (0–100 Index):</strong> Core-to-GFA compactness (≤18%), plate NTG yield (84.1% LR / 83.9% HR; 77.8–80.9% leased), and daylight depth (10.8–14.0 m). <em>MHR-140 (93/100)</em> achieves 15.9% LR / 16.1% HR core.</li>
+            <li><strong>Facade &amp; Solar (0–100 Index):</strong> U-value, SHGC_eq, WWR discipline, and BIPV/shading integration. <em>MHR-140 (92/100)</em> delivers 1,400 mm unitized BIPV curtain wall (U_cw 1.27, SHGC_eq ≤0.25, WWR 32–36%, 820 kWp spandrels).</li>
+            <li><strong>MEP &amp; Refuge (0–100 Index):</strong> Pressure-break zoning, sky-lobby/refuge integration, ventilation &amp; VT efficiency. <em>MHR-140 (90/100)</em> integrates L04 + L17 Titanium PHE pressure break, open sky-lobby refuge, 75% ERV, and DCS-ready ETS.</li>
+            <li><strong>Embodied Carbon (0–100 Index):</strong> Upfront A1–A5 kgCO₂e/m² BUA via SCM concrete, EAF steel, and avoiding B3 excavation. <em>MHR-140 (95/100)</em> targets ≤350 kgCO₂e/m² LETI 2030 cap (~346–358) using 70%/50% GGBS/LC³, ≥85% scrap EAF steel, and B2 stackers.</li>
+            <li><strong>Operational &amp; ZLD (0–100 Index):</strong> SuperECBC EPI, on-site renewables, water circularity, and rating tier. <em>MHR-140 (93/100)</em> targets EPI 76–97 kWh/m²a, 1,080 kWp PV + Open Access PPA, and 0.0 KLD ZLD.</li>
           </ul>
 
           <div class="callout-note">
-            <strong>Locked Synthesis:</strong> MHR-140 distills <em>WTC Bengaluru's</em> 2B substructure discipline, <em>GIFT City's</em> DCS/70:30 logic, <em>CapitaSpring's</em> fin-shaded sky-lobby refuge, <em>Kohinoor's</em> Zone III PT+outrigger rigor, and <em>Commerzbank's</em> Vierendeel transfer—reconciled to a single <code>8.4×16.8 m</code> grid with <code>≤350 kgCO₂e/m²</code> upfront carbon.
+            <strong>Epistemic &amp; Methodology Notice:</strong> All 0–100 radar scores are <strong>normalized qualitative-quantitative composite indices</strong> calibrated from verified specs <code>[V]</code> and engineering calculations <code>[C/E]</code> in <code>00_PRECEDENT_TEARDOWN_AND_COMPARATIVE_MATRIX.md</code> — they do not represent raw physical test units.
           </div>
         </div>
       </div>
@@ -1272,8 +1352,8 @@ svg { max-width: 100%; height: auto; }
   </section>
 
   <footer class="footer">
-    <span>07_Precedents_Case_Studies · MHR-140 Unified Studio Prototype Benchmark</span>
-    <span>Single Source of Truth: DESIGN_PARAMETERS.md (Section 1B) · MASTER.md Editorial System</span>
+    <span>07_Precedents_Case_Studies · MHR-140 Unified Reference Prototype Benchmark</span>
+    <span>Single Source of Truth: REFERENCE_PARAMETERS.md (Section 1B) · MASTER.md Editorial System</span>
   </footer>
 </div>
 
@@ -1289,28 +1369,28 @@ svg { max-width: 100%; height: auto; }
       id: "mhr140",
       isMhr: true,
       short: "MHR-140",
-      label: "MHR-140 (Studio)",
-      name: "MHR-140 Unified Studio Prototype",
+      label: "MHR-140 (Ref.)",
+      name: "MHR-140 Unified Reference Prototype",
       city: "Mumbai / Ahmedabad / Hyd / Blr",
       region: "india",
       climate: "4-City Calibrated · Z-II/III · 33–44 m/s",
       heightM: 140.0,
       roofM: 137.6,
       subDepthM: 9.2,
-      storeys: "2B + G–L03 Pod + L04 + 27F Tower (32F)",
+      storeys: "2B + G + 32F (33 Above-Grade Lvls)",
       basements: "2B (-9.20 m): 100.8×84.0 m (16,934 m²), 3×2,822 m² NBC comp.",
-      gfa: "55,037 m² GFA (FAR 5.27) / 71,971 m² BUA",
-      corePctNum: 16.0,
+      gfa: "55,036.8 m² GFA (FAR 5.27) / 71,971.2 m² BUA",
+      corePctNum: 15.9,
       corePctStr: "15.9% LR / 16.1% HR",
-      ntgNum: 79.4,
-      ntgStr: "77.8–80.9% NTG",
+      ntgNum: 84.1,
+      ntgStr: "84.1% LR / 83.9% HR plate (77.8–80.9% leased)",
       f2f: "4.00 m office (3.15 m clear) · 5.4/4.5 m pod",
       uVal: "U_cw 1.27 / U_w 1.52",
       shgc: "SHGC_eq ≤ 0.25 (WWR 32–36%)",
-      carbonUpfront: "≤ 350 kgCO₂e/m² BUA (LETI 2030)",
-      carbonOps: "SuperECBC EPI 76–97 kWh/m²a · 1,080 kWp PV · ZLD",
-      rating: "SuperECBC · IGBC Plat. · GRIHA 5★",
-      architect: "Unified Studio Prototype (Tracks 01–07)",
+      carbonUpfront: "~346–358 kgCO₂e/m² (LETI ≤350 w/ 50% GGBS+ETS)",
+      carbonOps: "SuperECBC EPI 76–97 kWh/m²a · 1,080–1,193 kWp PV · ZLD",
+      rating: "SuperECBC · IGBC Plat. · GRIHA 5-Star",
+      architect: "Unified Reference Prototype (Tracks 01–07)",
       engineer: "IS 456 / 800 / 1893 / 16700 / ECBC 2017",
       color: "#e05a36",
       elevBands: [
@@ -1318,9 +1398,9 @@ svg { max-width: 100%; height: auto; }
         { yM: 74.8, label: "L17 Outrigger + Sky-Lobby", color: "var(--sage)" }
       ],
       kpis: [
-        { label: "Crown / Roof", val: "140.0 m / 137.6 m", cls: "accent" },
-        { label: "GFA / Total BUA", val: "55,037 / 71,971 m²", cls: "" },
-        { label: "Core / NTG", val: "15.9–16.1% / 77.8–80.9%", cls: "sage" },
+        { label: "Crown / Roof", val: "+140.0 m / +137.6 m", cls: "accent" },
+        { label: "GFA / Total BUA", val: "55,036.8 / 71,971.2 m²", cls: "" },
+        { label: "Core / Plate NTG", val: "15.9% LR · 84.1% / 83.9%", cls: "sage" },
         { label: "Upfront Carbon", val: "≤ 350 kgCO₂e/m²", cls: "steel" }
       ],
       zones: [
@@ -1377,33 +1457,33 @@ svg { max-width: 100%; height: auto; }
       plan: {
         shape: "rect", w: 50.4, d: 33.6, coreW: 22.4, coreD: 12.0,
         hrW: 42.0, hrD: 33.6, hrCoreW: 19.0, hrCoreD: 12.0,
-        gfa: "1,693 m² LR / 1,411 m² HR", corePct: "15.9% / 16.1%", ntg: "77.8–80.9%", depth: "10.8–14.0 m", travel: "≤32 m (<45 m)"
+        gfa: "1,693.4 m² LR / 1,411.2 m² HR", corePct: "15.9% LR / 16.1% HR", ntg: "84.1% LR / 83.9% HR plate", depth: "10.8–14.0 m", travel: "≤32 m (<45 m)"
       },
       scores: [9.1, 9.3, 9.2, 9.0, 9.5, 9.3],
       scoreNotes: [
         "L04 Vierendeel + L17 Outrigger (-70.6% drift, H/500 pass)",
-        "15.9–16.1% core, 77.8–80.9% NTG, 10.8–14.0 m depth",
+        "15.9% LR / 16.1% HR core, 84.1% / 83.9% plate NTG (77.8–80.9% leased), 10.8–14.0 m depth",
         "1,400 mm BIPV CW, U_cw 1.27, SHGC_eq ≤0.25, WWR 32–36%",
         "L17 Titanium PHE, 75% ERV, 2-zone DCS lifts, open refuge",
-        "≤350 kgCO₂e/m² (LETI 2030), 70%/50% GGBS/LC³, EAF steel",
-        "SuperECBC EPI 76–97, 1,080 kWp PV + PPA, 0.0 KLD ZLD"
+        "≤350 kgCO₂e/m² LETI w/ 50–70% GGBS+ETS (~358 w/ LC³), EAF, B2 stackers",
+        "SuperECBC EPI 76–97, 1,080–1,193 kWp PV + PPA, 0.0 KLD ZLD"
       ],
       teardown: {
-        height: { main: "140.0 m (32F + 2B)", sub: "+137.6 m roof · 4.00 m office F2F" },
-        gfa: { main: "55,037 m² GFA", sub: "71,971 m² Total BUA · FAR 5.27" },
-        coreNtg: { main: "15.9–16.1% Core", sub: "77.8–80.9% NTG · 22.4×12.0 m RC core" },
+        height: { main: "+140.0 m (G+32F + 2B)", sub: "+137.6 m roof · 4.00 m office F2F" },
+        gfa: { main: "55,036.8 m² GFA", sub: "71,971.2 m² Total BUA · FAR 5.27" },
+        coreNtg: { main: "15.9% LR / 16.1% HR Core", sub: "84.1% LR / 83.9% HR plate NTG · 22.4×12.0 m RC core" },
         structure: { main: "8.4×16.8 m PT + E350", sub: "L04 5.0 m Vierendeel + L17 Outrigger (-70.6% drift)" },
         substructure: { main: "2B (-9.20 m) · 16,934 m²", sub: "3×2,822 m² NBC comp. · B2 stackers · tension piles" },
         facade: { main: "1,400 mm BIPV CW", sub: "U_cw 1.27 / U_w 1.52 · SHGC_eq ≤0.25 · WWR 32–36%" },
         mepRefuge: { main: "L04 + L17 Refuge/PHE", sub: "Water-cooled R-1234ze (COP≥6.3) · 75% ERV · DCS-ready" },
-        carbon: { main: "≤350 kgCO₂e/m² A1–A5", sub: "EPI 76–97 kWh/m²a · 1,080 kWp PV · 0.0 KLD ZLD" }
+        carbon: { main: "~346–358 kgCO₂e/m² A1–A5", sub: "EPI 76–97 kWh/m²a · 1,080–1,193 kWp PV · 0.0 KLD ZLD" }
       },
       matrix: {
         structure: "8.4×16.8 m PT (225 mm) + L04 E350 Vierendeel + L17 Outrigger [L]",
         core: "15.9–16.1% core / 77.8–80.9% NTG · 4.00 m F2F · 10.8–14.0 m depth [L]",
         facade: "1,400 mm unitized BIPV CW · U_cw 1.27, SHGC_eq ≤0.25, WWR 32–36% [L]",
         mep: "L04 & L17 refuge + Titanium PHE, 75% ERV, 8 shafts (17.13 m²), ZLD [L]",
-        carbon: "≤350 kgCO₂e/m² (LETI 2030) · SuperECBC EPI 76–97 · 1,080 kWp PV [L]"
+        carbon: "~346–358 kgCO₂e/m² (LETI ≤350 w/ 50% GGBS+ETS) · SuperECBC EPI 76–97 [L]"
       }
     },
     {
@@ -1421,13 +1501,13 @@ svg { max-width: 100%; height: auto; }
       basements: "Multi-lvl Sub + Podium Parking (Pile-Raft)",
       gfa: "~255,000 m² Complex GFA",
       corePctNum: 21.5,
-      corePctStr: "~21.5% [C]",
+      corePctStr: "~20–24% [C/E]",
       ntgNum: 76.0,
-      ntgStr: "~76% [C]",
-      f2f: "4.0–4.2 m office",
-      uVal: "U = 1.50 W/m²K",
-      shgc: "SHGC ≤ 0.23 (VLT 36%)",
-      carbonUpfront: "~520–580 kgCO₂e/m² [C]",
+      ntgStr: "~74–78% [C/E]",
+      f2f: "4.0–4.2 m office [C/E]",
+      uVal: "U = 1.50 W/m²K [V]",
+      shgc: "SHGC ≤ 0.23 (VLT 36%) [V]",
+      carbonUpfront: "~500–650 kgCO₂e/m² [C/E]",
       carbonOps: "-20% energy vs ASHRAE · LEED/IGBC Gold",
       rating: "LEED / IGBC Gold",
       architect: "SSA Architects + gkkworks / CannonDesign",
@@ -1438,10 +1518,10 @@ svg { max-width: 100%; height: auto; }
         { yM: 48, label: "DCPR Refuge F11+", color: "var(--steel)" }
       ],
       kpis: [
-        { label: "Height / Floors", val: "203 m · 52F", cls: "accent" },
-        { label: "Complex GFA", val: "~255,000 m²", cls: "" },
-        { label: "Facade SHGC / U", val: "≤0.23 / 1.50", cls: "sage" },
-        { label: "Core / NTG [C]", val: "~21.5% / ~76%", cls: "steel" }
+        { label: "Height / Floors", val: "203 m · 52F [V]", cls: "accent" },
+        { label: "Complex GFA", val: "~255,000 m² [V]", cls: "" },
+        { label: "Facade SHGC / U", val: "≤0.23 / 1.50 [V]", cls: "sage" },
+        { label: "Core / NTG [C/E]", val: "~21.5% / ~76%", cls: "steel" }
       ],
       zones: [
         {
@@ -1477,7 +1557,7 @@ svg { max-width: 100%; height: auto; }
       ],
       plan: {
         shape: "diamond", w: 46, d: 46, coreW: 19, coreD: 21,
-        gfa: "~2,200 m² [C]", corePct: "~21.5% [C]", ntg: "~76% [C]", depth: "13.5 m [C]", travel: "~33 m (<45 m)"
+        gfa: "~2,200 m² [C/E]", corePct: "~21.5% [C/E]", ntg: "~76% [C/E]", depth: "13.5 m [C/E]", travel: "~33 m (<45 m) [C/E]"
       },
       scores: [8.0, 7.4, 8.4, 7.4, 6.4, 7.2],
       scoreNotes: [
@@ -1489,18 +1569,18 @@ svg { max-width: 100%; height: auto; }
         "LEED/IGBC Gold (-20% energy), conventional chillers"
       ],
       teardown: {
-        height: { main: "203.0 m (52F)", sub: "Mumbai coastal · +63 m taller than MHR-140" },
-        gfa: { main: "~255,000 m² Complex", sub: "~2,200 m² typical tower plate" },
-        coreNtg: { main: "~21.5% Core", sub: "~76% NTG · Diamond chamfered plate" },
-        structure: { main: "RC Core + PT + Outr.", sub: "Heavy concrete podium transfer girders" },
-        substructure: { main: "Pile-Raft + Multi-B", sub: "Socketed in Mumbai basalt + 10+ parking tiers" },
-        facade: { main: "30 mm Unitized DGU", sub: "U = 1.50 · SHGC ≤0.23 · 4.5–5.0 kPa wind" },
-        mepRefuge: { main: "DCPR Refuge F11+", sub: "15 sky gardens · Segregated hotel/office VT" },
-        carbon: { main: "~550 kgCO₂e/m² [C]", sub: "LEED/IGBC Gold · -20% energy vs baseline" }
+        height: { main: "203.0 m (52F) [V]", sub: "Mumbai coastal · +63 m taller than MHR-140" },
+        gfa: { main: "~255,000 m² Complex [V]", sub: "~2,200 m² typical tower plate [C/E]" },
+        coreNtg: { main: "~20–24% Core [C/E]", sub: "~74–78% NTG · Diamond chamfered plate" },
+        structure: { main: "RC Core + PT + Outr. [V]", sub: "Heavy concrete podium transfer girders" },
+        substructure: { main: "Pile-Raft + Multi-B [V]", sub: "Socketed in Mumbai basalt + 10+ parking tiers" },
+        facade: { main: "30 mm Unitized DGU [V]", sub: "U = 1.50 · SHGC ≤0.23 · 4.5–5.0 kPa wind" },
+        mepRefuge: { main: "DCPR Refuge F11+ [V]", sub: "15 sky gardens · Segregated hotel/office VT" },
+        carbon: { main: "~500–650 kgCO₂e/m² [C/E]", sub: "LEED/IGBC Gold · -20% energy vs baseline [V]" }
       },
       matrix: {
         structure: "RC shear core + PT slabs + outriggers + concrete transfer + pile-raft [V]",
-        core: "~21.5% core / ~76% NTG · ~2,200 m² plate [C]",
+        core: "~20–24% core / ~74–78% NTG · ~2,200 m² plate [C/E]",
         facade: "30 mm DGU: U=1.50, SHGC≤0.23, VLT 36%, 4.5–5.0 kPa [V]",
         mep: "DCPR refuge F11+, 15 sky gardens, bio-walls [V]",
         carbon: "LEED/IGBC Gold · -20% energy · high transfer mass [V/C]"
@@ -1521,13 +1601,13 @@ svg { max-width: 100%; height: auto; }
       basements: "1B + Subterranean Utility Tunnel Link",
       gfa: "~74,300 m² BUA / Tower",
       corePctNum: 19.0,
-      corePctStr: "~19.0% [C]",
-      ntgNum: 80.0,
-      ntgStr: "~80% [C]",
-      f2f: "3.90 m office F2F",
-      uVal: "U = 1.60 W/m²K",
-      shgc: "SHGC 0.25 (70:30 DGU+ACP)",
-      carbonUpfront: "~450 kgCO₂e/m² [C]",
+      corePctStr: "~18–22% [C/E]",
+      ntgNum: 79.0,
+      ntgStr: "~78–80% [C/E]",
+      f2f: "3.90 m office F2F [V]",
+      uVal: "U ≈ 1.60 W/m²K [C/E]",
+      shgc: "SHGC ≈ 0.25 (70:30 DGU+ACP) [C/E]",
+      carbonUpfront: "~450 kgCO₂e/m² [C/E]",
       carbonOps: "-30 to -40% HVAC via 180k TR DCS",
       rating: "LEED Gold / Platinum",
       architect: "IL&FS Urban Infrastructure Masterplan",
@@ -1576,26 +1656,26 @@ svg { max-width: 100%; height: auto; }
       ],
       plan: {
         shape: "rect", w: 58, d: 42, coreW: 20, coreD: 18,
-        gfa: "~2,560 m² [C]", corePct: "~19.0% [C]", ntg: "~80% [C]", depth: "12.0 m [C]", travel: "~31 m (<45 m)"
+        gfa: "~2,500 m² [C/E]", corePct: "~19.0% [C/E]", ntg: "~78–80% [C/E]", depth: "12.0 m [C/E]", travel: "~31 m (<45 m) [C/E]"
       },
       scores: [7.6, 8.2, 8.0, 9.0, 7.6, 8.6],
       scoreNotes: [
         "Central RC core + aligned perimeter frame, heavy raft",
-        "~19.0% core, ~80% NTG, compact 3.90 m F2F",
+        "~18–22% core, ~78–80% NTG, compact 3.90 m F2F",
         "70% Low-SHGC DGU + 30% insulated ACP + jaali relief",
         "180k TR District Cooling ETS, AWCS waste, 4 m/s lifts",
         "Standard OPC/RC mix, reduced plant/transfer mass",
         "-30 to -40% cooling energy via DCS, LEED Gold/Plat."
       ],
       teardown: {
-        height: { main: "122.0 m (28F + 1B)", sub: "3.90 m F2F · -18 m shorter than MHR-140" },
-        gfa: { main: "~74,300 m² BUA", sub: "~2,560 m² typical plate" },
-        coreNtg: { main: "~19.0% Core", sub: "~80% NTG · 12.0 m lease depth" },
-        structure: { main: "RC Core + Perim. Frame", sub: "Aligned grid, zero deep transfer beams" },
-        substructure: { main: "1B (-5.5 m) + Raft", sub: "Direct city utility tunnel (DCS + AWCS)" },
-        facade: { main: "70:30 DGU + ACP", sub: "U = 1.60 · SHGC 0.25 · Jaali solar relief" },
-        mepRefuge: { main: "180k TR DCS (ETS)", sub: "Zero on-site chillers/CTs · 12+2 lifts @ 4 m/s" },
-        carbon: { main: "~450 kgCO₂e/m² [C]", sub: "-30 to -40% HVAC energy · LEED Gold/Plat." }
+        height: { main: "122.0 m (28F + 1B) [V]", sub: "3.90 m F2F [V] · -18 m shorter than MHR-140" },
+        gfa: { main: "~74,300 m² BUA [V]", sub: "~2,500 m² typical plate [C/E]" },
+        coreNtg: { main: "~18–22% Core [C/E]", sub: "~78–80% NTG · 12.0 m lease depth [C/E]" },
+        structure: { main: "RC Core + Perim. Frame [V]", sub: "Aligned grid, zero deep transfer beams" },
+        substructure: { main: "1B (-5.5 m) + Raft [V/C]", sub: "Direct city utility tunnel (DCS + AWCS) [V]" },
+        facade: { main: "70:30 DGU + ACP [V]", sub: "U ≈ 1.60 · SHGC ≈ 0.25 [C/E] · Jaali solar relief" },
+        mepRefuge: { main: "180k TR DCS (ETS) [V]", sub: "Zero on-site chillers/CTs · 12+2 lifts @ 4 m/s [V]" },
+        carbon: { main: "~450 kgCO₂e/m² [C/E]", sub: "-30 to -40% HVAC energy · LEED Gold/Plat. [V]" }
       },
       matrix: {
         structure: "RCC central shear core + perimeter frame + heavy raft [V]",
@@ -1617,16 +1697,16 @@ svg { max-width: 100%; height: auto; }
       roofM: 128,
       subDepthM: 8.2,
       storeys: "2B + G + 30F (32 levels)",
-      basements: "2B (Studio Analog) + 9-lvl Enclave MLCP",
-      gfa: "~102,000 m² (~3,716 m² plate)",
+      basements: "2B (Reference Analog) + 9-lvl Enclave MLCP",
+      gfa: "~102–112k m² (~3,716 m² plate) [V/C]",
       corePctNum: 18.5,
-      corePctStr: "~18.5% [C]",
+      corePctStr: "~18–22% [C/E]",
       ntgNum: 80.0,
-      ntgStr: "~80% [C]",
-      f2f: "4.20 m Grade-A+ F2F",
-      uVal: "U = 1.65 W/m²K",
-      shgc: "SHGC 0.27 (Unitized Low-E)",
-      carbonUpfront: "~460 kgCO₂e/m² [C]",
+      ntgStr: "~78–82% [C/E]",
+      f2f: "4.20 m Grade-A+ F2F [V]",
+      uVal: "U ≈ 1.65 W/m²K [C/E]",
+      shgc: "SHGC ≈ 0.27 (Unitized Low-E) [C/E]",
+      carbonUpfront: "~460 kgCO₂e/m² [C/E]",
       carbonOps: "LEED Gold · Enclave rainwater lake loop",
       rating: "LEED Gold · WiredScore",
       architect: "HOK (New York)",
@@ -1667,7 +1747,7 @@ svg { max-width: 100%; height: auto; }
       ],
       plan: {
         shape: "rect", w: 72, d: 52, coreW: 22, coreD: 22,
-        gfa: "~3,716 m² [V]", corePct: "~18.5% [C]", ntg: "~80% [C]", depth: "15.0 m [C]", travel: "~38 m (<45 m)"
+        gfa: "~3,716 m² [V]", corePct: "~18.5% [C/E]", ntg: "~80% [C/E]", depth: "15.0 m [C/E]", travel: "~38 m (<45 m) [C/E]"
       },
       scores: [7.8, 8.4, 7.5, 7.8, 7.4, 7.8],
       scoreNotes: [
@@ -1679,14 +1759,14 @@ svg { max-width: 100%; height: auto; }
         "LEED Gold, campus rainwater lake loop"
       ],
       teardown: {
-        height: { main: "128.0 m (30F + 2B)", sub: "4.20 m F2F · -12 m shorter than MHR-140" },
-        gfa: { main: "~102,000 m² Tower", sub: "~3,716 m² wide plate (2.2× MHR-140)" },
-        coreNtg: { main: "~18.5% Core", sub: "~80% NTG · 15.0 m max daylight depth" },
-        structure: { main: "RC Core + Round Cols", sub: "No vertical transfer (side-by-side mall)" },
-        substructure: { main: "2B (-8.2 m) + MLCP", sub: "Matches MHR-140 2B + 9-lvl campus MLCP" },
-        facade: { main: "100% Low-E Unitized", sub: "U ≈ 1.65 · SHGC 0.27 · Temperate climate" },
-        mepRefuge: { main: "DCS Lifts + 4.2 m F2F", sub: "650 mm MEP void · Campus lake water loop" },
-        carbon: { main: "~460 kgCO₂e/m² [C]", sub: "LEED Gold · WiredScore · Low transfer mass" }
+        height: { main: "128.0 m (30F + 2B) [V]", sub: "4.20 m F2F [V] · -12 m shorter than MHR-140" },
+        gfa: { main: "~102–112k m² [C/E]", sub: "~3,716 m² wide plate [V] (2.2× MHR-140)" },
+        coreNtg: { main: "~18–22% Core [C/E]", sub: "~78–82% NTG · 15.0 m max daylight depth [C/E]" },
+        structure: { main: "RC Core + Round Cols [V]", sub: "No vertical transfer (side-by-side mall) [V]" },
+        substructure: { main: "2B (-8.2 m [C/E]) + MLCP [V]", sub: "Matches MHR-140 2B + 9-lvl campus MLCP [V]" },
+        facade: { main: "100% Low-E Unitized [V]", sub: "U ≈ 1.65 · SHGC ≈ 0.27 [C/E] · Temperate" },
+        mepRefuge: { main: "DCS Lifts + 4.2 m F2F [V]", sub: "650 mm MEP void · Campus lake water loop [V]" },
+        carbon: { main: "~460 kgCO₂e/m² [C/E]", sub: "LEED Gold · WiredScore [V] · Low transfer mass" }
       },
       matrix: {
         structure: "Central RC core + circular RC columns + PT/RC slabs [V]",
@@ -2103,6 +2183,7 @@ svg { max-width: 100%; height: auto; }
     byId("theme-label").textContent = isDark ? "Dark Editorial" : "Light Editorial";
     byId("theme-icon-sun").style.display = isDark ? "none" : "block";
     byId("theme-icon-moon").style.display = isDark ? "block" : "none";
+    if (typeof renderSkyline3D === "function") renderSkyline3D();
   });
 
   // =========================================================================
@@ -2947,7 +3028,7 @@ svg { max-width: 100%; height: auto; }
 
   function renderLiveRadar() {
     const svg = byId("live-radar-svg");
-    const cx = 270, cy = 210, R = 142, S = 10;
+    const cx = 270, cy = 210, R = 142, S = 100;
     const pt = (i, v) => {
       const a = -Math.PI / 2 + (2 * Math.PI * i) / 6;
       return [cx + (v / S) * R * Math.cos(a), cy + (v / S) * R * Math.sin(a)];
@@ -2955,18 +3036,18 @@ svg { max-width: 100%; height: auto; }
 
     let h = `<rect width="540" height="420" fill="var(--bg)"/>`;
 
-    // Concentric rings + scale labels
-    [2, 4, 6, 8, 10].forEach(val => {
+    // Concentric rings + 0-100 Normalized Composite Index labels
+    [20, 40, 60, 80, 100].forEach(val => {
       const pts = [0, 1, 2, 3, 4, 5].map(i => pt(i, val).map(n => n.toFixed(1)).join(",")).join(" ");
-      h += `<polygon points="${pts}" fill="none" stroke="${val === 10 ? 'var(--svg-grid-strong)' : 'var(--svg-grid)'}" stroke-width="1"/>`;
-      h += `<text x="${cx + 4}" y="${(cy - (val / S) * R + 10).toFixed(1)}" fill="var(--soft)" font-size="8" font-family="var(--font-mono)">${val}</text>`;
+      h += `<polygon points="${pts}" fill="none" stroke="${val === 100 ? 'var(--svg-grid-strong)' : 'var(--svg-grid)'}" stroke-width="1"/>`;
+      h += `<text x="${cx + 4}" y="${(cy - (val / S) * R + 10).toFixed(1)}" fill="var(--soft)" font-size="8.5" font-family="var(--font-mono)">${val}</text>`;
     });
 
     // Spokes & axis labels
     for (let i = 0; i < 6; i++) {
       const [vx, vy] = pt(i, S);
       h += `<line x1="${cx}" y1="${cy}" x2="${vx.toFixed(1)}" y2="${vy.toFixed(1)}" stroke="var(--svg-grid-strong)" stroke-width="1"/>`;
-      const [lx, ly] = pt(i, 11.7);
+      const [lx, ly] = pt(i, 117);
       const anc = (i === 0 || i === 3) ? "middle" : (i < 3 ? "start" : "end");
       h += `<text x="${lx.toFixed(1)}" y="${(ly + 3).toFixed(1)}" fill="var(--ink)" font-size="10" font-weight="600" font-family="var(--font-mono)" text-anchor="${anc}">${RADAR_AXES[i]}</text>`;
     }
@@ -2975,7 +3056,7 @@ svg { max-width: 100%; height: auto; }
     const ordered = [...TOWERS.filter(t => !t.isMhr), getTower("mhr140")];
     ordered.forEach(t => {
       if (!radarActive.has(t.id)) return;
-      const pts = t.scores.map((v, i) => pt(i, v).map(n => n.toFixed(1)).join(",")).join(" ");
+      const pts = t.scores.map((v, i) => pt(i, v * 10).map(n => n.toFixed(1)).join(",")).join(" ");
       h += `<polygon points="${pts}" fill="${t.color}" fill-opacity="${t.isMhr ? 0.18 : 0.09}" stroke="${t.color}" stroke-width="${t.isMhr ? 2.4 : 1.5}" stroke-linejoin="miter"/>`;
     });
 
@@ -2983,7 +3064,7 @@ svg { max-width: 100%; height: auto; }
     ordered.forEach(t => {
       if (!radarActive.has(t.id)) return;
       t.scores.forEach((v, i) => {
-        const [x, y] = pt(i, v);
+        const [x, y] = pt(i, v * 10);
         h += `<circle class="radar-pt" data-tid="${t.id}" data-axis="${i}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${t.isMhr ? 4.8 : 3.8}" fill="${t.color}" stroke="var(--bg)" stroke-width="1.2" style="cursor:pointer;"/>`;
       });
     });
@@ -2998,9 +3079,9 @@ svg { max-width: 100%; height: auto; }
       c.addEventListener("mouseenter", () => {
         tt.innerHTML = `
           <div class="tt-title">${t.name}</div>
-          <div class="tt-row"><span>${RADAR_AXES[ai]}</span><strong>${t.scores[ai].toFixed(1)} / 10</strong></div>
-          <div class="tt-row"><span>Engineering Basis</span><strong></strong></div>
-          <div style="font-size:0.73rem;color:var(--muted);margin-top:2px;">${t.scoreNotes[ai]}</div>
+          <div class="tt-row"><span>${RADAR_AXES[ai]}</span><strong>${Math.round(t.scores[ai] * 10)} / 100 Index</strong></div>
+          <div class="tt-row"><span>Benchmark Basis</span><strong>Normalized</strong></div>
+          <div style="font-size:0.75rem;color:var(--muted);margin-top:2px;">${t.scoreNotes[ai]}</div>
         `;
         tt.classList.add("visible");
       });
@@ -3072,8 +3153,360 @@ svg { max-width: 100%; height: auto; }
   });
 
   // =========================================================================
+  // TRUE 3D SKYLINE & TECTONIC MASSING COMPARISON ENGINE (PROJECTED 3D ORBIT)
+  // =========================================================================
+  let camYaw = -0.56;
+  let camPitch = 0.34;
+  let camZoom = 1.0;
+  let camPreset = "iso";
+  let explodeIsolate3D = false;
+  let xray3D = true;
+
+  function build3DTowerGeometry(t, cx, cz, explodeGap) {
+    const parts = [];
+    const gap = explodeGap || 0;
+    const isDark = document.documentElement.getAttribute("data-theme") !== "light";
+    const facadeAlpha = xray3D ? (isDark ? 0.17 : 0.20) : (isDark ? 0.72 : 0.78);
+    const coreColor = t.isMhr ? "#e05a36" : t.color;
+
+    if (t.id === "mhr140") {
+      parts.push({ type: "box", x: cx, z: cz, y0: -9.2, y1: 0, w: 100.8, d: 84.0, alpha: xray3D ? 0.22 : 0.5, fill: "#6897d6", stroke: "#6897d6", isCore: false });
+      parts.push({ type: "box", x: cx, z: cz, y0: 0 + gap * 0.4, y1: 18.9 + gap * 0.4, w: 67.2, d: 50.4, alpha: facadeAlpha + 0.08, fill: "#d19a47", stroke: "#d19a47", isCore: false });
+      parts.push({ type: "box", x: cx, z: cz, y0: 18.9 + gap * 1.0, y1: 24.0 + gap * 1.0, w: 50.4, d: 33.6, alpha: 0.78, fill: "#e05a36", stroke: "#e05a36", isCore: true });
+      parts.push({ type: "box", x: cx, z: cz, y0: 24.0 + gap * 1.5, y1: 72.0 + gap * 1.5, w: 50.4, d: 33.6, alpha: facadeAlpha, fill: coreColor, stroke: coreColor, isCore: false });
+      parts.push({ type: "box", x: cx, z: cz, y0: 72.0 + gap * 2.1, y1: 77.6 + gap * 2.1, w: 50.4, d: 33.6, alpha: 0.78, fill: "#6fa37b", stroke: "#6fa37b", isCore: true });
+      parts.push({ type: "box", x: cx + 4.2, z: cz, y0: 77.6 + gap * 2.6, y1: 137.6 + gap * 2.6, w: 42.0, d: 33.6, alpha: facadeAlpha, fill: coreColor, stroke: coreColor, isCore: false });
+      parts.push({ type: "box", x: cx + 4.2, z: cz, y0: 137.6 + gap * 2.6, y1: 140.0 + gap * 2.6, w: 42.0, d: 33.6, alpha: 0.82, fill: "#d19a47", stroke: "#d19a47", isCore: true });
+      parts.push({ type: "box", x: cx + 1.5, z: cz, y0: -9.2, y1: 140.0 + gap * 2.6, w: 22.4, d: 12.0, alpha: xray3D ? 0.88 : 0.35, fill: "#e05a36", stroke: "#ffffff", isCore: true });
+    } else if (t.id === "kohinoor") {
+      parts.push({ type: "box", x: cx, z: cz, y0: -12.0, y1: 0, w: 66, d: 54, alpha: xray3D ? 0.2 : 0.45, fill: "#6897d6", stroke: "#6897d6", isCore: false });
+      parts.push({ type: "box", x: cx, z: cz, y0: 0 + gap * 0.4, y1: 24 + gap * 0.4, w: 62, d: 50, alpha: facadeAlpha + 0.08, fill: "#d19a47", stroke: "#d19a47", isCore: false });
+      parts.push({ type: "frustum", x: cx, z: cz, y0: 24 + gap * 1.1, y1: 203 + gap * 1.1, w: 46, d: 46, wTop: 34, dTop: 34, alpha: facadeAlpha, fill: coreColor, stroke: coreColor, isCore: false });
+      [48, 76, 104, 132, 160].forEach(ry => {
+        parts.push({ type: "box", x: cx, z: cz, y0: ry + gap * 1.1, y1: ry + 3.8 + gap * 1.1, w: 41, d: 41, alpha: 0.65, fill: "#6897d6", stroke: "#6897d6", isCore: true });
+      });
+      parts.push({ type: "box", x: cx, z: cz, y0: -12.0, y1: 203 + gap * 1.1, w: 19, d: 21, alpha: xray3D ? 0.85 : 0.35, fill: coreColor, stroke: "#ffffff", isCore: true });
+    } else if (t.id === "gift") {
+      parts.push({ type: "box", x: cx, z: cz, y0: -5.5, y1: 0, w: 62, d: 46, alpha: xray3D ? 0.2 : 0.45, fill: "#6897d6", stroke: "#6897d6", isCore: false });
+      parts.push({ type: "box", x: cx, z: cz, y0: 0 + gap * 0.4, y1: 10 + gap * 0.4, w: 60, d: 44, alpha: facadeAlpha + 0.08, fill: "#d19a47", stroke: "#d19a47", isCore: false });
+      parts.push({ type: "box", x: cx, z: cz, y0: 10 + gap * 1.1, y1: 122 + gap * 1.1, w: 58, d: 42, alpha: facadeAlpha, fill: coreColor, stroke: coreColor, isCore: false });
+      parts.push({ type: "box", x: cx, z: cz, y0: -5.5, y1: 122 + gap * 1.1, w: 20, d: 18, alpha: xray3D ? 0.85 : 0.35, fill: coreColor, stroke: "#ffffff", isCore: true });
+    } else if (t.id === "wtc") {
+      parts.push({ type: "box", x: cx, z: cz, y0: -8.2, y1: 0, w: 76, d: 56, alpha: xray3D ? 0.2 : 0.45, fill: "#6897d6", stroke: "#6897d6", isCore: false });
+      parts.push({ type: "box", x: cx, z: cz, y0: 0 + gap * 0.4, y1: 8 + gap * 0.4, w: 74, d: 54, alpha: facadeAlpha + 0.08, fill: "#d19a47", stroke: "#d19a47", isCore: false });
+      parts.push({ type: "box", x: cx, z: cz, y0: 8 + gap * 1.1, y1: 128 + gap * 1.1, w: 72, d: 52, alpha: facadeAlpha, fill: coreColor, stroke: coreColor, isCore: false });
+      parts.push({ type: "box", x: cx, z: cz, y0: -8.2, y1: 128 + gap * 1.1, w: 22, d: 22, alpha: xray3D ? 0.85 : 0.35, fill: coreColor, stroke: "#ffffff", isCore: true });
+    } else if (t.id === "capitaspring") {
+      parts.push({ type: "box", x: cx, z: cz, y0: -10.0, y1: 0, w: 56, d: 52, alpha: xray3D ? 0.2 : 0.45, fill: "#6897d6", stroke: "#6897d6", isCore: false });
+      parts.push({ type: "box", x: cx, z: cz, y0: 0 + gap * 0.4, y1: 36 + gap * 0.4, w: 54, d: 50, alpha: facadeAlpha + 0.06, fill: "#d19a47", stroke: "#d19a47", isCore: false });
+      parts.push({ type: "box", x: cx, z: cz, y0: 36 + gap * 0.9, y1: 88 + gap * 0.9, w: 46, d: 46, alpha: facadeAlpha, fill: coreColor, stroke: coreColor, isCore: false });
+      parts.push({ type: "box", x: cx, z: cz, y0: 88 + gap * 1.5, y1: 123 + gap * 1.5, w: 46, d: 46, alpha: 0.48, fill: "#6fa37b", stroke: "#6fa37b", isCore: true });
+      parts.push({ type: "box", x: cx, z: cz, y0: 123 + gap * 2.1, y1: 274 + gap * 2.1, w: 46, d: 46, alpha: facadeAlpha, fill: coreColor, stroke: coreColor, isCore: false });
+      parts.push({ type: "box", x: cx, z: cz, y0: 274 + gap * 2.1, y1: 280 + gap * 2.1, w: 46, d: 46, alpha: 0.78, fill: "#6fa37b", stroke: "#6fa37b", isCore: true });
+      parts.push({ type: "box", x: cx, z: cz, y0: -10.0, y1: 280 + gap * 2.1, w: 19, d: 20, alpha: xray3D ? 0.85 : 0.35, fill: coreColor, stroke: "#ffffff", isCore: true });
+    } else if (t.id === "shard") {
+      parts.push({ type: "box", x: cx, z: cz, y0: -14.5, y1: 0, w: 58, d: 58, alpha: xray3D ? 0.2 : 0.45, fill: "#6897d6", stroke: "#6897d6", isCore: false });
+      parts.push({ type: "frustum", x: cx, z: cz, y0: 0 + gap * 0.4, y1: 142 + gap * 0.4, w: 54, d: 54, wTop: 36, dTop: 36, alpha: facadeAlpha, fill: coreColor, stroke: coreColor, isCore: false });
+      parts.push({ type: "frustum", x: cx, z: cz, y0: 142 + gap * 1.1, y1: 244 + gap * 1.1, w: 36, d: 36, wTop: 20, dTop: 20, alpha: facadeAlpha, fill: "#e05a36", stroke: coreColor, isCore: false });
+      parts.push({ type: "box", x: cx, z: cz, y0: 224 + gap * 1.1, y1: 232 + gap * 1.1, w: 23, d: 23, alpha: 0.78, fill: "#6897d6", stroke: "#6897d6", isCore: true });
+      parts.push({ type: "frustum", x: cx, z: cz, y0: 244 + gap * 1.7, y1: 309.6 + gap * 1.7, w: 20, d: 20, wTop: 3, dTop: 3, alpha: 0.45, fill: "#6897d6", stroke: "#6897d6", isCore: true });
+      parts.push({ type: "frustum", x: cx, z: cz, y0: -14.5, y1: 244 + gap * 1.1, w: 19, d: 19, wTop: 12, dTop: 12, alpha: xray3D ? 0.85 : 0.35, fill: coreColor, stroke: "#ffffff", isCore: true });
+    } else if (t.id === "commerzbank") {
+      parts.push({ type: "tri", x: cx, z: cz, y0: -11.0, y1: 0, w: 66, d: 58, alpha: xray3D ? 0.2 : 0.45, fill: "#6897d6", stroke: "#6897d6", isCore: false });
+      parts.push({ type: "tri", x: cx, z: cz, y0: 0 + gap * 0.5, y1: 259 + gap * 0.5, w: 62, d: 56, alpha: facadeAlpha, fill: coreColor, stroke: coreColor, isCore: false });
+      const rTri = 24;
+      [0, (2 * Math.PI) / 3, (4 * Math.PI) / 3].forEach(ang => {
+        const kx = cx + rTri * Math.cos(ang);
+        const kz = cz + rTri * Math.sin(ang);
+        parts.push({ type: "box", x: kx, z: kz, y0: -11.0, y1: 259 + gap * 0.5, w: 9.5, d: 9.5, alpha: xray3D ? 0.88 : 0.4, fill: coreColor, stroke: "#ffffff", isCore: true });
+      });
+      [68, 128, 188].forEach(sy => {
+        parts.push({ type: "tri", x: cx, z: cz, y0: sy + gap * 0.5, y1: sy + 15 + gap * 0.5, w: 60, d: 54, alpha: 0.52, fill: "#6fa37b", stroke: "#6fa37b", isCore: true });
+      });
+    }
+    return parts;
+  }
+
+  function renderSkyline3DLegend() {
+    const leg = byId("skyline-3d-legend");
+    if (!leg) return;
+    leg.innerHTML = "";
+    TOWERS.forEach(t => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      const isSelected = t.isMhr || t.id === overlayPrecId;
+      btn.className = "td-chip" + (t.isMhr ? " locked" : (isSelected ? " selected" : ""));
+      btn.innerHTML = `<span class="td-dot" style="background:${t.color};"></span><span>${t.short} (${t.heightM} m)</span>`;
+      if (!t.isMhr) {
+        btn.addEventListener("click", () => {
+          overlayPrecId = t.id;
+          renderOverlayPills();
+          renderCoreOverlay();
+          renderSkyline3DLegend();
+          renderSkyline3D();
+        });
+      }
+      leg.appendChild(btn);
+    });
+  }
+
+  function renderSkyline3D() {
+    const canvas = byId("skyline-3d-canvas");
+    if (!canvas) return;
+    const ctx = canvas.getContext && canvas.getContext("2d");
+    if (!ctx) return;
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const cssW = canvas.clientWidth || 960;
+    const cssH = canvas.clientHeight || 450;
+    if (canvas.width !== Math.round(cssW * dpr) || canvas.height !== Math.round(cssH * dpr)) {
+      canvas.width = Math.round(cssW * dpr);
+      canvas.height = Math.round(cssH * dpr);
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const isDark = document.documentElement.getAttribute("data-theme") !== "light";
+    const bg = isDark ? "#09090b" : "#f4f3f0";
+    const gridCol = isDark ? "rgba(250,250,250,0.08)" : "rgba(24,24,27,0.10)";
+    const textCol = isDark ? "#fafafa" : "#18181b";
+    const mutedCol = isDark ? "#a1a1aa" : "#52525b";
+
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, cssW, cssH);
+
+    const cosY = Math.cos(camYaw), sinY = Math.sin(camYaw);
+    const cosP = Math.cos(camPitch), sinP = Math.sin(camPitch);
+    const targetY = explodeIsolate3D ? 115 : 120;
+    const scale = Math.min(cssW, cssH) * 0.0021 * camZoom * (explodeIsolate3D ? 1.32 : 1.0);
+    const fov = 950;
+    const originX = cssW * 0.5;
+    const originY = cssH * 0.62;
+
+    function project(wx, wy, wz) {
+      const yRel = wy - targetY;
+      const rx = wx * cosY - wz * sinY;
+      const rz = wx * sinY + wz * cosY;
+      const ry = yRel * cosP - rz * sinP;
+      const depth = yRel * sinP + rz * cosP;
+      const persp = fov / Math.max(220, fov - depth * 0.55);
+      return {
+        sx: originX + rx * scale * persp,
+        sy: originY - ry * scale * persp,
+        depth: depth
+      };
+    }
+
+    ctx.strokeStyle = gridCol;
+    ctx.lineWidth = 1;
+    const spanX = explodeIsolate3D ? 180 : 380;
+    const spanZ = 140;
+    for (let gx = -spanX; gx <= spanX; gx += 40) {
+      const p1 = project(gx, 0, -spanZ);
+      const p2 = project(gx, 0, spanZ);
+      ctx.beginPath(); ctx.moveTo(p1.sx, p1.sy); ctx.lineTo(p2.sx, p2.sy); ctx.stroke();
+    }
+    for (let gz = -spanZ; gz <= spanZ; gz += 40) {
+      const p1 = project(-spanX, 0, gz);
+      const p2 = project(spanX, 0, gz);
+      ctx.beginPath(); ctx.moveTo(p1.sx, p1.sy); ctx.lineTo(p2.sx, p2.sy); ctx.stroke();
+    }
+
+    [0, 140, 280].forEach(elev => {
+      const p1 = project(-spanX, elev, -spanZ * 0.65);
+      const p2 = project(spanX, elev, -spanZ * 0.65);
+      ctx.save();
+      ctx.strokeStyle = elev === 140 ? "rgba(224,90,54,0.55)" : gridCol;
+      ctx.setLineDash(elev === 140 ? [6, 4] : [3, 4]);
+      ctx.beginPath(); ctx.moveTo(p1.sx, p1.sy); ctx.lineTo(p2.sx, p2.sy); ctx.stroke();
+      ctx.fillStyle = elev === 140 ? "#e05a36" : mutedCol;
+      ctx.font = "600 11px 'Fira Code', monospace";
+      ctx.fillText(elev === 140 ? "+140.0 m MHR-140" : `+${elev} m`, p1.sx + 4, p1.sy - 4);
+      ctx.restore();
+    });
+
+    const activeList = explodeIsolate3D
+      ? [getTower("mhr140"), getTower(overlayPrecId)].filter(Boolean)
+      : TOWERS;
+    const spacing = explodeIsolate3D ? 150 : 102;
+    const startX = -((activeList.length - 1) * spacing) / 2;
+    const explodeGap = explodeIsolate3D ? 18 : 0;
+
+    const faces = [];
+    const labels = [];
+
+    function pushBoxFaces(p) {
+      const hw0 = p.w / 2, hd0 = p.d / 2;
+      const hw1 = (p.wTop !== undefined ? p.wTop : p.w) / 2;
+      const hd1 = (p.dTop !== undefined ? p.dTop : p.d) / 2;
+      const v = [
+        project(p.x - hw0, p.y0, p.z - hd0),
+        project(p.x + hw0, p.y0, p.z - hd0),
+        project(p.x + hw0, p.y0, p.z + hd0),
+        project(p.x - hw0, p.y0, p.z + hd0),
+        project(p.x - hw1, p.y1, p.z - hd1),
+        project(p.x + hw1, p.y1, p.z - hd1),
+        project(p.x + hw1, p.y1, p.z + hd1),
+        project(p.x - hw1, p.y1, p.z + hd1)
+      ];
+      const quads = [
+        [0, 1, 2, 3], [4, 5, 6, 7],
+        [0, 1, 5, 4], [1, 2, 6, 5],
+        [2, 3, 7, 6], [3, 0, 4, 7]
+      ];
+      quads.forEach(q => {
+        const pts = q.map(idx => v[idx]);
+        const avgD = pts.reduce((s, pt) => s + pt.depth, 0) / pts.length;
+        faces.push({ pts, depth: avgD, fill: p.fill, stroke: p.stroke, alpha: p.alpha, isCore: p.isCore });
+      });
+    }
+
+    function pushTriFaces(p) {
+      const r0 = p.w * 0.56;
+      const ptsBot = [0, 1, 2].map(k => {
+        const a = (k * 2 * Math.PI) / 3 - Math.PI / 2;
+        return project(p.x + r0 * Math.cos(a), p.y0, p.z + r0 * Math.sin(a));
+      });
+      const ptsTop = [0, 1, 2].map(k => {
+        const a = (k * 2 * Math.PI) / 3 - Math.PI / 2;
+        return project(p.x + r0 * Math.cos(a), p.y1, p.z + r0 * Math.sin(a));
+      });
+      faces.push({ pts: ptsBot, depth: ptsBot.reduce((s, pt) => s + pt.depth, 0) / 3, fill: p.fill, stroke: p.stroke, alpha: p.alpha, isCore: p.isCore });
+      faces.push({ pts: ptsTop, depth: ptsTop.reduce((s, pt) => s + pt.depth, 0) / 3, fill: p.fill, stroke: p.stroke, alpha: p.alpha, isCore: p.isCore });
+      for (let k = 0; k < 3; k++) {
+        const nk = (k + 1) % 3;
+        const q = [ptsBot[k], ptsBot[nk], ptsTop[nk], ptsTop[k]];
+        faces.push({ pts: q, depth: q.reduce((s, pt) => s + pt.depth, 0) / 4, fill: p.fill, stroke: p.stroke, alpha: p.alpha, isCore: p.isCore });
+      }
+    }
+
+    activeList.forEach((t, idx) => {
+      const cx = startX + idx * spacing;
+      const cz = 0;
+      const parts = build3DTowerGeometry(t, cx, cz, explodeGap);
+      parts.forEach(p => {
+        if (p.type === "tri") pushTriFaces(p);
+        else pushBoxFaces(p);
+      });
+      const topY = t.heightM + (explodeIsolate3D ? explodeGap * 2.6 : 0);
+      const lblTop = project(cx, topY + 14, cz);
+      const lblBot = project(cx, -24, cz);
+      labels.push({ t, lblTop, lblBot });
+    });
+
+    faces.sort((a, b) => a.depth - b.depth);
+    faces.forEach(f => {
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(f.pts[0].sx, f.pts[0].sy);
+      for (let i = 1; i < f.pts.length; i++) ctx.lineTo(f.pts[i].sx, f.pts[i].sy);
+      ctx.closePath();
+      ctx.globalAlpha = f.alpha;
+      ctx.fillStyle = f.fill;
+      ctx.fill();
+      ctx.globalAlpha = f.isCore ? 0.88 : (xray3D ? 0.55 : 0.85);
+      ctx.strokeStyle = f.stroke;
+      ctx.lineWidth = f.isCore ? 1.2 : 0.9;
+      ctx.stroke();
+      ctx.restore();
+    });
+
+    labels.forEach(({ t, lblTop, lblBot }) => {
+      ctx.save();
+      ctx.textAlign = "center";
+      ctx.font = "700 12px 'Fira Code', monospace";
+      ctx.fillStyle = t.isMhr ? "#e05a36" : textCol;
+      ctx.fillText(t.short, lblTop.sx, lblTop.sy);
+      ctx.font = "500 11px 'Fira Code', monospace";
+      ctx.fillStyle = t.color;
+      ctx.fillText(`${t.heightM} m`, lblTop.sx, lblTop.sy + 14);
+      ctx.fillStyle = mutedCol;
+      ctx.fillText(`Core ${t.corePctNum}%`, lblBot.sx, lblBot.sy);
+      ctx.restore();
+    });
+
+    const stEl = byId("skyline-3d-status");
+    const coEl = byId("skyline-3d-coords");
+    const presetNames = { iso: "Iso Skyline", side: "Side Elevation", top: "Top Footprint" };
+    if (stEl) {
+      const modeStr = explodeIsolate3D ? `Explode & Isolate (MHR-140 vs ${getTower(overlayPrecId).short})` : "Full 7-Tower Portfolio";
+      stEl.textContent = `View: ${presetNames[camPreset] || "Custom Orbit"} · ${modeStr} · X-Ray: ${xray3D ? "ON" : "OFF"}`;
+    }
+    if (coEl) {
+      coEl.textContent = `Yaw: ${Math.round((camYaw * 180) / Math.PI)}° · Pitch: ${Math.round((camPitch * 180) / Math.PI)}° · Zoom: ${Math.round(camZoom * 100)}%`;
+    }
+  }
+
+  function bindSkyline3DEvents() {
+    const canvas = byId("skyline-3d-canvas");
+    if (!canvas) return;
+    let dragging = false, lastX = 0, lastY = 0;
+
+    canvas.addEventListener("pointerdown", e => {
+      dragging = true;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      if (canvas.setPointerCapture) canvas.setPointerCapture(e.pointerId);
+    });
+    canvas.addEventListener("pointermove", e => {
+      if (!dragging) return;
+      const dx = e.clientX - lastX;
+      const dy = e.clientY - lastY;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      camYaw += dx * 0.008;
+      camPitch = Math.max(-0.25, Math.min(1.5, camPitch + dy * 0.007));
+      camPreset = "custom";
+      renderSkyline3D();
+    });
+    const endDrag = () => { dragging = false; };
+    canvas.addEventListener("pointerup", endDrag);
+    canvas.addEventListener("pointercancel", endDrag);
+
+    canvas.addEventListener("wheel", e => {
+      e.preventDefault();
+      camZoom = Math.max(0.55, Math.min(2.4, camZoom * (e.deltaY > 0 ? 0.92 : 1.08)));
+      renderSkyline3D();
+    }, { passive: false });
+
+    const setPreset = (p, yaw, pitch, zoom) => {
+      camPreset = p; camYaw = yaw; camPitch = pitch; camZoom = zoom;
+      ["cam-iso", "cam-side", "cam-top"].forEach(id => {
+        const el = byId(id);
+        if (el) el.classList.toggle("active", id === `cam-${p}`);
+      });
+      renderSkyline3D();
+    };
+    byId("cam-iso").addEventListener("click", () => setPreset("iso", -0.56, 0.34, 1.0));
+    byId("cam-side").addEventListener("click", () => setPreset("side", 0.0, 0.03, 1.05));
+    byId("cam-top").addEventListener("click", () => setPreset("top", 0.0, 1.48, 1.15));
+
+    byId("btn-3d-explode").addEventListener("click", () => {
+      explodeIsolate3D = !explodeIsolate3D;
+      byId("btn-3d-explode").classList.toggle("active", explodeIsolate3D);
+      renderSkyline3D();
+    });
+    byId("btn-3d-xray").addEventListener("click", () => {
+      xray3D = !xray3D;
+      byId("btn-3d-xray").classList.toggle("active", xray3D);
+      renderSkyline3D();
+    });
+    byId("btn-3d-zoom-in").addEventListener("click", () => {
+      camZoom = Math.min(2.4, camZoom * 1.15);
+      renderSkyline3D();
+    });
+    byId("btn-3d-zoom-out").addEventListener("click", () => {
+      camZoom = Math.max(0.55, camZoom * 0.87);
+      renderSkyline3D();
+    });
+    window.addEventListener("resize", () => renderSkyline3D());
+  }
+
+  // =========================================================================
   // BOOT
   // =========================================================================
+  renderSkyline3DLegend();
+  bindSkyline3DEvents();
+  renderSkyline3D();
   renderScaleElevation();
   renderOverlayPills();
   renderCoreOverlay();
@@ -3096,10 +3529,10 @@ svg { max-width: 100%; height: auto; }
   <div class="arch-tut-box">
     <div class="arch-tut-head">
       <div>
-        <div class="arch-tut-eyebrow">Illustrated Architectural Guide</div>
-        <div class="arch-tut-title">How to Benchmark Your Tower Against Indian & Global Precedents</div>
+        <div class="arch-tut-eyebrow">Illustrated Architectural Guide &amp; Benchmark Methodology</div>
+        <div class="arch-tut-title">How to Benchmark MHR-140 Against Indian &amp; Global Precedents</div>
       </div>
-      <div class="arch-tut-code">1:1 Vertical Scale · Floorplate Overlay · 6-Axis Performance Radar</div>
+      <div class="arch-tut-code">Projected 3D Skyline · 1:1 Floorplate Overlay · 0–100 Composite Index</div>
     </div>
     <div class="arch-tut-grid">
       <figure class="arch-tut-fig">
@@ -3114,14 +3547,23 @@ svg { max-width: 100%; height: auto; }
           <text x="142" y="135" text-anchor="middle" fill="currentColor" stroke="none" font-family="Fira Code" font-size="7.5">310 m</text>
           <text x="188" y="135" text-anchor="middle" fill="currentColor" stroke="none" font-family="Fira Code" font-size="7.5">259 m</text>
         </svg>
-        <figcaption class="arch-tut-figcap">Scale-Matched Elevation & Core-Plate Comparison</figcaption>
+        <figcaption class="arch-tut-figcap">Scale-Matched Elevation &amp; 3D Core-Plate Comparison</figcaption>
       </figure>
       <ol class="arch-tut-steps">
-        <li><span class="arch-tut-step-n">01 · Select 2–3 Towers to Compare</span>Toggle precedent chips in Tab 1 to compare MHR-140 side-by-side against Kohinoor Square, GIFT One, WTC Bengaluru, CapitaSpring, The Shard, or Commerzbank.</li>
-<li><span class="arch-tut-step-n">02 · Check True 1:1 Plate & Core Ratios</span>Use the Floorplate Overlay to see how core compactness (15.9–16.1%) and daylight depth compare at identical meter-to-pixel scale.</li>
-<li><span class="arch-tut-step-n">03 · Inspect Tectonic Physics Overlays</span>In Tab 2, click vertical zones on any tower to inspect its transfer trusses, sky-gardens, refuge decks, and basement construction method.</li>
-<li><span class="arch-tut-step-n">04 · Read the 6-Axis Radar & Matrix</span>In Tab 4, hover radar vertices to compare structure, core efficiency, facade solar control, MEP/refuge, embodied carbon, and operational ZLD.</li>
+        <li><span class="arch-tut-step-n">01 · Orbit the 3D Skyline &amp; Toggle X-Ray</span>Drag the 3D canvas in Tab 1, switch presets (Iso, Side, Top), and toggle Core &amp; Structural X-Ray or Explode/Isolate Selected to compare setbacks and core spines at 1:1 scale.</li>
+        <li><span class="arch-tut-step-n">02 · Check True 1:1 Plate &amp; Core Ratios</span>Use the Floorplate Overlay to see how MHR-140's 15.9% LR / 16.1% HR core (84.1% / 83.9% plate NTG) and daylight depth compare at identical meter-to-pixel scale.</li>
+        <li><span class="arch-tut-step-n">03 · Inspect Tectonic Physics Overlays</span>In Tab 2, click vertical zones on any tower to inspect its transfer trusses, sky-gardens, refuge decks, and basement construction method; test 4-city 2B &amp; solar physics in Tab 3.</li>
+        <li><span class="arch-tut-step-n">04 · Read the 0–100 Normalized Radar</span>In Tab 4, hover radar vertices to inspect the 0–100 Normalized Composite Index — a qualitative-quantitative benchmark rubric synthesized from [V] specs and [C/E] calculations, distinct from raw physical units.</li>
       </ol>
+    </div>
+    <div class="arch-refs-block">
+      <div class="arch-refs-title">Primary Engineering Citations &amp; Benchmark Sources</div>
+      <ul class="arch-refs-list">
+        <li><strong>CTBUH Tall Building Database:</strong> Verified heights, floor counts, structural systems, and completion records for Kohinoor Square (203 m), CapitaSpring (280 m), The Shard (309.6 m), and Commerzbank Tower (259 m).</li>
+        <li><strong>00_PRECEDENT_TEARDOWN_AND_COMPARATIVE_MATRIX.md:</strong> Primary architectural &amp; engineering sources (SSA / Thornton Tomasetti, IL&amp;FS GIFT, HOK Bengaluru, BIG / Meinhardt / Arup, RPBW / WSP, Foster + Partners / Arup).</li>
+        <li><strong>NBC 2016 (Part 4 &amp; Part 8) &amp; ECBC 2017:</strong> Bureau of Indian Standards fire travel distance (&le;45 m), &le;3,000 m² basement compartments, refuge floor spacing, and SuperECBC envelope SHGC/U-value limits.</li>
+        <li><strong>LETI / RIBA 2030 Climate Challenge:</strong> Upfront embodied carbon (A1–A5 &le;350 kgCO₂e/m² BUA) benchmarked against MHR-140 GGBS/LC³ concrete, &ge;85% scrap EAF steel, and B2 puzzle stackers.</li>
+      </ul>
     </div>
   </div>
 </footer>

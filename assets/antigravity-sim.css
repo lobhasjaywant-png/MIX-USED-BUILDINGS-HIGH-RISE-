@@ -1,18 +1,18 @@
-/* Antigravity Design Expert — Spatial Glassmorphism, 3D CSS & Tactile Control System */
+/* Antigravity Design Expert — Glassmorphism, Tactile Options & Motion Kit */
 :root {
-  --ag-glass: rgba(16, 17, 22, 0.72);
-  --ag-glass-2: rgba(25, 27, 36, 0.78);
-  --ag-border: rgba(255, 255, 255, 0.11);
-  --ag-border-hi: rgba(255, 255, 255, 0.25);
+  --ag-glass: rgba(16, 17, 22, 0.76);
+  --ag-glass-2: rgba(25, 27, 36, 0.82);
+  --ag-border: rgba(255, 255, 255, 0.12);
+  --ag-border-hi: rgba(255, 255, 255, 0.26);
   --ag-shadow: 0 20px 44px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.08);
   --ag-accent: #e05a36;
   --ag-accent-soft: rgba(224, 90, 54, 0.16);
 }
 html[data-theme="light"], body.light {
-  --ag-glass: rgba(255, 255, 255, 0.80);
-  --ag-glass-2: rgba(246, 246, 244, 0.90);
-  --ag-border: rgba(24, 24, 27, 0.10);
-  --ag-border-hi: rgba(24, 24, 27, 0.24);
+  --ag-glass: rgba(255, 255, 255, 0.82);
+  --ag-glass-2: rgba(246, 246, 244, 0.92);
+  --ag-border: rgba(24, 24, 27, 0.11);
+  --ag-border-hi: rgba(24, 24, 27, 0.25);
   --ag-shadow: 0 18px 38px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.95);
   --ag-accent: #bf4520;
   --ag-accent-soft: rgba(191, 69, 32, 0.11);
@@ -22,43 +22,43 @@ html[data-theme="light"], body.light {
 .ag-backdrop {
   position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
   background:
-    radial-gradient(640px circle at 10% 8%, rgba(224, 90, 54, 0.12), transparent 64%),
-    radial-gradient(680px circle at 90% 82%, rgba(71, 85, 105, 0.14), transparent 66%);
+    radial-gradient(640px circle at 10% 8%, rgba(224, 90, 54, 0.11), transparent 64%),
+    radial-gradient(680px circle at 90% 82%, rgba(71, 85, 105, 0.13), transparent 66%);
 }
 .ag-backdrop-grid {
   position: absolute; inset: -16% -6%;
   background-image:
-    linear-gradient(to right, rgba(128,128,128,0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(128,128,128,0.06) 1px, transparent 1px);
+    linear-gradient(to right, rgba(128,128,128,0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(128,128,128,0.055) 1px, transparent 1px);
   background-size: 46px 46px;
   mask-image: radial-gradient(ellipse at center, black 40%, transparent 90%);
 }
 body > *:not(.ag-backdrop) { position: relative; z-index: 1; }
 
-/* Glassmorphic Elevation on Existing Panels & KPIs */
+/* Glassmorphic Elevation */
 .panel, .card, .kpi, .arch-tut-box {
-  backdrop-filter: blur(16px) saturate(135%) !important;
-  -webkit-backdrop-filter: blur(16px) saturate(135%) !important;
-  box-shadow: var(--ag-shadow) !important;
-  border-radius: 10px !important;
-  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms ease !important;
+  backdrop-filter: blur(16px) saturate(135%);
+  -webkit-backdrop-filter: blur(16px) saturate(135%);
+  box-shadow: var(--ag-shadow);
+  border-radius: 10px;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms ease;
 }
 .kpi:hover { transform: translateY(-2px); }
 
 /* Tactile Segmented Tracks & Buttons */
 .tab-bar, .mode-bar, .city-tabs, .tabs {
-  background: var(--ag-glass-2) !important;
-  padding: 5px !important;
-  border-radius: 10px !important;
-  border: 1px solid var(--ag-border) !important;
-  gap: 5px !important;
+  background: var(--ag-glass-2);
+  padding: 5px;
+  border-radius: 10px;
+  border: 1px solid var(--ag-border);
+  gap: 5px;
 }
 .tab-btn, .mode-btn, .city-tab, .btn, button {
-  border-radius: 7px !important;
-  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), background-color 160ms ease, border-color 160ms ease, color 160ms ease !important;
+  border-radius: 7px;
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), background-color 160ms ease, border-color 160ms ease, color 160ms ease;
 }
 .tab-btn:active, .mode-btn:active, .city-tab:active, .btn:active, button:active {
-  transform: scale(0.97) !important;
+  transform: scale(0.97);
 }
 .tab-btn:hover, .mode-btn:hover, .city-tab:hover, .btn:hover {
   transform: translateY(-1px);
@@ -66,7 +66,7 @@ body > *:not(.ag-backdrop) { position: relative; z-index: 1; }
 
 /* Custom Pill Option Group */
 .ag-pill-group {
-  display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px;
+  display: flex; flex-wrap: wrap; gap: 6px; margin-top: 5px;
 }
 .ag-pill-opt {
   flex: 1 1 auto; min-height: 36px; padding: 6px 10px;
@@ -116,47 +116,27 @@ input[type="range"]::-moz-range-thumb {
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35); cursor: pointer;
 }
 
-/* 3D Perspective Toolbar + Stage (safe across dynamic innerHTML redraws) */
-.ag-3d-toolbar {
-  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-  gap: 8px; padding: 7px 11px; margin-bottom: 6px;
-  border-radius: 8px; border: 1px solid var(--ag-border);
-  background: var(--ag-glass-2);
-  font-family: 'Fira Code', ui-monospace, monospace; font-size: 11px;
+/* Neat Reference Citation Strip inside Tutorial Footer */
+.arch-refs-block {
+  margin-top: 14px; padding-top: 12px;
+  border-top: 1px solid rgba(128,128,128,0.24);
+  font-size: 12px; line-height: 1.55;
 }
-.ag-3d-btn {
-  display: inline-flex; align-items: center; gap: 5px;
-  padding: 4px 10px; border-radius: 6px;
-  border: 1px solid var(--ag-border-hi);
-  background: var(--ag-glass); color: inherit;
-  font-family: 'Fira Code', ui-monospace, monospace; font-size: 11px; font-weight: 600;
-  cursor: pointer;
+.arch-refs-title {
+  font-family: 'Fira Code', ui-monospace, monospace; font-size: 10.5px;
+  font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--ag-accent); margin-bottom: 6px;
 }
-.ag-3d-btn.active {
-  border-color: var(--ag-accent); background: var(--ag-accent-soft); color: var(--ag-accent);
+.arch-refs-list {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 6px 16px; list-style: none; margin: 0; padding: 0;
 }
-.ag-3d-shell {
-  perspective: 1100px;
-  transform-style: preserve-3d;
-  overflow: hidden;
-}
-.ag-3d-shell > svg, .ag-3d-shell > canvas {
-  transform-origin: center center;
-  transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
-  transform: rotateX(var(--ag-rx, 0deg)) rotateY(var(--ag-ry, 0deg)) rotateZ(var(--ag-rz, 0deg)) scale(var(--ag-sc, 1));
-}
-.ag-3d-shell.is-3d {
-  --ag-rx: 15deg; --ag-ry: -11deg; --ag-rz: 0deg; --ag-sc: 0.94;
-}
-.ag-3d-shell.is-iso {
-  --ag-rx: 32deg; --ag-ry: 0deg; --ag-rz: -14deg; --ag-sc: 0.88;
+.arch-refs-list li {
+  font-family: 'Fira Code', ui-monospace, monospace; font-size: 11px; opacity: 0.85;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .panel, .card, .kpi, .ag-3d-shell > svg, .ag-3d-shell > canvas, .ag-pill-opt, .tab-btn, .mode-btn {
-    transition: none !important;
-  }
-  .ag-3d-shell.is-3d, .ag-3d-shell.is-iso { --ag-rx: 0deg; --ag-ry: 0deg; --ag-rz: 0deg; --ag-sc: 1; }
+  .panel, .card, .kpi, .ag-pill-opt, .tab-btn, .mode-btn { transition: none !important; }
 }
 @media (max-width: 768px) {
   input[type="range"]::-webkit-slider-thumb { width: 24px; height: 24px; }
