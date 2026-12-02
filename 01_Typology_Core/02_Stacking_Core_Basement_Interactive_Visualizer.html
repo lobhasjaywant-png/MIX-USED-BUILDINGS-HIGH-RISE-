@@ -643,7 +643,7 @@
 
   #stackCanvas,
   #stack3dCanvas {
-    height: 460px;
+    height: 560px;
     min-height: 420px;
   }
 
@@ -1399,7 +1399,7 @@
               <span style="color:var(--muted);">Hover or Tap Zone to Inspect</span>
             </div>
             <div class="canvas-wrap">
-              <canvas id="stackCanvas" height="630"></canvas>
+              <canvas id="stackCanvas" height="560"></canvas>
               <div class="hud-tooltip" id="stack2dTooltip"></div>
             </div>
           </div>
@@ -1419,7 +1419,7 @@
               <button type="button" class="cam-btn" id="btnDragMode" aria-pressed="false" title="Toggle single-pointer Orbit or Pan">Orbit / Pan: Orbit</button>
             </div>
             <div class="canvas-wrap">
-              <canvas id="stack3dCanvas" height="630"></canvas>
+              <canvas id="stack3dCanvas" height="560"></canvas>
               <div class="hud-tooltip" id="stack3dTooltip"></div>
               <div class="canvas-hud">
                 <span class="hud-pill">Left-Drag: Orbit · Right/Shift-Drag: Pan · Scroll: Zoom · Click: Inspect</span>
@@ -2035,13 +2035,18 @@
   }
 
   function setupCanvas(canvas, defaultH = 540) {
-    const dpr = window.devicePixelRatio || 1;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const rawW = canvas.clientWidth || (canvas.parentElement ? canvas.parentElement.clientWidth : 0) || 560;
-    const w = Math.max(260, rawW);
-    const h = parseInt(canvas.getAttribute('height'), 10) || defaultH;
-    if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
-      canvas.width = Math.round(w * dpr);
-      canvas.height = Math.round(h * dpr);
+    const w = Math.max(260, Math.round(rawW));
+    const h = Math.max(320, defaultH);
+    if (canvas.style.height !== h + 'px') {
+      canvas.style.height = h + 'px';
+    }
+    const targetW = Math.round(w * dpr);
+    const targetH = Math.round(h * dpr);
+    if (canvas.width !== targetW || canvas.height !== targetH) {
+      canvas.width = targetW;
+      canvas.height = targetH;
     }
     const ctx = canvas.getContext('2d');
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -2324,7 +2329,7 @@
   function drawStacking2D(model) {
     const canvas = document.getElementById('stackCanvas');
     if (canvas.offsetParent === null) return;
-    const { ctx, w, h } = setupCanvas(canvas, 630);
+    const { ctx, w, h } = setupCanvas(canvas, 560);
     const { levels, roofZ, crownZ } = model;
 
     const ink = cssVar('--ink'), muted = cssVar('--muted'), soft = cssVar('--soft');
@@ -2706,7 +2711,7 @@
       const alv = model.levels.find(l => l.id === state.selectedZoneId) || model.levels.find(l => l.zoneId === state.selectedZoneId);
       activeZoneId = alv ? alv.zoneId : state.selectedZoneId;
     }
-    const { ctx, w, h } = setupCanvas(canvas, 630);
+    const { ctx, w, h } = setupCanvas(canvas, 560);
 
     const ink = cssVar('--ink'), muted = cssVar('--muted'), soft = cssVar('--soft');
     const accent = cssVar('--accent'), blue = cssVar('--blue'), green = cssVar('--green'), amber = cssVar('--amber'), red = cssVar('--red');
