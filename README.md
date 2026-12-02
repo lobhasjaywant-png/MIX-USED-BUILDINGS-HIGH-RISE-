@@ -1,6 +1,6 @@
-# India High-Rise & Mixed-Use Open Engineering Workbench
+# India High-Rise & Mixed-Use Engineering Workbench
 
-An open-source, browser-based technical reference and parametric feasibility tool for **mixed-use high-rise buildings with multi-level underground parking across 10 major Indian metropolitan & commercial hubs**.
+A browser-based technical reference and parametric feasibility tool for **mixed-use high-rise buildings with multi-level underground parking across 10 major Indian metropolitan & commercial hubs**.
 
 Built for **architects, structural/MEP/facade engineers, urban planners, and architecture/engineering students** to quickly cross-check Indian codes, climate envelopes, wind/seismic zones, basement excavation systems, and whole-life carbon trade-offs in one zero-dependency web app.
 
@@ -42,12 +42,10 @@ Built for **architects, structural/MEP/facade engineers, urban planners, and arc
 
 ---
 
-## Quick Start & Hosting on GitHub Pages
+## License & Terms of Use
 
-No build step or backend required — it's pure static HTML/CSS/JS:
+All rights reserved. See [LICENSE](LICENSE) for full terms.
 
-1. Clone or download this folder.
-2. Open `index.html` directly in any modern browser, or serve locally with `python -m http.server`.
-3. To publish online for free: push this folder to a **Public GitHub repository**, go to **Settings → Pages → Deploy from branch (`main` / `root`)**, and share your live URL.
+This repository and its interactive visualizers are provided for **personal viewing and educational review only**. Copying, modifying, redistributing, re-hosting, or selling any portion of the code, diagrams, or documentation without prior written permission from the copyright holder is strictly prohibited.
 
-> **Disclaimer:** This tool is an open-source preliminary engineering & architectural design aid. Always verify final statutory submissions with local municipal authorities, licensed structural/MEP engineers, and the latest state DCR amendments.
+> **Disclaimer:** This tool is a preliminary engineering & architectural design aid. Always verify final statutory submissions with local municipal authorities, licensed structural/MEP engineers, and the latest state DCR amendments.
