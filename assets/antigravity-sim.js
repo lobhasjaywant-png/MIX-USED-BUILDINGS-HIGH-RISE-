@@ -291,9 +291,24 @@
     window.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
   }
 
+  function initTabRedrawFix() {
+    document.addEventListener("click", (e) => {
+      const target = e.target && e.target.closest
+        ? e.target.closest("[data-tab], [data-view], [data-view-mode], [data-ortho], [data-cad], [role='tab'], .tab-btn, .view-btn, .mode-btn, .seg-btn, .cam-btn, .mob-tab")
+        : null;
+      if (!target) return;
+      requestAnimationFrame(() => {
+        window.dispatchEvent(new Event("resize"));
+        if (window.agSyncControls) window.agSyncControls();
+        setTimeout(() => window.dispatchEvent(new Event("resize")), 60);
+      });
+    });
+  }
+
   window.addEventListener("DOMContentLoaded", () => {
     initThemeSync();
     initBackdrop();
+    initTabRedrawFix();
     if (!isEmbedded) {
       ensureBackButton();
       initLearnDrawer();

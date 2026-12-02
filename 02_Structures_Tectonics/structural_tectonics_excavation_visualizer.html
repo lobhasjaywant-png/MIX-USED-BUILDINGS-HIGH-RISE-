@@ -30,9 +30,9 @@
     --border: rgba(15, 23, 42, 0.11);
     --border-strong: rgba(15, 23, 42, 0.22);
 
-    --accent: #B85028;
-    --ag-accent: #B85028;
-    --accent-soft: rgba(184, 80, 40, 0.11);
+    --accent: #0B66A8;
+    --ag-accent: #0B66A8;
+    --accent-soft: rgba(11, 102, 168, 0.11);
     --blue: #1D4ED8;
     --blue-soft: rgba(29, 78, 216, 0.10);
     --teal: #15803D;
@@ -71,8 +71,8 @@
     --border: rgba(255, 255, 255, 0.14);
     --border-strong: rgba(255, 255, 255, 0.28);
 
-    --accent: #e06d44;
-    --ag-accent: #e06d44;
+    --accent: #66C4FF;
+    --ag-accent: #66C4FF;
     --accent-soft: rgba(224, 109, 68, 0.16);
     --blue: #5b9bf0;
     --blue-soft: rgba(91, 155, 240, 0.15);
@@ -885,6 +885,7 @@
   /* Comparison Table */
   .cmp-table-wrap {
     margin-top: 14px;
+    max-width: 100%;
     overflow-x: auto;
     border: 1px solid var(--border);
     border-radius: 8px;
@@ -1417,7 +1418,7 @@
       <div class="card-head">
         <div>
           <h2 class="card-title">3D Projected Structural Skeleton (x, y, z)</h2>
-          <span class="card-sub" id="twin-sub">Drag to orbit · Scroll or buttons to zoom · Synced with active lab</span>
+          <span class="card-sub" id="twin-sub">Left-drag orbit · Right/Shift-drag pan · Scroll zoom · 2D CAD Ortho</span>
         </div>
         <span class="badge info" id="twin-mode-badge">FULL TOWER + -22m PIT</span>
       </div>
@@ -1428,6 +1429,10 @@
         <div class="hud-overlay-top">
           <div class="hud-chip" id="cam-readout">Yaw -38° · Pitch 21° · 1.00×</div>
           <div class="hud-zoom-group">
+            <button class="icon-btn" id="btn-drag-mode" type="button" aria-label="Toggle Orbit or Pan drag mode" aria-pressed="false">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="M5 9l-3 3 3 3M9 5l3-3 3 3M15 19l-3 3-3-3M19 9l3 3-3 3M2 12h20M12 2v20"/></svg>
+              <span id="drag-mode-label">Orbit</span>
+            </button>
             <button class="icon-btn" id="btn-zoom-out" type="button" aria-label="Zoom out 3D model">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3M8 11h6"/></svg>
             </button>
@@ -1440,15 +1445,20 @@
             </button>
           </div>
         </div>
+      </div>
 
-        <div class="hud-overlay-bottom">
-          <div class="cam-presets" role="group" aria-label="3D Camera View Presets">
-            <button class="cam-btn active" data-cam="full" type="button">Iso 3/4</button>
-            <button class="cam-btn" data-cam="l17" type="button">L17 Outrigger</button>
-            <button class="cam-btn" data-cam="l04" type="button">L04 Transfer</button>
-            <button class="cam-btn" data-cam="pit" type="button">-22 m Pit</button>
-            <button class="cam-btn" data-cam="plan" type="button">Plan</button>
-          </div>
+      <div class="hud-overlay-bottom" style="position:static;margin-top:8px;padding:0;display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;">
+        <div class="cam-presets" role="group" aria-label="3D Camera View Presets">
+          <button class="cam-btn active" data-cam="full" type="button">Iso 3/4</button>
+          <button class="cam-btn" data-cam="l17" type="button">L17 Outrigger</button>
+          <button class="cam-btn" data-cam="l04" type="button">L04 Transfer</button>
+          <button class="cam-btn" data-cam="pit" type="button">-22 m Pit</button>
+        </div>
+        <div class="cam-presets" role="group" aria-label="2D CAD Orthographic Views">
+          <button class="cam-btn active" data-cad="orbit" type="button">3D Orbit</button>
+          <button class="cam-btn" data-cad="plan" type="button">2D Plan</button>
+          <button class="cam-btn" data-cad="elev" type="button">2D Elev</button>
+          <button class="cam-btn" data-cad="section" type="button">2D Section</button>
         </div>
       </div>
 
@@ -1480,10 +1490,14 @@
         </div>
 
         <div class="ctrl-block" style="grid-column: 1 / -1;">
-          <span class="ctrl-label">Quick L04 Transfer Topology (+18.9–24.0 m)</span>
+          <span class="ctrl-label">Quick Vertical / Transfer Topology (+18.9–24.0 m)</span>
           <div class="seg-row" id="twin-l04-quick">
-            <button class="seg-btn accent active" data-val="vierendeel" type="button">5.0 m E350 Steel Vierendeel Truss</button>
-            <button class="seg-btn accent" data-val="pt-girder" type="button">2.4 m M70 PT Deep Girder</button>
+            <button class="seg-btn accent active" data-val="vierendeel" type="button">5.0 m Vierendeel</button>
+            <button class="seg-btn accent" data-val="warren" type="button">5.0 m Pratt/Warren</button>
+            <button class="seg-btn accent" data-val="pt-girder" type="button">2.4 m PT Girder</button>
+            <button class="seg-btn accent" data-val="rc-plate" type="button">1.8 m RC Plate</button>
+            <button class="seg-btn accent" data-val="walking" type="button">20° Walking CFT</button>
+            <button class="seg-btn accent" data-val="suspended" type="button">Suspended (L17)</button>
           </div>
         </div>
       </div>
@@ -1515,12 +1529,16 @@
           </div>
 
           <div class="ctrl-group">
-            <span class="ctrl-label">Lateral Stability System</span>
+            <span class="ctrl-label">Lateral Stability System (8 CTBUH Typologies)</span>
             <select id="l1-system" class="ctrl-select" aria-label="Lateral Stability System">
-              <option value="core">Bare Core (22.4×12m)</option>
-              <option value="out1" selected>Core + L17 Outrigger</option>
-              <option value="out2">Dual Outriggers (L17+L29)</option>
-              <option value="diagrid">65° Composite Diagrid</option>
+              <option value="core">1 · Bare RC Shear Core (22.4×12 m)</option>
+              <option value="moment">2 · Moment Frame + Core (Dual IS 1893 R=5)</option>
+              <option value="out1" selected>3 · Core + L17 Outrigger &amp; Belt Truss</option>
+              <option value="out2">4 · Dual Outriggers (L17 + L29)</option>
+              <option value="framed_tube">5 · Framed Tube (2.8 m Cols + Deep Spandrels)</option>
+              <option value="braced_tube">6 · Braced Tube / Mega-Truss (X-Braces)</option>
+              <option value="bundled_tube">7 · Bundled Tube (4-Cell Modular Tube)</option>
+              <option value="diagrid">8 · 65° Composite Diagrid Exoskeleton</option>
             </select>
           </div>
 
@@ -1588,11 +1606,11 @@
 
         <div class="card">
           <div class="card-head">
-            <h2 class="card-title">4-System Lateral Performance Matrix</h2>
+            <h2 class="card-title">8-System Lateral Performance Matrix (CTBUH / Fazlur Khan)</h2>
             <span class="card-sub">Click any row to switch active structural system</span>
           </div>
           <div class="cmp-table-wrap">
-            <table class="cmp-table" aria-label="4-system lateral drift comparison">
+            <table class="cmp-table" aria-label="8-system lateral drift comparison">
               <thead>
                 <tr>
                   <th>System</th>
@@ -1601,6 +1619,8 @@
                   <th>Wind Δ_i/h</th>
                   <th>Seis Δ_i/h</th>
                   <th>0.004h (16mm)</th>
+                  <th>Shear-Lag</th>
+                  <th>Steel / CO2e</th>
                   <th>Core ΔM_base</th>
                 </tr>
               </thead>
@@ -1630,12 +1650,14 @@
       <section id="lab2" class="lab-panel" role="tabpanel">
         <div class="controls-bar">
           <div class="ctrl-group">
-            <span class="ctrl-label">L04 Transfer System (+18.9 to +24.0 m · 5.10 m F2F)</span>
+            <span class="ctrl-label">Vertical Gravity &amp; Transfer Stability (6 Typologies)</span>
             <div class="seg-row" id="l2-type">
               <button class="seg-btn accent active" data-val="vierendeel" type="button">5.0 m Vierendeel Truss</button>
+              <button class="seg-btn accent" data-val="warren" type="button">5.0 m Pratt/Warren Truss</button>
               <button class="seg-btn accent" data-val="pt-girder" type="button">2.4 m PT Deep Girder</button>
-              <button class="seg-btn" data-val="pt-slab" type="button">1.4 m PT Plate</button>
+              <button class="seg-btn" data-val="rc-plate" type="button">1.8 m Solid RC Plate</button>
               <button class="seg-btn" data-val="walking" type="button">20° Walking CFT</button>
+              <button class="seg-btn" data-val="suspended" type="button">Suspended Cols (L17)</button>
             </div>
           </div>
 
@@ -1844,11 +1866,11 @@
         <svg viewBox="0 0 260 150" fill="none" stroke="currentColor" stroke-width="1.4">
           <line x1="36" y1="130" x2="224" y2="130" stroke-opacity="0.6"/>
           <path d="M90 130 Q95 72 146 18" stroke="currentColor" stroke-dasharray="4 3" stroke-opacity="0.65"/>
-          <path d="M90 130 Q93 98 102 72 Q107 46 112 18" stroke="#e05a36" stroke-width="2.2"/>
+          <path d="M90 130 Q93 98 102 72 Q107 46 112 18" stroke="#66C4FF" stroke-width="2.2"/>
           <line x1="74" y1="72" x2="128" y2="72" stroke="#34b8a6" stroke-width="1.8"/>
           <text x="150" y="26" fill="currentColor" stroke="none" font-family="Fira Code" font-size="9">Bare Core</text>
           <text x="132" y="75" fill="#34b8a6" stroke="none" font-family="Fira Code" font-size="9">L17 Outrigger</text>
-          <text x="112" y="13" fill="#e05a36" stroke="none" font-family="Fira Code" font-size="9">&le; H/500</text>
+          <text x="112" y="13" fill="#66C4FF" stroke="none" font-family="Fira Code" font-size="9">&le; H/500</text>
         </svg>
         <figcaption class="arch-tut-figcap">Double-Curvature Drift Control via L17 Outrigger</figcaption>
       </figure>
@@ -2040,6 +2062,11 @@
       pitch: 21 * Math.PI / 180,
       zoom: 1.0,
       targetZ: 54,
+      panX: 0,
+      panY: 0,
+      ortho: false,
+      cadMode: "orbit",
+      dragMode: "orbit",
       preset: "full"
     },
     explode: 0,
@@ -2104,10 +2131,22 @@
   }
 
   // =========================================================
-  // LAB 1 STRUCTURAL SOLVER (NUMERICAL INTEGRATION)
+  // LAB 1 STRUCTURAL SOLVER (8 CTBUH / FAZLUR KHAN TYPOLOGIES)
   // =========================================================
+  const LATERAL_META = {
+    core:         { name: "Bare RC Shear Core (22.4×12 m)",          T1: 3.42, massMult: 1.00, shearLag: 1.00, shearLagLabel: "1.00 (Core)", steelT: 1450, carbonT: 18400 },
+    moment:       { name: "Moment Frame + Core (Dual R=5)",          T1: 3.08, massMult: 1.00, shearLag: 1.65, shearLagLabel: "1.65 (Portal)", steelT: 2150, carbonT: 20100 },
+    out1:         { name: "Core + L17 Outrigger & Belt Truss",       T1: 2.94, massMult: 1.00, shearLag: 1.18, shearLagLabel: "1.18 (Belt)", steelT: 2850, carbonT: 20800 },
+    out2:         { name: "Dual Outriggers (L17 + L29)",             T1: 2.68, massMult: 1.00, shearLag: 1.12, shearLagLabel: "1.12 (Dual)", steelT: 3650, carbonT: 21900 },
+    framed_tube:  { name: "Framed Tube (2.8 m Cols + Spandrels)",   T1: 2.52, massMult: 1.02, shearLag: 1.38, shearLagLabel: "1.38 (Flange)", steelT: 3900, carbonT: 23400 },
+    braced_tube:  { name: "Braced Tube / Mega-Truss (X-Braces)",     T1: 2.34, massMult: 0.88, shearLag: 1.06, shearLagLabel: "1.06 (Truss)", steelT: 4600, carbonT: 22100 },
+    bundled_tube: { name: "Bundled Tube (4-Cell Modular Tube)",      T1: 2.22, massMult: 1.04, shearLag: 1.09, shearLagLabel: "1.09 (4-Cell)", steelT: 4200, carbonT: 24200 },
+    diagrid:      { name: "65° Composite Diagrid Exoskeleton",       T1: 2.28, massMult: 0.75, shearLag: 1.04, shearLagLabel: "1.04 (Axial)", steelT: 5200, carbonT: 19600 }
+  };
+
   function solveSystem(cityKey, terrain, sysKey, k4Mode) {
     const c = CITIES[cityKey];
+    const meta = LATERAL_META[sysKey] || LATERAL_META.out1;
     const H = MHR.H_crown;
     const dz = 2.0;
     const n = Math.round(H / dz); // 70 slices
@@ -2119,8 +2158,8 @@
     const fzWind = new Array(n);
     const fzSeis = new Array(n);
     const WseisRC = 703830; // Locked MHR-140 seismic weight (kN)
-    const Wseis = sysKey === "diagrid" ? WseisRC * 0.75 : WseisRC;
-    const T1 = { core: 3.42, out1: 2.94, out2: 2.68, diagrid: 2.28 }[sysKey];
+    const Wseis = WseisRC * meta.massMult;
+    const T1 = meta.T1;
     const Sa_g = c.soil === 1 ? Math.min(2.5, 1.0 / T1) : Math.min(2.5, 1.36 / T1);
     const Ah_dyn = (c.Z / 2.0) * (1.2 / 5.0) * Sa_g;
     const Ah_min = c.zone === "IV" ? 0.016 : (c.zone === "III" ? 0.011 : 0.007);
@@ -2154,13 +2193,37 @@
       const AwCore = 9.2;
       const GA_core = 0.40 * Ec * AwCore;
 
-      // Perimeter 65-deg Composite Diagrid (6 diagonals/face, Ad = 0.036 m^2)
+      // Perimeter Tube & Diagrid Geometric Inertia
       const Es = 200.0e6;
       const thD = 65.0 * Math.PI / 180.0;
       const Ad = 0.036;
       const I_diag = 2.0 * 6.0 * Ad * Math.pow(Math.sin(thD), 2) * Math.pow(MHR.D_tower / 2.0, 2);
       const GA_diag = 2.0 * 6.0 * Es * (Ad * 0.75) * Math.pow(Math.cos(thD), 2) * Math.sin(thD);
-      const EI_sys = (z) => sysKey === "diagrid" ? (Ec * IeCore(z) * 0.55 + Es * I_diag) : (Ec * IeCore(z));
+
+      // Framed / Braced / Bundled Tube perimeter inertia (2.8 m dense cols or mega-truss)
+      const I_tube_perim = (z) => {
+        const halfD = MHR.D_tower / 2.0; // 16.8 m
+        const halfB = (z <= MHR.H_l17_top ? MHR.B_low : MHR.B_high) / 2.0;
+        // Effective pierced perimeter tube inertia (~880 m^4)
+        return 2.0 * 1.42 * halfD * halfD + 0.55 * 1.10 * halfB * halfB * 0.25;
+      };
+      const EI_sys = (z) => {
+        const eiCore = Ec * IeCore(z);
+        if (sysKey === "moment") return eiCore * 1.38;
+        if (sysKey === "framed_tube") return eiCore * 0.65 + (Ec * I_tube_perim(z)) / meta.shearLag;
+        if (sysKey === "braced_tube") return eiCore * 0.50 + (Ec * I_tube_perim(z) * 1.15) / meta.shearLag;
+        if (sysKey === "bundled_tube") return eiCore * 0.55 + (Ec * I_tube_perim(z) * 1.48) / meta.shearLag;
+        if (sysKey === "diagrid") return eiCore * 0.55 + Es * I_diag;
+        return eiCore;
+      };
+      const GA_sys = (() => {
+        if (sysKey === "moment") return GA_core * 1.35;
+        if (sysKey === "framed_tube") return GA_core * 2.20;
+        if (sysKey === "braced_tube") return GA_core * 3.80;
+        if (sysKey === "bundled_tube") return GA_core * 4.40;
+        if (sysKey === "diagrid") return GA_diag;
+        return GA_core;
+      })();
 
       // Cantilever Shear V(z) and Moment M(z)
       const V = new Array(n + 1).fill(0);
@@ -2206,22 +2269,33 @@
         Mr1 = (A11 * thCant[idx1] - A12 * thCant[idx2]) / det;
       }
 
+      const coreShareRatio = (z) => {
+        if (sysKey === "moment") return 1.0 / 1.38;
+        if (sysKey === "framed_tube") return (Ec * IeCore(z) * 0.65) / EI_sys(z);
+        if (sysKey === "braced_tube") return (Ec * IeCore(z) * 0.50) / EI_sys(z);
+        if (sysKey === "bundled_tube") return (Ec * IeCore(z) * 0.55) / EI_sys(z);
+        if (sysKey === "diagrid") return (Ec * IeCore(z) * 0.55) / EI_sys(z);
+        return 1.0;
+      };
+
       const Mnet = M.map((m, i) => {
         let val = m;
         if (i <= idx1) val -= Mr1;
         if (i <= idx2) val -= Mr2;
-        if (sysKey === "diagrid") val *= (Ec * IeCore(i * dz) * 0.55) / EI_sys(i * dz);
+        val *= coreShareRatio(i * dz);
         return val;
       });
 
+      const isTubeOrDual = sysKey === "moment" || sysKey === "framed_tube" || sysKey === "braced_tube" || sysKey === "bundled_tube";
       const th = new Array(n + 1).fill(0);
       const d = new Array(n + 1).fill(0);
       for (let i = 0; i < n; i++) {
         const zMid = (i + 0.5) * dz;
         const ei = EI_sys(zMid);
-        const ga = sysKey === "diagrid" ? GA_diag : GA_core;
-        th[i + 1] = th[i] + (0.5 * (Mnet[i] + Mnet[i + 1]) / ei) * dz;
-        const dSh = (0.5 * (V[i] + V[i + 1]) / ga) * dz;
+        const m0 = isTubeOrDual ? M[i] : Mnet[i];
+        const m1 = isTubeOrDual ? M[i + 1] : Mnet[i + 1];
+        th[i + 1] = th[i] + (0.5 * (m0 + m1) / ei) * dz;
+        const dSh = (0.5 * (V[i] + V[i + 1]) / GA_sys) * dz;
         d[i + 1] = d[i] + 0.5 * (th[i] + th[i + 1]) * dz + dSh;
       }
 
@@ -2251,9 +2325,13 @@
     const seismic = integrateCase(fzSeis, true);
 
     return {
-      c, H, dz, n, k2Top, k4, VzTop, pzTop,
+      c, meta, H, dz, n, k2Top, k4, VzTop, pzTop,
       Vw: wind.V0, Mw: wind.M0, Vseis, Mseis: seismic.M0,
       Ah, Ah_dyn, Ah_min, T1,
+      shearLag: meta.shearLag,
+      shearLagLabel: meta.shearLagLabel,
+      steelT: meta.steelT,
+      carbonT: meta.carbonT,
       wind, seismic,
       windLimit: H * 1000.0 / 500.0, // 280.0 mm
       windStoreyLimit: MHR.storeyH * 1000.0 / 500.0, // 8.0 mm
@@ -2365,10 +2443,14 @@
       : `<span class="badge fail">${!sPass ? "SEISMIC > 0.004h" : "WIND > h/500"}</span>`;
 
     const systems = [
-      { key: "core",    name: "Bare Core (22.4×12m)" },
-      { key: "out1",    name: "Core + L17 Outrigger" },
-      { key: "out2",    name: "Dual Outriggers (L17+L29)" },
-      { key: "diagrid", name: "65° Composite Diagrid" }
+      { key: "core",         name: "1 · Bare RC Shear Core (22.4×12 m)" },
+      { key: "moment",       name: "2 · Moment Frame + Core (Dual R=5)" },
+      { key: "out1",         name: "3 · Core + L17 Outrigger & Belt" },
+      { key: "out2",         name: "4 · Dual Outriggers (L17 + L29)" },
+      { key: "framed_tube",  name: "5 · Framed Tube (2.8 m Cols + Spandrels)" },
+      { key: "braced_tube",  name: "6 · Braced Tube / Mega-Truss (X-Braces)" },
+      { key: "bundled_tube", name: "7 · Bundled Tube (4-Cell Modular)" },
+      { key: "diagrid",      name: "8 · 65° Composite Diagrid Exoskeleton" }
     ];
     const tbody = document.getElementById("l1-cmp-body");
     tbody.innerHTML = systems.map(s => {
@@ -2382,6 +2464,8 @@
         <td>${r.wind.maxStoreyMm.toFixed(1)} mm</td>
         <td>${(r.seismic.maxStoreyMm / 4000).toFixed(4)}h</td>
         <td><span class="badge ${sp ? "pass" : "fail"}">${sp ? "PASS" : "FAIL"}</span></td>
+        <td>${r.shearLagLabel}</td>
+        <td>${r.steelT.toLocaleString()} t · ${(r.carbonT / 1000).toFixed(1)}k tCO2e</td>
         <td>-${r.wind.momRedPct.toFixed(1)}%</td>
       </tr>`;
     }).join("");
@@ -2399,11 +2483,15 @@
     const windCutPct = ((1 - res.wind.driftMm / Math.max(1, res.wind.dCoreMm)) * 100).toFixed(1);
     const insights = {
       core: `${state.city} Bare RC Core (22.4×12.0 m): Unassisted cantilever wind drift = ${res.wind.driftMm.toFixed(1)} mm (${wPass ? "passes H/500" : "FAILS H/500 = 280 mm"}). ${res.c.windNote}`,
-      out1: `L17 Outrigger + Belt Truss (+72.0–77.6 m): Locks core rotation to perimeter mega-columns, cutting ${state.city} wind drift by ${windCutPct}% to ${res.wind.driftMm.toFixed(1)} mm (H/${wRatio}) via double-curvature inflection and shedding ${res.wind.momRedPct.toFixed(1)}% base moment.`,
-      out2: `Dual Outriggers (L17 + L29): Cuts wind drift by ${windCutPct}% to ${res.wind.driftMm.toFixed(1)} mm (H/${wRatio}) and seismic storey drift to ${(res.seismic.maxStoreyMm / 4000).toFixed(4)}h, reducing core base moment by ${res.wind.momRedPct.toFixed(1)}%.`,
-      diagrid: `Perimeter 65° Composite Diagrid: 25% lighter seismic mass (V_seis = ${Math.round(res.Vseis).toLocaleString()} kN) converts lateral shear into axial triangulation, holding drift to ${res.wind.driftMm.toFixed(1)} mm and shedding ${res.wind.momRedPct.toFixed(1)}% core moment.`
+      moment: `Moment Frame + Core Dual System (IS 1893 R=5.0): Rigid perimeter portal beams and columns share lateral shear with the central core, cutting wind drift by ${windCutPct}% to ${res.wind.driftMm.toFixed(1)} mm (Shear-Lag ${res.shearLag.toFixed(2)}).`,
+      out1: `L17 Outrigger + Belt Truss (+72.0–77.6 m, 0.53H): Locks core rotation to perimeter mega-columns, cutting ${state.city} wind drift by ${windCutPct}% to ${res.wind.driftMm.toFixed(1)} mm (H/${wRatio}) via double-curvature inflection and shedding ${res.wind.momRedPct.toFixed(1)}% base moment.`,
+      out2: `Dual Outriggers (L17 + L29): Two-tier inflection cuts wind drift by ${windCutPct}% to ${res.wind.driftMm.toFixed(1)} mm (H/${wRatio}) and seismic storey drift to ${(res.seismic.maxStoreyMm / 4000).toFixed(4)}h, reducing core base moment by ${res.wind.momRedPct.toFixed(1)}%.`,
+      framed_tube: `Framed Tube (2.8 m Cols + Deep Spandrels): Dense perimeter columns act as a cantilevered hollow tube, reducing drift to ${res.wind.driftMm.toFixed(1)} mm (H/${wRatio}); classic Fazlur Khan shear-lag concentrates flange stress at corners (index ${res.shearLag.toFixed(2)}).`,
+      braced_tube: `Braced Tube / Mega-Truss (Multi-Storey X-Braces): Perimeter X-diagonals spanning 5–6 floors eliminate shear lag (index ${res.shearLag.toFixed(2)}), cutting drift by ${windCutPct}% to ${res.wind.driftMm.toFixed(1)} mm with ${res.steelT.toLocaleString()} t structural steel.`,
+      bundled_tube: `Bundled Tube (4-Cell Modular Tube): Internal cross-diaphragm webs stiffen the 50.4×33.6 m plate into 4 structural cells, dropping shear-lag to ${res.shearLag.toFixed(2)} and achieving the lowest drift (${res.wind.driftMm.toFixed(1)} mm, H/${wRatio}).`,
+      diagrid: `Perimeter 65° Composite Diagrid: 25% lighter seismic mass (V_seis = ${Math.round(res.Vseis).toLocaleString()} kN) converts both gravity and lateral shear into axial triangulation (shear-lag ${res.shearLag.toFixed(2)}), holding drift to ${res.wind.driftMm.toFixed(1)} mm.`
     };
-    document.getElementById("l1-insight").textContent = insights[state.system];
+    document.getElementById("l1-insight").textContent = insights[state.system] || insights.out1;
 
     drawLab1Elev(res, active);
     drawLab1Charts(res, active);
@@ -2550,7 +2638,51 @@
 
     if (state.system === "out1" || state.system === "out2") drawOutriggerBand(MHR.H_l17_mid, "L17 Outrigger");
     if (state.system === "out2") drawOutriggerBand(MHR.H_l29_mid, "L29 Outrigger");
-    if (state.system === "diagrid") {
+    if (state.system === "moment") {
+      for (let i = 12; i < res.n; i += 2) {
+        const z = i * res.dz;
+        if (z < 24 || z > 137.6) continue;
+        const dx = dxAtIdx(i), y = baseY - z * pxPerM;
+        const xL = cx - halfWLeft(z) + dx, xR = cx + lowW/2 + dx;
+        h += `<line x1="${xL.toFixed(1)}" y1="${y.toFixed(1)}" x2="${xR.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${cTeal}" stroke-width="1.3" opacity="0.7"/>`;
+      }
+    } else if (state.system === "framed_tube") {
+      for (let i = 12; i < res.n; i += 2) {
+        const z = i * res.dz;
+        if (z < 24 || z > 137.6) continue;
+        const dx = dxAtIdx(i), y = baseY - z * pxPerM;
+        const xL = cx - halfWLeft(z) + dx, xR = cx + lowW/2 + dx;
+        h += `<line x1="${xL.toFixed(1)}" y1="${y.toFixed(1)}" x2="${xR.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${cBlue}" stroke-width="2.1" opacity="0.75"/>`;
+      }
+      [-0.7, -0.35, 0.35, 0.7].forEach(f => {
+        const pts = [];
+        for (let i = 12; i <= res.n; i += 2) {
+          const z = i * res.dz;
+          const xM = cx + f * (halfWLeft(z) + lowW / 2) / 2 + dxAtIdx(i);
+          pts.push([xM, baseY - z * pxPerM]);
+        }
+        h += `<path d="${toP(pts)}" fill="none" stroke="${cBlue}" stroke-width="1.1" opacity="0.65"/>`;
+      });
+    } else if (state.system === "braced_tube") {
+      [[24, 48], [48, 72], [77.6, 108], [108, 137.6]].forEach(([z0, z1]) => {
+        const i0 = Math.round(z0 / res.dz), i1 = Math.round(z1 / res.dz);
+        const dx0 = dxAtIdx(i0), dx1 = dxAtIdx(i1);
+        const y0 = baseY - z0 * pxPerM, y1 = baseY - z1 * pxPerM;
+        const xL0 = cx - halfWLeft(z0 + 1) + dx0, xR0 = cx + lowW/2 + dx0;
+        const xL1 = cx - halfWLeft(z1 - 1) + dx1, xR1 = cx + lowW/2 + dx1;
+        h += `<path d="M${xL0},${y0} L${xR1},${y1} M${xR0},${y0} L${xL1},${y1}" fill="none" stroke="${cTeal}" stroke-width="1.8"/>`;
+      });
+    } else if (state.system === "bundled_tube") {
+      [-0.45, 0.45].forEach(f => {
+        const pts = [];
+        for (let i = 12; i <= res.n; i += 2) {
+          const z = i * res.dz;
+          const xM = cx + f * lowW * 0.5 + dxAtIdx(i);
+          pts.push([xM, baseY - z * pxPerM]);
+        }
+        h += `<path d="${toP(pts)}" fill="none" stroke="${cTeal}" stroke-width="2.2" stroke-dasharray="5,3"/>`;
+      });
+    } else if (state.system === "diagrid") {
       [[24, 48], [48, 72], [77.6, 108], [108, 137.6]].forEach(([z0, z1]) => {
         const i0 = Math.round(z0 / res.dz), i1 = Math.round(z1 / res.dz);
         const dx0 = dxAtIdx(i0), dx1 = dxAtIdx(i1);
@@ -2679,10 +2811,12 @@
     const Mu = Math.round((Pu * L) / 4.0 + (wUdl * L * L) / 8.0);
     const Vu = Math.round(Pu / 2.0 + (wUdl * L) / 2.0);
 
-    // Exact lever arms: 5.0 m Vierendeel z = 4.40 m (4.2-4.6 m); 2.4 m PT Deep Girder z = 2.00 m (1.9-2.1 m)
+    // Exact lever arms: 5.0 m Vierendeel z = 4.40 m; 5.0 m Warren z = 4.55 m; 2.4 m PT Deep Girder z = 2.00 m
     const zV = 4.40;
+    const zW = 4.55;
     const zPT = 2.00;
     const chordV = Math.round(Mu / zV);
+    const chordW = Math.round(Mu / zW);
     const chordPT = Math.round(Mu / zPT);
 
     // 2.4 m PT Deep Girder (b_w = 1800 mm, D = 2400 mm, d = 2250 mm)
@@ -2691,9 +2825,11 @@
 
     const scaleCarbon = isTower ? 1.0 : 0.62;
     const cVierendeel = Math.round(292 * scaleCarbon);
+    const cWarren = Math.round(268 * scaleCarbon);
     const cPTGirder = Math.round(545 * scaleCarbon);
-    const cPTPlate = Math.round(584 * scaleCarbon);
+    const cRCPlate = Math.round(695 * scaleCarbon);
     const cWalking = Math.round(245 * scaleCarbon);
+    const cSuspended = Math.round(256 * scaleCarbon);
 
     document.getElementById("h2h-v-chord").textContent = `±${chordV.toLocaleString()} kN`;
     document.getElementById("h2h-v-co2").textContent = `${cVierendeel} tCO2e`;
@@ -2701,7 +2837,11 @@
     document.getElementById("h2h-p-tau").textContent = `${tauPT_24.toFixed(2)} MPa (PT)`;
     document.getElementById("h2h-p-co2").textContent = `${cPTGirder} tCO2e`;
 
-    const cfg = {
+    const diagForceW = Math.round(Vu / Math.sin(Math.PI / 4));
+    const thrustWalk = Math.round(Pu * Math.tan(20 * Math.PI / 180));
+    const tHangSusp = Math.round(Pu * 0.85);
+
+    const cfgMap = {
       "vierendeel": {
         ratio: "16.8 m · L/D = 3.36 · z = 4.40 m",
         geom: "5.0 m E350 Steel Vierendeel inside 5.10 m L04 F2F",
@@ -2712,6 +2852,17 @@
         mep: "3.6×4.2 m walk-through portals for L04 MEP + Refuge #1",
         flowNote: `5.0 m E350 Steel Vierendeel Truss (z = 4.40 m): Bridges the 8.4×16.8 m column-free podium grid to support 8.4×8.4 m tower columns above. Resolves M_u = ${Mu.toLocaleString()} kN·m into ±${chordV.toLocaleString()} kN chords while opening 3.6×4.2 m walk-through portals.`,
         jointNote: `Moment-Resisting Box Node: Full-penetration CJP welds with curved haunches carry Vierendeel chord bending shear (${Math.round(Vu / 2).toLocaleString()} kN/chord). Protected with 5.0 mm thick-film epoxy intumescent for NBC Part 4 3-hr FRR.`
+      },
+      "warren": {
+        ratio: "16.8 m · L/D = 3.36 · z = 4.55 m",
+        geom: "5.0 m E350 Pratt / Warren Diagonal Truss (L04)",
+        muSub: `C = T = M_u / 4.55 = ±${chordW.toLocaleString()} kN`,
+        shear: `F_diag = ±${diagForceW.toLocaleString()} kN`,
+        shearSub: `Pure axial 45° truss web · Eliminates chord Vierendeel bending`,
+        carbon: `${cWarren} tCO2e · 3-hr FRR`,
+        mep: "Triangular MEP penetrations between 45° gusseted diagonals",
+        flowNote: `5.0 m Pratt / Warren Diagonal Truss (z = 4.55 m): Converts end shear V_u = ${Vu.toLocaleString()} kN into pure axial diagonal tension/compression (±${diagForceW.toLocaleString()} kN), cutting steel weight ~8% below Vierendeel.`,
+        jointNote: `Heavy Gusseted Pin/CJP Truss Node: Eliminates local chord bending moments at panel points; requires coordinated MEP routing through diagonal openings.`
       },
       "pt-girder": {
         ratio: "16.8 m · L/D = 7.00 · z = 2.00 m",
@@ -2724,29 +2875,41 @@
         flowNote: `2.4 m M70 PT Deep Girder (z = 2.00 m): Shallow lever arm increases internal couple C = T to ±${chordPT.toLocaleString()} kN (2.2× the 5.0 m Vierendeel). Without PT, nominal shear reaches ${tauRC_24.toFixed(2)} MPa; 35% parabolic PT balancing brings τ_v down to ${tauPT_24.toFixed(2)} MPa (< 4.0 MPa).`,
         jointNote: `Multi-Stage PT End-Block: Tendons are stressed in 3 stages (35% → 70% → 100%) as tower levels rise so upward PT camber never cracks the top fiber before gravity load arrives.`
       },
-      "pt-slab": {
-        ratio: "16.8 m · L/D = 12.0 · 1400 mm Plate",
-        geom: "Two-way M60 PT Transfer Plate",
-        muSub: "Banded + distributed two-way PT tendons",
+      "rc-plate": {
+        ratio: "16.8 m · L/D = 9.33 · 1800 mm Mat",
+        geom: "1.8 m Solid RC Transfer Plate (M60 Mat)",
+        muSub: `Two-way flexural slab · z = 1.55 m`,
         shear: "Punching Shear Governs",
         shearSub: "IS 456 Cl. 31.6 · Embedded ISMB 600 shearheads",
-        carbon: `${cPTPlate} tCO2e · 4-hr FRR`,
-        mep: "Flat soffit; zero downstand beams below L04",
-        flowNote: `1400 mm M60 PT Transfer Plate: Absorbs irregular column offsets across two orthogonal axes. Critical perimeter b_0 two-way punching shear around podium mega-columns governs slab depth.`,
-        jointNote: `Embedded Crucifix Steel Shearhead: Structural steel I-sections buried inside the 1400 mm plate expand the critical punching shear perimeter b_0 by 2.4× around mega-columns.`
+        carbon: `${cRCPlate} tCO2e · 4-hr FRR`,
+        mep: "Flat soffit; zero downstand beams below L04 (highest embodied carbon)",
+        flowNote: `1.8 m Solid RC Transfer Plate (Mat): Absorbs irregular column offsets across two orthogonal axes without downstand girders. Critical perimeter b_0 two-way punching shear around podium mega-columns governs 1800 mm mat depth.`,
+        jointNote: `Embedded Crucifix Steel Shearhead: Structural steel I-sections buried inside the 1800 mm RC mat expand the critical punching shear perimeter b_0 by 2.4× around mega-columns.`
       },
       "walking": {
         ratio: "8.4 m Offset over 3 Storeys (θ = 20°)",
-        geom: "Inclined Composite CFT Mega-Column",
-        muSub: `Horizontal Kick H = ±${Math.round(Pu * Math.tan(20 * Math.PI / 180)).toLocaleString()} kN`,
+        geom: "20° Inclined Walking Mega-Columns (CFT)",
+        muSub: `Horizontal Thrust H = P·tan(20°) = ±${thrustWalk.toLocaleString()} kN`,
         shear: `Axial Strut = ${Math.round(Pu / Math.cos(20 * Math.PI / 180)).toLocaleString()} kN`,
-        shearSub: "Pure axial load path; zero bending girder",
+        shearSub: "Pure axial load path; PT tie-beam anchors horizontal thrust",
         carbon: `${cWalking} tCO2e · 3-hr FRR`,
-        mep: "Sculptural diagonal atrium column; diaphragm tie tendons to core",
-        flowNote: `20° Walking CFT Mega-Column: Shifts the 8.4×8.4 m tower column onto the 8.4×16.8 m podium grid via direct axial compression, inducing a ±${Math.round(Pu * Math.tan(20 * Math.PI / 180)).toLocaleString()} kN horizontal kick at kink diaphragms.`,
-        jointNote: `Cast-Steel Kink Saddle (GS-20Mn5): Anchors PT diaphragm tie straps directly back into the 22.4×12.0 m central RC core.`
+        mep: "3-floor podium grid shift; diagonal atrium columns + tie-beam",
+        flowNote: `20° Inclined Walking Mega-Columns (CFT): Shifts the 8.4×8.4 m tower column onto the 8.4×16.8 m podium grid over 3 storeys via direct axial compression, inducing a ±${thrustWalk.toLocaleString()} kN horizontal thrust H = P·tan(20°) at kink diaphragms.`,
+        jointNote: `Cast-Steel Kink Saddle (GS-20Mn5): Anchors PT diaphragm tie-beams directly back into the 22.4×12.0 m central RC core to equilibrate H = P·tan(20°).`
+      },
+      "suspended": {
+        ratio: "L17 → L05 Hanger (48.0 m Drop)",
+        geom: "Suspended Perimeter Columns (Hung from L17 Belt Truss)",
+        muSub: `Tension Hanger T_hang = +${tHangSusp.toLocaleString()} kN`,
+        shear: `Column-Free Ground Plaza (0–24 m)`,
+        shearSub: "Perimeter gravity hung in tension from L17 outrigger belt",
+        carbon: `${cSuspended} tCO2e · 3-hr FRR`,
+        mep: "Zero perimeter podium columns; unobstructed 16.8 m ground plaza",
+        flowNote: `Suspended Perimeter Columns (Hung from L17 Belt Truss): High-strength E350/PT tension hangers suspend L05–L16 perimeter floor edges from the L17 belt truss (+72.0–77.6 m), eliminating perimeter columns through the ground plaza.`,
+        jointNote: `L17 Clevis & Pin Suspension Node: Transfers accumulated perimeter tension T_hang = +${tHangSusp.toLocaleString()} kN into the L17 outrigger belt truss and back to the central RC core.`
       }
-    }[state.transferType];
+    };
+    const cfg = cfgMap[state.transferType] || cfgMap.vierendeel;
 
     document.getElementById("l2-span-ratio").textContent = cfg.ratio;
     document.getElementById("l2-geom-note").textContent = cfg.geom;
@@ -2759,11 +2922,11 @@
     document.getElementById("l2-flow-note").textContent = cfg.flowNote;
     document.getElementById("l2-joint-note").textContent = cfg.jointNote;
 
-    drawLab2Flow(Pu, Mu, Vu, chordV, chordPT, tauPT_24);
-    drawLab2Joint(cVierendeel, cPTGirder, cPTPlate, cWalking);
+    drawLab2Flow(Pu, Mu, Vu, chordV, chordW, chordPT, tauPT_24, diagForceW, thrustWalk, tHangSusp);
+    drawLab2Joint(cVierendeel, cWarren, cPTGirder, cRCPlate, cWalking, cSuspended);
   }
 
-  function drawLab2Flow(Pu, Mu, Vu, chordV, chordPT, tauPT_24) {
+  function drawLab2Flow(Pu, Mu, Vu, chordV, chordW, chordPT, tauPT_24, diagForceW, thrustWalk, tHangSusp) {
     const svg = document.getElementById("l2-svg-flow");
     const cInk = cssVar("--svg-ink"), cMuted = cssVar("--svg-muted"), cGrid = cssVar("--svg-grid");
     const cAcc = cssVar("--accent"), cBlue = cssVar("--blue"), cTeal = cssVar("--teal"), cDanger = cssVar("--danger");
@@ -2786,23 +2949,24 @@
       h += `<line x1="20" y1="276" x2="640" y2="276" stroke="${cGrid}" stroke-dasharray="3,4"/>`;
     }
 
-    h += `<rect x="108" y="276" width="38" height="114" fill="${cConc}" stroke="${cInk}" stroke-width="1.4"/>`;
-    h += `<rect x="514" y="276" width="38" height="114" fill="${cConc}" stroke="${cInk}" stroke-width="1.4"/>`;
-    if (state.pinLabels) {
-      h += `<text x="127" y="406" text-anchor="middle" font-family="Fira Code,monospace" font-size="9.5" fill="${cMuted}">Podium Mega-Col</text>`;
-      h += `<text x="533" y="406" text-anchor="middle" font-family="Fira Code,monospace" font-size="9.5" fill="${cMuted}">Podium Mega-Col</text>`;
+    if (state.transferType !== "suspended") {
+      h += `<rect x="108" y="276" width="38" height="114" fill="${cConc}" stroke="${cInk}" stroke-width="1.4"/>`;
+      h += `<rect x="514" y="276" width="38" height="114" fill="${cConc}" stroke="${cInk}" stroke-width="1.4"/>`;
+      if (state.pinLabels) {
+        h += `<text x="127" y="406" text-anchor="middle" font-family="Fira Code,monospace" font-size="9.5" fill="${cMuted}">Podium Mega-Col</text>`;
+        h += `<text x="533" y="406" text-anchor="middle" font-family="Fira Code,monospace" font-size="9.5" fill="${cMuted}">Podium Mega-Col</text>`;
+      }
+      svgHitRegions.l2.push({
+        id: "l2-podium-cols", x: 100, y: 276, w: 460, h: 120,
+        title: "Podium Mega-Columns (8.4 × 16.8 m Grid)",
+        spec: "Receives end shear V_u from L04 transfer over 16.8 m clear podium span",
+        metric: `End Shear V_u = ${Vu.toLocaleString()} kN`,
+        code: "IS 456:2000 · IS 13920:2016"
+      });
+      h += `<line x1="127" y1="378" x2="533" y2="378" stroke="${cInk}" stroke-width="1"/>`;
+      h += `<rect x="242" y="368" width="176" height="18" fill="${cBg}"/>`;
+      h += `<text x="330" y="381" text-anchor="middle" font-family="Fira Code,monospace" font-size="10" font-weight="700" fill="${cInk}">16.8 m CLEAR (2 × 8.4 m)</text>`;
     }
-    svgHitRegions.l2.push({
-      id: "l2-podium-cols", x: 100, y: 276, w: 460, h: 120,
-      title: "Podium Mega-Columns (8.4 × 16.8 m Grid)",
-      spec: "Receives end shear V_u from L04 transfer over 16.8 m clear podium span",
-      metric: `End Shear V_u = ${Vu.toLocaleString()} kN`,
-      code: "IS 456:2000 · IS 13920:2016"
-    });
-
-    h += `<line x1="127" y1="378" x2="533" y2="378" stroke="${cInk}" stroke-width="1"/>`;
-    h += `<rect x="242" y="368" width="176" height="18" fill="${cBg}"/>`;
-    h += `<text x="330" y="381" text-anchor="middle" font-family="Fira Code,monospace" font-size="10" font-weight="700" fill="${cInk}">16.8 m CLEAR (2 × 8.4 m)</text>`;
 
     if (state.transferType === "vierendeel") {
       h += `<rect x="308" y="32" width="44" height="94" fill="${cConc}" stroke="${cInk}" stroke-width="1.4"/>`;
@@ -2833,6 +2997,32 @@
         metric: `Chord C = T = M_u/4.40 = ±${chordV.toLocaleString()} kN`,
         code: "IS 800:2007 · 3-hr Intumescent FRR"
       });
+    } else if (state.transferType === "warren") {
+      h += `<rect x="308" y="32" width="44" height="94" fill="${cConc}" stroke="${cInk}" stroke-width="1.4"/>`;
+      h += `<line x1="330" y1="14" x2="330" y2="114" stroke="${cAcc}" stroke-width="2.6" marker-end="url(#l2-t)"/>`;
+      if (state.pinLabels) h += `<text x="330" y="11" text-anchor="middle" font-family="Fira Code,monospace" font-size="10.5" font-weight="700" fill="${cAcc}">Pu = ${Pu.toLocaleString()} kN</text>`;
+      h += `<rect x="102" y="126" width="456" height="22" fill="${cBlue}"/>`;
+      h += `<rect x="102" y="254" width="456" height="22" fill="${cAcc}"/>`;
+      const ptsX = [127, 228, 330, 432, 533];
+      ptsX.forEach((x, idx) => {
+        h += `<line x1="${x}" y1="148" x2="${x}" y2="254" stroke="${cInk}" stroke-width="4" opacity="0.45"/>`;
+        if (idx < ptsX.length - 1) {
+          const xNext = ptsX[idx + 1];
+          const isComp = idx < 2;
+          h += `<line x1="${x}" y1="${isComp ? 254 : 148}" x2="${xNext}" y2="${isComp ? 148 : 254}" stroke="${cTeal}" stroke-width="7"/>`;
+        }
+      });
+      if (state.pinLabels) {
+        h += `<text x="330" y="116" text-anchor="middle" font-family="Fira Code,monospace" font-size="9.5" font-weight="700" fill="${cBlue}">5.0 m Pratt / Warren Truss (z = 4.55 m · C = T = ±${chordW.toLocaleString()} kN)</text>`;
+        h += `<text x="330" y="294" text-anchor="middle" font-family="Fira Code,monospace" font-size="9.5" font-weight="700" fill="${cTeal}">45° Axial Webs: F_diag = ±${diagForceW.toLocaleString()} kN</text>`;
+      }
+      svgHitRegions.l2.push({
+        id: "l2-warren", x: 102, y: 126, w: 456, h: 150,
+        title: "L04 5.0 m Pratt / Warren Diagonal Truss",
+        spec: "45° gusseted E350 steel diagonals eliminate chord Vierendeel bending",
+        metric: `Chord C = T = ±${chordW.toLocaleString()} kN · F_diag = ±${diagForceW.toLocaleString()} kN`,
+        code: "IS 800:2007 · 3-hr Intumescent FRR"
+      });
     } else if (state.transferType === "pt-girder") {
       h += `<rect x="308" y="34" width="44" height="150" fill="${cConc}" stroke="${cInk}" stroke-width="1.4"/>`;
       h += `<line x1="330" y1="14" x2="330" y2="170" stroke="${cAcc}" stroke-width="2.6" marker-end="url(#l2-t)"/>`;
@@ -2856,54 +3046,77 @@
         metric: `C = T = ±${chordPT.toLocaleString()} kN · τ_v = ${tauPT_24.toFixed(2)} MPa`,
         code: "IS 456 Table 20 (τ_c,max = 4.0 MPa) · IS 1343"
       });
-    } else if (state.transferType === "pt-slab") {
+    } else if (state.transferType === "rc-plate") {
       [250, 400].forEach(x => {
-        h += `<rect x="${x - 18}" y="42" width="36" height="148" fill="${cConc}" stroke="${cInk}" stroke-width="1.4"/>`;
-        h += `<line x1="${x}" y1="20" x2="${x}" y2="174" stroke="${cAcc}" stroke-width="2.2" marker-end="url(#l2-t)"/>`;
+        h += `<rect x="${x - 18}" y="42" width="36" height="136" fill="${cConc}" stroke="${cInk}" stroke-width="1.4"/>`;
+        h += `<line x1="${x}" y1="20" x2="${x}" y2="162" stroke="${cAcc}" stroke-width="2.2" marker-end="url(#l2-t)"/>`;
       });
-      h += `<rect x="64" y="190" width="532" height="86" fill="rgba(29,78,216,0.14)" stroke="${cInk}" stroke-width="1.6"/>`;
-      h += `<path d="M108,276 L70,190 M146,276 L184,190 M514,276 L476,190 M552,276 L590,190" stroke="${cDanger}" stroke-width="2" stroke-dasharray="4,3"/>`;
+      h += `<rect x="64" y="178" width="532" height="98" fill="rgba(29,78,216,0.16)" stroke="${cInk}" stroke-width="1.8"/>`;
+      h += `<path d="M108,276 L70,178 M146,276 L184,178 M514,276 L476,178 M552,276 L590,178" stroke="${cDanger}" stroke-width="2" stroke-dasharray="4,3"/>`;
       if (state.pinLabels) {
-        h += `<text x="330" y="236" text-anchor="middle" font-family="Fira Code,monospace" font-size="10.5" font-weight="700" fill="${cInk}">1400 mm M60 Post-Tensioned Transfer Plate</text>`;
-        h += `<text x="127" y="180" text-anchor="middle" font-family="Fira Code,monospace" font-size="9" font-weight="700" fill="${cDanger}">45° Punching Cone</text>`;
-        h += `<text x="533" y="180" text-anchor="middle" font-family="Fira Code,monospace" font-size="9" font-weight="700" fill="${cDanger}">Steel Shearhead</text>`;
+        h += `<text x="330" y="232" text-anchor="middle" font-family="Fira Code,monospace" font-size="10.5" font-weight="700" fill="${cInk}">1.8 m Solid RC Transfer Plate (M60 Mat)</text>`;
+        h += `<text x="127" y="168" text-anchor="middle" font-family="Fira Code,monospace" font-size="9" font-weight="700" fill="${cDanger}">45° Punching Cone</text>`;
+        h += `<text x="533" y="168" text-anchor="middle" font-family="Fira Code,monospace" font-size="9" font-weight="700" fill="${cDanger}">Steel Shearhead</text>`;
       }
       svgHitRegions.l2.push({
-        id: "l2-pt-slab", x: 64, y: 190, w: 532, h: 86,
-        title: "1400 mm M60 PT Transfer Plate",
-        spec: "Two-way bonded PT plate with embedded ISMB 600 crucifix shearheads",
+        id: "l2-rc-plate", x: 64, y: 178, w: 532, h: 98,
+        title: "1.8 m Solid RC Transfer Plate (Mat)",
+        spec: "1800 mm M60 solid transfer mat with embedded ISMB 600 crucifix shearheads",
         metric: `Two-way punching perimeter b_0 expanded 2.4×`,
-        code: "IS 456:2000 Cl. 31.6 · IS 1343:2012"
+        code: "IS 456:2000 Cl. 31.6"
       });
-    } else {
+    } else if (state.transferType === "walking") {
       const xTop = 270, xBot = 127;
       h += `<rect x="${xTop - 20}" y="32" width="40" height="94" fill="${cConc}" stroke="${cInk}" stroke-width="1.4"/>`;
       h += `<polygon points="${xTop - 20},126 ${xTop + 20},126 ${xBot + 20},276 ${xBot - 20},276" fill="rgba(21,128,61,0.20)" stroke="${cTeal}" stroke-width="2"/>`;
       h += `<rect x="96" y="118" width="468" height="14" fill="${cConc}" stroke="${cInk}"/>`;
       h += `<rect x="96" y="270" width="468" height="14" fill="${cConc}" stroke="${cInk}"/>`;
-      const thrust = Math.round(Pu * Math.tan(20 * Math.PI / 180));
       h += `<line x1="${xTop + 20}" y1="125" x2="490" y2="125" stroke="${cAcc}" stroke-width="2.4" marker-end="url(#l2-t)"/>`;
       h += `<line x1="${xBot + 20}" y1="277" x2="490" y2="277" stroke="${cBlue}" stroke-width="2.4" marker-end="url(#l2-c)"/>`;
       if (state.pinLabels) {
-        h += `<text x="390" y="109" font-family="Fira Code,monospace" font-size="9.5" font-weight="700" fill="${cAcc}">Tie H = +${thrust.toLocaleString()} kN</text>`;
-        h += `<text x="390" y="302" font-family="Fira Code,monospace" font-size="9.5" font-weight="700" fill="${cBlue}">Strut H = -${thrust.toLocaleString()} kN</text>`;
+        h += `<text x="390" y="109" font-family="Fira Code,monospace" font-size="9.5" font-weight="700" fill="${cAcc}">Tie H = P·tan(20°) = +${thrustWalk.toLocaleString()} kN</text>`;
+        h += `<text x="390" y="302" font-family="Fira Code,monospace" font-size="9.5" font-weight="700" fill="${cBlue}">Strut H = -${thrustWalk.toLocaleString()} kN</text>`;
       }
       svgHitRegions.l2.push({
         id: "l2-walking", x: 96, y: 118, w: 468, h: 166,
-        title: "20° Walking CFT Mega-Column",
-        spec: "Direct axial load path with cast-steel kink saddle & PT diaphragm tie",
-        metric: `Horizontal Kick H = ±${thrust.toLocaleString()} kN`,
+        title: "20° Inclined Walking Mega-Column (CFT)",
+        spec: "3-floor podium grid shift with cast-steel kink saddle & PT tie-beam",
+        metric: `Horizontal Thrust H = P·tan(20°) = ±${thrustWalk.toLocaleString()} kN`,
         code: "IS 800:2007 · Eurocode 4 Composite"
+      });
+    } else {
+      // Suspended Perimeter Columns (Hung from L17 Belt Truss)
+      h += `<rect x="92" y="42" width="476" height="24" fill="rgba(21,128,61,0.22)" stroke="${cTeal}" stroke-width="1.8"/>`;
+      h += `<rect x="292" y="42" width="76" height="348" fill="rgba(29,78,216,0.16)" stroke="${cBlue}" stroke-width="1.5"/>`;
+      [127, 533].forEach(hx => {
+        h += `<line x1="${hx}" y1="66" x2="${hx}" y2="276" stroke="${cAcc}" stroke-width="3.6"/>`;
+        h += `<line x1="${hx}" y1="150" x2="${hx}" y2="82" stroke="${cAcc}" stroke-width="2.2" marker-end="url(#l2-t)"/>`;
+        [126, 176, 226, 276].forEach(sy => {
+          h += `<line x1="${hx - 14}" y1="${sy}" x2="292" y2="${sy}" stroke="${cMuted}" stroke-width="1.4"/>`;
+        });
+      });
+      h += `<rect x="86" y="380" width="488" height="12" fill="${cConc}" stroke="${cInk}"/>`;
+      h += `<text x="330" y="340" text-anchor="middle" font-family="Fira Code,monospace" font-size="10" font-weight="700" fill="${cTeal}">COLUMN-FREE GROUND PLAZA (0–24 m)</text>`;
+      if (state.pinLabels) {
+        h += `<text x="330" y="34" text-anchor="middle" font-family="Fira Code,monospace" font-size="9.5" font-weight="700" fill="${cTeal}">L17 Belt Truss (+74.8 m)</text>`;
+        h += `<text x="127" y="176" text-anchor="middle" font-family="Fira Code,monospace" font-size="9" font-weight="700" fill="${cAcc}">T_hang = +${tHangSusp.toLocaleString()} kN</text>`;
+      }
+      svgHitRegions.l2.push({
+        id: "l2-suspended", x: 92, y: 42, w: 476, h: 240,
+        title: "Suspended Perimeter Columns (Hung from L17)",
+        spec: "E350/PT tension hangers suspend L05–L16 perimeter from L17 belt truss",
+        metric: `Tension Hanger T_hang = +${tHangSusp.toLocaleString()} kN · Column-Free Plaza`,
+        code: "IS 800:2007 · CTBUH Outrigger Guide"
       });
     }
 
     h += `<line x1="127" y1="444" x2="533" y2="444" stroke="${cMuted}" stroke-width="1"/>`;
-    h += `<path d="M127,444 L330,418 L533,444 Z" fill="rgba(224,90,54,0.16)" stroke="${cAcc}" stroke-width="1.5"/>`;
+    h += `<path d="M127,444 L330,418 L533,444 Z" fill="rgba(102, 196, 255,0.16)" stroke="${cAcc}" stroke-width="1.5"/>`;
     h += `<text x="330" y="460" text-anchor="middle" font-family="Fira Code,monospace" font-size="10" font-weight="700" fill="${cInk}">Global M_u = ${Mu.toLocaleString()} kN·m · End Shear V_u = ${Vu.toLocaleString()} kN</text>`;
     svg.innerHTML = h;
   }
 
-  function drawLab2Joint(cV, cP, cS, cW) {
+  function drawLab2Joint(cV, cWa, cP, cRC, cW, cSu) {
     const svg = document.getElementById("l2-svg-joint");
     const cInk = cssVar("--svg-ink"), cMuted = cssVar("--svg-muted"), cGrid = cssVar("--svg-grid");
     const cAcc = cssVar("--accent"), cBlue = cssVar("--blue"), cTeal = cssVar("--teal"), cAmber = cssVar("--amber");
@@ -2913,7 +3126,7 @@
     if (state.transferType === "vierendeel") {
       h += `<text x="18" y="24" font-family="Fira Code,monospace" font-size="10.5" font-weight="700" fill="${cInk}">NODE CUTAWAY · HAUNCHED E350 BOX CHORD</text>`;
       h += `<rect x="44" y="64" width="392" height="58" fill="${cConc}" stroke="${cInk}" stroke-width="1.6"/>`;
-      h += `<rect x="192" y="122" width="96" height="150" fill="${cConc}" stroke="${cInk}" stroke-width="1.6"/>`;
+      h += `<rect x="192" y="122" width="96" height="140" fill="${cConc}" stroke="${cInk}" stroke-width="1.6"/>`;
       h += `<path d="M142,122 Q192,122 192,172 L192,122 Z" fill="${cBlue}"/>`;
       h += `<path d="M338,122 Q288,122 288,172 L288,122 Z" fill="${cBlue}"/>`;
       h += `<rect x="192" y="66" width="7" height="54" fill="${cAcc}"/>`;
@@ -2921,54 +3134,71 @@
       h += `<rect x="38" y="58" width="404" height="70" fill="none" stroke="${cAmber}" stroke-width="2" stroke-dasharray="6,3"/>`;
       h += `<text x="240" y="48" text-anchor="middle" font-family="Fira Code,monospace" font-size="9.5" font-weight="600" fill="${cAmber}">5.0 mm Epoxy Intumescent (3-hr NBC FRR)</text>`;
       h += `<text x="240" y="96" text-anchor="middle" font-family="Fira Code,monospace" font-size="9.5" font-weight="700" fill="${cAcc}">CJP Continuity Plates</text>`;
-      h += `<text x="240" y="210" text-anchor="middle" font-family="Fira Code,monospace" font-size="9.5" fill="${cInk}">E350 Box Post</text>`;
+      h += `<text x="240" y="204" text-anchor="middle" font-family="Fira Code,monospace" font-size="9.5" fill="${cInk}">E350 Box Post</text>`;
+    } else if (state.transferType === "warren") {
+      h += `<text x="18" y="24" font-family="Fira Code,monospace" font-size="10.5" font-weight="700" fill="${cInk}">NODE CUTAWAY · PRATT / WARREN GUSSET</text>`;
+      h += `<rect x="44" y="64" width="392" height="46" fill="${cConc}" stroke="${cInk}" stroke-width="1.6"/>`;
+      h += `<polygon points="150,110 330,110 296,178 184,178" fill="rgba(21,128,61,0.22)" stroke="${cTeal}" stroke-width="2"/>`;
+      h += `<line x1="196" y1="142" x2="108" y2="256" stroke="${cTeal}" stroke-width="16"/>`;
+      h += `<line x1="284" y1="142" x2="372" y2="256" stroke="${cAcc}" stroke-width="16"/>`;
+      h += `<text x="240" y="91" text-anchor="middle" font-family="Fira Code,monospace" font-size="9.5" font-weight="700" fill="${cInk}">E350 Top Chord + Heavy Gusset</text>`;
     } else if (state.transferType === "pt-girder") {
       h += `<text x="18" y="24" font-family="Fira Code,monospace" font-size="10.5" font-weight="700" fill="${cInk}">NODE CUTAWAY · 2.4 m PT END-BLOCK</text>`;
-      h += `<rect x="58" y="54" width="364" height="205" fill="${cConc}" stroke="${cInk}" stroke-width="1.6"/>`;
+      h += `<rect x="58" y="54" width="364" height="196" fill="${cConc}" stroke="${cInk}" stroke-width="1.6"/>`;
       for (let x = 135; x <= 385; x += 38) {
-        h += `<rect x="${x}" y="66" width="5" height="181" fill="${cMuted}" opacity="0.45"/>`;
+        h += `<rect x="${x}" y="66" width="5" height="172" fill="${cMuted}" opacity="0.45"/>`;
       }
-      [104, 158, 212].forEach(y => {
-        h += `<path d="M58,${y} Q240,${y + 22} 422,${y + 34}" fill="none" stroke="${cTeal}" stroke-width="7"/>`;
+      [100, 152, 204].forEach(y => {
+        h += `<path d="M58,${y} Q240,${y + 20} 422,${y + 30}" fill="none" stroke="${cTeal}" stroke-width="7"/>`;
         h += `<rect x="44" y="${y - 12}" width="18" height="24" fill="${cAcc}" stroke="${cInk}"/>`;
         h += `<rect x="70" y="${y - 16}" width="48" height="32" fill="none" stroke="${cAmber}" stroke-width="1.8" stroke-dasharray="3,2"/>`;
       });
-      h += `<text x="240" y="280" text-anchor="middle" font-family="Fira Code,monospace" font-size="9.5" font-weight="600" fill="${cAmber}">3-Stage Stressing (35% · 70% · 100%) + Bursting Spiral</text>`;
-    } else if (state.transferType === "pt-slab") {
-      h += `<text x="18" y="24" font-family="Fira Code,monospace" font-size="10.5" font-weight="700" fill="${cInk}">NODE CUTAWAY · EMBEDDED STEEL SHEARHEAD</text>`;
-      h += `<rect x="44" y="74" width="392" height="122" fill="${cConc}" stroke="${cInk}" stroke-width="1.6"/>`;
-      h += `<rect x="198" y="196" width="84" height="86" fill="${cConc}" stroke="${cInk}" stroke-width="1.6"/>`;
-      h += `<rect x="92" y="108" width="296" height="54" fill="rgba(91,155,240,0.22)" stroke="${cBlue}" stroke-width="2"/>`;
-      h += `<line x1="92" y1="118" x2="388" y2="118" stroke="${cBlue}" stroke-width="4.5"/>`;
-      h += `<line x1="92" y1="152" x2="388" y2="152" stroke="${cBlue}" stroke-width="4.5"/>`;
-      h += `<text x="240" y="139" text-anchor="middle" font-family="Fira Code,monospace" font-size="10" font-weight="700" fill="${cBlue}">Crucifix ISMB 600 Shearhead</text>`;
-    } else {
+      h += `<text x="240" y="268" text-anchor="middle" font-family="Fira Code,monospace" font-size="9.5" font-weight="600" fill="${cAmber}">3-Stage Stressing (35% · 70% · 100%) + Bursting Spiral</text>`;
+    } else if (state.transferType === "rc-plate") {
+      h += `<text x="18" y="24" font-family="Fira Code,monospace" font-size="10.5" font-weight="700" fill="${cInk}">NODE CUTAWAY · 1.8 m MAT SHEARHEAD</text>`;
+      h += `<rect x="44" y="64" width="392" height="128" fill="${cConc}" stroke="${cInk}" stroke-width="1.6"/>`;
+      h += `<rect x="198" y="192" width="84" height="72" fill="${cConc}" stroke="${cInk}" stroke-width="1.6"/>`;
+      h += `<rect x="92" y="102" width="296" height="54" fill="rgba(91,155,240,0.22)" stroke="${cBlue}" stroke-width="2"/>`;
+      h += `<line x1="92" y1="112" x2="388" y2="112" stroke="${cBlue}" stroke-width="4.5"/>`;
+      h += `<line x1="92" y1="146" x2="388" y2="146" stroke="${cBlue}" stroke-width="4.5"/>`;
+      h += `<text x="240" y="133" text-anchor="middle" font-family="Fira Code,monospace" font-size="10" font-weight="700" fill="${cBlue}">Crucifix ISMB 600 Shearhead</text>`;
+    } else if (state.transferType === "walking") {
       h += `<text x="18" y="24" font-family="Fira Code,monospace" font-size="10.5" font-weight="700" fill="${cInk}">NODE CUTAWAY · CAST-STEEL KINK SADDLE</text>`;
-      h += `<rect x="50" y="148" width="380" height="38" fill="${cConc}" stroke="${cInk}" stroke-width="1.4"/>`;
-      h += `<polygon points="154,54 216,54 278,148 216,148" fill="rgba(52,184,166,0.22)" stroke="${cTeal}" stroke-width="2"/>`;
-      h += `<rect x="212" y="186" width="76" height="94" fill="${cConc}" stroke="${cInk}" stroke-width="1.5"/>`;
-      h += `<rect x="204" y="138" width="92" height="20" fill="${cAcc}" stroke="${cInk}"/>`;
-      h += `<line x1="296" y1="167" x2="418" y2="167" stroke="${cBlue}" stroke-width="3.5" stroke-dasharray="6,3"/>`;
-      h += `<text x="358" y="157" text-anchor="middle" font-family="Fira Code,monospace" font-size="9" font-weight="700" fill="${cBlue}">PT Tie → Core</text>`;
+      h += `<rect x="50" y="140" width="380" height="36" fill="${cConc}" stroke="${cInk}" stroke-width="1.4"/>`;
+      h += `<polygon points="154,50 216,50 278,140 216,140" fill="rgba(52,184,166,0.22)" stroke="${cTeal}" stroke-width="2"/>`;
+      h += `<rect x="212" y="176" width="76" height="86" fill="${cConc}" stroke="${cInk}" stroke-width="1.5"/>`;
+      h += `<rect x="204" y="130" width="92" height="20" fill="${cAcc}" stroke="${cInk}"/>`;
+      h += `<line x1="296" y1="158" x2="418" y2="158" stroke="${cBlue}" stroke-width="3.5" stroke-dasharray="6,3"/>`;
+      h += `<text x="358" y="148" text-anchor="middle" font-family="Fira Code,monospace" font-size="9" font-weight="700" fill="${cBlue}">PT Tie → Core</text>`;
+    } else {
+      h += `<text x="18" y="24" font-family="Fira Code,monospace" font-size="10.5" font-weight="700" fill="${cInk}">NODE CUTAWAY · L17 CLEVIS HANGER</text>`;
+      h += `<rect x="44" y="64" width="392" height="54" fill="rgba(21,128,61,0.18)" stroke="${cTeal}" stroke-width="1.8"/>`;
+      h += `<rect x="208" y="118" width="64" height="36" fill="${cAcc}" stroke="${cInk}" stroke-width="1.5"/>`;
+      h += `<circle cx="240" cy="136" r="10" fill="${cBg}" stroke="${cInk}" stroke-width="2"/>`;
+      h += `<rect x="226" y="154" width="28" height="106" fill="${cAcc}" stroke="${cInk}" stroke-width="1.4"/>`;
+      h += `<text x="240" y="95" text-anchor="middle" font-family="Fira Code,monospace" font-size="9.5" font-weight="700" fill="${cTeal}">L17 Outrigger Belt Truss</text>`;
+      h += `<text x="315" y="210" font-family="Fira Code,monospace" font-size="9.5" font-weight="700" fill="${cAcc}">Tension Hanger</text>`;
     }
 
-    h += `<line x1="18" y1="302" x2="462" y2="302" stroke="${cGrid}" stroke-width="1"/>`;
-    h += `<text x="18" y="324" font-family="Fira Code,monospace" font-size="10.5" font-weight="700" fill="${cInk}">PARAMETRIC A1–A3 CARBON (tCO2e · EN 15978 EST.)</text>`;
+    h += `<line x1="18" y1="276" x2="462" y2="276" stroke="${cGrid}" stroke-width="1"/>`;
+    h += `<text x="18" y="294" font-family="Fira Code,monospace" font-size="10" font-weight="700" fill="${cInk}">PARAMETRIC A1–A3 CARBON (tCO2e · 6 TYPOLOGIES)</text>`;
 
     const bars = [
-      { key: "vierendeel", lbl: "5.0m EAF Vierendeel", val: cV, col: cTeal },
-      { key: "pt-girder",  lbl: "2.4m M70 PT Girder",  val: cP, col: cAcc },
-      { key: "pt-slab",    lbl: "1.4m M60 PT Plate",   val: cS, col: cAmber },
-      { key: "walking",    lbl: "20° Walking CFT",     val: cW, col: cBlue }
+      { key: "vierendeel", lbl: "5.0m Vierendeel",  val: cV,  col: cTeal },
+      { key: "warren",     lbl: "5.0m Pratt/Warr",  val: cWa, col: cTeal },
+      { key: "pt-girder",  lbl: "2.4m PT Girder",   val: cP,  col: cAcc },
+      { key: "rc-plate",   lbl: "1.8m RC Plate",    val: cRC, col: cAmber },
+      { key: "walking",    lbl: "20° Walking CFT",  val: cW,  col: cBlue },
+      { key: "suspended",  lbl: "Suspended (L17)",  val: cSu, col: cAcc }
     ];
-    const maxC = Math.max(cS, cP, 620);
+    const maxC = Math.max(cRC, cP, 720);
     bars.forEach((b, i) => {
-      const y = 340 + i * 29;
+      const y = 306 + i * 25;
       const bw = (b.val / maxC) * 235;
       const isAct = b.key === state.transferType;
-      h += `<text x="18" y="${y + 13}" font-family="Fira Code,monospace" font-size="9.5" font-weight="${isAct ? "700" : "500"}" fill="${isAct ? cInk : cMuted}">${b.lbl}</text>`;
-      h += `<rect x="172" y="${y + 2}" width="${bw.toFixed(1)}" height="14" fill="${b.col}" opacity="${isAct ? "1" : "0.45"}"/>`;
-      h += `<text x="${(180 + bw).toFixed(1)}" y="${y + 13}" font-family="Fira Code,monospace" font-size="9.5" font-weight="700" fill="${isAct ? cInk : cMuted}">${b.val} t</text>`;
+      h += `<text x="18" y="${y + 12}" font-family="Fira Code,monospace" font-size="9" font-weight="${isAct ? "700" : "500"}" fill="${isAct ? cInk : cMuted}">${b.lbl}</text>`;
+      h += `<rect x="164" y="${y + 2}" width="${bw.toFixed(1)}" height="12" fill="${b.col}" opacity="${isAct ? "1" : "0.45"}"/>`;
+      h += `<text x="${(172 + bw).toFixed(1)}" y="${y + 12}" font-family="Fira Code,monospace" font-size="9" font-weight="700" fill="${isAct ? cInk : cMuted}">${b.val} t</text>`;
     });
 
     svg.innerHTML = h;
@@ -3336,26 +3566,57 @@
 
   function setCamPreset(preset) {
     state.cam.preset = preset;
-    document.querySelectorAll(".cam-btn").forEach(b => b.classList.toggle("active", b.dataset.cam === preset));
+    state.cam.ortho = false;
+    state.cam.cadMode = "orbit";
+    document.querySelectorAll(".cam-btn[data-cam]").forEach(b => b.classList.toggle("active", b.dataset.cam === preset));
+    document.querySelectorAll(".cam-btn[data-cad]").forEach(b => b.classList.toggle("active", b.dataset.cad === "orbit"));
     const presets = {
-      full: { yaw: -38 * Math.PI / 180, pitch: 21 * Math.PI / 180, zoom: 1.00, targetZ: 54 },
-      l17:  { yaw: -32 * Math.PI / 180, pitch: 18 * Math.PI / 180, zoom: 1.95, targetZ: 75 },
-      l04:  { yaw: -42 * Math.PI / 180, pitch: 16 * Math.PI / 180, zoom: 2.05, targetZ: 21.5 },
-      pit:  { yaw: -40 * Math.PI / 180, pitch: 26 * Math.PI / 180, zoom: 1.48, targetZ: -6.0 },
-      plan: { yaw: 0, pitch: 86 * Math.PI / 180, zoom: 1.05, targetZ: 40 }
+      full: { yaw: -38 * Math.PI / 180, pitch: 21 * Math.PI / 180, zoom: 1.00, targetZ: 54, panX: 0, panY: 0 },
+      l17:  { yaw: -32 * Math.PI / 180, pitch: 18 * Math.PI / 180, zoom: 1.95, targetZ: 75, panX: 0, panY: 0 },
+      l04:  { yaw: -42 * Math.PI / 180, pitch: 16 * Math.PI / 180, zoom: 2.05, targetZ: 21.5, panX: 0, panY: 0 },
+      pit:  { yaw: -40 * Math.PI / 180, pitch: 26 * Math.PI / 180, zoom: 1.48, targetZ: -6.0, panX: 0, panY: 0 }
     };
     const p = presets[preset] || presets.full;
     const badgeMap = {
       full: "FULL TOWER + -22m PIT",
       l17: "L17 OUTRIGGER & BELT (+74.8m)",
       l04: "L04 TRANSFER (+18.9–24.0m)",
-      pit: "-9.20m PIT & -22m D-WALL",
-      plan: "TOP STRUCTURAL PLAN"
+      pit: "-9.20m PIT & -22m D-WALL"
     };
     document.getElementById("twin-mode-badge").textContent = badgeMap[preset] || "3D MODEL";
 
     if (!prefersReduced && window.gsap) {
-      gsap.to(state.cam, { yaw: p.yaw, pitch: p.pitch, zoom: p.zoom, targetZ: p.targetZ, duration: 0.55, ease: "power2.out", onUpdate: () => { updateCamHud(); drawTwin(); } });
+      gsap.to(state.cam, { yaw: p.yaw, pitch: p.pitch, zoom: p.zoom, targetZ: p.targetZ, panX: p.panX, panY: p.panY, duration: 0.55, ease: "power2.out", onUpdate: () => { updateCamHud(); drawTwin(); } });
+    } else {
+      Object.assign(state.cam, p);
+      updateCamHud();
+      drawTwin();
+    }
+  }
+
+  function setCadView(cadMode) {
+    state.cam.cadMode = cadMode;
+    document.querySelectorAll(".cam-btn[data-cad]").forEach(b => b.classList.toggle("active", b.dataset.cad === cadMode));
+    if (cadMode === "orbit") {
+      setCamPreset(state.cam.preset || "full");
+      return;
+    }
+    document.querySelectorAll(".cam-btn[data-cam]").forEach(b => b.classList.remove("active"));
+    state.cam.ortho = true;
+    const cadViews = {
+      plan:    { yaw: 0,               pitch: 88.2 * Math.PI / 180, zoom: 1.08, targetZ: 40, panX: 0, panY: 0 },
+      elev:    { yaw: 0,               pitch: 0,                    zoom: 1.00, targetZ: 54, panX: 0, panY: 0 },
+      section: { yaw: 90 * Math.PI / 180, pitch: 0,                 zoom: 1.02, targetZ: 54, panX: 0, panY: 0 }
+    };
+    const p = cadViews[cadMode] || cadViews.plan;
+    const badgeMap = {
+      plan:    "2D CAD ORTHO PLAN (88.2°)",
+      elev:    "2D CAD ORTHO ELEVATION",
+      section: "2D CAD SECTION CUTAWAY"
+    };
+    document.getElementById("twin-mode-badge").textContent = badgeMap[cadMode] || "2D CAD ORTHO";
+    if (!prefersReduced && window.gsap) {
+      gsap.to(state.cam, { yaw: p.yaw, pitch: p.pitch, zoom: p.zoom, targetZ: p.targetZ, panX: p.panX, panY: p.panY, duration: 0.48, ease: "power2.out", onUpdate: () => { updateCamHud(); drawTwin(); } });
     } else {
       Object.assign(state.cam, p);
       updateCamHud();
@@ -3366,18 +3627,46 @@
   function updateCamHud() {
     const yawDeg = Math.round((state.cam.yaw * 180 / Math.PI) % 360);
     const pitchDeg = Math.round(state.cam.pitch * 180 / Math.PI);
-    document.getElementById("cam-readout").textContent = `Yaw ${yawDeg}° · Pitch ${pitchDeg}° · ${state.cam.zoom.toFixed(2)}×`;
+    const modeTag = state.cam.ortho ? "ORTHO" : "PERSP";
+    document.getElementById("cam-readout").textContent = `${modeTag} · Yaw ${yawDeg}° · Pitch ${pitchDeg}° · ${state.cam.zoom.toFixed(2)}×`;
   }
 
-  document.querySelectorAll(".cam-btn").forEach(b => b.addEventListener("click", () => setCamPreset(b.dataset.cam)));
+  document.querySelectorAll(".cam-btn[data-cam]").forEach(b => b.addEventListener("click", () => setCamPreset(b.dataset.cam)));
+  document.querySelectorAll(".cam-btn[data-cad]").forEach(b => b.addEventListener("click", () => setCadView(b.dataset.cad)));
   document.getElementById("btn-zoom-in").addEventListener("click", () => { state.cam.zoom = Math.min(3.4, state.cam.zoom * 1.18); updateCamHud(); drawTwin(); });
   document.getElementById("btn-zoom-out").addEventListener("click", () => { state.cam.zoom = Math.max(0.55, state.cam.zoom / 1.18); updateCamHud(); drawTwin(); });
-  document.getElementById("btn-cam-reset").addEventListener("click", () => { state.explode = 0; document.getElementById("ctrl-explode").value = 0; document.getElementById("val-explode").textContent = "0%"; document.getElementById("ctrl-explode").dispatchEvent(new Event("input", { bubbles: true })); setCamPreset("full"); });
+  document.getElementById("btn-cam-reset").addEventListener("click", () => {
+    state.explode = 0;
+    state.cam.panX = 0;
+    state.cam.panY = 0;
+    state.cam.ortho = false;
+    state.cam.cadMode = "orbit";
+    document.getElementById("ctrl-explode").value = 0;
+    document.getElementById("val-explode").textContent = "0%";
+    document.getElementById("ctrl-explode").dispatchEvent(new Event("input", { bubbles: true }));
+    setCamPreset("full");
+  });
 
-  // Drag-to-orbit, hover hit-testing & wheel zoom (pointer + touch safe)
-  let dragging = false, lastX = 0, lastY = 0;
+  const dragModeBtn = document.getElementById("btn-drag-mode");
+  if (dragModeBtn) {
+    dragModeBtn.addEventListener("click", () => {
+      state.cam.dragMode = state.cam.dragMode === "orbit" ? "pan" : "orbit";
+      const isPan = state.cam.dragMode === "pan";
+      dragModeBtn.classList.toggle("active", isPan);
+      dragModeBtn.setAttribute("aria-pressed", String(isPan));
+      document.getElementById("drag-mode-label").textContent = isPan ? "Pan" : "Orbit";
+      canvas.style.cursor = isPan ? "move" : "grab";
+    });
+  }
+
+  canvas.addEventListener("contextmenu", e => e.preventDefault());
+
+  // Drag-to-orbit / Right-Drag or Shift+Left-Drag or Middle-Drag to Pan, hover hit-testing & wheel zoom
+  let dragging = false, dragAction = "orbit", lastX = 0, lastY = 0;
   canvas.addEventListener("pointerdown", e => {
     dragging = true;
+    const isPanInput = (e.button === 2) || (e.button === 1) || e.shiftKey || ((e.buttons & 2) !== 0) || ((e.buttons & 4) !== 0) || (state.cam.dragMode === "pan");
+    dragAction = isPanInput ? "pan" : "orbit";
     lastX = e.clientX;
     lastY = e.clientY;
     if (canvas.setPointerCapture) canvas.setPointerCapture(e.pointerId);
@@ -3392,9 +3681,19 @@
       const dx = e.clientX - lastX, dy = e.clientY - lastY;
       lastX = e.clientX;
       lastY = e.clientY;
-      state.cam.yaw += dx * 0.008;
-      state.cam.pitch = Math.max(-0.2, Math.min(1.50, state.cam.pitch + dy * 0.007));
-      document.querySelectorAll(".cam-btn").forEach(b => b.classList.remove("active"));
+      if (dragAction === "pan") {
+        state.cam.panX += dx;
+        state.cam.panY += dy;
+      } else {
+        state.cam.yaw += dx * 0.008;
+        state.cam.pitch = Math.max(-0.70, Math.min(1.54, state.cam.pitch + dy * 0.007));
+        if (state.cam.ortho) {
+          state.cam.ortho = false;
+          state.cam.cadMode = "orbit";
+          document.querySelectorAll(".cam-btn[data-cad]").forEach(b => b.classList.toggle("active", b.dataset.cad === "orbit"));
+        }
+        document.querySelectorAll(".cam-btn[data-cam]").forEach(b => b.classList.remove("active"));
+      }
       hideTooltip();
       updateCamHud();
       drawTwin();
@@ -3537,12 +3836,52 @@
       const y1 = px * syCam + py * cyCam;
       const y2 = y1 * cpCam - pz * spCam;
       const z2 = y1 * spCam + pz * cpCam;
-      const persp = dPersp / Math.max(120, dPersp - y2);
+      const persp = state.cam.ortho ? 1.0 : (dPersp / Math.max(120, dPersp - y2));
       return {
-        x: W * 0.5 + x1 * baseScale * persp,
-        y: H_px * 0.53 - z2 * baseScale * persp,
+        x: W * 0.5 + state.cam.panX + x1 * baseScale * persp,
+        y: H_px * 0.53 + state.cam.panY - z2 * baseScale * persp,
         depth: y2
       };
+    }
+
+    const isSectionCut = state.cam.ortho && state.cam.cadMode === "section";
+
+    // Subtle CAD Datum / Grid when in 2D Orthographic Mode
+    if (state.cam.ortho) {
+      ctx.save();
+      ctx.strokeStyle = isDark ? "rgba(148,163,184,0.14)" : "rgba(15,23,42,0.10)";
+      ctx.fillStyle = isDark ? "rgba(148,163,184,0.65)" : "rgba(71,85,105,0.75)";
+      ctx.font = "500 10px 'Fira Code', monospace";
+      ctx.lineWidth = 1;
+      if (state.cam.cadMode === "plan") {
+        for (let gx = -50.4; gx <= 50.5; gx += 8.4) {
+          const a = project(gx, -48, 0), b = project(gx, 48, 0);
+          ctx.beginPath(); ctx.setLineDash([3, 4]); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+        }
+        for (let gy = -42; gy <= 42.1; gy += 8.4) {
+          const a = project(-56, gy, 0), b = project(56, gy, 0);
+          ctx.beginPath(); ctx.setLineDash([3, 4]); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+        }
+      } else {
+        const datums = [
+          { z: -22.0, lbl: "-22.0 m D-WALL TOE" },
+          { z: -9.20, lbl: "-9.20 m RAFT" },
+          { z: 0.0,   lbl: "±0.00 m NGL" },
+          { z: 18.9,  lbl: "+18.9 m L04" },
+          { z: 74.8,  lbl: "+74.8 m L17" },
+          { z: 140.0, lbl: "+140.0 m CROWN" }
+        ];
+        datums.forEach(dt => {
+          const a = project(0, -64, dt.z), b = project(0, 64, dt.z);
+          const a2 = project(-64, 0, dt.z), b2 = project(64, 0, dt.z);
+          const pL = Math.min(a.x, b.x, a2.x, b2.x);
+          const pR = Math.max(a.x, b.x, a2.x, b2.x);
+          const py = a.y;
+          ctx.beginPath(); ctx.setLineDash([4, 4]); ctx.moveTo(Math.max(8, pL - 20), py); ctx.lineTo(Math.min(W - 8, pR + 20), py); ctx.stroke();
+          ctx.fillText(dt.lbl, 12, py - 3);
+        });
+      }
+      ctx.restore();
     }
 
     const prims = [];
@@ -3690,15 +4029,17 @@
       const dx = swayX(zp);
       pushQuad([[-podW + dx, -podD, zp + ezPod], [podW + dx, -podD, zp + ezPod], [podW + dx, podD, zp + ezPod], [-podW + dx, podD, zp + ezPod]], slabFill, slabEdge, 0.85);
     });
-    // 8.4 x 16.8 m Podium Mega-Columns
+    // 8.4 x 16.8 m Podium Mega-Columns (omitted on perimeter when Suspended Columns active)
     for (let px = -33.6; px <= 33.61; px += 16.8) {
       for (let py = -25.2; py <= 25.21; py += 16.8) {
         if (Math.abs(px) < 11 && Math.abs(py) < 6) continue;
+        if (state.transferType === "suspended" && (Math.abs(px) > 20 || Math.abs(py) > 15)) continue;
+        if (isSectionCut && px > 1) continue;
         pushLine([px, py, ezPod], [px + swayX(18.9), py, 18.9 + ezPod], cInk, 1.5);
       }
     }
 
-    // 4. L04 Transfer & Refuge Deck (+18.9 to +24.0 m)
+    // 4. L04 Transfer & Refuge Deck (+18.9 to +24.0 m) — 6 Vertical / Transfer Typologies
     const ezL04 = explodeZ(2);
     const lowW = MHR.B_low / 2, towD = MHR.D_tower / 2;
     const dxL04b = swayX(18.9), dxL04t = swayX(24.0);
@@ -3714,11 +4055,25 @@
           pushLine([vx + dxL04b, ty, 19.0 + ezL04], [vx + dxL04t, ty, 23.9 + ezL04], cTeal, 2.1);
         }
       });
+    } else if (state.transferType === "warren") {
+      // 5.0 m Pratt / Warren Diagonal Truss
+      [-towD, 0, towD].forEach(ty => {
+        pushLine([-lowW + dxL04t, ty, 23.9 + ezL04], [lowW + dxL04t, ty, 23.9 + ezL04], cBlue, 2.8);
+        pushLine([-lowW + dxL04b, ty, 19.0 + ezL04], [lowW + dxL04b, ty, 19.0 + ezL04], cAcc, 2.8);
+        let idxW = 0;
+        for (let vx = -lowW; vx < lowW - 0.1; vx += 8.4, idxW++) {
+          pushLine([vx + dxL04b, ty, 19.0 + ezL04], [vx + dxL04t, ty, 23.9 + ezL04], cMuted, 1.3);
+          if (idxW % 2 === 0) {
+            pushLine([vx + dxL04b, ty, 19.0 + ezL04], [vx + 8.4 + dxL04t, ty, 23.9 + ezL04], cTeal, 2.3);
+          } else {
+            pushLine([vx + dxL04t, ty, 23.9 + ezL04], [vx + 8.4 + dxL04b, ty, 19.0 + ezL04], cTeal, 2.3);
+          }
+        }
+      });
     } else if (state.transferType === "pt-girder") {
       // 2.4 m Post-Tensioned Deep Girders + Parabolic Draped Tendon Curves
       [-towD, 0, towD].forEach(ty => {
         addPrism(-lowW, lowW, ty - 0.9, ty + 0.9, 18.9, 21.3, ezL04, "rgba(229,163,46,0.28)", "rgba(229,163,46,0.36)", cAmber, 1.2, true);
-        // Parabolic PT tendon profile across 16.8 m spans
         for (let sx = -lowW; sx < lowW - 0.1; sx += 16.8) {
           for (let seg = 0; seg < 6; seg++) {
             const u0 = seg / 6, u1 = (seg + 1) / 6;
@@ -3728,14 +4083,23 @@
           }
         }
       });
-    } else if (state.transferType === "pt-slab") {
-      addPrism(-lowW, lowW, -towD, towD, 18.9, 20.3, ezL04, "rgba(91,155,240,0.26)", "rgba(91,155,240,0.32)", cBlue, 1.1, true);
-    } else {
-      // Walking CFT Mega-Column diagonal struts
+    } else if (state.transferType === "rc-plate") {
+      // 1.8 m Solid RC Transfer Plate (Mat)
+      addPrism(-lowW, lowW, -towD, towD, 18.9, 20.7, ezL04, "rgba(91,155,240,0.32)", "rgba(91,155,240,0.40)", cBlue, 1.3, true);
+    } else if (state.transferType === "walking") {
+      // 20-deg Inclined Walking Mega-Columns (CFT) over 3 floors + horizontal tie-beam
       [-towD, towD].forEach(ty => {
-        pushLine([-33.6 + dxL04b, ty, 18.9 + ezL04], [-25.2 + dxL04t, ty, 24.0 + ezL04], cTeal, 3.2);
-        pushLine([33.6 + dxL04b, ty, 18.9 + ezL04], [25.2 + dxL04t, ty, 24.0 + ezL04], cTeal, 3.2);
+        pushLine([-33.6 + swayX(9.9), ty, 9.9 + ezPod], [-25.2 + dxL04t, ty, 24.0 + ezL04], cTeal, 3.4);
+        pushLine([33.6 + swayX(9.9), ty, 9.9 + ezPod], [25.2 + dxL04t, ty, 24.0 + ezL04], cTeal, 3.4);
+        pushLine([-25.2 + dxL04t, ty, 24.0 + ezL04], [25.2 + dxL04t, ty, 24.0 + ezL04], cAcc, 2.0, [4, 2]);
       });
+    } else {
+      // Suspended Perimeter Columns (Hung from L17 Belt Truss, tension hangers)
+      for (let hx = -lowW; hx <= lowW + 0.1; hx += 16.8) {
+        [-towD, towD].forEach(hy => {
+          pushLine([hx + dxL04b, hy, 18.9 + ezL04], [hx + swayX(72.0), hy, 72.0 + explodeZ(4)], cAcc, 2.6);
+        });
+      }
     }
 
     // 5. Low-Rise Tower (L05-L16: +24.0 to +72.0 m, 50.4 x 33.6 m, 8.4x8.4 m cols)
@@ -3788,7 +4152,7 @@
 
     // Crown parapet (+137.6 to +140.0 m)
     const dxCr = swayX(140.0), dxRf = swayX(137.6);
-    pushQuad([[highLeft + dxCr, -towD, 140.0 + ezCrown], [highRight + dxCr, -towD, 140.0 + ezCrown], [highRight + dxCr, towD, 140.0 + ezCrown], [highLeft + dxCr, towD, 140.0 + ezCrown]], "rgba(224,90,54,0.14)", cAcc, 1.3);
+    pushQuad([[highLeft + dxCr, -towD, 140.0 + ezCrown], [highRight + dxCr, -towD, 140.0 + ezCrown], [highRight + dxCr, towD, 140.0 + ezCrown], [highLeft + dxCr, towD, 140.0 + ezCrown]], "rgba(102, 196, 255,0.14)", cAcc, 1.3);
     [[highLeft, -towD], [highRight, -towD], [highRight, towD], [highLeft, towD]].forEach(([cxp, cyp]) => {
       pushLine([cxp + dxRf, cyp, 137.6 + ezCrown], [cxp + dxCr, cyp, 140.0 + ezCrown], cAcc, 1.5);
     });
@@ -3800,14 +4164,76 @@
     for (let gy = -towD; gy <= towD + 0.1; gy += 16.8) {
       // Low-rise West & East edge columns
       pushLine([-lowW + swayX(24.0), gy, 24.0 + ezLow], [-lowW + swayX(72.0), gy, 72.0 + ezLow], colWindwardCol, hasOut ? 2.4 : 1.3);
-      pushLine([highRight + swayX(24.0), gy, 24.0 + ezLow], [highRight + swayX(72.0), gy, 72.0 + ezLow], colLeewardCol, hasOut ? 2.4 : 1.3);
+      if (!isSectionCut) pushLine([highRight + swayX(24.0), gy, 24.0 + ezLow], [highRight + swayX(72.0), gy, 72.0 + ezLow], colLeewardCol, hasOut ? 2.4 : 1.3);
       // High-rise West (setback) & East edge columns
       pushLine([highLeft + swayX(77.6), gy, 77.6 + ezHigh], [highLeft + swayX(137.6), gy, 137.6 + ezHigh], colWindwardCol, hasOut ? 2.4 : 1.3);
-      pushLine([highRight + swayX(77.6), gy, 77.6 + ezHigh], [highRight + swayX(137.6), gy, 137.6 + ezHigh], colLeewardCol, hasOut ? 2.4 : 1.3);
+      if (!isSectionCut) pushLine([highRight + swayX(77.6), gy, 77.6 + ezHigh], [highRight + swayX(137.6), gy, 137.6 + ezHigh], colLeewardCol, hasOut ? 2.4 : 1.3);
     }
 
-    // Perimeter 65-degree Composite Diagrid Exoskeleton (when Diagrid active)
-    if (state.system === "diagrid") {
+    // Distinct 3D Geometry for All 8 Lateral Stability Systems
+    if (state.system === "moment") {
+      // Rigid perimeter portal beams at every floor + corner/intermediate columns
+      for (let zm = 28; zm <= 137.6; zm += 8.0) {
+        const ez = zm <= 72 ? ezLow : ezHigh;
+        const xL = (zm <= 77.6 ? -lowW : highLeft) + swayX(zm);
+        const xR = highRight + swayX(zm);
+        [-towD, towD].forEach(fy => pushLine([xL, fy, zm + ez], [xR, fy, zm + ez], cTeal, 2.0));
+        pushLine([xL, -towD, zm + ez], [xL, towD, zm + ez], cTeal, 2.0);
+        if (!isSectionCut) pushLine([xR, -towD, zm + ez], [xR, towD, zm + ez], cTeal, 2.0);
+      }
+    } else if (state.system === "framed_tube") {
+      // Dense 2.8 m perimeter columns + deep spandrel beams
+      const drawTubeBand = (z0, z1, ez, xL, xR) => {
+        const dx0 = swayX(z0), dx1 = swayX(z1);
+        for (let tx = xL; tx <= xR + 0.1; tx += 2.8) {
+          if (isSectionCut && tx > 1) continue;
+          [-towD, towD].forEach(fy => pushLine([tx + dx0, fy, z0 + ez], [tx + dx1, fy, z1 + ez], cBlue, 1.2));
+        }
+        for (let ty = -towD; ty <= towD + 0.1; ty += 2.8) {
+          pushLine([xL + dx0, ty, z0 + ez], [xL + dx1, ty, z1 + ez], cBlue, 1.2);
+          if (!isSectionCut) pushLine([xR + dx0, ty, z0 + ez], [xR + dx1, ty, z1 + ez], cBlue, 1.2);
+        }
+        for (let zs = z0 + 4; zs <= z1; zs += 4) {
+          const dxs = swayX(zs);
+          [-towD, towD].forEach(fy => pushLine([xL + dxs, fy, zs + ez], [(isSectionCut ? 0 : xR) + dxs, fy, zs + ez], cAcc, 1.7));
+        }
+      };
+      drawTubeBand(24, 72, ezLow, -lowW, highRight);
+      drawTubeBand(77.6, 137.6, ezHigh, highLeft, highRight);
+    } else if (state.system === "braced_tube") {
+      // Multi-storey X-braces spanning 5-6 floors across all 4 faces
+      const bands = [[24, 48, ezLow, -lowW, highRight], [48, 72, ezLow, -lowW, highRight], [77.6, 107.6, ezHigh, highLeft, highRight], [107.6, 137.6, ezHigh, highLeft, highRight]];
+      bands.forEach(([z0, z1, ez, xL, xR]) => {
+        const dx0 = swayX(z0), dx1 = swayX(z1);
+        [-towD, towD].forEach(fy => {
+          pushLine([xL + dx0, fy, z0 + ez], [xR + dx1, fy, z1 + ez], cTeal, 2.5);
+          pushLine([xR + dx0, fy, z0 + ez], [xL + dx1, fy, z1 + ez], cTeal, 2.5);
+        });
+        pushLine([xL + dx0, -towD, z0 + ez], [xL + dx1, towD, z1 + ez], cTeal, 2.5);
+        pushLine([xL + dx0, towD, z0 + ez], [xL + dx1, -towD, z1 + ez], cTeal, 2.5);
+        if (!isSectionCut) {
+          pushLine([xR + dx0, -towD, z0 + ez], [xR + dx1, towD, z1 + ez], cTeal, 2.5);
+          pushLine([xR + dx0, towD, z0 + ez], [xR + dx1, -towD, z1 + ez], cTeal, 2.5);
+        }
+      });
+    } else if (state.system === "bundled_tube") {
+      // 4-cell modular tube with internal cross-diaphragm webs (x=0, y=0)
+      const drawBundle = (z0, z1, ez, xL, xR) => {
+        const dx0 = swayX(z0), dx1 = swayX(z1);
+        const xm = (xL + xR) * 0.5;
+        // Internal cross-diaphragm webs
+        pushQuad([[xm + dx0, -towD, z0 + ez], [xm + dx0, towD, z0 + ez], [xm + dx1, towD, z1 + ez], [xm + dx1, -towD, z1 + ez]], isDark ? "rgba(52,184,166,0.16)" : "rgba(21,128,61,0.14)", cTeal, 1.5);
+        pushQuad([[xL + dx0, 0, z0 + ez], [xR + dx0, 0, z0 + ez], [xR + dx1, 0, z1 + ez], [xL + dx1, 0, z1 + ez]], isDark ? "rgba(52,184,166,0.16)" : "rgba(21,128,61,0.14)", cTeal, 1.5);
+        // Perimeter tube columns
+        for (let tx = xL; tx <= xR + 0.1; tx += 4.2) {
+          if (isSectionCut && tx > 1) continue;
+          [-towD, towD].forEach(fy => pushLine([tx + dx0, fy, z0 + ez], [tx + dx1, fy, z1 + ez], cBlue, 1.3));
+        }
+      };
+      drawBundle(24, 72, ezLow, -lowW, highRight);
+      drawBundle(77.6, 137.6, ezHigh, highLeft, highRight);
+    } else if (state.system === "diagrid") {
+      // Perimeter 65-degree Composite Diagrid Exoskeleton on all 4 faces
       const bands = [[24, 48, ezLow, -lowW, highRight], [48, 72, ezLow, -lowW, highRight], [77.6, 107.6, ezHigh, highLeft, highRight], [107.6, 137.6, ezHigh, highLeft, highRight]];
       bands.forEach(([z0, z1, ez, xL, xR]) => {
         const dx0 = swayX(z0), dx1 = swayX(z1);
@@ -3818,6 +4244,14 @@
           pushLine([xm + dx0, fy, z0 + ez], [xL + dx1, fy, z1 + ez], cTeal, 1.9);
           pushLine([xm + dx0, fy, z0 + ez], [xR + dx1, fy, z1 + ez], cTeal, 1.9);
         });
+        pushLine([xL + dx0, -towD, z0 + ez], [xL + dx1, 0, z1 + ez], cTeal, 1.9);
+        pushLine([xL + dx1, 0, z1 + ez], [xL + dx0, towD, z0 + ez], cTeal, 1.9);
+        pushLine([xL + dx0, 0, z0 + ez], [xL + dx1, -towD, z1 + ez], cTeal, 1.9);
+        pushLine([xL + dx0, 0, z0 + ez], [xL + dx1, towD, z1 + ez], cTeal, 1.9);
+        if (!isSectionCut) {
+          pushLine([xR + dx0, -towD, z0 + ez], [xR + dx1, 0, z1 + ez], cTeal, 1.9);
+          pushLine([xR + dx1, 0, z1 + ez], [xR + dx0, towD, z0 + ez], cTeal, 1.9);
+        }
       });
     }
 
@@ -4019,8 +4453,9 @@
   setTimeout(drawTwin, 80);
 
   window.__MHR_STRUCT_TEST__ = {
-    state, MHR, CITIES,
+    state, MHR, CITIES, LATERAL_META,
     solveSystem, solveUplift, drawTwin, setTheme,
+    setCamPreset, setCadView, setTransferType,
     findHitRegion,
     getHitRegions: () => hitRegions,
     getSvgHitRegions: () => svgHitRegions

@@ -19,9 +19,9 @@
     --text: #f8fafc;
     --text-muted: #a1a1aa;
     --text-dim: #8b94a5;
-    --accent: #e05a36;
-    --accent-soft: rgba(224, 90, 54, 0.14);
-    --accent-border: rgba(224, 90, 54, 0.45);
+    --accent: #66C4FF;
+    --accent-soft: rgba(102, 196, 255, 0.14);
+    --accent-border: rgba(102, 196, 255, 0.45);
     --pass: #10b981;
     --pass-soft: rgba(16, 185, 129, 0.14);
     --warn: #f59e0b;
@@ -49,9 +49,9 @@
     --text: #18181B;
     --text-muted: #52525B;
     --text-dim: #71717A;
-    --accent: #B85028;
-    --accent-soft: rgba(184, 80, 40, 0.11);
-    --accent-border: rgba(184, 80, 40, 0.42);
+    --accent: #0B66A8;
+    --accent-soft: rgba(11, 102, 168, 0.11);
+    --accent-border: rgba(11, 102, 168, 0.42);
     --pass: #15803D;
     --pass-soft: rgba(21, 128, 61, 0.11);
     --warn: #b45309;
@@ -1507,10 +1507,16 @@
         <!-- TRUE 3D VOLUMETRIC SITE & SETBACK ENVELOPE VIEW -->
         <div class="section-head">
           <span>3D Volumetric Site, Fire Loop &amp; Allowable FAR/Height Envelope Shell</span>
-          <span class="mono" id="env3dSummary" style="color:var(--accent); font-size:12.5px;">DRAG TO ORBIT · SCROLL TO ZOOM</span>
+          <span class="mono" id="env3dSummary" style="color:var(--accent); font-size:12.5px;">DRAG TO ORBIT · RIGHT/SHIFT-DRAG TO PAN · SCROLL TO ZOOM</span>
         </div>
 
         <div class="controls-3d-bar" style="margin-bottom:10px;">
+          <div class="btn-group" role="group" aria-label="Projection mode">
+            <button class="btn active" data-view-mode="3d" id="btnMode3d">3D Orbit</button>
+            <button class="btn" data-view-mode="plan" id="btnModePlan">2D Plan</button>
+            <button class="btn" data-view-mode="elev" id="btnModeElev">2D Elev</button>
+            <button class="btn" data-view-mode="section" id="btnModeSection">2D Section</button>
+          </div>
           <div class="btn-group">
             <button class="btn active" data-cam="iso_se">Iso SE</button>
             <button class="btn" data-cam="iso_nw">Iso NW</button>
@@ -1519,6 +1525,9 @@
             <button class="btn" data-cam="low">Low Angle</button>
           </div>
           <div class="btn-group">
+            <button class="btn" id="btnDragMode" aria-pressed="false" title="Toggle single-pointer drag between Orbit and Pan">
+              Mode: Orbit
+            </button>
             <button class="btn" id="btnExplode3d">
               <svg class="icon" viewBox="0 0 24 24"><path d="M12 2v6M12 16v6M4.93 4.93l4.24 4.24M14.83 14.83l4.24 4.24M2 12h6M16 12h6"/></svg>
               Explode Tiers
@@ -1533,6 +1542,7 @@
             </button>
             <button class="btn" id="btnZoomIn" aria-label="Zoom in 3D view">+</button>
             <button class="btn" id="btnZoomOut" aria-label="Zoom out 3D view">-</button>
+            <button class="btn" id="btnCamReset" title="Reset camera orbit, pitch, zoom, and pan">Reset</button>
           </div>
         </div>
 
@@ -1733,9 +1743,14 @@
     yaw: 38 * Math.PI / 180,
     pitch: 26 * Math.PI / 180,
     zoom: 1.0,
+    panX: 0,
+    panY: 0,
+    dragMode: 'orbit',
+    ortho: false,
     explode: false,
     xray: true,
     dragging: false,
+    activePan: false,
     lastX: 0,
     lastY: 0
   };
@@ -1903,10 +1918,49 @@
   const CAM_PRESETS = {
     iso_se: { yaw: 38 * Math.PI / 180, pitch: 26 * Math.PI / 180, zoom: 1.0 },
     iso_nw: { yaw: 218 * Math.PI / 180, pitch: 28 * Math.PI / 180, zoom: 1.0 },
-    top:    { yaw: 0, pitch: 88 * Math.PI / 180, zoom: 1.15 },
+    top:    { yaw: 0, pitch: 1.54, zoom: 1.15 },
     front:  { yaw: 0, pitch: 8 * Math.PI / 180, zoom: 1.05 },
     low:    { yaw: 52 * Math.PI / 180, pitch: 12 * Math.PI / 180, zoom: 1.18 }
   };
+
+  const VIEW_MODE_PRESETS = {
+    '3d':      { yaw: 38 * Math.PI / 180, pitch: 26 * Math.PI / 180, zoom: 1.0, ortho: false },
+    'plan':    { yaw: 0, pitch: 1.54, zoom: 1.12, ortho: true },
+    'elev':    { yaw: 0, pitch: 0, zoom: 1.05, ortho: true },
+    'section': { yaw: Math.PI / 2, pitch: 0, zoom: 1.05, ortho: true }
+  };
+
+  function syncViewModeUI(modeKey) {
+    document.querySelectorAll('[data-view-mode]').forEach(b => {
+      b.classList.toggle('active', b.dataset.viewMode === modeKey);
+    });
+  }
+
+  function syncDragModeUI() {
+    const btn = $('btnDragMode');
+    if (!btn) return;
+    const isPan = cam.dragMode === 'pan';
+    btn.classList.toggle('active', isPan);
+    btn.setAttribute('aria-pressed', String(isPan));
+    btn.textContent = isPan ? 'Mode: Pan' : 'Mode: Orbit';
+  }
+
+  document.querySelectorAll('[data-view-mode]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const mKey = btn.dataset.viewMode;
+      const vp = VIEW_MODE_PRESETS[mKey];
+      if (!vp) return;
+      cam.yaw = vp.yaw;
+      cam.pitch = vp.pitch;
+      cam.zoom = vp.zoom;
+      cam.ortho = vp.ortho;
+      cam.panX = 0;
+      cam.panY = 0;
+      syncViewModeUI(mKey);
+      document.querySelectorAll('[data-cam]').forEach(b => b.classList.toggle('active', mKey === '3d' && b.dataset.cam === 'iso_se'));
+      if (latestModel) render3DScene(latestModel);
+    });
+  });
 
   document.querySelectorAll('[data-cam]').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -1915,10 +1969,35 @@
       cam.yaw = p.yaw;
       cam.pitch = p.pitch;
       cam.zoom = p.zoom;
+      cam.ortho = false;
+      syncViewModeUI('3d');
       document.querySelectorAll('[data-cam]').forEach(b => b.classList.toggle('active', b === btn));
       if (latestModel) render3DScene(latestModel);
     });
   });
+
+  if ($('btnDragMode')) {
+    $('btnDragMode').addEventListener('click', () => {
+      cam.dragMode = cam.dragMode === 'orbit' ? 'pan' : 'orbit';
+      syncDragModeUI();
+    });
+  }
+
+  if ($('btnCamReset')) {
+    $('btnCamReset').addEventListener('click', () => {
+      cam.yaw = 38 * Math.PI / 180;
+      cam.pitch = 26 * Math.PI / 180;
+      cam.zoom = 1.0;
+      cam.panX = 0;
+      cam.panY = 0;
+      cam.ortho = false;
+      cam.dragMode = 'orbit';
+      syncDragModeUI();
+      syncViewModeUI('3d');
+      document.querySelectorAll('[data-cam]').forEach(b => b.classList.toggle('active', b.dataset.cam === 'iso_se'));
+      if (latestModel) render3DScene(latestModel);
+    });
+  }
 
   $('btnExplode3d').addEventListener('click', () => {
     cam.explode = !cam.explode;
@@ -1990,8 +2069,10 @@
   const c3d = $('canvas3dSite');
   const tip3d = $('site3dTooltip');
   if (c3d) {
+    c3d.addEventListener('contextmenu', (e) => e.preventDefault());
     c3d.addEventListener('pointerdown', (e) => {
       cam.dragging = true;
+      cam.activePan = (e.button === 2 || e.button === 1 || !!e.shiftKey || cam.dragMode === 'pan');
       cam.lastX = e.clientX;
       cam.lastY = e.clientY;
       const rect = c3d.getBoundingClientRect ? c3d.getBoundingClientRect() : { left: 0, top: 0 };
@@ -2013,9 +2094,20 @@
         const dy = e.clientY - cam.lastY;
         cam.lastX = e.clientX;
         cam.lastY = e.clientY;
-        cam.yaw += dx * 0.008;
-        cam.pitch = Math.max(0.06, Math.min(Math.PI / 2 - 0.03, cam.pitch + dy * 0.007));
-        document.querySelectorAll('[data-cam]').forEach(b => b.classList.remove('active'));
+        const isPan = cam.activePan || !!e.shiftKey || ((e.buttons || 0) & 2) !== 0 || ((e.buttons || 0) & 4) !== 0 || cam.dragMode === 'pan';
+        if (isPan) {
+          cam.panX += dx;
+          cam.panY += dy;
+          c3d.style.cursor = 'move';
+        } else {
+          cam.yaw += dx * 0.008;
+          cam.pitch = Math.max(-0.70, Math.min(1.54, cam.pitch + dy * 0.007));
+          if (cam.ortho) {
+            cam.ortho = false;
+            syncViewModeUI('3d');
+          }
+          document.querySelectorAll('[data-cam]').forEach(b => b.classList.remove('active'));
+        }
         if (latestModel) render3DScene(latestModel);
         return;
       }
@@ -2024,14 +2116,14 @@
         c3d.style.cursor = 'pointer';
         showFloatTip(tip3d, c3d.parentElement, lx, ly, hit.title, hit.tag, hit.meta);
       } else {
-        c3d.style.cursor = 'grab';
+        c3d.style.cursor = cam.dragMode === 'pan' ? 'move' : 'grab';
         hideFloatTip(tip3d);
       }
     });
-    const endDrag = () => { cam.dragging = false; };
+    const endDrag = () => { cam.dragging = false; cam.activePan = false; };
     c3d.addEventListener('pointerup', endDrag);
     c3d.addEventListener('pointercancel', endDrag);
-    c3d.addEventListener('pointerleave', () => { cam.dragging = false; hideFloatTip(tip3d); });
+    c3d.addEventListener('pointerleave', () => { cam.dragging = false; cam.activePan = false; hideFloatTip(tip3d); });
     c3d.addEventListener('wheel', (e) => {
       e.preventDefault();
       hideFloatTip(tip3d);
@@ -2540,7 +2632,10 @@
     $('hud3dCity').textContent = `${c.name.toUpperCase()} · ${c.authority.split('·')[1]?.trim() || c.authority}`;
     const azDeg = Math.round(((cam.yaw * 180 / Math.PI) % 360 + 360) % 360);
     const elDeg = Math.round(cam.pitch * 180 / Math.PI);
-    $('hud3dAngle').textContent = `Az ${azDeg}° · El ${elDeg}°`;
+    const orthoTag = cam.ortho
+      ? (cam.pitch > 1.2 ? ' · 2D PLAN' : (Math.abs(cam.yaw - Math.PI / 2) < 0.2 ? ' · 2D SECTION' : ' · 2D ELEV'))
+      : '';
+    $('hud3dAngle').textContent = `Az ${azDeg}° · El ${elDeg}°${orthoTag}`;
     const statusBadge = $('hud3dStatus');
     const envPass = c.farOk && c.podiumSetbackOk && c.towerFits && m.crownH <= c.allowHeight + 0.5;
     statusBadge.className = `badge ${envPass ? 'pass' : (c.farOk ? 'warn' : 'fail')}`;
@@ -2551,23 +2646,24 @@
     const cosY = Math.cos(cam.yaw), sinY = Math.sin(cam.yaw);
     const cosP = Math.cos(cam.pitch), sinP = Math.sin(cam.pitch);
     const baseScale = Math.min(rectW / 240, rectH / 165) * cam.zoom;
-    const focusZ = m.crownH * 0.36;
+    const focusZ = (cam.ortho && cam.pitch > 1.2) ? 0 : m.crownH * 0.36;
     const cxScreen = rectW * 0.5;
-    const cyScreen = rectH * 0.58;
+    const cyScreen = (cam.ortho && cam.pitch > 1.2) ? rectH * 0.50 : rectH * 0.58;
 
-    function project(x, y, z) {
+    function project3D(x, y, z) {
       const zc = z - focusZ;
       const rx = x * cosY - y * sinY;
       const ry = x * sinY + y * cosY;
       const yCam = ry * cosP + zc * sinP;
       const zCam = -ry * sinP + zc * cosP;
-      const persp = 560 / (560 - yCam * 0.72);
+      const persp = cam.ortho ? 1.0 : (560 / Math.max(120, 560 - yCam * 0.72));
       return {
-        sx: cxScreen + rx * baseScale * persp,
-        sy: cyScreen - zCam * baseScale * persp,
+        sx: cxScreen + cam.panX + rx * baseScale * persp,
+        sy: cyScreen + cam.panY - zCam * baseScale * persp,
         depth: yCam
       };
     }
+    const project = project3D;
 
     const faces = [];
     const lines = [];
@@ -2754,8 +2850,8 @@
       isLight ? '#475569' : '#64748b', 0.45, 1);
 
     // Podium (0 to 18.9 m)
-    const podColor = c.podiumSetbackOk ? 'rgba(224, 90, 54, 0.78)' : 'rgba(239, 68, 68, 0.82)';
-    addBox(0, 0, 0, m.podiumH, m.podiumW, m.podiumD, podColor, '#e05a36', massAlpha, 1.3);
+    const podColor = c.podiumSetbackOk ? 'rgba(102, 196, 255, 0.78)' : 'rgba(239, 68, 68, 0.82)';
+    addBox(0, 0, 0, m.podiumH, m.podiumW, m.podiumD, podColor, '#66C4FF', massAlpha, 1.3);
     registerHitBox('podium', 'Podium G–L03', 'RETAIL / COMMERCIAL PODIUM', `${m.podiumW.toFixed(1)}×${m.podiumD.toFixed(1)} m · +${m.podiumH.toFixed(1)} m · ${Math.round(m.retailBua).toLocaleString()} m² GFA`, 0, 0, 0, m.podiumH, m.podiumW, m.podiumD, 4);
 
     // L04 Transfer / Refuge #1 (+18.9 to +24.0 m)
@@ -2784,7 +2880,7 @@
         isLight ? '#0f172a' : '#e2e8f0', massAlpha, 1.1);
       registerHitBox('high_rise', 'High-Rise Tower', `L18–L${17 + m.hrFloors} SETBACK PLATE`, `42.0×33.6 m (5×4 bays) · ${m.hrFloors} flrs · Crown +${m.crownH.toFixed(1)} m`, 4.2, 0, zHR0, zHR0 + hrH, 42.0, 33.6, 3);
       // Crown (+2.4 m)
-      addBox(4.2, 0, zHR0 + hrH, zHR0 + hrH + 2.4, 42.0, 33.6, 'rgba(224, 90, 54, 0.8)', '#e05a36', 0.85, 1.2);
+      addBox(4.2, 0, zHR0 + hrH, zHR0 + hrH + 2.4, 42.0, 33.6, 'rgba(102, 196, 255, 0.8)', '#66C4FF', 0.85, 1.2);
       topZ = zHR0 + hrH + 2.4;
     }
 
@@ -2835,6 +2931,62 @@
       ctx.stroke();
       ctx.restore();
     });
+
+    // Subtle 2D CAD Datum & Plot Dimension Lines (shown in Orthographic modes)
+    if (cam.ortho) {
+      ctx.save();
+      const dimCol = isLight ? 'rgba(15, 23, 42, 0.55)' : 'rgba(226, 232, 240, 0.55)';
+      const datumCol = isLight ? 'rgba(59, 130, 246, 0.45)' : 'rgba(56, 189, 248, 0.45)';
+      ctx.font = '600 10.5px "Fira Code", monospace';
+      if (cam.pitch > 1.2) {
+        // 2D Plan: Plot Width & Depth dimension lines
+        const wA = project3D(-pW / 2, pD / 2 + 8, 0);
+        const wB = project3D(pW / 2, pD / 2 + 8, 0);
+        const dA = project3D(-pW / 2 - 8, -pD / 2, 0);
+        const dB = project3D(-pW / 2 - 8, pD / 2, 0);
+        ctx.strokeStyle = dimCol;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(wA.sx, wA.sy); ctx.lineTo(wB.sx, wB.sy);
+        ctx.moveTo(wA.sx, wA.sy - 4); ctx.lineTo(wA.sx, wA.sy + 4);
+        ctx.moveTo(wB.sx, wB.sy - 4); ctx.lineTo(wB.sx, wB.sy + 4);
+        ctx.moveTo(dA.sx, dA.sy); ctx.lineTo(dB.sx, dB.sy);
+        ctx.moveTo(dA.sx - 4, dA.sy); ctx.lineTo(dA.sx + 4, dA.sy);
+        ctx.moveTo(dB.sx - 4, dB.sy); ctx.lineTo(dB.sx + 4, dB.sy);
+        ctx.stroke();
+        ctx.fillStyle = dimCol;
+        ctx.textAlign = 'center';
+        ctx.fillText(`PLOT W: ${pW.toFixed(1)} m`, (wA.sx + wB.sx) / 2, wA.sy - 6);
+        ctx.textAlign = 'right';
+        ctx.fillText(`D: ${pD.toFixed(1)} m`, dA.sx - 6, (dA.sy + dB.sy) / 2 + 3);
+      } else {
+        // 2D Elev / Section: Horizontal elevation datum lines & overall height dimension
+        const isSec = Math.abs(cam.yaw - Math.PI / 2) < 0.25;
+        const spanHalf = (isSec ? pD : pW) / 2 + 16;
+        const datums = [
+          { z: 0, label: 'GL +0.0m', dash: [] },
+          { z: m.podiumH, label: `POD +${m.podiumH.toFixed(1)}m`, dash: [5, 4] },
+          { z: m.roofH, label: `ROOF +${m.roofH.toFixed(1)}m`, dash: [5, 4] },
+          { z: topZ, label: `CROWN +${m.crownH.toFixed(1)}m`, dash: [5, 4] },
+          { z: c.allowHeight, label: `CAP +${c.allowHeight.toFixed(1)}m`, dash: [3, 3] }
+        ];
+        datums.forEach(d => {
+          const p0 = isSec ? project3D(0, -spanHalf, d.z) : project3D(-spanHalf, 0, d.z);
+          const p1 = isSec ? project3D(0, spanHalf, d.z) : project3D(spanHalf, 0, d.z);
+          ctx.beginPath();
+          ctx.setLineDash(d.dash);
+          ctx.strokeStyle = d.z === 0 ? dimCol : datumCol;
+          ctx.lineWidth = d.z === 0 ? 1.2 : 0.9;
+          ctx.moveTo(p0.sx, p0.sy);
+          ctx.lineTo(p1.sx, p1.sy);
+          ctx.stroke();
+          ctx.fillStyle = dimCol;
+          ctx.textAlign = 'left';
+          ctx.fillText(d.label, Math.max(p0.sx, p1.sx) + 5, p1.sy + 3);
+        });
+      }
+      ctx.restore();
+    }
 
     // Elevation Labels in 3D Space (shown only when Pin All Labels is ON)
     if (pinAllLabels) {
@@ -3228,10 +3380,10 @@
       <figure class="arch-tut-fig">
         <svg viewBox="0 0 260 145" fill="none" stroke="currentColor" stroke-width="1.3">
           <rect x="20" y="16" width="220" height="112" stroke-opacity="0.6"/>
-          <rect x="34" y="28" width="192" height="88" rx="14" stroke="#e05a36" stroke-dasharray="4 3"/>
+          <rect x="34" y="28" width="192" height="88" rx="14" stroke="#66C4FF" stroke-dasharray="4 3"/>
           <rect x="64" y="46" width="132" height="52"/>
           <text x="130" y="75" text-anchor="middle" fill="currentColor" stroke="none" font-family="Fira Code" font-size="8.5">PODIUM FOOTPRINT</text>
-          <text x="130" y="110" text-anchor="middle" fill="#e05a36" stroke="none" font-family="Fira Code" font-size="7.5">6.0 m FIRE LOOP · R=9.0 m</text>
+          <text x="130" y="110" text-anchor="middle" fill="#66C4FF" stroke="none" font-family="Fira Code" font-size="7.5">6.0 m FIRE LOOP · R=9.0 m</text>
         </svg>
         <figcaption class="arch-tut-figcap">Site Setback Envelope + 6.0 m Fire Tender Loop (9.0 m Radius)</figcaption>
       </figure>

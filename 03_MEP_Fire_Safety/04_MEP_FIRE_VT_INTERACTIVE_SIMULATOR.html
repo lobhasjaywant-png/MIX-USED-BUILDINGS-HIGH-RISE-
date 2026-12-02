@@ -20,8 +20,8 @@
     --text: #f8fafc;
     --muted: #cbd5e1;
     --soft: #94a3b8;
-    --accent: #e05a36;
-    --accent-dim: rgba(224, 90, 54, 0.16);
+    --accent: #66C4FF;
+    --accent-dim: rgba(102, 196, 255, 0.16);
     --steel: #3b82f6;
     --steel-dim: rgba(59, 130, 246, 0.16);
     --cyan: #22d3ee;
@@ -49,8 +49,8 @@
     --text: #18181b;
     --muted: #52525b;
     --soft: #52525b;
-    --accent: #b85028;
-    --accent-dim: rgba(184, 80, 40, 0.12);
+    --accent: #0B66A8;
+    --accent-dim: rgba(11, 102, 168, 0.12);
     --steel: #1d4ed8;
     --steel-dim: rgba(29, 78, 216, 0.11);
     --cyan: #0284c7;
@@ -865,7 +865,7 @@
         <div class="btn-grid-3">
           <button class="ctrl-btn" onclick="set3dCamera(-0.66, 0.44, 1.0)">Isometric</button>
           <button class="ctrl-btn" onclick="set3dCamera(-0.08, 0.18, 1.1)">Elevation</button>
-          <button class="ctrl-btn" onclick="set3dCamera(-0.78, 1.28, 0.95)">Plan View</button>
+          <button class="ctrl-btn" onclick="set3dCamera(-0.78, 1.54, 1.05)">Plan View</button>
         </div>
       </div>
 
@@ -919,18 +919,23 @@
         <div class="stage-toolbar">
           <span class="stage-hint">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
-            Hover or tap zones for live specs &middot; Drag to orbit 3D &middot; Scroll to zoom
+            Hover or tap zones &middot; Drag to orbit &middot; Right/Shift-drag to pan &middot; Scroll to zoom
           </span>
           <div class="stage-actions">
+            <button class="ctrl-btn active" data-c3d-view="orbit" type="button" onclick="set3dView('orbit')">3D Orbit</button>
+            <button class="ctrl-btn" data-c3d-view="plan" type="button" onclick="set3dView('plan')">2D Plan</button>
+            <button class="ctrl-btn" data-c3d-view="elev" type="button" onclick="set3dView('elev')">2D Elev</button>
+            <button class="ctrl-btn" data-c3d-view="section" type="button" onclick="set3dView('section')">2D Section</button>
+            <button class="ctrl-btn" id="btn3dNavTool" type="button" aria-pressed="false" onclick="toggle3dNavTool()">Orbit / Pan: Orbit</button>
             <button class="ctrl-btn" id="btnPinLabels" type="button" aria-pressed="false" onclick="togglePinLabels()">Pin All Labels</button>
             <button class="ctrl-btn" onclick="adjust3dZoom(1.16)" aria-label="Zoom in 3D view">Zoom +</button>
             <button class="ctrl-btn" onclick="adjust3dZoom(0.86)" aria-label="Zoom out 3D view">Zoom &minus;</button>
-            <button class="ctrl-btn" onclick="set3dCamera(-0.66, 0.44, 1.0)">Reset Orbit</button>
+            <button class="ctrl-btn" onclick="reset3dCamera()">Reset</button>
           </div>
         </div>
         <canvas id="core3dCanvas" width="1160" height="650"></canvas>
         <div class="legend-bar" id="c3dLegend">
-          <span class="leg-item"><i class="swatch" style="background:#e05a36"></i>4&times; 24p Double-Deck Shuttle (G&rarr;L17)</span>
+          <span class="leg-item"><i class="swatch" style="background:#66C4FF"></i>4&times; 24p Double-Deck Shuttle (G&rarr;L17)</span>
           <span class="leg-item"><i class="swatch" style="background:#3b82f6"></i>4&times; 21p Low-Rise Local (L01&ndash;L16 @ 3.0 m/s)</span>
           <span class="leg-item"><i class="swatch" style="background:#22d3ee"></i>6&times; 21p High-Rise Express (L17&ndash;L32 @ 6.0 m/s)</span>
           <span class="leg-item"><i class="swatch" style="background:#10b981"></i>+42.1 m&sup2; Reclaimed Zone Above L17 &amp; 50 Pa Stairs</span>
@@ -1043,7 +1048,7 @@
         <div class="legend-bar">
           <span class="leg-item"><i class="swatch" style="background:#3b82f6"></i>Zone 1 CHW (B1&rarr;L17 PHE, &le;16 bar PN16)</span>
           <span class="leg-item"><i class="swatch" style="background:#22d3ee"></i>Zone 2 CHW (L17&rarr;L32, &le;16 bar PN16)</span>
-          <span class="leg-item"><i class="swatch" style="background:#e05a36"></i>Condenser Water Riser (B1&rarr;Crown +140m, PN25)</span>
+          <span class="leg-item"><i class="swatch" style="background:#66C4FF"></i>Condenser Water Riser (B1&rarr;Crown +140m, PN25)</span>
           <span class="leg-item"><i class="swatch" style="background:#10b981"></i>L17 Domestic Break Tank + PRVs (&lt;6.5 bar NBC Pt 9)</span>
           <span class="leg-item"><i class="swatch" style="background:#ef4444"></i>PN16 Exceedance / ECBC Violation</span>
         </div>
@@ -1260,7 +1265,7 @@
       <div class="canvas-frame">
         <canvas id="bsmtCanvas" width="1120" height="620" style="cursor:crosshair"></canvas>
         <div class="legend-bar">
-          <span class="leg-item"><i class="swatch" style="background:#e05a36"></i>2-hr Compartment Wall + Shutter (3 &times; 2,822.4 m&sup2;)</span>
+          <span class="leg-item"><i class="swatch" style="background:#66C4FF"></i>2-hr Compartment Wall + Shutter (3 &times; 2,822.4 m&sup2;)</span>
           <span class="leg-item"><i class="swatch" style="background:#10b981"></i>Make-Up Air (80%) &amp; 50 Pa Stair Lobbies</span>
           <span class="leg-item"><i class="swatch" style="background:#3b82f6"></i>F300 Jet-Fan Thrust Cones</span>
           <span class="leg-item"><i class="swatch" style="background:#f59e0b"></i>100% Extract Plenums (107.3 B1 / 104.4 m&sup3;/s §1B)</span>
@@ -1364,7 +1369,7 @@
         <div class="legend-bar">
           <span class="leg-item"><i class="swatch" style="background:#10b981"></i>Pressurized Stairwell (50 Pa Closed / 25 Pa Open, &le;100 N)</span>
           <span class="leg-item"><i class="swatch" style="background:#3b82f6"></i>Fire Lobby Buffer (25 Pa)</span>
-          <span class="leg-item"><i class="swatch" style="background:#e05a36"></i>Unregulated Static + Friction HGL (B2&rarr;L32)</span>
+          <span class="leg-item"><i class="swatch" style="background:#66C4FF"></i>Unregulated Static + Friction HGL (B2&rarr;L32)</span>
           <span class="leg-item"><i class="swatch" style="background:#ef4444"></i>7.0 bar Hose Recoil / 100 N Door Force Limit</span>
         </div>
       </div>
@@ -1389,7 +1394,7 @@
           <line x1="38" y1="18" x2="38" y2="128"/>
           <line x1="38" y1="128" x2="238" y2="128"/>
           <line x1="168" y1="18" x2="168" y2="128" stroke="#ef4444" stroke-dasharray="4 3"/>
-          <polyline points="38,22 122,74 38,74 138,126" stroke="#e05a36" stroke-width="2"/>
+          <polyline points="38,22 122,74 38,74 138,126" stroke="#66C4FF" stroke-width="2"/>
           <line x1="138" y1="126" x2="210" y2="22" stroke="#3b82f6" stroke-width="1.4" stroke-dasharray="3 3"/>
           <text x="172" y="30" fill="#ef4444" stroke="none" font-family="Fira Code" font-size="8">PN16 (16 bar)</text>
           <text x="46" y="70" fill="currentColor" stroke="none" font-family="Fira Code" font-size="8">L17 PHE (+72 m)</text>
@@ -1570,7 +1575,7 @@ function getPalette() {
     text: light ? '#18181b' : '#f8fafc',
     muted: light ? '#52525b' : '#cbd5e1',
     soft: light ? '#52525b' : '#94a3b8',
-    accent: light ? '#b85028' : '#e05a36',
+    accent: light ? '#0B66A8' : '#66C4FF',
     steel: light ? '#1d4ed8' : '#3b82f6',
     steel2: light ? '#0284c7' : '#22d3ee',
     ok: light ? '#15803d' : '#10b981',
@@ -2686,7 +2691,7 @@ function drawBsmtCanvas(dt) {
         if (ci === 2 && bsmtState.level === 'B2' && fy > by + 335) return;
         if (ci === 2 && bsmtState.level === 'B2' && bsmtState.xfmrLoc === 'B2' && fy < by + 195) return;
 
-        ctx.fillStyle = isHotComp ? 'rgba(224,90,54,0.28)' : 'rgba(59,130,246,0.22)';
+        ctx.fillStyle = isHotComp ? 'rgba(102, 196, 255,0.28)' : 'rgba(59,130,246,0.22)';
         ctx.beginPath();
         ctx.moveTo(fx - 5, fy + 10);
         ctx.lineTo(fx - 15, fy + coneLen);
@@ -3107,11 +3112,20 @@ function drawFireCanvas() {
 // =========================================================================
 // MODULE 1: TRUE MATHEMATICAL 3D (X, Y, Z) PROJECTED CORE & RISER ENGINE
 // =========================================================================
+const C3D_MIN_PITCH = -40 * Math.PI / 180;
+const C3D_MAX_PITCH = 1.54;
+
 let c3d = {
   mode: 'vt',
   yaw: -0.66,
   pitch: 0.44,
   zoom: 1.0,
+  panX: 0,
+  panY: 0,
+  ortho: false,
+  viewMode: 'orbit',
+  navTool: 'orbit',
+  dragMode: 'orbit',
   explode: false,
   explodeT: 0,
   xray: true,
@@ -3126,14 +3140,16 @@ let c3d = {
   }))
 };
 
+function sync3dViewButtons() {
+  document.querySelectorAll('#tab-core3d [data-c3d-view]').forEach(b => {
+    b.classList.toggle('active', b.dataset.c3dView === c3d.viewMode);
+  });
+}
+
 function set3dMode(m) {
   c3d.mode = m;
   document.querySelectorAll('#tab-core3d [data-c3d]').forEach(b => b.classList.toggle('active', b.dataset.c3d === m));
-  if (m === 'smoke') {
-    c3d.yaw = -0.62; c3d.pitch = 0.58; c3d.zoom = 1.05;
-  } else {
-    c3d.yaw = -0.66; c3d.pitch = 0.44; c3d.zoom = 1.0;
-  }
+  set3dView('orbit');
   update3dTelemetry();
 }
 
@@ -3147,10 +3163,61 @@ function toggle3dXray() {
   document.getElementById('btnXray').classList.toggle('active', c3d.xray);
 }
 
-function set3dCamera(yaw, pitch, zoom) {
+function set3dView(view) {
+  c3d.viewMode = view;
+  c3d.panX = 0;
+  c3d.panY = 0;
+  if (view === 'plan') {
+    c3d.ortho = true;
+    c3d.yaw = 0;
+    c3d.pitch = 1.54;
+    c3d.zoom = c3d.mode === 'smoke' ? 1.1 : 1.75;
+  } else if (view === 'elev') {
+    c3d.ortho = true;
+    c3d.yaw = 0;
+    c3d.pitch = 0;
+    c3d.zoom = 1.0;
+  } else if (view === 'section') {
+    c3d.ortho = true;
+    c3d.yaw = Math.PI / 2;
+    c3d.pitch = 0;
+    c3d.zoom = 1.0;
+  } else {
+    c3d.viewMode = 'orbit';
+    c3d.ortho = false;
+    if (c3d.mode === 'smoke') {
+      c3d.yaw = -0.62; c3d.pitch = 0.58; c3d.zoom = 1.05;
+    } else {
+      c3d.yaw = -0.66; c3d.pitch = 0.44; c3d.zoom = 1.0;
+    }
+  }
+  sync3dViewButtons();
+}
+
+function set3dCamera(yaw, pitch, zoom, ortho = false) {
   c3d.yaw = yaw;
-  c3d.pitch = pitch;
+  c3d.pitch = Math.max(C3D_MIN_PITCH, Math.min(C3D_MAX_PITCH, pitch));
   c3d.zoom = zoom;
+  c3d.panX = 0;
+  c3d.panY = 0;
+  c3d.ortho = !!ortho;
+  if (!c3d.ortho) c3d.viewMode = 'orbit';
+  sync3dViewButtons();
+}
+
+function reset3dCamera() {
+  set3dView('orbit');
+}
+
+function toggle3dNavTool() {
+  c3d.navTool = c3d.navTool === 'orbit' ? 'pan' : 'orbit';
+  const btn = document.getElementById('btn3dNavTool');
+  if (btn) {
+    const isPan = c3d.navTool === 'pan';
+    btn.classList.toggle('active', isPan);
+    btn.setAttribute('aria-pressed', String(isPan));
+    btn.textContent = isPan ? 'Orbit / Pan: Pan' : 'Orbit / Pan: Orbit';
+  }
 }
 
 function adjust3dZoom(mult) {
@@ -3218,7 +3285,7 @@ function update3dTelemetry() {
     callout.className = 'callout ok';
     callout.innerHTML = '<strong>3D Core Reclaim:</strong> Four 24-pax Double-Deck Shuttles terminate at L17 (+72.0 m), visually freeing <strong>42.1 m&sup2;</strong> per floor across L18&ndash;L32 so core efficiency remains 16.1%.';
     legend.innerHTML = `
-      <span class="leg-item"><i class="swatch" style="background:#e05a36"></i>4&times; 24p Double-Deck Shuttle (G&rarr;L17)</span>
+      <span class="leg-item"><i class="swatch" style="background:#66C4FF"></i>4&times; 24p Double-Deck Shuttle (G&rarr;L17)</span>
       <span class="leg-item"><i class="swatch" style="background:#3b82f6"></i>4&times; 21p Low-Rise Local (L01&ndash;L16 @ 3.0 m/s)</span>
       <span class="leg-item"><i class="swatch" style="background:#22d3ee"></i>6&times; 21p High-Rise Express (L17&ndash;L32 @ 6.0 m/s)</span>
       <span class="leg-item"><i class="swatch" style="background:#10b981"></i>+42.1 m&sup2; Reclaimed Shaft Zone Above L17</span>
@@ -3262,7 +3329,7 @@ function update3dTelemetry() {
     legend.innerHTML = `
       <span class="leg-item"><i class="swatch" style="background:#f59e0b"></i>B1 Chillers, 11/0.433 kV Dry Xfmr &amp; DG (Cl. 3.4.6.3)</span>
       <span class="leg-item"><i class="swatch" style="background:#3b82f6"></i>SH-01/02/03 HVAC, CHW (Z1/Z2) &amp; Wet Risers</span>
-      <span class="leg-item"><i class="swatch" style="background:#e05a36"></i>PN25 Condenser Water Riser &amp; L32 Cooling Towers</span>
+      <span class="leg-item"><i class="swatch" style="background:#66C4FF"></i>PN25 Condenser Water Riser &amp; L32 Cooling Towers</span>
       <span class="leg-item"><i class="swatch" style="background:#10b981"></i>L04 Transfer + L17 Titanium PHE &amp; Break Tank</span>
       <span class="leg-item"><i class="swatch" style="background:#ef4444"></i>SH-06/07/08 Fire Mains &amp; Life-Safety Shafts</span>
     `;
@@ -3303,7 +3370,7 @@ function update3dTelemetry() {
       ? '<strong>NBC Cl. 3.4.6.3 Violation:</strong> Transformer/DG vault moved to B2 in 3D model. Return to B1 to restore compliance.'
       : '<strong>3D Basement &amp; Stair Profile:</strong> Shows all 3 compartments (<code>2,822.4 m&sup2;</code> each), jet-fan streamlines toward the South extract plenum, and the live <code>50 Pa</code> stair shaft pressure bars rising through the core.';
     legend.innerHTML = `
-      <span class="leg-item"><i class="swatch" style="background:#e05a36"></i>2-hr Compartment Barriers (A | B | C) &amp; Ramp Curtain</span>
+      <span class="leg-item"><i class="swatch" style="background:#66C4FF"></i>2-hr Compartment Barriers (A | B | C) &amp; Ramp Curtain</span>
       <span class="leg-item"><i class="swatch" style="background:#3b82f6"></i>Jet-Fan Streamlines &rarr; Extract Plenum</span>
       <span class="leg-item"><i class="swatch" style="background:#f59e0b"></i>B1 Dry Xfmr &amp; DG Vault (Cl. 3.4.6.3 Compliant)</span>
       <span class="leg-item"><i class="swatch" style="background:#10b981"></i>Pressurized Stair Shaft &amp; Pa Profile (+50 Pa / +25 Pa)</span>
@@ -3348,8 +3415,10 @@ function bindCanvasHover(id, logW, logH) {
 
 (function bind3dControls() {
   const cvs = document.getElementById('core3dCanvas');
+  cvs.addEventListener('contextmenu', e => e.preventDefault());
   cvs.addEventListener('pointerdown', (e) => {
     c3d.dragging = true;
+    c3d.dragMode = (e.button === 2 || e.button === 1 || e.shiftKey || c3d.navTool === 'pan') ? 'pan' : 'orbit';
     c3d.lastX = e.clientX;
     c3d.lastY = e.clientY;
     if (cvs.setPointerCapture) cvs.setPointerCapture(e.pointerId);
@@ -3364,8 +3433,16 @@ function bindCanvasHover(id, logW, logH) {
     if (c3d.dragging) {
       const dx = e.clientX - c3d.lastX;
       const dy = e.clientY - c3d.lastY;
-      c3d.yaw += dx * 0.0085;
-      c3d.pitch = Math.max(0.08, Math.min(1.42, c3d.pitch + dy * 0.0075));
+      if (c3d.dragMode === 'pan') {
+        const rect = cvs.getBoundingClientRect ? cvs.getBoundingClientRect() : { width: 1160, height: 650 };
+        const scaleX = rect.width ? (1160 / rect.width) : 1;
+        const scaleY = rect.height ? (650 / rect.height) : 1;
+        c3d.panX += dx * scaleX;
+        c3d.panY += dy * scaleY;
+      } else {
+        c3d.yaw += dx * 0.0085;
+        c3d.pitch = Math.max(C3D_MIN_PITCH, Math.min(C3D_MAX_PITCH, c3d.pitch + dy * 0.0075));
+      }
       c3d.lastX = e.clientX;
       c3d.lastY = e.clientY;
       hideSimTooltip();
@@ -3379,7 +3456,7 @@ function bindCanvasHover(id, logW, logH) {
       cvs.style.cursor = 'pointer';
     } else {
       hideSimTooltip();
-      cvs.style.cursor = 'grab';
+      cvs.style.cursor = c3d.navTool === 'pan' ? 'move' : 'grab';
     }
   });
   const endDrag = () => { c3d.dragging = false; };
@@ -3426,10 +3503,10 @@ function drawCore3dCanvas(dt) {
     const y1 = x * sinY + y * cosY;
     const up = y1 * sinP + zc * cosP;
     const depth = y1 * cosP - zc * sinP;
-    const persp = camDist / (camDist + depth);
+    const persp = c3d.ortho ? 1.0 : camDist / (camDist + depth);
     return {
-      x: cx + x1 * baseScale * persp,
-      y: cy - up * baseScale * persp,
+      x: cx + c3d.panX + x1 * baseScale * persp,
+      y: cy + c3d.panY - up * baseScale * persp,
       d: depth,
       s: persp
     };
@@ -3516,7 +3593,7 @@ function drawCore3dCanvas(dt) {
     pushPlaneOutline(-33.6, -25.2, 33.6, 25.2, 0.0, 'rgba(16,185,129,0.06)', 'rgba(16,185,129,0.45)', 1.3);
     pushPlaneOutline(-25.2, -16.8, 25.2, 16.8, 18.9, 'rgba(16,185,129,0.05)', 'rgba(16,185,129,0.40)', 1.1);
     pushPlaneOutline(-25.2, -16.8, 25.2, 16.8, 72.0, 'rgba(59,130,246,0.08)', 'rgba(59,130,246,0.55)', 1.4);
-    pushPlaneOutline(-16.8, -16.8, 25.2, 16.8, 137.6, 'rgba(224,90,54,0.07)', 'rgba(224,90,54,0.55)', 1.3);
+    pushPlaneOutline(-16.8, -16.8, 25.2, 16.8, 137.6, 'rgba(102, 196, 255,0.07)', 'rgba(102, 196, 255,0.55)', 1.3);
   }
 
   // Helper: Draw segmented 22.4 x 12.0 m Concrete Core Shell so Painter's sort wraps interior accurately
@@ -3558,7 +3635,7 @@ function drawCore3dCanvas(dt) {
       const cy0 = shY0 + Math.floor(i / 2) * 2.9;
       // Active Shuttle Shaft (0 -> 72 m)
       pushBox(cx0, cy0, 0, cx0 + 2.3, cy0 + 2.4, 72.0,
-        { side: 'rgba(224,90,54,0.16)', top: 'rgba(224,90,54,0.35)' }, col.accent, 1.0);
+        { side: 'rgba(102, 196, 255,0.16)', top: 'rgba(102, 196, 255,0.35)' }, col.accent, 1.0);
       // Animated Double-Deck Car (Lower + Upper deck)
       const phase = vtState.paused ? (i * 0.25) : ((c3d.time * 0.14 + i * 0.25) % 1);
       const tri = vtState.fireRecall ? 0 : (phase < 0.5 ? phase * 2 : (1 - phase) * 2);
@@ -3566,7 +3643,7 @@ function drawCore3dCanvas(dt) {
       pushBox(cx0 + 0.25, cy0 + 0.25, cz, cx0 + 2.05, cy0 + 2.15, cz + 2.6,
         { side: col.accent, top: '#fb923c' }, '#ffffff', 0.9);
       pushBox(cx0 + 0.25, cy0 + 0.25, cz + 2.9, cx0 + 2.05, cy0 + 2.15, cz + 5.5,
-        { side: '#ea580c', top: '#fdba74' }, '#ffffff', 0.9);
+        { side: '#0B66A8', top: '#fdba74' }, '#ffffff', 0.9);
 
       // +42.1 m2 RECLAIMED ZONE ABOVE L17 (+77.6 -> +137.6 m)
       pushBox(cx0, cy0, 77.6, cx0 + 2.3, cy0 + 2.4, 137.6,
@@ -3646,7 +3723,7 @@ function drawCore3dCanvas(dt) {
     const b1PlantShift = exp * 8;
     pushBox(13 + b1PlantShift, -12, -3.8, 30 + b1PlantShift, -2, -0.2, { side: 'rgba(59,130,246,0.48)', top: '#60a5fa' }, col.steel, 1.3);
     pushBox(13 + b1PlantShift, 2, -3.8, 30 + b1PlantShift, 14, -0.2, { side: 'rgba(245,158,11,0.52)', top: '#fbbf24' }, col.warn, 1.3);
-    pushBox(-30 - b1PlantShift, -10, -3.8, -14 - b1PlantShift, 10, -0.2, { side: 'rgba(224,90,54,0.48)', top: '#fb923c' }, col.accent, 1.3);
+    pushBox(-30 - b1PlantShift, -10, -3.8, -14 - b1PlantShift, 10, -0.2, { side: 'rgba(102, 196, 255,0.48)', top: '#fb923c' }, col.accent, 1.3);
     pushHitBox('mep-b1-chillers', 13 + b1PlantShift, -12, -3.8, 30 + b1PlantShift, 14, -0.2, 'B1 Plantroom', '3,500 TR + 11/0.433 kV', 'B1 Chiller Plant (COP >= 6.3) & Dry Transformer/DG Vault (NBC Cl. 3.4.6.3-4 compliant).', col.steel);
     pushHitBox('mep-b1-ahu', -30 - b1PlantShift, -10, -3.8, -14 - b1PlantShift, 10, -0.2, 'B1 Plantroom', 'Primary MEP Vault', 'B1 Primary Mechanical & Electrical Header Vault feeding 8 segregated core shafts.', col.accent);
     pushLabel(22 + b1PlantShift, -7, 1.5, 'B1 CHILLERS (3,500 TR)', col.steel);
@@ -3671,7 +3748,7 @@ function drawCore3dCanvas(dt) {
     pushLabel(11, -11, 75.5, hvacState.pheOn ? 'L17 TITANIUM PHE (≤16 bar) + BREAK TANK' : 'L17 PHE BYPASSED (17.9 BAR OVERPRESSURE!)', pheCol);
 
     // L32 Roof Cooling Towers & Overhead Water Tanks (+137.6 -> +143.5 m)
-    pushBox(5, -13, 137.6, 19, -2, 143.2, { side: 'rgba(224,90,54,0.6)', top: col.accent }, '#ffffff', 1.1);
+    pushBox(5, -13, 137.6, 19, -2, 143.2, { side: 'rgba(102, 196, 255,0.6)', top: col.accent }, '#ffffff', 1.1);
     pushBox(-17, -13, 137.6, -5, -2, 142.2, { side: 'rgba(16,185,129,0.55)', top: col.ok }, '#ffffff', 1.1);
     pushHitBox('mep-roof-ct', 5, -13, 137.6, 19, -2, 143.2, 'Roof Cooling Towers', 'PN25 Condenser Loop', 'L32 (+137.6 m) induced-draft cooling towers (18.5 bar PN25 riser to B1 chillers).', col.accent);
     pushHitBox('mep-roof-ohwt', -17, -13, 137.6, -5, -2, 142.2, 'Roof Fire & OHWT', '20 m³ Terrace Tank', 'NBC Pt 4 20 m³ terrace fire tank & gravity domestic overhead tank.', col.ok);
@@ -3751,7 +3828,7 @@ function drawCore3dCanvas(dt) {
     // Two 2-hr FRR Compartment Walls dividing 100.8 x 84.0 m into 3 x 2,822.4 m2
     [-16.8, 16.8].forEach((wx) => {
       pushBox(wx - 0.3, -42, zBase, wx + 0.3, 42, zBase + lvlH,
-        { side: 'rgba(224,90,54,0.45)', top: col.accent }, col.accent, 1.4);
+        { side: 'rgba(102, 196, 255,0.45)', top: col.accent }, col.accent, 1.4);
     });
 
     const calc = bsmtState.calc || { qTotal: 107.25, qComp: 35.75, ach: 12 };
@@ -3891,16 +3968,52 @@ function drawCore3dCanvas(dt) {
 
   hitRegions = rawHits;
 
+  // 2D Section Datum Floor Lines (Orthographic Section View)
+  if (c3d.ortho && c3d.viewMode === 'section') {
+    const datums = c3d.mode === 'smoke'
+      ? [
+          { z: -7.8, label: 'B2 -7.8m' },
+          { z: -3.8 + exp * 16, label: 'B1 -3.8m' },
+          { z: 0.0 + exp * 16 * 1.4, label: 'G ±0.0m' }
+        ]
+      : [
+          { z: -7.8, label: 'B2 -7.8m' },
+          { z: -3.8, label: 'B1 -3.8m' },
+          { z: 0.0, label: 'G ±0.0m' },
+          { z: 18.9, label: 'L04 +18.9m' },
+          { z: 72.0, label: 'L17 +72.0m' },
+          { z: 137.6, label: 'L32 +137.6m' }
+        ];
+    ctx.save();
+    ctx.font = '600 10px "Fira Code", monospace';
+    datums.forEach((dm) => {
+      const py = project(0, 0, dm.z).y;
+      if (py < 18 || py > H - 46) return;
+      ctx.strokeStyle = col.light ? 'rgba(71,85,105,0.45)' : 'rgba(148,163,184,0.42)';
+      ctx.lineWidth = 1;
+      ctx.setLineDash([6, 4]);
+      ctx.beginPath();
+      ctx.moveTo(96, py);
+      ctx.lineTo(W - 18, py);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = col.muted;
+      ctx.fillText(dm.label, 16, py + 3);
+    });
+    ctx.restore();
+  }
+
   // HUD Overlay (Bottom-left orbit telemetry)
   const yawDeg = Math.round(((c3d.yaw * 180 / Math.PI) % 360 + 360) % 360);
   const pitchDeg = Math.round(c3d.pitch * 180 / Math.PI);
+  const projLbl = c3d.ortho ? `2D ${c3d.viewMode.toUpperCase()}` : 'ORBIT';
   ctx.fillStyle = col.light ? 'rgba(255,255,255,0.88)' : 'rgba(12,14,20,0.84)';
-  ctx.fillRect(14, H - 36, 404, 24);
+  ctx.fillRect(14, H - 36, 510, 24);
   ctx.strokeStyle = col.border;
-  ctx.strokeRect(14, H - 36, 404, 24);
+  ctx.strokeRect(14, H - 36, 510, 24);
   ctx.fillStyle = col.muted;
   ctx.font = '600 10.5px "Fira Code", monospace';
-  ctx.fillText(`ORBIT YAW ${yawDeg}° · PITCH ${pitchDeg}° · ZOOM ${c3d.zoom.toFixed(2)}× · X-RAY ${c3d.xray ? 'ON' : 'OFF'}`, 24, H - 20);
+  ctx.fillText(`${projLbl} · YAW ${yawDeg}° · PITCH ${pitchDeg}° · ZOOM ${c3d.zoom.toFixed(2)}× · PAN ${Math.round(c3d.panX)},${Math.round(c3d.panY)} · X-RAY ${c3d.xray ? 'ON' : 'OFF'}`, 24, H - 20);
 }
 
 // =========================================================================

@@ -19,8 +19,8 @@
       --soft: #71717A;
       --border: #E4E4E7;
       --border-strong: #D4D4D8;
-      --accent: #B85028;
-      --accent-tint: rgba(184, 80, 40, 0.10);
+      --accent: #0B66A8;
+      --accent-tint: rgba(11, 102, 168, 0.10);
       --emerald: #15803D;
       --emerald-tint: rgba(21, 128, 61, 0.10);
       --link: #1D4ED8;
@@ -48,8 +48,8 @@
       --soft: #71717A;
       --border: #27272A;
       --border-strong: #3F3F46;
-      --accent: #D96B43;
-      --accent-tint: rgba(217, 107, 67, 0.14);
+      --accent: #66C4FF;
+      --accent-tint: rgba(102, 196, 255, 0.14);
       --emerald: #22C55E;
       --emerald-tint: rgba(34, 197, 94, 0.14);
       --link: #60A5FA;
@@ -1265,12 +1265,18 @@
 
         <div class="tower3d-card">
           <div class="tower3d-toolbar">
-            <div class="tower3d-presets" role="group" aria-label="3D camera presets">
-              <button class="btn active accent-btn" type="button" data-cam="iso">Iso Sun</button>
+            <div class="tower3d-presets" role="group" aria-label="3D camera and CAD views">
+              <button class="btn active accent-btn" type="button" data-view="orbit">3D Orbit</button>
+              <button class="btn" type="button" data-view="plan">2D Plan</button>
+              <button class="btn" type="button" data-view="elev">2D Elev</button>
+              <button class="btn" type="button" data-view="section">2D Section</button>
+              <button class="btn" type="button" data-cam="iso">Iso Sun</button>
               <button class="btn" type="button" data-cam="sw">SW BIPV</button>
               <button class="btn" type="button" data-cam="roof">Roof Plan</button>
               <button class="btn" type="button" id="btn-3d-zoom-in" aria-label="Zoom in 3D view">+</button>
               <button class="btn" type="button" id="btn-3d-zoom-out" aria-label="Zoom out 3D view">−</button>
+              <button class="btn" type="button" id="btn-3d-dragmode" aria-pressed="false" title="Toggle Left-Drag between Orbit and Pan">Mode: Orbit</button>
+              <button class="btn" type="button" id="btn-3d-reset" title="Reset camera view">Reset</button>
               <button class="btn" type="button" id="btn-3d-sun">Sun: Anim</button>
             </div>
             <div class="tower3d-controls">
@@ -1529,8 +1535,8 @@
       soft: v("--soft") || "#71717A",
       border: v("--border") || "#E4E4E7",
       borderStrong: v("--border-strong") || "#D4D4D8",
-      accent: v("--accent") || "#B85028",
-      accentTint: v("--accent-tint") || "rgba(184,80,40,0.10)",
+      accent: v("--accent") || "#0B66A8",
+      accentTint: v("--accent-tint") || "rgba(11, 102, 168,0.10)",
       emerald: v("--emerald") || "#15803D",
       emeraldTint: v("--emerald-tint") || "rgba(21,128,61,0.10)",
       link: v("--link") || "#1D4ED8",
@@ -2312,6 +2318,11 @@
     yaw: -0.66,
     pitch: 0.44,
     zoom: 1.0,
+    panX: 0,
+    panY: 0,
+    dragMode: "orbit",
+    activeDrag: "orbit",
+    ortho: false,
     sunPhase: 0.58,
     sunAnim: !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches),
     dragging: false,
@@ -2319,9 +2330,15 @@
     lastY: 0
   };
   const CAM_PRESETS = {
-    iso:  { yaw: -0.66, pitch: 0.44, zoom: 1.0 },
-    sw:   { yaw: -2.28, pitch: 0.34, zoom: 1.1 },
-    roof: { yaw: -0.26, pitch: 1.32, zoom: 1.08 }
+    iso:  { yaw: -0.66, pitch: 0.44, zoom: 1.0, panX: 0, panY: 0, ortho: false },
+    sw:   { yaw: -2.28, pitch: 0.34, zoom: 1.1, panX: 0, panY: 0, ortho: false },
+    roof: { yaw: -0.26, pitch: 1.32, zoom: 1.08, panX: 0, panY: 0, ortho: false }
+  };
+  const VIEW_PRESETS = {
+    orbit:   { yaw: -0.66, pitch: 0.44, ortho: false, panX: 0, panY: 0 },
+    plan:    { yaw: 0, pitch: 1.54, ortho: true, panX: 0, panY: 0 },
+    elev:    { yaw: 0, pitch: 0, ortho: true, panX: 0, panY: 0 },
+    section: { yaw: Math.PI / 2, pitch: 0, ortho: true, panX: 0, panY: 0 }
   };
 
   function irrToHeatmapColor(irr, alpha) {
@@ -2363,7 +2380,16 @@
     const ux = ry * fz - rz * fy;
     const uy = rz * fx - rx * fz;
     const uz = rx * fy - ry * fx;
-    return { camDist, camPos, fwd: [fx, fy, fz], right: [rx, ry, rz], up: [ux, uy, uz] };
+    return {
+      camDist,
+      camPos,
+      fwd: [fx, fy, fz],
+      right: [rx, ry, rz],
+      up: [ux, uy, uz],
+      ortho: !!cam3d.ortho,
+      panX: cam3d.panX,
+      panY: cam3d.panY
+    };
   }
 
   function project3D(x, y, z, cx, cy, scale, cam) {
@@ -2371,10 +2397,10 @@
     const xc = dx * cam.right[0] + dy * cam.right[1] + dz * cam.right[2];
     const yc = dx * cam.up[0] + dy * cam.up[1] + dz * cam.up[2];
     const zc = dx * cam.fwd[0] + dy * cam.fwd[1] + dz * cam.fwd[2];
-    const persp = cam.camDist / Math.max(40, zc);
+    const persp = cam.ortho ? 1.0 : cam.camDist / Math.max(40, zc);
     return {
-      sx: cx + xc * scale * persp,
-      sy: cy - yc * scale * persp,
+      sx: cx + (cam.panX || 0) + xc * scale * persp,
+      sy: cy + (cam.panY || 0) - yc * scale * persp,
       depth: zc
     };
   }
@@ -2562,7 +2588,7 @@
           const depth = pts.reduce((s, p) => s + p.depth, 0) / 4 - 0.4;
           const fill = state.heatmap
             ? irrToHeatmapColor(irr, 0.90)
-            : (d === "N" ? "rgba(113,113,122,0.78)" : "rgba(184,80,40,0.88)");
+            : (d === "N" ? "rgba(113,113,122,0.78)" : "rgba(11, 102, 168,0.88)");
           faces.push({ pts, depth, fill, stroke: isDark ? "rgba(255,255,255,0.22)" : "rgba(24,24,27,0.22)", lw: 0.6, zoneId });
         }
       });
@@ -2590,7 +2616,7 @@
     const zL04 = 18.9 + exp * 1.0;
     addBox(-25.2, 25.2, -16.8, 16.8, zL04, zL04 + 5.1, {
       zoneId: "l04",
-      sideFill: isDark ? "rgba(217,107,67,0.45)" : "rgba(246,220,208,0.96)",
+      sideFill: isDark ? "rgba(102, 196, 255,0.45)" : "rgba(246,220,208,0.96)",
       topFill: topWall, stroke: P.accent, lw: 1.2
     });
     for (let bx = -25.2; bx < 25.2; bx += 8.4) {
@@ -2709,6 +2735,57 @@
     ctx.fillStyle = "#D97706";
     ctx.fill();
 
+    // Subtle CAD Datum & Elevation Lines in Orthographic 2D Views
+    if (cam3d.ortho) {
+      ctx.save();
+      ctx.font = "500 9.5px 'Fira Code', monospace";
+      ctx.strokeStyle = isDark ? "rgba(244,244,245,0.22)" : "rgba(24,24,27,0.22)";
+      ctx.fillStyle = P.muted;
+      ctx.lineWidth = 1;
+      ctx.setLineDash([5, 4]);
+      if (cam3d.pitch > 1.2) {
+        // 2D Plan CAD Centerline Axes
+        const axX0 = project3D(-64, 0, 0, cx, cy, scale, cam);
+        const axX1 = project3D(64, 0, 0, cx, cy, scale, cam);
+        const axY0 = project3D(0, -56, 0, cx, cy, scale, cam);
+        const axY1 = project3D(0, 56, 0, cx, cy, scale, cam);
+        ctx.beginPath();
+        ctx.moveTo(axX0.sx, axX0.sy); ctx.lineTo(axX1.sx, axX1.sy);
+        ctx.moveTo(axY0.sx, axY0.sy); ctx.lineTo(axY1.sx, axY1.sy);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.textAlign = "left";
+        ctx.fillText("CAD PLAN (ORTHO)", 14, 22);
+      } else {
+        // 2D Elev / Section CAD Level Datum Lines
+        const datums = [
+          { lbl: "GL +0.0 m", z: 0 },
+          { lbl: "L04 +18.9 m", z: zL04 },
+          { lbl: "L17 +72.0 m", z: zL17 },
+          { lbl: "ROOF +140.0 m", z: zCr + 2.4 }
+        ];
+        const span = 54;
+        const isSec = Math.abs(Math.sin(cam3d.yaw)) > 0.7;
+        datums.forEach(d => {
+          const p0 = isSec
+            ? project3D(0, -span, d.z, cx, cy, scale, cam)
+            : project3D(-span, 0, d.z, cx, cy, scale, cam);
+          const p1 = isSec
+            ? project3D(0, span, d.z, cx, cy, scale, cam)
+            : project3D(span, 0, d.z, cx, cy, scale, cam);
+          const lx0 = Math.min(p0.sx, p1.sx), lx1 = Math.max(p0.sx, p1.sx);
+          ctx.beginPath();
+          ctx.moveTo(lx0, p0.sy);
+          ctx.lineTo(lx1, p1.sy);
+          ctx.stroke();
+          ctx.textAlign = "left";
+          ctx.fillText(d.lbl, lx0, p0.sy - 3);
+        });
+        ctx.setLineDash([]);
+      }
+      ctx.restore();
+    }
+
     // Heatmap Legend (top-right)
     if (state.heatmap) {
       const lx = W - 178, ly = 12, lw = 164;
@@ -2782,8 +2859,11 @@
       return null;
     }
 
+    canvas.addEventListener("contextmenu", e => e.preventDefault());
+
     canvas.addEventListener("pointerdown", e => {
       cam3d.dragging = true;
+      cam3d.activeDrag = (e.button === 2 || e.button === 1 || e.shiftKey || cam3d.dragMode === "pan") ? "pan" : "orbit";
       cam3d.lastX = e.clientX;
       cam3d.lastY = e.clientY;
       if (canvas.setPointerCapture) canvas.setPointerCapture(e.pointerId);
@@ -2797,9 +2877,18 @@
         const dy = e.clientY - cam3d.lastY;
         cam3d.lastX = e.clientX;
         cam3d.lastY = e.clientY;
-        cam3d.yaw += dx * 0.009;
-        cam3d.pitch = Math.max(0.08, Math.min(1.45, cam3d.pitch + dy * 0.008));
-        document.querySelectorAll("[data-cam]").forEach(b => b.classList.remove("active", "accent-btn"));
+        if (cam3d.activeDrag === "pan") {
+          cam3d.panX += dx;
+          cam3d.panY += dy;
+          canvas.style.cursor = "move";
+        } else {
+          cam3d.yaw += dx * 0.009;
+          cam3d.pitch = Math.max(-0.70, Math.min(1.54, cam3d.pitch + dy * 0.008));
+          cam3d.ortho = false;
+          document.querySelectorAll("[data-cam]").forEach(b => b.classList.remove("active", "accent-btn"));
+          document.querySelectorAll("[data-view]").forEach(b => b.classList.toggle("active", b.dataset.view === "orbit"));
+          document.querySelectorAll("[data-view]").forEach(b => b.classList.toggle("accent-btn", b.dataset.view === "orbit"));
+        }
         draw3DTower(latestModel);
         return;
       }
@@ -2813,7 +2902,7 @@
         canvas.style.cursor = "pointer";
         showTooltip(e.clientX, e.clientY, hit);
       } else {
-        canvas.style.cursor = "grab";
+        canvas.style.cursor = cam3d.dragMode === "pan" ? "move" : "grab";
         hideTooltip();
       }
     });
@@ -2850,9 +2939,22 @@
   }
   if (typeof requestAnimationFrame === "function") requestAnimationFrame(tickSun);
 
+  document.querySelectorAll("[data-view]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-view]").forEach(b => b.classList.remove("active", "accent-btn"));
+      document.querySelectorAll("[data-cam]").forEach(b => b.classList.remove("active", "accent-btn"));
+      btn.classList.add("active", "accent-btn");
+      Object.assign(cam3d, VIEW_PRESETS[btn.dataset.view]);
+      draw3DTower(latestModel);
+    });
+  });
   document.querySelectorAll("[data-cam]").forEach(btn => {
     btn.addEventListener("click", () => {
       document.querySelectorAll("[data-cam]").forEach(b => b.classList.remove("active", "accent-btn"));
+      document.querySelectorAll("[data-view]").forEach(b => {
+        b.classList.toggle("active", b.dataset.view === "orbit");
+        b.classList.toggle("accent-btn", b.dataset.view === "orbit");
+      });
       btn.classList.add("active", "accent-btn");
       Object.assign(cam3d, CAM_PRESETS[btn.dataset.cam]);
       draw3DTower(latestModel);
@@ -2860,6 +2962,31 @@
   });
   $("btn-3d-zoom-in").addEventListener("click", () => { cam3d.zoom = Math.min(2.0, cam3d.zoom * 1.14); draw3DTower(latestModel); });
   $("btn-3d-zoom-out").addEventListener("click", () => { cam3d.zoom = Math.max(0.55, cam3d.zoom * 0.88); draw3DTower(latestModel); });
+  $("btn-3d-dragmode").addEventListener("click", () => {
+    cam3d.dragMode = cam3d.dragMode === "orbit" ? "pan" : "orbit";
+    const isPan = cam3d.dragMode === "pan";
+    const btn = $("btn-3d-dragmode");
+    btn.textContent = isPan ? "Mode: Pan" : "Mode: Orbit";
+    btn.setAttribute("aria-pressed", isPan ? "true" : "false");
+    btn.classList.toggle("active", isPan);
+    btn.classList.toggle("accent-btn", isPan);
+    const canvas = $("canvas-3d-tower");
+    if (canvas) canvas.style.cursor = isPan ? "move" : "grab";
+  });
+  $("btn-3d-reset").addEventListener("click", () => {
+    cam3d.yaw = -0.66;
+    cam3d.pitch = 0.44;
+    cam3d.zoom = 1.0;
+    cam3d.panX = 0;
+    cam3d.panY = 0;
+    cam3d.ortho = false;
+    document.querySelectorAll("[data-view]").forEach(b => {
+      b.classList.toggle("active", b.dataset.view === "orbit");
+      b.classList.toggle("accent-btn", b.dataset.view === "orbit");
+    });
+    document.querySelectorAll("[data-cam]").forEach(b => b.classList.remove("active", "accent-btn"));
+    draw3DTower(latestModel);
+  });
   $("btn-3d-sun").addEventListener("click", () => {
     cam3d.sunAnim = !cam3d.sunAnim;
     $("btn-3d-sun").textContent = cam3d.sunAnim ? "Sun: Anim" : "Sun: Paused";

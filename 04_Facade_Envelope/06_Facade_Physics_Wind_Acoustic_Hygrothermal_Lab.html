@@ -27,9 +27,9 @@
     --ink-2: #27272A;
     --muted: #52525B;
     --soft: #71717A;
-    --accent: #B85028;
-    --accent-soft: rgba(184, 80, 40, 0.10);
-    --accent-border: rgba(184, 80, 40, 0.36);
+    --accent: #0B66A8;
+    --accent-soft: rgba(11, 102, 168, 0.10);
+    --accent-border: rgba(11, 102, 168, 0.36);
     --blue: #1D4ED8;
     --blue-soft: rgba(29, 78, 216, 0.10);
     --pass: #15803D;
@@ -56,8 +56,8 @@
     --ag-border: #E4E4E7;
     --ag-border-hi: #D4D4D8;
     --ag-shadow: 0 1px 3px rgba(24, 24, 27, 0.05), 0 4px 14px rgba(24, 24, 27, 0.03);
-    --ag-accent: #B85028;
-    --ag-accent-soft: rgba(184, 80, 40, 0.10);
+    --ag-accent: #0B66A8;
+    --ag-accent-soft: rgba(11, 102, 168, 0.10);
     --font-display: "Outfit", system-ui, -apple-system, sans-serif;
     --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
     --font-mono: "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -75,9 +75,9 @@
     --ink-2: #E4E4E7;
     --muted: #A1A1AA;
     --soft: #71717A;
-    --accent: #D96B43;
-    --accent-soft: rgba(217, 107, 67, 0.15);
-    --accent-border: rgba(217, 107, 67, 0.42);
+    --accent: #66C4FF;
+    --accent-soft: rgba(102, 196, 255, 0.15);
+    --accent-border: rgba(102, 196, 255, 0.42);
     --blue: #60A5FA;
     --blue-soft: rgba(96, 165, 250, 0.14);
     --pass: #34D399;
@@ -104,8 +104,8 @@
     --ag-border: #2C2E37;
     --ag-border-hi: #3F424E;
     --ag-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
-    --ag-accent: #D96B43;
-    --ag-accent-soft: rgba(217, 107, 67, 0.15);
+    --ag-accent: #66C4FF;
+    --ag-accent-soft: rgba(102, 196, 255, 0.15);
   }
 
   *, *::before, *::after { box-sizing: border-box; }
@@ -648,8 +648,11 @@
     width: 100%;
     height: auto;
     aspect-ratio: 1120 / 500;
+    cursor: grab;
     touch-action: none;
   }
+  #facade3dCanvas:active { cursor: grabbing; }
+  #facade3dCanvas.pan-mode { cursor: move; }
 
   .inspector-bar {
     display: flex;
@@ -1282,7 +1285,7 @@
               <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
               <line x1="12" y1="22.08" x2="12" y2="12"></line>
             </svg>
-            <span><strong>3D Assembly Cutaway</strong> &mdash; Drag to orbit &middot; Hover any layer for live physics</span>
+            <span><strong>3D Assembly Cutaway</strong> &mdash; Drag to orbit &middot; Right/Shift-drag to pan &middot; Hover any layer for live physics</span>
           </div>
 
           <div class="stage-controls">
@@ -1293,6 +1296,7 @@
             </div>
             <button type="button" class="tool-btn active" id="toggleWindVecBtn">Wind Vectors</button>
             <button type="button" class="tool-btn" id="pinLabelsBtn" aria-pressed="false">Pin All Labels</button>
+            <button type="button" class="tool-btn" id="dragModeBtn" aria-pressed="false" title="Toggle left-drag between Orbit and Pan">Orbit / Pan</button>
             <button type="button" class="tool-btn" id="zoomOutBtn" aria-label="Zoom out">-</button>
             <button type="button" class="tool-btn" id="zoomInBtn" aria-label="Zoom in">+</button>
             <button type="button" class="tool-btn" id="resetCamBtn">Reset</button>
@@ -1306,6 +1310,13 @@
             <button type="button" class="mini-pill" data-mdepth="al210">210 mm</button>
             <button type="button" class="mini-pill active" data-mdepth="al250">250 mm</button>
             <button type="button" class="mini-pill" data-mdepth="al285">285 mm</button>
+          </div>
+          <div class="quick-depths">
+            <span class="quick-lbl">CAD / Ortho:</span>
+            <button type="button" class="mini-pill active" data-ortho="orbit">3D Orbit</button>
+            <button type="button" class="mini-pill" data-ortho="plan">2D Plan</button>
+            <button type="button" class="mini-pill" data-ortho="elev">2D Elev</button>
+            <button type="button" class="mini-pill" data-ortho="section">2D Section</button>
           </div>
           <div class="quick-depths">
             <span class="quick-lbl">View:</span>
@@ -1333,7 +1344,7 @@
           <span class="leg-item"><i class="swatch" style="background:#D97706"></i>PA66-GF25 Break</span>
           <span class="leg-item"><i class="swatch" style="background:#1D4ED8"></i>Vision IGU / BIPV</span>
           <span class="leg-item"><i class="swatch" style="background:#CA8A04"></i>Insulation Core</span>
-          <span class="leg-item"><i class="swatch" style="background:#B85028"></i>VCL Membrane</span>
+          <span class="leg-item"><i class="swatch" style="background:#0B66A8"></i>VCL Membrane</span>
           <span class="leg-item"><i class="swatch" style="background:#0284C7"></i>Wind Vectors</span>
           <span class="leg-item"><i class="swatch" style="background:#B91C1C"></i>Condensation Zone</span>
         </div>
@@ -2849,6 +2860,10 @@
     yaw: -0.62,
     pitch: 0.33,
     zoom: 1.0,
+    panX: 0,
+    panY: 0,
+    dragMode: "orbit",
+    ortho: false,
     explode: 0.0,
     showWind: true,
     hoveredLayer: null,
@@ -3020,10 +3035,10 @@
 
     function project(x, y, z) {
       const t = xform(x, y, z);
-      const persp = camDist / (camDist + t.depth);
+      const persp = cam.ortho ? 1.0 : camDist / (camDist + t.depth);
       return {
-        x: cx + t.x1 * scale * persp,
-        y: cy - t.up * scale * persp,
+        x: cx + cam.panX + t.x1 * scale * persp,
+        y: cy + cam.panY - t.up * scale * persp,
         d: t.depth,
         s: persp
       };
@@ -3183,7 +3198,7 @@
 
     let cladHex = "#1E3A8A";
     let cladAlpha = 0.92;
-    if (h.asm.id === "terracotta") cladHex = "#B85028";
+    if (h.asm.id === "terracotta") cladHex = "#0B66A8";
     else if (h.asm.id === "uhpc") cladHex = "#64748B";
     else if (h.asm.id === "gfrc") cladHex = "#94A3B8";
     else if (h.asm.id === "dsf") { cladHex = "#0284C7"; cladAlpha = 0.45; }
@@ -3215,7 +3230,7 @@
 
     if (h.vcl.pos === "ext") {
       const yVcl0 = yIns0 - 8 - eStep * 0.16;
-      pushBox(xSpL, yVcl0, spZ0 + 6, xSpR - stepDx * 0.9, yVcl0 + 6, spZ1 - 6, "#B85028", "vcl-layer", 0.94, -1, "#FB923C");
+      pushBox(xSpL, yVcl0, spZ0 + 6, xSpR - stepDx * 0.9, yVcl0 + 6, spZ1 - 6, "#0B66A8", "vcl-layer", 0.94, -1, "#FB923C");
     }
 
     const insHex = h.ins.kind === "foam" ? "#EAB308" : "#CA8A04";
@@ -3342,6 +3357,30 @@
       }
     }
 
+    // Subtle CAD Datum Lines when in 2D Orthographic Mode
+    if (cam.ortho) {
+      const cDatum = isLight ? "rgba(24, 24, 27, 0.24)" : "rgba(148, 163, 184, 0.30)";
+      const cDatumAcc = isLight ? "rgba(29, 78, 216, 0.36)" : "rgba(96, 165, 250, 0.45)";
+      const drawDatum = (p0, p1, col) => {
+        const a = project(p0[0], p0[1], p0[2]);
+        const b = project(p1[0], p1[1], p1[2]);
+        ctx.save();
+        ctx.strokeStyle = col;
+        ctx.lineWidth = 1;
+        ctx.setLineDash([10, 4, 2, 4]);
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(b.x, b.y);
+        ctx.stroke();
+        ctx.restore();
+      };
+      drawDatum([-modW * 0.72, 0, spandrelH], [modW * 0.72, 0, spandrelH], cDatumAcc);
+      drawDatum([-modW * 0.72, 0, 0], [modW * 0.72, 0, 0], cDatum);
+      drawDatum([-modW * 0.72, 0, modH], [modW * 0.72, 0, modH], cDatum);
+      drawDatum([0, 0, -240], [0, 0, modH + 240], cDatumAcc);
+      drawDatum([0, -450, spandrelH], [0, 550, spandrelH], cDatum);
+    }
+
     updateInspectorUI();
   }
 
@@ -3351,11 +3390,15 @@
   (function bindEvents() {
     const canvas = $("facade3dCanvas");
     let dragging = false;
+    let panning = false;
     let moved = false;
     let lx = 0, ly = 0;
 
+    canvas.addEventListener("contextmenu", (e) => e.preventDefault());
+
     canvas.addEventListener("pointerdown", (e) => {
       dragging = true;
+      panning = cam.dragMode === "pan" || e.button === 2 || e.button === 1 || e.shiftKey;
       moved = false;
       lx = e.clientX;
       ly = e.clientY;
@@ -3373,8 +3416,17 @@
         if (Math.abs(dx) + Math.abs(dy) > 2) moved = true;
         lx = e.clientX;
         ly = e.clientY;
-        cam.yaw += dx * 0.0075;
-        cam.pitch = Math.max(-0.55, Math.min(1.05, cam.pitch + dy * 0.0065));
+        if (panning) {
+          cam.panX += dx * (1120 / (rect.width || 1120));
+          cam.panY += dy * (500 / (rect.height || 500));
+        } else {
+          cam.yaw += dx * 0.0075;
+          cam.pitch = Math.max(-0.70, Math.min(1.54, cam.pitch + dy * 0.0065));
+          if (cam.ortho) {
+            cam.ortho = false;
+            document.querySelectorAll("[data-ortho]").forEach((b) => b.classList.toggle("active", b.dataset.ortho === "orbit"));
+          }
+        }
         hideTooltip();
         drawFacade3d();
         return;
@@ -3497,22 +3549,68 @@
       drawFacade3d();
     });
 
+    const dragModeBtn = $("dragModeBtn");
+    if (dragModeBtn) {
+      dragModeBtn.addEventListener("click", () => {
+        cam.dragMode = cam.dragMode === "pan" ? "orbit" : "pan";
+        const isPan = cam.dragMode === "pan";
+        dragModeBtn.classList.toggle("active", isPan);
+        dragModeBtn.setAttribute("aria-pressed", String(isPan));
+        dragModeBtn.textContent = isPan ? "Pan Active" : "Orbit / Pan";
+        canvas.classList.toggle("pan-mode", isPan);
+      });
+    }
+
     $("resetCamBtn").addEventListener("click", () => {
       cam.yaw = -0.62;
       cam.pitch = 0.33;
       cam.zoom = 1.0;
+      cam.panX = 0;
+      cam.panY = 0;
+      cam.ortho = false;
       cam.explode = 0;
       $("explodeSlider").value = 0;
       $("explodeLbl").textContent = "0%";
       syncSliderVisual($("explodeSlider"));
       document.querySelectorAll("[data-cam]").forEach((b) => b.classList.toggle("active", b.dataset.cam === "iso"));
+      document.querySelectorAll("[data-ortho]").forEach((b) => b.classList.toggle("active", b.dataset.ortho === "orbit"));
       drawFacade3d();
+    });
+
+    document.querySelectorAll("[data-ortho]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const mode = btn.dataset.ortho;
+        document.querySelectorAll("[data-ortho]").forEach((b) => b.classList.toggle("active", b === btn));
+        if (mode === "orbit") {
+          cam.ortho = false;
+          cam.yaw = -0.62;
+          cam.pitch = 0.33;
+          cam.zoom = 1.0;
+        } else if (mode === "plan") {
+          cam.pitch = 1.54;
+          cam.yaw = 0;
+          cam.ortho = true;
+        } else if (mode === "elev") {
+          cam.pitch = 0;
+          cam.yaw = 0;
+          cam.ortho = true;
+        } else if (mode === "section") {
+          cam.pitch = 0;
+          cam.yaw = Math.PI / 2;
+          cam.ortho = true;
+        }
+        drawFacade3d();
+      });
     });
 
     document.querySelectorAll("[data-cam]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const mode = btn.dataset.cam;
         document.querySelectorAll("[data-cam]").forEach((b) => b.classList.toggle("active", b === btn));
+        cam.ortho = false;
+        cam.panX = 0;
+        cam.panY = 0;
+        document.querySelectorAll("[data-ortho]").forEach((b) => b.classList.toggle("active", b.dataset.ortho === "orbit"));
         if (mode === "iso") { cam.yaw = -0.62; cam.pitch = 0.33; cam.zoom = 1.0; }
         else if (mode === "section") { cam.yaw = -1.42; cam.pitch = 0.22; cam.zoom = 1.18; }
         else if (mode === "spandrel") { cam.yaw = -0.78; cam.pitch = 0.42; cam.zoom = 1.24; }

@@ -27,10 +27,10 @@
     --border: #E4E4E7;
     --border-strong: #D4D4D8;
 
-    --accent: #B85028;
-    --ag-accent: #B85028;
+    --accent: #0B66A8;
+    --ag-accent: #0B66A8;
     --accent-ink: #FFFFFF;
-    --accent-soft: rgba(184, 80, 40, 0.10);
+    --accent-soft: rgba(11, 102, 168, 0.10);
     --cobalt: #1D4ED8;
     --cobalt-soft: rgba(29, 78, 216, 0.09);
     --pass: #15803D;
@@ -1006,10 +1006,11 @@
 
         <div class="stage-toolbar">
           <div class="cam-group" role="group" aria-label="3D View Controls">
-            <button class="tool-btn active" data-cam="iso" type="button">Iso Sun</button>
-            <button class="tool-btn" data-cam="section" type="button">Section</button>
-            <button class="tool-btn" data-cam="grid" type="button">Elevation</button>
-            <button class="tool-btn" data-cam="plan" type="button">Plan</button>
+            <button class="tool-btn active" data-cam="orbit" type="button">3D Orbit</button>
+            <button class="tool-btn" data-cam="plan" type="button">2D Plan</button>
+            <button class="tool-btn" data-cam="elev" type="button">2D Elev</button>
+            <button class="tool-btn" data-cam="section" type="button">2D Section</button>
+            <button class="tool-btn" id="btnDragMode" type="button" aria-pressed="false" title="Toggle Left-Drag between Orbit and Pan">Mode: Orbit</button>
             <button class="tool-btn" id="btnCamReset" type="button">Reset</button>
           </div>
 
@@ -1020,7 +1021,7 @@
             <button class="tool-btn" id="btnPinLabels" type="button" aria-pressed="false">Pin All Labels</button>
           </div>
         </div>
-        <div class="hover-hint" style="margin-top:8px;">Hover or tap any 3D component (Vision Glass, BIPV Spandrel, Overhang, Fin, Mullion, Solar Vector) for live specs &amp; code citations. Drag to orbit, scroll to zoom.</div>
+        <div class="hover-hint" style="margin-top:8px;">Hover or tap any 3D component (Vision Glass, BIPV Spandrel, Overhang, Fin, Mullion, Solar Vector) for live specs &amp; code citations. Drag to orbit, Right-drag / Shift+drag (or Pan mode) to pan, scroll to zoom.</div>
       </div>
     </section>
 
@@ -1252,7 +1253,11 @@
       yaw: -34 * Math.PI / 180,
       pitch: 20 * Math.PI / 180,
       zoom: 1.00,
-      preset: "iso"
+      panX: 0,
+      panY: 0,
+      ortho: false,
+      dragMode: "orbit",
+      preset: "orbit"
     }
   };
 
@@ -1583,7 +1588,7 @@
     f3dCtx.clearRect(0, 0, W, H);
 
     const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-    const cAcc = cssVar("--accent") || (isDark ? "#E06B42" : "#B85028");
+    const cAcc = cssVar("--accent") || (isDark ? "#E06B42" : "#0B66A8");
     const cCobalt = cssVar("--cobalt") || (isDark ? "#60A5FA" : "#1D4ED8");
     const cTeal = cssVar("--teal") || (isDark ? "#2DD4BF" : "#0F766E");
     const cWarn = cssVar("--warn") || (isDark ? "#FBBF24" : "#B45309");
@@ -1596,7 +1601,7 @@
     const cGlass = isDark ? "rgba(96,165,250,0.22)" : "rgba(29,78,216,0.14)";
     const cShadow = isDark ? "rgba(10,12,16,0.72)" : "rgba(24,24,27,0.44)";
     const cBipv = isDark ? "rgba(45,212,191,0.26)" : "rgba(15,118,110,0.22)";
-    const shFill = isDark ? "rgba(224,107,66,0.30)" : "rgba(184,80,40,0.24)";
+    const shFill = isDark ? "rgba(224,107,66,0.30)" : "rgba(11, 102, 168,0.24)";
 
     const rows = shade.rows, cols = shade.cols;
     const totalW = cols * MHR.bayW, totalH = rows * MHR.f2f;
@@ -1622,8 +1627,12 @@
       const xc = rx * camRight[0] + ry * camRight[1] + rz * camRight[2];
       const yc = rx * camUp[0] + ry * camUp[1] + rz * camUp[2];
       const zc = rx * camDir[0] + ry * camDir[1] + rz * camDir[2];
-      const persp = dPersp / Math.max(4.0, dPersp - zc);
-      return { x: W * 0.5 + xc * scale * persp, y: H * 0.52 - yc * scale * persp, depth: zc };
+      const persp = state.cam.ortho ? 1.0 : dPersp / Math.max(4.0, dPersp - zc);
+      return {
+        x: W * 0.5 + state.cam.panX + xc * scale * persp,
+        y: H * 0.52 + state.cam.panY - yc * scale * persp,
+        depth: zc
+      };
     }
 
     const prims = [];
@@ -1891,6 +1900,41 @@
 
     // Minimal Scale Bar & North Indicator (always unobtrusive)
     f3dCtx.save();
+    if (state.cam.ortho) {
+      f3dCtx.strokeStyle = isDark ? "rgba(148,163,184,0.42)" : "rgba(71,85,105,0.38)";
+      f3dCtx.fillStyle = cMuted;
+      f3dCtx.lineWidth = 1;
+      f3dCtx.font = "600 10px 'Fira Code', monospace";
+      if (state.cam.pitch > 1.2) {
+        const pL = project([xL_all - 0.5, 0, 0]);
+        const pR = project([xR_all + 0.5, 0, 0]);
+        f3dCtx.save();
+        f3dCtx.setLineDash([5, 4]);
+        f3dCtx.beginPath();
+        f3dCtx.moveTo(pL.x, pL.y); f3dCtx.lineTo(pR.x, pR.y);
+        f3dCtx.stroke();
+        f3dCtx.restore();
+        f3dCtx.fillText("FACADE DATUM", pR.x + 6, pR.y + 3);
+        const dimY = project([xL_all, 0, 0]), dimY2 = project([xR_all, 0, 0]);
+        f3dCtx.fillText(`${Math.round(totalW * 1000)} mm (${cols}x1400)`, (dimY.x + dimY2.x) * 0.5 - 48, Math.min(H - 36, Math.max(24, dimY.y + 18)));
+      } else {
+        for (let r = 0; r <= rows; r++) {
+          const zFFL = r * MHR.f2f;
+          const pA = project([xL_all - 0.6, 0, zFFL]);
+          const pB = project([xR_all + 0.6, 0, zFFL]);
+          f3dCtx.save();
+          f3dCtx.setLineDash([5, 4]);
+          f3dCtx.beginPath();
+          f3dCtx.moveTo(pA.x, pA.y); f3dCtx.lineTo(pB.x, pB.y);
+          f3dCtx.stroke();
+          f3dCtx.restore();
+          f3dCtx.fillText(`FFL +${zFFL.toFixed(2)}m`, Math.max(pA.x, pB.x) + 6, pB.y + 3);
+        }
+      }
+      const viewTag = state.cam.pitch > 1.2 ? "ORTHO \u00B7 2D PLAN" : (Math.abs(state.cam.yaw) > 0.7 ? "ORTHO \u00B7 2D SECTION" : "ORTHO \u00B7 2D ELEV");
+      f3dCtx.fillStyle = cCobalt;
+      f3dCtx.fillText(viewTag, 18, 24);
+    }
     f3dCtx.strokeStyle = cMuted;
     f3dCtx.fillStyle = cMuted;
     f3dCtx.lineWidth = 1.4;
@@ -1956,7 +2000,7 @@
     const muted = cssVar("--muted") || "#52525B";
     const pass = cssVar("--pass") || "#15803D";
     const fail = cssVar("--fail") || "#B91C1C";
-    const accent = cssVar("--accent") || "#B85028";
+    const accent = cssVar("--accent") || "#0B66A8";
 
     [0, 150, 300, 450].forEach(val => {
       const y = y0 + h - (val / maxW) * h;
@@ -2018,7 +2062,7 @@
     const grid = cssVar("--svg-grid") || "rgba(24,24,27,0.09)";
     const muted = cssVar("--muted") || "#52525B";
     const ink = cssVar("--ink") || "#18181B";
-    const accent = cssVar("--accent") || "#B85028";
+    const accent = cssVar("--accent") || "#0B66A8";
     const cobalt = cssVar("--cobalt") || "#1D4ED8";
 
     const pt = (alt, az) => {
@@ -2306,19 +2350,33 @@
   document.querySelectorAll(".cam-group .tool-btn[data-cam]").forEach(b => {
     b.addEventListener("click", () => {
       const presets = {
-        iso:     { yaw: -34 * Math.PI / 180, pitch: 20 * Math.PI / 180, zoom: 1.00 },
-        section: { yaw: -86 * Math.PI / 180, pitch:  8 * Math.PI / 180, zoom: 1.06 },
-        grid:    { yaw:   0 * Math.PI / 180, pitch:  2 * Math.PI / 180, zoom: 0.98 },
-        plan:    { yaw: -16 * Math.PI / 180, pitch: 76 * Math.PI / 180, zoom: 1.02 }
+        orbit:   { yaw: -34 * Math.PI / 180, pitch: 20 * Math.PI / 180, zoom: 1.00, panX: 0, panY: 0, ortho: false },
+        plan:    { yaw: 0,                   pitch: 1.54,               zoom: 1.02, panX: 0, panY: 0, ortho: true },
+        elev:    { yaw: 0,                   pitch: 0,                  zoom: 0.98, panX: 0, panY: 0, ortho: true },
+        section: { yaw: Math.PI / 2,         pitch: 0,                  zoom: 1.04, panX: 0, panY: 0, ortho: true }
       };
-      Object.assign(state.cam, presets[b.dataset.cam] || presets.iso);
+      const key = b.dataset.cam;
+      Object.assign(state.cam, presets[key] || presets.orbit);
+      state.cam.preset = presets[key] ? key : "orbit";
       document.querySelectorAll(".cam-group .tool-btn[data-cam]").forEach(x => x.classList.toggle("active", x === b));
       updateAll();
     });
   });
+  const btnDragMode = document.getElementById("btnDragMode");
+  if (btnDragMode) {
+    btnDragMode.addEventListener("click", () => {
+      state.cam.dragMode = state.cam.dragMode === "orbit" ? "pan" : "orbit";
+      const isPan = state.cam.dragMode === "pan";
+      btnDragMode.textContent = isPan ? "Mode: Pan" : "Mode: Orbit";
+      btnDragMode.classList.toggle("active", isPan);
+      btnDragMode.setAttribute("aria-pressed", String(isPan));
+      if (f3dCanvas) f3dCanvas.style.cursor = isPan ? "move" : "grab";
+    });
+  }
   document.getElementById("btnCamReset").addEventListener("click", () => {
     state.explode = 0;
-    Object.assign(state.cam, { yaw: -34 * Math.PI / 180, pitch: 20 * Math.PI / 180, zoom: 1.00 });
+    Object.assign(state.cam, { yaw: -34 * Math.PI / 180, pitch: 20 * Math.PI / 180, zoom: 1.00, panX: 0, panY: 0, ortho: false, preset: "orbit" });
+    document.querySelectorAll(".cam-group .tool-btn[data-cam]").forEach(x => x.classList.toggle("active", x.dataset.cam === "orbit"));
     document.getElementById("btnExplodeToggle").classList.remove("active");
     updateAll();
   });
@@ -2349,11 +2407,14 @@
     updateAll();
   });
 
-  // Canvas Orbit + Hover Tooltip Hit-Testing
+  // Canvas Orbit + Pan + Hover Tooltip Hit-Testing
   if (f3dCanvas) {
-    let fDrag = false, fLastX = 0, fLastY = 0;
+    let fDrag = false, fPanMode = false, fLastX = 0, fLastY = 0;
+    f3dCanvas.addEventListener("contextmenu", e => e.preventDefault());
     f3dCanvas.addEventListener("pointerdown", e => {
-      fDrag = true; fLastX = e.clientX; fLastY = e.clientY;
+      fDrag = true;
+      fPanMode = (e.button === 2 || e.button === 1 || e.shiftKey || state.cam.dragMode === "pan");
+      fLastX = e.clientX; fLastY = e.clientY;
       if (f3dCanvas.setPointerCapture) f3dCanvas.setPointerCapture(e.pointerId);
       const rect = f3dCanvas.getBoundingClientRect();
       const hit = findHitRegion(hitRegions, e.clientX - rect.left, e.clientY - rect.top);
@@ -2363,8 +2424,19 @@
       const rect = f3dCanvas.getBoundingClientRect();
       const px = e.clientX - rect.left, py = e.clientY - rect.top;
       if (fDrag) {
-        state.cam.yaw += (e.clientX - fLastX) * 0.0085;
-        state.cam.pitch = clamp(state.cam.pitch + (e.clientY - fLastY) * 0.0075, -0.35, 1.48);
+        const dx = e.clientX - fLastX, dy = e.clientY - fLastY;
+        if (fPanMode || e.shiftKey) {
+          state.cam.panX += dx;
+          state.cam.panY += dy;
+        } else {
+          state.cam.yaw += dx * 0.0085;
+          state.cam.pitch = clamp(state.cam.pitch + dy * 0.0075, -0.70, 1.54);
+          if (state.cam.ortho) {
+            state.cam.ortho = false;
+            state.cam.preset = "orbit";
+            document.querySelectorAll(".cam-group .tool-btn[data-cam]").forEach(x => x.classList.toggle("active", x.dataset.cam === "orbit"));
+          }
+        }
         fLastX = e.clientX; fLastY = e.clientY;
         hideTooltip();
         updateAll();

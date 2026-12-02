@@ -34,8 +34,8 @@
     --border: #E4E4E7;
     --border-strong: #D4D4D8;
 
-    --accent: #B85028;
-    --accent-soft: rgba(184, 80, 40, 0.10);
+    --accent: #0B66A8;
+    --accent-soft: rgba(11, 102, 168, 0.10);
     --accent-ink: #FFFFFF;
     --cobalt: #1D4ED8;
     --cobalt-soft: rgba(29, 78, 216, 0.09);
@@ -49,8 +49,8 @@
     --fail: #B91C1C;
     --fail-soft: rgba(185, 28, 28, 0.10);
 
-    --ag-accent: #B85028;
-    --ag-accent-soft: rgba(184, 80, 40, 0.10);
+    --ag-accent: #0B66A8;
+    --ag-accent-soft: rgba(11, 102, 168, 0.10);
     --ag-border: #E4E4E7;
     --ag-border-hi: #D4D4D8;
     --ag-glass: #FFFFFF;
@@ -83,7 +83,7 @@
     --cad-frp-stroke: #B45309;
     --cad-bipv: #1E3A8A;
     --cad-bipv-stroke: #1D4ED8;
-    --cad-fire: #B85028;
+    --cad-fire: #0B66A8;
   }
 
   [data-theme="dark"] {
@@ -99,8 +99,8 @@
     --border: #2A2D37;
     --border-strong: #3B3F4C;
 
-    --accent: #D96B43;
-    --accent-soft: rgba(217, 107, 67, 0.16);
+    --accent: #66C4FF;
+    --accent-soft: rgba(102, 196, 255, 0.16);
     --accent-ink: #FFFFFF;
     --cobalt: #60A5FA;
     --cobalt-soft: rgba(96, 165, 250, 0.14);
@@ -114,8 +114,8 @@
     --fail: #F87171;
     --fail-soft: rgba(248, 113, 113, 0.15);
 
-    --ag-accent: #D96B43;
-    --ag-accent-soft: rgba(217, 107, 67, 0.16);
+    --ag-accent: #66C4FF;
+    --ag-accent-soft: rgba(102, 196, 255, 0.16);
     --ag-border: #2A2D37;
     --ag-border-hi: #3B3F4C;
     --ag-glass: #181A20;
@@ -747,6 +747,42 @@
     cursor: grabbing;
   }
 
+  #cw3dCanvas.pan-mode {
+    cursor: move;
+  }
+
+  .ortho-group {
+    display: inline-flex;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 3px;
+    gap: 3px;
+  }
+
+  .ortho-btn {
+    min-height: 36px;
+    padding: 0 10px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 150ms ease, color 150ms ease;
+  }
+
+  .ortho-btn:hover {
+    color: var(--ink);
+  }
+
+  .ortho-btn.active {
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 1px 2px rgba(24, 24, 27, 0.08);
+  }
+
   .cam-controls {
     position: absolute;
     bottom: 14px;
@@ -1213,6 +1249,15 @@
           </div>
 
           <div class="stage-tools">
+            <div class="ortho-group" id="orthoGroup" role="group" aria-label="3D and 2D Orthographic Views">
+              <button class="ortho-btn active" data-ortho="orbit" type="button">3D Orbit</button>
+              <button class="ortho-btn" data-ortho="plan" type="button">2D Plan</button>
+              <button class="ortho-btn" data-ortho="elev" type="button">2D Elev</button>
+              <button class="ortho-btn" data-ortho="section" type="button">2D Section</button>
+            </div>
+            <button class="tool-toggle" id="dragModeBtn" type="button" aria-pressed="false" title="Toggle left-drag between Orbit and Pan">
+              <span>Orbit / Pan</span>
+            </button>
             <button class="tool-toggle" id="pinLabelsBtn" type="button" aria-pressed="false">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>
               <span>Pin All Labels</span>
@@ -1229,7 +1274,7 @@
           <div class="view-pane active" id="view3d">
             <div id="cw3dStage">
               <canvas id="cw3dCanvas" aria-label="3D Exploded Curtain Wall Corner Cutaway"></canvas>
-              <div class="stage-hint">Drag to orbit &middot; Scroll to zoom &middot; Hover any layer to inspect</div>
+              <div class="stage-hint">Drag to orbit &middot; Right/Shift-drag to pan &middot; Scroll to zoom &middot; Hover any layer to inspect</div>
               <div class="cam-controls">
                 <button class="cam-icon-btn" id="btnZoomOut" type="button" aria-label="Zoom out">&minus;</button>
                 <button class="cam-icon-btn" id="btnZoomIn" type="button" aria-label="Zoom in">+</button>
@@ -1284,7 +1329,7 @@
                     <path d="M0 1.5 L9 5 L0 8.5 z" fill="var(--sage)"/>
                   </marker>
                   <linearGradient id="thermGradH" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stop-color="#B85028" stop-opacity="0.28"/>
+                    <stop offset="0%" stop-color="#0B66A8" stop-opacity="0.28"/>
                     <stop offset="50%" stop-color="#D97706" stop-opacity="0.16"/>
                     <stop offset="100%" stop-color="#1D4ED8" stop-opacity="0.20"/>
                   </linearGradient>
@@ -1414,7 +1459,7 @@
     pinLabels: false,
     hoveredLayer: null,
     cadMode: "cad",
-    cam: { yaw: -38 * Math.PI / 180, pitch: 22 * Math.PI / 180, zoom: 1.00 }
+    cam: { yaw: -38 * Math.PI / 180, pitch: 22 * Math.PI / 180, zoom: 1.00, panX: 0, panY: 0, dragMode: "orbit", ortho: false }
   };
 
   // Projected 2D hitRegions[] recorded on every 3D & 2D render
@@ -1616,6 +1661,12 @@
     state.cam.yaw = cfg.cam.yaw;
     state.cam.pitch = cfg.cam.pitch;
     state.cam.zoom = cfg.cam.zoom;
+    state.cam.panX = 0;
+    state.cam.panY = 0;
+    state.cam.ortho = false;
+    document.querySelectorAll("#orthoGroup .ortho-btn").forEach(b => {
+      b.classList.toggle("active", b.dataset.ortho === "orbit");
+    });
     renderAll();
   }
 
@@ -1886,8 +1937,47 @@
     return inside;
   }
 
+  const dragModeBtn = document.getElementById("dragModeBtn");
+  if (dragModeBtn) {
+    dragModeBtn.addEventListener("click", () => {
+      state.cam.dragMode = state.cam.dragMode === "pan" ? "orbit" : "pan";
+      const isPan = state.cam.dragMode === "pan";
+      dragModeBtn.classList.toggle("active", isPan);
+      dragModeBtn.setAttribute("aria-pressed", String(isPan));
+      dragModeBtn.querySelector("span").textContent = isPan ? "Pan Active" : "Orbit / Pan";
+      canvas.classList.toggle("pan-mode", isPan);
+    });
+  }
+
+  document.querySelectorAll("#orthoGroup .ortho-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const mode = btn.dataset.ortho;
+      document.querySelectorAll("#orthoGroup .ortho-btn").forEach(b => b.classList.toggle("active", b === btn));
+      if (mode === "orbit") {
+        state.cam.ortho = false;
+        const cfg = FOCUS_MAP[state.focus] || FOCUS_MAP.stack;
+        state.cam.yaw = cfg.cam.yaw;
+        state.cam.pitch = cfg.cam.pitch;
+        state.cam.zoom = cfg.cam.zoom;
+      } else if (mode === "plan") {
+        state.cam.pitch = 1.54;
+        state.cam.yaw = 0;
+        state.cam.ortho = true;
+      } else if (mode === "elev") {
+        state.cam.pitch = 0;
+        state.cam.yaw = 0;
+        state.cam.ortho = true;
+      } else if (mode === "section") {
+        state.cam.pitch = 0;
+        state.cam.yaw = Math.PI / 2;
+        state.cam.ortho = true;
+      }
+      draw3D();
+    });
+  });
+
   (() => {
-    let dragging = false, sx = 0, sy = 0, moved = 0;
+    let dragging = false, panning = false, sx = 0, sy = 0, moved = 0;
 
     function hitTest3D(clientX, clientY) {
       const rect = canvas.getBoundingClientRect();
@@ -1901,8 +1991,11 @@
       return null;
     }
 
+    canvas.addEventListener("contextmenu", e => e.preventDefault());
+
     canvas.addEventListener("pointerdown", e => {
       dragging = true;
+      panning = state.cam.dragMode === "pan" || e.button === 2 || e.button === 1 || e.shiftKey;
       moved = 0;
       sx = e.clientX;
       sy = e.clientY;
@@ -1914,8 +2007,19 @@
         const dx = e.clientX - sx, dy = e.clientY - sy;
         moved += Math.hypot(dx, dy);
         sx = e.clientX; sy = e.clientY;
-        state.cam.yaw += dx * 0.008;
-        state.cam.pitch = Math.max(-0.35, Math.min(1.40, state.cam.pitch + dy * 0.007));
+        if (panning) {
+          state.cam.panX += dx;
+          state.cam.panY += dy;
+        } else {
+          state.cam.yaw += dx * 0.008;
+          state.cam.pitch = Math.max(-0.70, Math.min(1.54, state.cam.pitch + dy * 0.007));
+          if (state.cam.ortho) {
+            state.cam.ortho = false;
+            document.querySelectorAll("#orthoGroup .ortho-btn").forEach(b => {
+              b.classList.toggle("active", b.dataset.ortho === "orbit");
+            });
+          }
+        }
         hoverTooltip.style.display = "none";
         draw3D();
         return;
@@ -1972,10 +2076,10 @@
     const isDark = htmlEl.getAttribute("data-theme") === "dark";
     const cInk = isDark ? "#F4F4F5" : "#18181B";
     const cGrid = isDark ? "rgba(255,255,255,0.06)" : "rgba(24,24,27,0.07)";
-    const cAcc = cssVar("--accent") || "#B85028";
+    const cAcc = cssVar("--accent") || "#0B66A8";
     const cCobalt = cssVar("--cobalt") || "#1D4ED8";
     const cSage = cssVar("--sage") || "#15803D";
-    const cRed = isDark ? "#EF4444" : "#B85028";
+    const cRed = isDark ? "#EF4444" : "#0B66A8";
 
     const m = computeMetrics();
     const e = state.explode;
@@ -2007,10 +2111,10 @@
       const xc = dx * rx + dy * ry + dz * rz;
       const yc = dx * ux + dy * uy + dz * uz;
       const zc = dx * fx + dy * fy + dz * fz;
-      const persp = dPersp / Math.max(950, zc);
+      const persp = state.cam.ortho ? 1.0 : dPersp / Math.max(950, zc);
       return {
-        sx: W * 0.50 + xc * scale * persp,
-        sy: H_px * 0.54 - yc * scale * persp,
+        sx: W * 0.50 + state.cam.panX + xc * scale * persp,
+        sy: H_px * 0.54 + state.cam.panY - yc * scale * persp,
         depth: zc
       };
     }
@@ -2176,6 +2280,17 @@
     // Live Drift Shear Vector
     if (Math.abs(state.driftMm) > 0.2) {
       pushLine([700, -140, 145], [700 + rackShift, -140, 145], m.rackPass ? cSage : cRed, 2.8, null, 30);
+    }
+
+    // Subtle CAD Datum Lines when in 2D Orthographic Mode
+    if (state.cam.ortho) {
+      const cDatum = isDark ? "rgba(148,163,184,0.34)" : "rgba(24,24,27,0.26)";
+      const cDatumAcc = isDark ? "rgba(96,165,250,0.45)" : "rgba(29,78,216,0.35)";
+      pushLine([-240, 0, 0], [1640, 0, 0], cDatumAcc, 1.0, [10, 4, 2, 4], -500);
+      pushLine([-240, 0, 220], [1640, 0, 220], cDatum, 0.9, [8, 4, 2, 4], -500);
+      pushLine([700, -350, -700], [700, 650, -700], cDatum, 0.9, [8, 4, 2, 4], -500);
+      pushLine([700, 0, -720], [700, 0, 1180], cDatumAcc, 1.0, [10, 4, 2, 4], -500);
+      pushLine([0, -320, 0], [0, 620, 0], cDatum, 0.9, [8, 4, 2, 4], -500);
     }
 
     prims.sort((a, b) => b.depth - a.depth);

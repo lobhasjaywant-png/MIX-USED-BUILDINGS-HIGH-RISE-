@@ -2,12 +2,12 @@
 const THREE_URL = "https://unpkg.com/three@0.160.0/build/three.module.js";
 
 const TIER_SPECS = [
-  { idx: 0, mod: "01", title: "B1 / B2 · Substructure (-9.20 m)", sub: "100.8 × 84.0 m · 3 × 2,822.4 m² compartments · 104.4 m³/s", w: 10.08, d: 8.40, h: 0.92, x: 0, y: 0.46, ey: -1.4, color: 0x64748b, op: 0.38 },
-  { idx: 1, mod: "06", title: "G–L03 · Podium (+18.9 m)", sub: "67.2 × 50.4 m · 8.4 × 16.8 m PT bays · 6.0 m Fire Loop", w: 6.72, d: 5.04, h: 1.89, x: 0, y: 1.87, ey: 0.4, color: 0x94a3b8, op: 0.44 },
-  { idx: 2, mod: "02", title: "L04 · Transfer & Refuge #1 (+24.0 m)", sub: "5.0 m E350 Steel Vierendeel Truss · STC 60+ acoustic buffer", w: 5.04, d: 3.36, h: 0.51, x: 0, y: 3.08, ey: 2.3, color: 0xb85028, op: 0.62 },
-  { idx: 3, mod: "04", title: "L05–L16 · Low-Rise Tower (+72.0 m)", sub: "50.4 × 33.6 m · 84.1% plate NTG · 1,400 × 4,000 mm BIPV CW", w: 5.04, d: 3.36, h: 4.80, x: 0, y: 5.75, ey: 5.5, color: 0x3b82f6, op: 0.34, bipv: 12 },
-  { idx: 4, mod: "03", title: "L17 · Outrigger, Skylobby & PHE (+77.6 m)", sub: "5.60 m F2F · E350 outrigger + Titanium PHE pressure break", w: 5.04, d: 3.36, h: 0.56, x: 0, y: 8.44, ey: 8.9, color: 0x15803d, op: 0.62 },
-  { idx: 5, mod: "05", title: "L18–L32 · High-Rise & Crown (+140.0 m)", sub: "42.0 × 33.6 m (8.4 m West setback) · +42.1 m² core reclaim", w: 4.20, d: 3.36, h: 6.24, x: 0.42, y: 11.86, ey: 12.8, color: 0x2563eb, op: 0.36, bipv: 15 }
+  { idx: 0, mod: "01", title: "B1 / B2 · Substructure (-9.20 m)", sub: "100.8 × 84.0 m · 3 × 2,822.4 m² compartments · 104.4 m³/s", w: 10.08, d: 8.40, h: 0.92, x: 0, y: 0.46, ey: -1.4, color: 0x7d99aa, op: 0.40 },
+  { idx: 1, mod: "06", title: "G–L03 · Podium (+18.9 m)", sub: "67.2 × 50.4 m · 8.4 × 16.8 m PT bays · 6.0 m Fire Loop", w: 6.72, d: 5.04, h: 1.89, x: 0, y: 1.87, ey: 0.4, color: 0x7d99aa, op: 0.46 },
+  { idx: 2, mod: "02", title: "L04 · Transfer & Refuge #1 (+24.0 m)", sub: "5.0 m E350 Steel Vierendeel Truss · STC 60+ acoustic buffer", w: 5.04, d: 3.36, h: 0.51, x: 0, y: 3.08, ey: 2.3, color: 0xffc067, op: 0.64 },
+  { idx: 3, mod: "04", title: "L05–L16 · Low-Rise Tower (+72.0 m)", sub: "50.4 × 33.6 m · 84.1% plate NTG · 1,400 × 4,000 mm BIPV CW", w: 5.04, d: 3.36, h: 4.80, x: 0, y: 5.75, ey: 5.5, color: 0x66c4ff, op: 0.36, bipv: 12 },
+  { idx: 4, mod: "03", title: "L17 · Outrigger, Skylobby & PHE (+77.6 m)", sub: "5.60 m F2F · E350 outrigger + Titanium PHE pressure break", w: 5.04, d: 3.36, h: 0.56, x: 0, y: 8.44, ey: 8.9, color: 0x66f4ff, op: 0.60 },
+  { idx: 5, mod: "05", title: "L18–L32 · High-Rise & Crown (+140.0 m)", sub: "42.0 × 33.6 m (8.4 m West setback) · +42.1 m² core reclaim", w: 4.20, d: 3.36, h: 6.24, x: 0.42, y: 11.86, ey: 12.8, color: 0x0b66a8, op: 0.38, bipv: 15 }
 ];
 
 async function initThreeHero() {
@@ -65,12 +65,12 @@ async function initThreeHero() {
       new THREE.Vector3(5.5, 0.02, 4.75),
       new THREE.Vector3(-5.5, 0.02, 4.75)
     ]),
-    new THREE.LineBasicMaterial({ color: 0xb85028, transparent: true, opacity: 0.45 })
+    new THREE.LineBasicMaterial({ color: 0x0b66a8, transparent: true, opacity: 0.55 })
   );
   scene.add(siteLoop);
 
-  // Internal Terracotta RC Core Spine (22.4 x 12.0 m stepping above L17 for +42.1 m2 reclaim)
-  const coreMat = new THREE.MeshPhysicalMaterial({ color: 0xb85028, roughness: 0.42, metalness: 0.08, transparent: true, opacity: 0.88 });
+  // Internal Coastal Slate-Cerulean RC Core Spine (22.4 x 12.0 m stepping above L17 for +42.1 m2 reclaim)
+  const coreMat = new THREE.MeshPhysicalMaterial({ color: 0x0b66a8, roughness: 0.38, metalness: 0.12, transparent: true, opacity: 0.88 });
   const coreLow = new THREE.Mesh(new THREE.BoxGeometry(2.24, 8.7, 1.20), coreMat);
   coreLow.position.set(0, 4.35, 0);
   const coreHigh = new THREE.Mesh(new THREE.BoxGeometry(1.89, 6.0, 1.20), coreMat);
@@ -79,7 +79,7 @@ async function initThreeHero() {
 
   const tierMeshes = [];
   const edgeMats = [];
-  const bipvMat = new THREE.MeshBasicMaterial({ color: 0xb85028, transparent: true, opacity: 0.65 });
+  const bipvMat = new THREE.MeshBasicMaterial({ color: 0xffc067, transparent: true, opacity: 0.72 });
 
   TIER_SPECS.forEach((t) => {
     const grp = new THREE.Group();
@@ -159,8 +159,11 @@ async function initThreeHero() {
   }
 
   const dom = renderer.domElement;
+  let dragPan = false;
+  dom.addEventListener("contextmenu", (e) => e.preventDefault());
   dom.addEventListener("pointerdown", (e) => {
     dragging = true;
+    dragPan = (e.button === 2 || e.button === 1 || e.shiftKey);
     lastX = e.clientX;
     lastY = e.clientY;
     dom.style.cursor = "grabbing";
@@ -168,14 +171,24 @@ async function initThreeHero() {
 
   window.addEventListener("pointerup", () => {
     dragging = false;
+    dragPan = false;
     dom.style.cursor = "grab";
   });
 
   dom.addEventListener("pointermove", (e) => {
     const rect = dom.getBoundingClientRect();
     if (dragging) {
-      targetYaw -= (e.clientX - lastX) * 0.008;
-      targetPitch = Math.max(0.08, Math.min(1.48, targetPitch + (e.clientY - lastY) * 0.006));
+      const dx = e.clientX - lastX;
+      const dy = e.clientY - lastY;
+      if (dragPan) {
+        const panScale = dist * 0.0014;
+        target.x -= (dx * Math.cos(yaw)) * panScale;
+        target.z += (dx * Math.sin(yaw)) * panScale;
+        target.y = Math.max(0.5, Math.min(16.0, target.y + dy * panScale));
+      } else {
+        targetYaw -= dx * 0.008;
+        targetPitch = Math.max(-0.25, Math.min(1.54, targetPitch + dy * 0.006));
+      }
       lastX = e.clientX;
       lastY = e.clientY;
     }
