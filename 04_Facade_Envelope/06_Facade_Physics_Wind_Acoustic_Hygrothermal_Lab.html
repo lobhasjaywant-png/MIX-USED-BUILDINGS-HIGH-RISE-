@@ -1,100 +1,114 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>MHR-140 Facade Physics Workbench — 3D Mullion, Wind, Acoustic &amp; Hygrothermal Lab</title>
+<title>MHR-140 Facade Physics Lab — Hygrothermal, 140m Wind &amp; Acoustic OITC</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<!-- ANTIGRAVITY_SIM_HEAD_START -->
+<link rel="stylesheet" href="../assets/antigravity-sim.css">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script src="../assets/antigravity-sim.js" defer></script>
+<!-- ANTIGRAVITY_SIM_HEAD_END -->
 <style>
   :root,
-  html[data-theme="dark"] {
-    --bg: #08090d;
-    --surface: rgba(16, 18, 25, 0.78);
-    --surface-2: rgba(24, 27, 38, 0.86);
-    --surface-solid: #11131b;
-    --canvas-bg: #0b0d14;
-    --border: rgba(255, 255, 255, 0.12);
-    --border-strong: rgba(255, 255, 255, 0.25);
-    --ink: #f8fafc;
-    --ink-2: #e2e8f0;
-    --muted: #cbd5e1;
-    --soft: #94a3b8;
-    --accent: #e05a36;
-    --accent-soft: rgba(224, 90, 54, 0.16);
-    --accent-border: rgba(224, 90, 54, 0.48);
-    --blue: #60a5fa;
-    --blue-soft: rgba(96, 165, 250, 0.15);
-    --cyan: #22d3ee;
-    --cyan-soft: rgba(34, 211, 238, 0.14);
-    --pass: #34d399;
-    --pass-soft: rgba(52, 211, 153, 0.15);
-    --warn: #fbbf24;
-    --warn-soft: rgba(251, 191, 36, 0.16);
-    --fail: #f87171;
-    --fail-soft: rgba(248, 113, 113, 0.16);
-    --shadow: 0 20px 44px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-    --svg-bg: #0d0f16;
-    --svg-grid: rgba(255, 255, 255, 0.09);
-    --svg-axis: #64748b;
-    --svg-hatch: #64748b;
-    --svg-concrete: #1d202b;
-    --svg-insul: #272116;
-    --svg-cavity: #101521;
-    --svg-clad: #262528;
-    --svg-al: #333947;
-    --svg-steel: #3f2828;
-    --svg-glass: rgba(96, 165, 250, 0.22);
-    --svg-glass-stroke: #60a5fa;
+  html[data-theme="light"] {
+    --bg: #F8F7F4;
+    --surface: #FFFFFF;
+    --surface-2: #F2F0EB;
+    --surface-solid: #FFFFFF;
+    --canvas-bg: #FAF9F6;
+    --border: #E4E4E7;
+    --border-strong: #D4D4D8;
+    --ink: #18181B;
+    --ink-2: #27272A;
+    --muted: #52525B;
+    --soft: #71717A;
+    --accent: #B85028;
+    --accent-soft: rgba(184, 80, 40, 0.10);
+    --accent-border: rgba(184, 80, 40, 0.36);
+    --blue: #1D4ED8;
+    --blue-soft: rgba(29, 78, 216, 0.10);
+    --pass: #15803D;
+    --pass-soft: rgba(21, 128, 61, 0.10);
+    --warn: #B45309;
+    --warn-soft: rgba(180, 83, 9, 0.10);
+    --fail: #B91C1C;
+    --fail-soft: rgba(185, 28, 28, 0.10);
+    --shadow: 0 1px 3px rgba(24, 24, 27, 0.05), 0 4px 14px rgba(24, 24, 27, 0.03);
+    --svg-bg: #FFFFFF;
+    --svg-grid: rgba(24, 24, 27, 0.08);
+    --svg-axis: #A1A1AA;
+    --svg-hatch: #A1A1AA;
+    --svg-concrete: #E4E4E7;
+    --svg-insul: #FEF3C7;
+    --svg-cavity: #EFF6FF;
+    --svg-clad: #E4E4E7;
+    --svg-al: #D4D4D8;
+    --svg-steel: #FECACA;
+    --svg-glass: rgba(29, 78, 216, 0.14);
+    --svg-glass-stroke: #1D4ED8;
+    --ag-glass: #FFFFFF;
+    --ag-glass-2: #F2F0EB;
+    --ag-border: #E4E4E7;
+    --ag-border-hi: #D4D4D8;
+    --ag-shadow: 0 1px 3px rgba(24, 24, 27, 0.05), 0 4px 14px rgba(24, 24, 27, 0.03);
+    --ag-accent: #B85028;
+    --ag-accent-soft: rgba(184, 80, 40, 0.10);
     --font-display: "Outfit", system-ui, -apple-system, sans-serif;
     --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
     --font-mono: "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   }
 
-  html[data-theme="light"] {
-    --bg: #f3f2ef;
-    --surface: rgba(255, 255, 255, 0.86);
-    --surface-2: rgba(246, 245, 241, 0.94);
-    --surface-solid: #ffffff;
-    --canvas-bg: #fafaf7;
-    --border: rgba(24, 24, 27, 0.13);
-    --border-strong: rgba(24, 24, 27, 0.28);
-    --ink: #18181b;
-    --ink-2: #27272a;
-    --muted: #3f3f46;
-    --soft: #52525b;
-    --accent: #bf4520;
-    --accent-soft: rgba(191, 69, 32, 0.11);
-    --accent-border: rgba(191, 69, 32, 0.42);
-    --blue: #1d4ed8;
-    --blue-soft: rgba(29, 78, 216, 0.11);
-    --cyan: #0284c7;
-    --cyan-soft: rgba(2, 132, 199, 0.11);
-    --pass: #047857;
-    --pass-soft: rgba(4, 120, 87, 0.11);
-    --warn: #b45309;
-    --warn-soft: rgba(180, 83, 9, 0.12);
-    --fail: #b91c1c;
-    --fail-soft: rgba(185, 28, 28, 0.11);
-    --shadow: 0 18px 38px rgba(15, 23, 42, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.96);
-    --svg-bg: #fcfcfa;
-    --svg-grid: rgba(24, 24, 27, 0.10);
-    --svg-axis: #94a3b8;
-    --svg-hatch: #94a3b8;
-    --svg-concrete: #e4e4e7;
-    --svg-insul: #fef3c7;
-    --svg-cavity: #eff6ff;
-    --svg-clad: #e5e7eb;
-    --svg-al: #d4d4d8;
-    --svg-steel: #fecaca;
-    --svg-glass: rgba(29, 78, 216, 0.15);
-    --svg-glass-stroke: #1d4ed8;
+  html[data-theme="dark"] {
+    --bg: #111215;
+    --surface: #18191E;
+    --surface-2: #202229;
+    --surface-solid: #18191E;
+    --canvas-bg: #14151A;
+    --border: #2C2E37;
+    --border-strong: #3F424E;
+    --ink: #F4F4F5;
+    --ink-2: #E4E4E7;
+    --muted: #A1A1AA;
+    --soft: #71717A;
+    --accent: #D96B43;
+    --accent-soft: rgba(217, 107, 67, 0.15);
+    --accent-border: rgba(217, 107, 67, 0.42);
+    --blue: #60A5FA;
+    --blue-soft: rgba(96, 165, 250, 0.14);
+    --pass: #34D399;
+    --pass-soft: rgba(52, 211, 153, 0.14);
+    --warn: #FBBF24;
+    --warn-soft: rgba(251, 191, 36, 0.14);
+    --fail: #F87171;
+    --fail-soft: rgba(248, 113, 113, 0.14);
+    --shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    --svg-bg: #18191E;
+    --svg-grid: rgba(255, 255, 255, 0.08);
+    --svg-axis: #52525B;
+    --svg-hatch: #52525B;
+    --svg-concrete: #27272A;
+    --svg-insul: #332917;
+    --svg-cavity: #172030;
+    --svg-clad: #27272A;
+    --svg-al: #3F3F46;
+    --svg-steel: #451A1A;
+    --svg-glass: rgba(96, 165, 250, 0.20);
+    --svg-glass-stroke: #60A5FA;
+    --ag-glass: #18191E;
+    --ag-glass-2: #202229;
+    --ag-border: #2C2E37;
+    --ag-border-hi: #3F424E;
+    --ag-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    --ag-accent: #D96B43;
+    --ag-accent-soft: rgba(217, 107, 67, 0.15);
   }
 
-  *, *::before, *::after {
-    box-sizing: border-box;
-  }
+  *, *::before, *::after { box-sizing: border-box; }
 
   html, body {
     margin: 0;
@@ -105,222 +119,362 @@
     color: var(--ink);
     font-family: var(--font-sans);
     font-size: 14px;
-    line-height: 1.52;
+    line-height: 1.55;
     -webkit-font-smoothing: antialiased;
+  }
+
+  .ag-backdrop { display: none !important; }
+  .panel, .card, .kpi, .arch-tut-box {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: var(--surface) !important;
+    border: 1px solid var(--border) !important;
+    box-shadow: var(--shadow) !important;
+    border-radius: 10px;
   }
 
   button, select, input {
     font-family: inherit;
     color: inherit;
   }
-
-  button, select, input[type="range"] {
-    cursor: pointer;
-  }
-
-  svg {
-    max-width: 100%;
-    height: auto;
-  }
+  button, select, input[type="range"] { cursor: pointer; }
+  svg { max-width: 100%; height: auto; }
 
   button:focus-visible,
   select:focus-visible,
-  input:focus-visible {
+  input:focus-visible,
+  a:focus-visible,
+  summary:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
   }
 
-  /* Glassmorphic Topbar */
+  .hidden { display: none !important; }
+
+  /* Header */
   .topbar {
     background: var(--surface);
-    backdrop-filter: blur(14px) saturate(135%);
-    -webkit-backdrop-filter: blur(14px) saturate(135%);
     border-bottom: 1px solid var(--border);
-    padding: 16px 26px;
+    padding: 14px 24px;
     position: sticky;
     top: 0;
     z-index: 30;
   }
-
   .topbar-inner {
-    max-width: 1600px;
+    max-width: 1560px;
     margin: 0 auto;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    gap: 14px;
+    gap: 12px 18px;
   }
-
-  .brand-block {
+  .header-left {
     display: flex;
     align-items: center;
     gap: 14px;
     min-width: 0;
   }
-
-  .brand-mark {
-    width: 44px;
-    height: 44px;
-    border: 1px solid var(--accent-border);
-    background: var(--accent-soft);
-    color: var(--accent);
-    display: flex;
+  .back-link {
+    display: inline-flex;
     align-items: center;
-    justify-content: center;
-    border-radius: 10px;
-    flex-shrink: 0;
-  }
-
-  .eyebrow {
-    font-family: var(--font-mono);
-    font-size: 12px;
+    gap: 6px;
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
     font-weight: 600;
-    color: var(--accent);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
+    flex-shrink: 0;
+    transition: border-color 150ms ease, color 150ms ease;
   }
-
-  .proto-chip {
-    background: var(--accent-soft);
-    border: 1px solid var(--accent-border);
-    color: var(--accent);
-    padding: 2px 8px;
-    border-radius: 5px;
-    font-size: 11.5px;
+  .back-link:hover {
+    border-color: var(--accent);
+    color: var(--ink);
   }
-
-  .topbar h1 {
-    margin: 3px 0 0;
+  .title-block h1 {
+    margin: 0;
     font-family: var(--font-display);
-    font-size: clamp(1.15rem, 1.8vw, 1.48rem);
+    font-size: clamp(1.15rem, 1.7vw, 1.45rem);
     font-weight: 700;
     letter-spacing: -0.02em;
     color: var(--ink);
     line-height: 1.2;
   }
-
+  .title-sub {
+    margin: 2px 0 0;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
   .header-right {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 10px;
-    max-width: 100%;
+    gap: 8px;
   }
-
-  .tab-bar {
+  .preset-group {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: 6px;
-    background: var(--surface-2);
-    padding: 5px;
-    border-radius: 11px;
-    border: 1px solid var(--border);
-    max-width: 100%;
   }
+  .preset-btn {
+    min-height: 44px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--ink-2);
+    font-size: 13px;
+    font-weight: 600;
+    transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+  }
+  .preset-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .preset-btn.active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .theme-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 6px 13px;
+    border-radius: 8px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .theme-btn:hover { border-color: var(--accent); }
 
+  /* Subheader Module Tabs */
+  .subbar {
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 24px;
+  }
+  .subbar-inner {
+    max-width: 1560px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .tab-bar {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    background: var(--surface);
+    padding: 4px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
   .tab-btn {
     display: inline-flex;
     align-items: center;
     gap: 8px;
     min-height: 44px;
+    padding: 8px 16px;
+    border-radius: 7px;
     border: 1px solid transparent;
     background: transparent;
     color: var(--muted);
-    padding: 8px 14px;
-    border-radius: 8px;
-    font-family: var(--font-sans);
-    font-size: 13px;
+    font-size: 13.5px;
     font-weight: 600;
-    transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 160ms ease;
   }
-
-  .tab-btn svg {
-    width: 16px;
-    height: 16px;
-    flex-shrink: 0;
-  }
-
-  .tab-btn:hover {
-    color: var(--ink);
-    background: var(--surface);
-  }
-
+  .tab-btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+  .tab-btn:hover { color: var(--ink); background: var(--surface-2); }
   .tab-btn.active {
     background: var(--accent);
-    color: #ffffff;
+    color: #FFFFFF;
     border-color: var(--accent);
   }
-
-  .theme-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    min-height: 44px;
-    min-width: 44px;
-    border: 1px solid var(--border-strong);
-    background: var(--surface-2);
-    color: var(--ink);
-    padding: 8px 14px;
-    border-radius: 9px;
+  .datum-note {
     font-family: var(--font-mono);
-    font-size: 12.5px;
-    font-weight: 600;
-    transition: background-color 180ms ease, border-color 180ms ease, transform 160ms ease;
-  }
-
-  .theme-btn:hover {
-    border-color: var(--accent);
-  }
-
-  /* Datum Spec Strip */
-  .spec-strip {
-    background: var(--surface-2);
-    border-bottom: 1px solid var(--border);
-    padding: 10px 26px;
-  }
-
-  .spec-strip-inner {
-    max-width: 1600px;
-    margin: 0 auto;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px 18px;
-    font-family: var(--font-mono);
-    font-size: 12.5px;
+    font-size: 12px;
     color: var(--muted);
+    font-variant-numeric: tabular-nums;
   }
 
-  .spec-strip strong {
-    color: var(--ink);
-    font-weight: 600;
-  }
-
-  .spec-sep {
-    color: var(--border-strong);
-  }
-
-  /* Main Workspace */
+  /* Main 2-Column Layout */
   .wrap {
-    max-width: 1600px;
-    width: 100%;
+    max-width: 1560px;
     margin: 0 auto;
-    padding: 22px 26px 34px;
+    padding: 20px 24px 28px;
   }
-
   .workspace-grid {
     display: grid;
-    grid-template-columns: 396px minmax(0, 1fr);
+    grid-template-columns: 340px minmax(0, 1fr);
     gap: 20px;
     align-items: start;
   }
 
+  /* Sidebar Controls */
+  .panel {
+    padding: 18px;
+  }
+  .panel-h {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .panel-h-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .panel-h-title svg { width: 17px; height: 17px; color: var(--accent); }
+  .code-pill {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 5px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+
+  .ctrl { margin-bottom: 14px; }
+  .ctrl label {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ink-2);
+    margin-bottom: 6px;
+  }
+  .ctrl label .val {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+  .ctrl select {
+    width: 100%;
+    min-height: 44px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 13.5px;
+  }
+  .ctrl input[type="range"] {
+    width: 100%;
+    height: 6px;
+    margin: 8px 0 4px;
+  }
+  .ctrl-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .seg-group {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    background: var(--surface-2);
+    padding: 4px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+  }
+  .seg-group.cols-2 { grid-template-columns: repeat(2, 1fr); }
+  .seg-group.cols-3 { grid-template-columns: repeat(3, 1fr); }
+  .seg-btn {
+    min-height: 40px;
+    padding: 6px 6px;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--muted);
+    font-size: 12.5px;
+    font-weight: 600;
+    text-align: center;
+  }
+  .seg-btn:hover { color: var(--ink); }
+  .seg-btn.active {
+    background: var(--surface);
+    color: var(--accent);
+    border-color: var(--accent-border);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  }
+
+  /* Progressive Disclosure Drawer */
+  .adv-drawer {
+    margin-top: 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface-2);
+    padding: 0 12px;
+  }
+  .adv-drawer summary {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ink-2);
+    cursor: pointer;
+    list-style: none;
+  }
+  .adv-drawer summary::-webkit-details-marker { display: none; }
+  .adv-drawer summary::after {
+    content: "+";
+    font-family: var(--font-mono);
+    font-size: 16px;
+    color: var(--accent);
+  }
+  .adv-drawer[open] summary::after { content: "−"; }
+  .adv-drawer-body {
+    padding: 10px 0 6px;
+    border-top: 1px solid var(--border);
+  }
+
+  .note {
+    margin-top: 14px;
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    line-height: 1.5;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--ink-2);
+  }
+  .note.status-pass { border-color: rgba(21, 128, 61, 0.35); background: var(--pass-soft); }
+  .note.status-warn { border-color: rgba(180, 83, 9, 0.35); background: var(--warn-soft); }
+  .note.status-fail { border-color: rgba(185, 28, 28, 0.35); background: var(--fail-soft); }
+
+  /* Right Stage */
   .stage-col {
     display: flex;
     flex-direction: column;
@@ -328,336 +482,118 @@
     min-width: 0;
   }
 
-  /* Glassmorphic Panels */
-  .panel {
-    background: var(--surface);
-    backdrop-filter: blur(12px) saturate(130%);
-    -webkit-backdrop-filter: blur(12px) saturate(130%);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 18px 20px;
-    box-shadow: var(--shadow);
-    min-width: 0;
-  }
-
-  .panel-h {
-    font-family: var(--font-mono);
-    font-size: 12.5px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--muted);
-    border-bottom: 1px solid var(--border);
-    padding-bottom: 11px;
-    margin: 0 0 16px;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .panel-h-title {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    color: var(--ink);
-  }
-
-  .panel-h-title svg {
-    width: 16px;
-    height: 16px;
-    color: var(--accent);
-    flex-shrink: 0;
-  }
-
-  .code-pill {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    font-weight: 600;
-    padding: 3px 9px;
-    border-radius: 6px;
-    border: 1px solid var(--border-strong);
-    background: var(--surface-2);
-    color: var(--muted);
-    white-space: nowrap;
-  }
-
-  /* Controls */
-  .ctrl {
-    margin-bottom: 15px;
-  }
-
-  .ctrl:last-child {
-    margin-bottom: 0;
-  }
-
-  .ctrl label {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    font-weight: 600;
-    font-size: 13px;
-    color: var(--ink-2);
-    margin-bottom: 7px;
-    gap: 8px;
-  }
-
-  .val {
-    font-family: var(--font-mono);
-    font-size: 12.5px;
-    color: var(--accent);
-    font-weight: 700;
-    flex-shrink: 0;
-  }
-
-  select {
-    width: 100%;
-    min-height: 44px;
-    padding: 9px 12px;
-    border: 1px solid var(--border-strong);
-    border-radius: 8px;
-    background: var(--surface-2);
-    color: var(--ink);
-    font-size: 13px;
-    transition: border-color 160ms ease;
-  }
-
-  select:hover {
-    border-color: var(--accent);
-  }
-
-  input[type="range"] {
-    width: 100%;
-    accent-color: var(--accent);
-    height: 6px;
-    margin: 6px 0 2px;
-  }
-
-  .ctrl-grid-2 {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    padding: 12px;
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    margin-bottom: 15px;
-  }
-
-  .ctrl-grid-2 .ctrl {
-    margin-bottom: 0;
-  }
-
-  .seg-group {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 6px;
-  }
-
-  .seg-group.cols-3 {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .seg-group.cols-2 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .seg-btn {
-    min-height: 44px;
-    border: 1px solid var(--border-strong);
-    background: var(--surface-2);
-    color: var(--muted);
-    padding: 8px 6px;
-    border-radius: 8px;
-    font-family: var(--font-mono);
-    font-size: 12.5px;
-    font-weight: 600;
-    text-align: center;
-    transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease, transform 150ms ease;
-  }
-
-  .seg-btn:hover {
-    color: var(--ink);
-    border-color: var(--accent);
-  }
-
-  .seg-btn.active {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #ffffff;
-  }
-
-  /* Antigravity Tactile Pill Overrides */
-  .ag-pill-opt {
-    min-height: 44px !important;
-    font-size: 12.5px !important;
-    padding: 8px 11px !important;
-    line-height: 1.35 !important;
-  }
-
-  /* KPIs */
+  /* KPI Strip (3-4 crisp cards) */
   .kpi-row {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 12px;
   }
-
   .kpi {
-    background: var(--surface);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid var(--border);
-    border-radius: 11px;
-    padding: 13px 15px;
-    box-shadow: var(--shadow);
-    min-width: 0;
+    padding: 14px 16px;
   }
-
   .kpi .lbl {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: var(--soft);
+    font-size: 12.5px;
     font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 4px;
   }
-
   .kpi .num {
-    font-family: var(--font-display);
-    font-size: 20px;
-    font-weight: 700;
-    color: var(--ink);
-    margin: 5px 0 3px;
     display: flex;
     align-items: center;
-    gap: 7px;
-    flex-wrap: wrap;
-    line-height: 1.2;
-  }
-
-  .kpi .sub {
+    justify-content: space-between;
+    gap: 8px;
     font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--muted);
-    line-height: 1.38;
+    font-size: 1.28rem;
+    font-weight: 700;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
   }
-
+  .kpi .sub {
+    margin-top: 4px;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
   .badge {
     display: inline-flex;
     align-items: center;
-    padding: 2px 7px;
+    padding: 2px 8px;
     border-radius: 5px;
     font-family: var(--font-mono);
-    font-size: 11.5px;
+    font-size: 11px;
     font-weight: 700;
-    letter-spacing: 0.03em;
-    border: 1px solid transparent;
-    white-space: nowrap;
   }
+  .b-pass { background: var(--pass-soft); color: var(--pass); }
+  .b-warn { background: var(--warn-soft); color: var(--warn); }
+  .b-fail { background: var(--fail-soft); color: var(--fail); }
 
-  .b-pass { background: var(--pass-soft); color: var(--pass); border-color: var(--pass); }
-  .b-warn { background: var(--warn-soft); color: var(--warn); border-color: var(--warn); }
-  .b-fail { background: var(--fail-soft); color: var(--fail); border-color: var(--fail); }
-  .b-info { background: var(--blue-soft); color: var(--blue); border-color: var(--blue); }
-
-  /* 3D Cutaway Canvas Stage */
+  /* 3D Cutaway Card */
   .canvas-frame {
     background: var(--surface);
-    backdrop-filter: blur(12px) saturate(135%);
-    -webkit-backdrop-filter: blur(12px) saturate(135%);
     border: 1px solid var(--border);
-    border-radius: 12px;
-    overflow: hidden;
+    border-radius: 10px;
     box-shadow: var(--shadow);
+    overflow: hidden;
   }
-
   .stage-toolbar {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 10px 16px;
+    gap: 10px;
     padding: 12px 16px;
     border-bottom: 1px solid var(--border);
-    background: var(--surface-2);
+    background: var(--surface);
   }
-
-  .stage-title-wrap {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-
   .stage-hint {
     display: inline-flex;
     align-items: center;
-    gap: 7px;
-    font-family: var(--font-mono);
-    font-size: 12.5px;
+    gap: 8px;
+    font-size: 13.5px;
     color: var(--muted);
   }
-
-  .stage-hint svg {
-    width: 16px;
-    height: 16px;
-    color: var(--accent);
-    flex-shrink: 0;
-  }
-
+  .stage-hint svg { width: 17px; height: 17px; color: var(--accent); flex-shrink: 0; }
+  .stage-hint strong { color: var(--ink); }
   .stage-controls {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 8px;
   }
-
   .explode-wrap {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 5px 11px;
-    min-height: 44px;
-  }
-
-  .explode-wrap label {
-    font-family: var(--font-mono);
-    font-size: 12.5px;
-    font-weight: 600;
-    color: var(--ink-2);
-    white-space: nowrap;
-  }
-
-  .explode-wrap input[type="range"] {
-    width: 108px;
-    margin: 0;
-  }
-
-  .tool-btn {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    gap: 6px;
+    gap: 8px;
+    padding: 0 10px;
     min-height: 44px;
-    padding: 8px 12px;
+    border: 1px solid var(--border);
     border-radius: 8px;
-    border: 1px solid var(--border-strong);
-    background: var(--surface);
-    color: var(--ink-2);
-    font-family: var(--font-mono);
+    background: var(--surface-2);
     font-size: 12.5px;
     font-weight: 600;
-    transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
+    color: var(--ink-2);
   }
-
-  .tool-btn:hover {
-    border-color: var(--accent);
-    color: var(--ink);
+  .explode-wrap input[type="range"] { width: 88px; }
+  .explode-wrap .val {
+    font-family: var(--font-mono);
+    color: var(--accent);
+    min-width: 34px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
   }
-
+  .tool-btn {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--ink-2);
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+  .tool-btn:hover { border-color: var(--accent); color: var(--ink); }
   .tool-btn.active {
     background: var(--accent-soft);
     border-color: var(--accent);
@@ -669,66 +605,50 @@
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
-    padding: 10px 16px;
+    gap: 8px 16px;
+    padding: 8px 16px;
     border-bottom: 1px solid var(--border);
-    background: var(--surface);
+    background: var(--surface-2);
   }
-
   .quick-depths {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 6px;
   }
-
   .quick-lbl {
-    font-family: var(--font-mono);
-    font-size: 12.5px;
-    color: var(--soft);
+    font-size: 12px;
     font-weight: 600;
+    color: var(--muted);
     margin-right: 4px;
   }
-
   .mini-pill {
-    min-height: 44px;
-    padding: 6px 12px;
-    border-radius: 8px;
-    border: 1px solid var(--border-strong);
-    background: var(--surface-2);
+    min-height: 36px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--surface);
     color: var(--muted);
-    font-family: var(--font-mono);
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 600;
   }
-
-  .mini-pill:hover {
-    border-color: var(--accent);
-    color: var(--ink);
-  }
-
+  .mini-pill:hover { border-color: var(--accent); color: var(--ink); }
   .mini-pill.active {
     background: var(--accent);
     border-color: var(--accent);
-    color: #ffffff;
+    color: #FFFFFF;
   }
 
   .canvas-viewport {
     position: relative;
     background: var(--canvas-bg);
   }
-
   #facade3dCanvas {
     display: block;
     width: 100%;
     height: auto;
-    cursor: grab;
+    aspect-ratio: 1120 / 500;
     touch-action: none;
-    background: var(--canvas-bg);
-  }
-
-  #facade3dCanvas:active {
-    cursor: grabbing;
   }
 
   .inspector-bar {
@@ -736,239 +656,218 @@
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 10px 18px;
-    padding: 11px 16px;
+    gap: 8px 16px;
+    padding: 10px 16px;
     border-top: 1px solid var(--border);
-    background: var(--surface-2);
+    background: var(--surface);
     font-size: 13px;
   }
-
   .inspector-main {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    gap: 8px 12px;
+    gap: 10px;
   }
-
   .inspector-tag {
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 5px;
+    background: var(--accent-soft);
     color: var(--accent);
-    text-transform: uppercase;
   }
-
-  .inspector-name {
-    font-weight: 700;
-    color: var(--ink);
-  }
-
+  .inspector-name { font-weight: 600; color: var(--ink); }
   .inspector-specs {
     font-family: var(--font-mono);
-    font-size: 12.5px;
+    font-size: 12px;
     color: var(--muted);
+    font-variant-numeric: tabular-nums;
   }
 
   .legend-bar {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px 18px;
-    padding: 10px 16px;
+    gap: 8px 16px;
+    padding: 9px 16px;
     border-top: 1px solid var(--border);
-    background: var(--surface);
-    font-family: var(--font-mono);
+    background: var(--surface-2);
     font-size: 12px;
     color: var(--muted);
   }
-
   .leg-item {
     display: inline-flex;
     align-items: center;
-    gap: 7px;
+    gap: 6px;
   }
-
   .swatch {
-    width: 12px;
-    height: 12px;
-    border-radius: 3px;
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
     display: inline-block;
-    flex-shrink: 0;
   }
 
-  /* 2D Engineering Plots */
-  .svg-box {
-    background: var(--svg-bg);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    overflow: hidden;
-  }
-
-  .svg-box svg {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-
-  .dual-svg {
-    display: grid;
-    grid-template-columns: 340px minmax(0, 1fr);
-    gap: 14px;
-  }
-
+  /* 2D Physics Charts & Tables */
   .legend-strip {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px 18px;
-    align-items: center;
-    font-family: var(--font-mono);
-    font-size: 12px;
+    gap: 8px 18px;
+    margin-bottom: 12px;
+    font-size: 12.5px;
     color: var(--muted);
-    margin-bottom: 10px;
   }
-
   .legend-item {
     display: inline-flex;
     align-items: center;
     gap: 7px;
   }
-
   .legend-swatch {
     width: 16px;
     height: 3px;
     border-radius: 2px;
     display: inline-block;
   }
-
   .legend-swatch.dashed {
-    background: transparent;
+    background: none;
     border-top: 2px dashed var(--blue);
     height: 0;
   }
-
-  /* Notes & Formula Bars */
-  .note {
-    margin-top: 14px;
-    padding: 12px 14px;
-    border: 1px solid var(--border);
-    border-left: 4px solid var(--accent);
-    background: var(--surface-2);
-    font-size: 13px;
-    line-height: 1.52;
-    color: var(--ink-2);
-    border-radius: 0 8px 8px 0;
-  }
-
-  .note strong { color: var(--ink); }
-  .note.status-pass { border-left-color: var(--pass); }
-  .note.status-warn { border-left-color: var(--warn); }
-  .note.status-fail { border-left-color: var(--fail); }
-
-  .formula-bar {
-    margin-top: 14px;
-    padding: 11px 14px;
-    background: var(--surface-2);
+  .svg-box {
     border: 1px solid var(--border);
     border-radius: 8px;
-    font-family: var(--font-mono);
-    font-size: 12.5px;
-    color: var(--muted);
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px 18px;
-    justify-content: space-between;
+    background: var(--svg-bg);
+    overflow: hidden;
   }
-
-  .formula-bar span strong {
-    color: var(--ink);
+  .dual-svg {
+    display: grid;
+    grid-template-columns: 340px minmax(0, 1fr);
+    gap: 14px;
   }
-
-  /* ISO 10077-2 Curtain Wall U_cw Strip */
   .ucw-strip {
-    margin-top: 14px;
-    padding: 12px 14px;
-    border-radius: 9px;
-    border: 1px solid var(--border-strong);
-    background: var(--surface-2);
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 10px;
-    font-family: var(--font-mono);
-    font-size: 12.5px;
+    margin-top: 12px;
   }
-
+  .ucw-cell {
+    padding: 9px 12px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink-2);
+    font-variant-numeric: tabular-nums;
+  }
   .ucw-cell strong {
     display: block;
+    font-family: var(--font-sans);
     font-size: 11.5px;
-    color: var(--soft);
-    text-transform: uppercase;
+    color: var(--muted);
     margin-bottom: 2px;
   }
+  .formula-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    margin-top: 12px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink-2);
+    font-variant-numeric: tabular-nums;
+  }
 
-  /* Tables */
   .table-wrap {
     margin-top: 14px;
     overflow-x: auto;
     border: 1px solid var(--border);
-    border-radius: 9px;
-    background: var(--surface-2);
+    border-radius: 8px;
   }
-
   table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 12.5px;
-    font-family: var(--font-mono);
+    font-size: 13px;
   }
-
-  th {
+  th, td {
+    padding: 9px 11px;
+    border-bottom: 1px solid var(--border);
     text-align: left;
-    padding: 9px 10px;
-    background: var(--surface);
-    color: var(--soft);
+    white-space: nowrap;
+  }
+  th {
+    background: var(--surface-2);
+    font-weight: 600;
+    color: var(--muted);
     font-size: 12px;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    border-bottom: 1px solid var(--border);
-    white-space: nowrap;
   }
-
-  td {
-    padding: 8px 10px;
-    border-bottom: 1px solid var(--border);
-    color: var(--ink-2);
-    white-space: nowrap;
+  td.num-col, th.num-col {
+    text-align: right;
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
   }
-
   tr:last-child td { border-bottom: none; }
-  tr.cond-row td {
-    background: var(--fail-soft);
-    color: var(--fail);
-    font-weight: 700;
-  }
-  .num-col { text-align: right; }
+  tr.cond-row { background: var(--fail-soft); }
 
-  .hidden { display: none !important; }
-
-  /* Tutorial Footer & Citations */
-  .arch-tut-footer {
-    max-width: 1600px;
-    margin: 6px auto 0;
-    padding: 0 26px 36px;
-    width: 100%;
-    font-family: var(--font-sans);
-    color: var(--ink);
-  }
-
-  .arch-tut-box {
+  /* Single Floating Hover Tooltip */
+  .floating-tooltip {
+    position: fixed;
+    z-index: 60;
+    pointer-events: none;
+    max-width: 310px;
+    padding: 10px 13px;
+    border-radius: 8px;
     background: var(--surface);
-    backdrop-filter: blur(12px) saturate(130%);
-    -webkit-backdrop-filter: blur(12px) saturate(130%);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 22px 24px;
-    box-shadow: var(--shadow);
+    border: 1px solid var(--border-strong);
+    box-shadow: 0 10px 28px rgba(24, 24, 27, 0.14);
+    color: var(--ink);
+    font-size: 13px;
+    line-height: 1.45;
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 120ms ease, transform 120ms ease;
+  }
+  .floating-tooltip.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .tt-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 13.5px;
+    color: var(--ink);
+    margin-bottom: 3px;
+  }
+  .tt-spec {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .tt-val {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+    margin-bottom: 3px;
+  }
+  .tt-cite {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--blue);
   }
 
+  /* Footer Guide & Citations */
+  .arch-tut-footer {
+    max-width: 1560px;
+    margin: 0 auto;
+    padding: 0 24px 36px;
+  }
+  .arch-tut-box {
+    padding: 20px 22px;
+  }
   .arch-tut-head {
     display: flex;
     flex-wrap: wrap;
@@ -976,210 +875,99 @@
     align-items: baseline;
     gap: 10px;
     padding-bottom: 14px;
-    margin-bottom: 18px;
     border-bottom: 1px solid var(--border);
   }
-
   .arch-tut-eyebrow {
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: 11.5px;
     font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
     color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
   }
-
   .arch-tut-title {
     font-family: var(--font-display);
-    font-size: 19px;
+    font-size: 1.1rem;
     font-weight: 700;
-    margin: 4px 0 0;
+    color: var(--ink);
+    margin-top: 2px;
   }
-
   .arch-tut-code {
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: 11.5px;
     color: var(--muted);
   }
-
-  .arch-tut-grid {
-    display: grid;
-    grid-template-columns: 290px minmax(0, 1fr);
-    gap: 20px;
-    align-items: start;
-  }
-
-  .arch-tut-fig {
-    border: 1px solid var(--border);
-    border-radius: 9px;
-    padding: 12px;
-    background: var(--surface-2);
-    margin: 0;
-  }
-
-  .arch-tut-fig svg { display: block; width: 100%; height: auto; }
-  .arch-tut-figcap {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--muted);
-    margin-top: 8px;
-    text-align: center;
-  }
-
   .arch-tut-steps {
     list-style: none;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-    margin: 0;
+    margin: 16px 0 0;
     padding: 0;
-  }
-
-  .arch-tut-steps li {
-    border: 1px solid var(--border);
-    border-radius: 9px;
-    padding: 13px 15px;
-    background: var(--surface-2);
-    font-size: 13px;
-    line-height: 1.52;
-    color: var(--muted);
-  }
-
-  .arch-tut-steps li strong { color: var(--ink); }
-
-  .arch-tut-step-n {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--accent);
-    display: block;
-    margin-bottom: 5px;
-  }
-
-  .eq-matrix {
-    margin-top: 18px;
-    padding-top: 16px;
-    border-top: 1px solid var(--border);
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 14px;
   }
-
-  .eq-card {
-    background: var(--surface-2);
+  .arch-tut-steps li {
+    padding: 12px 14px;
+    border-radius: 8px;
     border: 1px solid var(--border);
-    border-radius: 9px;
-    padding: 14px 16px;
+    background: var(--surface-2);
+    font-size: 13.5px;
+    color: var(--ink-2);
   }
-
-  .eq-card-title {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--accent);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    margin-bottom: 8px;
-  }
-
-  .eq-card code {
+  .arch-tut-step-n {
     display: block;
     font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--ink);
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 8px 10px;
-    margin-bottom: 8px;
-    overflow-x: auto;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 4px;
   }
-
-  .eq-card p {
-    margin: 0;
-    font-size: 13px;
-    color: var(--muted);
-    line-height: 1.48;
-  }
-
   .arch-refs-block {
-    margin-top: 18px;
+    margin-top: 16px;
     padding-top: 14px;
     border-top: 1px solid var(--border);
-    font-size: 13px;
-    line-height: 1.55;
   }
-
   .arch-refs-title {
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 700;
-    letter-spacing: 0.07em;
-    text-transform: uppercase;
     color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
     margin-bottom: 8px;
   }
-
   .arch-refs-list {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 8px 18px;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 6px 18px;
     list-style: none;
     margin: 0;
     padding: 0;
   }
-
   .arch-refs-list li {
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: 11.5px;
     color: var(--muted);
   }
 
-  /* Responsive Breakpoints */
-  @media (max-width: 1180px) {
-    .workspace-grid {
-      grid-template-columns: 350px minmax(0, 1fr);
-    }
-    .kpi-row {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-    .dual-svg {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  @media (max-width: 960px) {
-    .topbar { position: static; padding: 14px 16px; }
-    .spec-strip { padding: 10px 16px; }
-    .wrap { padding: 16px 16px 26px; }
-    .workspace-grid { grid-template-columns: 1fr; gap: 16px; }
+  /* Responsive */
+  @media (max-width: 1160px) {
     .kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .dual-svg { grid-template-columns: 1fr; }
     .ucw-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .tab-bar {
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: thin;
-    }
-    .tab-btn { flex: 0 0 auto; white-space: nowrap; }
-    .arch-tut-footer { padding: 0 16px 26px; }
-    .arch-tut-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 960px) {
+    .topbar { padding: 12px 16px; }
+    .subbar { padding: 10px 16px; }
+    .wrap { padding: 14px 16px 22px; }
+    .workspace-grid { grid-template-columns: 1fr; gap: 16px; }
+    .arch-tut-footer { padding: 0 16px 28px; }
     .arch-tut-steps { grid-template-columns: 1fr; }
-    .eq-matrix { grid-template-columns: 1fr; }
+    input, select, textarea { font-size: 16px !important; }
   }
-
-  @media (max-width: 540px) {
-    .kpi-row,
-    .ucw-strip,
-    .ctrl-grid-2,
-    .seg-group.cols-3 {
-      grid-template-columns: 1fr;
-    }
-    .seg-group {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+  @media (max-width: 560px) {
+    .kpi-row { grid-template-columns: 1fr; }
+    .ucw-strip { grid-template-columns: 1fr; }
   }
-
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
       transition: none !important;
@@ -1187,114 +975,91 @@
     }
   }
 </style>
-
-<!-- ANTIGRAVITY_SIM_HEAD_START -->
-<link rel="stylesheet" href="../assets/antigravity-sim.css">
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
-<script src="../assets/antigravity-sim.js" defer></script>
-<!-- ANTIGRAVITY_SIM_HEAD_END -->
 </head>
 <body>
 
 <header class="topbar">
   <div class="topbar-inner">
-    <div class="brand-block">
-      <div class="brand-mark" aria-hidden="true">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="3" width="18" height="18" rx="2"></rect>
-          <line x1="9" y1="3" x2="9" y2="21"></line>
-          <line x1="15" y1="3" x2="15" y2="21"></line>
-          <line x1="3" y1="15" x2="21" y2="15"></line>
+    <div class="header-left">
+      <a class="back-link" href="../index.html" aria-label="Back to Workbench Index">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="15 18 9 12 15 6"></polyline>
         </svg>
-      </div>
-      <div>
-        <div class="eyebrow">
-          <span>Track 04 &bull; Envelope Physics Verification</span>
-          <span class="proto-chip">MHR-140 &middot; 1,400 &times; 4,000 mm</span>
-        </div>
-        <h1>Facade Physics Lab: 3D Mullion, Wind, Acoustic &amp; Hygrothermal Analyzer</h1>
+        <span>Index</span>
+      </a>
+      <div class="title-block">
+        <h1>Facade Physics Lab</h1>
+        <p class="title-sub">MHR-140 Unitized Curtain Wall &middot; 1,400 &times; 4,000 mm &middot; +140.0 m Crown</p>
       </div>
     </div>
 
     <div class="header-right">
-      <nav class="tab-bar" id="tabs" aria-label="Physics Modules">
-        <button class="tab-btn active" data-tab="hygro" type="button">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
-          </svg>
-          <span>1. Hygrothermal Glaser</span>
-        </button>
-        <button class="tab-btn" data-tab="wind" type="button">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M9.59 4.59A2 2 0 1 1 11 8H2"></path>
-            <path d="M12.59 19.41A2 2 0 1 0 14 16H2"></path>
-            <path d="M17.73 7.73A2.5 2.5 0 1 1 19.5 12H2"></path>
-          </svg>
-          <span>2. IS 875 Wind &amp; Mullion</span>
-        </button>
-        <button class="tab-btn" data-tab="acoustic" type="button">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M2 12h3l2-6 4 12 3-8 2 2h6"></path>
-          </svg>
-          <span>3. Acoustic OITC &amp; Rw</span>
-        </button>
-      </nav>
-
+      <div class="preset-group" role="group" aria-label="Scenario Presets">
+        <button type="button" class="preset-btn active" data-preset="monsoon">MHR-140 Mumbai Monsoon</button>
+        <button type="button" class="preset-btn" data-preset="delhi">Delhi Winter Reversal</button>
+        <button type="button" class="preset-btn" data-preset="acoustic">Arterial Acoustic Peak</button>
+      </div>
       <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle Light or Dark Theme">
         <svg id="themeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="4"></circle>
-          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
         </svg>
-        <span id="themeLabel">LIGHT</span>
+        <span id="themeLabel">DARK</span>
       </button>
     </div>
   </div>
 </header>
 
-<div class="spec-strip">
-  <div class="spec-strip-inner">
-    <span><strong>Locked Unitized Bay:</strong> 1,400 mm (W) &times; 4,000 mm (H) = 8.4 m / 6</span>
-    <span class="spec-sep">|</span>
-    <span><strong>Zone Split:</strong> 2,950 mm Vision IGU + 1,050 mm BIPV Spandrel</span>
-    <span class="spec-sep">|</span>
-    <span><strong>Crown Datum:</strong> +140.0 m (IS 875-3)</span>
-    <span class="spec-sep">|</span>
-    <span><strong>Alloy:</strong> 6063-T6 (E = 69,000 MPa) + PA66-GF25</span>
-    <span class="spec-sep">|</span>
-    <span><strong>Standards:</strong> IS 875-3 &middot; ISO 13788 &middot; EN ISO 10077-2 &middot; ASTM E1332</span>
+<div class="subbar">
+  <div class="subbar-inner">
+    <nav class="tab-bar" id="tabs" aria-label="Physics Modules">
+      <button class="tab-btn active" data-tab="hygro" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+        </svg>
+        <span>Hygrothermal Glaser</span>
+      </button>
+      <button class="tab-btn" data-tab="wind" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9.59 4.59A2 2 0 1 1 11 8H2"></path>
+          <path d="M12.59 19.41A2 2 0 1 0 14 16H2"></path>
+          <path d="M17.73 7.73A2.5 2.5 0 1 1 19.5 12H2"></path>
+        </svg>
+        <span>140m Wind &amp; Mullion</span>
+      </button>
+      <button class="tab-btn" data-tab="acoustic" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2 12h3l2-6 4 12 3-8 2 2h6"></path>
+        </svg>
+        <span>Acoustic OITC</span>
+      </button>
+    </nav>
+    <div class="datum-note">6063-T6 (E = 69,000 MPa) &middot; PA66-GF25 &middot; 2,950 mm Vision + 1,050 mm BIPV Spandrel</div>
   </div>
 </div>
 
 <main class="wrap">
   <div class="workspace-grid">
-    <!-- ==================================================================== -->
-    <!-- LEFT SIDEBAR: ACTIVE MODULE CONTROLS                                 -->
-    <!-- ==================================================================== -->
+    <!-- LEFT SIDEBAR -->
     <aside class="panel" id="sidebarPanel">
-      <!-- TAB 1 CONTROLS -->
+      <!-- TAB 1: HYGROTHERMAL GLASER -->
       <div id="ctrl-hygro">
         <div class="panel-h">
           <span class="panel-h-title">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line>
-              <line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line>
-              <line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line>
-              <line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line>
-              <line x1="17" y1="16" x2="23" y2="16"></line>
+              <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
             </svg>
-            Hygrothermal Boundary &amp; Stack
+            Hygrothermal Glaser
           </span>
           <span class="code-pill">ISO 13788</span>
         </div>
 
         <div class="ctrl">
-          <label for="hCity"><span>Indian City (Climate Zone)</span></label>
+          <label for="hCity"><span>City &amp; Climate Zone</span></label>
           <select id="hCity"></select>
         </div>
 
         <div class="ctrl">
-          <label><span>Seasonal Boundary Preset</span></label>
+          <label><span>Climate Season</span></label>
           <div class="seg-group" id="hSeasonGroup">
             <button type="button" class="seg-btn active" data-season="monsoon">Monsoon</button>
             <button type="button" class="seg-btn" data-season="summer">Summer</button>
@@ -1303,33 +1068,9 @@
           </div>
         </div>
 
-        <div class="ctrl-grid-2">
-          <div class="ctrl">
-            <label for="hTout"><span>T_out</span><span class="val" id="hToutLbl">34.0 &deg;C</span></label>
-            <input type="range" id="hTout" min="4" max="48" step="0.5" value="34" />
-          </div>
-          <div class="ctrl">
-            <label for="hRhout"><span>RH_out</span><span class="val" id="hRhoutLbl">85%</span></label>
-            <input type="range" id="hRhout" min="12" max="98" step="1" value="85" />
-          </div>
-          <div class="ctrl">
-            <label for="hTin"><span>T_in (AC)</span><span class="val" id="hTinLbl">23.0 &deg;C</span></label>
-            <input type="range" id="hTin" min="18" max="28" step="0.5" value="23" />
-          </div>
-          <div class="ctrl">
-            <label for="hRhin"><span>RH_in</span><span class="val" id="hRhinLbl">50%</span></label>
-            <input type="range" id="hRhin" min="30" max="75" step="1" value="50" />
-          </div>
-        </div>
-
         <div class="ctrl">
-          <label for="hAssembly"><span>Wall / Spandrel Assembly</span></label>
-          <select id="hAssembly"></select>
-        </div>
-
-        <div class="ctrl">
-          <label for="hInsul"><span>Thermal Insulation Material</span></label>
-          <select id="hInsul"></select>
+          <label for="hVcl"><span>VCL Side</span></label>
+          <select id="hVcl"></select>
         </div>
 
         <div class="ctrl">
@@ -1337,128 +1078,151 @@
           <input type="range" id="hInsulThk" min="40" max="200" step="5" value="100" />
         </div>
 
-        <div class="ctrl">
-          <label for="hVcl"><span>Vapor Retarder (VCL) Warm/Cold Side</span></label>
-          <select id="hVcl"></select>
-        </div>
-
-        <div class="ctrl">
-          <label for="hBracket"><span>Subframe Point Bridge &amp; IGU Spacer</span></label>
-          <select id="hBracket"></select>
-        </div>
-
-        <div class="ctrl">
-          <label><span>IGU Edge Spacer &psi;_g (EN ISO 10077-2)</span></label>
-          <div class="seg-group cols-2" id="hSpacerGroup">
-            <button type="button" class="seg-btn active" data-psi="0.032">Warm-Edge (&psi;=0.032)</button>
-            <button type="button" class="seg-btn" data-psi="0.080">Alu Spacer (&psi;=0.080)</button>
+        <details class="adv-drawer">
+          <summary>Advanced Parameters</summary>
+          <div class="adv-drawer-body">
+            <div class="ctrl-grid-2">
+              <div class="ctrl">
+                <label for="hTout"><span>T_out</span><span class="val" id="hToutLbl">34.0 &deg;C</span></label>
+                <input type="range" id="hTout" min="4" max="48" step="0.5" value="34" />
+              </div>
+              <div class="ctrl">
+                <label for="hRhout"><span>RH_out</span><span class="val" id="hRhoutLbl">85%</span></label>
+                <input type="range" id="hRhout" min="12" max="98" step="1" value="85" />
+              </div>
+              <div class="ctrl">
+                <label for="hTin"><span>T_in (AC)</span><span class="val" id="hTinLbl">23.0 &deg;C</span></label>
+                <input type="range" id="hTin" min="18" max="28" step="0.5" value="23" />
+              </div>
+              <div class="ctrl">
+                <label for="hRhin"><span>RH_in</span><span class="val" id="hRhinLbl">50%</span></label>
+                <input type="range" id="hRhin" min="30" max="75" step="1" value="50" />
+              </div>
+            </div>
+            <div class="ctrl">
+              <label for="hAssembly"><span>Wall / Spandrel Assembly</span></label>
+              <select id="hAssembly"></select>
+            </div>
+            <div class="ctrl">
+              <label for="hInsul"><span>Thermal Insulation Material</span></label>
+              <select id="hInsul"></select>
+            </div>
+            <div class="ctrl">
+              <label for="hBracket"><span>Subframe Point Bridge</span></label>
+              <select id="hBracket"></select>
+            </div>
+            <div class="ctrl">
+              <label><span>IGU Edge Spacer &psi;_g</span></label>
+              <div class="seg-group cols-2" id="hSpacerGroup">
+                <button type="button" class="seg-btn active" data-psi="0.032">Warm-Edge (0.032)</button>
+                <button type="button" class="seg-btn" data-psi="0.080">Alu Spacer (0.080)</button>
+              </div>
+            </div>
           </div>
-        </div>
+        </details>
 
         <div id="hNote" class="note"></div>
       </div>
 
-      <!-- TAB 2 CONTROLS -->
+      <!-- TAB 2: 140M WIND & MULLION -->
       <div id="ctrl-wind" class="hidden">
         <div class="panel-h">
           <span class="panel-h-title">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
-              <path d="M2 17l10 5 10-5"></path>
-              <path d="M2 12l10 5 10-5"></path>
+              <path d="M9.59 4.59A2 2 0 1 1 11 8H2"></path>
+              <path d="M12.59 19.41A2 2 0 1 0 14 16H2"></path>
+              <path d="M17.73 7.73A2.5 2.5 0 1 1 19.5 12H2"></path>
             </svg>
-            IS 875 Wind &amp; 6063-T6 Mullion
+            140m Wind &amp; Mullion
           </span>
           <span class="code-pill">IS 875 Pt 3</span>
         </div>
 
         <div class="ctrl">
-          <label for="wCity"><span>Indian City (V_b &amp; Seismic Zone)</span></label>
+          <label for="wCity"><span>City (V_b &amp; Seismic Zone)</span></label>
           <select id="wCity"></select>
         </div>
 
         <div class="ctrl">
-          <label><span>k_2 Terrain / Code Basis</span></label>
-          <div class="seg-group cols-2" id="wK2BasisGroup">
-            <button type="button" class="seg-btn active" data-basis="2015">IS 875-3:2015 T2</button>
-            <button type="button" class="seg-btn" data-basis="1987c">Cat 3 Class C (&gt;50m)</button>
-          </div>
-        </div>
-
-        <div class="ctrl" id="wTerrainWrap">
-          <label><span>Terrain Category (IS 875 Table 2)</span></label>
-          <div class="seg-group" id="wTerrainGroup">
-            <button type="button" class="seg-btn" data-cat="1">Cat 1</button>
-            <button type="button" class="seg-btn" data-cat="2">Cat 2</button>
-            <button type="button" class="seg-btn active" data-cat="3">Cat 3</button>
-            <button type="button" class="seg-btn" data-cat="4">Cat 4</button>
-          </div>
-        </div>
-
-        <div class="ctrl">
-          <label><span>Cladding Zone (C_pe - C_pi, C_pi = +0.2)</span></label>
-          <div class="seg-group cols-3" id="wZoneGroup">
-            <button type="button" class="seg-btn" data-zone="interior">Interior (1.0)</button>
-            <button type="button" class="seg-btn" data-zone="edge">Edge (1.4)</button>
-            <button type="button" class="seg-btn active" data-zone="corner">Corner (2.0)</button>
-          </div>
-        </div>
-
-        <div class="ctrl">
-          <label><span>Tributary Load Distribution (CWCT / EN 13830)</span></label>
-          <div class="seg-group cols-2" id="wDistGroup">
-            <button type="button" class="seg-btn active" data-dist="uniform">Uniform UDL (5wL&sup4;/384EI)</button>
-            <button type="button" class="seg-btn" data-dist="trap">Trapezoidal Cladding</button>
-          </div>
-        </div>
-
-        <div class="ctrl">
-          <label><span>Risk &amp; Coastal Cyclonic Factors (k_1, k_4)</span></label>
-          <div class="seg-group cols-2" id="wFactorGroup">
-            <button type="button" class="seg-btn active" data-fac="std">Std 50yr (k1=1.0, k4=1.0)</button>
-            <button type="button" class="seg-btn" data-fac="cyc">100yr/Cyc (k1=1.07, k4=city)</button>
-          </div>
-        </div>
-
-        <div class="ctrl">
-          <label for="wHeight"><span>Facade Elevation Height (z)</span><span class="val" id="wHeightLbl">140 m</span></label>
+          <label for="wHeight"><span>Floor Height (z)</span><span class="val" id="wHeightLbl">140 m</span></label>
           <input type="range" id="wHeight" min="10" max="240" step="5" value="140" />
         </div>
 
         <div class="ctrl">
-          <label for="wSpan"><span>Mullion Clear Span / F2F (L)</span><span class="val" id="wSpanLbl">4.0 m</span></label>
-          <input type="range" id="wSpan" min="3.0" max="6.0" step="0.1" value="4.0" />
-        </div>
-
-        <div class="ctrl">
-          <label for="wWidth"><span>Unitized Module Width (B)</span><span class="val" id="wWidthLbl">1.40 m</span></label>
-          <input type="range" id="wWidth" min="1.0" max="2.4" step="0.05" value="1.40" />
-        </div>
-
-        <div class="ctrl">
-          <label for="wProfile"><span>6063-T6 Mullion Section Depth</span></label>
+          <label for="wProfile"><span>Mullion Depth (6063-T6)</span></label>
           <select id="wProfile"></select>
         </div>
+
+        <details class="adv-drawer">
+          <summary>Advanced Parameters</summary>
+          <div class="adv-drawer-body">
+            <div class="ctrl">
+              <label><span>k_2 Terrain / Code Basis</span></label>
+              <div class="seg-group cols-2" id="wK2BasisGroup">
+                <button type="button" class="seg-btn active" data-basis="2015">IS 875-3:2015 T2</button>
+                <button type="button" class="seg-btn" data-basis="1987c">Cat 3 Class C</button>
+              </div>
+            </div>
+            <div class="ctrl" id="wTerrainWrap">
+              <label><span>Terrain Category</span></label>
+              <div class="seg-group" id="wTerrainGroup">
+                <button type="button" class="seg-btn" data-cat="1">Cat 1</button>
+                <button type="button" class="seg-btn" data-cat="2">Cat 2</button>
+                <button type="button" class="seg-btn active" data-cat="3">Cat 3</button>
+                <button type="button" class="seg-btn" data-cat="4">Cat 4</button>
+              </div>
+            </div>
+            <div class="ctrl">
+              <label><span>Cladding Zone (C_pe - C_pi)</span></label>
+              <div class="seg-group cols-3" id="wZoneGroup">
+                <button type="button" class="seg-btn" data-zone="interior">Interior (1.0)</button>
+                <button type="button" class="seg-btn" data-zone="edge">Edge (1.4)</button>
+                <button type="button" class="seg-btn active" data-zone="corner">Corner (2.0)</button>
+              </div>
+            </div>
+            <div class="ctrl">
+              <label><span>Tributary Load Model</span></label>
+              <div class="seg-group cols-2" id="wDistGroup">
+                <button type="button" class="seg-btn active" data-dist="uniform">Uniform UDL</button>
+                <button type="button" class="seg-btn" data-dist="trap">Trapezoidal</button>
+              </div>
+            </div>
+            <div class="ctrl">
+              <label><span>Risk &amp; Cyclonic Factors</span></label>
+              <div class="seg-group cols-2" id="wFactorGroup">
+                <button type="button" class="seg-btn active" data-fac="std">Std (k1=1.0)</button>
+                <button type="button" class="seg-btn" data-fac="cyc">100yr/Cyc</button>
+              </div>
+            </div>
+            <div class="ctrl">
+              <label for="wSpan"><span>Mullion Span / F2F (L)</span><span class="val" id="wSpanLbl">4.0 m</span></label>
+              <input type="range" id="wSpan" min="3.0" max="6.0" step="0.1" value="4.0" />
+            </div>
+            <div class="ctrl">
+              <label for="wWidth"><span>Module Width (B)</span><span class="val" id="wWidthLbl">1.40 m</span></label>
+              <input type="range" id="wWidth" min="1.0" max="2.4" step="0.05" value="1.40" />
+            </div>
+          </div>
+        </details>
 
         <div id="wNote" class="note"></div>
       </div>
 
-      <!-- TAB 3 CONTROLS -->
+      <!-- TAB 3: ACOUSTIC OITC -->
       <div id="ctrl-acoustic" class="hidden">
         <div class="panel-h">
           <span class="panel-h-title">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
               <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
             </svg>
-            Acoustic Environment &amp; IGU Physics
+            Acoustic OITC
           </span>
           <span class="code-pill">ASTM E1332</span>
         </div>
 
         <div class="ctrl">
-          <label for="aEnv"><span>Exterior Urban Noise Spectrum</span></label>
+          <label for="aEnv"><span>Traffic Noise</span></label>
           <select id="aEnv"></select>
         </div>
 
@@ -1468,83 +1232,83 @@
         </div>
 
         <div class="ctrl">
-          <label for="aGlaz"><span>Vision Glazing Assembly</span></label>
+          <label for="aGlaz"><span>Glazing Assembly</span></label>
           <select id="aGlaz"></select>
         </div>
 
         <div class="ctrl">
-          <label><span>Cavity Gas &amp; PVB Damping</span></label>
-          <div class="seg-group cols-2" id="aGasGroup">
-            <button type="button" class="seg-btn active" data-gas="ar">Argon 90% Cavity</button>
-            <button type="button" class="seg-btn" data-gas="air">Dry Air Cavity</button>
-          </div>
-        </div>
-
-        <div class="ctrl">
-          <label for="aWall"><span>Opaque Spandrel / Wall Makeup</span></label>
-          <select id="aWall"></select>
-        </div>
-
-        <div class="ctrl">
-          <label for="aWwr"><span>Facade Vision Ratio (WWR)</span><span class="val" id="aWwrLbl">40%</span></label>
+          <label for="aWwr"><span>Vision Ratio (WWR)</span><span class="val" id="aWwrLbl">40%</span></label>
           <input type="range" id="aWwr" min="20" max="80" step="5" value="40" />
         </div>
 
-        <div class="ctrl">
-          <label for="aRoom"><span>Indoor Criterion (NBC Pt 8 Sec 4)</span></label>
-          <select id="aRoom"></select>
-        </div>
+        <details class="adv-drawer">
+          <summary>Advanced Parameters</summary>
+          <div class="adv-drawer-body">
+            <div class="ctrl">
+              <label><span>Cavity Gas Fill</span></label>
+              <div class="seg-group cols-2" id="aGasGroup">
+                <button type="button" class="seg-btn active" data-gas="ar">Argon 90%</button>
+                <button type="button" class="seg-btn" data-gas="air">Dry Air</button>
+              </div>
+            </div>
+            <div class="ctrl">
+              <label for="aWall"><span>Opaque Spandrel / Wall</span></label>
+              <select id="aWall"></select>
+            </div>
+            <div class="ctrl">
+              <label for="aRoom"><span>Indoor Criterion (NBC Pt 8)</span></label>
+              <select id="aRoom"></select>
+            </div>
+          </div>
+        </details>
 
         <div id="aNote" class="note"></div>
       </div>
     </aside>
 
-    <!-- ==================================================================== -->
-    <!-- RIGHT STAGE: KPI STRIP + TRUE 3D CUTAWAY + 2D ENGINEERING CURVES     -->
-    <!-- ==================================================================== -->
+    <!-- RIGHT STAGE -->
     <div class="stage-col">
-      <!-- KPI STRIPS (1 visible per tab) -->
+      <!-- 3-4 KPI CARDS -->
       <div class="kpi-row" id="hKpis"></div>
       <div class="kpi-row hidden" id="wKpis"></div>
       <div class="kpi-row hidden" id="aKpis"></div>
 
-      <!-- TRUE 3D PROJECTED WALL & MULLION ASSEMBLY CUTAWAY -->
-      <section class="canvas-frame" aria-label="3D Projected Wall and Mullion Assembly Cutaway">
+      <!-- 3D CUTAWAY VIEWPORT -->
+      <section class="canvas-frame" aria-label="3D Wall and Mullion Assembly Cutaway">
         <div class="stage-toolbar">
-          <div class="stage-title-wrap">
-            <div class="stage-hint">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
-                <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
-                <line x1="12" y1="22.08" x2="12" y2="12"></line>
-              </svg>
-              <span><strong>True 3D (x, y, z) Projected Cutaway</strong> &mdash; Drag to orbit &middot; Scroll/Buttons to zoom &middot; Hover or click any layer</span>
-            </div>
+          <div class="stage-hint">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+              <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+              <line x1="12" y1="22.08" x2="12" y2="12"></line>
+            </svg>
+            <span><strong>3D Assembly Cutaway</strong> &mdash; Drag to orbit &middot; Hover any layer for live physics</span>
           </div>
 
           <div class="stage-controls">
             <div class="explode-wrap">
-              <label for="explodeSlider">Explode <span class="val" id="explodeLbl">0%</span></label>
+              <label for="explodeSlider">Explode</label>
               <input type="range" id="explodeSlider" min="0" max="100" step="2" value="0" aria-label="Explode Assembly Layers" />
+              <span class="val" id="explodeLbl">0%</span>
             </div>
-            <button type="button" class="tool-btn active" id="toggleWindVecBtn" title="Toggle 3D Wind Pressure Vectors">Wind p_z</button>
-            <button type="button" class="tool-btn" id="zoomOutBtn" aria-label="Zoom out 3D cutaway">-</button>
-            <button type="button" class="tool-btn" id="zoomInBtn" aria-label="Zoom in 3D cutaway">+</button>
-            <button type="button" class="tool-btn" id="resetCamBtn">Reset Orbit</button>
+            <button type="button" class="tool-btn active" id="toggleWindVecBtn">Wind Vectors</button>
+            <button type="button" class="tool-btn" id="pinLabelsBtn" aria-pressed="false">Pin All Labels</button>
+            <button type="button" class="tool-btn" id="zoomOutBtn" aria-label="Zoom out">-</button>
+            <button type="button" class="tool-btn" id="zoomInBtn" aria-label="Zoom in">+</button>
+            <button type="button" class="tool-btn" id="resetCamBtn">Reset</button>
           </div>
         </div>
 
         <div class="stage-quickbar">
           <div class="quick-depths">
-            <span class="quick-lbl">6063-T6 Mullion Depth:</span>
+            <span class="quick-lbl">Mullion Depth:</span>
             <button type="button" class="mini-pill" data-mdepth="al175">175 mm</button>
-            <button type="button" class="mini-pill active" data-mdepth="al210">210 mm</button>
-            <button type="button" class="mini-pill" data-mdepth="al250">250 mm</button>
+            <button type="button" class="mini-pill" data-mdepth="al210">210 mm</button>
+            <button type="button" class="mini-pill active" data-mdepth="al250">250 mm</button>
             <button type="button" class="mini-pill" data-mdepth="al285">285 mm</button>
           </div>
-
           <div class="quick-depths">
-            <span class="quick-lbl">Camera View:</span>
+            <span class="quick-lbl">View:</span>
             <button type="button" class="mini-pill active" data-cam="iso">3/4 Cutaway</button>
             <button type="button" class="mini-pill" data-cam="section">Mullion Edge</button>
             <button type="button" class="mini-pill" data-cam="spandrel">BIPV Spandrel</button>
@@ -1553,30 +1317,29 @@
         </div>
 
         <div class="canvas-viewport">
-          <canvas id="facade3dCanvas" width="1120" height="530" aria-label="Interactive 3D extruded mullion and hygrothermal wall assembly cutaway"></canvas>
+          <canvas id="facade3dCanvas" width="1120" height="500" aria-label="Interactive 3D extruded mullion and hygrothermal wall assembly cutaway"></canvas>
         </div>
 
         <div class="inspector-bar" id="layerInspector">
           <div class="inspector-main">
-            <span class="inspector-tag" id="inspTag">3D LAYER INSPECTOR</span>
-            <span class="inspector-name" id="inspName">Hover or click any component in the 3D cutaway</span>
+            <span class="inspector-tag" id="inspTag">ASSEMBLY LIVE</span>
+            <span class="inspector-name" id="inspName">Hover any 3D layer or 2D curve node to inspect</span>
           </div>
-          <span class="inspector-specs" id="inspSpecs">Synced live: 1,400 &times; 4,000 mm MHR-140 module &middot; PA66-GF25 thermal break &middot; BIPV Spandrel</span>
+          <span class="inspector-specs" id="inspSpecs">1,400 &times; 4,000 mm MHR-140 module &middot; PA66-GF25 thermal break</span>
         </div>
 
         <div class="legend-bar">
-          <span class="leg-item"><i class="swatch" style="background:#64748b"></i>6063-T6 Mullion Box + Bead</span>
-          <span class="leg-item"><i class="swatch" style="background:#f59e0b"></i>PA66-GF25 Thermal Break</span>
-          <span class="leg-item"><i class="swatch" style="background:#38bdf8"></i>Vision IGU + Acoustic PVB</span>
-          <span class="leg-item"><i class="swatch" style="background:#1e3a8a"></i>1,050 mm BIPV Spandrel</span>
-          <span class="leg-item"><i class="swatch" style="background:#ca8a04"></i>Mineral Wool / PUR</span>
-          <span class="leg-item"><i class="swatch" style="background:#e05a36"></i>VCL (Dynamic Warm/Cold)</span>
-          <span class="leg-item"><i class="swatch" style="background:#22d3ee"></i>Wind Vectors (p_z)</span>
-          <span class="leg-item"><i class="swatch" style="background:#ef4444"></i>Condensation (P_v &ge; P_sat)</span>
+          <span class="leg-item"><i class="swatch" style="background:#71717A"></i>6063-T6 Mullion</span>
+          <span class="leg-item"><i class="swatch" style="background:#D97706"></i>PA66-GF25 Break</span>
+          <span class="leg-item"><i class="swatch" style="background:#1D4ED8"></i>Vision IGU / BIPV</span>
+          <span class="leg-item"><i class="swatch" style="background:#CA8A04"></i>Insulation Core</span>
+          <span class="leg-item"><i class="swatch" style="background:#B85028"></i>VCL Membrane</span>
+          <span class="leg-item"><i class="swatch" style="background:#0284C7"></i>Wind Vectors</span>
+          <span class="leg-item"><i class="swatch" style="background:#B91C1C"></i>Condensation Zone</span>
         </div>
       </section>
 
-      <!-- TAB 1: HYGROTHERMAL 2D PLOT + ISO 10077-2 + TABLE -->
+      <!-- TAB 1 STAGE: HYGROTHERMAL 2D PLOT -->
       <section class="panel" id="stage-hygro">
         <div class="panel-h">
           <span class="panel-h-title">
@@ -1584,21 +1347,21 @@
               <rect x="3" y="3" width="18" height="18" rx="2"></rect>
               <path d="M3 15l5-5 4 4 9-9"></path>
             </svg>
-            Synchronized Wall Section, Temperature &amp; ISO 13788 Glaser Plot
+            Wall Section &amp; ISO 13788 Glaser Curve
           </span>
-          <span class="code-pill">ISO 6946 + Magnus-Tetens + EN ISO 10077-2</span>
+          <span class="code-pill">ISO 6946 + EN ISO 10077-2</span>
         </div>
 
         <div class="legend-strip">
           <span class="legend-item"><span class="legend-swatch" style="background:var(--accent)"></span>Temperature T(x)</span>
           <span class="legend-item"><span class="legend-swatch dashed"></span>Dewpoint T_dew(x)</span>
-          <span class="legend-item"><span class="legend-swatch" style="background:var(--blue)"></span>P_sat(T) Envelope</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:var(--blue)"></span>P_sat(T)</span>
           <span class="legend-item"><span class="legend-swatch" style="background:var(--pass)"></span>Vapor Pressure P_v(x)</span>
-          <span class="legend-item"><span class="legend-swatch" style="background:var(--fail)"></span>Condensation Zone (P_v &ge; P_sat)</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:var(--fail)"></span>Condensation</span>
         </div>
 
         <div class="svg-box">
-          <svg id="hSvg" viewBox="0 0 980 500" role="img" aria-label="Hygrothermal wall section and ISO 13788 Glaser diagram"></svg>
+          <svg id="hSvg" viewBox="0 0 980 480" role="img" aria-label="Hygrothermal wall section and ISO 13788 Glaser diagram"></svg>
         </div>
 
         <div class="ucw-strip" id="hUcwStrip"></div>
@@ -1613,7 +1376,6 @@
                 <th class="num-col">&lambda; (W/mK)</th>
                 <th class="num-col">R (m&sup2;K/W)</th>
                 <th class="num-col">s_d (m)</th>
-                <th class="num-col">Z (GPa&middot;m&sup2;s/kg)</th>
                 <th class="num-col">T (&deg;C)</th>
                 <th class="num-col">T_dew (&deg;C)</th>
                 <th class="num-col">P_sat (Pa)</th>
@@ -1626,7 +1388,7 @@
         </div>
       </section>
 
-      <!-- TAB 2: WIND 2D MULLION SECTION + DEFLECTION + WIND PROFILE -->
+      <!-- TAB 2 STAGE: WIND 2D MULLION & DEFLECTION -->
       <section class="panel hidden" id="stage-wind">
         <div class="panel-h">
           <span class="panel-h-title">
@@ -1634,7 +1396,7 @@
               <rect x="3" y="3" width="7" height="18"></rect>
               <rect x="14" y="3" width="7" height="18"></rect>
             </svg>
-            6063-T6 Mullion CAD Section, Uniform vs Trapezoidal Deflection &amp; Height Profile
+            6063-T6 Mullion Section, Deflection &amp; IS 875 Wind Profile
           </span>
           <span class="code-pill">IS 875-3 + CWCT / IS 8147</span>
         </div>
@@ -1651,23 +1413,23 @@
         <div class="formula-bar" id="wFormulaBar"></div>
       </section>
 
-      <!-- TAB 3: ACOUSTIC 2D 1/3-OCTAVE SPECTRUM + TABLE -->
+      <!-- TAB 3 STAGE: ACOUSTIC 2D SPECTRUM -->
       <section class="panel hidden" id="stage-acoustic">
         <div class="panel-h">
           <span class="panel-h-title">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
             </svg>
-            1/3-Octave Spectral Transmission Loss (80 Hz &ndash; 4,000 Hz), f_0 &amp; f_c Analysis
+            1/3-Octave Spectral Transmission Loss (80 Hz &ndash; 4,000 Hz)
           </span>
           <span class="code-pill">ASTM E1332 + ISO 717-1</span>
         </div>
 
         <div class="legend-strip">
-          <span class="legend-item"><span class="legend-swatch" style="background:var(--accent)"></span>Outdoor Spectrum L_out (dB)</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:var(--accent)"></span>Outdoor L_out (dB)</span>
           <span class="legend-item"><span class="legend-swatch" style="background:var(--blue)"></span>Composite TL_comp (dB)</span>
-          <span class="legend-item"><span class="legend-swatch" style="background:var(--pass)"></span>Indoor Residual L_in (dB)</span>
-          <span class="legend-item"><span class="legend-swatch dashed"></span>NBC Target / f_0 &amp; f_c Dips</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:var(--pass)"></span>Indoor L_in (dB)</span>
+          <span class="legend-item"><span class="legend-swatch dashed"></span>NBC Target / f_0 &amp; f_c</span>
         </div>
 
         <div class="svg-box">
@@ -1699,77 +1461,42 @@
   </div>
 </main>
 
+<div id="floatingTooltip" class="floating-tooltip" role="tooltip" aria-hidden="true"></div>
+
 <!-- ARCH_TUTORIAL_FOOTER_START -->
-<footer class="arch-tut-footer" aria-label="Simulator Tutorial, Governing Equations and Standards">
+<footer class="arch-tut-footer" aria-label="Guide and Governing Standards">
   <div class="arch-tut-box">
     <div class="arch-tut-head">
       <div>
-        <div class="arch-tut-eyebrow">Illustrated Engineering Guide &amp; Governing Equations</div>
-        <div class="arch-tut-title">MHR-140 Unitized Mullion, Hygrothermal Glaser &amp; Acoustic Isolation Reference</div>
+        <div class="arch-tut-eyebrow">Engineering Guide &amp; Governing Equations</div>
+        <div class="arch-tut-title">MHR-140 Unitized Mullion, Hygrothermal Glaser &amp; Acoustic Isolation</div>
       </div>
-      <div class="arch-tut-code">IS 875 (Pt 3):2015 &middot; ISO 13788:2012 &middot; ISO 6946 &middot; EN ISO 10077-2 &middot; ASTM E1332 / E90 &middot; ISO 717-1 &middot; NBC 2016 Pt 8</div>
+      <div class="arch-tut-code">ISO 13788:2012 &middot; ISO 6946 &middot; EN ISO 10077-2 &middot; IS 875 (Pt 3):2015 &middot; ASTM E1332 &middot; ISO 717-1 &middot; NBC 2016 Pt 8 Sec 4</div>
     </div>
 
-    <div class="arch-tut-grid">
-      <figure class="arch-tut-fig">
-        <svg viewBox="0 0 260 155" fill="none" stroke="currentColor" stroke-width="1.3" role="img" aria-label="ISO 13788 Glaser saturation vs actual vapor curve">
-          <line x1="34" y1="18" x2="34" y2="124"/>
-          <line x1="34" y1="124" x2="238" y2="124"/>
-          <path d="M34 30 Q130 56 232 98" stroke="currentColor" stroke-width="1.8"/>
-          <path d="M34 38 L86 96 L232 110" stroke="#e05a36" stroke-width="1.8" stroke-dasharray="4 2"/>
-          <circle cx="86" cy="96" r="3" fill="#e05a36"/>
-          <text x="172" y="72" fill="currentColor" stroke="none" font-family="Fira Code" font-size="9">P_sat(T)</text>
-          <text x="82" y="114" fill="#e05a36" stroke="none" font-family="Fira Code" font-size="9">P_v (Ext VCL)</text>
-          <text x="135" y="142" text-anchor="middle" fill="currentColor" stroke="none" font-family="Fira Code" font-size="8.5">VAPOR RESISTANCE s_d (m)</text>
-        </svg>
-        <figcaption class="arch-tut-figcap">Glaser Envelope: Keep P_v(x) &lt; P_sat(T) Under Monsoon Reversal</figcaption>
-      </figure>
-
-      <ol class="arch-tut-steps">
-        <li><span class="arch-tut-step-n">01 &middot; Orbit &amp; Explode the 3D Cutaway</span>Drag the 3D <code>1,400 &times; 4,000 mm</code> module to inspect the extruded <code>6063-T6</code> mullion box, <code>PA66-GF25</code> thermal break, Vision IGU, and <code>1,050 mm</code> BIPV Shadow-Box. Slide <strong>Explode</strong> to separate every stratum.</li>
-        <li><span class="arch-tut-step-n">02 &middot; Test Indian Monsoon Vapor Reversal (Tab 1)</span>Compare Mumbai Monsoon (<code>34&deg;C / 85% RH</code> inward toward <code>23&deg;C / 50% RH</code>) against Delhi Winter (<code>6&deg;C</code> outward). Toggle Exterior Al-Foil vs Interior PE VCL to watch the 3D VCL shift sides and trigger/clear the red Condensation Plane.</li>
-        <li><span class="arch-tut-step-n">03 &middot; Check 140 m Wind &amp; Distribution Model (Tab 2)</span>Test <code>175 / 210 / 250 / 285 mm</code> mullions at <code>z = 140 m</code> across Uniform UDL vs Trapezoidal cladding distribution against <code>min(L/175, 19 mm)</code> per CWCT/IS 8147, and compare <code>IS 875-3:2015</code> vs <code>Cat 3 Class C</code>.</li>
-        <li><span class="arch-tut-step-n">04 &middot; Tune OITC &amp; Coincidence Damping (Tab 3)</span>Inspect the mass-air-mass dip <code>f_0</code> and coincidence dip <code>f_c</code> across 18 third-octave bands; verify Acoustic PVB damps the <code>2 kHz</code> glass dip to clear <code>OITC &ge; 32 dB</code> and <code>NBC Pt 8 Sec 4</code> indoor targets.</li>
-      </ol>
-    </div>
-
-    <div class="eq-matrix">
-      <div class="eq-card">
-        <div class="eq-card-title">1. Hygrothermal Glaser (ISO 13788 / ISO 6946)</div>
-        <code>P_sat(T) = 610.5 &middot; exp(17.269&middot;T / (237.3 + T)) &nbsp;|&nbsp; Z_i = &mu;_i&middot;d_i / &delta;_0</code>
-        <p>Where <code>&delta;_0 = 2.0 &times; 10^-10 kg/(m&middot;s&middot;Pa)</code> and <code>R_i = d_i / &lambda;_i</code>. Monsoon exterior air (<code>34&deg;C, 85% RH &rarr; P_v = 4,519 Pa</code>) drives vapor inward toward cooled offices (<code>23&deg;C, 50% RH &rarr; 1,404 Pa</code>); condensation triggers wherever <code>P_v(x) &ge; P_sat(T(x))</code>.</p>
-      </div>
-
-      <div class="eq-card">
-        <div class="eq-card-title">2. Thermal Bridging &amp; Whole-Module U_cw (EN ISO 10077-2)</div>
-        <code>U_cw = (A_g&middot;U_g + A_p&middot;U_p + A_f&middot;U_f + l_g&middot;&psi;_g + l_p&middot;&psi;_p) / A_total</code>
-        <p>Area-weights the <code>3.82 m&sup2;</code> Vision IGU, <code>1.28 m&sup2;</code> BIPV Spandrel (<code>U_p = U_0 + &Delta;U_f</code>), <code>0.50 m&sup2;</code> PA66-broken frame, and warm-edge spacer linear transmittance (<code>&psi;_g = 0.032</code> vs aluminum <code>0.080 W/mK</code>).</p>
-      </div>
-
-      <div class="eq-card">
-        <div class="eq-card-title">3. Wind Suction &amp; Mullion Deflection (IS 875-3 / IS 8147)</div>
-        <code>p_z = 0.6&middot;V_z&sup2;, V_z = V_b&middot;k_1&middot;k_2&middot;k_3&middot;k_4 &nbsp;|&nbsp; &delta;_UDL = 5&middot;w&middot;L^4 / (384&middot;E&middot;I)</code>
-        <p>With <code>E = 69,000 MPa</code> for <code>6063-T6</code> aluminum and limit <code>min(L/175, 19 mm)</code>. Uniform distribution assumes full width <code>w = p_d&middot;B</code>; 45&deg; panel tributary trapezoidal loading reduces mid-span deflection by <code>&phi;_trap = (25 - 40&alpha;&sup2; + 16&alpha;^4)/25</code> (<code>&alpha; = B/2L</code>).</p>
-      </div>
-
-      <div class="eq-card">
-        <div class="eq-card-title">4. Acoustic Resonance &amp; Coincidence (ASTM E1332 / ISO 717-1)</div>
-        <code>f_0 = 60&middot;&radic;((1/m_1 + 1/m_2) / d_air) &nbsp;|&nbsp; f_c = 12,000 / h_mm</code>
-        <p>Evaluated across 18 one-third octave bands (<code>80&ndash;4,000 Hz</code>) for <code>OITC</code> and 16 bands (<code>100&ndash;3,150 Hz</code>) for <code>R_w (C; C_tr)</code>. Acoustic PVB interlayers damp the critical coincidence dip near <code>f_c</code> to satisfy urban arterial <code>OITC &ge; 32 dB</code> and <code>NBC Pt 8 &le; 38&ndash;40 dBA</code>.</p>
-      </div>
-    </div>
+    <ol class="arch-tut-steps">
+      <li>
+        <span class="arch-tut-step-n">01 &middot; Inspect 3D Cutaway &amp; Hover Physics</span>
+        Orbit or explode the <code>1,400 &times; 4,000 mm</code> unitized module and hover any 3D layer or 2D curve node to read its live spec, calculated value, and code citation. Toggle <strong>Pin All Labels</strong> when exporting screenshots.
+      </li>
+      <li>
+        <span class="arch-tut-step-n">02 &middot; Test Monsoon Reversal &amp; 140 m Wind</span>
+        Compare <strong>Mumbai Monsoon</strong> (inward <code>+3,115 Pa</code> drive requiring exterior Al-foil VCL) against <strong>Delhi Winter Reversal</strong>, then check <code>175&ndash;285 mm</code> 6063-T6 mullions at <code>z = 140 m</code> against <code>min(L/175, 19 mm)</code>.
+      </li>
+      <li>
+        <span class="arch-tut-step-n">03 &middot; Verify OITC &amp; Coincidence Damping</span>
+        Inspect the mass-air-mass dip <code>f_0</code> and coincidence dip <code>f_c</code> across 18 third-octave bands; confirm Acoustic PVB damps the <code>2 kHz</code> dip to achieve <code>OITC &ge; 32 dB</code> and <code>NBC 2016 Pt 8 Sec 4</code> indoor targets.
+      </li>
+    </ol>
 
     <div class="arch-refs-block">
-      <div class="arch-refs-title">Governing Standards &amp; Engineering Citations</div>
+      <div class="arch-refs-title">Governing Standards &amp; Code Citations</div>
       <ul class="arch-refs-list">
-        <li>IS 875 (Part 3):2015 &amp; 1987 Table 2 &mdash; Basic wind speeds V_b, terrain factor k_2 (Cat 1&ndash;4 / Class C), risk/cyclonic factors k_1, k_4 &amp; cladding C_pe &minus; C_pi</li>
-        <li>IS 8147:1976 &amp; BS EN 13830 / CWCT &mdash; Structural aluminum 6063-T6 (E = 69,000 MPa), min(L/175, 19 mm) deflection &amp; trapezoidal load distribution</li>
-        <li>ISO 13788:2012 &mdash; Hygrothermal Glaser vapor diffusion (&delta;_0 = 2&times;10^-10 kg/m&middot;s&middot;Pa), Magnus-Tetens P_sat(T) &amp; surface factor f_Rsi</li>
-        <li>ISO 6946:2017 &amp; EN ISO 10077-2 &mdash; Multi-layer thermal resistance R_i, ventilated cavity §6.9, point &chi; &amp; linear &psi; framing thermal transmittance</li>
-        <li>ASTM E1332 &amp; ASTM E90 / E413 &mdash; 1/3-octave Outdoor-Indoor Transmission Class (OITC, 80&ndash;4,000 Hz) &amp; Sound Transmission Class (STC)</li>
-        <li>ISO 717-1 &amp; NBC 2016 (SP 7:2016) Part 8 Sec 4 &mdash; Weighted sound reduction index R_w (C; C_tr) &amp; indoor Grade-A acoustic criteria (35&ndash;40 dBA)</li>
-        <li>IS 1893 (Part 1):2016 &amp; ASTM C1401 &mdash; Inter-storey seismic racking drift (0.004h) &amp; structural silicone glazing bite sizing</li>
-        <li>ASHRAE Handbook &mdash; Fundamentals &amp; ECBC 2017 &mdash; Moist air psychrometrics, seasonal vapor reversal &amp; climate-zone U-value caps</li>
+        <li>ISO 13788:2012 &mdash; Hygrothermal Glaser vapor diffusion, Magnus-Tetens P_sat(T) &amp; surface factor f_Rsi</li>
+        <li>ISO 6946 &amp; EN ISO 10077-2 &mdash; Thermal resistance R_i, ventilated cavity &sect;6.9, point &chi; &amp; whole-module U_cw</li>
+        <li>IS 875 (Pt 3):2015 &mdash; Basic wind speed V_b, terrain factor k_2, risk/cyclonic factors k_1, k_4 &amp; cladding C_pe &minus; C_pi</li>
+        <li>ASTM E1332 &amp; ISO 717-1 &mdash; 1/3-octave Outdoor-Indoor Transmission Class (OITC) &amp; R_w (C; C_tr)</li>
+        <li>NBC 2016 Pt 8 Sec 4 &amp; IS 8147 &mdash; Indoor Grade-A acoustic criteria (35&ndash;40 dBA) &amp; 6063-T6 mullion deflection limits</li>
       </ul>
     </div>
   </div>
@@ -1783,22 +1510,22 @@
   const $ = (id) => document.getElementById(id);
   const prefersReduced = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
-  /* =========================================================================
-     GLOBAL THEME TOGGLE & TAB NAVIGATION
-     ========================================================================= */
   const htmlEl = document.documentElement;
   const themeBtn = $("themeToggle");
   const themeLabel = $("themeLabel");
   const themeIcon = $("themeIcon");
 
   let activeTab = "hygro";
+  let pinAllLabels = false;
   let lastPhysics = { hygro: null, wind: null, acoustic: null };
+  let hitRegions = [];
+  let svgHitRegions = { hSvg: [], wSecSvg: [], wPlotSvg: [], aSvg: [] };
 
   function setTheme(theme) {
     htmlEl.setAttribute("data-theme", theme);
     themeLabel.textContent = theme === "dark" ? "LIGHT" : "DARK";
     themeIcon.innerHTML = theme === "dark"
-      ? '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>'
+      ? '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41-1.41"></path>'
       : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
     try { localStorage.setItem("facade_lab_theme", theme); } catch (_) {}
     if (typeof drawFacade3d === "function") drawFacade3d();
@@ -1806,7 +1533,7 @@
 
   try {
     const saved = localStorage.getItem("facade_lab_theme");
-    if (saved === "light" || saved === "dark") setTheme(saved);
+    if (saved === "dark" || saved === "light") setTheme(saved);
   } catch (_) {}
 
   themeBtn.addEventListener("click", () => {
@@ -1821,6 +1548,7 @@
       $("stage-" + t).classList.toggle("hidden", t !== target);
       $(t[0] + "Kpis").classList.toggle("hidden", t !== target);
     });
+    hideTooltip();
     drawFacade3d();
   }
 
@@ -1889,20 +1617,6 @@
       summer:  { tout: 39.5, rhout: 66, tin: 24.0, rhin: 50 },
       winter:  { tout: 12.5, rhout: 74, tin: 22.0, rhin: 50 },
       vb: 50, k4cyc: 1.15, szone: "III", zfactor: 0.16, ecbcWall: 0.40
-    },
-    {
-      id: "chandigarh", name: "Chandigarh", climate: "Composite (Cold Winter)",
-      monsoon: { tout: 34.0, rhout: 84, tin: 23.5, rhin: 50 },
-      summer:  { tout: 43.5, rhout: 26, tin: 24.0, rhin: 48 },
-      winter:  { tout: 5.5,  rhout: 84, tin: 22.0, rhin: 50 },
-      vb: 47, k4cyc: 1.00, szone: "IV", zfactor: 0.24, ecbcWall: 0.40
-    },
-    {
-      id: "kochi", name: "Kochi", climate: "Warm-Humid (Tropical)",
-      monsoon: { tout: 31.0, rhout: 91, tin: 23.0, rhin: 52 },
-      summer:  { tout: 34.5, rhout: 78, tin: 23.5, rhin: 52 },
-      winter:  { tout: 23.0, rhout: 74, tin: 23.5, rhin: 52 },
-      vb: 39, k4cyc: 1.15, szone: "III", zfactor: 0.16, ecbcWall: 0.40
     }
   ];
 
@@ -1987,10 +1701,10 @@
   ];
 
   const VCLS = [
-    { id: "ext-foil",  name: "Ext. Al-Foil Class I (Warm Tropics)", pos: "ext", sd: 1500 },
-    { id: "ext-smart", name: "Ext. Smart Retarder (RH-var)", pos: "ext", sd: "smart" },
-    { id: "int-pe",    name: "Int. Polyethylene Class I (Cold-Side)", pos: "int", sd: 100 },
-    { id: "int-smart", name: "Int. Smart Retarder (RH-var)", pos: "int", sd: "smart" },
+    { id: "ext-foil",  name: "Exterior Al-Foil Class I (Warm Tropics)", pos: "ext", sd: 1500 },
+    { id: "ext-smart", name: "Exterior Smart Retarder (RH-var)", pos: "ext", sd: "smart" },
+    { id: "int-pe",    name: "Interior PE Class I (Cold-Side)", pos: "int", sd: 100 },
+    { id: "int-smart", name: "Interior Smart Retarder (RH-var)", pos: "int", sd: "smart" },
     { id: "none",      name: "Vapor-Open (No VCL, s_d=0)", pos: "none", sd: 0 }
   ];
 
@@ -2003,7 +1717,7 @@
   ];
 
   let hSeason = "monsoon";
-  let hPsiG = 0.032; // EN ISO 10077-2 warm-edge spacer default
+  let hPsiG = 0.032;
 
   function psat(T) {
     if (T >= 0) return 610.5 * Math.exp((17.269 * T) / (237.3 + T));
@@ -2048,7 +1762,7 @@
     const max = parseFloat(el.max || "100");
     const val = parseFloat(el.value || "0");
     const pct = max > min ? ((val - min) / (max - min)) * 100 : 0;
-    el.style.background = `linear-gradient(to right, var(--ag-accent, var(--accent)) 0%, var(--ag-accent, var(--accent)) ${pct}%, rgba(128,128,128,0.25) ${pct}%, rgba(128,128,128,0.25) 100%)`;
+    el.style.background = `linear-gradient(to right, var(--accent) 0%, var(--accent) ${pct}%, rgba(128,128,128,0.22) ${pct}%, rgba(128,128,128,0.22) 100%)`;
   }
 
   function applyCitySeason() {
@@ -2083,7 +1797,7 @@
 
     const localRhRef = vcl.pos === "ext" ? RHout : RHin;
     const vclSdVal = vcl.sd === "smart" ? smartSd(0.65 * localRhRef + 0.35 * 0.5 * (RHout + RHin)) : vcl.sd;
-    const delta0 = 2.0e-10; // kg / (m * s * Pa)
+    const delta0 = 2.0e-10;
 
     const layers = [];
     asm.extLayers.forEach((l) => {
@@ -2138,13 +1852,11 @@
     const Rtot = Rse + Rlayers + Rsi;
     const U0 = 1 / Rtot;
     const Ueff = U0 + brk.dUf;
-    const bridgePct = (brk.dUf / Ueff) * 100;
 
-    // Whole Curtain Wall Area-Weighted U_cw per EN ISO 10077-2 on 1400x4000mm module
-    const wData = lastPhysics.wind || { B: 1.40, L: 4.00, prof: MULLIONS[1] };
+    const wData = lastPhysics.wind || { B: 1.40, L: 4.00, prof: MULLIONS[3] };
     const aData = lastPhysics.acoustic || { glaz: GLAZINGS[4] };
     const A_tot = wData.B * wData.L;
-    const fW = (wData.prof ? wData.prof.width : 65) / 1000;
+    const fW = (wData.prof ? wData.prof.width : 68) / 1000;
     const clearW = Math.max(0.5, wData.B - fW);
     const visH = Math.max(1.2, wData.L - 1.05 - fW);
     const spanH = Math.max(0.4, 1.05 - fW);
@@ -2155,7 +1867,7 @@
     const l_p = 2 * (clearW + spanH);
     const U_g = aData.glaz ? aData.glaz.ug : 1.40;
     const U_p = Ueff;
-    const U_f = wData.prof ? wData.prof.uf : 2.10;
+    const U_f = wData.prof ? wData.prof.uf : 2.15;
     const psiP = hPsiG < 0.05 ? 0.025 : 0.040;
     const U_cw = (A_g * U_g + A_p * U_p + A_f * U_f + l_g * hPsiG + l_p * psiP) / A_tot;
 
@@ -2252,13 +1964,13 @@
     $("hKpis").innerHTML = `
       <div class="kpi">
         <div class="lbl">Opaque Wall U_eff</div>
-        <div class="num">${Ueff.toFixed(3)} <span class="badge ${uPass ? "b-pass" : "b-fail"}">${uPass ? "ECBC PASS" : "EXCEEDS"}</span></div>
-        <div class="sub">U_0=${U0.toFixed(3)} + &Delta;U_f=${brk.dUf.toFixed(3)} (Cap ${city.ecbcWall.toFixed(2)})</div>
+        <div class="num">${Ueff.toFixed(3)} <span class="badge ${uPass ? "b-pass" : "b-fail"}">${uPass ? "PASS" : "FAIL"}</span></div>
+        <div class="sub">W/m&sup2;K (ECBC Cap ${city.ecbcWall.toFixed(2)})</div>
       </div>
       <div class="kpi">
-        <div class="lbl">Module U_cw (ISO 10077)</div>
-        <div class="num">${U_cw.toFixed(2)} <span class="badge ${ucwPass ? "b-pass" : "b-warn"}">${ucwPass ? "SUPER ECBC" : ">2.20"}</span></div>
-        <div class="sub">Vision ${U_g.toFixed(2)} + Frame ${U_f.toFixed(1)} + &psi;=${hPsiG.toFixed(3)}</div>
+        <div class="lbl">Module U_cw (ISO 10077-2)</div>
+        <div class="num">${U_cw.toFixed(2)} <span class="badge ${ucwPass ? "b-pass" : "b-warn"}">${ucwPass ? "PASS" : "FAIL"}</span></div>
+        <div class="sub">W/m&sup2;K (&le; 2.20 SuperECBC)</div>
       </div>
       <div class="kpi">
         <div class="lbl">Glaser Condensation</div>
@@ -2267,13 +1979,8 @@
       </div>
       <div class="kpi">
         <div class="lbl">Surface Factor f_Rsi</div>
-        <div class="num">${fRsi.toFixed(3)} <span class="badge ${fRsi >= 0.75 && !surfCond ? "b-pass" : "b-warn"}">${surfCond ? "SURF DEW" : "SAFE"}</span></div>
+        <div class="num">${fRsi.toFixed(3)} <span class="badge ${fRsi >= 0.75 && !surfCond ? "b-pass" : "b-warn"}">${surfCond ? "FAIL" : "SAFE"}</span></div>
         <div class="sub">T_si=${TsiCrit.toFixed(1)}&deg;C vs T_dew=${TdewIn.toFixed(1)}&deg;C</div>
-      </div>
-      <div class="kpi">
-        <div class="lbl">Point Bridge &amp; VCL</div>
-        <div class="num">+${bridgePct.toFixed(1)}%</div>
-        <div class="sub">VCL s_d=${vclSdVal.toFixed(vclSdVal < 10 ? 2 : 0)}m (${vcl.pos.toUpperCase()})</div>
       </div>
     `;
 
@@ -2281,40 +1988,38 @@
     noteEl.className = "note " + (condPass && uPass ? "status-pass" : (!condPass ? "status-fail" : "status-warn"));
     if (!condPass) {
       const planeNames = condPlanes.map((p) => p.label.split(" | ")[0]).join(", ") || "Interior Surface";
-      noteEl.innerHTML = `<strong>INTERSTITIAL CONDENSATION (${totalCondRate.toFixed(1)} g/m&sup2;&middot;day):</strong> Vapor drives <strong>${vaporDrive}</strong> (${city.name}). P_v hits P_sat at <strong>${planeNames}</strong>. ${pvOut > pvIn && vcl.pos === "int" ? "An interior vapor barrier traps inward monsoon moisture behind cooled AC finishes — move VCL to the warm exterior side." : "Warm-side VCL or humidity-variable smart retarder required to match seasonal drive."}`;
+      noteEl.innerHTML = `<strong>Condensation Risk (${totalCondRate.toFixed(1)} g/m&sup2;&middot;day):</strong> Vapor drives <strong>${vaporDrive}</strong> in ${city.name}. P_v reaches P_sat at <strong>${planeNames}</strong>. Move the VCL to the warm side of the insulation.`;
     } else if (!uPass) {
-      noteEl.innerHTML = `<strong>DRY, BUT U_eff EXCEEDS ECBC:</strong> Zero condensation (${vaporDrive}), but U_eff = ${Ueff.toFixed(3)} W/m&sup2;K exceeds ${city.name} ECBC limit (${city.ecbcWall.toFixed(2)}). Increase insulation or use FRP thermal-break brackets.`;
+      noteEl.innerHTML = `<strong>Dry, U_eff Exceeds Cap:</strong> Zero condensation, but U_eff = ${Ueff.toFixed(3)} W/m&sup2;K exceeds ${city.name} limit (${city.ecbcWall.toFixed(2)}). Increase insulation thickness.`;
     } else {
-      noteEl.innerHTML = `<strong>PASS (ISO 13788 &amp; ECBC 2017):</strong> Dry assembly under ${city.name} (${hSeason}) with ${vaporDrive} drive. U_eff = ${Ueff.toFixed(3)} W/m&sup2;K, whole-module U_cw = ${U_cw.toFixed(2)} W/m&sup2;K, f_Rsi = ${fRsi.toFixed(3)}.`;
+      noteEl.innerHTML = `<strong>Pass (ISO 13788 &amp; ECBC):</strong> Dry assembly under ${city.name} (${hSeason}) with ${vaporDrive} drive. U_cw = ${U_cw.toFixed(2)} W/m&sup2;K.`;
     }
 
     $("hUcwStrip").innerHTML = `
       <div class="ucw-cell"><strong>Vision (A_g=${A_g.toFixed(2)} m&sup2;)</strong>U_g = ${U_g.toFixed(2)} W/m&sup2;K</div>
       <div class="ucw-cell"><strong>Spandrel (A_p=${A_p.toFixed(2)} m&sup2;)</strong>U_p = ${U_p.toFixed(3)} W/m&sup2;K</div>
       <div class="ucw-cell"><strong>Frame (A_f=${A_f.toFixed(2)} m&sup2;)</strong>U_f = ${U_f.toFixed(2)} W/m&sup2;K</div>
-      <div class="ucw-cell"><strong>Linear Bridge (l_g=${l_g.toFixed(1)}m)</strong>&psi;_g=${hPsiG.toFixed(3)} &rarr; U_cw=${U_cw.toFixed(2)}</div>
+      <div class="ucw-cell"><strong>Linear Bridge (l_g=${l_g.toFixed(1)} m)</strong>&psi;_g=${hPsiG.toFixed(3)} &rarr; U_cw=${U_cw.toFixed(2)}</div>
     `;
 
     $("hFormulaBar").innerHTML = `
       <span><strong>P_v,out:</strong> ${pvOut.toFixed(0)} Pa (T_dew=${tdew(pvOut).toFixed(1)}&deg;C)</span>
       <span><strong>P_v,in:</strong> ${pvIn.toFixed(0)} Pa (T_dew=${TdewIn.toFixed(1)}&deg;C)</span>
       <span><strong>R_tot:</strong> ${Rse.toFixed(2)}+${Rlayers.toFixed(2)}+${Rsi.toFixed(2)} = ${Rtot.toFixed(2)} m&sup2;K/W</span>
-      <span><strong>&delta;_0:</strong> 2.0&times;10^-10 kg/(m&middot;s&middot;Pa)</span>
     `;
 
     $("hTableBody").innerHTML = nodes.map((n, idx) => {
       const l = idx > 0 ? layers[idx - 1] : null;
       const td = tdew(n.pvActual);
       const status = n.isCondensing
-        ? `<span class="badge b-fail">COND ${n.condRate.toFixed(1)} g/m&sup2;d</span>`
+        ? `<span class="badge b-fail">COND ${n.condRate.toFixed(1)}</span>`
         : `<span class="badge b-pass">DRY</span>`;
       return `<tr class="${n.isCondensing ? "cond-row" : ""}">
         <td>${idx === 0 ? "0. Exterior Boundary" : idx + ". " + l.name}</td>
         <td class="num-col">${l ? l.d.toFixed(1) : "&mdash;"}</td>
         <td class="num-col">${l ? l.lambda.toFixed(3) : "&mdash;"}</td>
-        <td class="num-col">${l ? l.R.toFixed(3) : Rse.toFixed(2) + " (Rse)"}</td>
+        <td class="num-col">${l ? l.R.toFixed(3) : Rse.toFixed(2)}</td>
         <td class="num-col">${n.sd.toFixed(2)}</td>
-        <td class="num-col">${(n.Z / 1e9).toFixed(2)}</td>
         <td class="num-col">${n.T.toFixed(1)}</td>
         <td class="num-col">${td.toFixed(1)}</td>
         <td class="num-col">${n.psat.toFixed(0)}</td>
@@ -2340,8 +2045,8 @@
       layerXs.push(curX);
     });
 
-    const yTop1 = 42, yBot1 = 258, h1 = yBot1 - yTop1;
-    const yTop2 = 310, yBot2 = 458, h2 = yBot2 - yTop2;
+    const yTop1 = 38, yBot1 = 244, h1 = yBot1 - yTop1;
+    const yTop2 = 294, yBot2 = 442, h2 = yBot2 - yTop2;
 
     const allT = nodes.map((n) => n.T).concat(nodes.map((n) => tdew(n.pvActual)), [Tout, Tin]);
     const tMin = Math.floor((Math.min(...allT) - 3) / 5) * 5;
@@ -2352,12 +2057,12 @@
     const pMax = Math.ceil((Math.max(...allP) * 1.12) / 500) * 500;
     const yP = (p) => yBot2 - (p / Math.max(100, pMax)) * h2;
 
+    const hits = [];
     let out = `
       <defs>
         <pattern id="pat-concrete" width="14" height="14" patternUnits="userSpaceOnUse">
           <rect width="14" height="14" fill="var(--svg-concrete)"/>
           <path d="M0 14 L14 0" stroke="var(--svg-hatch)" stroke-width="0.7" opacity="0.45"/>
-          <circle cx="4" cy="4" r="0.9" fill="var(--svg-hatch)" opacity="0.55"/>
         </pattern>
         <pattern id="pat-aac" width="12" height="12" patternUnits="userSpaceOnUse">
           <rect width="12" height="12" fill="var(--svg-concrete)"/>
@@ -2376,9 +2081,8 @@
           <path d="M0 8 L8 0" stroke="var(--svg-hatch)" stroke-width="0.6" opacity="0.35"/>
         </pattern>
       </defs>
-      <text x="${xL}" y="22" fill="var(--muted)" font-family="var(--font-mono)" font-size="11" font-weight="600">EXTERIOR (${Tout.toFixed(1)}&deg;C) &rarr;</text>
-      <text x="${xR}" y="22" text-anchor="end" fill="var(--muted)" font-family="var(--font-mono)" font-size="11" font-weight="600">&larr; INTERIOR (${Tin.toFixed(1)}&deg;C)</text>
-      <text x="${(xL + xR) / 2}" y="22" text-anchor="middle" fill="var(--ink-2)" font-family="var(--font-mono)" font-size="11.5" font-weight="700">WALL SECTION + TEMPERATURE / DEWPOINT GRADIENT</text>
+      <text x="${xL}" y="22" fill="var(--muted)" font-family="var(--font-mono)" font-size="11">EXTERIOR (${Tout.toFixed(1)}&deg;C)</text>
+      <text x="${xR}" y="22" text-anchor="end" fill="var(--muted)" font-family="var(--font-mono)" font-size="11">INTERIOR (${Tin.toFixed(1)}&deg;C)</text>
     `;
 
     layers.forEach((l, i) => {
@@ -2396,19 +2100,17 @@
       else if (l.kind === "gypsum") fill = "var(--surface-solid)";
 
       out += `<rect x="${x0.toFixed(1)}" y="${yTop1}" width="${w.toFixed(1)}" height="${h1}" fill="${fill}" stroke="var(--border-strong)" stroke-width="1"/>`;
-      if (l.kind === "cavity") {
-        const cx = x0 + w / 2;
-        for (let ay = yBot1 - 24; ay > yTop1 + 30; ay -= 52) {
-          out += `<line x1="${cx.toFixed(1)}" y1="${ay}" x2="${cx.toFixed(1)}" y2="${ay - 22}" stroke="var(--blue)" stroke-width="1.3" opacity="0.7"/>`;
-          out += `<polyline points="${(cx - 3.5).toFixed(1)},${ay - 17} ${cx.toFixed(1)},${ay - 22} ${(cx + 3.5).toFixed(1)},${ay - 17}" fill="none" stroke="var(--blue)" stroke-width="1.3" opacity="0.7"/>`;
-        }
-      }
-      if (w >= 34) {
-        const shortName = l.name.split(" (")[0].slice(0, Math.max(6, Math.floor(w / 7.5)));
+      hits.push({
+        type: "rect", x: x0, y: yTop1, w, h: h1,
+        title: l.name,
+        spec: `Thickness ${l.d} mm · \u03BB = ${l.lambda.toFixed(3)} W/mK`,
+        val: `R = ${l.R.toFixed(3)} m\u00B2K/W · s_d = ${l.sd.toFixed(2)} m`,
+        cite: l.kind === "cavity" && ventilated ? "ISO 6946 \u00A76.9 (Ventilated)" : "ISO 13788:2012 / ISO 6946"
+      });
+
+      if (pinAllLabels && w >= 34) {
+        const shortName = l.name.split(" (")[0].slice(0, Math.max(6, Math.floor(w / 8)));
         out += `<text x="${(x0 + w / 2).toFixed(1)}" y="${yBot1 + 15}" text-anchor="middle" fill="var(--muted)" font-family="var(--font-mono)" font-size="10">${shortName}</text>`;
-        out += `<text x="${(x0 + w / 2).toFixed(1)}" y="${yBot1 + 28}" text-anchor="middle" fill="var(--ink-2)" font-family="var(--font-mono)" font-size="10" font-weight="600">${l.d}mm</text>`;
-      } else {
-        out += `<text x="${(x0 + w / 2).toFixed(1)}" y="${yBot1 + 15}" text-anchor="middle" fill="var(--accent)" font-family="var(--font-mono)" font-size="9.5" font-weight="700">${l.kind === "vcl" ? "VCL" : l.d}</text>`;
       }
     });
 
@@ -2426,16 +2128,26 @@
 
     nodes.forEach((n, i) => {
       const x = layerXs[i];
-      out += `<circle cx="${x.toFixed(1)}" cy="${yT(n.T).toFixed(1)}" r="3.8" fill="var(--accent)" stroke="var(--svg-bg)" stroke-width="1.2"/>`;
+      const yt = yT(n.T);
+      out += `<circle cx="${x.toFixed(1)}" cy="${yt.toFixed(1)}" r="4" fill="var(--accent)" stroke="var(--svg-bg)" stroke-width="1.2"/>`;
       out += `<circle cx="${x.toFixed(1)}" cy="${yT(tdew(n.pvActual)).toFixed(1)}" r="3" fill="var(--blue)" stroke="var(--svg-bg)" stroke-width="1"/>`;
+      hits.push({
+        type: "circle", cx: x, cy: yt, r: 10,
+        title: `Interface ${i}: ${n.label}`,
+        spec: `Cumulative s_d = ${n.sd.toFixed(2)} m`,
+        val: `T = ${n.T.toFixed(1)} \u00B0C · T_dew = ${tdew(n.pvActual).toFixed(1)} \u00B0C`,
+        cite: "ISO 13788:2012 (Temperature Profile)"
+      });
+
       if (n.isCondensing) {
         out += `<line x1="${x.toFixed(1)}" y1="${yTop1}" x2="${x.toFixed(1)}" y2="${yBot2}" stroke="var(--fail)" stroke-width="2" stroke-dasharray="4,3"/>`;
-        out += `<rect x="${(x - 48).toFixed(1)}" y="${yTop1 + 6}" width="96" height="20" rx="4" fill="#dc2626"/>`;
-        out += `<text x="${x.toFixed(1)}" y="${yTop1 + 19}" text-anchor="middle" fill="#ffffff" font-family="var(--font-mono)" font-size="10" font-weight="700">CONDENSATION</text>`;
+        if (pinAllLabels) {
+          out += `<rect x="${(x - 46).toFixed(1)}" y="${yTop1 + 6}" width="92" height="18" rx="4" fill="var(--fail)"/>`;
+          out += `<text x="${x.toFixed(1)}" y="${yTop1 + 18}" text-anchor="middle" fill="#ffffff" font-family="var(--font-mono)" font-size="9.5" font-weight="700">CONDENSE</text>`;
+        }
       }
     });
 
-    out += `<text x="${(xL + xR) / 2}" y="${yTop2 - 10}" text-anchor="middle" fill="var(--ink-2)" font-family="var(--font-mono)" font-size="11.5" font-weight="700">GLASER VAPOR PRESSURE PROFILE: P_sat(T) vs P_v(x) [Pa]</text>`;
     out += `<rect x="${xL}" y="${yTop2}" width="${plotW}" height="${h2}" fill="var(--surface-solid)" stroke="var(--border-strong)" stroke-width="1"/>`;
     layerXs.forEach((x) => {
       out += `<line x1="${x.toFixed(1)}" y1="${yTop2}" x2="${x.toFixed(1)}" y2="${yBot2}" stroke="var(--svg-grid)" stroke-width="1"/>`;
@@ -2452,23 +2164,33 @@
     const pvPts = nodes.map((n, i) => `${layerXs[i].toFixed(1)},${yP(n.pvActual).toFixed(1)}`).join(" ");
     const pvLinPts = nodes.map((n, i) => `${layerXs[i].toFixed(1)},${yP(n.pvLinear).toFixed(1)}`).join(" ");
 
-    out += `<polygon points="${xL},${yBot2} ${pvPts} ${xR},${yBot2}" fill="var(--pass-soft)" opacity="0.55"/>`;
+    out += `<polygon points="${xL},${yBot2} ${pvPts} ${xR},${yBot2}" fill="var(--pass-soft)" opacity="0.5"/>`;
     out += `<polyline points="${pvLinPts}" fill="none" stroke="var(--soft)" stroke-width="1.3" stroke-dasharray="3,3"/>`;
     out += `<polyline points="${psPts}" fill="none" stroke="var(--blue)" stroke-width="2.4"/>`;
     out += `<polyline points="${pvPts}" fill="none" stroke="var(--pass)" stroke-width="2.6"/>`;
 
     nodes.forEach((n, i) => {
       const x = layerXs[i];
-      out += `<circle cx="${x.toFixed(1)}" cy="${yP(n.psat).toFixed(1)}" r="3.2" fill="var(--blue)"/>`;
-      out += `<circle cx="${x.toFixed(1)}" cy="${yP(n.pvActual).toFixed(1)}" r="3.4" fill="${n.isCondensing ? "var(--fail)" : "var(--pass)"}"/>`;
+      const ypv = yP(n.pvActual);
+      const yps = yP(n.psat);
+      out += `<circle cx="${x.toFixed(1)}" cy="${yps.toFixed(1)}" r="3.4" fill="var(--blue)"/>`;
+      out += `<circle cx="${x.toFixed(1)}" cy="${ypv.toFixed(1)}" r="3.8" fill="${n.isCondensing ? "var(--fail)" : "var(--pass)"}"/>`;
+      hits.push({
+        type: "circle", cx: x, cy: ypv, r: 10,
+        title: `Glaser Node ${i}: ${n.label}`,
+        spec: n.isCondensing ? `ACTIVE CONDENSATION: ${n.condRate.toFixed(1)} g/m\u00B2d` : "Dry interface (P_v < P_sat)",
+        val: `P_v = ${n.pvActual.toFixed(0)} Pa · P_sat = ${n.psat.toFixed(0)} Pa`,
+        cite: "ISO 13788:2012 (Magnus-Tetens Glaser)"
+      });
     });
 
     out += `<text x="16" y="${(yTop1 + yBot1) / 2}" text-anchor="middle" transform="rotate(-90 16 ${(yTop1 + yBot1) / 2})" fill="var(--muted)" font-family="var(--font-mono)" font-size="10.5">TEMP (&deg;C)</text>`;
     out += `<text x="16" y="${(yTop2 + yBot2) / 2}" text-anchor="middle" transform="rotate(-90 16 ${(yTop2 + yBot2) / 2})" fill="var(--muted)" font-family="var(--font-mono)" font-size="10.5">VAPOR (Pa)</text>`;
     out += `<text x="${xL}" y="${yBot2 + 24}" fill="var(--muted)" font-family="var(--font-mono)" font-size="10.5">P_v,out = ${pvOut.toFixed(0)} Pa</text>`;
     out += `<text x="${xR}" y="${yBot2 + 24}" text-anchor="end" fill="var(--muted)" font-family="var(--font-mono)" font-size="10.5">P_v,in = ${pvIn.toFixed(0)} Pa</text>`;
-    out += `<text x="${(xL + xR) / 2}" y="${yBot2 + 24}" text-anchor="middle" fill="var(--soft)" font-family="var(--font-mono)" font-size="10.5">${ventilated ? "ISO 6946 \u00A76.9: Ventilated cavity equals ambient vapor" : "Unventilated assembly: full cladding resistance active"}</text>`;
+
     svg.innerHTML = out;
+    svgHitRegions.hSvg = hits;
   }
 
   /* =========================================================================
@@ -2481,7 +2203,6 @@
     3: [0.91, 0.97, 1.01, 1.06, 1.12, 1.20, 1.24, 1.27, 1.29, 1.31],
     4: [0.80, 0.80, 0.80, 0.97, 1.10, 1.20, 1.24, 1.27, 1.28, 1.30]
   };
-  // IS 875:1987 Table 2 Terrain Cat 3 Class C (>50 m cladding)
   const K2_1987_C3C = [0.82, 0.87, 0.91, 0.96, 1.02, 1.10, 1.15, 1.19, 1.22, 1.24];
 
   function getK2(basis, cat, z) {
@@ -2497,7 +2218,6 @@
     return arr[arr.length - 1];
   }
 
-  // 6063-T6 Aluminum (E = 69,000 MPa, f_allow = 110 MPa) with exact 175/210/250/285 mm depths
   const MULLIONS = [
     { id: "al175",  name: "175 \u00D7 65 mm Al 6063-T6 (I_xx = 510 cm\u2074)", depth: 175, width: 65, Ixx: 510,  Zxx: 58.3,  E: 69, allow: 110, uf: 2.05, steelInsert: false, mass: 5.4 },
     { id: "al210",  name: "210 \u00D7 65 mm Al 6063-T6 (I_xx = 815 cm\u2074)", depth: 210, width: 65, Ixx: 815,  Zxx: 77.6,  E: 69, allow: 110, uf: 2.10, steelInsert: false, mass: 6.6 },
@@ -2524,15 +2244,15 @@
     const k3 = 1.00;
     const k4 = facMode === "cyc" ? city.k4cyc : 1.00;
     const Vz = city.vb * k1 * k2 * k3 * k4;
-    const pz = 0.6 * Vz * Vz / 1000; // kPa
+    const pz = 0.6 * Vz * Vz / 1000;
     const cpNet = Math.abs(zoneObj.cpe - zoneObj.cpi);
-    const pd = pz * cpNet; // Net local cladding suction p_z * |Cpe - Cpi|
+    const pd = pz * cpNet;
     return { k1, k2, k3, k4, Vz, pz, pd, cpNet };
   }
 
   function renderWind() {
     const city = CITIES.find((c) => c.id === $("wCity").value) || CITIES[0];
-    const prof = MULLIONS.find((m) => m.id === $("wProfile").value) || MULLIONS[1];
+    const prof = MULLIONS.find((m) => m.id === $("wProfile").value) || MULLIONS[3];
     const zoneObj = ZONES[wZone];
 
     const z = parseFloat($("wHeight").value);
@@ -2544,18 +2264,16 @@
     $("wWidthLbl").textContent = B.toFixed(2) + " m";
     $("wTerrainWrap").classList.toggle("hidden", wK2Basis === "1987c");
 
-    // Sync quick depth pills
     document.querySelectorAll("[data-mdepth]").forEach((b) => {
       b.classList.toggle("active", b.dataset.mdepth === prof.id || (prof.id === "al210s" && b.dataset.mdepth === "al210"));
     });
 
     const wp = calcWindPressure(city, wK2Basis, wTerrain, z, zoneObj, wFacMode);
-    const wLine = wp.pd * B; // kN/m == N/mm
+    const wLine = wp.pd * B;
     const Lmm = L * 1000;
-    const E_mpa = prof.E * 1000; // 69,000 MPa
+    const E_mpa = prof.E * 1000;
     const I_mm4 = prof.Ixx * 1e4;
 
-    // Uniform UDL vs Trapezoidal Tributary Load (45-deg panel yield lines, EN 13830 / CWCT)
     const alpha = Math.min(0.5, B / (2 * L));
     const phiDeflTrap = (25 - 40 * alpha * alpha + 16 * Math.pow(alpha, 4)) / 25;
     const phiMomTrap = 1 - (4 * alpha * alpha) / 3;
@@ -2586,29 +2304,24 @@
 
     $("wKpis").innerHTML = `
       <div class="kpi">
-        <div class="lbl">Wind p_z &amp; Suction p_d</div>
+        <div class="lbl">Wind Suction p_d</div>
         <div class="num">${wp.pd.toFixed(2)} kPa</div>
-        <div class="sub">p_z=${wp.pz.toFixed(2)} kPa &bull; V_z=${wp.Vz.toFixed(1)} m/s &bull; k_2=${wp.k2.toFixed(3)}</div>
+        <div class="sub">p_z=${wp.pz.toFixed(2)} kPa &bull; V_z=${wp.Vz.toFixed(1)} m/s</div>
       </div>
       <div class="kpi">
         <div class="lbl">Mid-Span Deflection</div>
         <div class="num">${delta.toFixed(1)} mm <span class="badge ${deflPass ? "b-pass" : "b-fail"}">${deflPass ? "PASS" : "FAIL"}</span></div>
-        <div class="sub">Lim ${deltaLim.toFixed(1)} mm &bull; I_req=${Ireq.toFixed(0)} vs ${prof.Ixx} cm&sup4;</div>
+        <div class="sub">Limit ${deltaLim.toFixed(1)} mm &bull; I_req=${Ireq.toFixed(0)} cm&sup4;</div>
       </div>
       <div class="kpi">
-        <div class="lbl">6063-T6 Stress &sigma;</div>
-        <div class="num">${sigma.toFixed(1)} MPa <span class="badge ${stressPass ? "b-pass" : "b-fail"}">${(stressRatio * 100).toFixed(0)}%</span></div>
-        <div class="sub">M=${Mmax.toFixed(2)} kN&middot;m (Allow ${prof.allow} MPa)</div>
+        <div class="lbl">6063-T6 Bending Stress</div>
+        <div class="num">${sigma.toFixed(1)} MPa <span class="badge ${stressPass ? "b-pass" : "b-fail"}">${stressPass ? "PASS" : "FAIL"}</span></div>
+        <div class="sub">${(stressRatio * 100).toFixed(0)}% of ${prof.allow} MPa allow</div>
       </div>
       <div class="kpi">
-        <div class="lbl">SSG Silicone Bite</div>
-        <div class="num">${biteReq.toFixed(0)} mm</div>
-        <div class="sub">Calc ${biteCalc.toFixed(1)} mm @ 0.138 MPa (&ge;6mm)</div>
-      </div>
-      <div class="kpi">
-        <div class="lbl">IS 1893 Drift (0.004h)</div>
-        <div class="num">${driftCode.toFixed(1)} mm <span class="badge ${driftPass ? "b-pass" : "b-warn"}">Zone ${city.szone}</span></div>
-        <div class="sub">Stack joint &plusmn;${stackCap.toFixed(0)} mm (Z=${city.zfactor.toFixed(2)})</div>
+        <div class="lbl">SSG Bite &amp; Seismic Drift</div>
+        <div class="num">${biteReq.toFixed(0)} mm <span class="badge ${driftPass ? "b-pass" : "b-warn"}">Z-${city.szone}</span></div>
+        <div class="sub">0.004h = ${driftCode.toFixed(1)} mm (&le; &plusmn;${stackCap} mm)</div>
       </div>
     `;
 
@@ -2616,21 +2329,21 @@
     const allPass = deflPass && stressPass && driftPass;
     noteEl.className = "note " + (allPass ? "status-pass" : (!deflPass || !stressPass ? "status-fail" : "status-warn"));
     if (!deflPass || !stressPass) {
-      noteEl.innerHTML = `<strong>MULLION EXCEEDS LIMIT:</strong> At z = ${z} m in ${city.name} (${zoneObj.label}, p_d = ${wp.pd.toFixed(2)} kPa), ${prof.depth} mm mullion deflects <strong>${delta.toFixed(1)} mm</strong> (&gt; ${deltaLim.toFixed(1)} mm limit, I_req = ${Ireq.toFixed(0)} cm&sup4;). Step up to 250 / 285 mm or add steel stiffener core.`;
+      noteEl.innerHTML = `<strong>Exceeds Deflection/Stress Limit:</strong> At z = ${z} m in ${city.name} (p_d = ${wp.pd.toFixed(2)} kPa), ${prof.depth} mm mullion deflects <strong>${delta.toFixed(1)} mm</strong> (&gt; ${deltaLim.toFixed(1)} mm). Increase mullion depth or add steel core.`;
     } else {
-      noteEl.innerHTML = `<strong>PASS (IS 875-3 &amp; IS 8147):</strong> ${prof.depth} &times; ${prof.width} mm 6063-T6 (E = 69,000 MPa) satisfies &delta; = ${delta.toFixed(1)} &le; ${deltaLim.toFixed(1)} mm (${wDist === "trap" ? "Trapezoidal" : "Uniform UDL"} mode; UDL=${deltaUdl.toFixed(1)} vs Trap=${deltaTrap.toFixed(1)} mm).`;
+      noteEl.innerHTML = `<strong>Pass (IS 875-3 &amp; IS 8147):</strong> ${prof.depth} &times; ${prof.width} mm 6063-T6 satisfies &delta; = ${delta.toFixed(1)} &le; ${deltaLim.toFixed(1)} mm (I_xx = ${prof.Ixx} cm&sup4; &ge; ${Ireq.toFixed(0)} cm&sup4;).`;
     }
 
     $("wFormulaBar").innerHTML = `
       <span><strong>V_z:</strong> ${city.vb}&times;${wp.k1.toFixed(2)}&times;${wp.k2.toFixed(3)}&times;${wp.k4.toFixed(2)} = ${wp.Vz.toFixed(1)} m/s</span>
-      <span><strong>Uniform vs Trap:</strong> &delta;_UDL=${deltaUdl.toFixed(1)} mm vs &delta;_trap=${deltaTrap.toFixed(1)} mm (&phi;=${phiDeflTrap.toFixed(3)})</span>
+      <span><strong>UDL vs Trap:</strong> &delta;_UDL=${deltaUdl.toFixed(1)} mm vs &delta;_trap=${deltaTrap.toFixed(1)} mm</span>
       <span><strong>E_6063-T6:</strong> 69,000 MPa &bull; ${prof.mass.toFixed(1)} kg/m</span>
     `;
 
     drawMullionSectionSvg(prof, biteReq, sigma, delta);
     drawWindPlotsSvg(city, wK2Basis, wTerrain, z, zoneObj, L, deltaUdl, deltaTrap, deltaLim, wp.pd, deflPass, wFacMode);
     if (activeTab === "wind") drawFacade3d();
-    renderHygro(); // Update U_cw frame U_f and dimensions
+    renderHygro();
   }
 
   function drawMullionSectionSvg(prof, biteReq, sigma, delta) {
@@ -2642,6 +2355,7 @@
     const yTop = 104, yBot = yTop + dPx;
     const xL = cx - wPx / 2, xR = cx + wPx / 2;
     const wallT = 5;
+    const hits = [];
 
     let out = `
       <defs>
@@ -2650,8 +2364,7 @@
           <path d="M0 8 L8 0" stroke="var(--accent)" stroke-width="0.8" opacity="0.55"/>
         </pattern>
       </defs>
-      <text x="170" y="22" text-anchor="middle" fill="var(--ink-2)" font-family="var(--font-mono)" font-size="11" font-weight="700">6063-T6 MULLION SECTION</text>
-      <text x="170" y="37" text-anchor="middle" fill="var(--muted)" font-family="var(--font-mono)" font-size="10">${prof.depth} &times; ${prof.width} mm &bull; I_xx = ${prof.Ixx} cm&sup4;</text>
+      <text x="170" y="24" text-anchor="middle" fill="var(--ink-2)" font-family="var(--font-mono)" font-size="11" font-weight="700">6063-T6 MULLION SECTION</text>
     `;
 
     const gY1 = 54, gY2 = 64, gY3 = 78, gY4 = 88;
@@ -2659,45 +2372,46 @@
     out += `<rect x="24" y="${gY3}" width="${(xL - 30).toFixed(1)}" height="${gY4 - gY3}" fill="var(--svg-glass)" stroke="var(--svg-glass-stroke)" stroke-width="1.1"/>`;
     out += `<rect x="${(xR + 6).toFixed(1)}" y="${gY1}" width="${(316 - xR - 6).toFixed(1)}" height="${gY2 - gY1}" fill="var(--svg-glass)" stroke="var(--svg-glass-stroke)" stroke-width="1.1"/>`;
     out += `<rect x="${(xR + 6).toFixed(1)}" y="${gY3}" width="${(316 - xR - 6).toFixed(1)}" height="${gY4 - gY3}" fill="var(--svg-glass)" stroke="var(--svg-glass-stroke)" stroke-width="1.1"/>`;
+    hits.push({ type: "rect", x: 24, y: gY1, w: 292, h: gY4 - gY1, title: "Vision IGU Seating", spec: "Double/Triple Low-E IGU on EPDM setting blocks", val: `SSG Bite = ${biteReq} mm`, cite: "ASTM C1401 / ETAG 002" });
 
     const bitePx = Math.min(24, Math.max(10, biteReq * 1.1));
     out += `<rect x="${(xL - bitePx + 4).toFixed(1)}" y="${gY4 + 1}" width="${bitePx.toFixed(1)}" height="11" fill="var(--accent)" opacity="0.88"/>`;
     out += `<rect x="${(xR - 4).toFixed(1)}" y="${gY4 + 1}" width="${bitePx.toFixed(1)}" height="11" fill="var(--accent)" opacity="0.88"/>`;
 
     out += `<rect x="${(cx - 10).toFixed(1)}" y="${gY1 + 2}" width="20" height="${yTop - gY1 - 2}" fill="var(--warn-soft)" stroke="var(--warn)" stroke-width="1.3"/>`;
+    hits.push({ type: "rect", x: cx - 12, y: gY1, w: 24, h: yTop - gY1, title: "PA66-GF25 Thermal Break", spec: "34 mm Polyamide Strut (\u03BB = 0.30 W/mK)", val: `U_f = ${prof.uf.toFixed(2)} W/m\u00B2K`, cite: "EN ISO 10077-2" });
+
     out += `<rect x="${xL.toFixed(1)}" y="${yTop}" width="${wPx.toFixed(1)}" height="${dPx.toFixed(1)}" fill="var(--svg-al)" stroke="var(--ink-2)" stroke-width="1.6"/>`;
     out += `<rect x="${(xL + wallT).toFixed(1)}" y="${(yTop + wallT).toFixed(1)}" width="${(wPx - 2 * wallT).toFixed(1)}" height="${(dPx - 2 * wallT).toFixed(1)}" fill="var(--svg-bg)" stroke="var(--border-strong)" stroke-width="1"/>`;
     out += `<line x1="${(xL + wallT).toFixed(1)}" y1="${(yTop + dPx * 0.38).toFixed(1)}" x2="${(xR - wallT).toFixed(1)}" y2="${(yTop + dPx * 0.38).toFixed(1)}" stroke="var(--border-strong)" stroke-width="2.5"/>`;
+    hits.push({ type: "rect", x: xL, y: yTop, w: wPx, h: dPx, title: "6063-T6 Mullion Box", spec: `${prof.depth} \u00D7 ${prof.width} mm · I_xx = ${prof.Ixx} cm\u2074`, val: `\u03B4 = ${delta.toFixed(1)} mm · \u03C3 = ${sigma.toFixed(1)} MPa`, cite: "IS 875 (Pt 3):2015 & IS 8147" });
 
     if (prof.steelInsert) {
       const sx = xL + wallT + 5, sw = wPx - 2 * wallT - 10, sy = yTop + wallT + 14, sh = dPx - 2 * wallT - 28;
       out += `<rect x="${sx.toFixed(1)}" y="${sy.toFixed(1)}" width="${sw.toFixed(1)}" height="${sh.toFixed(1)}" fill="url(#pat-steel-ins)" stroke="var(--accent)" stroke-width="1.5"/>`;
-      out += `<text x="${cx}" y="${(sy + sh / 2 + 3).toFixed(1)}" text-anchor="middle" fill="var(--accent)" font-family="var(--font-mono)" font-size="9.5" font-weight="700">STEEL</text>`;
     }
 
     const yNA = yTop + dPx / 2;
     out += `<line x1="20" y1="${yNA.toFixed(1)}" x2="320" y2="${yNA.toFixed(1)}" stroke="var(--blue)" stroke-width="1" stroke-dasharray="6,3,2,3"/>`;
-    out += `<text x="24" y="${(yNA - 5).toFixed(1)}" fill="var(--blue)" font-family="var(--font-mono)" font-size="9.5" font-weight="600">N.A.</text>`;
 
-    const dimX = xR + 34;
-    out += `<line x1="${dimX}" y1="${yTop}" x2="${dimX}" y2="${yBot}" stroke="var(--muted)" stroke-width="1.1"/>`;
-    out += `<text x="${dimX + 7}" y="${(yNA + 4).toFixed(1)}" fill="var(--ink-2)" font-family="var(--font-mono)" font-size="10.5" font-weight="600">${prof.depth} mm</text>`;
-    out += `<text x="24" y="${gY1 - 6}" fill="var(--blue)" font-family="var(--font-mono)" font-size="9.5">DGU EXTERIOR</text>`;
-    out += `<text x="24" y="${gY4 + 25}" fill="var(--accent)" font-family="var(--font-mono)" font-size="9.5" font-weight="600">SSG Bite: ${biteReq} mm</text>`;
-    out += `<text x="316" y="${gY1 - 6}" text-anchor="end" fill="var(--warn)" font-family="var(--font-mono)" font-size="9.5">PA66-GF25</text>`;
+    if (pinAllLabels) {
+      out += `<text x="${xR + 12}" y="${(yNA + 4).toFixed(1)}" fill="var(--ink-2)" font-family="var(--font-mono)" font-size="10">${prof.depth} mm</text>`;
+      out += `<text x="24" y="${gY4 + 24}" fill="var(--accent)" font-family="var(--font-mono)" font-size="9.5" font-weight="600">SSG ${biteReq} mm</text>`;
+    }
 
-    out += `<line x1="20" y1="378" x2="320" y2="378" stroke="var(--border)" stroke-width="1"/>`;
     out += `<text x="24" y="395" fill="var(--muted)" font-family="var(--font-mono)" font-size="10">Al 6063-T6 (E = 69,000 MPa)</text>`;
-    out += `<text x="24" y="410" fill="var(--muted)" font-family="var(--font-mono)" font-size="10">&sigma; = ${sigma.toFixed(1)} MPa &bull; &delta; = ${delta.toFixed(1)} mm</text>`;
+    out += `<text x="24" y="410" fill="var(--muted)" font-family="var(--font-mono)" font-size="10">${prof.depth} &times; ${prof.width} mm &bull; I_xx = ${prof.Ixx} cm&sup4;</text>`;
     svg.innerHTML = out;
+    svgHitRegions.wSecSvg = hits;
   }
 
   function drawWindPlotsSvg(city, basis, cat, zCur, zoneObj, L, deltaUdl, deltaTrap, deltaLim, pdCur, deflPass, facMode) {
     const svg = $("wPlotSvg");
-    const yT = 50, yB = 365, h = yB - yT;
+    const yT = 46, yB = 360, h = yB - yT;
+    const hits = [];
     let out = `
-      <text x="178" y="22" text-anchor="middle" fill="var(--ink-2)" font-family="var(--font-mono)" font-size="11" font-weight="700">UDL vs TRAPEZOIDAL DEFLECTION</text>
-      <text x="494" y="22" text-anchor="middle" fill="var(--ink-2)" font-family="var(--font-mono)" font-size="11" font-weight="700">IS 875 WIND PROFILE (z=10..240m)</text>
+      <text x="178" y="22" text-anchor="middle" fill="var(--ink-2)" font-family="var(--font-mono)" font-size="11" font-weight="700">MULLION DEFLECTION (mm)</text>
+      <text x="494" y="22" text-anchor="middle" fill="var(--ink-2)" font-family="var(--font-mono)" font-size="11" font-weight="700">WIND PROFILE (z = 10..240 m)</text>
     `;
 
     const xL1 = 58, xR1 = 296, w1 = xR1 - xL1;
@@ -2715,7 +2429,6 @@
 
     const xLim = xD(deltaLim);
     out += `<line x1="${xLim.toFixed(1)}" y1="${yT}" x2="${xLim.toFixed(1)}" y2="${yB}" stroke="var(--warn)" stroke-width="1.6" stroke-dasharray="5,3"/>`;
-    out += `<text x="${(xLim - 4).toFixed(1)}" y="${yT + 15}" text-anchor="end" fill="var(--warn)" font-family="var(--font-mono)" font-size="9.5" font-weight="700">Lim ${deltaLim.toFixed(1)}mm</text>`;
 
     const ptsUdl = [], ptsTrap = [];
     for (let i = 0; i <= 24; i++) {
@@ -2729,10 +2442,21 @@
     out += `<polyline points="${ptsUdl.join(" ")}" fill="none" stroke="${wDist === "uniform" ? deflColor : "var(--soft)"}" stroke-width="${wDist === "uniform" ? 2.5 : 1.5}" stroke-dasharray="${wDist === "uniform" ? "" : "4,3"}"/>`;
     out += `<polyline points="${ptsTrap.join(" ")}" fill="none" stroke="${wDist === "trap" ? deflColor : "var(--blue)"}" stroke-width="${wDist === "trap" ? 2.5 : 1.6}" stroke-dasharray="${wDist === "trap" ? "" : "5,3"}"/>`;
     out += `<circle cx="${xD(activeD).toFixed(1)}" cy="${ySpan(0.5).toFixed(1)}" r="4.5" fill="${deflColor}"/>`;
-    out += `<text x="${Math.min(xR1 - 4, xD(activeD) + 6).toFixed(1)}" y="${(ySpan(0.5) - 8).toFixed(1)}" text-anchor="${xD(activeD) > xR1 - 75 ? "end" : "start"}" fill="${deflColor}" font-family="var(--font-mono)" font-size="10" font-weight="700">${wDist === "trap" ? "Trap" : "UDL"} ${activeD.toFixed(1)}mm</text>`;
+
+    hits.push({
+      type: "circle", cx: xD(activeD), cy: ySpan(0.5), r: 14,
+      title: `Mid-Span Deflection (${wDist === "trap" ? "Trapezoidal" : "Uniform UDL"})`,
+      spec: `Span L = ${L.toFixed(1)} m · Limit min(L/175, 19) = ${deltaLim.toFixed(1)} mm`,
+      val: `\u03B4 = ${activeD.toFixed(1)} mm (${deflPass ? "PASS" : "FAIL"})`,
+      cite: "IS 8147 / BS EN 13830 / CWCT"
+    });
+
+    if (pinAllLabels) {
+      out += `<text x="${(xLim - 4).toFixed(1)}" y="${yT + 15}" text-anchor="end" fill="var(--warn)" font-family="var(--font-mono)" font-size="9.5" font-weight="700">Lim ${deltaLim.toFixed(1)}mm</text>`;
+      out += `<text x="${Math.min(xR1 - 4, xD(activeD) + 6).toFixed(1)}" y="${(ySpan(0.5) - 8).toFixed(1)}" text-anchor="${xD(activeD) > xR1 - 75 ? "end" : "start"}" fill="${deflColor}" font-family="var(--font-mono)" font-size="10" font-weight="700">${activeD.toFixed(1)}mm</text>`;
+    }
     out += `<text x="${(xL1 + xR1) / 2}" y="${yB + 34}" text-anchor="middle" fill="var(--muted)" font-family="var(--font-mono)" font-size="10">Deflection (mm)</text>`;
 
-    // Right Plot: Wind Pressure vs Height (compare 2015 vs 1987 Class C)
     const xL2 = 378, xR2 = 614, w2 = xR2 - xL2, zMax = 240;
     const top2015 = calcWindPressure(city, "2015", cat, zMax, zoneObj, facMode);
     const top1987 = calcWindPressure(city, "1987c", cat, zMax, zoneObj, facMode);
@@ -2755,18 +2479,41 @@
 
     const pts15 = [], pts87 = [];
     for (let zv = 10; zv <= zMax; zv += 10) {
-      pts15.push(`${xP(calcWindPressure(city, "2015", cat, zv, zoneObj, facMode).pd).toFixed(1)},${yZ(zv).toFixed(1)}`);
-      pts87.push(`${xP(calcWindPressure(city, "1987c", cat, zv, zoneObj, facMode).pd).toFixed(1)},${yZ(zv).toFixed(1)}`);
+      const wp15 = calcWindPressure(city, "2015", cat, zv, zoneObj, facMode);
+      const wp87 = calcWindPressure(city, "1987c", cat, zv, zoneObj, facMode);
+      pts15.push(`${xP(wp15.pd).toFixed(1)},${yZ(zv).toFixed(1)}`);
+      pts87.push(`${xP(wp87.pd).toFixed(1)},${yZ(zv).toFixed(1)}`);
+      if (zv % 30 === 0 || zv === 140) {
+        const activeWp = basis === "1987c" ? wp87 : wp15;
+        hits.push({
+          type: "circle", cx: xP(activeWp.pd), cy: yZ(zv), r: 10,
+          title: `Wind Suction at z = ${zv} m`,
+          spec: `${city.name} (V_b = ${city.vb} m/s) · ${zoneObj.label} Zone`,
+          val: `p_d = ${activeWp.pd.toFixed(2)} kPa (p_z = ${activeWp.pz.toFixed(2)} kPa)`,
+          cite: "IS 875 (Pt 3):2015"
+        });
+      }
     }
     out += `<polyline points="${pts87.join(" ")}" fill="none" stroke="var(--blue)" stroke-width="${basis === "1987c" ? 2.6 : 1.5}" stroke-dasharray="${basis === "1987c" ? "" : "4,3"}"/>`;
     out += `<polyline points="${pts15.join(" ")}" fill="none" stroke="var(--accent)" stroke-width="${basis === "2015" ? 2.6 : 1.5}" stroke-dasharray="${basis === "2015" ? "" : "4,3"}"/>`;
 
     const yCur = yZ(zCur), xCur = xP(pdCur);
     out += `<line x1="${xL2}" y1="${yCur.toFixed(1)}" x2="${xCur.toFixed(1)}" y2="${yCur.toFixed(1)}" stroke="var(--pass)" stroke-width="1.4" stroke-dasharray="4,3"/>`;
-    out += `<circle cx="${xCur.toFixed(1)}" cy="${yCur.toFixed(1)}" r="4.5" fill="var(--accent)" stroke="var(--ink)" stroke-width="1.3"/>`;
-    out += `<text x="${Math.min(xR2 - 4, xCur + 6).toFixed(1)}" y="${(yCur - 7).toFixed(1)}" text-anchor="${xCur > xR2 - 80 ? "end" : "start"}" fill="var(--ink)" font-family="var(--font-mono)" font-size="10" font-weight="700">z=${zCur}m: ${pdCur.toFixed(2)} kPa</text>`;
+    out += `<circle cx="${xCur.toFixed(1)}" cy="${yCur.toFixed(1)}" r="4.8" fill="var(--accent)" stroke="var(--ink)" stroke-width="1.3"/>`;
+    hits.push({
+      type: "circle", cx: xCur, cy: yCur, r: 13,
+      title: `Active Elevation z = ${zCur} m`,
+      spec: `${city.name} · ${zoneObj.label} Cladding`,
+      val: `p_d = ${pdCur.toFixed(2)} kPa`,
+      cite: "IS 875 (Pt 3):2015"
+    });
+
+    if (pinAllLabels) {
+      out += `<text x="${Math.min(xR2 - 4, xCur + 6).toFixed(1)}" y="${(yCur - 7).toFixed(1)}" text-anchor="${xCur > xR2 - 80 ? "end" : "start"}" fill="var(--ink)" font-family="var(--font-mono)" font-size="10" font-weight="700">z=${zCur}m: ${pdCur.toFixed(2)} kPa</text>`;
+    }
     out += `<text x="${(xL2 + xR2) / 2}" y="${yB + 34}" text-anchor="middle" fill="var(--muted)" font-family="var(--font-mono)" font-size="10">Net Suction p_d (kPa)</text>`;
     svg.innerHTML = out;
+    svgHitRegions.wPlotSvg = hits;
   }
 
   /* =========================================================================
@@ -2779,7 +2526,7 @@
   const ISO_RW_REF = [-19, -16, -13, -10, -7, -4, -1, 0, 1, 2, 3, 4, 4, 4, 4, 4];
   const ISO_CTR_REL = [-20, -20, -18, -16, -15, -13, -12, -11, -9, -8, -9, -10, -11, -13, -15, -15];
   const STC_REF = [-16, -13, -10, -7, -4, -1, 0, 1, 2, 3, 4, 4, 4, 4, 4, 4];
-  const TABLE_BAND_IDX = [0, 2, 5, 8, 11, 14, 17]; // 80, 125, 250, 500, 1000, 2000, 4000 Hz
+  const TABLE_BAND_IDX = [0, 2, 5, 8, 11, 14, 17];
 
   const NOISE_ENVS = [
     { id: "highway", name: "Arterial Highway / Flyover (82 dBA)", dba: 82, shape: [85, 84, 82, 81, 80, 79, 78, 77, 76, 75, 75, 74, 73, 72, 71, 69, 67, 65] },
@@ -2960,44 +2707,39 @@
     $("aKpis").innerHTML = `
       <div class="kpi">
         <div class="lbl">Composite OITC</div>
-        <div class="num">${oitc.toFixed(1)} dB <span class="badge ${oitcTargetPass ? "b-pass" : "b-fail"}">${oitcTargetPass ? ">=32 PASS" : "<32 LOW"}</span></div>
-        <div class="sub">Glazing OITC=${oitcGlaz.toFixed(1)} dB (ASTM E1332)</div>
+        <div class="num">${oitc.toFixed(1)} dB <span class="badge ${oitcTargetPass ? "b-pass" : "b-fail"}">${oitcTargetPass ? "PASS" : "LOW"}</span></div>
+        <div class="sub">Glazing OITC=${oitcGlaz.toFixed(1)} dB (&ge;32 dB)</div>
       </div>
       <div class="kpi">
-        <div class="lbl">Composite R_w (C_tr) / STC</div>
+        <div class="lbl">Weighted R_w (C_tr)</div>
         <div class="num">${rw} (${ctr}) dB</div>
         <div class="sub">STC = ${stc} dB &bull; WWR ${Math.round(wwr * 100)}%</div>
       </div>
       <div class="kpi">
         <div class="lbl">Indoor Residual L_Aeq</div>
         <div class="num">${LinDba.toFixed(1)} dBA <span class="badge ${pass ? "b-pass" : "b-fail"}">${pass ? "PASS" : "FAIL"}</span></div>
-        <div class="sub">Target &le; ${room.limit} dBA (${margin >= 0 ? "+" : ""}${margin.toFixed(1)} dB)</div>
+        <div class="sub">NBC Target &le; ${room.limit} dBA</div>
       </div>
       <div class="kpi">
-        <div class="lbl">Cavity Resonance f_0</div>
-        <div class="num">${glazRes.f0 > 0 ? glazRes.f0.toFixed(0) + " Hz" : "N/A"}</div>
-        <div class="sub">60&middot;&radic;((1/m1+1/m2)/d_air)</div>
-      </div>
-      <div class="kpi">
-        <div class="lbl">Coincidence Dip f_c</div>
-        <div class="num">${(12000 / glaz.panes[0]).toFixed(0)} Hz</div>
-        <div class="sub">${glaz.pvb.some(Boolean) ? "Ac.PVB Damped (\u03B7=0.42)" : "Undamped Float (\u03B7=0.035)"}</div>
+        <div class="lbl">Resonance f_0 / f_c</div>
+        <div class="num">${glazRes.f0 > 0 ? glazRes.f0.toFixed(0) : "—"} / ${(12000 / glaz.panes[0]).toFixed(0)} Hz</div>
+        <div class="sub">${glaz.pvb.some(Boolean) ? "Ac.PVB Damped (\u03B7=0.42)" : "Undamped Float"}</div>
       </div>
     `;
 
     const noteEl = $("aNote");
     noteEl.className = "note " + (pass && oitcTargetPass ? "status-pass" : (!pass ? "status-fail" : "status-warn"));
     if (!pass) {
-      noteEl.innerHTML = `<strong>INDOOR NOISE CRITERION EXCEEDED (+${Math.abs(margin).toFixed(1)} dBA):</strong> Indoor L_Aeq (${LinDba.toFixed(1)} dBA) exceeds ${room.name.split(" (")[0]} limit (${room.limit} dBA). Upgrade to 10+16Ar+10.76 Acoustic PVB Laminated IGU or Box-Window DSF, or lower WWR.`;
+      noteEl.innerHTML = `<strong>Exceeds Indoor Target (+${Math.abs(margin).toFixed(1)} dBA):</strong> Indoor L_Aeq (${LinDba.toFixed(1)} dBA) exceeds ${room.limit} dBA. Upgrade to Acoustic PVB Laminated IGU or Box-Window DSF.`;
     } else if (!oitcTargetPass) {
-      noteEl.innerHTML = `<strong>OITC BELOW 32 dB ARTERIAL BENCHMARK:</strong> Indoor L_Aeq passes here, but OITC = ${oitc.toFixed(1)} dB risks low-frequency traffic rumble (&lt;32 dB).`;
+      noteEl.innerHTML = `<strong>OITC Below 32 dB Benchmark:</strong> Indoor L_Aeq passes, but OITC = ${oitc.toFixed(1)} dB risks low-frequency traffic rumble.`;
     } else {
-      noteEl.innerHTML = `<strong>PASS (NBC Pt 8 Sec 4 &amp; ASTM E1332):</strong> OITC ${oitc.toFixed(1)} dB and R_w (C_tr) = ${rw} (${ctr}) dB attenuate ${LoutDba.toFixed(1)} dBA exterior noise to <strong>${LinDba.toFixed(1)} dBA</strong> indoors.`;
+      noteEl.innerHTML = `<strong>Pass (NBC Pt 8 Sec 4 &amp; ASTM E1332):</strong> OITC ${oitc.toFixed(1)} dB and R_w (C_tr) = ${rw} (${ctr}) dB attenuate ${LoutDba.toFixed(1)} dBA to <strong>${LinDba.toFixed(1)} dBA</strong>.`;
     }
 
     $("aFormulaBar").innerHTML = `
       <span><strong>f_0:</strong> ${glazRes.f0 > 0 ? glazRes.f0.toFixed(1) + " Hz" : "Single pane"}</span>
-      <span><strong>f_c (outer):</strong> 12,000/${glaz.panes[0]} = ${(12000 / glaz.panes[0]).toFixed(0)} Hz</span>
+      <span><strong>f_c (outer):</strong> ${(12000 / glaz.panes[0]).toFixed(0)} Hz</span>
       <span><strong>OITC / R_w / STC:</strong> ${oitc.toFixed(1)} / ${rw} / ${stc} dB</span>
       <span><strong>Gas:</strong> ${aGas === "ar" ? "Argon 90%" : "Air"}</span>
     `;
@@ -3017,12 +2759,12 @@
 
     drawAcousticSvg(outSpec, tlComp, inSpec, room.limit, pass, glazRes.f0, 12000 / glaz.panes[0], glaz.pvb.some(Boolean));
     if (activeTab === "acoustic") drawFacade3d();
-    renderHygro(); // Sync U_g in ISO 10077-2 calculation
+    renderHygro();
   }
 
   function drawAcousticSvg(outSpec, tlComp, inSpec, targetDba, pass, f0, fcOuter, hasPvb) {
     const svg = $("aSvg");
-    const xL = 68, xR = 930, yT = 36, yB = 342;
+    const xL = 68, xR = 930, yT = 32, yB = 342;
     const w = xR - xL, h = yB - yT;
     const yMin = 10, yMax = 105;
     const xB = (i) => xL + (i / (BANDS_13.length - 1)) * w;
@@ -3033,6 +2775,7 @@
       return xL + frac * w;
     };
 
+    const hits = [];
     let out = `<rect x="${xL}" y="${yT}" width="${w}" height="${h}" fill="var(--surface-solid)" stroke="var(--border-strong)" stroke-width="1"/>`;
     for (let db = 20; db <= 100; db += 10) {
       const y = yV(db);
@@ -3051,38 +2794,56 @@
 
     const yTar = yV(targetDba);
     out += `<line x1="${xL}" y1="${yTar.toFixed(1)}" x2="${xR}" y2="${yTar.toFixed(1)}" stroke="var(--blue)" stroke-width="1.5" stroke-dasharray="6,4"/>`;
-    out += `<text x="${xR - 8}" y="${(yTar - 6).toFixed(1)}" text-anchor="end" fill="var(--blue)" font-family="var(--font-mono)" font-size="10" font-weight="700">Indoor Target (${targetDba} dBA)</text>`;
 
     const ptsOut = outSpec.map((v, i) => `${xB(i).toFixed(1)},${yV(v).toFixed(1)}`).join(" ");
     const ptsTl = tlComp.map((v, i) => `${xB(i).toFixed(1)},${yV(v).toFixed(1)}`).join(" ");
     const ptsIn = inSpec.map((v, i) => `${xB(i).toFixed(1)},${yV(v).toFixed(1)}`).join(" ");
     const inColor = pass ? "var(--pass)" : "var(--fail)";
 
-    out += `<polygon points="${xL},${yB} ${ptsOut} ${xR},${yB}" fill="var(--accent-soft)" opacity="0.32"/>`;
-    out += `<polygon points="${xL},${yB} ${ptsIn} ${xR},${yB}" fill="${pass ? "var(--pass-soft)" : "var(--fail-soft)"}" opacity="0.42"/>`;
-    out += `<polyline points="${ptsOut}" fill="none" stroke="var(--accent)" stroke-width="2.5"/>`;
+    out += `<polygon points="${xL},${yB} ${ptsOut} ${xR},${yB}" fill="var(--accent-soft)" opacity="0.3"/>`;
+    out += `<polygon points="${xL},${yB} ${ptsIn} ${xR},${yB}" fill="${pass ? "var(--pass-soft)" : "var(--fail-soft)"}" opacity="0.4"/>`;
+    out += `<polyline points="${ptsOut}" fill="none" stroke="var(--accent)" stroke-width="2.4"/>`;
     out += `<polyline points="${ptsTl}" fill="none" stroke="var(--blue)" stroke-width="2.5"/>`;
     out += `<polyline points="${ptsIn}" fill="none" stroke="${inColor}" stroke-width="2.5"/>`;
+
+    BANDS_13.forEach((f, i) => {
+      const x = xB(i);
+      const yTlv = yV(tlComp[i]);
+      const yInv = yV(inSpec[i]);
+      out += `<circle cx="${x.toFixed(1)}" cy="${yTlv.toFixed(1)}" r="3.4" fill="var(--blue)"/>`;
+      out += `<circle cx="${x.toFixed(1)}" cy="${yInv.toFixed(1)}" r="3.4" fill="${inColor}"/>`;
+      hits.push({
+        type: "circle", cx: x, cy: yTlv, r: 10,
+        title: `1/3-Octave Band: ${f >= 1000 ? (f / 1000) + " kHz" : f + " Hz"}`,
+        spec: `Outdoor L_out = ${outSpec[i].toFixed(1)} dB`,
+        val: `TL_comp = ${tlComp[i].toFixed(1)} dB · L_in = ${inSpec[i].toFixed(1)} dB`,
+        cite: "ASTM E1332 / ISO 717-1"
+      });
+    });
 
     if (f0 >= 20) {
       const xf0 = xFreq(Math.max(80, f0));
       out += `<line x1="${xf0.toFixed(1)}" y1="${yT}" x2="${xf0.toFixed(1)}" y2="${yB}" stroke="var(--warn)" stroke-width="1.4" stroke-dasharray="4,3"/>`;
-      out += `<rect x="${Math.min(xR - 140, xf0 + 4).toFixed(1)}" y="${yT + 8}" width="132" height="20" rx="4" fill="var(--surface-solid)" stroke="var(--warn)"/>`;
-      out += `<text x="${Math.min(xR - 74, xf0 + 70).toFixed(1)}" y="${yT + 21}" text-anchor="middle" fill="var(--warn)" font-family="var(--font-mono)" font-size="9.5" font-weight="700">f_0 = ${f0.toFixed(0)} Hz</text>`;
+      if (pinAllLabels) {
+        out += `<text x="${Math.min(xR - 60, xf0 + 6).toFixed(1)}" y="${yT + 16}" fill="var(--warn)" font-family="var(--font-mono)" font-size="10" font-weight="700">f_0=${f0.toFixed(0)}Hz</text>`;
+      }
     }
 
     const xfc = xFreq(fcOuter);
     out += `<line x1="${xfc.toFixed(1)}" y1="${yT}" x2="${xfc.toFixed(1)}" y2="${yB}" stroke="var(--warn)" stroke-width="1.4" stroke-dasharray="4,3"/>`;
-    out += `<rect x="${Math.max(xL + 6, xfc - 84).toFixed(1)}" y="${yT + 34}" width="168" height="20" rx="4" fill="var(--surface-solid)" stroke="var(--warn)"/>`;
-    out += `<text x="${Math.max(xL + 90, xfc).toFixed(1)}" y="${yT + 47}" text-anchor="middle" fill="var(--warn)" font-family="var(--font-mono)" font-size="9.5" font-weight="700">f_c=${fcOuter.toFixed(0)}Hz ${hasPvb ? "(PVB Damped)" : "(Dip)"}</text>`;
+    if (pinAllLabels) {
+      out += `<text x="${Math.max(xL + 8, xfc - 6).toFixed(1)}" y="${yT + 34}" text-anchor="end" fill="var(--warn)" font-family="var(--font-mono)" font-size="10" font-weight="700">f_c=${fcOuter.toFixed(0)}Hz</text>`;
+      out += `<text x="${xR - 8}" y="${(yTar - 6).toFixed(1)}" text-anchor="end" fill="var(--blue)" font-family="var(--font-mono)" font-size="10" font-weight="700">Target ${targetDba} dBA</text>`;
+    }
 
-    out += `<text x="18" y="${(yT + yB) / 2}" text-anchor="middle" transform="rotate(-90 18 ${(yT + yB) / 2})" fill="var(--muted)" font-family="var(--font-mono)" font-size="10.5">SOUND LEVEL / TL (dB)</text>`;
+    out += `<text x="18" y="${(yT + yB) / 2}" text-anchor="middle" transform="rotate(-90 18 ${(yT + yB) / 2})" fill="var(--muted)" font-family="var(--font-mono)" font-size="10.5">LEVEL / TL (dB)</text>`;
     out += `<text x="${(xL + xR) / 2}" y="${yB + 42}" text-anchor="middle" fill="var(--muted)" font-family="var(--font-mono)" font-size="10.5">1/3-Octave Center Frequency (80 Hz &ndash; 4,000 Hz)</text>`;
     svg.innerHTML = out;
+    svgHitRegions.aSvg = hits;
   }
 
   /* =========================================================================
-     TRUE 3D (x, y, z) PROJECTED MULLION & HYGROTHERMAL CUTAWAY CANVAS
+     TRUE 3D CUTAWAY CANVAS + HOVER-ONLY TOOLTIP SYSTEM
      ========================================================================= */
   const cam = {
     yaw: -0.62,
@@ -3095,47 +2856,73 @@
     time: 0
   };
 
-  let hitRegions = [];
-
   const LAYER_META = {
-    "ext-wind":        { tag: "WIND LOAD",      name: "IS 875 Wind Suction Vectors (p_z / p_d)" },
-    "ext-clad":        { tag: "SPANDREL FACE",  name: "1,050 mm BIPV / Rainscreen Exterior Skin" },
-    "vision-outer":    { tag: "VISION PANE 1",  name: "Outer Low-E Heat-Strengthened Pane" },
-    "vision-cavity":   { tag: "GAS CAVITY",     name: "Hermetic Argon / Air Cavity + Warm-Edge Spacer" },
-    "vision-mid":      { tag: "TRIPLE PANE",    name: "Intermediate 6 mm Low-E Glass Pane (TGU)" },
-    "vision-inner":    { tag: "ACOUSTIC PANE",  name: "Inner Pane + Laminated Acoustic PVB Interlayer" },
-    "mullion-nose":    { tag: "GLAZING BEAD",   name: "6063-T6 Exterior Pressure Cap & Glazing Bead" },
-    "mullion-pa66":    { tag: "THERMAL BREAK",  name: "Polyamide PA66-GF25 Twin Thermal Break Strip" },
-    "mullion-box":     { tag: "MULLION BOX",    name: "6063-T6 Structural Box Extrusion" },
-    "spandrel-cavity": { tag: "VENT CAVITY",    name: "Ventilated Shadow-Box / Rainscreen Airspace" },
-    "vcl-layer":       { tag: "VAPOR BARRIER",  name: "Vapor Control Layer (Dynamic Warm/Cold Side)" },
-    "insul-layer":     { tag: "INSULATION",     name: "Spandrel Mineral Wool / PUR Thermal Core" },
-    "cond-zone":       { tag: "CONDENSATION",   name: "Interstitial Condensation Zone (P_v >= P_sat)" },
-    "backpan-slab":    { tag: "SLAB + FIRESTOP", name: "GI Backpan, 225 mm RC Slab & 3-Hr Rockwool Safing" }
+    "ext-wind":        { tag: "WIND LOAD",      name: "Wind Suction Vectors (p_z / p_d)", cite: "IS 875 (Pt 3):2015" },
+    "ext-clad":        { tag: "SPANDREL FACE",  name: "1,050 mm BIPV / Rainscreen Exterior Skin", cite: "ECBC 2017 / EN 13830" },
+    "vision-outer":    { tag: "OUTER PANE",     name: "Outer Low-E Heat-Strengthened Pane", cite: "ASTM C1401 / IS 2553" },
+    "vision-cavity":   { tag: "ARGON CAVITY",   name: "Hermetic Argon / Air Cavity + Warm-Edge Spacer", cite: "EN ISO 10077-2" },
+    "vision-mid":      { tag: "TRIPLE PANE",    name: "Intermediate 6 mm Low-E Glass Pane (TGU)", cite: "ISO 6946" },
+    "vision-inner":    { tag: "INNER PANE",     name: "Inner Pane + Acoustic PVB Interlayer", cite: "ASTM E1332 / ISO 717-1" },
+    "mullion-nose":    { tag: "GLAZING BEAD",   name: "6063-T6 Exterior Pressure Cap & Bead", cite: "EN 12155 / PER" },
+    "mullion-pa66":    { tag: "THERMAL BREAK",  name: "PA66-GF25 Twin Thermal Break Strip", cite: "EN ISO 10077-2" },
+    "mullion-box":     { tag: "MULLION BOX",    name: "6063-T6 Structural Box Extrusion", cite: "IS 875 (Pt 3):2015 & IS 8147" },
+    "spandrel-cavity": { tag: "VENT CAVITY",    name: "Ventilated Shadow-Box / Rainscreen Cavity", cite: "ISO 6946 \u00A76.9" },
+    "vcl-layer":       { tag: "VCL MEMBRANE",   name: "Vapor Control Layer (Dynamic Warm/Cold Side)", cite: "ISO 13788:2012" },
+    "insul-layer":     { tag: "INSULATION",     name: "Spandrel Mineral Wool / PUR Thermal Core", cite: "ISO 6946 / ECBC 2017" },
+    "cond-zone":       { tag: "CONDENSATION",   name: "Condensation Zone (P_v \u2265 P_sat)", cite: "ISO 13788:2012" },
+    "backpan-slab":    { tag: "SLAB + FIRESTOP", name: "GI Backpan, 225 mm RC Slab & 3-Hr Safing", cite: "NBC 2016 Pt 4 Cl. 3.4.10" }
   };
 
-  function getLayerSpecsText(id) {
+  function getLayerDetails(id) {
     const h = lastPhysics.hygro;
     const w = lastPhysics.wind;
     const a = lastPhysics.acoustic;
-    if (!h || !w || !a) return "Synced to active physics inputs";
+    if (!h || !w || !a) return { spec: "", val: "" };
     switch (id) {
-      case "ext-wind": return `z=${w.z}m · V_z=${w.wp.Vz.toFixed(1)} m/s · p_z=${w.wp.pz.toFixed(2)} kPa · Suction p_d=${w.wp.pd.toFixed(2)} kPa`;
-      case "ext-clad": return `${h.asm.name} · T_out=${h.Tout.toFixed(1)}\u00B0C / RH=${h.RHout.toFixed(0)}% · 1,050 mm spandrel`;
-      case "vision-outer": return `${a.glaz.panes[0]} mm Outer HS Glass · f_c=${(12000 / a.glaz.panes[0]).toFixed(0)} Hz · SSG Bite ${w.biteReq} mm`;
-      case "vision-cavity": return `${a.glaz.gaps[0] || 0} mm ${aGas === "ar" ? "Argon 90%" : "Air"} · f_0=${a.f0.toFixed(0)} Hz · \u03C8_g=${hPsiG.toFixed(3)} W/mK`;
-      case "vision-mid": return `6 mm Intermediate Low-E Glass (Triple TGU) · U_g=${a.glaz.ug.toFixed(2)} W/m\u00B2K`;
-      case "vision-inner": return `${a.glaz.panes[a.glaz.panes.length - 1]} mm Inner Glass · ${a.glaz.pvb.some(Boolean) ? "Acoustic PVB Interlayer (\u03B7=0.42)" : "Unlaminated Float"} · OITC=${a.oitc.toFixed(1)} dB`;
-      case "mullion-nose": return `6063-T6 Pressure Plate & Glazing Bead · EPDM PER Wiper Gasket`;
-      case "mullion-pa66": return `34 mm Polyamide PA66-GF25 (\u03BB=0.30 W/mK) · Isolates exterior frame U_f=${w.prof.uf.toFixed(2)}`;
-      case "mullion-box": return `${w.prof.depth}\u00D7${w.prof.width} mm 6063-T6 (E=69,000 MPa) · I_xx=${w.prof.Ixx} cm\u2074 · \u03B4=${w.delta.toFixed(1)}/${w.deltaLim.toFixed(1)} mm`;
-      case "spandrel-cavity": return `Ventilated Shadow-Box / Rainscreen (${h.asm.ventilated ? "ISO 6946 \u00A76.9 Open" : "Buffer"})`;
-      case "vcl-layer": return `${h.vcl.name} · s_d=${h.vclSdVal.toFixed(h.vclSdVal < 10 ? 2 : 0)} m · Side: ${h.vcl.pos.toUpperCase()} (${h.vaporDrive})`;
-      case "insul-layer": return `${h.ins.name} · d=${h.insThk} mm · U_eff=${h.Ueff.toFixed(3)} W/m\u00B2K (${h.brk.name.split(" (")[0]})`;
-      case "cond-zone": return h.condPass ? "Dry (P_v < P_sat)" : `ACTIVE CONDENSATION: ${h.totalCondRate.toFixed(1)} g/m\u00B2\u00B7day — Relocate VCL to warm side!`;
-      case "backpan-slab": return `1.2mm Backpan + 225mm M60 PT Slab + 125mm Compressed 96 kg/m\u00B3 3-Hr Firestop Safing`;
-      default: return "";
+      case "ext-wind": return { spec: `Elevation z = ${w.z} m · ${w.zoneObj.label} Zone`, val: `p_d = ${w.wp.pd.toFixed(2)} kPa (V_z = ${w.wp.Vz.toFixed(1)} m/s)` };
+      case "ext-clad": return { spec: `${h.asm.name} · 1,050 mm spandrel`, val: `T_out = ${h.Tout.toFixed(1)} \u00B0C · RH = ${h.RHout.toFixed(0)}%` };
+      case "vision-outer": return { spec: `${a.glaz.panes[0]} mm Outer HS Glass · SSG Bite ${w.biteReq} mm`, val: `f_c = ${(12000 / a.glaz.panes[0]).toFixed(0)} Hz` };
+      case "vision-cavity": return { spec: `${a.glaz.gaps[0] || 0} mm ${aGas === "ar" ? "Argon 90%" : "Air"} · Warm-Edge`, val: `f_0 = ${a.f0.toFixed(0)} Hz · \u03C8_g = ${hPsiG.toFixed(3)} W/mK` };
+      case "vision-mid": return { spec: `6 mm Intermediate Low-E Pane (TGU)`, val: `U_g = ${a.glaz.ug.toFixed(2)} W/m\u00B2K` };
+      case "vision-inner": return { spec: `${a.glaz.panes[a.glaz.panes.length - 1]} mm Inner · ${a.glaz.pvb.some(Boolean) ? "Acoustic PVB (\u03B7=0.42)" : "Float"}`, val: `OITC = ${a.oitc.toFixed(1)} dB · R_w = ${a.rw} (${a.ctr}) dB` };
+      case "mullion-nose": return { spec: `6063-T6 Pressure Cap · EPDM PER Gasket`, val: `600\u2013750 Pa rainscreen baffle` };
+      case "mullion-pa66": return { spec: `34 mm PA66-GF25 Polyamide (\u03BB = 0.30 W/mK)`, val: `Frame U_f = ${w.prof.uf.toFixed(2)} W/m\u00B2K` };
+      case "mullion-box": return { spec: `${w.prof.depth} \u00D7 ${w.prof.width} mm 6063-T6 · I_xx = ${w.prof.Ixx} cm\u2074`, val: `\u03B4 = ${w.delta.toFixed(1)} / ${w.deltaLim.toFixed(1)} mm` };
+      case "spandrel-cavity": return { spec: `Ventilated Shadow-Box / Rainscreen Airspace`, val: `${h.asm.ventilated ? "Open to ambient vapor" : "Buffer cavity"}` };
+      case "vcl-layer": return { spec: `${h.vcl.name} (${h.vcl.pos.toUpperCase()})`, val: `s_d = ${h.vclSdVal.toFixed(h.vclSdVal < 10 ? 2 : 0)} m · ${h.vaporDrive}` };
+      case "insul-layer": return { spec: `${h.ins.name.split(" (")[0]} · d = ${h.insThk} mm`, val: `U_eff = ${h.Ueff.toFixed(3)} W/m\u00B2K` };
+      case "cond-zone": return { spec: `Interstitial Dew-Point Crossing`, val: h.condPass ? "Dry (P_v < P_sat)" : `${h.totalCondRate.toFixed(1)} g/m\u00B2\u00B7day` };
+      case "backpan-slab": return { spec: `1.2 mm GI Backpan + 225 mm RC Slab + 96 kg/m\u00B3 Safing`, val: `3-Hr perimeter firestop` };
+      default: return { spec: "", val: "" };
     }
+  }
+
+  const tooltipEl = $("floatingTooltip");
+  function showTooltip(clientX, clientY, title, spec, val, cite) {
+    if (!tooltipEl) return;
+    tooltipEl.innerHTML = `
+      <div class="tt-title">${title}</div>
+      ${spec ? `<div class="tt-spec">${spec}</div>` : ""}
+      ${val ? `<div class="tt-val">${val}</div>` : ""}
+      ${cite ? `<div class="tt-cite">${cite}</div>` : ""}
+    `;
+    const pad = 14;
+    const vw = window.innerWidth || 1200;
+    const vh = window.innerHeight || 800;
+    let left = clientX + pad;
+    let top = clientY + pad;
+    if (left + 320 > vw) left = Math.max(8, clientX - 310 - pad);
+    if (top + 130 > vh) top = Math.max(8, clientY - 120 - pad);
+    tooltipEl.style.left = left + "px";
+    tooltipEl.style.top = top + "px";
+    tooltipEl.classList.add("visible");
+    tooltipEl.setAttribute("aria-hidden", "false");
+  }
+
+  function hideTooltip() {
+    if (!tooltipEl) return;
+    tooltipEl.classList.remove("visible");
+    tooltipEl.setAttribute("aria-hidden", "true");
   }
 
   function updateInspectorUI() {
@@ -3143,17 +2930,18 @@
     if (!activeId || !LAYER_META[activeId]) {
       const h = lastPhysics.hygro;
       const w = lastPhysics.wind;
-      $("inspTag").textContent = "3D ASSEMBLY LIVE";
-      $("inspName").textContent = h && !h.condPass ? "Interstitial Condensation Highlighted in 3D Spandrel" : "Hover or click any 3D layer to inspect physics";
+      $("inspTag").textContent = "ASSEMBLY LIVE";
+      $("inspName").textContent = h && !h.condPass ? "Condensation Highlighted in 3D Spandrel" : "Hover any 3D layer or 2D curve node to inspect";
       $("inspSpecs").textContent = w && h
-        ? `${(w.B * 1000).toFixed(0)}\u00D7${(w.L * 1000).toFixed(0)} mm Bay · ${w.prof.depth} mm Mullion · p_d=${w.wp.pd.toFixed(2)} kPa · VCL=${h.vcl.pos.toUpperCase()} · ${h.condPass ? "DRY" : "CONDENSE"}`
+        ? `${(w.B * 1000).toFixed(0)} \u00D7 ${(w.L * 1000).toFixed(0)} mm Bay · ${w.prof.depth} mm Mullion · p_d = ${w.wp.pd.toFixed(2)} kPa`
         : "";
       return;
     }
     const meta = LAYER_META[activeId];
+    const det = getLayerDetails(activeId);
     $("inspTag").textContent = (cam.selectedLayer === activeId ? "LOCKED · " : "") + meta.tag;
     $("inspName").textContent = meta.name;
-    $("inspSpecs").textContent = getLayerSpecsText(activeId);
+    $("inspSpecs").textContent = `${det.spec} · ${det.val}`;
   }
 
   function shadeHex(hex, factor) {
@@ -3180,7 +2968,7 @@
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
     const dpr = Math.min(2, window.devicePixelRatio || 1);
-    const W = 1120, H = 530;
+    const W = 1120, H = 500;
     if (canvas.width !== W * dpr || canvas.height !== H * dpr) {
       canvas.width = W * dpr;
       canvas.height = H * dpr;
@@ -3188,38 +2976,35 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     const isLight = htmlEl.getAttribute("data-theme") === "light";
-    const bgCol = isLight ? "#fafaf7" : "#0b0d14";
-    const gridCol = isLight ? "rgba(24, 24, 27, 0.06)" : "rgba(255, 255, 255, 0.05)";
-    const textCol = isLight ? "#18181b" : "#f8fafc";
-    const mutedCol = isLight ? "#52525b" : "#94a3b8";
-    const strokeCol = isLight ? "rgba(24, 24, 27, 0.45)" : "rgba(255, 255, 255, 0.34)";
+    const bgCol = isLight ? "#FAF9F6" : "#14151A";
+    const gridCol = isLight ? "rgba(24, 24, 27, 0.05)" : "rgba(255, 255, 255, 0.05)";
+    const textCol = isLight ? "#18181B" : "#F4F4F5";
+    const strokeCol = isLight ? "rgba(24, 24, 27, 0.42)" : "rgba(255, 255, 255, 0.30)";
 
     ctx.fillStyle = bgCol;
     ctx.fillRect(0, 0, W, H);
 
-    // Subtle 3D blueprint backdrop grid
     ctx.strokeStyle = gridCol;
     ctx.lineWidth = 1;
     for (let gx = 0; gx < W; gx += 48) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke(); }
     for (let gy = 0; gy < H; gy += 48) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke(); }
 
     const h = lastPhysics.hygro || { insThk: 100, vcl: { pos: "ext" }, asm: { id: "bipv", ventilated: true }, ins: { kind: "wool" }, condPass: true, totalCondRate: 0, vaporDrive: "Inward" };
-    const w = lastPhysics.wind || { B: 1.40, L: 4.00, prof: MULLIONS[1], wp: { pd: 2.5, pz: 1.5, Vz: 50 }, delta: 12 };
+    const w = lastPhysics.wind || { B: 1.40, L: 4.00, prof: MULLIONS[3], wp: { pd: 2.5, pz: 1.5, Vz: 50 }, delta: 12 };
     const a = lastPhysics.acoustic || { glaz: GLAZINGS[4] };
 
-    // True architectural dimensions (mm)
-    const modW = Math.round(w.B * 1000); // 1,400 mm default
-    const modH = Math.round(w.L * 1000); // 4,000 mm default
+    const modW = Math.round(w.B * 1000);
+    const modH = Math.round(w.L * 1000);
     const spandrelH = 1050;
     const visionH = modH - spandrelH;
-    const mW = w.prof.width; // 65-70 mm
-    const mD = w.prof.depth; // 175 / 210 / 250 / 285 mm
-    const exp = cam.explode; // 0..1
+    const mW = w.prof.width;
+    const mD = w.prof.depth;
+    const exp = cam.explode;
 
     const cosY = Math.cos(cam.yaw), sinY = Math.sin(cam.yaw);
     const cosP = Math.cos(cam.pitch), sinP = Math.sin(cam.pitch);
     const camDist = 6200;
-    const scale = 0.095 * cam.zoom;
+    const scale = 0.092 * cam.zoom;
     const cx = W * 0.50;
     const cy = H * 0.52;
     const zCenter = modH * 0.50;
@@ -3246,8 +3031,6 @@
 
     const drawQueue = [];
     const activeHighlight = cam.hoveredLayer || cam.selectedLayer;
-
-    // Light direction in camera space (top-left-front)
     const Ldir = { x: -0.40, y: 0.52, z: -0.75 };
 
     function pushBox(x0, y0, z0, x1, y1, z1, baseHex, layerId, alpha = 1.0, bias = 0, customStroke = null) {
@@ -3259,12 +3042,12 @@
       const xf = corners.map((c) => xform(c[0], c[1], c[2]));
 
       const faces = [
-        { idx: [4, 5, 6, 7], n: [0, 0, 1] },  // +Z Top
-        { idx: [3, 2, 1, 0], n: [0, 0, -1] }, // -Z Bottom
-        { idx: [0, 1, 5, 4], n: [0, -1, 0] }, // -Y Exterior
-        { idx: [2, 3, 7, 6], n: [0, 1, 0] },  // +Y Interior
-        { idx: [1, 2, 6, 5], n: [1, 0, 0] },  // +X Cutaway Right
-        { idx: [3, 0, 4, 7], n: [-1, 0, 0] }  // -X Left
+        { idx: [4, 5, 6, 7], n: [0, 0, 1] },
+        { idx: [3, 2, 1, 0], n: [0, 0, -1] },
+        { idx: [0, 1, 5, 4], n: [0, -1, 0] },
+        { idx: [2, 3, 7, 6], n: [0, 1, 0] },
+        { idx: [1, 2, 6, 5], n: [1, 0, 0] },
+        { idx: [3, 0, 4, 7], n: [-1, 0, 0] }
       ];
 
       const isHi = activeHighlight && activeHighlight === layerId;
@@ -3274,7 +3057,6 @@
         const nup = f.n[2] * cosP + ny1 * sinP;
         const ndepth = ny1 * cosP - f.n[2] * sinP;
 
-        // Average face center in camera space
         const c0 = xf[f.idx[0]], c2 = xf[f.idx[2]];
         const fx = 0.5 * (c0.x1 + c2.x1);
         const fup = 0.5 * (c0.up + c2.up);
@@ -3286,7 +3068,7 @@
         const pts = f.idx.map((i) => p[i]);
         const dAvg = pts.reduce((s, pt) => s + pt.d, 0) * 0.25 + bias;
         const lambert = Math.max(0, nx1 * Ldir.x + nup * Ldir.y + ndepth * Ldir.z);
-        const shade = 0.62 + 0.38 * lambert;
+        const shade = 0.64 + 0.36 * lambert;
         const fill = baseHex.startsWith("#") ? shadeHex(baseHex, shade) : baseHex;
 
         drawQueue.push({
@@ -3294,8 +3076,8 @@
           pts,
           fill,
           alpha,
-          stroke: isHi ? "#fbbf24" : (customStroke || strokeCol),
-          lw: isHi ? 2.2 : 0.9,
+          stroke: isHi ? "#D97706" : (customStroke || strokeCol),
+          lw: isHi ? 2.4 : 0.9,
           d: dAvg,
           layerId
         });
@@ -3307,71 +3089,52 @@
       drawQueue.push({ type: "line", a, b, stroke, lw, dash, d: 0.5 * (a.d + b.d) + bias });
     }
 
-    // Y-coordinate strata (y < 0 exterior -> y > 0 interior) + Explode offsets
     const eStep = exp * 260;
     const xLeft = -modW * 0.5;
     const xRight = modW * 0.5;
-    // Cutaway vision & spandrel widths: reveal right mullion cutaway cleanly
     const xCutRight = xRight - mW * 0.55;
-    const xStepMid = modW * 0.04; // Right half stepped cutaway
+    const xStepMid = modW * 0.04;
 
-    // Mullion positions along Y
     const yNoseFront = -140 - eStep * 1.45;
     const yNoseBack = yNoseFront + 32;
     const yPaFront = yNoseBack + eStep * 0.40;
-    const yPaBack = yPaFront + 34; // 34 mm PA66-GF25 Thermal Break
+    const yPaBack = yPaFront + 34;
     const yBoxFront = yPaBack + eStep * 0.45;
-    const yBoxBack = yBoxFront + mD; // Extruded 175 / 210 / 250 / 285 mm!
+    const yBoxBack = yBoxFront + mD;
 
-    // Helper: draw extruded hollow 6063-T6 Mullion Box + PA66 Break + Exterior Glazing Bead
     function drawMullionColumn(mx, zBot, zTop, isCutawayHalf) {
       const hw = mW * 0.5;
       const wallT = 6;
       const x0 = mx - hw;
       const x1 = isCutawayHalf ? mx + hw * 0.45 : mx + hw;
 
-      // 1. Exterior Pressure Cap & Glazing Bead
-      pushBox(x0, yNoseFront, zBot, x1, yNoseBack, zTop, isLight ? "#94a3b8" : "#64748b", "mullion-nose", 1.0, 0);
-
-      // 2. Polyamide PA66-GF25 Twin Thermal Break Strips (34 mm)
-      pushBox(x0 + 4, yPaFront, zBot, x0 + 16, yPaBack, zTop, "#d97706", "mullion-pa66", 1.0, 0);
+      pushBox(x0, yNoseFront, zBot, x1, yNoseBack, zTop, isLight ? "#94A3B8" : "#64748B", "mullion-nose", 1.0, 0);
+      pushBox(x0 + 4, yPaFront, zBot, x0 + 16, yPaBack, zTop, "#D97706", "mullion-pa66", 1.0, 0);
       if (!isCutawayHalf) {
-        pushBox(x1 - 16, yPaFront, zBot, x1 - 4, yPaBack, zTop, "#d97706", "mullion-pa66", 1.0, 0);
+        pushBox(x1 - 16, yPaFront, zBot, x1 - 4, yPaBack, zTop, "#D97706", "mullion-pa66", 1.0, 0);
       }
 
-      // 3. 6063-T6 Structural Box Section (hollow chamber walls + internal web + optional steel core)
-      const boxCol = isLight ? "#cbd5e1" : "#475569";
-      // Front flange
+      const boxCol = isLight ? "#CBD5E1" : "#475569";
       pushBox(x0, yBoxFront, zBot, x1, yBoxFront + wallT, zTop, boxCol, "mullion-box", 1.0, 0);
-      // Rear flange
       pushBox(x0, yBoxBack - wallT, zBot, x1, yBoxBack, zTop, boxCol, "mullion-box", 1.0, 0);
-      // Left wall
       pushBox(x0, yBoxFront + wallT, zBot, x0 + wallT, yBoxBack - wallT, zTop, boxCol, "mullion-box", 1.0, 0);
-      // Right wall (omit outer right wall on cutaway side if exploded/sliced to expose hollow core!)
       if (!isCutawayHalf) {
         pushBox(x1 - wallT, yBoxFront + wallT, zBot, x1, yBoxBack - wallT, zTop, boxCol, "mullion-box", 1.0, 0);
       }
-      // Intermediate structural web inside box
       const yWeb = yBoxFront + mD * 0.36;
       pushBox(x0 + wallT, yWeb, zBot, x1 - (isCutawayHalf ? 0 : wallT), yWeb + 5, zTop, boxCol, "mullion-box", 1.0, 0);
 
-      // Steel stiffener blade if active
       if (w.prof.steelInsert) {
-        pushBox(x0 + wallT + 7, yWeb + 14, zBot + 20, x1 - (isCutawayHalf ? 5 : wallT + 7), yBoxBack - wallT - 12, zTop - 20, "#b91c1c", "mullion-box", 1.0, 0);
+        pushBox(x0 + wallT + 7, yWeb + 14, zBot + 20, x1 - (isCutawayHalf ? 5 : wallT + 7), yBoxBack - wallT - 12, zTop - 20, "#B91C1C", "mullion-box", 1.0, 0);
       }
     }
 
-    // Left full mullion & Right cutaway mullion (stepped top cutaway exposes box section!)
     drawMullionColumn(xLeft, 0, modH, false);
     drawMullionColumn(xRight, 0, modH - 220, true);
 
-    // Horizontal Intermediate Transom at spandrel/vision split (z = 1,050 mm)
-    pushBox(xLeft + mW * 0.5, yBoxFront, spandrelH - 36, xCutRight, yBoxBack * 0.65, spandrelH + 36, isLight ? "#94a3b8" : "#475569", "mullion-box", 1.0, 0);
-    pushBox(xLeft + mW * 0.5, yPaFront, spandrelH - 22, xCutRight, yPaBack, spandrelH + 22, "#d97706", "mullion-pa66", 1.0, 0);
+    pushBox(xLeft + mW * 0.5, yBoxFront, spandrelH - 36, xCutRight, yBoxBack * 0.65, spandrelH + 36, isLight ? "#94A3B8" : "#475569", "mullion-box", 1.0, 0);
+    pushBox(xLeft + mW * 0.5, yPaFront, spandrelH - 22, xCutRight, yPaBack, spandrelH + 22, "#D97706", "mullion-pa66", 1.0, 0);
 
-    // =========================================================================
-    // VISION ZONE (z = 1,050 .. modH): Double / Triple Low-E + Argon + Ac. PVB
-    // =========================================================================
     const vZ0 = spandrelH + 38;
     const vZ1 = modH - 28;
     const isTriple = a.glaz.panes.length === 3;
@@ -3388,144 +3151,126 @@
     const yG2_0 = yCav_1 + eStep * 0.30;
     const yG2_1 = yG2_0 + innerGlassThk;
 
-    // Stepped cutaway on right 38% of vision glazing so every pane + PVB + cavity edge is clearly visible!
     const xVisL = xLeft + mW * 0.5 + 4;
     const xVisOuterR = xStepMid + modW * 0.32;
     const xVisCavR = xStepMid + modW * 0.38;
     const xVisInnerR = xCutRight - 4;
 
-    // Outer Vision Glass Pane
-    pushBox(xVisL, yG1_0, vZ0, xVisOuterR, yG1_1, vZ1, isLight ? "#38bdf8" : "#0284c7", "vision-outer", 0.34, 1, "#38bdf8");
+    pushBox(xVisL, yG1_0, vZ0, xVisOuterR, yG1_1, vZ1, isLight ? "#3B82F6" : "#0284C7", "vision-outer", 0.32, 1, "#3B82F6");
 
-    // Argon / Air Cavity Tint + Warm-Edge Spacer Frame
-    const cavTint = aGas === "ar" ? (isLight ? "#0ea5e9" : "#22d3ee") : (isLight ? "#cbd5e1" : "#64748b");
+    const cavTint = aGas === "ar" ? (isLight ? "#0284C7" : "#22D3EE") : (isLight ? "#CBD5E1" : "#64748B");
     pushBox(xVisL + 6, yCav_0, vZ0 + 6, xVisCavR, yCav_1, vZ1 - 6, cavTint, "vision-cavity", 0.14, 2, cavTint);
-    // Warm-edge spacer bar along bottom/side
     pushBox(xVisL, yCav_0, vZ0, xVisCavR, yCav_1, vZ0 + 18, "#334155", "vision-cavity", 0.95, 0);
 
-    // Middle Pane if Triple Glazed TGU
     if (isTriple) {
       const yMid = 0.5 * (yCav_0 + yCav_1);
-      pushBox(xVisL, yMid - 4, vZ0, xVisCavR + 18, yMid + 4, vZ1, "#60a5fa", "vision-mid", 0.42, 1.5, "#93c5fd");
+      pushBox(xVisL, yMid - 4, vZ0, xVisCavR + 18, yMid + 4, vZ1, "#60A5FA", "vision-mid", 0.42, 1.5, "#93C5FD");
     }
 
-    // Inner Vision Pane + Laminated Acoustic PVB Visual Sandwich!
     if (hasPvb) {
       const pvbMid = 0.5 * (yG2_0 + yG2_1);
-      pushBox(xVisL, yG2_0, vZ0, xVisInnerR, pvbMid - 2, vZ1, isLight ? "#2563eb" : "#3b82f6", "vision-inner", 0.36, 2, "#60a5fa");
-      // Highlighted Acoustic PVB Interlayer Film!
-      pushBox(xVisL, pvbMid - 2, vZ0, xVisInnerR, pvbMid + 2, vZ1, "#10b981", "vision-inner", 0.72, 1.8, "#34d399");
-      pushBox(xVisL, pvbMid + 2, vZ0, xVisInnerR, yG2_1, vZ1, isLight ? "#2563eb" : "#3b82f6", "vision-inner", 0.36, 2, "#60a5fa");
+      pushBox(xVisL, yG2_0, vZ0, xVisInnerR, pvbMid - 2, vZ1, isLight ? "#1D4ED8" : "#3B82F6", "vision-inner", 0.34, 2, "#60A5FA");
+      pushBox(xVisL, pvbMid - 2, vZ0, xVisInnerR, pvbMid + 2, vZ1, "#15803D", "vision-inner", 0.72, 1.8, "#34D399");
+      pushBox(xVisL, pvbMid + 2, vZ0, xVisInnerR, yG2_1, vZ1, isLight ? "#1D4ED8" : "#3B82F6", "vision-inner", 0.34, 2, "#60A5FA");
     } else {
-      pushBox(xVisL, yG2_0, vZ0, xVisInnerR, yG2_1, vZ1, isLight ? "#2563eb" : "#3b82f6", "vision-inner", 0.36, 2, "#60a5fa");
+      pushBox(xVisL, yG2_0, vZ0, xVisInnerR, yG2_1, vZ1, isLight ? "#1D4ED8" : "#3B82F6", "vision-inner", 0.34, 2, "#60A5FA");
     }
 
-    // =========================================================================
-    // SPANDREL SHADOW-BOX & WALL ASSEMBLY (z = 0 .. 1,050 mm)
-    // =========================================================================
     const spZ0 = 18, spZ1 = spandrelH - 38;
     const xSpL = xLeft + mW * 0.5 + 4;
     const xSpR = xCutRight - 4;
     const stepDx = modW * 0.08;
 
-    // 1. Exterior Cladding / BIPV Glass Skin
-    let cladHex = "#1e3a8a";
+    let cladHex = "#1E3A8A";
     let cladAlpha = 0.92;
-    if (h.asm.id === "terracotta") cladHex = "#b45309";
-    else if (h.asm.id === "uhpc") cladHex = "#64748b";
-    else if (h.asm.id === "gfrc") cladHex = "#94a3b8";
-    else if (h.asm.id === "dsf") { cladHex = "#0284c7"; cladAlpha = 0.45; }
-    else if (h.asm.id === "aac") cladHex = "#78716c";
+    if (h.asm.id === "terracotta") cladHex = "#B85028";
+    else if (h.asm.id === "uhpc") cladHex = "#64748B";
+    else if (h.asm.id === "gfrc") cladHex = "#94A3B8";
+    else if (h.asm.id === "dsf") { cladHex = "#0284C7"; cladAlpha = 0.45; }
+    else if (h.asm.id === "aac") cladHex = "#78716C";
 
     const yClad0 = yNoseFront - 8 - eStep * 1.35;
     const yClad1 = yClad0 + 18;
     const xCladR = xSpR - stepDx * 2.2;
     pushBox(xSpL, yClad0, spZ0, xCladR, yClad1, spZ1, cladHex, "ext-clad", cladAlpha, 0);
 
-    // Draw BIPV solar cell grid lines on exterior face if BIPV spandrel
     if (h.asm.id === "bipv") {
       for (let gx = xSpL + 160; gx < xCladR - 40; gx += 180) {
-        pushLine3(gx, yClad0 - 2, spZ0 + 20, gx, yClad0 - 2, spZ1 - 20, "#60a5fa", 1.1, null, -5);
+        pushLine3(gx, yClad0 - 2, spZ0 + 20, gx, yClad0 - 2, spZ1 - 20, "#60A5FA", 1.1, null, -5);
       }
       for (let gz = spZ0 + 220; gz < spZ1 - 40; gz += 240) {
-        pushLine3(xSpL + 20, yClad0 - 2, gz, xCladR - 20, yClad0 - 2, gz, "#60a5fa", 1.1, null, -5);
+        pushLine3(xSpL + 20, yClad0 - 2, gz, xCladR - 20, yClad0 - 2, gz, "#60A5FA", 1.1, null, -5);
       }
     }
 
-    // 2. Ventilated Shadow-Box / Rainscreen Air Cavity
     const yVent0 = yClad1 + eStep * 0.35;
     const yVent1 = yVent0 + (h.asm.ventilated ? 38 : 18);
     if (h.asm.id !== "aac") {
-      pushBox(xSpL, yVent0, spZ0 + 10, xSpR - stepDx * 1.5, yVent1, spZ1 - 10, isLight ? "#dbeafe" : "#1e293b", "spandrel-cavity", 0.28, 1, "#38bdf8");
+      pushBox(xSpL, yVent0, spZ0 + 10, xSpR - stepDx * 1.5, yVent1, spZ1 - 10, isLight ? "#DBEAFE" : "#1E293B", "spandrel-cavity", 0.28, 1, "#38BDF8");
     }
 
-    // 3. Insulation Thickness Visual (40..200 mm -> 48..140 scaled)
     const insVisD = 32 + (h.insThk / 200) * 95;
     const yIns0 = yVent1 + 10 + eStep * 0.45;
     const yIns1 = yIns0 + insVisD;
 
-    // 4. Dynamic VCL Sheet Placement (WARM EXTERIOR vs COLD INTERIOR!)
     if (h.vcl.pos === "ext") {
       const yVcl0 = yIns0 - 8 - eStep * 0.16;
-      pushBox(xSpL, yVcl0, spZ0 + 6, xSpR - stepDx * 0.9, yVcl0 + 6, spZ1 - 6, "#e05a36", "vcl-layer", 0.94, -1, "#fb923c");
+      pushBox(xSpL, yVcl0, spZ0 + 6, xSpR - stepDx * 0.9, yVcl0 + 6, spZ1 - 6, "#B85028", "vcl-layer", 0.94, -1, "#FB923C");
     }
 
-    const insHex = h.ins.kind === "foam" ? "#eab308" : "#ca8a04";
+    const insHex = h.ins.kind === "foam" ? "#EAB308" : "#CA8A04";
     pushBox(xSpL, yIns0, spZ0 + 8, xSpR - stepDx * 0.5, yIns1, spZ1 - 8, insHex, "insul-layer", 0.96, 0);
 
     if (h.vcl.pos === "int") {
       const yVcl0 = yIns1 + 3 + eStep * 0.18;
-      pushBox(xSpL, yVcl0, spZ0 + 6, xSpR - stepDx * 0.25, yVcl0 + 6, spZ1 - 6, "#3b82f6", "vcl-layer", 0.94, -1, "#60a5fa");
+      pushBox(xSpL, yVcl0, spZ0 + 6, xSpR - stepDx * 0.25, yVcl0 + 6, spZ1 - 6, "#1D4ED8", "vcl-layer", 0.94, -1, "#60A5FA");
     }
 
-    // 5. GI Backpan + 125mm Compressed 3-Hr Firestop Safing + 225mm RC Slab Edge + Gypsum Lining
     const ySlab0 = yIns1 + 18 + eStep * 0.65;
     const ySlab1 = ySlab0 + 190;
-    // GI Backpan
-    pushBox(xSpL, ySlab0 - 8, spZ0, xSpR, ySlab0, spZ1, "#64748b", "backpan-slab", 1.0, 0);
-    // Compressed 3-Hr Firestop Rockwool Safing inside 125mm perimeter gap (at top of spandrel / slab nose)
-    pushBox(xSpL, ySlab0, spZ1 - 210, xSpR, ySlab0 + 65, spZ1 - 70, "#dc2626", "backpan-slab", 0.92, 0, "#f87171");
-    // 225 mm RC PT Structural Slab Edge behind safing
-    pushBox(xSpL - 40, ySlab0 + 65, spZ1 - 245, xSpR + 40, ySlab1 + 140, spZ1 - 20, isLight ? "#d4d4d8" : "#334155", "backpan-slab", 1.0, 0);
-    // Interior Gypsum Board Lining below slab
-    pushBox(xSpL, ySlab0 + 12, spZ0, xSpR, ySlab0 + 28, spZ1 - 250, isLight ? "#f1f5f9" : "#1e293b", "backpan-slab", 0.96, 0);
+    pushBox(xSpL, ySlab0 - 8, spZ0, xSpR, ySlab0, spZ1, "#64748B", "backpan-slab", 1.0, 0);
+    pushBox(xSpL, ySlab0, spZ1 - 210, xSpR, ySlab0 + 65, spZ1 - 70, "#DC2626", "backpan-slab", 0.92, 0, "#F87171");
+    pushBox(xSpL - 40, ySlab0 + 65, spZ1 - 245, xSpR + 40, ySlab1 + 140, spZ1 - 20, isLight ? "#D4D4D8" : "#334155", "backpan-slab", 1.0, 0);
+    pushBox(xSpL, ySlab0 + 12, spZ0, xSpR, ySlab0 + 28, spZ1 - 250, isLight ? "#F1F5F9" : "#1E293B", "backpan-slab", 0.96, 0);
 
-    // 6. Interstitial Condensation Zone Highlight whenever P_v >= P_sat!
     if (!h.condPass) {
       const pulse = prefersReduced ? 0.55 : (0.45 + 0.25 * Math.sin(cam.time * 4.2));
       const yCond = h.vcl.pos === "int" || h.vaporDrive.startsWith("Inward") ? (yIns1 + 1) : (yIns0 - 3);
-      pushBox(xSpL - 6, yCond - 4, spZ0, xSpR + 6, yCond + 8, spZ1, `rgba(239, 68, 68, ${pulse.toFixed(2)})`, "cond-zone", 0.85, -3, "#ef4444");
-      // Highlight condensation droplets along the cutaway edge
-      for (let dz = spZ0 + 90; dz < spZ1 - 60; dz += 160) {
-        pushLine3(xSpR - stepDx * 0.4, yCond + 2, dz, xSpR + 45, yCond + 2, dz, "#ef4444", 2.2, null, -6);
-      }
+      pushBox(xSpL - 6, yCond - 4, spZ0, xSpR + 6, yCond + 8, spZ1, `rgba(185, 28, 28, ${pulse.toFixed(2)})`, "cond-zone", 0.85, -3, "#EF4444");
     }
 
-    // 7. Live 3D Wind Pressure Vectors (p_z / p_d) on Exterior Face!
+    const windArrowHits = [];
     if (cam.showWind) {
       const pNorm = Math.max(0.4, Math.min(2.2, w.wp.pd / 2.2));
-      const arrowLen = 180 + pNorm * 230;
-      const vecCol = w.deflPass ? "#22d3ee" : "#f87171";
+      const arrowLen = 170 + pNorm * 210;
+      const vecCol = w.deflPass ? "#0284C7" : "#B91C1C";
       const rows = [spZ1 * 0.55, spZ0 + visionH * 0.35 + spandrelH, spZ0 + visionH * 0.72 + spandrelH];
       const cols = [-modW * 0.28, 0, modW * 0.28];
       const animShift = prefersReduced ? 0 : ((cam.time * 75) % 90);
 
       for (const vz of rows) {
         for (const vx of cols) {
-          // Suction vectors pull outward (-Y) away from exterior glazing/spandrel
           const yStart = yClad0 - 30 - animShift * 0.4;
           const yEnd = yStart - arrowLen;
-          pushLine3(vx, yStart, vz, vx, yEnd, vz, vecCol, 2.2, null, -15);
-          // Arrowhead fins
+          pushLine3(vx, yStart, vz, vx, yEnd, vz, vecCol, activeHighlight === "ext-wind" ? 3.2 : 2.2, null, -15);
           pushLine3(vx, yEnd, vz, vx - 28, yEnd + 46, vz, vecCol, 2.2, null, -15);
           pushLine3(vx, yEnd, vz, vx + 28, yEnd + 46, vz, vecCol, 2.2, null, -15);
-          pushLine3(vx, yEnd, vz, vx, yEnd + 46, vz + 26, vecCol, 1.8, null, -15);
-          pushLine3(vx, yEnd, vz, vx, yEnd + 46, vz - 26, vecCol, 1.8, null, -15);
+          const p0 = project(vx, yStart, vz);
+          const p1 = project(vx, yEnd, vz);
+          windArrowHits.push({
+            pts: [
+              { x: p0.x - 16, y: p0.y - 16 },
+              { x: p1.x + 16, y: p1.y - 16 },
+              { x: p1.x + 16, y: p1.y + 16 },
+              { x: p0.x - 16, y: p0.y + 16 }
+            ],
+            d: 0.5 * (p0.d + p1.d) - 15,
+            layerId: "ext-wind"
+          });
         }
       }
     }
 
-    // Sort all primitives back-to-front (Painter's Algorithm)
     drawQueue.sort((a, b) => b.d - a.d);
     hitRegions = [];
 
@@ -3560,62 +3305,50 @@
         ctx.restore();
       }
     }
+    windArrowHits.forEach((wh) => hitRegions.push(wh));
 
-    // 3D Projected Callout Badges (projected cleanly onto canvas)
-    function draw3dTag(x, y, z, label, color) {
-      const p = project(x, y, z);
-      ctx.save();
-      ctx.font = "600 11.5px 'Fira Code', monospace";
-      const tw = ctx.measureText(label).width + 14;
-      const bx = Math.max(8, Math.min(W - tw - 8, p.x - tw * 0.5));
-      const by = Math.max(8, Math.min(H - 28, p.y - 11));
-      ctx.fillStyle = isLight ? "rgba(255,255,255,0.92)" : "rgba(15,17,24,0.90)";
-      ctx.strokeStyle = color;
-      ctx.lineWidth = 1.3;
-      ctx.beginPath();
-      ctx.roundRect(bx, by, tw, 22, 5);
-      ctx.fill();
-      ctx.stroke();
-      ctx.fillStyle = textCol;
-      ctx.fillText(label, bx + 7, by + 15);
-      ctx.restore();
-    }
+    // Only draw 3D callout tags when Pin All Labels is ON
+    if (pinAllLabels) {
+      function draw3dTag(x, y, z, label, color) {
+        const p = project(x, y, z);
+        ctx.save();
+        ctx.font = "600 11px 'Fira Code', monospace";
+        const tw = ctx.measureText(label).width + 14;
+        const bx = Math.max(8, Math.min(W - tw - 8, p.x - tw * 0.5));
+        const by = Math.max(8, Math.min(H - 28, p.y - 11));
+        ctx.fillStyle = isLight ? "rgba(255,255,255,0.94)" : "rgba(24,25,30,0.92)";
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 1.3;
+        ctx.beginPath();
+        ctx.roundRect(bx, by, tw, 22, 5);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = textCol;
+        ctx.fillText(label, bx + 7, by + 15);
+        ctx.restore();
+      }
 
-    draw3dTag(xRight + 65, yBoxFront + mD * 0.5, modH - 210, `${mD}mm 6063-T6 + PA66`, "#f59e0b");
-    draw3dTag(xStepMid + modW * 0.25, yG2_1, vZ0 + visionH * 0.52, `${isTriple ? "Triple TGU" : "Double IGU"}${hasPvb ? " + Ac.PVB" : ""}`, "#38bdf8");
-    if (h.vcl.pos !== "none") {
-      const yV = h.vcl.pos === "ext" ? yIns0 - 4 : yIns1 + 6;
-      draw3dTag(xSpR + 50, yV, spZ0 + 260, `VCL: ${h.vcl.pos.toUpperCase()} SIDE`, h.condPass ? "#34d399" : "#ef4444");
+      draw3dTag(xRight + 65, yBoxFront + mD * 0.5, modH - 210, `${mD}mm 6063-T6 + PA66`, "#D97706");
+      draw3dTag(xStepMid + modW * 0.25, yG2_1, vZ0 + visionH * 0.52, `${isTriple ? "Triple TGU" : "Double IGU"}${hasPvb ? " + Ac.PVB" : ""}`, "#1D4ED8");
+      if (h.vcl.pos !== "none") {
+        const yV = h.vcl.pos === "ext" ? yIns0 - 4 : yIns1 + 6;
+        draw3dTag(xSpR + 50, yV, spZ0 + 260, `VCL: ${h.vcl.pos.toUpperCase()}`, h.condPass ? "#15803D" : "#B91C1C");
+      }
+      if (!h.condPass) {
+        draw3dTag(xSpL + modW * 0.3, yIns1, spZ1 - 140, `CONDENSE: ${h.totalCondRate.toFixed(1)} g/m\u00B2d`, "#B91C1C");
+      }
+      if (cam.showWind) {
+        draw3dTag(-modW * 0.25, yClad0 - 290, modH * 0.65, `p_d = ${w.wp.pd.toFixed(2)} kPa`, "#0284C7");
+      }
     }
-    if (!h.condPass) {
-      draw3dTag(xSpL + modW * 0.3, yIns1, spZ1 - 140, `CONDENSATION: ${h.totalCondRate.toFixed(1)} g/m\u00B2d`, "#ef4444");
-    }
-    if (cam.showWind) {
-      draw3dTag(-modW * 0.25, yClad0 - 310, modH * 0.65, `SUCTION p_d = ${w.wp.pd.toFixed(2)} kPa`, "#22d3ee");
-    }
-
-    // Crisp HUD overlay (top-left of canvas)
-    ctx.save();
-    ctx.fillStyle = isLight ? "rgba(255,255,255,0.88)" : "rgba(14,16,24,0.86)";
-    ctx.strokeStyle = isLight ? "rgba(24,24,27,0.16)" : "rgba(255,255,255,0.16)";
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.roundRect(14, 14, 345, 58, 8);
-    ctx.fill();
-    ctx.stroke();
-    ctx.fillStyle = textCol;
-    ctx.font = "700 12.5px 'Fira Code', monospace";
-    ctx.fillText(`MHR-140 Bay: ${modW} \u00D7 ${modH} mm  |  z = ${w.z} m`, 26, 36);
-    ctx.fillStyle = mutedCol;
-    ctx.font = "500 11.5px 'Fira Code', monospace";
-    ctx.fillText(`Mullion ${mD}\u00D7${mW}mm | U_cw ${h.U_cw ? h.U_cw.toFixed(2) : "1.27"} | OITC ${a.oitc ? a.oitc.toFixed(1) : "34.1"} dB`, 26, 56);
-    ctx.restore();
 
     updateInspectorUI();
   }
 
-  // Interactive 3D Pointer Orbit, Wheel Zoom, Hover & Layer Selection
-  (function bind3dEvents() {
+  /* =========================================================================
+     INTERACTIVE 3D & 2D HOVER / TAP TOOLTIP BINDINGS
+     ========================================================================= */
+  (function bindEvents() {
     const canvas = $("facade3dCanvas");
     let dragging = false;
     let moved = false;
@@ -3632,7 +3365,7 @@
     canvas.addEventListener("pointermove", (e) => {
       const rect = canvas.getBoundingClientRect();
       const mx = (e.clientX - rect.left) * (1120 / rect.width);
-      const my = (e.clientY - rect.top) * (530 / rect.height);
+      const my = (e.clientY - rect.top) * (500 / rect.height);
 
       if (dragging) {
         const dx = e.clientX - lx;
@@ -3642,11 +3375,11 @@
         ly = e.clientY;
         cam.yaw += dx * 0.0075;
         cam.pitch = Math.max(-0.55, Math.min(1.05, cam.pitch + dy * 0.0065));
+        hideTooltip();
         drawFacade3d();
         return;
       }
 
-      // Hit test top-most layer under pointer (hitRegions sorted back-to-front, so iterate reverse)
       let found = null;
       for (let i = hitRegions.length - 1; i >= 0; i--) {
         if (pointInPoly(mx, my, hitRegions[i].pts)) {
@@ -3658,11 +3391,23 @@
         cam.hoveredLayer = found;
         drawFacade3d();
       }
+      if (found && LAYER_META[found]) {
+        const meta = LAYER_META[found];
+        const det = getLayerDetails(found);
+        showTooltip(e.clientX, e.clientY, meta.name, det.spec, det.val, meta.cite);
+      } else {
+        hideTooltip();
+      }
     });
 
     canvas.addEventListener("pointerup", (e) => {
       if (dragging && !moved && cam.hoveredLayer) {
         cam.selectedLayer = cam.selectedLayer === cam.hoveredLayer ? null : cam.hoveredLayer;
+        const meta = LAYER_META[cam.selectedLayer];
+        if (meta) {
+          const det = getLayerDetails(cam.selectedLayer);
+          showTooltip(e.clientX, e.clientY, meta.name, det.spec, det.val, meta.cite);
+        }
         drawFacade3d();
       }
       dragging = false;
@@ -3674,6 +3419,7 @@
         cam.hoveredLayer = null;
         drawFacade3d();
       }
+      hideTooltip();
     });
 
     canvas.addEventListener("wheel", (e) => {
@@ -3682,6 +3428,40 @@
       cam.zoom = Math.max(0.55, Math.min(2.1, cam.zoom * factor));
       drawFacade3d();
     }, { passive: false });
+
+    // Bind 2D SVG hover/tap hitRegions
+    ["hSvg", "wSecSvg", "wPlotSvg", "aSvg"].forEach((svgId) => {
+      const svg = $(svgId);
+      if (!svg) return;
+      const handleMove = (e) => {
+        const rect = svg.getBoundingClientRect();
+        const vb = svg.viewBox.baseVal;
+        if (!rect.width || !rect.height || !vb.width) return;
+        const sx = (e.clientX - rect.left) * (vb.width / rect.width);
+        const sy = (e.clientY - rect.top) * (vb.height / rect.height);
+        const list = svgHitRegions[svgId] || [];
+        let hit = null;
+        for (let i = list.length - 1; i >= 0; i--) {
+          const item = list[i];
+          if (item.type === "circle") {
+            const dist = Math.hypot(sx - item.cx, sy - item.cy);
+            if (dist <= item.r) { hit = item; break; }
+          } else if (item.type === "rect") {
+            if (sx >= item.x && sx <= item.x + item.w && sy >= item.y && sy <= item.y + item.h) {
+              hit = item; break;
+            }
+          }
+        }
+        if (hit) {
+          showTooltip(e.clientX, e.clientY, hit.title, hit.spec, hit.val, hit.cite);
+        } else {
+          hideTooltip();
+        }
+      };
+      svg.addEventListener("pointermove", handleMove);
+      svg.addEventListener("pointerdown", handleMove);
+      svg.addEventListener("pointerleave", hideTooltip);
+    });
 
     $("explodeSlider").addEventListener("input", (e) => {
       const val = parseFloat(e.target.value);
@@ -3694,6 +3474,16 @@
     $("toggleWindVecBtn").addEventListener("click", (e) => {
       cam.showWind = !cam.showWind;
       e.currentTarget.classList.toggle("active", cam.showWind);
+      drawFacade3d();
+    });
+
+    $("pinLabelsBtn").addEventListener("click", (e) => {
+      pinAllLabels = !pinAllLabels;
+      e.currentTarget.classList.toggle("active", pinAllLabels);
+      e.currentTarget.setAttribute("aria-pressed", pinAllLabels ? "true" : "false");
+      renderHygro();
+      renderWind();
+      renderAcoustic();
       drawFacade3d();
     });
 
@@ -3739,7 +3529,6 @@
     });
   })();
 
-  // Gentle animation tick ONLY when active dynamics exist & reduced-motion is off
   if (!prefersReduced) {
     setInterval(() => {
       if (document.hidden) return;
@@ -3748,11 +3537,11 @@
         cam.time += 0.05;
         drawFacade3d();
       }
-    }, 55);
+    }, 65);
   }
 
   /* =========================================================================
-     POPULATE CONTROLS & WIRE EVENTS
+     POPULATE CONTROLS, SCENARIO PRESETS & WIRE EVENTS
      ========================================================================= */
   function populateSelect(el, items, labelFn, defaultVal) {
     el.innerHTML = items.map((it) => `<option value="${it.id}">${labelFn(it)}</option>`).join("");
@@ -3765,15 +3554,59 @@
   populateSelect($("hVcl"), VCLS, (v) => v.name, "ext-foil");
   populateSelect($("hBracket"), BRACKETS, (b) => b.name, "frp");
 
-  populateSelect($("wCity"), CITIES, (c) => `${c.name} (V_b=${c.vb} m/s, Zone ${c.szone})`, "mumbai");
-  populateSelect($("wProfile"), MULLIONS, (m) => m.name, "al210");
+  populateSelect($("wCity"), CITIES, (c) => `${c.name} (V_b=${c.vb} m/s, Z-${c.szone})`, "mumbai");
+  populateSelect($("wProfile"), MULLIONS, (m) => m.name, "al250");
 
   populateSelect($("aEnv"), NOISE_ENVS, (e) => e.name, "highway");
   populateSelect($("aGlaz"), GLAZINGS, (g) => g.name, "ac10");
   populateSelect($("aWall"), OPAQUE_WALLS, (w) => w.name, "alspan");
   populateSelect($("aRoom"), ROOM_TYPES, (r) => r.name, "office38");
 
-  // Tab 1 events
+  function applyScenarioPreset(presetId) {
+    document.querySelectorAll("[data-preset]").forEach((b) => b.classList.toggle("active", b.dataset.preset === presetId));
+    if (presetId === "monsoon") {
+      $("hCity").value = "mumbai";
+      hSeason = "monsoon";
+      $("hSeasonGroup").querySelectorAll(".seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.season === "monsoon"));
+      $("hAssembly").value = "bipv";
+      $("hInsul").value = "stonewool";
+      $("hInsulThk").value = 100;
+      $("hVcl").value = "ext-foil";
+      $("hBracket").value = "frp";
+      $("wCity").value = "mumbai";
+      $("wHeight").value = 140;
+      $("wProfile").value = "al250";
+      applyCitySeason();
+      switchTab("hygro");
+    } else if (presetId === "delhi") {
+      $("hCity").value = "delhi";
+      hSeason = "winter";
+      $("hSeasonGroup").querySelectorAll(".seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.season === "winter"));
+      $("hAssembly").value = "bipv";
+      $("hInsul").value = "stonewool";
+      $("hInsulThk").value = 100;
+      $("hVcl").value = "ext-foil";
+      applyCitySeason();
+      switchTab("hygro");
+    } else if (presetId === "acoustic") {
+      $("aEnv").value = "metro";
+      $("aGlaz").value = "ac10";
+      $("aWwr").value = 40;
+      $("aRoom").value = "office38";
+      switchTab("acoustic");
+    }
+    syncSliderVisual($("hInsulThk"));
+    syncSliderVisual($("wHeight"));
+    syncSliderVisual($("aWwr"));
+    renderAcoustic();
+    renderWind();
+    renderHygro();
+  }
+
+  document.querySelectorAll("[data-preset]").forEach((btn) => {
+    btn.addEventListener("click", () => applyScenarioPreset(btn.dataset.preset));
+  });
+
   $("hCity").addEventListener("change", () => {
     if (hSeason !== "custom") applyCitySeason();
     renderHygro();
@@ -3809,7 +3642,6 @@
     $(id).addEventListener("change", renderHygro);
   });
 
-  // Tab 2 events
   $("wK2BasisGroup").addEventListener("click", (e) => {
     const btn = e.target.closest(".seg-btn");
     if (!btn) return;
@@ -3855,7 +3687,6 @@
     $(id).addEventListener("change", renderWind);
   });
 
-  // Tab 3 events
   $("aGasGroup").addEventListener("click", (e) => {
     const btn = e.target.closest(".seg-btn");
     if (!btn) return;
@@ -3869,12 +3700,26 @@
     $(id).addEventListener("change", renderAcoustic);
   });
 
-  // Initial synchronized calculations & 3D render
   applyCitySeason();
   renderAcoustic();
   renderWind();
   renderHygro();
   drawFacade3d();
+
+  // Expose lightweight state hook for automated verification
+  window.__facadeLabDebug = () => ({
+    theme: htmlEl.getAttribute("data-theme"),
+    activeTab,
+    pinAllLabels,
+    hitRegionsCount: hitRegions.length,
+    svgHitCounts: {
+      hSvg: svgHitRegions.hSvg.length,
+      wSecSvg: svgHitRegions.wSecSvg.length,
+      wPlotSvg: svgHitRegions.wPlotSvg.length,
+      aSvg: svgHitRegions.aSvg.length
+    },
+    lastPhysics
+  });
 })();
 </script>
 </body>

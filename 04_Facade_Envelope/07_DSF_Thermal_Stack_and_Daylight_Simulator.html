@@ -1,0 +1,1960 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MHR-140 Double-Skin Facade Thermal Stack &amp; Daylight Simulator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/antigravity-sim.css" />
+<script src="../assets/antigravity-sim.js" defer></script>
+<style>
+  :root,
+  [data-theme="light"] {
+    --font-display: "Outfit", "Plus Jakarta Sans", system-ui, sans-serif;
+    --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-mono: "Fira Code", ui-monospace, SFMono-Regular, Consolas, monospace;
+
+    --bg: #F8F7F4;
+    --surface: #FFFFFF;
+    --surface-2: #F4F3EF;
+    --surface-3: #EAE8E1;
+    --ink: #18181B;
+    --ink-2: #27272A;
+    --muted: #52525B;
+    --border: #E4E4E7;
+    --border-strong: #D4D4D8;
+
+    --accent: #B85028;
+    --ag-accent: #B85028;
+    --accent-ink: #FFFFFF;
+    --accent-soft: rgba(184, 80, 40, 0.10);
+    --cobalt: #1D4ED8;
+    --cobalt-soft: rgba(29, 78, 216, 0.09);
+    --pass: #15803D;
+    --pass-bg: rgba(21, 128, 61, 0.10);
+    --warn: #B45309;
+    --warn-bg: rgba(180, 83, 9, 0.10);
+    --fail: #B91C1C;
+    --fail-bg: rgba(185, 28, 28, 0.10);
+    --teal: #0F766E;
+
+    --canvas-bg: #FCFBF8;
+    --svg-bg: #FFFFFF;
+    --svg-grid: rgba(24, 24, 27, 0.08);
+    --shadow-card: 0 1px 2px rgba(24, 24, 27, 0.04);
+    --shadow-float: 0 10px 28px rgba(24, 24, 27, 0.12);
+  }
+
+  [data-theme="dark"] {
+    --bg: #111216;
+    --surface: #181A20;
+    --surface-2: #20232B;
+    --surface-3: #2A2E38;
+    --ink: #F4F4F5;
+    --ink-2: #E4E4E7;
+    --muted: #A1A1AA;
+    --border: #27272A;
+    --border-strong: #3F3F46;
+
+    --accent: #E06D44;
+    --ag-accent: #E06D44;
+    --accent-ink: #111216;
+    --accent-soft: rgba(224, 109, 68, 0.14);
+    --cobalt: #60A5FA;
+    --cobalt-soft: rgba(96, 165, 250, 0.12);
+    --pass: #4ADE80;
+    --pass-bg: rgba(74, 222, 128, 0.12);
+    --warn: #FBBF24;
+    --warn-bg: rgba(251, 191, 36, 0.12);
+    --fail: #F87171;
+    --fail-bg: rgba(248, 113, 113, 0.12);
+    --teal: #2DD4BF;
+
+    --canvas-bg: #14161B;
+    --svg-bg: #181A20;
+    --svg-grid: rgba(255, 255, 255, 0.08);
+    --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.24);
+    --shadow-float: 0 12px 30px rgba(0, 0, 0, 0.45);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    overflow-x: clip;
+  }
+
+  /* Override heavy glassmorphism for crisp Architectural Monograph cards */
+  .panel, .card, .kpi, .arch-tut-box {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: var(--surface) !important;
+    border: 1px solid var(--border) !important;
+    box-shadow: var(--shadow-card) !important;
+    border-radius: 10px !important;
+  }
+
+  /* Sticky Header */
+  header.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: color-mix(in srgb, var(--surface) 94%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .topbar-inner {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .brand-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 11px;
+    min-height: 36px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 12.5px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: border-color 150ms ease, background-color 150ms ease;
+  }
+  .back-link:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .title-stack h1 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.2;
+    color: var(--ink);
+  }
+
+  .title-stack .sub {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .preset-strip {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .preset-btn {
+    min-height: 36px;
+    padding: 6px 11px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: var(--surface-2);
+    color: var(--ink-2);
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 150ms ease;
+  }
+  .preset-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .preset-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  .theme-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 36px;
+    min-width: 36px;
+    padding: 6px 10px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: var(--surface-2);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .theme-btn:hover { border-color: var(--border-strong); }
+
+  /* Main Layout */
+  main.shell {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 18px 20px 24px;
+    display: grid;
+    grid-template-columns: 340px minmax(0, 1fr);
+    gap: 18px;
+    align-items: start;
+  }
+
+  /* Control Sidebar */
+  aside.sidebar {
+    position: sticky;
+    top: 74px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .panel-h {
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-family: var(--font-display);
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .panel-h .h-val {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .ctrl-body {
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .ctrl-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .ctrl-label-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .ctrl-label-row label {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink-2);
+  }
+
+  .ctrl-val {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+
+  select.ctrl-select {
+    width: 100%;
+    padding: 9px 11px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  input[type="range"].ctrl-range {
+    width: 100%;
+    margin: 2px 0;
+  }
+
+  .range-ticks {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--muted);
+  }
+
+  /* Advanced Parameters Drawer */
+  details.adv-drawer {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface-2);
+    padding: 8px 11px;
+  }
+
+  details.adv-drawer summary {
+    cursor: pointer;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink-2);
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 28px;
+  }
+  details.adv-drawer summary::-webkit-details-marker { display: none; }
+  details.adv-drawer summary::after {
+    content: "+";
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  details.adv-drawer[open] summary::after { content: "−"; }
+
+  .adv-inner {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .climate-note {
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: var(--surface-2);
+    border-left: 3px solid var(--cobalt);
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+  .climate-note strong { color: var(--ink); }
+
+  /* Right Viewport Column */
+  section.viewport-col {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+  }
+
+  /* 4 KPI Cards */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .kpi {
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .kpi-label {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .kpi-num {
+    font-family: var(--font-mono);
+    font-size: 21px;
+    font-weight: 700;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+  }
+
+  .kpi-sub {
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    margin-top: 2px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+  .badge.pass { background: var(--pass-bg); color: var(--pass); }
+  .badge.warn { background: var(--warn-bg); color: var(--warn); }
+  .badge.fail { background: var(--fail-bg); color: var(--fail); }
+  .badge.info { background: var(--cobalt-soft); color: var(--cobalt); }
+
+  /* View Switcher & Toolbar */
+  .stage-panel {
+    overflow: hidden;
+  }
+
+  .stage-toolbar {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .view-tabs {
+    display: inline-flex;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 8px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+  }
+
+  .view-tab {
+    min-height: 36px;
+    padding: 6px 12px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--muted);
+    font-family: var(--font-sans);
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .view-tab.active {
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+  }
+
+  .canvas-tools {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .tool-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 36px;
+    padding: 6px 11px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--ink-2);
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .tool-btn:hover { border-color: var(--border-strong); }
+  .tool-btn.active {
+    border-color: var(--cobalt);
+    background: var(--cobalt-soft);
+    color: var(--cobalt);
+  }
+
+  /* 3D Canvas Container */
+  .canvas-wrap {
+    position: relative;
+    width: 100%;
+    height: 510px;
+    background: var(--canvas-bg);
+    touch-action: none;
+  }
+
+  canvas#dsfCanvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: grab;
+  }
+  canvas#dsfCanvas:active { cursor: grabbing; }
+
+  .canvas-legend {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 9px 14px;
+    border-top: 1px solid var(--border);
+    background: var(--surface-2);
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+
+  .legend-items {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .legend-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .swatch {
+    width: 11px;
+    height: 11px;
+    border-radius: 3px;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+  }
+
+  /* 2D SVG View */
+  .svg-stage-wrap {
+    padding: 14px;
+    background: var(--svg-bg);
+  }
+
+  svg#plot2dSvg {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 520px;
+  }
+
+  .hidden { display: none !important; }
+
+  /* Floating Hover Tooltip */
+  .float-tooltip {
+    position: fixed;
+    z-index: 60;
+    pointer-events: none;
+    max-width: 280px;
+    padding: 10px 12px;
+    border-radius: 9px;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    box-shadow: var(--shadow-float);
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 120ms ease, transform 120ms ease;
+  }
+  .float-tooltip.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .tt-title {
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .tt-spec {
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .tt-metric {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--accent);
+    margin-top: 5px;
+  }
+  .tt-code {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--cobalt);
+    margin-top: 4px;
+    padding-top: 4px;
+    border-top: 1px solid var(--border);
+  }
+
+  /* Tutorial Footer & References */
+  footer.arch-tut-footer {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 20px 32px;
+  }
+
+  .arch-tut-box {
+    padding: 18px 20px;
+  }
+
+  .arch-tut-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+
+  .arch-tut-title {
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .arch-tut-code {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+
+  ol.arch-tut-steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  ol.arch-tut-steps li {
+    padding: 11px 13px;
+    border-radius: 8px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .arch-tut-step-n {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+
+  /* Responsive (< 960px) */
+  @media (max-width: 960px) {
+    main.shell {
+      grid-template-columns: 1fr;
+      padding: 14px 14px 20px;
+    }
+    aside.sidebar {
+      position: static;
+    }
+    .kpi-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    ol.arch-tut-steps {
+      grid-template-columns: 1fr;
+    }
+    .canvas-wrap {
+      height: 410px;
+    }
+    .preset-btn, .view-tab, .tool-btn, .back-link, .theme-btn {
+      min-height: 44px;
+    }
+    select.ctrl-select, input {
+      font-size: 16px;
+    }
+    footer.arch-tut-footer {
+      padding: 0 14px 28px;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .kpi-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-group">
+      <a href="../index.html" class="back-link" aria-label="Back to Workbench Index">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        <span>Workbench</span>
+      </a>
+      <div class="title-stack">
+        <h1>DSF Thermal Stack &amp; Daylight Plate Simulator</h1>
+        <div class="sub">MHR-140 Prototype &middot; 1,400 &times; 4,000 mm Bay &middot; 12.6 m Office Plate</div>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <div class="preset-strip" role="group" aria-label="Scenario Presets">
+        <button type="button" class="preset-btn" data-preset="single">Unitized Single-Skin Baseline</button>
+        <button type="button" class="preset-btn active" data-preset="box">MHR-140 Box-Window DSF</button>
+        <button type="button" class="preset-btn" data-preset="shaft">High-Rise Shaft-Box DSF</button>
+      </div>
+      <button type="button" id="themeToggle" class="theme-btn" aria-label="Toggle Light and Dark Theme">
+        <svg id="themeIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        <span id="themeLabel">Dark</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="shell">
+  <!-- Left Sidebar: 4 Primary Controls + Closed Advanced Drawer -->
+  <aside class="sidebar" aria-label="Facade and Daylight Controls">
+    <div class="panel">
+      <div class="panel-h">
+        <span>Facade &amp; Cavity Parameters</span>
+        <span class="h-val" id="baySpecBadge">1.4 &times; 4.0 m</span>
+      </div>
+      <div class="ctrl-body">
+        <div class="ctrl-group">
+          <div class="ctrl-label-row">
+            <label for="typologySelect">Facade Typology</label>
+          </div>
+          <select id="typologySelect" class="ctrl-select">
+            <option value="single">Unitized Single-Skin</option>
+            <option value="box" selected>Box-Window DSF</option>
+            <option value="shaft">Shaft-Box DSF</option>
+          </select>
+        </div>
+
+        <div class="ctrl-group">
+          <div class="ctrl-label-row">
+            <label for="citySelect">City Climate</label>
+            <span class="ctrl-val" id="cityClimateTag">Warm-Humid</span>
+          </div>
+          <select id="citySelect" class="ctrl-select">
+            <option value="Mumbai" selected>Mumbai</option>
+            <option value="Delhi">Delhi</option>
+            <option value="Bengaluru">Bengaluru</option>
+            <option value="Hyderabad">Hyderabad</option>
+          </select>
+        </div>
+
+        <div class="ctrl-group">
+          <div class="ctrl-label-row">
+            <label for="cavityDepth">Cavity Depth</label>
+            <span class="ctrl-val" id="cavityDepthVal">600 mm</span>
+          </div>
+          <input type="range" id="cavityDepth" class="ctrl-range" min="400" max="900" step="25" value="600" />
+          <div class="range-ticks"><span>400 mm</span><span>650 mm</span><span>900 mm</span></div>
+        </div>
+
+        <div class="ctrl-group">
+          <div class="ctrl-label-row">
+            <label for="blindAngle">Venetian Blind Angle</label>
+            <span class="ctrl-val" id="blindAngleVal">40&deg;</span>
+          </div>
+          <input type="range" id="blindAngle" class="ctrl-range" min="0" max="75" step="5" value="40" />
+          <div class="range-ticks"><span>0&deg; (Open)</span><span>35&deg;</span><span>75&deg; (Closed)</span></div>
+        </div>
+
+        <details class="adv-drawer">
+          <summary>Advanced Parameters</summary>
+          <div class="adv-inner">
+            <div class="ctrl-group">
+              <div class="ctrl-label-row">
+                <label for="ventRatio">Vent Area Ratio</label>
+                <span class="ctrl-val" id="ventRatioVal">0.22</span>
+              </div>
+              <input type="range" id="ventRatio" class="ctrl-range" min="0.10" max="0.35" step="0.02" value="0.22" />
+              <div class="range-ticks"><span>0.10</span><span>0.22</span><span>0.35</span></div>
+            </div>
+
+            <div class="ctrl-group">
+              <div class="ctrl-label-row">
+                <label for="glassVlt">Glass VLT</label>
+                <span class="ctrl-val" id="glassVltVal">0.62</span>
+              </div>
+              <input type="range" id="glassVlt" class="ctrl-range" min="0.35" max="0.75" step="0.02" value="0.62" />
+              <div class="range-ticks"><span>0.35</span><span>0.55</span><span>0.75</span></div>
+            </div>
+
+            <div class="ctrl-group">
+              <div class="ctrl-label-row">
+                <label for="roomReflectance">Room Mean Reflectance</label>
+                <span class="ctrl-val" id="roomReflectanceVal">0.60</span>
+              </div>
+              <input type="range" id="roomReflectance" class="ctrl-range" min="0.30" max="0.75" step="0.05" value="0.60" />
+              <div class="range-ticks"><span>0.30</span><span>0.55</span><span>0.75</span></div>
+            </div>
+          </div>
+        </details>
+
+        <div class="climate-note" id="climateNote">
+          <strong>Mumbai (19.08&deg;N):</strong> Warm-Humid coastal design (35.0&deg;C, 680 W/m&sup2;). Box-Window DSF shields blinds from 44 m/s monsoon gusts while purging cavity heat at each 4.0 m floor.
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Right Viewport: 4 KPIs + 3D/2D Stage -->
+  <section class="viewport-col" aria-label="Simulation Results and Visualization">
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-label">Stack Air Velocity</div>
+        <div class="kpi-num" id="kpiVelocity">0.72 m/s</div>
+        <div class="kpi-sub" id="kpiVelocitySub">&Delta;T +5.9&deg;C above ambient</div>
+        <span class="badge info" id="kpiVelocityBadge">Active Buoyancy</span>
+      </div>
+
+      <div class="kpi">
+        <div class="kpi-label">Cavity Heat Extracted</div>
+        <div class="kpi-num" id="kpiHeat">268 W/m&sup2;</div>
+        <div class="kpi-sub" id="kpiHeatSub">54.7% of cavity solar load</div>
+        <span class="badge pass" id="kpiHeatBadge">Pass &mdash; Heat Purged</span>
+      </div>
+
+      <div class="kpi">
+        <div class="kpi-label">Avg Daylight Factor</div>
+        <div class="kpi-num" id="kpiDf">2.96%</div>
+        <div class="kpi-sub" id="kpiDfSub">BRE Digest 309 (8.4 &times; 12.6 m)</div>
+        <span class="badge pass" id="kpiDfBadge">Pass (&ge; 2.0% DF)</span>
+      </div>
+
+      <div class="kpi">
+        <div class="kpi-label">ECBC UDI Compliance</div>
+        <div class="kpi-num" id="kpiUdi">64.1%</div>
+        <div class="kpi-sub" id="kpiUdiSub">Plate in 100&ndash;2,000 lux</div>
+        <span class="badge pass" id="kpiUdiBadge">PASS ECBC &sect;4.2.3</span>
+      </div>
+    </div>
+
+    <div class="panel stage-panel">
+      <div class="stage-toolbar">
+        <div class="view-tabs" role="tablist" aria-label="Visualization Views">
+          <button type="button" class="view-tab active" role="tab" aria-selected="true" data-view="3d">3D DSF Cavity &amp; Daylight Plate</button>
+          <button type="button" class="view-tab" role="tab" aria-selected="false" data-view="2d">2D Thermal Stack &amp; Daylight Depth Plot</button>
+        </div>
+
+        <div class="canvas-tools" id="tools3d">
+          <button type="button" class="tool-btn" id="pinLabelsBtn" aria-pressed="false">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5"></path><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"></path></svg>
+            <span>Pin All Labels</span>
+          </button>
+          <button type="button" class="tool-btn" id="resetOrbitBtn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+            <span>Reset Orbit</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- View 1: 3D Cutaway Canvas -->
+      <div id="view3dContainer">
+        <div class="canvas-wrap">
+          <canvas id="dsfCanvas" aria-label="Interactive 3D Double-Skin Facade Cavity and 12.6 m Daylight Plate"></canvas>
+        </div>
+        <div class="canvas-legend">
+          <div class="legend-items">
+            <span class="legend-chip"><span class="swatch" style="background:#EAB308"></span>High DF (&gt; 4%)</span>
+            <span class="legend-chip"><span class="swatch" style="background:#15803D"></span>Target UDI (2&ndash;4% DF)</span>
+            <span class="legend-chip"><span class="swatch" style="background:#1D4ED8"></span>Deep Zone (&lt; 1.5% DF)</span>
+            <span class="legend-chip"><span class="swatch" style="background:#B85028"></span>Thermal Plume</span>
+          </div>
+          <span>Drag to orbit &middot; Scroll to zoom &middot; Hover elements for live specs</span>
+        </div>
+      </div>
+
+      <!-- View 2: 2D Dual SVG Plot -->
+      <div id="view2dContainer" class="hidden">
+        <div class="svg-stage-wrap">
+          <svg id="plot2dSvg" viewBox="0 0 920 460" role="img" aria-label="2D Thermal Stack Profile and Daylight Depth Decay Plot">
+            <g id="plot2dStage"></g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Floating Hover Tooltip -->
+<div id="canvasTooltip" class="float-tooltip" role="status" aria-live="polite">
+  <div class="tt-title" id="ttTitle"></div>
+  <div class="tt-spec" id="ttSpec"></div>
+  <div class="tt-metric" id="ttMetric"></div>
+  <div class="tt-code" id="ttCode"></div>
+</div>
+
+<!-- 3-Step Tutorial Footer & Code References -->
+<footer class="arch-tut-footer" aria-label="Simulation Guide and Code References">
+  <div class="arch-tut-box">
+    <div class="arch-tut-head">
+      <div class="arch-tut-title">DSF Buoyancy Stack &amp; Daylight Plate Verification Guide</div>
+      <div class="arch-tut-code">MHR-140 Prototype &middot; 1,400 &times; 4,000 mm Bay &middot; 12.6 m Lease Depth</div>
+    </div>
+
+    <ol class="arch-tut-steps">
+      <li>
+        <span class="arch-tut-step-n">01 &middot; Compare Facade Typologies</span>
+        Toggle between the three top presets to compare a Single-Skin Unitized Curtain Wall against a floor-compartmentalized Box-Window DSF and a 3-storey Shaft-Box DSF.
+      </li>
+      <li>
+        <span class="arch-tut-step-n">02 &middot; Inspect 3D Cavity &amp; Plate</span>
+        Orbit the 3D cutaway and hover over the Outer Glazing, Ventilated Cavity, Venetian Blinds, Exhaust Louvers, or 12.6 m Daylight Plate to read live thermal and optical values.
+      </li>
+      <li>
+        <span class="arch-tut-step-n">03 &middot; Audit 2D Stack &amp; ECBC UDI</span>
+        Switch to the 2D Thermal Stack &amp; Daylight Depth Plot to check cavity temperature rise (&Delta;T) and confirm 2.0% DF / 300 lux reach across the 12.6 m office plate.
+      </li>
+    </ol>
+
+    <section class="arch-refs-block" aria-label="Governing Codes and Standards">
+      <div class="arch-refs-title">Governing Codes, Standards &amp; Locked Parameters</div>
+      <ul class="arch-refs-list">
+        <li><code>ISO 15099</code> &mdash; Thermal performance of windows, doors, and shading devices; ventilated cavity buoyancy &amp; heat extraction balance.</li>
+        <li><code>CIBSE AM10</code> &mdash; Natural ventilation in non-domestic buildings; stack-driven orifice velocity v = C_d &radic;(2 g H_eff &Delta;T / T_abs).</li>
+        <li><code>BRE Digest 309</code> &mdash; Average Daylight Factor DF = (T &middot; A_w &middot; &theta;) / (A_tot &middot; (1 &minus; R&sup2;)) and interior depth attenuation.</li>
+        <li><code>ECBC 2017 &sect;4.2.3</code> &mdash; Useful Daylight Illuminance (UDI 100&ndash;2,000 lux) mandate (&ge; 40% Business floor area base compliance).</li>
+        <li><code>REFERENCE_PARAMETERS.md &sect;1B</code> &mdash; Locked MHR-140 1,400 &times; 4,000 mm unitized module, 8.4 m structural bay, and 12.6 m core-to-facade plate.</li>
+      </ul>
+    </section>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  const reducedMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+  // =========================================================
+  // LOCKED MHR-140 PARAMETERS (REFERENCE_PARAMETERS.md §1B)
+  // =========================================================
+  const MHR = {
+    bayW: 1.40,       // 1,400 mm unitized module
+    structW: 8.40,    // 8.4 m structural bay (6 x 1.4 m)
+    f2f: 4.00,        // 4,000 mm floor-to-floor
+    slabThick: 0.225, // 225 mm PT slab
+    clearH: 3.15,     // 3,150 mm clear floor-to-ceiling
+    visionH: 2.95,    // 2,950 mm vision zone
+    spandrelH: 1.05,  // 1,050 mm BIPV/insulated spandrel
+    plateDepth: 12.6, // 12.6 m office lease depth
+    netGlassBay: 3.85 // m^2 net vision glass per 1.4 m bay
+  };
+
+  const CITIES = {
+    Mumbai: {
+      cz: "Warm-Humid", lat: "19.08\u00B0N", tExt: 35.0, iSol: 680, skyLux: 16500,
+      note: "Warm-Humid coastal design (35.0\u00B0C, 680 W/m\u00B2). Box-Window DSF shields blinds from 44 m/s monsoon gusts while purging cavity heat at each 4.0 m floor."
+    },
+    Delhi: {
+      cz: "Composite", lat: "28.61\u00B0N", tExt: 43.0, iSol: 820, skyLux: 18000,
+      note: "Composite peak summer design (43.0\u00B0C, 820 W/m\u00B2). High solar load demands high vent ratios or Shaft-Box chimney suction to prevent cavity overheating."
+    },
+    Bengaluru: {
+      cz: "Temperate", lat: "12.97\u00B0N", tExt: 34.0, iSol: 720, skyLux: 17000,
+      note: "Temperate tropical highland (34.0\u00B0C, 720 W/m\u00B2). Moderate ambient temperature makes DSF cavity ventilation highly effective for glare-free daylighting."
+    },
+    Hyderabad: {
+      cz: "Composite", lat: "17.39\u00B0N", tExt: 41.0, iSol: 790, skyLux: 17500,
+      note: "Composite hot-summer / monsoon climate (41.0\u00B0C, 790 W/m\u00B2). Ventilated cavity blinds cut inner IGU solar heat gain while preserving UDI deep in the plate."
+    }
+  };
+
+  const PRESETS = {
+    single: { typology: "single", city: "Mumbai", cavityMm: 400, blindDeg: 30, ventRatio: 0.18, vlt: 0.58, reflectance: 0.55 },
+    box:    { typology: "box",    city: "Mumbai", cavityMm: 600, blindDeg: 40, ventRatio: 0.22, vlt: 0.62, reflectance: 0.60 },
+    shaft:  { typology: "shaft",  city: "Delhi",  cavityMm: 750, blindDeg: 45, ventRatio: 0.26, vlt: 0.64, reflectance: 0.65 }
+  };
+
+  const state = {
+    typology: "box",
+    city: "Mumbai",
+    cavityMm: 600,
+    blindDeg: 40,
+    ventRatio: 0.22,
+    vlt: 0.62,
+    reflectance: 0.60,
+    view: "3d",
+    pinLabels: false,
+    hoveredId: null,
+    orbit: { yaw: -0.62, pitch: 0.34, zoom: 1.0 },
+    animPhase: 0
+  };
+
+  // =========================================================
+  // PHYSICS ENGINE (ISO 15099 / CIBSE AM10 / BRE 309 / ECBC)
+  // =========================================================
+  function computePhysics() {
+    const city = CITIES[state.city];
+    const dCav = state.cavityMm / 1000;
+    const blindRad = (state.blindDeg * Math.PI) / 180;
+    const isDSF = state.typology !== "single";
+
+    // Blind interception & transmittance
+    const fBlind = 0.15 + 0.85 * Math.sin(blindRad);
+    const tauBlind = Math.max(0.14, 0.12 + 0.88 * Math.cos(blindRad));
+
+    // Thermal Stack (ISO 15099 / CIBSE AM10)
+    let hEff = 0;
+    let cd = 0.62;
+    let deltaT = 0;
+    let velocity = 0;
+    let qExtracted = 0;
+    let extractPct = 0;
+    let tCavMax = city.tExt;
+
+    const qCavitySolar = city.iSol * (0.14 + 0.58 * fBlind);
+
+    if (isDSF) {
+      hEff = state.typology === "shaft" ? 12.0 : 3.6;
+      cd = state.typology === "shaft" ? 0.65 : 0.62;
+      const tAbs = city.tExt + 273.15;
+      const rho = 1.15;
+      const cp = 1005;
+      const g = 9.81;
+      const fConv = 0.62;
+      const aVent = dCav * state.ventRatio; // m^2/m width
+
+      const qPlume = fConv * qCavitySolar * MHR.visionH;
+      const kStack = rho * cp * aVent * cd * Math.sqrt((2 * g * hEff) / tAbs);
+      deltaT = Math.pow(qPlume / Math.max(1e-4, kStack), 2 / 3);
+      velocity = cd * Math.sqrt((2 * g * hEff * deltaT) / tAbs);
+
+      const mDot = rho * aVent * velocity;
+      qExtracted = (mDot * cp * deltaT) / MHR.visionH;
+      extractPct = Math.min(82, (qExtracted / Math.max(1, city.iSol * 0.72)) * 100);
+      tCavMax = city.tExt + deltaT;
+    }
+
+    // Height profile z in [0, 4.0 m]
+    const stackProfile = [];
+    for (let i = 0; i <= 20; i++) {
+      const z = (i / 20) * MHR.f2f;
+      const zNorm = Math.min(1, Math.max(0, (z - 0.15) / MHR.visionH));
+      const tZ = isDSF ? city.tExt + deltaT * Math.pow(zNorm, 0.85) : city.tExt;
+      const vZ = isDSF ? velocity * (0.85 + 0.25 * Math.sin(zNorm * Math.PI)) : 0;
+      stackProfile.push({ z, tZ, vZ });
+    }
+
+    // Daylight Factor (BRE Digest 309) on 8.4 m x 12.6 m x 3.15 m bay
+    const dirtFactor = 0.90;
+    const outerGlassFactor = isDSF ? 0.89 : 1.00;
+    const tEff = state.vlt * tauBlind * dirtFactor * outerGlassFactor;
+
+    const aW = 6 * MHR.netGlassBay; // 23.10 m^2 in 8.4 m structural bay
+    const aTot =
+      2 * (MHR.structW * MHR.plateDepth) +
+      2 * (MHR.plateDepth * MHR.clearH) +
+      2 * (MHR.structW * MHR.clearH); // 343.98 m^2
+    const skyAngle = 72; // deg
+    const r = state.reflectance;
+
+    const dfAvg = (tEff * aW * skyAngle) / (aTot * (1 - r * r));
+    const dfIrc = (tEff * aW * r) / (aTot * (1 - r)) * 0.55;
+    const kDecay = Math.max(0.14, 0.25 - 0.10 * r);
+
+    // Build depth profile along 0..12.6 m and normalize to dfAvg
+    const rawPts = [];
+    const nDepth = 64;
+    let rawSum = 0;
+    for (let i = 0; i < nDepth; i++) {
+      const x = ((i + 0.5) / nDepth) * MHR.plateDepth;
+      const shape = Math.exp(-kDecay * x) + 0.22 * (dfIrc / Math.max(0.2, dfAvg));
+      rawPts.push({ x, shape });
+      rawSum += shape;
+    }
+    const rawMean = rawSum / nDepth;
+
+    const depthProfile = [];
+    let udiCount = 0;
+    let reach2Pct = 0;
+    let reach300Lux = 0;
+
+    for (let i = 0; i < nDepth; i++) {
+      const x = rawPts[i].x;
+      const df = dfAvg * (rawPts[i].shape / rawMean);
+      const lux = city.skyLux * (df / 100);
+      const inUdi = lux >= 100 && lux <= 2000;
+      if (inUdi) udiCount++;
+      if (df >= 2.0) reach2Pct = x;
+      if (lux >= 300) reach300Lux = x;
+      depthProfile.push({ x, df, lux, inUdi });
+    }
+
+    const udiPct = (udiCount / nDepth) * 100;
+
+    return {
+      city,
+      dCav,
+      isDSF,
+      hEff,
+      deltaT,
+      velocity,
+      qExtracted,
+      extractPct,
+      tCavMax,
+      tEff,
+      dfAvg,
+      udiPct,
+      reach2Pct,
+      reach300Lux,
+      stackProfile,
+      depthProfile
+    };
+  }
+
+  // =========================================================
+  // DOM REFERENCES & UI SYNC
+  // =========================================================
+  const els = {
+    typology: document.getElementById("typologySelect"),
+    city: document.getElementById("citySelect"),
+    cavityDepth: document.getElementById("cavityDepth"),
+    blindAngle: document.getElementById("blindAngle"),
+    ventRatio: document.getElementById("ventRatio"),
+    glassVlt: document.getElementById("glassVlt"),
+    reflectance: document.getElementById("roomReflectance"),
+    cavityDepthVal: document.getElementById("cavityDepthVal"),
+    blindAngleVal: document.getElementById("blindAngleVal"),
+    ventRatioVal: document.getElementById("ventRatioVal"),
+    glassVltVal: document.getElementById("glassVltVal"),
+    roomReflectanceVal: document.getElementById("roomReflectanceVal"),
+    cityClimateTag: document.getElementById("cityClimateTag"),
+    climateNote: document.getElementById("climateNote"),
+    kpiVelocity: document.getElementById("kpiVelocity"),
+    kpiVelocitySub: document.getElementById("kpiVelocitySub"),
+    kpiVelocityBadge: document.getElementById("kpiVelocityBadge"),
+    kpiHeat: document.getElementById("kpiHeat"),
+    kpiHeatSub: document.getElementById("kpiHeatSub"),
+    kpiHeatBadge: document.getElementById("kpiHeatBadge"),
+    kpiDf: document.getElementById("kpiDf"),
+    kpiDfSub: document.getElementById("kpiDfSub"),
+    kpiDfBadge: document.getElementById("kpiDfBadge"),
+    kpiUdi: document.getElementById("kpiUdi"),
+    kpiUdiSub: document.getElementById("kpiUdiSub"),
+    kpiUdiBadge: document.getElementById("kpiUdiBadge"),
+    canvas: document.getElementById("dsfCanvas"),
+    plot2dSvg: document.getElementById("plot2dSvg"),
+    plot2dStage: document.getElementById("plot2dStage"),
+    view3dContainer: document.getElementById("view3dContainer"),
+    view2dContainer: document.getElementById("view2dContainer"),
+    tools3d: document.getElementById("tools3d"),
+    pinLabelsBtn: document.getElementById("pinLabelsBtn"),
+    resetOrbitBtn: document.getElementById("resetOrbitBtn"),
+    themeToggle: document.getElementById("themeToggle"),
+    themeLabel: document.getElementById("themeLabel"),
+    tooltip: document.getElementById("canvasTooltip"),
+    ttTitle: document.getElementById("ttTitle"),
+    ttSpec: document.getElementById("ttSpec"),
+    ttMetric: document.getElementById("ttMetric"),
+    ttCode: document.getElementById("ttCode")
+  };
+
+  let lastResults = computePhysics();
+  let hitRegions = [];
+
+  function syncControlsFromState() {
+    els.typology.value = state.typology;
+    els.city.value = state.city;
+    els.cavityDepth.value = state.cavityMm;
+    els.blindAngle.value = state.blindDeg;
+    els.ventRatio.value = state.ventRatio;
+    els.glassVlt.value = state.vlt;
+    els.reflectance.value = state.reflectance;
+
+    els.cavityDepth.disabled = state.typology === "single";
+    els.ventRatio.disabled = state.typology === "single";
+    if (typeof window.agSyncControls === "function") window.agSyncControls();
+  }
+
+  function updateKPIs(res) {
+    els.cavityDepthVal.textContent = `${state.cavityMm} mm`;
+    els.blindAngleVal.innerHTML = `${state.blindDeg}&deg;`;
+    els.ventRatioVal.textContent = state.ventRatio.toFixed(2);
+    els.glassVltVal.textContent = state.vlt.toFixed(2);
+    els.roomReflectanceVal.textContent = state.reflectance.toFixed(2);
+
+    els.cityClimateTag.textContent = res.city.cz;
+    els.climateNote.innerHTML = `<strong>${state.city} (${res.city.lat}):</strong> ${res.city.note}`;
+
+    // KPI 1: Stack Air Velocity
+    els.kpiVelocity.textContent = `${res.velocity.toFixed(2)} m/s`;
+    if (!res.isDSF) {
+      els.kpiVelocitySub.textContent = "No ventilated DSF cavity";
+      els.kpiVelocityBadge.textContent = "Single-Skin Baseline";
+      els.kpiVelocityBadge.className = "badge warn";
+    } else {
+      els.kpiVelocitySub.textContent = `\u0394T +${res.deltaT.toFixed(1)}\u00B0C (${res.tCavMax.toFixed(1)}\u00B0C peak)`;
+      els.kpiVelocityBadge.textContent = res.velocity >= 0.85 ? "Strong Stack" : "Active Buoyancy";
+      els.kpiVelocityBadge.className = "badge info";
+    }
+
+    // KPI 2: Cavity Heat Extracted
+    els.kpiHeat.textContent = `${Math.round(res.qExtracted)} W/m\u00B2`;
+    if (!res.isDSF) {
+      els.kpiHeatSub.textContent = "0% cavity purge (solar hits IGU)";
+      els.kpiHeatBadge.textContent = "Baseline";
+      els.kpiHeatBadge.className = "badge warn";
+    } else {
+      els.kpiHeatSub.textContent = `${res.extractPct.toFixed(1)}% of cavity solar load`;
+      const hotRisk = res.deltaT > 11.0;
+      els.kpiHeatBadge.textContent = hotRisk ? "Warn \u2014 High \u0394T" : "Pass \u2014 Heat Purged";
+      els.kpiHeatBadge.className = hotRisk ? "badge warn" : "badge pass";
+    }
+
+    // KPI 3: Avg Daylight Factor
+    els.kpiDf.textContent = `${res.dfAvg.toFixed(2)}%`;
+    els.kpiDfSub.textContent = `2% DF reach: ${res.reach2Pct.toFixed(1)} m / 12.6 m`;
+    if (res.dfAvg >= 2.0) {
+      els.kpiDfBadge.textContent = "Pass (\u2265 2.0% DF)";
+      els.kpiDfBadge.className = "badge pass";
+    } else if (res.dfAvg >= 1.5) {
+      els.kpiDfBadge.textContent = "Marginal (1.5\u20132.0%)";
+      els.kpiDfBadge.className = "badge warn";
+    } else {
+      els.kpiDfBadge.textContent = "Fail (< 1.5% DF)";
+      els.kpiDfBadge.className = "badge fail";
+    }
+
+    // KPI 4: ECBC UDI Compliance
+    els.kpiUdi.textContent = `${res.udiPct.toFixed(1)}%`;
+    els.kpiUdiSub.textContent = `300 lx reach: ${res.reach300Lux.toFixed(1)} m depth`;
+    if (res.udiPct >= 60) {
+      els.kpiUdiBadge.textContent = "PASS SuperECBC (\u226560%)";
+      els.kpiUdiBadge.className = "badge pass";
+    } else if (res.udiPct >= 40) {
+      els.kpiUdiBadge.textContent = "PASS ECBC \u00A74.2.3 (\u226540%)";
+      els.kpiUdiBadge.className = "badge pass";
+    } else {
+      els.kpiUdiBadge.textContent = "FAIL ECBC (< 40%)";
+      els.kpiUdiBadge.className = "badge fail";
+    }
+  }
+
+  // =========================================================
+  // 3D PROJECTED CUTAWAY ENGINE
+  // =========================================================
+  function project3D(pt, cx, cy, scale) {
+    const x0 = pt[0] - 0.7;
+    const y0 = pt[1] - 4.2;
+    const z0 = pt[2] - 2.0;
+
+    const cyaw = Math.cos(state.orbit.yaw);
+    const syaw = Math.sin(state.orbit.yaw);
+    const cp = Math.cos(state.orbit.pitch);
+    const sp = Math.sin(state.orbit.pitch);
+
+    const x1 = x0 * cyaw - y0 * syaw;
+    const y1 = x0 * syaw + y0 * cyaw;
+    const z1 = z0;
+
+    const y2 = y1 * cp - z1 * sp;
+    const z2 = y1 * sp + z1 * cp;
+
+    const camDist = 24;
+    const persp = camDist / (camDist + y2);
+    return {
+      x: cx + x1 * scale * persp,
+      y: cy - z2 * scale * persp,
+      depth: y2
+    };
+  }
+
+  function dfToColor(df, isDark) {
+    if (df >= 4.0) return isDark ? "rgba(234, 179, 8, 0.55)" : "rgba(234, 179, 8, 0.45)";
+    if (df >= 2.0) return isDark ? "rgba(74, 222, 128, 0.45)" : "rgba(21, 128, 61, 0.34)";
+    if (df >= 1.2) return isDark ? "rgba(56, 189, 248, 0.35)" : "rgba(29, 78, 216, 0.24)";
+    return isDark ? "rgba(51, 65, 85, 0.45)" : "rgba(100, 116, 139, 0.18)";
+  }
+
+  function getCssVar(name) {
+    return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  }
+
+  function render3D() {
+    const canvas = els.canvas;
+    if (!canvas || !canvas.getContext) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const rect = canvas.getBoundingClientRect();
+    const W = Math.max(320, Math.round(rect.width || 800));
+    const H = Math.max(260, Math.round(rect.height || 510));
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+
+    if (canvas.width !== W * dpr || canvas.height !== H * dpr) {
+      canvas.width = W * dpr;
+      canvas.height = H * dpr;
+    }
+
+    ctx.save();
+    ctx.scale(dpr, dpr);
+    ctx.clearRect(0, 0, W, H);
+
+    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    const cInk = getCssVar("--ink") || "#18181B";
+    const cMuted = getCssVar("--muted") || "#52525B";
+    const cAcc = getCssVar("--accent") || "#B85028";
+    const cCobalt = getCssVar("--cobalt") || "#1D4ED8";
+    const cTeal = getCssVar("--teal") || "#0F766E";
+    const cSlab = isDark ? "rgba(63, 63, 70, 0.85)" : "rgba(212, 212, 216, 0.88)";
+    const cSlabEdge = isDark ? "#71717A" : "#71717A";
+    const cGlass = isDark ? "rgba(96, 165, 250, 0.22)" : "rgba(59, 130, 246, 0.18)";
+    const cOuterGlass = isDark ? "rgba(147, 197, 253, 0.16)" : "rgba(14, 165, 233, 0.13)";
+    const cFrame = isDark ? "#52525B" : "#3F3F46";
+
+    const scale = (Math.min(W, H) / 10.5) * state.orbit.zoom;
+    const cx = W * 0.50;
+    const cy = H * 0.54;
+    const res = lastResults;
+    const prims = [];
+    hitRegions = [];
+
+    function pushPoly(pts3, fill, stroke, lw, dash, bias, hitId) {
+      const pts = pts3.map(p => project3D(p, cx, cy, scale));
+      const depth = pts.reduce((s, p) => s + p.depth, 0) / pts.length + (bias || 0);
+      prims.push({ type: "poly", pts, fill, stroke, lw: lw ?? 1, dash, depth, hitId });
+      return pts;
+    }
+
+    function pushLine(a3, b3, stroke, lw, dash, bias, hitId) {
+      const a = project3D(a3, cx, cy, scale);
+      const b = project3D(b3, cx, cy, scale);
+      const depth = (a.depth + b.depth) * 0.5 + (bias || 0);
+      prims.push({ type: "line", a, b, stroke, lw: lw ?? 1.2, dash, depth, hitId });
+      return [a, b];
+    }
+
+    function addHit(id, pts, meta) {
+      hitRegions.push({ id, pts, meta });
+    }
+
+    const xL = 0;
+    const xR = MHR.bayW;
+    const yFront = 0;
+    const yBack = MHR.plateDepth;
+
+    // 1. 12.6 m Floor Plate colored by live DF% contour gradient
+    const nStrips = 24;
+    let plateHitPts = [];
+    for (let i = 0; i < nStrips; i++) {
+      const y0 = (i / nStrips) * yBack;
+      const y1 = ((i + 1) / nStrips) * yBack;
+      const idx = Math.min(res.depthProfile.length - 1, Math.floor(((i + 0.5) / nStrips) * res.depthProfile.length));
+      const dp = res.depthProfile[idx];
+      const stripPts = pushPoly(
+        [[xL, y0, 0], [xR, y0, 0], [xR, y1, 0], [xL, y1, 0]],
+        dfToColor(dp.df, isDark),
+        isDark ? "rgba(255,255,255,0.08)" : "rgba(24,24,27,0.07)",
+        0.6,
+        null,
+        0,
+        "daylight-plate"
+      );
+      if (i === 0) plateHitPts[0] = stripPts[0], plateHitPts[1] = stripPts[1];
+      if (i === nStrips - 1) plateHitPts[2] = stripPts[2], plateHitPts[3] = stripPts[3];
+    }
+    if (plateHitPts.length === 4) {
+      addHit("daylight-plate", plateHitPts, {
+        title: "12.6 m Office Daylight Plate",
+        spec: "8.4 m Structural Bay \u00D7 12.6 m Core-to-Facade Depth",
+        metric: `Avg DF ${res.dfAvg.toFixed(2)}% \u00B7 UDI ${res.udiPct.toFixed(1)}% \u00B7 2% DF @ ${res.reach2Pct.toFixed(1)} m`,
+        code: "BRE Digest 309 / ECBC 2017 \u00A74.2.3"
+      });
+    }
+
+    // 2% DF Contour Line across slab
+    if (res.reach2Pct > 0.2 && res.reach2Pct < yBack - 0.1) {
+      pushLine([xL, res.reach2Pct, 0.02], [xR, res.reach2Pct, 0.02], cCobalt, 2.0, [5, 3], 0.05);
+    }
+
+    // Bottom PT Slab Edge & Upper Ceiling Slab Edge
+    pushPoly([[xL, 0, -MHR.slabThick], [xR, 0, -MHR.slabThick], [xR, yBack, -MHR.slabThick], [xL, yBack, -MHR.slabThick]], cSlab, cSlabEdge, 0.9, null, -0.05);
+    pushPoly([[xL, 0, -MHR.slabThick], [xL, yBack, -MHR.slabThick], [xL, yBack, 0], [xL, 0, 0]], cSlab, cSlabEdge, 0.9, null, -0.04);
+    pushPoly([[xL, 0, MHR.f2f - MHR.slabThick], [xR, 0, MHR.f2f - MHR.slabThick], [xR, yBack, MHR.f2f - MHR.slabThick], [xL, yBack, MHR.f2f - MHR.slabThick]], cSlab, cSlabEdge, 0.8, null, 0.02);
+    pushPoly([[xL, 0, MHR.f2f - MHR.slabThick], [xL, yBack, MHR.f2f - MHR.slabThick], [xL, yBack, MHR.f2f], [xL, 0, MHR.f2f]], cSlab, cSlabEdge, 0.9, null, 0.03);
+
+    // 2. Inner Low-E Acoustic DGU & Spandrel (Y = 0)
+    const zVisionB = 0.15;
+    const zVisionT = zVisionB + MHR.visionH;
+    const iguPts = pushPoly(
+      [[xL + 0.04, yFront, zVisionB], [xR - 0.04, yFront, zVisionB], [xR - 0.04, yFront, zVisionT], [xL + 0.04, yFront, zVisionT]],
+      cGlass, cCobalt, 1.3, null, 0.04, "inner-igu"
+    );
+    addHit("inner-igu", iguPts, {
+      title: "Inner Low-E Acoustic DGU",
+      spec: `1,400 \u00D7 2,950 mm Vision \u00B7 VLT ${state.vlt.toFixed(2)}`,
+      metric: `Eff. T_vis ${(res.tEff * 100).toFixed(1)}% \u00B7 U_cw = 1.27 W/m\u00B2K`,
+      code: "ECBC 2017 \u00A74.3.3 / EN 10077"
+    });
+
+    // BIPV Spandrel Zone (Z = zVisionT to 4.0)
+    const spPts = pushPoly(
+      [[xL + 0.04, yFront, zVisionT], [xR - 0.04, yFront, zVisionT], [xR - 0.04, yFront, MHR.f2f - 0.04], [xL + 0.04, yFront, MHR.f2f - 0.04]],
+      isDark ? "rgba(15, 118, 110, 0.45)" : "rgba(15, 118, 110, 0.30)",
+      cTeal, 1.1, null, 0.04, "spandrel"
+    );
+    addHit("spandrel", spPts, {
+      title: "Insulated BIPV Spandrel",
+      spec: "1,400 \u00D7 1,050 mm \u00B7 120 mm Stone Wool",
+      metric: "U_p = 0.23 W/m\u00B2K \u00B7 3-hr Slab Edge Safing",
+      code: "NBC 2016 Pt 4 Cl. 3.4.10.2"
+    });
+
+    // Mullion verticals
+    pushLine([xL, yFront, 0], [xL, yFront, MHR.f2f], cFrame, 2.2, null, 0.06);
+    pushLine([xR, yFront, 0], [xR, yFront, MHR.f2f], cFrame, 2.2, null, 0.06);
+
+    // 3. Venetian Blind Louvers
+    const blindY = res.isDSF ? -res.dCav * 0.38 : 0.14;
+    const blindDepth = 0.08;
+    const tiltRad = (state.blindDeg * Math.PI) / 180;
+    const nSlats = 14;
+    let blindHitPts = [];
+
+    for (let s = 0; s < nSlats; s++) {
+      const zS = zVisionB + 0.12 + (s / (nSlats - 1)) * (MHR.visionH - 0.24);
+      const dy = (blindDepth * 0.5) * Math.cos(tiltRad);
+      const dz = (blindDepth * 0.5) * Math.sin(tiltRad);
+      const slatPts = pushPoly(
+        [
+          [xL + 0.07, blindY - dy, zS + dz],
+          [xR - 0.07, blindY - dy, zS + dz],
+          [xR - 0.07, blindY + dy, zS - dz],
+          [xL + 0.07, blindY + dy, zS - dz]
+        ],
+        isDark ? "rgba(212, 212, 216, 0.85)" : "rgba(82, 82, 91, 0.78)",
+        cInk, 0.6, null, 0.08, "blind"
+      );
+      if (s === 0) blindHitPts[0] = slatPts[0], blindHitPts[1] = slatPts[1];
+      if (s === nSlats - 1) blindHitPts[2] = slatPts[2], blindHitPts[3] = slatPts[3];
+    }
+    if (blindHitPts.length === 4) {
+      addHit("blind", blindHitPts, {
+        title: "Motorized Venetian Blind",
+        spec: `Tilt ${state.blindDeg}\u00B0 \u00B7 High-Reflectance Slats (\u03C1 \u2265 0.70)`,
+        metric: res.isDSF ? "Protected inside DSF cavity (wind-safe)" : "Interior blind (no cavity purge)",
+        code: "ISO 15099 / Track 04 Guide"
+      });
+    }
+
+    // 4. DSF Cavity, Streamlines, Intake/Exhaust Louvers & Outer Glazing
+    if (res.isDSF) {
+      const yOut = -res.dCav;
+
+      // Cavity side volume indicator (hit region)
+      const cavPts = pushPoly(
+        [[xL, yOut, zVisionB], [xL, 0, zVisionB], [xL, 0, zVisionT], [xL, yOut, zVisionT]],
+        isDark ? "rgba(184, 80, 40, 0.10)" : "rgba(184, 80, 40, 0.07)",
+        cAcc, 0.9, [4, 3], 0.07, "cavity"
+      );
+      addHit("cavity", cavPts, {
+        title: state.typology === "shaft" ? "Shaft-Box DSF Cavity & Chimney" : "Ventilated Box-Window Cavity",
+        spec: `Depth ${state.cavityMm} mm \u00B7 H_eff ${res.hEff.toFixed(1)} m`,
+        metric: `v = ${res.velocity.toFixed(2)} m/s \u00B7 \u0394T +${res.deltaT.toFixed(1)}\u00B0C \u00B7 ${Math.round(res.qExtracted)} W/m\u00B2 purged`,
+        code: "ISO 15099 / CIBSE AM10"
+      });
+
+      // Shaft-Box lateral chimney box on right side
+      if (state.typology === "shaft") {
+        pushPoly(
+          [[xR, yOut, 0], [xR + 0.42, yOut, 0], [xR + 0.42, 0, 0], [xR, 0, 0]],
+          isDark ? "rgba(184,80,40,0.22)" : "rgba(184,80,40,0.14)", cAcc, 1.0, null, 0.08, "cavity"
+        );
+        pushPoly(
+          [[xR + 0.42, yOut, 0], [xR + 0.42, 0, 0], [xR + 0.42, 0, MHR.f2f], [xR + 0.42, yOut, MHR.f2f]],
+          isDark ? "rgba(184,80,40,0.16)" : "rgba(184,80,40,0.10)", cAcc, 1.1, [5, 3], 0.09, "cavity"
+        );
+      }
+
+      // Intake & Exhaust Louvers
+      const exhPts = pushPoly(
+        [[xL + 0.05, yOut, zVisionT], [xR - 0.05, yOut, zVisionT], [xR - 0.05, 0, zVisionT + 0.14], [xL + 0.05, 0, zVisionT + 0.14]],
+        isDark ? "rgba(184, 80, 40, 0.45)" : "rgba(184, 80, 40, 0.32)",
+        cAcc, 1.2, null, 0.11, "exhaust-louver"
+      );
+      pushPoly(
+        [[xL + 0.05, yOut, 0.04], [xR - 0.05, yOut, 0.04], [xR - 0.05, 0, zVisionB], [xL + 0.05, 0, zVisionB]],
+        isDark ? "rgba(29, 78, 216, 0.35)" : "rgba(29, 78, 216, 0.22)",
+        cCobalt, 1.1, null, 0.11, "exhaust-louver"
+      );
+      addHit("exhaust-louver", exhPts, {
+        title: "Intake & Exhaust Dampers",
+        spec: `Vent Area Ratio ${state.ventRatio.toFixed(2)} (${(res.dCav * state.ventRatio * 1000).toFixed(0)} mm eq.)`,
+        metric: `Exhaust ${res.tCavMax.toFixed(1)}\u00B0C @ ${res.velocity.toFixed(2)} m/s`,
+        code: "CIBSE AM10 / NBC Pt 4 Firestop"
+      });
+
+      // Animated Buoyancy Streamlines inside cavity
+      const phase = reducedMotion ? 0.35 : state.animPhase;
+      for (let col = 0; col < 3; col++) {
+        const sx = xL + 0.28 + col * 0.42;
+        const sy = -res.dCav * 0.52;
+        const segs = 10;
+        for (let k = 0; k < segs; k++) {
+          const t0 = ((k / segs) + phase) % 1;
+          const t1 = Math.min(1, t0 + 0.06);
+          if (t1 <= t0) continue;
+          const z0 = zVisionB + t0 * MHR.visionH;
+          const z1 = zVisionB + t1 * MHR.visionH;
+          const wob0 = Math.sin(t0 * Math.PI * 3 + col) * 0.04;
+          const wob1 = Math.sin(t1 * Math.PI * 3 + col) * 0.04;
+          pushLine([sx + wob0, sy, z0], [sx + wob1, sy, z1], cAcc, 2.0, null, 0.09);
+        }
+      }
+
+      // Outer Single Glazing Skin
+      const outPts = pushPoly(
+        [[xL, yOut, 0.05], [xR, yOut, 0.05], [xR, yOut, MHR.f2f - 0.05], [xL, yOut, MHR.f2f - 0.05]],
+        cOuterGlass, cFrame, 1.5, null, 0.12, "outer-glazing"
+      );
+      addHit("outer-glazing", outPts, {
+        title: "Outer Single Glazing Skin",
+        spec: "12 mm Heat-Strengthened Low-Iron Glass",
+        metric: `Wind & acoustic shield \u00B7 ${state.cavityMm} mm offset`,
+        code: "IS 875 Pt 3 (140 m) / BS EN 13830"
+      });
+    }
+
+    // Sort back-to-front (higher depth = further away, draw first)
+    prims.sort((a, b) => b.depth - a.depth);
+    prims.forEach(p => {
+      const isHovered = state.hoveredId && p.hitId === state.hoveredId;
+      if (p.type === "poly") {
+        ctx.beginPath();
+        p.pts.forEach((pt, idx) => (idx === 0 ? ctx.moveTo(pt.x, pt.y) : ctx.lineTo(pt.x, pt.y)));
+        ctx.closePath();
+        if (p.fill) {
+          ctx.fillStyle = p.fill;
+          ctx.fill();
+        }
+        if ((p.stroke && p.lw > 0) || isHovered) {
+          ctx.strokeStyle = isHovered ? cCobalt : p.stroke;
+          ctx.lineWidth = isHovered ? 2.4 : p.lw;
+          ctx.setLineDash(p.dash || []);
+          ctx.stroke();
+          ctx.setLineDash([]);
+        }
+      } else if (p.type === "line") {
+        ctx.beginPath();
+        ctx.moveTo(p.a.x, p.a.y);
+        ctx.lineTo(p.b.x, p.b.y);
+        ctx.strokeStyle = isHovered ? cCobalt : p.stroke;
+        ctx.lineWidth = isHovered ? 2.4 : p.lw;
+        ctx.setLineDash(p.dash || []);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+    });
+
+    // Optional Pinned Labels (OFF by default)
+    if (state.pinLabels) {
+      const labelSpecs = [
+        { pt: [xL + 0.7, res.isDSF ? -res.dCav : 0, 3.3], text: res.isDSF ? `Outer Skin (${state.cavityMm} mm)` : "Unitized DGU" },
+        { pt: [xL + 0.7, 0, 1.6], text: `Blinds ${state.blindDeg}\u00B0` },
+        { pt: [xL + 0.7, 6.2, 0.15], text: `12.6 m Plate \u00B7 DF ${res.dfAvg.toFixed(1)}%` }
+      ];
+      if (res.isDSF) {
+        labelSpecs.push({ pt: [xL, -res.dCav * 0.5, 2.5], text: `Stack ${res.velocity.toFixed(2)} m/s` });
+      }
+      ctx.font = "600 11px 'Fira Code', monospace";
+      labelSpecs.forEach(lb => {
+        const p = project3D(lb.pt, cx, cy, scale);
+        const tw = ctx.measureText(lb.text).width + 12;
+        ctx.fillStyle = isDark ? "rgba(24,26,32,0.90)" : "rgba(255,255,255,0.92)";
+        ctx.strokeStyle = cBorderColor(isDark);
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.roundRect(p.x - tw / 2, p.y - 11, tw, 20, 5);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = cInk;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(lb.text, p.x, p.y - 1);
+      });
+    }
+
+    // Subtle Scale Indicator
+    ctx.fillStyle = cMuted;
+    ctx.font = "500 11px 'Fira Code', monospace";
+    ctx.textAlign = "left";
+    ctx.fillText(`Bay: 1,400 \u00D7 4,000 mm  |  Plate: 12.6 m  |  Cavity: ${res.isDSF ? state.cavityMm + " mm" : "None"}`, 16, H - 14);
+
+    ctx.restore();
+  }
+
+  function cBorderColor(isDark) {
+    return isDark ? "#3F3F46" : "#D4D4D8";
+  }
+
+  // =========================================================
+  // 2D DUAL SVG PLOT (THERMAL STACK + DAYLIGHT DEPTH DECAY)
+  // =========================================================
+  function render2D() {
+    const stage = els.plot2dStage;
+    if (!stage) return;
+    const res = lastResults;
+    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    const cInk = getCssVar("--ink") || "#18181B";
+    const cMuted = getCssVar("--muted") || "#52525B";
+    const cGrid = getCssVar("--svg-grid") || "rgba(24,24,27,0.08)";
+    const cAcc = getCssVar("--accent") || "#B85028";
+    const cCobalt = getCssVar("--cobalt") || "#1D4ED8";
+    const cPass = getCssVar("--pass") || "#15803D";
+    const cWarn = getCssVar("--warn") || "#B45309";
+
+    let svg = "";
+
+    // ---- LEFT CHART (a): Cavity Air Temp & Stack Velocity (x: 60..410, y: 55..395) ----
+    const ax0 = 65, ax1 = 415, ay0 = 58, ay1 = 395;
+    const aW = ax1 - ax0, aH = ay1 - ay0;
+    const tMin = Math.floor(res.city.tExt - 2);
+    const tMax = Math.ceil(Math.max(res.city.tExt + 14, res.tCavMax + 3));
+
+    svg += `<text x="${ax0}" y="30" fill="${cInk}" font-family="Outfit, sans-serif" font-size="14" font-weight="700">(a) Cavity Air Temperature &amp; Stack Profile</text>`;
+    svg += `<text x="${ax0}" y="46" fill="${cMuted}" font-family="Fira Code, monospace" font-size="10.5">Height 0\u20134.0 m \u00B7 v = ${res.velocity.toFixed(2)} m/s \u00B7 \u0394T = +${res.deltaT.toFixed(1)}\u00B0C</text>`;
+
+    // Grid Y (Height 0..4m)
+    for (let z = 0; z <= 4; z++) {
+      const py = ay1 - (z / 4.0) * aH;
+      svg += `<line x1="${ax0}" y1="${py}" x2="${ax1}" y2="${py}" stroke="${cGrid}" stroke-width="1" />`;
+      svg += `<text x="${ax0 - 8}" y="${py + 4}" text-anchor="end" fill="${cMuted}" font-family="Fira Code, monospace" font-size="10.5">${z}.0m</text>`;
+    }
+
+    // Grid X (Temp)
+    const tStep = 4;
+    for (let t = Math.ceil(tMin / tStep) * tStep; t <= tMax; t += tStep) {
+      const px = ax0 + ((t - tMin) / (tMax - tMin)) * aW;
+      svg += `<line x1="${px}" y1="${ay0}" x2="${px}" y2="${ay1}" stroke="${cGrid}" stroke-width="1" />`;
+      svg += `<text x="${px}" y="${ay1 + 16}" text-anchor="middle" fill="${cMuted}" font-family="Fira Code, monospace" font-size="10.5">${t}\u00B0C</text>`;
+    }
+
+    // Ambient reference line
+    const pxAmb = ax0 + ((res.city.tExt - tMin) / (tMax - tMin)) * aW;
+    svg += `<line x1="${pxAmb}" y1="${ay0}" x2="${pxAmb}" y2="${ay1}" stroke="${cCobalt}" stroke-width="1.5" stroke-dasharray="4 3" />`;
+    svg += `<text x="${pxAmb + 4}" y="${ay0 + 12}" fill="${cCobalt}" font-family="Fira Code, monospace" font-size="10">T_ext ${res.city.tExt.toFixed(0)}\u00B0C</text>`;
+
+    // Temperature curve
+    let tPath = "";
+    res.stackProfile.forEach((p, idx) => {
+      const px = ax0 + ((p.tZ - tMin) / (tMax - tMin)) * aW;
+      const py = ay1 - (p.z / MHR.f2f) * aH;
+      tPath += (idx === 0 ? `M ${px.toFixed(1)} ${py.toFixed(1)}` : ` L ${px.toFixed(1)} ${py.toFixed(1)}`);
+    });
+    svg += `<path d="${tPath}" fill="none" stroke="${cAcc}" stroke-width="2.6" />`;
+
+    // Axes box
+    svg += `<rect x="${ax0}" y="${ay0}" width="${aW}" height="${aH}" fill="none" stroke="${cMuted}" stroke-opacity="0.35" stroke-width="1" />`;
+    svg += `<text x="${(ax0 + ax1) / 2}" y="432" text-anchor="middle" fill="${cMuted}" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600">Cavity Air Temperature (\u00B0C)</text>`;
+
+    // ---- RIGHT CHART (b): DF% & Illuminance Decay (x: 495..885, y: 58..395) ----
+    const bx0 = 495, bx1 = 885, by0 = 58, by1 = 395;
+    const bW = bx1 - bx0, bH = by1 - by0;
+    const dfMax = Math.max(8, Math.ceil(res.depthProfile[0].df + 1));
+
+    svg += `<text x="${bx0}" y="30" fill="${cInk}" font-family="Outfit, sans-serif" font-size="14" font-weight="700">(b) Daylight Factor &amp; Illuminance Depth Decay</text>`;
+    svg += `<text x="${bx0}" y="46" fill="${cMuted}" font-family="Fira Code, monospace" font-size="10.5">0\u201312.6 m Plate \u00B7 Avg DF ${res.dfAvg.toFixed(2)}% \u00B7 UDI ${res.udiPct.toFixed(1)}%</text>`;
+
+    // UDI target band (100 - 2000 lux mapped to DF)
+    const df100 = (100 / res.city.skyLux) * 100;
+    const df2000 = Math.min(dfMax, (2000 / res.city.skyLux) * 100);
+    const yUdiTop = by1 - (df2000 / dfMax) * bH;
+    const yUdiBot = by1 - (Math.min(dfMax, df100) / dfMax) * bH;
+    svg += `<rect x="${bx0}" y="${yUdiTop}" width="${bW}" height="${Math.max(2, yUdiBot - yUdiTop)}" fill="${isDark ? "rgba(74,222,128,0.10)" : "rgba(21,128,61,0.08)"}" />`;
+
+    // Grid Y (DF%)
+    for (let d = 0; d <= dfMax; d += 2) {
+      const py = by1 - (d / dfMax) * bH;
+      svg += `<line x1="${bx0}" y1="${py}" x2="${bx1}" y2="${py}" stroke="${cGrid}" stroke-width="1" />`;
+      svg += `<text x="${bx0 - 8}" y="${py + 4}" text-anchor="end" fill="${cMuted}" font-family="Fira Code, monospace" font-size="10.5">${d}%</text>`;
+    }
+
+    // Grid X (Depth 0..12.6m)
+    [0, 3, 6, 9, 12.6].forEach(xm => {
+      const px = bx0 + (xm / MHR.plateDepth) * bW;
+      svg += `<line x1="${px}" y1="${by0}" x2="${px}" y2="${by1}" stroke="${cGrid}" stroke-width="1" />`;
+      svg += `<text x="${px}" y="${by1 + 16}" text-anchor="middle" fill="${cMuted}" font-family="Fira Code, monospace" font-size="10.5">${xm}m</text>`;
+    });
+
+    // Reference Line: 2% DF
+    const y2Pct = by1 - (2.0 / dfMax) * bH;
+    svg += `<line x1="${bx0}" y1="${y2Pct}" x2="${bx1}" y2="${y2Pct}" stroke="${cPass}" stroke-width="1.4" stroke-dasharray="5 3" />`;
+    svg += `<text x="${bx1 - 4}" y="${y2Pct - 5}" text-anchor="end" fill="${cPass}" font-family="Fira Code, monospace" font-size="10">2.0% DF Target</text>`;
+
+    // Reference Line: 300 lux
+    const df300 = (300 / res.city.skyLux) * 100;
+    if (df300 < dfMax) {
+      const y300 = by1 - (df300 / dfMax) * bH;
+      svg += `<line x1="${bx0}" y1="${y300}" x2="${bx1}" y2="${y300}" stroke="${cWarn}" stroke-width="1.3" stroke-dasharray="3 3" />`;
+      svg += `<text x="${bx1 - 4}" y="${y300 + 12}" text-anchor="end" fill="${cWarn}" font-family="Fira Code, monospace" font-size="10">300 lux (${df300.toFixed(1)}% DF)</text>`;
+    }
+
+    // DF Curve
+    let dfPath = "";
+    res.depthProfile.forEach((p, idx) => {
+      const px = bx0 + (p.x / MHR.plateDepth) * bW;
+      const py = by1 - (Math.min(dfMax, p.df) / dfMax) * bH;
+      dfPath += (idx === 0 ? `M ${px.toFixed(1)} ${py.toFixed(1)}` : ` L ${px.toFixed(1)} ${py.toFixed(1)}`);
+    });
+    svg += `<path d="${dfPath}" fill="none" stroke="${cCobalt}" stroke-width="2.6" />`;
+
+    svg += `<rect x="${bx0}" y="${by0}" width="${bW}" height="${bH}" fill="none" stroke="${cMuted}" stroke-opacity="0.35" stroke-width="1" />`;
+    svg += `<text x="${(bx0 + bx1) / 2}" y="432" text-anchor="middle" fill="${cMuted}" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600">Floor Plate Depth from Facade (m)</text>`;
+
+    stage.innerHTML = svg;
+  }
+
+  // =========================================================
+  // HIT TESTING & TOOLTIP
+  // =========================================================
+  function pointInPoly(x, y, poly) {
+    let inside = false;
+    for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+      const xi = poly[i].x, yi = poly[i].y;
+      const xj = poly[j].x, yj = poly[j].y;
+      const intersect = ((yi > y) !== (yj > y)) && (x < ((xj - xi) * (y - yi)) / (yj - yi + 1e-9) + xi);
+      if (intersect) inside = !inside;
+    }
+    return inside;
+  }
+
+  function showTooltip(clientX, clientY, meta) {
+    els.ttTitle.textContent = meta.title;
+    els.ttSpec.textContent = meta.spec;
+    els.ttMetric.textContent = meta.metric;
+    els.ttCode.textContent = meta.code;
+    const pad = 14;
+    const left = Math.min(window.innerWidth - 295, Math.max(8, clientX + pad));
+    const top = Math.min(window.innerHeight - 130, Math.max(8, clientY + pad));
+    els.tooltip.style.left = `${left}px`;
+    els.tooltip.style.top = `${top}px`;
+    els.tooltip.classList.add("visible");
+  }
+
+  function hideTooltip() {
+    els.tooltip.classList.remove("visible");
+  }
+
+  // =========================================================
+  // INTERACTION & ANIMATION LOOP
+  // =========================================================
+  function recalculateAndRender() {
+    lastResults = computePhysics();
+    updateKPIs(lastResults);
+    if (state.view === "3d") render3D();
+    else render2D();
+  }
+
+  function bindEvents() {
+    // Controls
+    els.typology.addEventListener("change", () => {
+      state.typology = els.typology.value;
+      syncControlsFromState();
+      recalculateAndRender();
+    });
+    els.city.addEventListener("change", () => {
+      state.city = els.city.value;
+      recalculateAndRender();
+    });
+    els.cavityDepth.addEventListener("input", () => {
+      state.cavityMm = parseInt(els.cavityDepth.value, 10);
+      recalculateAndRender();
+    });
+    els.blindAngle.addEventListener("input", () => {
+      state.blindDeg = parseInt(els.blindAngle.value, 10);
+      recalculateAndRender();
+    });
+    els.ventRatio.addEventListener("input", () => {
+      state.ventRatio = parseFloat(els.ventRatio.value);
+      recalculateAndRender();
+    });
+    els.glassVlt.addEventListener("input", () => {
+      state.vlt = parseFloat(els.glassVlt.value);
+      recalculateAndRender();
+    });
+    els.reflectance.addEventListener("input", () => {
+      state.reflectance = parseFloat(els.reflectance.value);
+      recalculateAndRender();
+    });
+
+    // Presets
+    document.querySelectorAll(".preset-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.preset;
+        const p = PRESETS[key];
+        if (!p) return;
+        Object.assign(state, p);
+        document.querySelectorAll(".preset-btn").forEach(b => b.classList.toggle("active", b === btn));
+        syncControlsFromState();
+        recalculateAndRender();
+      });
+    });
+
+    // View Tabs
+    document.querySelectorAll(".view-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        state.view = tab.dataset.view;
+        document.querySelectorAll(".view-tab").forEach(t => {
+          const active = t === tab;
+          t.classList.toggle("active", active);
+          t.setAttribute("aria-selected", String(active));
+        });
+        els.view3dContainer.classList.toggle("hidden", state.view !== "3d");
+        els.view2dContainer.classList.toggle("hidden", state.view !== "2d");
+        els.tools3d.classList.toggle("hidden", state.view !== "3d");
+        hideTooltip();
+        recalculateAndRender();
+      });
+    });
+
+    // Pin Labels & Reset Orbit
+    els.pinLabelsBtn.addEventListener("click", () => {
+      state.pinLabels = !state.pinLabels;
+      els.pinLabelsBtn.classList.toggle("active", state.pinLabels);
+      els.pinLabelsBtn.setAttribute("aria-pressed", String(state.pinLabels));
+      render3D();
+    });
+
+    els.resetOrbitBtn.addEventListener("click", () => {
+      state.orbit = { yaw: -0.62, pitch: 0.34, zoom: 1.0 };
+      render3D();
+    });
+
+    // Theme Toggle
+    els.themeToggle.addEventListener("click", () => {
+      const cur = document.documentElement.getAttribute("data-theme") || "light";
+      const next = cur === "light" ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", next);
+      els.themeLabel.textContent = next === "light" ? "Dark" : "Light";
+      recalculateAndRender();
+    });
+
+    // Canvas Orbit + Hover
+    let dragging = false;
+    let lastPtr = { x: 0, y: 0 };
+
+    els.canvas.addEventListener("pointerdown", e => {
+      dragging = true;
+      lastPtr = { x: e.clientX, y: e.clientY };
+    });
+
+    window.addEventListener("pointerup", () => { dragging = false; });
+
+    els.canvas.addEventListener("pointermove", e => {
+      if (dragging) {
+        const dx = e.clientX - lastPtr.x;
+        const dy = e.clientY - lastPtr.y;
+        lastPtr = { x: e.clientX, y: e.clientY };
+        state.orbit.yaw += dx * 0.008;
+        state.orbit.pitch = Math.max(-0.25, Math.min(1.15, state.orbit.pitch + dy * 0.008));
+        hideTooltip();
+        render3D();
+        return;
+      }
+
+      const rect = els.canvas.getBoundingClientRect();
+      const px = e.clientX - rect.left;
+      const py = e.clientY - rect.top;
+
+      let hit = null;
+      for (let i = hitRegions.length - 1; i >= 0; i--) {
+        if (pointInPoly(px, py, hitRegions[i].pts)) {
+          hit = hitRegions[i];
+          break;
+        }
+      }
+
+      if (hit) {
+        if (state.hoveredId !== hit.id) {
+          state.hoveredId = hit.id;
+          render3D();
+        }
+        showTooltip(e.clientX, e.clientY, hit.meta);
+      } else {
+        if (state.hoveredId !== null) {
+          state.hoveredId = null;
+          render3D();
+        }
+        hideTooltip();
+      }
+    });
+
+    els.canvas.addEventListener("pointerleave", () => {
+      state.hoveredId = null;
+      hideTooltip();
+      render3D();
+    });
+
+    els.canvas.addEventListener("wheel", e => {
+      e.preventDefault();
+      const factor = e.deltaY > 0 ? 0.94 : 1.06;
+      state.orbit.zoom = Math.max(0.65, Math.min(1.85, state.orbit.zoom * factor));
+      render3D();
+    }, { passive: false });
+
+    window.addEventListener("resize", () => {
+      if (state.view === "3d") render3D();
+    });
+  }
+
+  function startAnimation() {
+    if (reducedMotion || typeof window.requestAnimationFrame !== "function") return;
+    function tick() {
+      if (state.view === "3d" && lastResults.isDSF) {
+        state.animPhase = (state.animPhase + 0.004 * Math.max(0.5, lastResults.velocity)) % 1;
+        render3D();
+      }
+      window.requestAnimationFrame(tick);
+    }
+    window.requestAnimationFrame(tick);
+  }
+
+  // Init
+  syncControlsFromState();
+  bindEvents();
+  recalculateAndRender();
+  startAnimation();
+})();
+</script>
+</body>
+</html>
