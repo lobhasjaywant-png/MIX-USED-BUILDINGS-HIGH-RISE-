@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -13,25 +13,67 @@
 <script src="../assets/antigravity-sim.js" defer></script>
 <style>
   :root,
-  [data-theme="dark"] {
+  [data-theme="light"] {
     --font-display: "Outfit", "Plus Jakarta Sans", system-ui, sans-serif;
     --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     --font-mono: "Fira Code", ui-monospace, SFMono-Regular, Consolas, monospace;
 
-    --bg: #07080b;
-    --surface: rgba(16, 17, 23, 0.78);
+    --bg: #eef1f6;
+    --surface: rgba(255, 255, 255, 0.70);
+    --surface-solid: #ffffff;
+    --surface-2: rgba(255, 255, 255, 0.58);
+    --surface-3: rgba(241, 245, 249, 0.78);
+    --ink: #18181B;
+    --ink-2: #27272A;
+    --muted: #52525B;
+    --soft: #64748B;
+    --border: rgba(15, 23, 42, 0.11);
+    --border-strong: rgba(15, 23, 42, 0.22);
+
+    --accent: #B85028;
+    --ag-accent: #B85028;
+    --accent-soft: rgba(184, 80, 40, 0.11);
+    --blue: #1D4ED8;
+    --blue-soft: rgba(29, 78, 216, 0.10);
+    --teal: #15803D;
+    --teal-soft: rgba(21, 128, 61, 0.11);
+    --amber: #B45309;
+    --amber-soft: rgba(180, 83, 9, 0.11);
+    --danger: #B91C1C;
+    --danger-soft: rgba(185, 28, 28, 0.11);
+    --cyan: #0369A1;
+    --cyan-soft: rgba(3, 105, 161, 0.10);
+
+    --canvas-bg: rgba(255, 255, 255, 0.56);
+    --svg-bg: rgba(255, 255, 255, 0.62);
+    --svg-grid: rgba(24, 24, 27, 0.09);
+    --svg-ink: #18181B;
+    --svg-muted: #52525B;
+    --svg-fill-pod: rgba(235, 233, 226, 0.85);
+    --svg-fill-tower: rgba(24, 24, 27, 0.035);
+    --svg-fill-core: rgba(29, 78, 216, 0.14);
+    --svg-fill-soil: #e8e2d8;
+    --svg-fill-concrete: #d4d4d8;
+    --svg-fill-slab: #cbd5e1;
+    --shadow-float: 0 12px 32px rgba(15, 23, 42, 0.14);
+  }
+
+  [data-theme="dark"] {
+    --bg: #0b0d13;
+    --surface: rgba(22, 24, 32, 0.72);
     --surface-solid: #101117;
-    --surface-2: rgba(24, 26, 35, 0.86);
-    --surface-3: rgba(34, 37, 49, 0.88);
+    --surface-2: rgba(30, 33, 44, 0.78);
+    --surface-3: rgba(38, 42, 56, 0.84);
     --ink: #f8fafc;
     --ink-2: #e2e8f0;
     --muted: #a1a1aa;
     --soft: #8c92a0;
-    --border: rgba(255, 255, 255, 0.12);
-    --border-strong: rgba(255, 255, 255, 0.26);
+    --border: rgba(255, 255, 255, 0.14);
+    --border-strong: rgba(255, 255, 255, 0.28);
 
-    --accent: #e05a36;
-    --accent-soft: rgba(224, 90, 54, 0.16);
+    --accent: #e06d44;
+    --ag-accent: #e06d44;
+    --accent-soft: rgba(224, 109, 68, 0.16);
     --blue: #5b9bf0;
     --blue-soft: rgba(91, 155, 240, 0.15);
     --teal: #34b8a6;
@@ -43,8 +85,8 @@
     --cyan: #38bdf8;
     --cyan-soft: rgba(56, 189, 248, 0.14);
 
-    --canvas-bg: #0b0d13;
-    --svg-bg: #0c0e14;
+    --canvas-bg: rgba(11, 13, 19, 0.72);
+    --svg-bg: rgba(12, 14, 20, 0.76);
     --svg-grid: rgba(255, 255, 255, 0.08);
     --svg-ink: #e4e8f0;
     --svg-muted: #9ca3af;
@@ -54,57 +96,32 @@
     --svg-fill-soil: #171513;
     --svg-fill-concrete: #262934;
     --svg-fill-slab: #353a48;
-  }
-
-  [data-theme="light"] {
-    --bg: #f4f4f1;
-    --surface: rgba(255, 255, 255, 0.84);
-    --surface-solid: #ffffff;
-    --surface-2: rgba(244, 243, 239, 0.94);
-    --surface-3: rgba(232, 231, 226, 0.94);
-    --ink: #18181b;
-    --ink-2: #27272a;
-    --muted: #52525b;
-    --soft: #64748b;
-    --border: rgba(24, 24, 27, 0.13);
-    --border-strong: rgba(24, 24, 27, 0.28);
-
-    --accent: #bf4520;
-    --accent-soft: rgba(191, 69, 32, 0.11);
-    --blue: #1e56a0;
-    --blue-soft: rgba(30, 86, 160, 0.11);
-    --teal: #0f766e;
-    --teal-soft: rgba(15, 118, 110, 0.11);
-    --amber: #92400e;
-    --amber-soft: rgba(146, 64, 14, 0.11);
-    --danger: #b91c1c;
-    --danger-soft: rgba(185, 28, 28, 0.11);
-    --cyan: #0369a1;
-    --cyan-soft: rgba(3, 105, 161, 0.10);
-
-    --canvas-bg: #f8fafc;
-    --svg-bg: #fcfcfa;
-    --svg-grid: rgba(24, 24, 27, 0.10);
-    --svg-ink: #18181b;
-    --svg-muted: #52525b;
-    --svg-fill-pod: #ebe9e2;
-    --svg-fill-tower: rgba(24, 24, 27, 0.03);
-    --svg-fill-core: rgba(30, 86, 160, 0.15);
-    --svg-fill-soil: #e6dfd5;
-    --svg-fill-concrete: #d4d4d8;
-    --svg-fill-slab: #c2c5ce;
+    --shadow-float: 0 16px 40px rgba(0, 0, 0, 0.45);
   }
 
   *, *::before, *::after {
     box-sizing: border-box;
   }
 
-  html, body {
+  html {
     margin: 0;
     padding: 0;
     max-width: 100%;
     overflow-x: clip;
     background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 14.5px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    max-width: 100%;
+    overflow-x: clip;
+    background: transparent;
     color: var(--ink);
     font-family: var(--font-sans);
     font-size: 14.5px;
@@ -154,6 +171,14 @@
     align-items: center;
     gap: 14px;
     margin-bottom: 12px;
+  }
+
+  .brand-left {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 14px;
+    min-width: 0;
   }
 
   .brand-title-wrap {
@@ -1232,6 +1257,71 @@
     font-weight: 600;
   }
 
+  .global-bar,
+  .controls-bar,
+  .playback-bar,
+  .h2h-card {
+    background: var(--lg-surface, var(--surface));
+    backdrop-filter: var(--lg-blur, blur(22px) saturate(185%));
+    -webkit-backdrop-filter: var(--lg-blur, blur(22px) saturate(185%));
+    box-shadow: var(--lg-shadow, none);
+  }
+
+  /* Floating Hover Tooltip Card & Hint */
+  .float-tooltip {
+    position: fixed;
+    z-index: 160;
+    pointer-events: none;
+    max-width: 310px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--lg-surface, var(--surface));
+    backdrop-filter: var(--lg-blur, blur(22px) saturate(185%));
+    -webkit-backdrop-filter: var(--lg-blur, blur(22px) saturate(185%));
+    border: 1px solid var(--border-strong);
+    box-shadow: var(--shadow-float);
+    color: var(--ink);
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 120ms ease, transform 120ms ease;
+  }
+  .float-tooltip.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .tt-title {
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 0 0 4px;
+  }
+  .tt-spec {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-bottom: 5px;
+    line-height: 1.45;
+  }
+  .tt-metric {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+  .tt-code {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--blue);
+  }
+  .hover-hint {
+    margin-top: 8px;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+
   @media (max-width: 640px) {
     .topbar-inner { padding: 12px 14px 0; }
     main { padding: 14px 14px 32px; }
@@ -1253,12 +1343,15 @@
 <header class="topbar">
   <div class="topbar-inner">
     <div class="brand-row">
-      <div class="brand-title-wrap">
-        <p class="eyebrow">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg>
-          TRACK 02 · STRUCTURES, TECTONICS &amp; DEEP EXCAVATION
-        </p>
-        <h1>MHR-140 3D Structural Skeleton, Lateral Drift &amp; -9.20 m Excavation Workbench</h1>
+      <div class="brand-left">
+        <a class="back-link" href="../index.html" aria-label="Back to Workbench">← Workbench</a>
+        <div class="brand-title-wrap">
+          <p class="eyebrow">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg>
+            TRACK 02 · STRUCTURES, TECTONICS &amp; DEEP EXCAVATION
+          </p>
+          <h1>MHR-140 3D Structural Skeleton, Lateral Drift &amp; -9.20 m Excavation Workbench</h1>
+        </div>
       </div>
       <div class="header-right">
         <div class="code-pills">
@@ -1270,9 +1363,9 @@
         </div>
         <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle light and dark theme">
           <svg id="theme-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/>
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
           </svg>
-          <span id="theme-label">LIGHT</span>
+          <span id="theme-label">DARK</span>
         </button>
       </div>
     </div>
@@ -1379,6 +1472,10 @@
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
               <span>Sway &amp; GWT</span>
             </button>
+            <button class="toggle-pill" id="btn-pin-labels" type="button" aria-pressed="false">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>
+              <span>Pin All Labels</span>
+            </button>
           </div>
         </div>
 
@@ -1397,6 +1494,7 @@
         <span class="leg-item"><span class="leg-swatch" style="background:var(--accent)"></span> Windward +T / Struts / Tension Piles</span>
         <span class="leg-item"><span class="leg-swatch" style="background:var(--cyan)"></span> Live GWT &amp; Hydrostatic Uplift</span>
       </div>
+      <div class="hover-hint">Hover or tap any 3D structural element or 2D diagram component for live specs &amp; IS code checks. Toggle Pin All Labels for static callouts.</div>
     </section>
 
     <!-- RIGHT: ACTIVE ANALYTICAL LAB PANEL -->
@@ -1722,6 +1820,14 @@
   </div>
 </main>
 
+<!-- Floating Hover Tooltip Card for 3D Canvas & 2D Diagrams -->
+<div id="canvasTooltip" class="float-tooltip" role="status" aria-live="polite">
+  <div class="tt-title" id="ttTitle"></div>
+  <div class="tt-spec" id="ttSpec"></div>
+  <div class="tt-metric" id="ttMetric"></div>
+  <div class="tt-code" id="ttCode"></div>
+</div>
+
 <!-- Tutorial Footer & Technical References -->
 <footer class="arch-tut-footer" aria-label="Workbench Tutorial, Equations and References">
   <div class="arch-tut-box">
@@ -1939,8 +2045,63 @@
     explode: 0,
     xray: true,
     swayPlaying: !prefersReduced,
+    pinLabels: false,
+    hoveredHitId: null,
     animTime: 0
   };
+
+  let hitRegions = [];
+  const svgHitRegions = { l1: [], l2: [], l3: [] };
+
+  function clamp(v, lo, hi) {
+    return Math.max(lo, Math.min(hi, v));
+  }
+
+  function pointInPoly(x, y, poly) {
+    let inside = false;
+    for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+      const xi = poly[i].x, yi = poly[i].y;
+      const xj = poly[j].x, yj = poly[j].y;
+      const intersect = ((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / ((yj - yi) || 1e-9) + xi);
+      if (intersect) inside = !inside;
+    }
+    return inside;
+  }
+
+  function findHitRegion(regions, x, y) {
+    for (let i = regions.length - 1; i >= 0; i--) {
+      const r = regions[i];
+      if (r.poly && r.poly.length >= 3) {
+        if (pointInPoly(x, y, r.poly)) return r;
+      } else if (x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h) {
+        return r;
+      }
+    }
+    return null;
+  }
+
+  const tooltipEl = document.getElementById("canvasTooltip");
+  function showTooltip(hit, clientX, clientY) {
+    if (!tooltipEl || !hit) {
+      if (tooltipEl) tooltipEl.classList.remove("visible");
+      return;
+    }
+    document.getElementById("ttTitle").textContent = hit.title;
+    document.getElementById("ttSpec").textContent = hit.spec;
+    document.getElementById("ttMetric").textContent = hit.metric;
+    document.getElementById("ttCode").textContent = hit.code;
+    const vw = typeof window !== "undefined" ? window.innerWidth : 1200;
+    const vh = typeof window !== "undefined" ? window.innerHeight : 800;
+    const left = clamp((clientX || 0) + 16, 12, Math.max(12, vw - 324));
+    const top = clamp((clientY || 0) - 12, 12, Math.max(12, vh - 148));
+    tooltipEl.style.left = left + "px";
+    tooltipEl.style.top = top + "px";
+    tooltipEl.classList.add("visible");
+  }
+
+  function hideTooltip() {
+    if (tooltipEl) tooltipEl.classList.remove("visible");
+  }
 
   // =========================================================
   // LAB 1 STRUCTURAL SOLVER (NUMERICAL INTEGRATION)
@@ -2104,13 +2265,26 @@
   // =========================================================
   // THEME & TAB BINDING
   // =========================================================
-  function setTheme(mode) {
-    htmlEl.setAttribute("data-theme", mode);
-    themeLabel.textContent = mode === "dark" ? "LIGHT" : "DARK";
-    themeIcon.innerHTML = mode === "dark"
+  function setTheme(mode, skipRender) {
+    const m = mode === "dark" ? "dark" : "light";
+    htmlEl.setAttribute("data-theme", m);
+    try { localStorage.setItem("mhr140-theme", m); } catch (_) {}
+    themeLabel.textContent = m === "dark" ? "LIGHT" : "DARK";
+    themeIcon.innerHTML = m === "dark"
       ? `<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/>`
       : `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>`;
-    renderAll();
+    if (!skipRender) renderAll();
+  }
+
+  try {
+    const savedTheme = localStorage.getItem("mhr140-theme");
+    if (savedTheme === "dark" || savedTheme === "light") {
+      setTheme(savedTheme, true);
+    } else {
+      setTheme(htmlEl.getAttribute("data-theme") || "light", true);
+    }
+  } catch (_) {
+    setTheme(htmlEl.getAttribute("data-theme") || "light", true);
   }
 
   themeBtn.addEventListener("click", () => {
@@ -2270,8 +2444,12 @@
     [140.0, 137.6, 77.6, 72.0, 24.0, 18.9].forEach(z => {
       const y = baseY - z * pxPerM;
       h += `<line x1="16" y1="${y.toFixed(1)}" x2="584" y2="${y.toFixed(1)}" stroke="${cGrid}" stroke-dasharray="3,4"/>`;
-      h += `<text x="582" y="${(y - 3).toFixed(1)}" text-anchor="end" font-family="Fira Code,monospace" font-size="9.5" fill="${cMuted}">+${z.toFixed(1)} m</text>`;
+      if (state.pinLabels) {
+        h += `<text x="582" y="${(y - 3).toFixed(1)}" text-anchor="end" font-family="Fira Code,monospace" font-size="9.5" fill="${cMuted}">+${z.toFixed(1)} m</text>`;
+      }
     });
+
+    svgHitRegions.l1 = [];
 
     // Substructure -9.20 m pit & -22.0 m D-Wall
     const pitY = baseY + 28, dwToeY = baseY + 66;
@@ -2280,15 +2458,33 @@
     h += `<rect x="${cx - baseW/2 - 6}" y="${baseY}" width="6" height="${dwToeY - baseY}" fill="${cBlue}" opacity="0.75"/>`;
     h += `<rect x="${cx + baseW/2}" y="${baseY}" width="6" height="${dwToeY - baseY}" fill="${cBlue}" opacity="0.75"/>`;
     h += `<line x1="16" y1="${baseY}" x2="584" y2="${baseY}" stroke="${cInk}" stroke-width="1.5"/>`;
-    h += `<text x="${cx + baseW/2 + 12}" y="${pitY}" font-family="Fira Code,monospace" font-size="9.5" fill="${cAcc}">Raft -9.20 m</text>`;
-    h += `<text x="${cx + baseW/2 + 12}" y="${dwToeY}" font-family="Fira Code,monospace" font-size="9.5" fill="${cBlue}">D-Wall -22.0 m</text>`;
+    if (state.pinLabels) {
+      h += `<text x="${cx + baseW/2 + 12}" y="${pitY}" font-family="Fira Code,monospace" font-size="9.5" fill="${cAcc}">Raft -9.20 m</text>`;
+      h += `<text x="${cx + baseW/2 + 12}" y="${dwToeY}" font-family="Fira Code,monospace" font-size="9.5" fill="${cBlue}">D-Wall -22.0 m</text>`;
+    }
+    svgHitRegions.l1.push({
+      id: "l1-dwall", x: cx - baseW / 2 - 14, y: baseY, w: baseW + 28, h: dwToeY - baseY + 6,
+      title: "-22.0 m D-Wall & -9.20 m Raft",
+      spec: "800 mm RC diaphragm wall socketed to -22.0 m + 1.40 m M40/M50 base raft",
+      metric: `Pit 100.8 × 84.0 m · ${state.city} Geotech Cut-Off`,
+      code: "IS 9556:1980 · IS 2911 Pt 1"
+    });
 
     // Podium & L04 Transfer
     const podTopY = baseY - MHR.H_pod * pxPerM, l04TopY = baseY - MHR.H_l04_top * pxPerM;
     const crownY = baseY - MHR.H_crown * pxPerM, l17TopY = baseY - MHR.H_l17_top * pxPerM;
     h += `<rect x="${cx - pW/2}" y="${podTopY}" width="${pW}" height="${baseY - podTopY}" fill="${cPod}" stroke="${cInk}" stroke-width="1.2"/>`;
     h += `<rect x="${cx - lowW/2}" y="${l04TopY}" width="${lowW}" height="${podTopY - l04TopY}" fill="${cCore}" stroke="${cBlue}" stroke-width="1.2"/>`;
-    h += `<text x="${cx}" y="${(podTopY + l04TopY)/2 + 3}" text-anchor="middle" font-family="Fira Code,monospace" font-size="9" font-weight="600" fill="${cBlue}">L04 TRANSFER</text>`;
+    if (state.pinLabels) {
+      h += `<text x="${cx}" y="${(podTopY + l04TopY)/2 + 3}" text-anchor="middle" font-family="Fira Code,monospace" font-size="9" font-weight="600" fill="${cBlue}">L04 TRANSFER</text>`;
+    }
+    svgHitRegions.l1.push({
+      id: "l1-l04", x: cx - lowW / 2, y: l04TopY - 4, w: lowW, h: podTopY - l04TopY + 8,
+      title: "L04 Transfer & Refuge Deck (+18.9–24.0 m)",
+      spec: "Bridges 8.4×16.8 m podium grid to 8.4×8.4 m tower columns (5.10 m F2F)",
+      metric: state.transferType === "vierendeel" ? "5.0 m E350 Steel Vierendeel (z = 4.40 m)" : "2.4 m M70 PT Deep Girder (z = 2.00 m)",
+      code: "IS 800:2007 · IS 456:2000 · NBC Part 4"
+    });
 
     // Ghost undeformed outline & H/500 Envelope
     const xLowL = cx - lowW/2, xLowR = cx + lowW/2, xHighL = cx - halfWLeft(100);
@@ -2296,7 +2492,9 @@
     const limMm = state.load === "wind" ? res.windLimit : (0.004 * MHR.H_crown * 1000.0);
     const limPx = (limMm / dMaxRef) * visMaxPx;
     h += `<line x1="${xLowR}" y1="${baseY}" x2="${xLowR + limPx}" y2="${crownY}" stroke="${cDanger}" stroke-width="1.3" stroke-dasharray="5,4"/>`;
-    h += `<text x="${xLowR + limPx + 4}" y="${crownY + 12}" font-family="Fira Code,monospace" font-size="9.5" font-weight="700" fill="${cDanger}">${state.load === "wind" ? "H/500" : "0.004H"}</text>`;
+    if (state.pinLabels) {
+      h += `<text x="${xLowR + limPx + 4}" y="${crownY + 12}" font-family="Fira Code,monospace" font-size="9.5" font-weight="700" fill="${cDanger}">${state.load === "wind" ? "H/500" : "0.004H"}</text>`;
+    }
 
     // Deflected outline using true integrated curve
     const leftPts = [], rightPts = [], coreL = [], coreR = [];
@@ -2317,6 +2515,13 @@
     const toP = pts => pts.map((p, k) => `${k === 0 ? "M" : "L"}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ");
     const corePoly = coreL.concat(coreR.slice().reverse()).map(p => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ");
     h += `<polygon points="${corePoly}" fill="${cCore}" stroke="${cBlue}" stroke-width="1.4"/>`;
+    svgHitRegions.l1.push({
+      id: "l1-core", x: cx - coreW / 2 - 8, y: crownY + 18, w: coreW + 16, h: l04TopY - crownY - 24,
+      title: "Pierced RC Core (22.4 × 12.0 m)",
+      spec: "M60 lower / M50 upper twin C-walls + diagonal coupling beams (α_open = 0.48)",
+      metric: `M_core = ${Math.round(active.Mnet0 / 1000)} MN·m (vs ${Math.round(active.M0 / 1000)} MN·m bare)`,
+      code: "IS 13920:2016 · IS 16700 Table 6"
+    });
 
     const hasCouple = state.system !== "core";
     h += `<path d="${toP(leftPts)}" fill="none" stroke="${hasCouple ? cAcc : cInk}" stroke-width="${hasCouple ? 3.0 : 1.8}"/>`;
@@ -2329,9 +2534,18 @@
       const y = baseY - zMid * pxPerM, bH = 14;
       const xL = cx - halfWLeft(zMid) + dx, xR = cx + lowW/2 + dx;
       const cL = cx - coreW/2 + dx, cR = cx + coreW/2 + dx;
-      h += `<rect x="${xL}" y="${y - bH/2}" width="${xR - xL}" height="${bH}" fill="rgba(52,184,166,0.22)" stroke="${cTeal}" stroke-width="1.4"/>`;
+      h += `<rect x="${xL}" y="${y - bH/2}" width="${xR - xL}" height="${bH}" fill="rgba(21,128,61,0.20)" stroke="${cTeal}" stroke-width="1.4"/>`;
       h += `<path d="M${xL},${y - bH/2} L${cL},${y + bH/2} M${xL},${y + bH/2} L${cL},${y - bH/2} M${cR},${y - bH/2} L${xR},${y + bH/2} M${cR},${y + bH/2} L${xR},${y - bH/2}" stroke="${cTeal}" stroke-width="1.4"/>`;
-      h += `<text x="${xL - 8}" y="${y + 3}" text-anchor="end" font-family="Fira Code,monospace" font-size="9.5" font-weight="700" fill="${cTeal}">${lbl}</text>`;
+      if (state.pinLabels) {
+        h += `<text x="${xL - 8}" y="${y + 3}" text-anchor="end" font-family="Fira Code,monospace" font-size="9.5" font-weight="700" fill="${cTeal}">${lbl}</text>`;
+      }
+      svgHitRegions.l1.push({
+        id: "l1-out-" + Math.round(zMid), x: xL - 8, y: y - bH / 2 - 6, w: (xR - xL) + 16, h: bH + 12,
+        title: `${lbl} (+${zMid.toFixed(1)} m)`,
+        spec: "E350 steel outrigger + perimeter belt truss inducing double-curvature inflection",
+        metric: `Reverse Moment = -${Math.round((zMid > 100 ? active.Mr2 : active.Mr1) / 1000)} MN·m`,
+        code: "IS 16700:2017 · CTBUH Outrigger Guide"
+      });
     };
 
     if (state.system === "out1" || state.system === "out2") drawOutriggerBand(MHR.H_l17_mid, "L17 Outrigger");
@@ -2357,8 +2571,18 @@
       h += `<line x1="${(tipX - len).toFixed(1)}" y1="${y.toFixed(1)}" x2="${tipX.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${cAcc}" stroke-width="1.8" marker-end="url(#arr-acc)"/>`;
     });
 
-    h += `<text x="20" y="${crownY + 12}" font-family="Fira Code,monospace" font-size="10.5" font-weight="700" fill="${cAcc}">${state.load === "wind" ? "IS 875-3 Wind p(z)" : "IS 1893 F(z)"}</text>`;
-    h += `<text x="${rightPts[rightPts.length - 1][0]}" y="${crownY - 12}" text-anchor="end" font-family="Fira Code,monospace" font-size="10.5" font-weight="700" fill="${cInk}">Δ_top = ${active.driftMm.toFixed(1)} mm</text>`;
+    svgHitRegions.l1.push({
+      id: "l1-crown", x: xHighL - 10, y: crownY - 18, w: (xLowR - xHighL) + 40, h: 36,
+      title: "Crown +140.0 m & Lateral Drift",
+      spec: `${state.city} · ${state.load === "wind" ? "IS 875-3 Wind" : "IS 1893 Seismic"} · V_z=${res.VzTop.toFixed(1)} m/s`,
+      metric: `Δ_top = ${active.driftMm.toFixed(1)} mm (Limit ${limMm.toFixed(0)} mm)`,
+      code: "IS 16700:2017 Cl. 5.4.1 (H/500 = 280 mm)"
+    });
+
+    if (state.pinLabels) {
+      h += `<text x="20" y="${crownY + 12}" font-family="Fira Code,monospace" font-size="10.5" font-weight="700" fill="${cAcc}">${state.load === "wind" ? "IS 875-3 Wind p(z)" : "IS 1893 F(z)"}</text>`;
+      h += `<text x="${rightPts[rightPts.length - 1][0]}" y="${crownY - 12}" text-anchor="end" font-family="Fira Code,monospace" font-size="10.5" font-weight="700" fill="${cInk}">Δ_top = ${active.driftMm.toFixed(1)} mm</text>`;
+    }
     svg.innerHTML = h;
   }
 
@@ -2551,15 +2775,30 @@
       <marker id="l2-g" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto"><polygon points="0 0,7 2.5,0 5" fill="${cTeal}"/></marker>
     </defs>`;
 
-    h += `<line x1="20" y1="126" x2="640" y2="126" stroke="${cGrid}" stroke-dasharray="3,4"/>`;
-    h += `<text x="636" y="121" text-anchor="end" font-family="Fira Code,monospace" font-size="9.5" fill="${cMuted}">+24.0 m (L05)</text>`;
-    h += `<line x1="20" y1="276" x2="640" y2="276" stroke="${cGrid}" stroke-dasharray="3,4"/>`;
-    h += `<text x="636" y="271" text-anchor="end" font-family="Fira Code,monospace" font-size="9.5" fill="${cMuted}">+18.9 m (L04)</text>`;
+    svgHitRegions.l2 = [];
+    if (state.pinLabels) {
+      h += `<line x1="20" y1="126" x2="640" y2="126" stroke="${cGrid}" stroke-dasharray="3,4"/>`;
+      h += `<text x="636" y="121" text-anchor="end" font-family="Fira Code,monospace" font-size="9.5" fill="${cMuted}">+24.0 m (L05)</text>`;
+      h += `<line x1="20" y1="276" x2="640" y2="276" stroke="${cGrid}" stroke-dasharray="3,4"/>`;
+      h += `<text x="636" y="271" text-anchor="end" font-family="Fira Code,monospace" font-size="9.5" fill="${cMuted}">+18.9 m (L04)</text>`;
+    } else {
+      h += `<line x1="20" y1="126" x2="640" y2="126" stroke="${cGrid}" stroke-dasharray="3,4"/>`;
+      h += `<line x1="20" y1="276" x2="640" y2="276" stroke="${cGrid}" stroke-dasharray="3,4"/>`;
+    }
 
     h += `<rect x="108" y="276" width="38" height="114" fill="${cConc}" stroke="${cInk}" stroke-width="1.4"/>`;
     h += `<rect x="514" y="276" width="38" height="114" fill="${cConc}" stroke="${cInk}" stroke-width="1.4"/>`;
-    h += `<text x="127" y="406" text-anchor="middle" font-family="Fira Code,monospace" font-size="9.5" fill="${cMuted}">Podium Mega-Col</text>`;
-    h += `<text x="533" y="406" text-anchor="middle" font-family="Fira Code,monospace" font-size="9.5" fill="${cMuted}">Podium Mega-Col</text>`;
+    if (state.pinLabels) {
+      h += `<text x="127" y="406" text-anchor="middle" font-family="Fira Code,monospace" font-size="9.5" fill="${cMuted}">Podium Mega-Col</text>`;
+      h += `<text x="533" y="406" text-anchor="middle" font-family="Fira Code,monospace" font-size="9.5" fill="${cMuted}">Podium Mega-Col</text>`;
+    }
+    svgHitRegions.l2.push({
+      id: "l2-podium-cols", x: 100, y: 276, w: 460, h: 120,
+      title: "Podium Mega-Columns (8.4 × 16.8 m Grid)",
+      spec: "Receives end shear V_u from L04 transfer over 16.8 m clear podium span",
+      metric: `End Shear V_u = ${Vu.toLocaleString()} kN`,
+      code: "IS 456:2000 · IS 13920:2016"
+    });
 
     h += `<line x1="127" y1="378" x2="533" y2="378" stroke="${cInk}" stroke-width="1"/>`;
     h += `<rect x="242" y="368" width="176" height="18" fill="${cBg}"/>`;
@@ -2568,7 +2807,7 @@
     if (state.transferType === "vierendeel") {
       h += `<rect x="308" y="32" width="44" height="94" fill="${cConc}" stroke="${cInk}" stroke-width="1.4"/>`;
       h += `<line x1="330" y1="14" x2="330" y2="114" stroke="${cAcc}" stroke-width="2.6" marker-end="url(#l2-t)"/>`;
-      h += `<text x="330" y="11" text-anchor="middle" font-family="Fira Code,monospace" font-size="10.5" font-weight="700" fill="${cAcc}">Pu = ${Pu.toLocaleString()} kN</text>`;
+      if (state.pinLabels) h += `<text x="330" y="11" text-anchor="middle" font-family="Fira Code,monospace" font-size="10.5" font-weight="700" fill="${cAcc}">Pu = ${Pu.toLocaleString()} kN</text>`;
       h += `<rect x="102" y="126" width="456" height="24" fill="${cBlue}"/>`;
       h += `<rect x="102" y="252" width="456" height="24" fill="${cAcc}"/>`;
       [127, 228, 330, 432, 533].forEach(x => {
@@ -2579,18 +2818,26 @@
         h += `<polygon points="${x + 22},252 ${x + 13},252 ${x + 13},240" fill="${cInk}"/>`;
       });
       [177, 279, 381, 483].forEach(cx => {
-        h += `<rect x="${cx - 26}" y="168" width="52" height="66" rx="2" fill="rgba(52,184,166,0.14)" stroke="${cTeal}" stroke-dasharray="4,3"/>`;
-        h += `<text x="${cx}" y="204" text-anchor="middle" font-family="Fira Code,monospace" font-size="9" font-weight="600" fill="${cTeal}">MEP/REF</text>`;
+        h += `<rect x="${cx - 26}" y="168" width="52" height="66" rx="2" fill="rgba(21,128,61,0.12)" stroke="${cTeal}" stroke-dasharray="4,3"/>`;
+        if (state.pinLabels) h += `<text x="${cx}" y="204" text-anchor="middle" font-family="Fira Code,monospace" font-size="9" font-weight="600" fill="${cTeal}">MEP/REF</text>`;
       });
-      const chordTextCol = htmlEl.getAttribute("data-theme") === "light" ? "#ffffff" : "#09090b";
-      h += `<text x="330" y="142" text-anchor="middle" font-family="Fira Code,monospace" font-size="10" font-weight="700" fill="${chordTextCol}">TOP CHORD (-C): -${chordV.toLocaleString()} kN (z = 4.40 m)</text>`;
-      h += `<text x="330" y="268" text-anchor="middle" font-family="Fira Code,monospace" font-size="10" font-weight="700" fill="${chordTextCol}">BOT CHORD (+T): +${chordV.toLocaleString()} kN</text>`;
+      if (state.pinLabels) {
+        const chordTextCol = htmlEl.getAttribute("data-theme") === "light" ? "#ffffff" : "#09090b";
+        h += `<text x="330" y="142" text-anchor="middle" font-family="Fira Code,monospace" font-size="10" font-weight="700" fill="${chordTextCol}">TOP CHORD (-C): -${chordV.toLocaleString()} kN (z = 4.40 m)</text>`;
+        h += `<text x="330" y="268" text-anchor="middle" font-family="Fira Code,monospace" font-size="10" font-weight="700" fill="${chordTextCol}">BOT CHORD (+T): +${chordV.toLocaleString()} kN</text>`;
+      }
+      svgHitRegions.l2.push({
+        id: "l2-vierendeel", x: 102, y: 126, w: 456, h: 150,
+        title: "L04 5.0 m E350 Steel Vierendeel Truss",
+        spec: "Haunched box posts + 3.6×4.2 m walk-through MEP/Refuge portals",
+        metric: `Chord C = T = M_u/4.40 = ±${chordV.toLocaleString()} kN`,
+        code: "IS 800:2007 · 3-hr Intumescent FRR"
+      });
     } else if (state.transferType === "pt-girder") {
       h += `<rect x="308" y="34" width="44" height="150" fill="${cConc}" stroke="${cInk}" stroke-width="1.4"/>`;
       h += `<line x1="330" y1="14" x2="330" y2="170" stroke="${cAcc}" stroke-width="2.6" marker-end="url(#l2-t)"/>`;
-      h += `<text x="330" y="11" text-anchor="middle" font-family="Fira Code,monospace" font-size="10.5" font-weight="700" fill="${cAcc}">Pu = ${Pu.toLocaleString()} kN</text>`;
-      // 2.4 m deep PT girder (92 px tall vs 150 px for 5.0 m)
-      h += `<rect x="102" y="184" width="456" height="92" fill="rgba(91,155,240,0.14)" stroke="${cInk}" stroke-width="1.6"/>`;
+      if (state.pinLabels) h += `<text x="330" y="11" text-anchor="middle" font-family="Fira Code,monospace" font-size="10.5" font-weight="700" fill="${cAcc}">Pu = ${Pu.toLocaleString()} kN</text>`;
+      h += `<rect x="102" y="184" width="456" height="92" fill="rgba(29,78,216,0.12)" stroke="${cInk}" stroke-width="1.6"/>`;
       h += `<line x1="322" y1="194" x2="136" y2="262" stroke="${cBlue}" stroke-width="3.6" marker-end="url(#l2-c)"/>`;
       h += `<line x1="338" y1="194" x2="524" y2="262" stroke="${cBlue}" stroke-width="3.6" marker-end="url(#l2-c)"/>`;
       h += `<path d="M108,214 Q330,292 552,214" fill="none" stroke="${cTeal}" stroke-width="3" stroke-dasharray="6,3"/>`;
@@ -2598,29 +2845,56 @@
         h += `<line x1="${x}" y1="252" x2="${x}" y2="226" stroke="${cTeal}" stroke-width="1.5" marker-end="url(#l2-g)"/>`;
       });
       h += `<line x1="142" y1="264" x2="518" y2="264" stroke="${cAcc}" stroke-width="2.6"/>`;
-      h += `<text x="330" y="176" text-anchor="middle" font-family="Fira Code,monospace" font-size="9.5" font-weight="700" fill="${cBlue}">2.4 m M70 PT Deep Girder (z = 2.00 m · C = T = ±${chordPT.toLocaleString()} kN)</text>`;
-      h += `<text x="330" y="294" text-anchor="middle" font-family="Fira Code,monospace" font-size="9.5" font-weight="700" fill="${cTeal}">Parabolic PT Balances 35% Shear → τ_v = ${tauPT_24.toFixed(2)} MPa</text>`;
+      if (state.pinLabels) {
+        h += `<text x="330" y="176" text-anchor="middle" font-family="Fira Code,monospace" font-size="9.5" font-weight="700" fill="${cBlue}">2.4 m M70 PT Deep Girder (z = 2.00 m · C = T = ±${chordPT.toLocaleString()} kN)</text>`;
+        h += `<text x="330" y="294" text-anchor="middle" font-family="Fira Code,monospace" font-size="9.5" font-weight="700" fill="${cTeal}">Parabolic PT Balances 35% Shear → τ_v = ${tauPT_24.toFixed(2)} MPa</text>`;
+      }
+      svgHitRegions.l2.push({
+        id: "l2-pt-girder", x: 102, y: 184, w: 456, h: 92,
+        title: "L04 2.4 m M70 PT Deep Girder",
+        spec: "1800×2400 mm solid girder with 35% parabolic PT load balancing",
+        metric: `C = T = ±${chordPT.toLocaleString()} kN · τ_v = ${tauPT_24.toFixed(2)} MPa`,
+        code: "IS 456 Table 20 (τ_c,max = 4.0 MPa) · IS 1343"
+      });
     } else if (state.transferType === "pt-slab") {
       [250, 400].forEach(x => {
         h += `<rect x="${x - 18}" y="42" width="36" height="148" fill="${cConc}" stroke="${cInk}" stroke-width="1.4"/>`;
         h += `<line x1="${x}" y1="20" x2="${x}" y2="174" stroke="${cAcc}" stroke-width="2.2" marker-end="url(#l2-t)"/>`;
       });
-      h += `<rect x="64" y="190" width="532" height="86" fill="rgba(91,155,240,0.16)" stroke="${cInk}" stroke-width="1.6"/>`;
+      h += `<rect x="64" y="190" width="532" height="86" fill="rgba(29,78,216,0.14)" stroke="${cInk}" stroke-width="1.6"/>`;
       h += `<path d="M108,276 L70,190 M146,276 L184,190 M514,276 L476,190 M552,276 L590,190" stroke="${cDanger}" stroke-width="2" stroke-dasharray="4,3"/>`;
-      h += `<text x="330" y="236" text-anchor="middle" font-family="Fira Code,monospace" font-size="10.5" font-weight="700" fill="${cInk}">1400 mm M60 Post-Tensioned Transfer Plate</text>`;
-      h += `<text x="127" y="180" text-anchor="middle" font-family="Fira Code,monospace" font-size="9" font-weight="700" fill="${cDanger}">45° Punching Cone</text>`;
-      h += `<text x="533" y="180" text-anchor="middle" font-family="Fira Code,monospace" font-size="9" font-weight="700" fill="${cDanger}">Steel Shearhead</text>`;
+      if (state.pinLabels) {
+        h += `<text x="330" y="236" text-anchor="middle" font-family="Fira Code,monospace" font-size="10.5" font-weight="700" fill="${cInk}">1400 mm M60 Post-Tensioned Transfer Plate</text>`;
+        h += `<text x="127" y="180" text-anchor="middle" font-family="Fira Code,monospace" font-size="9" font-weight="700" fill="${cDanger}">45° Punching Cone</text>`;
+        h += `<text x="533" y="180" text-anchor="middle" font-family="Fira Code,monospace" font-size="9" font-weight="700" fill="${cDanger}">Steel Shearhead</text>`;
+      }
+      svgHitRegions.l2.push({
+        id: "l2-pt-slab", x: 64, y: 190, w: 532, h: 86,
+        title: "1400 mm M60 PT Transfer Plate",
+        spec: "Two-way bonded PT plate with embedded ISMB 600 crucifix shearheads",
+        metric: `Two-way punching perimeter b_0 expanded 2.4×`,
+        code: "IS 456:2000 Cl. 31.6 · IS 1343:2012"
+      });
     } else {
       const xTop = 270, xBot = 127;
       h += `<rect x="${xTop - 20}" y="32" width="40" height="94" fill="${cConc}" stroke="${cInk}" stroke-width="1.4"/>`;
-      h += `<polygon points="${xTop - 20},126 ${xTop + 20},126 ${xBot + 20},276 ${xBot - 20},276" fill="rgba(52,184,166,0.22)" stroke="${cTeal}" stroke-width="2"/>`;
+      h += `<polygon points="${xTop - 20},126 ${xTop + 20},126 ${xBot + 20},276 ${xBot - 20},276" fill="rgba(21,128,61,0.20)" stroke="${cTeal}" stroke-width="2"/>`;
       h += `<rect x="96" y="118" width="468" height="14" fill="${cConc}" stroke="${cInk}"/>`;
       h += `<rect x="96" y="270" width="468" height="14" fill="${cConc}" stroke="${cInk}"/>`;
       const thrust = Math.round(Pu * Math.tan(20 * Math.PI / 180));
       h += `<line x1="${xTop + 20}" y1="125" x2="490" y2="125" stroke="${cAcc}" stroke-width="2.4" marker-end="url(#l2-t)"/>`;
       h += `<line x1="${xBot + 20}" y1="277" x2="490" y2="277" stroke="${cBlue}" stroke-width="2.4" marker-end="url(#l2-c)"/>`;
-      h += `<text x="390" y="109" font-family="Fira Code,monospace" font-size="9.5" font-weight="700" fill="${cAcc}">Tie H = +${thrust.toLocaleString()} kN</text>`;
-      h += `<text x="390" y="302" font-family="Fira Code,monospace" font-size="9.5" font-weight="700" fill="${cBlue}">Strut H = -${thrust.toLocaleString()} kN</text>`;
+      if (state.pinLabels) {
+        h += `<text x="390" y="109" font-family="Fira Code,monospace" font-size="9.5" font-weight="700" fill="${cAcc}">Tie H = +${thrust.toLocaleString()} kN</text>`;
+        h += `<text x="390" y="302" font-family="Fira Code,monospace" font-size="9.5" font-weight="700" fill="${cBlue}">Strut H = -${thrust.toLocaleString()} kN</text>`;
+      }
+      svgHitRegions.l2.push({
+        id: "l2-walking", x: 96, y: 118, w: 468, h: 166,
+        title: "20° Walking CFT Mega-Column",
+        spec: "Direct axial load path with cast-steel kink saddle & PT diaphragm tie",
+        metric: `Horizontal Kick H = ±${thrust.toLocaleString()} kN`,
+        code: "IS 800:2007 · Eurocode 4 Composite"
+      });
     }
 
     h += `<line x1="127" y1="444" x2="533" y2="444" stroke="${cMuted}" stroke-width="1"/>`;
@@ -2875,12 +3149,24 @@
       <marker id="l3-w" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto"><polygon points="0 0,7 2.5,0 5" fill="${cBlue}"/></marker>
     </defs>`;
 
+    const isDark = htmlEl.getAttribute("data-theme") !== "light";
+    svgHitRegions.l3 = [];
+
     let curY = nglY;
-    u.c.strata.forEach(layer => {
+    u.c.strata.forEach((layer, lIdx) => {
       const lh = layer.h * pxPerM;
-      h += `<rect x="34" y="${curY.toFixed(1)}" width="1052" height="${lh.toFixed(1)}" fill="${layer.col}" opacity="0.72"/>`;
-      h += `<rect x="42" y="${(curY + 4).toFixed(1)}" width="470" height="17" rx="3" fill="rgba(12,14,20,0.74)"/>`;
-      h += `<text x="48" y="${(curY + 16).toFixed(1)}" font-family="Fira Code,monospace" font-size="9.5" font-weight="600" fill="#f8fafc">${layer.name}</text>`;
+      h += `<rect x="34" y="${curY.toFixed(1)}" width="1052" height="${lh.toFixed(1)}" fill="${layer.col}" opacity="${isDark ? "0.72" : "0.52"}"/>`;
+      if (state.pinLabels) {
+        h += `<rect x="42" y="${(curY + 4).toFixed(1)}" width="470" height="17" rx="3" fill="${isDark ? "rgba(12,14,20,0.74)" : "rgba(255,255,255,0.86)"}"/>`;
+        h += `<text x="48" y="${(curY + 16).toFixed(1)}" font-family="Fira Code,monospace" font-size="9.5" font-weight="600" fill="${cInk}">${layer.name}</text>`;
+      }
+      svgHitRegions.l3.push({
+        id: "l3-strata-" + lIdx, x: 34, y: curY, w: 180, h: lh,
+        title: `${state.city} Geotech Stratum`,
+        spec: layer.name,
+        metric: `Ka = ${u.c.Ka} · γ = ${u.c.gamma} kN/m³`,
+        code: "IS 9556:1980 · IS 2911 Pt 1"
+      });
       curY += lh;
     });
 
@@ -2895,15 +3181,31 @@
     const gwtY = nglY + u.gwt * pxPerM;
     h += `<line x1="34" y1="${gwtY.toFixed(1)}" x2="${wallL}" y2="${gwtY.toFixed(1)}" stroke="${cBlue}" stroke-width="2.2" stroke-dasharray="6,4"/>`;
     h += `<line x1="${wallR + wallT}" y1="${gwtY.toFixed(1)}" x2="1086" y2="${gwtY.toFixed(1)}" stroke="${cBlue}" stroke-width="2.2" stroke-dasharray="6,4"/>`;
-    h += `<text x="1080" y="${(gwtY - 6).toFixed(1)}" text-anchor="end" font-family="Fira Code,monospace" font-size="10.5" font-weight="700" fill="${cBlue}">LIVE GWT -${u.gwt.toFixed(1)} m</text>`;
+    if (state.pinLabels) {
+      h += `<text x="1080" y="${(gwtY - 6).toFixed(1)}" text-anchor="end" font-family="Fira Code,monospace" font-size="10.5" font-weight="700" fill="${cBlue}">LIVE GWT -${u.gwt.toFixed(1)} m</text>`;
+    }
 
     // Retaining Walls (-22.0 m D-Wall rock socket vs Hyderabad shotcrete cut)
     const wallEnd = state.city === "Hyderabad" ? nglY + 11.2 * pxPerM : toeY;
     h += `<rect x="${wallL}" y="${nglY - 5}" width="${wallT}" height="${wallEnd - nglY + 5}" fill="${cConc}" stroke="${cInk}" stroke-width="1.4"/>`;
     h += `<rect x="${wallR}" y="${nglY - 5}" width="${wallT}" height="${wallEnd - nglY + 5}" fill="${cConc}" stroke="${cInk}" stroke-width="1.4"/>`;
-    if (state.city !== "Hyderabad") {
+    if (state.pinLabels && state.city !== "Hyderabad") {
       h += `<text x="${wallL - 8}" y="${toeY - 4}" text-anchor="end" font-family="Fira Code,monospace" font-size="9.5" font-weight="700" fill="${cInk}">-22.0 m D-Wall Toe</text>`;
     }
+    svgHitRegions.l3.push({
+      id: "l3-dwall-L", x: wallL - 6, y: nglY - 5, w: wallT + 12, h: wallEnd - nglY + 10,
+      title: state.city === "Hyderabad" ? "-11.2 m Rock-Anchored Cut" : "-22.0 m RC Diaphragm Wall",
+      spec: u.c.retSys,
+      metric: `Active Lateral Pressure = ${u.pLat.toFixed(1)} kPa @ -9.20 m`,
+      code: "IS 9556:1980 · IS 14458-2"
+    });
+    svgHitRegions.l3.push({
+      id: "l3-dwall-R", x: wallR - 6, y: nglY - 5, w: wallT + 12, h: wallEnd - nglY + 10,
+      title: state.city === "Hyderabad" ? "-11.2 m Rock-Anchored Cut" : "-22.0 m RC Diaphragm Wall",
+      spec: u.c.retSys,
+      metric: `Active Lateral Pressure = ${u.pLat.toFixed(1)} kPa @ -9.20 m`,
+      code: "IS 9556:1980 · IS 14458-2"
+    });
 
     // Tension / Foundation Piles
     if (isTopDown || st >= 4) {
@@ -2914,6 +3216,13 @@
           if (isTopDown && st >= 1) {
             h += `<rect x="${px - 4}" y="${nglY - 14}" width="8" height="${excY - nglY + 14}" fill="${cTeal}"/>`;
           }
+          svgHitRegions.l3.push({
+            id: "l3-pile-" + idx, x: px - 12, y: excY - 10, w: 24, h: 128,
+            title: isTower ? "Tower Compression / Tension Pile" : "IS 2911 φ600 Tension Pile",
+            spec: `${u.nPiles} piles/bay in open podium (${u.pileCap.toFixed(0)} kN/pile @ FoS ${u.fosPile.toFixed(1)})`,
+            metric: `Uplift FoS: ${u.FoS_unanc.toFixed(2)} → ${u.FoS_anc.toFixed(2)}`,
+            code: "IS 2911 (Part 1) · IS 14458-2"
+          });
         }
       });
     }
@@ -2933,12 +3242,26 @@
       if (st >= 2 && st < 7) {
         const s1Y = nglY + 2.4 * pxPerM;
         h += `<rect x="${wallL + wallT}" y="${s1Y - 4}" width="${wallR - wallL - 2 * wallT}" height="8" fill="${cAcc}" stroke="${cInk}"/>`;
-        h += `<text x="560" y="${s1Y - 7}" text-anchor="middle" font-family="Fira Code,monospace" font-size="9.5" font-weight="700" fill="${cAcc}">Level-1 Strut / Tieback (-2.4 m)</text>`;
+        if (state.pinLabels) h += `<text x="560" y="${s1Y - 7}" text-anchor="middle" font-family="Fira Code,monospace" font-size="9.5" font-weight="700" fill="${cAcc}">Level-1 Strut / Tieback (-2.4 m)</text>`;
+        svgHitRegions.l3.push({
+          id: "l3-strut-1", x: wallL + wallT, y: s1Y - 8, w: wallR - wallL - 2 * wallT, h: 16,
+          title: "Level-1 Corner Struts / Tiebacks (-2.4 m)",
+          spec: "Temporary steel pipe struts & perimeter tieback anchors",
+          metric: `Props -3.80 m B1 cut · Active pressure ${u.pLat.toFixed(1)} kPa`,
+          code: "IS 9556:1980 · IS 800:2007"
+        });
       }
       if (st >= 3 && st < 6) {
         const s2Y = nglY + 6.0 * pxPerM;
         h += `<rect x="${wallL + wallT}" y="${s2Y - 4}" width="${wallR - wallL - 2 * wallT}" height="8" fill="${cAmber}" stroke="${cInk}"/>`;
-        h += `<text x="560" y="${s2Y - 7}" text-anchor="middle" font-family="Fira Code,monospace" font-size="9.5" font-weight="700" fill="${cAmber}">Level-2 Strut / Anchor (-6.0 m)</text>`;
+        if (state.pinLabels) h += `<text x="560" y="${s2Y - 7}" text-anchor="middle" font-family="Fira Code,monospace" font-size="9.5" font-weight="700" fill="${cAmber}">Level-2 Strut / Anchor (-6.0 m)</text>`;
+        svgHitRegions.l3.push({
+          id: "l3-strut-2", x: wallL + wallT, y: s2Y - 8, w: wallR - wallL - 2 * wallT, h: 16,
+          title: "Level-2 Struts / Ground Anchors (-6.0 m)",
+          spec: "Braces deep cut down to -9.20 m base raft soffit",
+          metric: `Live GWT -${u.gwt.toFixed(1)} m · Dewatering active`,
+          code: "IS 9556:1980 · IS 2911 Pt 1"
+        });
       }
     }
 
@@ -2947,26 +3270,40 @@
     if (st >= 5) {
       const raftH = 1.4 * pxPerM;
       h += `<rect x="${wallL + wallT}" y="${excY - raftH}" width="${wallR - wallL - 2 * wallT}" height="${raftH}" fill="${cConc}" stroke="${cInk}" stroke-width="1.4"/>`;
-      h += `<text x="560" y="${excY - raftH / 2 + 4}" text-anchor="middle" font-family="Fira Code,monospace" font-size="10" font-weight="700" fill="${cInk}">1.40 m Raft (70% GGBS) · -9.20 m Soffit</text>`;
+      if (state.pinLabels) h += `<text x="560" y="${excY - raftH / 2 + 4}" text-anchor="middle" font-family="Fira Code,monospace" font-size="10" font-weight="700" fill="${cInk}">1.40 m Raft (70% GGBS) · -9.20 m Soffit</text>`;
+      svgHitRegions.l3.push({
+        id: "l3-raft", x: wallL + wallT, y: excY - raftH, w: wallR - wallL - 2 * wallT, h: raftH,
+        title: "1.40 m Base Raft (-9.20 m Soffit)",
+        spec: "M40–M50 70% GGBS monolithic raft + Type-A HDPE blind-side membrane",
+        metric: `Counterbalance = ${u.isRaftOnly ? "35.0 kPa (Raft-only)" : "60.8 kPa (Full Box)"}`,
+        code: "IS 456:2000 · IS 14458-2"
+      });
     }
 
     if ((isTopDown && st >= 2) || st >= 6) {
       h += `<rect x="${wallL + wallT}" y="${nglY - 6}" width="${wallR - wallL - 2 * wallT}" height="10" fill="${cSlab}" stroke="${cInk}" stroke-width="1.2"/>`;
-      h += `<text x="560" y="${nglY - 12}" text-anchor="middle" font-family="Fira Code,monospace" font-size="9.5" font-weight="700" fill="${cInk}">Ground Podium Deck (±0.00 m)</text>`;
+      if (state.pinLabels) h += `<text x="560" y="${nglY - 12}" text-anchor="middle" font-family="Fira Code,monospace" font-size="9.5" font-weight="700" fill="${cInk}">Ground Podium Deck (±0.00 m)</text>`;
     }
     if ((isTopDown && st >= 3) || st >= 6) {
       h += `<rect x="${wallL + wallT}" y="${b1Y}" width="${wallR - wallL - 2 * wallT}" height="9" fill="${cSlab}" stroke="${cInk}" stroke-width="1.1"/>`;
-      h += `<text x="278" y="${b1Y - 5}" font-family="Fira Code,monospace" font-size="9.5" font-weight="600" fill="${cInk}">B1 Deck (-3.80 m · 3.80 m F2F)</text>`;
+      if (state.pinLabels) h += `<text x="278" y="${b1Y - 5}" font-family="Fira Code,monospace" font-size="9.5" font-weight="600" fill="${cInk}">B1 Deck (-3.80 m · 3.80 m F2F)</text>`;
     }
     if (st >= 6) {
       h += `<rect x="${wallL + wallT}" y="${b2Y}" width="${wallR - wallL - 2 * wallT}" height="9" fill="${cSlab}" stroke="${cInk}" stroke-width="1.1"/>`;
-      h += `<text x="278" y="${b2Y - 5}" font-family="Fira Code,monospace" font-size="9.5" font-weight="600" fill="${cInk}">B2 Deck (-7.80 m · 4.00 m F2F)</text>`;
+      if (state.pinLabels) h += `<text x="278" y="${b2Y - 5}" font-family="Fira Code,monospace" font-size="9.5" font-weight="600" fill="${cInk}">B2 Deck (-7.80 m · 4.00 m F2F)</text>`;
     }
 
     if ((isTopDown && st >= 4) || st === 7) {
       const boxH = st === 7 ? 60 : 38;
-      h += `<rect x="425" y="${nglY - 6 - boxH}" width="270" height="${boxH}" fill="rgba(91,155,240,0.20)" stroke="${cBlue}" stroke-width="1.5"/>`;
-      h += `<text x="560" y="${nglY - 6 - boxH / 2 + 4}" text-anchor="middle" font-family="Fira Code,monospace" font-size="10.5" font-weight="700" fill="${cBlue}">${isTopDown && st < 7 ? "TOWER RISING (TOP-DOWN)" : "MHR-140 TOWER GRAVITY (>260 kPa)"}</text>`;
+      h += `<rect x="425" y="${nglY - 6 - boxH}" width="270" height="${boxH}" fill="rgba(29,78,216,0.16)" stroke="${cBlue}" stroke-width="1.5"/>`;
+      if (state.pinLabels) h += `<text x="560" y="${nglY - 6 - boxH / 2 + 4}" text-anchor="middle" font-family="Fira Code,monospace" font-size="10.5" font-weight="700" fill="${cBlue}">${isTopDown && st < 7 ? "TOWER RISING (TOP-DOWN)" : "MHR-140 TOWER GRAVITY (>260 kPa)"}</text>`;
+      svgHitRegions.l3.push({
+        id: "l3-tower", x: 425, y: nglY - 6 - boxH, w: 270, h: boxH,
+        title: "MHR-140 Tower Gravity Zone",
+        spec: "42×33.6 m tower footprint (>260 kPa) permanently anchors central core",
+        metric: "Net downward stress >3× peak monsoon uplift",
+        code: "IS 14458-2 · IS 2911 Pt 1"
+      });
     }
 
     if (st >= 4 && u.u_kPa > 0) {
@@ -2976,7 +3313,16 @@
       const statusTxt = u.nPiles > 0
         ? `FoS ${u.FoS_unanc.toFixed(2)} → ${u.FoS_anc.toFixed(2)} (${u.nPiles} × φ600 Tension Piles/Bay)`
         : `FoS ${u.FoS_unanc.toFixed(2)} ≥ 1.25 (Gravity Safe · 0 Piles)`;
-      h += `<text x="560" y="${excY + 52}" text-anchor="middle" font-family="Fira Code,monospace" font-size="10.5" font-weight="700" fill="${cBlue}">↑ Hydrostatic Uplift u = ${u.u_kPa.toFixed(1)} kPa · ${statusTxt}</text>`;
+      if (state.pinLabels) {
+        h += `<text x="560" y="${excY + 52}" text-anchor="middle" font-family="Fira Code,monospace" font-size="10.5" font-weight="700" fill="${cBlue}">↑ Hydrostatic Uplift u = ${u.u_kPa.toFixed(1)} kPa · ${statusTxt}</text>`;
+      }
+      svgHitRegions.l3.push({
+        id: "l3-uplift", x: 250, y: excY + 4, w: 620, h: 48,
+        title: `Hydrostatic Uplift @ -9.20 m (GWT -${u.gwt.toFixed(1)} m)`,
+        spec: `h_w = ${u.hw.toFixed(1)} m · u = ${u.u_kPa.toFixed(2)} kPa`,
+        metric: statusTxt,
+        code: "IS 2911 Pt 1 · IS 14458-2 (FoS ≥ 1.25)"
+      });
     }
 
     svg.innerHTML = h;
@@ -3028,28 +3374,73 @@
   document.getElementById("btn-zoom-out").addEventListener("click", () => { state.cam.zoom = Math.max(0.55, state.cam.zoom / 1.18); updateCamHud(); drawTwin(); });
   document.getElementById("btn-cam-reset").addEventListener("click", () => { state.explode = 0; document.getElementById("ctrl-explode").value = 0; document.getElementById("val-explode").textContent = "0%"; document.getElementById("ctrl-explode").dispatchEvent(new Event("input", { bubbles: true })); setCamPreset("full"); });
 
-  // Drag-to-orbit & wheel zoom (pointer + touch safe)
+  // Drag-to-orbit, hover hit-testing & wheel zoom (pointer + touch safe)
   let dragging = false, lastX = 0, lastY = 0;
   canvas.addEventListener("pointerdown", e => {
     dragging = true;
     lastX = e.clientX;
     lastY = e.clientY;
-    canvas.setPointerCapture(e.pointerId);
+    if (canvas.setPointerCapture) canvas.setPointerCapture(e.pointerId);
+    const rect = canvas.getBoundingClientRect();
+    const hit = findHitRegion(hitRegions, e.clientX - rect.left, e.clientY - rect.top);
+    if (hit) showTooltip(hit, e.clientX, e.clientY);
   });
   canvas.addEventListener("pointermove", e => {
-    if (!dragging) return;
-    const dx = e.clientX - lastX, dy = e.clientY - lastY;
-    lastX = e.clientX;
-    lastY = e.clientY;
-    state.cam.yaw += dx * 0.008;
-    state.cam.pitch = Math.max(-0.2, Math.min(1.50, state.cam.pitch + dy * 0.007));
-    document.querySelectorAll(".cam-btn").forEach(b => b.classList.remove("active"));
-    updateCamHud();
-    drawTwin();
+    const rect = canvas.getBoundingClientRect();
+    const px = e.clientX - rect.left, py = e.clientY - rect.top;
+    if (dragging) {
+      const dx = e.clientX - lastX, dy = e.clientY - lastY;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      state.cam.yaw += dx * 0.008;
+      state.cam.pitch = Math.max(-0.2, Math.min(1.50, state.cam.pitch + dy * 0.007));
+      document.querySelectorAll(".cam-btn").forEach(b => b.classList.remove("active"));
+      hideTooltip();
+      updateCamHud();
+      drawTwin();
+      return;
+    }
+    const hit = findHitRegion(hitRegions, px, py);
+    const nextId = hit ? hit.id : null;
+    if (nextId !== state.hoveredHitId) {
+      state.hoveredHitId = nextId;
+      drawTwin();
+    }
+    if (hit) showTooltip(hit, e.clientX, e.clientY);
+    else hideTooltip();
   });
   const endDrag = () => { dragging = false; };
   canvas.addEventListener("pointerup", endDrag);
   canvas.addEventListener("pointercancel", endDrag);
+  canvas.addEventListener("pointerleave", () => {
+    dragging = false;
+    if (state.hoveredHitId !== null) {
+      state.hoveredHitId = null;
+      drawTwin();
+    }
+    hideTooltip();
+  });
+
+  // Wire 2D SVG Hover Tooltips
+  [
+    { id: "l1-svg-elev", key: "l1", vbW: 600, vbH: 540 },
+    { id: "l2-svg-flow", key: "l2", vbW: 660, vbH: 470 },
+    { id: "l3-svg",      key: "l3", vbW: 1120, vbH: 560 }
+  ].forEach(({ id, key, vbW, vbH }) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const handleSvgPtr = (e) => {
+      const rect = el.getBoundingClientRect();
+      const sx = ((e.clientX - rect.left) / Math.max(1, rect.width)) * vbW;
+      const sy = ((e.clientY - rect.top) / Math.max(1, rect.height)) * vbH;
+      const hit = findHitRegion(svgHitRegions[key], sx, sy);
+      if (hit) showTooltip(hit, e.clientX, e.clientY);
+      else hideTooltip();
+    };
+    el.addEventListener("pointermove", handleSvgPtr);
+    el.addEventListener("pointerdown", handleSvgPtr);
+    el.addEventListener("pointerleave", hideTooltip);
+  });
 
   canvas.addEventListener("wheel", e => {
     e.preventDefault();
@@ -3088,8 +3479,18 @@
     drawTwin();
   });
 
+  const pinLabelsBtn = document.getElementById("btn-pin-labels");
+  if (pinLabelsBtn) {
+    pinLabelsBtn.addEventListener("click", () => {
+      state.pinLabels = !state.pinLabels;
+      pinLabelsBtn.classList.toggle("active", state.pinLabels);
+      pinLabelsBtn.setAttribute("aria-pressed", String(state.pinLabels));
+      renderAll();
+    });
+  }
+
   function drawTwin() {
-    const rect = canvas.parentElement.getBoundingClientRect();
+    const rect = (canvas.parentElement || canvas).getBoundingClientRect();
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const W = Math.max(300, Math.round(rect.width));
     const H_px = Math.max(280, Math.round(rect.height));
@@ -3472,24 +3873,114 @@
       }
     });
 
-    // Crisp 3D Callout Labels anchored to Projected World Coordinates
-    ctx.font = "600 11.5px 'Fira Code', monospace";
-    const labels = [
-      { pt: project(highRight + dxCr + 4, towD, 140 + ezCrown), txt: `+140.0 m CROWN (Δ=${active.driftMm.toFixed(0)} mm)`, col: cAcc },
-      { pt: project(highRight + dx17t + 4, towD, 74.8 + ezL17), txt: "L17 Outrigger (+74.8 m)", col: cTeal },
-      { pt: project(-lowW + dxL04b - 4, -towD, 21.5 + ezL04), txt: state.transferType === "vierendeel" ? "L04 Vierendeel (5.0 m)" : "L04 PT Girder (2.4 m)", col: cAmber },
-      { pt: project(pw + 3, pd, dwToe + ezSub), txt: state.city === "Hyderabad" ? "-11.2 m Rock Cut" : "-22.0 m D-Wall Socket", col: cBlue },
-      { pt: project(0, -pd - 4, -9.2 + ezSub), txt: `Raft -9.20 m (u=${uplift.u_kPa.toFixed(1)} kPa)`, col: cCyan }
+    // Populate 3D Hover Hit Regions (projected bounding polygons)
+    function boxPoly(x0, x1, y0, y1, z0, z1, ez, applySway = true) {
+      const dx0 = applySway ? swayX(z0) : 0;
+      const dx1 = applySway ? swayX(z1) : 0;
+      const pts = [
+        [x0 + dx0, y0, z0 + ez], [x1 + dx0, y0, z0 + ez], [x1 + dx0, y1, z0 + ez], [x0 + dx0, y1, z0 + ez],
+        [x0 + dx1, y0, z1 + ez], [x1 + dx1, y0, z1 + ez], [x1 + dx1, y1, z1 + ez], [x0 + dx1, y1, z1 + ez]
+      ].map(p => project(p[0], p[1], p[2]));
+      const minX = Math.min(...pts.map(p => p.x)) - 6;
+      const maxX = Math.max(...pts.map(p => p.x)) + 6;
+      const minY = Math.min(...pts.map(p => p.y)) - 6;
+      const maxY = Math.max(...pts.map(p => p.y)) + 6;
+      return { x: minX, y: minY, w: Math.max(18, maxX - minX), h: Math.max(18, maxY - minY) };
+    }
+
+    const activeSystemMr = state.system === "out2" ? (active.Mr1 + active.Mr2) : active.Mr1;
+    const rawHits = [
+      {
+        id: "dwall",
+        ...boxPoly(-pw, pw, -pd, pd, dwToe, 0, ezSub, false),
+        title: state.city === "Hyderabad" ? "-11.2 m Rock Cut" : "-22 m D-Wall",
+        spec: `${uplift.c.retSys} · 100.8 × 84.0 m pit perimeter`,
+        metric: `Active Lateral Pressure = ${uplift.pLat.toFixed(1)} kPa @ -9.20 m`,
+        code: "IS 9556:1980 · IS 14458-2"
+      },
+      {
+        id: "struts",
+        ...boxPoly(-pw, pw, -pd, pd, -6.5, -2.0, ezSub, false),
+        title: state.excMethod === "top-down" ? "Top-Down Plunge Cols" : "Corner Struts / Anchors",
+        spec: state.excMethod === "top-down" ? "Steel plunge columns + Ground slab prop" : "2-tier diagonal steel struts (-2.4 m & -6.0 m) + tieback anchors",
+        metric: `Live GWT -${uplift.gwt.toFixed(1)} m · Pit Stage ${state.stage}/7`,
+        code: "IS 9556:1980 · IS 800:2007"
+      },
+      {
+        id: "piles",
+        ...boxPoly(-42, 42, -34, 34, -18.2, -9.2, ezSub, false),
+        title: "IS 2911 Tension Piles",
+        spec: `φ600 rock-socketed tension piles under open podium bays`,
+        metric: `${uplift.nPiles} piles/bay · Uplift u = ${uplift.u_kPa.toFixed(1)} kPa · FoS ${uplift.nPiles > 0 ? uplift.FoS_anc.toFixed(2) : uplift.FoS_unanc.toFixed(2)}`,
+        code: "IS 2911 (Part 1) · FoS ≥ 1.25"
+      },
+      {
+        id: "core",
+        ...boxPoly(-cw, cw, -cd, cd, 24.0, 137.6, ezLow, true),
+        title: "Pierced RC Core",
+        spec: "22.4 × 12.0 m twin C-walls (M60 lower / M50 upper) + coupling beams",
+        metric: `M_core = ${Math.round(active.Mnet0 / 1000)} MN·m (-${active.momRedPct.toFixed(1)}% vs bare)`,
+        code: "IS 13920:2016 · IS 16700 Table 6"
+      },
+      {
+        id: "l04",
+        ...boxPoly(-lowW, lowW, -towD, towD, 18.9, 24.0, ezL04, true),
+        title: "L04 Transfer",
+        spec: state.transferType === "vierendeel" ? "5.0 m E350 Steel Vierendeel Truss (z = 4.40 m)" : (state.transferType === "pt-girder" ? "2.4 m M70 PT Deep Girder (z = 2.00 m)" : "L04 Transfer Deck (+18.9–24.0 m)"),
+        metric: state.transferType === "vierendeel" ? "Chord C = T = ±36,933 kN (3.6×4.2 m MEP portals)" : "Bridges 8.4×16.8 m podium to 8.4×8.4 m tower",
+        code: "IS 800:2007 · IS 456:2000 · IS 1343"
+      },
+      {
+        id: "l17",
+        ...boxPoly(-lowW, highRight, -towD, towD, 72.0, 77.6, ezL17, true),
+        title: "L17 Outrigger",
+        spec: "5.60 m Sky-Lobby E350 steel outrigger + perimeter belt truss",
+        metric: state.system === "core" ? "Bare Core active (Outrigger OFF)" : `Reverse Moment = -${Math.round(activeSystemMr / 1000)} MN·m`,
+        code: "IS 16700:2017 · CTBUH Outrigger Guide"
+      },
+      {
+        id: "crown",
+        ...boxPoly(highLeft, highRight, -towD, towD, 136.0, 140.0, ezCrown, true),
+        title: "Crown +140 m",
+        spec: `${state.city} · V_z(140m) = ${res.VzTop.toFixed(1)} m/s · p_z = ${res.pzTop.toFixed(2)} kPa`,
+        metric: `Δ_top = ${active.driftMm.toFixed(1)} mm vs H/500 (280 mm)`,
+        code: "IS 875-3:2015 · IS 16700:2017"
+      }
     ];
-    labels.forEach(lb => {
-      ctx.fillStyle = isDark ? "rgba(11,13,19,0.72)" : "rgba(255,255,255,0.82)";
-      const tw = ctx.measureText(lb.txt).width + 10;
-      const lx = Math.max(8, Math.min(W - tw - 8, lb.pt.x));
-      const ly = Math.max(54, Math.min(H_px - 52, lb.pt.y));
-      ctx.fillRect(lx - 4, ly - 12, tw, 17);
-      ctx.fillStyle = lb.col;
-      ctx.fillText(lb.txt, lx + 1, ly);
-    });
+    hitRegions = rawHits;
+
+    if (state.hoveredHitId) {
+      const hReg = hitRegions.find(r => r.id === state.hoveredHitId);
+      if (hReg) {
+        ctx.save();
+        ctx.strokeStyle = cAcc;
+        ctx.lineWidth = 2;
+        ctx.setLineDash([5, 4]);
+        ctx.strokeRect(hReg.x, hReg.y, hReg.w, hReg.h);
+        ctx.restore();
+      }
+    }
+
+    // Crisp 3D Callout Labels (ONLY drawn when Pin All Labels is ON)
+    if (state.pinLabels) {
+      ctx.font = "600 11.5px 'Fira Code', monospace";
+      const labels = [
+        { pt: project(highRight + dxCr + 4, towD, 140 + ezCrown), txt: `+140.0 m CROWN (Δ=${active.driftMm.toFixed(0)} mm)`, col: cAcc },
+        { pt: project(highRight + dx17t + 4, towD, 74.8 + ezL17), txt: "L17 Outrigger (+74.8 m)", col: cTeal },
+        { pt: project(-lowW + dxL04b - 4, -towD, 21.5 + ezL04), txt: state.transferType === "vierendeel" ? "L04 Vierendeel (5.0 m)" : "L04 PT Girder (2.4 m)", col: cAmber },
+        { pt: project(pw + 3, pd, dwToe + ezSub), txt: state.city === "Hyderabad" ? "-11.2 m Rock Cut" : "-22.0 m D-Wall Socket", col: cBlue },
+        { pt: project(0, -pd - 4, -9.2 + ezSub), txt: `Raft -9.20 m (u=${uplift.u_kPa.toFixed(1)} kPa)`, col: cCyan }
+      ];
+      labels.forEach(lb => {
+        ctx.fillStyle = isDark ? "rgba(11,13,19,0.78)" : "rgba(255,255,255,0.88)";
+        const tw = ctx.measureText(lb.txt).width + 10;
+        const lx = Math.max(8, Math.min(W - tw - 8, lb.pt.x));
+        const ly = Math.max(54, Math.min(H_px - 52, lb.pt.y));
+        ctx.fillRect(lx - 4, ly - 12, tw, 17);
+        ctx.fillStyle = lb.col;
+        ctx.fillText(lb.txt, lx + 1, ly);
+      });
+    }
   }
 
   function renderAll() {
@@ -3526,6 +4017,14 @@
   updateCamHud();
   renderAll();
   setTimeout(drawTwin, 80);
+
+  window.__MHR_STRUCT_TEST__ = {
+    state, MHR, CITIES,
+    solveSystem, solveUplift, drawTwin, setTheme,
+    findHitRegion,
+    getHitRegions: () => hitRegions,
+    getSvgHitRegions: () => svgHitRegions
+  };
 })();
 </script>
 </body>

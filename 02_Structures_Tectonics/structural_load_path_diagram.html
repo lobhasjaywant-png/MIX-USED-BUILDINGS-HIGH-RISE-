@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -261,6 +261,14 @@ svg { max-width: 100%; height: auto; }
 <script src="../assets/antigravity-sim.js" defer></script>
 <!-- ANTIGRAVITY_SIM_HEAD_END -->
 
+<style>
+html[data-theme="light"] body { background: #eef1f6 !important; color: #18181b !important; }
+html[data-theme="light"] .card, html[data-theme="light"] .panel, html[data-theme="light"] .wrap, html[data-theme="light"] .stage, html[data-theme="light"] .arch-tut-footer {
+  background: rgba(255,255,255,0.74) !important; color: #18181b !important; border-color: rgba(15,23,42,0.12) !important;
+}
+html[data-theme="light"] h1, html[data-theme="light"] h2, html[data-theme="light"] h3, html[data-theme="light"] .title { color: #18181b !important; }
+html[data-theme="light"] p, html[data-theme="light"] .sub, html[data-theme="light"] .subtitle, html[data-theme="light"] .meta { color: #52525b !important; }
+</style>
 </head>
 <body>
   <main data-motion-root data-motion-mode="step" data-step-count="6" data-step-current="6" data-frame="static" data-static-frame="complete">

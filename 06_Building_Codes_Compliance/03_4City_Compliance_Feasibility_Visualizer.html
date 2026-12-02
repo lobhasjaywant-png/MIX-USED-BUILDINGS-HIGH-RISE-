@@ -1,5 +1,5 @@
-﻿<!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -39,30 +39,30 @@
   }
 
   html[data-theme="light"] {
-    --bg: #f3f4f6;
-    --surface: rgba(255, 255, 255, 0.86);
-    --card: rgba(255, 255, 255, 0.84);
+    --bg: #eef1f6;
+    --surface: rgba(255, 255, 255, 0.72);
+    --card: rgba(255, 255, 255, 0.70);
     --card-solid: #ffffff;
-    --input: rgba(248, 250, 252, 0.94);
-    --border: rgba(15, 23, 42, 0.12);
-    --border-strong: rgba(15, 23, 42, 0.26);
-    --text: #0f172a;
-    --text-muted: #475569;
-    --text-dim: #64748b;
-    --accent: #c2410c;
-    --accent-soft: rgba(194, 65, 12, 0.10);
-    --accent-border: rgba(194, 65, 12, 0.42);
-    --pass: #047857;
-    --pass-soft: rgba(4, 120, 87, 0.10);
+    --input: rgba(255, 255, 255, 0.62);
+    --border: rgba(15, 23, 42, 0.10);
+    --border-strong: rgba(15, 23, 42, 0.22);
+    --text: #18181B;
+    --text-muted: #52525B;
+    --text-dim: #71717A;
+    --accent: #B85028;
+    --accent-soft: rgba(184, 80, 40, 0.11);
+    --accent-border: rgba(184, 80, 40, 0.42);
+    --pass: #15803D;
+    --pass-soft: rgba(21, 128, 61, 0.11);
     --warn: #b45309;
-    --warn-soft: rgba(180, 83, 9, 0.10);
+    --warn-soft: rgba(180, 83, 9, 0.11);
     --fail: #dc2626;
     --fail-soft: rgba(220, 38, 38, 0.10);
-    --sky: #0284c7;
-    --sky-soft: rgba(2, 132, 199, 0.10);
+    --sky: #1D4ED8;
+    --sky-soft: rgba(29, 78, 216, 0.11);
     --neutral-bar: #64748b;
-    --grid-line: rgba(15, 23, 42, 0.05);
-    --glass-shadow: 0 16px 34px rgba(15, 23, 42, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    --grid-line: rgba(15, 23, 42, 0.045);
+    --glass-shadow: 0 12px 32px rgba(15, 23, 42, 0.06), 0 2px 6px rgba(15, 23, 42, 0.04), inset 0 1.5px 1px rgba(255, 255, 255, 0.96);
   }
 
   * {
@@ -773,6 +773,64 @@
     color: var(--text);
   }
 
+  .canvas-box {
+    position: relative;
+  }
+
+  .viz-float-tip {
+    position: absolute;
+    z-index: 25;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(4px) scale(0.97);
+    transition: opacity 140ms ease, transform 140ms ease;
+    min-width: 190px;
+    max-width: 280px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: var(--lg-surface, var(--surface));
+    backdrop-filter: var(--lg-blur, blur(20px) saturate(180%));
+    -webkit-backdrop-filter: var(--lg-blur, blur(20px) saturate(180%));
+    border: 1px solid var(--border-strong);
+    box-shadow: var(--glass-shadow);
+    color: var(--text);
+  }
+
+  .viz-float-tip.show {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  .viz-float-tip-tag {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 2px;
+  }
+
+  .viz-float-tip-title {
+    font-family: var(--font-display);
+    font-size: 13.5px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--text);
+  }
+
+  .viz-float-tip-meta {
+    margin-top: 4px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1.45;
+    color: var(--text-muted);
+  }
+
+  .svg-hit {
+    cursor: crosshair;
+  }
+
   .controls-3d-bar {
     display: flex;
     flex-wrap: wrap;
@@ -1191,6 +1249,7 @@
 
 <header class="topbar">
   <div class="brand">
+    <a class="back-link" href="../index.html">← Workbench</a>
     <div class="brand-mark">MHR-140</div>
     <div>
       <h1>4-City Indian High-Rise Statutory Compliance &amp; 3D Envelope Engine</h1>
@@ -1211,8 +1270,8 @@
       Blr 3.25 FAR Cap
     </button>
     <button class="btn" id="btnThemeToggle" aria-label="Toggle dark and light theme">
-      <svg class="icon" id="themeIcon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-      <span id="themeLabel">Light Mode</span>
+      <svg class="icon" id="themeIcon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <span id="themeLabel">Dark Mode</span>
     </button>
   </div>
 </header>
@@ -1468,6 +1527,10 @@
               <svg class="icon" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
               X-Ray Core &amp; Shell
             </button>
+            <button class="btn" id="btnPinLabels" aria-pressed="false" title="Toggle permanent 3D and 2D model labels">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>
+              Pin All Labels
+            </button>
             <button class="btn" id="btnZoomIn" aria-label="Zoom in 3D view">+</button>
             <button class="btn" id="btnZoomOut" aria-label="Zoom out 3D view">-</button>
           </div>
@@ -1482,6 +1545,7 @@
           <div class="hud-3d-right">
             <span class="badge pass" id="hud3dStatus">ENVELOPE COMPLIANT</span>
           </div>
+          <div class="viz-float-tip" id="site3dTooltip" role="status" aria-live="polite"></div>
         </div>
 
         <div class="legend-row">
@@ -1501,6 +1565,7 @@
           </div>
           <div class="canvas-box">
             <svg id="svgPlan" class="viz" viewBox="0 0 540 460"></svg>
+            <div class="viz-float-tip" id="plan2dTooltip" role="status" aria-live="polite"></div>
           </div>
           <div class="legend-row">
             <span class="legend-item"><span class="swatch" style="background: var(--warn);"></span> 6.0 m Fire Loop (9.0 m R)</span>
@@ -1518,6 +1583,7 @@
           </div>
           <div class="canvas-box">
             <svg id="svgSection" class="viz" viewBox="0 0 540 460"></svg>
+            <div class="viz-float-tip" id="sec2dTooltip" role="status" aria-live="polite"></div>
           </div>
           <div class="legend-row">
             <span class="legend-item"><span class="swatch" style="background: var(--fail);"></span> Refuge Deck (L04 / L17)</span>
@@ -1658,6 +1724,9 @@
   let activeAuthFilter = 'ALL';
   const checkedItems = new Set();
   let latestModel = null;
+  let pinAllLabels = false;
+  let hitRegions = [];
+  window.__mhr140HitRegions = hitRegions;
 
   // 3D Orbit Camera State
   const cam = {
@@ -1769,15 +1838,30 @@
     updateAll();
   });
 
-  // Theme Toggle
+  // Theme Toggle (synced with localStorage['mhr140-theme'])
+  function syncThemeButtonUI() {
+    const cur = document.documentElement.getAttribute('data-theme') || 'light';
+    if ($('themeLabel')) $('themeLabel').textContent = cur === 'dark' ? 'Light Mode' : 'Dark Mode';
+    if ($('themeIcon')) {
+      $('themeIcon').innerHTML = cur === 'dark'
+        ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>'
+        : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+    }
+  }
+  try {
+    const savedTheme = localStorage.getItem('mhr140-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+  } catch (_) {}
+  syncThemeButtonUI();
+
   $('btnThemeToggle').addEventListener('click', () => {
     const html = document.documentElement;
     const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
     html.setAttribute('data-theme', next);
-    $('themeLabel').textContent = next === 'dark' ? 'Light Mode' : 'Dark Mode';
-    $('themeIcon').innerHTML = next === 'dark'
-      ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>'
-      : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+    try { localStorage.setItem('mhr140-theme', next); } catch (_) {}
+    syncThemeButtonUI();
     if (latestModel) render3DScene(latestModel);
   });
 
@@ -1848,6 +1932,15 @@
     if (latestModel) render3DScene(latestModel);
   });
 
+  if ($('btnPinLabels')) {
+    $('btnPinLabels').addEventListener('click', () => {
+      pinAllLabels = !pinAllLabels;
+      $('btnPinLabels').classList.toggle('active', pinAllLabels);
+      $('btnPinLabels').setAttribute('aria-pressed', String(pinAllLabels));
+      if (latestModel) renderSiteAndSection(latestModel);
+    });
+  }
+
   $('btnZoomIn').addEventListener('click', () => {
     cam.zoom = Math.min(2.2, cam.zoom * 1.15);
     if (latestModel) render3DScene(latestModel);
@@ -1858,34 +1951,119 @@
     if (latestModel) render3DScene(latestModel);
   });
 
+  function showFloatTip(tipEl, containerEl, localX, localY, title, tag, meta) {
+    if (!tipEl || !containerEl) return;
+    tipEl.innerHTML = `<div class="viz-float-tip-tag">${tag || ''}</div><div class="viz-float-tip-title">${title || ''}</div><div class="viz-float-tip-meta">${meta || ''}</div>`;
+    tipEl.classList.add('show');
+    const cw = containerEl.clientWidth || 540;
+    const ch = containerEl.clientHeight || 420;
+    const tw = tipEl.offsetWidth || 220;
+    const th = tipEl.offsetHeight || 76;
+    const left = Math.max(10, Math.min(cw - tw - 10, localX + 14));
+    const top = Math.max(10, Math.min(ch - th - 10, localY - th - 10 < 10 ? localY + 14 : localY - th - 10));
+    tipEl.style.left = `${left}px`;
+    tipEl.style.top = `${top}px`;
+  }
+
+  function hideFloatTip(tipEl) {
+    if (tipEl) tipEl.classList.remove('show');
+  }
+
+  function hitTest3D(x, y) {
+    let best = null;
+    let bestScore = Infinity;
+    for (let i = 0; i < hitRegions.length; i++) {
+      const r = hitRegions[i];
+      if (x >= r.minX && x <= r.maxX && y >= r.minY && y <= r.maxY) {
+        // Prioritize smaller/inner elements and closer depth
+        const area = Math.max(1, (r.maxX - r.minX) * (r.maxY - r.minY));
+        const score = area * 0.001 + (r.priority || 5) * 100 - (r.depth || 0);
+        if (score < bestScore) {
+          bestScore = score;
+          best = r;
+        }
+      }
+    }
+    return best;
+  }
+
   const c3d = $('canvas3dSite');
+  const tip3d = $('site3dTooltip');
   if (c3d) {
     c3d.addEventListener('pointerdown', (e) => {
       cam.dragging = true;
       cam.lastX = e.clientX;
       cam.lastY = e.clientY;
+      const rect = c3d.getBoundingClientRect ? c3d.getBoundingClientRect() : { left: 0, top: 0 };
+      const hit = hitTest3D(e.clientX - rect.left, e.clientY - rect.top);
+      if (hit && !pinAllLabels) {
+        showFloatTip(tip3d, c3d.parentElement, e.clientX - rect.left, e.clientY - rect.top, hit.title, hit.tag, hit.meta);
+      } else {
+        hideFloatTip(tip3d);
+      }
       if (c3d.setPointerCapture) c3d.setPointerCapture(e.pointerId);
     });
     c3d.addEventListener('pointermove', (e) => {
-      if (!cam.dragging) return;
-      const dx = e.clientX - cam.lastX;
-      const dy = e.clientY - cam.lastY;
-      cam.lastX = e.clientX;
-      cam.lastY = e.clientY;
-      cam.yaw += dx * 0.008;
-      cam.pitch = Math.max(0.06, Math.min(Math.PI / 2 - 0.03, cam.pitch + dy * 0.007));
-      document.querySelectorAll('[data-cam]').forEach(b => b.classList.remove('active'));
-      if (latestModel) render3DScene(latestModel);
+      const rect = c3d.getBoundingClientRect ? c3d.getBoundingClientRect() : { left: 0, top: 0 };
+      const lx = e.clientX - rect.left;
+      const ly = e.clientY - rect.top;
+      if (cam.dragging) {
+        hideFloatTip(tip3d);
+        const dx = e.clientX - cam.lastX;
+        const dy = e.clientY - cam.lastY;
+        cam.lastX = e.clientX;
+        cam.lastY = e.clientY;
+        cam.yaw += dx * 0.008;
+        cam.pitch = Math.max(0.06, Math.min(Math.PI / 2 - 0.03, cam.pitch + dy * 0.007));
+        document.querySelectorAll('[data-cam]').forEach(b => b.classList.remove('active'));
+        if (latestModel) render3DScene(latestModel);
+        return;
+      }
+      const hit = hitTest3D(lx, ly);
+      if (hit) {
+        c3d.style.cursor = 'pointer';
+        showFloatTip(tip3d, c3d.parentElement, lx, ly, hit.title, hit.tag, hit.meta);
+      } else {
+        c3d.style.cursor = 'grab';
+        hideFloatTip(tip3d);
+      }
     });
     const endDrag = () => { cam.dragging = false; };
     c3d.addEventListener('pointerup', endDrag);
     c3d.addEventListener('pointercancel', endDrag);
+    c3d.addEventListener('pointerleave', () => { cam.dragging = false; hideFloatTip(tip3d); });
     c3d.addEventListener('wheel', (e) => {
       e.preventDefault();
+      hideFloatTip(tip3d);
       cam.zoom = Math.max(0.55, Math.min(2.2, cam.zoom * (e.deltaY < 0 ? 1.08 : 0.92)));
       if (latestModel) render3DScene(latestModel);
     }, { passive: false });
   }
+
+  function bindSvgHover(svgId, tipId) {
+    const svg = $(svgId);
+    const tip = $(tipId);
+    if (!svg || !tip) return;
+    const handleMove = (e) => {
+      const target = e.target && e.target.closest ? e.target.closest('[data-tip-title]') : null;
+      if (!target) { hideFloatTip(tip); return; }
+      const rect = svg.parentElement.getBoundingClientRect ? svg.parentElement.getBoundingClientRect() : { left: 0, top: 0 };
+      showFloatTip(
+        tip,
+        svg.parentElement,
+        e.clientX - rect.left,
+        e.clientY - rect.top,
+        target.getAttribute('data-tip-title'),
+        target.getAttribute('data-tip-tag'),
+        target.getAttribute('data-tip-meta')
+      );
+    };
+    svg.addEventListener('pointermove', handleMove);
+    svg.addEventListener('pointerdown', handleMove);
+    svg.addEventListener('pointerleave', () => hideFloatTip(tip));
+  }
+  bindSvgHover('svgPlan', 'plan2dTooltip');
+  bindSvgHover('svgSection', 'sec2dTooltip');
 
   // Checklist authority filters
   document.querySelectorAll('[data-auth]').forEach(btn => {
@@ -2393,6 +2571,35 @@
 
     const faces = [];
     const lines = [];
+    hitRegions = [];
+
+    function registerHitPoints(id, title, tag, meta, pts2d, priority = 5) {
+      if (!pts2d || !pts2d.length) return;
+      let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity, sumD = 0;
+      pts2d.forEach(p => {
+        if (p.sx < minX) minX = p.sx;
+        if (p.sy < minY) minY = p.sy;
+        if (p.sx > maxX) maxX = p.sx;
+        if (p.sy > maxY) maxY = p.sy;
+        sumD += (p.depth || 0);
+      });
+      hitRegions.push({
+        id, title, tag, meta,
+        minX: minX - 4, minY: minY - 4, maxX: maxX + 4, maxY: maxY + 4,
+        cx: (minX + maxX) / 2, cy: (minY + maxY) / 2,
+        depth: sumD / pts2d.length,
+        priority
+      });
+    }
+
+    function registerHitBox(id, title, tag, meta, cx, cy, z0, z1, w, d, priority = 3) {
+      const hw = w / 2, hd = d / 2;
+      const pts = [
+        [cx - hw, cy - hd, z0], [cx + hw, cy - hd, z0], [cx + hw, cy + hd, z0], [cx - hw, cy + hd, z0],
+        [cx - hw, cy - hd, z1], [cx + hw, cy - hd, z1], [cx + hw, cy + hd, z1], [cx - hw, cy + hd, z1]
+      ].map(p => project(p[0], p[1], p[2]));
+      registerHitPoints(id, title, tag, meta, pts, priority);
+    }
 
     function addBox(cx, cy, z0, z1, w, d, fill, stroke, alpha = 1, lineWidth = 1) {
       const hw = w / 2, hd = d / 2;
@@ -2435,6 +2642,14 @@
       project(-pW/2, -pD/2, 0), project(pW/2, -pD/2, 0),
       project(pW/2, pD/2, 0), project(-pW/2, pD/2, 0)
     ];
+    registerHitPoints(
+      'plot',
+      `${Math.round(pW)}×${Math.round(pD)} m Plot`,
+      'SITE BOUNDARY',
+      `Area ${m.plotArea.toLocaleString()} m² · Road ROW ${m.roadW} m`,
+      siteCorners,
+      9
+    );
     ctx.save();
     ctx.beginPath();
     siteCorners.forEach((pt, idx) => idx === 0 ? ctx.moveTo(pt.sx, pt.sy) : ctx.lineTo(pt.sx, pt.sy));
@@ -2469,6 +2684,14 @@
       project(-sbW/2, -sbD/2, 0.1), project(sbW/2, -sbD/2, 0.1),
       project(sbW/2, sbD/2, 0.1), project(-sbW/2, sbD/2, 0.1)
     ];
+    registerHitPoints(
+      'podium_setback',
+      'Podium Setback',
+      c.name.toUpperCase() + ' DCR',
+      `Req ${c.reqSetback.toFixed(1)} m · Actual ${m.minPodiumMargin.toFixed(1)} m (${c.podiumSetbackOk ? 'PASS' : 'BREACH'})`,
+      sbCorners,
+      8
+    );
     ctx.beginPath();
     sbCorners.forEach((pt, idx) => idx === 0 ? ctx.moveTo(pt.sx, pt.sy) : ctx.lineTo(pt.sx, pt.sy));
     ctx.closePath();
@@ -2496,9 +2719,17 @@
         loopPts.push([ccx + Math.cos(a) * rad, ccy + Math.sin(a) * rad, 0.15]);
       }
     });
+    const loopScreenPts = loopPts.map(wp => project(wp[0], wp[1], wp[2]));
+    registerHitPoints(
+      'fire_loop',
+      '6.0 m Fire Tender Loop',
+      'NBC PART 4 CL. 4.6/4.7',
+      `9.0 m inner radius · 45T ALP hardstanding · 4.5 m clear headroom`,
+      loopScreenPts,
+      7
+    );
     ctx.beginPath();
-    loopPts.forEach((wp, idx) => {
-      const sp = project(wp[0], wp[1], wp[2]);
+    loopScreenPts.forEach((sp, idx) => {
       if (idx === 0) ctx.moveTo(sp.sx, sp.sy);
       else ctx.lineTo(sp.sx, sp.sy);
     });
@@ -2525,10 +2756,12 @@
     // Podium (0 to 18.9 m)
     const podColor = c.podiumSetbackOk ? 'rgba(224, 90, 54, 0.78)' : 'rgba(239, 68, 68, 0.82)';
     addBox(0, 0, 0, m.podiumH, m.podiumW, m.podiumD, podColor, '#e05a36', massAlpha, 1.3);
+    registerHitBox('podium', 'Podium G–L03', 'RETAIL / COMMERCIAL PODIUM', `${m.podiumW.toFixed(1)}×${m.podiumD.toFixed(1)} m · +${m.podiumH.toFixed(1)} m · ${Math.round(m.retailBua).toLocaleString()} m² GFA`, 0, 0, 0, m.podiumH, m.podiumW, m.podiumD, 4);
 
     // L04 Transfer / Refuge #1 (+18.9 to +24.0 m)
     const zL04 = m.podiumH + ex;
     addBox(0, 0, zL04, zL04 + 5.1, 50.4, 33.6, 'rgba(239, 68, 68, 0.72)', '#ef4444', cam.xray ? 0.55 : 0.9, 1.2);
+    registerHitBox('l04_refuge', 'L04 Transfer/Refuge', 'DUAL TRANSFER & REFUGE', `+${m.podiumH.toFixed(1)} to +${(m.podiumH + 5.1).toFixed(1)} m · Open-to-air refuge + transfer girder`, 0, 0, zL04, zL04 + 5.1, 50.4, 33.6, 2);
 
     // Low-Rise Tower (L05-L16)
     const zLR0 = zL04 + 5.1 + ex * 0.6;
@@ -2536,30 +2769,37 @@
     addBox(0, 0, zLR0, zLR0 + lrH, 50.4, 33.6,
       isLight ? 'rgba(51, 65, 85, 0.72)' : 'rgba(148, 163, 184, 0.68)',
       isLight ? '#1e293b' : '#cbd5e1', massAlpha, 1.1);
+    registerHitBox('low_rise', 'Low-Rise Tower', `L05–L${4 + m.lrFloors} OFFICE PLATE`, `50.4×33.6 m (6×4 bays) · ${m.lrFloors} flrs @ 4.0 m · ${Math.round(m.lrFloors * 1693.44).toLocaleString()} m²`, 0, 0, zLR0, zLR0 + lrH, 50.4, 33.6, 3);
 
     // L17 Sky-Lobby / Outrigger & High-Rise Tower (L18-L32, 1-bay 8.4m West setback -> +4.2m X shift)
     let topZ = zLR0 + lrH;
     if (m.hasSkyLobby) {
       const zL17 = topZ + ex * 0.8;
       addBox(0, 0, zL17, zL17 + 5.6, 50.4, 33.6, 'rgba(239, 68, 68, 0.72)', '#ef4444', cam.xray ? 0.55 : 0.9, 1.2);
+      registerHitBox('l17_skylobby', 'L17 Sky-Lobby', 'OUTRIGGER & REFUGE #2', `+72.0 to +77.6 m · PHE pressure break + outrigger truss`, 0, 0, zL17, zL17 + 5.6, 50.4, 33.6, 2);
       const zHR0 = zL17 + 5.6 + ex * 0.6;
       const hrH = m.hrFloors * 4.0;
       addBox(4.2, 0, zHR0, zHR0 + hrH, 42.0, 33.6,
         isLight ? 'rgba(30, 41, 59, 0.75)' : 'rgba(203, 213, 225, 0.72)',
         isLight ? '#0f172a' : '#e2e8f0', massAlpha, 1.1);
+      registerHitBox('high_rise', 'High-Rise Tower', `L18–L${17 + m.hrFloors} SETBACK PLATE`, `42.0×33.6 m (5×4 bays) · ${m.hrFloors} flrs · Crown +${m.crownH.toFixed(1)} m`, 4.2, 0, zHR0, zHR0 + hrH, 42.0, 33.6, 3);
       // Crown (+2.4 m)
       addBox(4.2, 0, zHR0 + hrH, zHR0 + hrH + 2.4, 42.0, 33.6, 'rgba(224, 90, 54, 0.8)', '#e05a36', 0.85, 1.2);
       topZ = zHR0 + hrH + 2.4;
     }
 
     // Central RC Core (22.4 x 12.0 m) visible in X-Ray or Explode
+    registerHitBox('rc_core', 'RC Core', 'PRESSURIZED CORE (50 Pa)', `22.4×12.0 m · 2×1.5 m stairs (22.9 m sep.) · ${m.fireLifts} fire lifts`, 0, 0, 0, topZ, 22.4, 12.0, 1);
     if (cam.xray || cam.explode) {
       addBox(0, 0, 0, topZ, 22.4, 12.0, 'rgba(16, 185, 129, 0.52)', '#10b981', 0.58, 1.3);
     }
 
     // Allowable FAR & Setback Wireframe Envelope Shell
     const shellCol = envPass ? '#38bdf8' : '#ef4444';
-    addWireBox(0, 0, 0, c.allowHeight + (cam.explode ? ex * 3.0 : 0), sbW, sbD, shellCol, [6, 4], 1.6);
+    const shellH = c.allowHeight + (cam.explode ? ex * 3.0 : 0);
+    addWireBox(0, 0, 0, shellH, sbW, sbD, shellCol, [6, 4], 1.6);
+    registerHitBox('far_envelope', 'Allowable FAR Envelope', `${c.name.toUpperCase()} STATUTORY SHELL`, `${sbW.toFixed(1)}×${sbD.toFixed(1)} m × ${c.allowHeight.toFixed(1)} m max · FAR ${c.maxFar ? c.maxFar.toFixed(2) : 'Unlim.'}`, 0, 0, 0, shellH, sbW, sbD, 6);
+    window.__mhr140HitRegions = hitRegions;
 
     // Animated 45T Fire Tender on 3D Perimeter Loop
     const tIdx = Math.floor((animPhase * 4.2) % loopPts.length);
@@ -2596,20 +2836,22 @@
       ctx.restore();
     });
 
-    // Elevation Labels in 3D Space
-    const lblPts = [
-      { z: m.podiumH, txt: `Podium +${m.podiumH.toFixed(1)}m` },
-      { z: topZ, txt: `Crown +${m.crownH.toFixed(1)}m` },
-      { z: c.allowHeight, txt: `Shell Cap +${c.allowHeight.toFixed(1)}m` }
-    ];
-    ctx.save();
-    ctx.font = '600 11.5px "Fira Code", monospace';
-    lblPts.forEach(lp => {
-      const pt = project(sbW / 2 + 4, 0, lp.z);
-      ctx.fillStyle = isLight ? '#0f172a' : '#f8fafc';
-      ctx.fillText(lp.txt, pt.sx + 6, pt.sy + 4);
-    });
-    ctx.restore();
+    // Elevation Labels in 3D Space (shown only when Pin All Labels is ON)
+    if (pinAllLabels) {
+      const lblPts = [
+        { z: m.podiumH, txt: `Podium +${m.podiumH.toFixed(1)}m` },
+        { z: topZ, txt: `Crown +${m.crownH.toFixed(1)}m` },
+        { z: c.allowHeight, txt: `Shell Cap +${c.allowHeight.toFixed(1)}m` }
+      ];
+      ctx.save();
+      ctx.font = '600 11.5px "Fira Code", monospace';
+      lblPts.forEach(lp => {
+        const pt = project(sbW / 2 + 4, 0, lp.z);
+        ctx.fillStyle = isLight ? '#18181B' : '#f8fafc';
+        ctx.fillText(lp.txt, pt.sx + 6, pt.sy + 4);
+      });
+      ctx.restore();
+    }
   }
 
   function renderSiteAndSection(m) {
@@ -2631,53 +2873,63 @@
 
     let p = '';
     const roadH = Math.min(46, Math.max(22, m.roadW * scaleP * 0.45));
-    p += `<rect x="20" y="${py0 + pd + 8}" width="500" height="${roadH}" fill="var(--card-solid)" stroke="var(--border-strong)" stroke-width="1"/>`;
-    p += `<line x1="20" y1="${py0 + pd + 8 + roadH/2}" x2="520" y2="${py0 + pd + 8 + roadH/2}" stroke="var(--text-dim)" stroke-dasharray="10,8" stroke-width="1.2"/>`;
-    p += `<text x="270" y="${py0 + pd + 8 + roadH/2 + 4}" fill="var(--text)" font-size="10.5" font-weight="600" text-anchor="middle" font-family="Fira Code, monospace">ARTERIAL ROAD ROW: ${m.roadW}.0 m</text>`;
+    p += `<rect class="svg-hit" data-tip-tag="ARTERIAL ROAD" data-tip-title="Abutting Road ROW: ${m.roadW}.0 m" data-tip-meta="Drives FSI/FAR tier &amp; fire access" x="20" y="${py0 + pd + 8}" width="500" height="${roadH}" fill="var(--card-solid)" stroke="var(--border-strong)" stroke-width="1"/>`;
+    p += `<line x1="20" y1="${py0 + pd + 8 + roadH/2}" x2="520" y2="${py0 + pd + 8 + roadH/2}" stroke="var(--text-dim)" stroke-dasharray="10,8" stroke-width="1.2" pointer-events="none"/>`;
+    if (pinAllLabels) {
+      p += `<text x="270" y="${py0 + pd + 8 + roadH/2 + 4}" fill="var(--text)" font-size="10.5" font-weight="600" text-anchor="middle" font-family="Fira Code, monospace">ARTERIAL ROAD ROW: ${m.roadW}.0 m</text>`;
+    }
 
-    p += `<rect x="${px0}" y="${py0}" width="${pw}" height="${pd}" fill="none" stroke="var(--text)" stroke-width="1.8"/>`;
-    p += `<text x="${px0}" y="${py0 - 8}" fill="var(--text)" font-size="10.5" font-weight="600" font-family="Fira Code, monospace">PLOT: ${m.plotW.toFixed(1)} × ${m.plotD.toFixed(1)} m (${m.plotArea.toLocaleString()} m²)</text>`;
+    p += `<rect class="svg-hit" data-tip-tag="SITE BOUNDARY" data-tip-title="${Math.round(m.plotW)}×${Math.round(m.plotD)} m Plot" data-tip-meta="${m.plotW.toFixed(1)} × ${m.plotD.toFixed(1)} m (${m.plotArea.toLocaleString()} m²)" x="${px0}" y="${py0}" width="${pw}" height="${pd}" fill="transparent" stroke="var(--text)" stroke-width="1.8"/>`;
+    if (pinAllLabels) {
+      p += `<text x="${px0}" y="${py0 - 8}" fill="var(--text)" font-size="10.5" font-weight="600" font-family="Fira Code, monospace">PLOT: ${m.plotW.toFixed(1)} × ${m.plotD.toFixed(1)} m (${m.plotArea.toLocaleString()} m²)</text>`;
+    }
 
     const bwPx = m.bW * scaleP;
     const bdPx = m.bD * scaleP;
-    p += `<rect x="${cx - bwPx/2}" y="${cy - bdPx/2}" width="${bwPx}" height="${bdPx}" fill="var(--neutral-bar)" fill-opacity="0.12" stroke="var(--text-dim)" stroke-dasharray="5,4" stroke-width="1.2"/>`;
+    p += `<rect class="svg-hit" data-tip-tag="SUBSTRUCTURE" data-tip-title="B1/B2 Basement Footprint" data-tip-meta="${m.bW.toFixed(1)}×${m.bD.toFixed(1)} m · ${m.compartmentsPerLvl}×${m.compSizeEach} m² zones" x="${cx - bwPx/2}" y="${cy - bdPx/2}" width="${bwPx}" height="${bdPx}" fill="var(--neutral-bar)" fill-opacity="0.12" stroke="var(--text-dim)" stroke-dasharray="5,4" stroke-width="1.2"/>`;
 
     const fOff = 5.0 * scaleP;
     const fx = px0 + fOff, fy = py0 + fOff, fw = Math.max(12, pw - 2 * fOff), fd = Math.max(12, pd - 2 * fOff);
     const fRad = Math.min(fw / 4, fd / 4, 9.0 * scaleP);
-    p += `<rect x="${fx}" y="${fy}" width="${fw}" height="${fd}" rx="${fRad}" fill="none" stroke="var(--warn)" stroke-opacity="0.24" stroke-width="${6.0 * scaleP}"/>`;
-    p += `<rect x="${fx}" y="${fy}" width="${fw}" height="${fd}" rx="${fRad}" fill="none" stroke="var(--warn)" stroke-dasharray="6,4" stroke-width="1.2"/>`;
+    p += `<rect class="svg-hit" data-tip-tag="NBC PART 4 CL. 4.6/4.7" data-tip-title="6.0 m Fire Tender Loop" data-tip-meta="9.0 m inner radius · 45T ALP hardstanding" x="${fx}" y="${fy}" width="${fw}" height="${fd}" rx="${fRad}" fill="none" stroke="var(--warn)" stroke-opacity="0.24" stroke-width="${6.0 * scaleP}"/>`;
+    p += `<rect x="${fx}" y="${fy}" width="${fw}" height="${fd}" rx="${fRad}" fill="none" stroke="var(--warn)" stroke-dasharray="6,4" stroke-width="1.2" pointer-events="none"/>`;
 
     const podWpx = Math.min(pw - 8, m.podiumW * scaleP);
     const podDpx = Math.min(pd - 8, m.podiumD * scaleP);
     const podStroke = c.podiumSetbackOk ? 'var(--accent)' : 'var(--fail)';
-    p += `<rect x="${cx - podWpx/2}" y="${cy - podDpx/2}" width="${podWpx}" height="${podDpx}" fill="${podStroke}" fill-opacity="0.14" stroke="${podStroke}" stroke-width="1.8"/>`;
+    p += `<rect class="svg-hit" data-tip-tag="RETAIL PODIUM" data-tip-title="Podium G–L03 (${m.podiumW.toFixed(1)}×${m.podiumD.toFixed(1)} m)" data-tip-meta="Margin ${m.minPodiumMargin.toFixed(1)} m vs ${c.reqSetback.toFixed(1)} m req" x="${cx - podWpx/2}" y="${cy - podDpx/2}" width="${podWpx}" height="${podDpx}" fill="${podStroke}" fill-opacity="0.14" stroke="${podStroke}" stroke-width="1.8"/>`;
 
     const sbPx = c.reqSetback * scaleP;
     const ew = Math.max(0, pw - 2 * sbPx);
     const ed = Math.max(0, pd - 2 * sbPx);
     if (ew > 4 && ed > 4) {
       const envCol = (c.towerFits && c.podiumSetbackOk) ? 'var(--pass)' : 'var(--fail)';
-      p += `<rect x="${px0 + sbPx}" y="${py0 + sbPx}" width="${ew}" height="${ed}" fill="none" stroke="${envCol}" stroke-width="1.8" stroke-dasharray="6,3"/>`;
+      p += `<rect class="svg-hit" data-tip-tag="${c.name.toUpperCase()} SETBACK" data-tip-title="Podium Setback Envelope" data-tip-meta="${c.reqSetback.toFixed(1)} m all-round · Env ${c.envW.toFixed(1)}×${c.envD.toFixed(1)} m" x="${px0 + sbPx}" y="${py0 + sbPx}" width="${ew}" height="${ed}" fill="transparent" stroke="${envCol}" stroke-width="1.8" stroke-dasharray="6,3"/>`;
     }
 
     const lrWpx = Math.min(podWpx, 50.4 * scaleP);
     const lrDpx = Math.min(podDpx, 33.6 * scaleP);
-    p += `<rect x="${cx - lrWpx/2}" y="${cy - lrDpx/2}" width="${lrWpx}" height="${lrDpx}" fill="var(--pass)" fill-opacity="0.16" stroke="var(--pass)" stroke-width="1.4"/>`;
+    p += `<rect class="svg-hit" data-tip-tag="TOWER PLATE" data-tip-title="Low-Rise Tower (50.4×33.6 m)" data-tip-meta="6×4 structural bays (8.4 m grid) · ${m.lrFloors} flrs" x="${cx - lrWpx/2}" y="${cy - lrDpx/2}" width="${lrWpx}" height="${lrDpx}" fill="var(--pass)" fill-opacity="0.16" stroke="var(--pass)" stroke-width="1.4"/>`;
     if (m.hrFloors > 0) {
       const hrWpx = Math.min(lrWpx, 42.0 * scaleP);
       const hrDpx = Math.min(lrDpx, 33.6 * scaleP);
-      p += `<rect x="${cx - lrWpx/2 + (lrWpx - hrWpx)}" y="${cy - hrDpx/2}" width="${hrWpx}" height="${hrDpx}" fill="none" stroke="var(--text-muted)" stroke-width="1" stroke-dasharray="3,2"/>`;
+      p += `<rect class="svg-hit" data-tip-tag="UPPER TOWER" data-tip-title="High-Rise Tower (42.0×33.6 m)" data-tip-meta="1-bay (8.4 m) West setback · ${m.hrFloors} flrs" x="${cx - lrWpx/2 + (lrWpx - hrWpx)}" y="${cy - hrDpx/2}" width="${hrWpx}" height="${hrDpx}" fill="transparent" stroke="var(--text-muted)" stroke-width="1" stroke-dasharray="3,2"/>`;
     }
-    p += `<text x="${cx}" y="${cy - 4}" fill="var(--text)" font-size="10" font-weight="700" text-anchor="middle" font-family="Fira Code, monospace">TOWER 50.4×33.6m</text>`;
-    p += `<text x="${cx}" y="${cy + 10}" fill="var(--text-muted)" font-size="9" text-anchor="middle" font-family="Fira Code, monospace">PODIUM ${m.podiumW.toFixed(1)}×${m.podiumD.toFixed(1)}m</text>`;
+    if (pinAllLabels) {
+      p += `<text x="${cx}" y="${cy - 4}" fill="var(--text)" font-size="10" font-weight="700" text-anchor="middle" font-family="Fira Code, monospace">TOWER 50.4×33.6m</text>`;
+      p += `<text x="${cx}" y="${cy + 10}" fill="var(--text-muted)" font-size="9" text-anchor="middle" font-family="Fira Code, monospace">PODIUM ${m.podiumW.toFixed(1)}×${m.podiumD.toFixed(1)}m</text>`;
+    }
 
     p += `<line x1="${px0}" y1="${cy}" x2="${px0 + sbPx}" y2="${cy}" stroke="var(--fail)" stroke-width="1.5"/>`;
-    p += `<text x="${px0 + sbPx/2}" y="${cy - 5}" fill="var(--fail)" font-size="9.5" font-weight="700" text-anchor="middle" font-family="Fira Code, monospace" style="paint-order:stroke;stroke:var(--card-solid);stroke-width:3px">${c.reqSetback.toFixed(1)}m</text>`;
+    if (pinAllLabels) {
+      p += `<text x="${px0 + sbPx/2}" y="${cy - 5}" fill="var(--fail)" font-size="9.5" font-weight="700" text-anchor="middle" font-family="Fira Code, monospace" style="paint-order:stroke;stroke:var(--card-solid);stroke-width:3px">${c.reqSetback.toFixed(1)}m</text>`;
+    }
 
     const podTop = cy - podDpx / 2;
     p += `<line x1="${cx}" y1="${py0}" x2="${cx}" y2="${podTop}" stroke="var(--accent)" stroke-width="1.4"/>`;
-    p += `<text x="${cx + 6}" y="${(py0 + podTop)/2 + 3}" fill="var(--accent)" font-size="9.5" font-weight="700" font-family="Fira Code, monospace" style="paint-order:stroke;stroke:var(--card-solid);stroke-width:3px">${m.marginY.toFixed(1)}m</text>`;
+    if (pinAllLabels) {
+      p += `<text x="${cx + 6}" y="${(py0 + podTop)/2 + 3}" fill="var(--accent)" font-size="9.5" font-weight="700" font-family="Fira Code, monospace" style="paint-order:stroke;stroke:var(--card-solid);stroke-width:3px">${m.marginY.toFixed(1)}m</text>`;
+    }
 
     const perim = 2 * (fw + fd);
     const dist = (animPhase * 90) % perim;
@@ -2733,13 +2985,17 @@
     let s = '';
     s += `<rect x="20" y="${groundY}" width="500" height="${bDepthPx + 36}" fill="var(--card-solid)" stroke="none"/>`;
     s += `<line x1="16" y1="${groundY}" x2="524" y2="${groundY}" stroke="var(--pass)" stroke-width="2"/>`;
-    s += `<text x="24" y="${groundY - 6}" fill="var(--pass)" font-size="9.5" font-weight="700" font-family="Fira Code, monospace">NGL ±0.00 m (45T ALP Hardstanding)</text>`;
+    if (pinAllLabels) {
+      s += `<text x="24" y="${groundY - 6}" fill="var(--pass)" font-size="9.5" font-weight="700" font-family="Fira Code, monospace">NGL ±0.00 m (45T ALP Hardstanding)</text>`;
+    }
 
     const bLeft = secCx - podW/2 - 18, bRight = secCx + podW/2 + 18;
-    s += `<rect x="${bLeft}" y="${groundY}" width="${bRight - bLeft}" height="${bDepthPx}" fill="var(--accent)" fill-opacity="0.08" stroke="var(--border-strong)" stroke-width="1.5"/>`;
+    s += `<rect class="svg-hit" data-tip-tag="NBC CL. 4.5.2 &amp; 4.4.2.5" data-tip-title="B1/B2 Substructure (-9.2 m Raft)" data-tip-meta="${m.compartmentsPerLvl}×${m.compSizeEach} m² zones · ${m.smokeExtractM3s} m³/s @ 12 ACH" x="${bLeft}" y="${groundY}" width="${bRight - bLeft}" height="${bDepthPx}" fill="var(--accent)" fill-opacity="0.08" stroke="var(--border-strong)" stroke-width="1.5"/>`;
     s += `<line x1="${bLeft}" y1="${groundY + 23}" x2="${bRight}" y2="${groundY + 23}" stroke="var(--border-strong)" stroke-width="1"/>`;
-    s += `<text x="${bLeft + 6}" y="${groundY + 15}" fill="var(--text)" font-size="8.5" font-family="Fira Code, monospace">B1 (-3.8m): ${m.compartmentsPerLvl}×${m.compSizeEach}m²</text>`;
-    s += `<text x="${bLeft + 6}" y="${groundY + 38}" fill="var(--text-muted)" font-size="8.5" font-family="Fira Code, monospace">B2 (-9.2m Raft): ${m.smokeExtractM3s} m³/s</text>`;
+    if (pinAllLabels) {
+      s += `<text x="${bLeft + 6}" y="${groundY + 15}" fill="var(--text)" font-size="8.5" font-family="Fira Code, monospace">B1 (-3.8m): ${m.compartmentsPerLvl}×${m.compSizeEach}m²</text>`;
+      s += `<text x="${bLeft + 6}" y="${groundY + 38}" fill="var(--text-muted)" font-size="8.5" font-family="Fira Code, monospace">B2 (-9.2m Raft): ${m.smokeExtractM3s} m³/s</text>`;
+    }
 
     const off = (animPhase * 36) % 46;
     s += `<g id="animSmokeArrows" transform="translate(${off},0)">`;
@@ -2750,37 +3006,45 @@
     s += `</g>`;
 
     const podTopY = groundY - podHpx;
-    s += `<rect x="${secCx - podW/2}" y="${podTopY}" width="${podW}" height="${podHpx}" fill="var(--accent)" fill-opacity="0.14" stroke="var(--accent)" stroke-width="1.6"/>`;
-    s += `<text x="${secCx - podW/2 + 8}" y="${podTopY + 14}" fill="var(--text)" font-size="8.5" font-weight="600" font-family="Fira Code, monospace">PODIUM G–L03 (+18.9 m)</text>`;
+    s += `<rect class="svg-hit" data-tip-tag="PODIUM" data-tip-title="Podium G–L03 (+${m.podiumH.toFixed(1)} m)" data-tip-meta="${m.podiumW.toFixed(1)}×${m.podiumD.toFixed(1)} m · ${Math.round(m.retailBua).toLocaleString()} m² GFA" x="${secCx - podW/2}" y="${podTopY}" width="${podW}" height="${podHpx}" fill="var(--accent)" fill-opacity="0.14" stroke="var(--accent)" stroke-width="1.6"/>`;
+    if (pinAllLabels) {
+      s += `<text x="${secCx - podW/2 + 8}" y="${podTopY + 14}" fill="var(--text)" font-size="8.5" font-weight="600" font-family="Fira Code, monospace">PODIUM G–L03 (+18.9 m)</text>`;
+    }
 
     const l04TopY = podTopY - l04Px;
-    s += `<rect x="${secCx - lrW/2}" y="${l04TopY}" width="${lrW}" height="${l04Px}" fill="var(--fail)" fill-opacity="0.45" stroke="var(--fail)" stroke-width="1.2"/>`;
-    s += `<text x="${secCx + lrW/2 + 8}" y="${l04TopY + l04Px/2 + 3}" fill="var(--fail)" font-size="8.2" font-weight="700" font-family="Fira Code, monospace">L04 TRANSFER / REFUGE (+24.0 m)</text>`;
+    s += `<rect class="svg-hit" data-tip-tag="REFUGE &amp; TRANSFER" data-tip-title="L04 Transfer/Refuge (+24.0 m)" data-tip-meta="5.1 m structural transfer + open-to-air refuge" x="${secCx - lrW/2}" y="${l04TopY}" width="${lrW}" height="${l04Px}" fill="var(--fail)" fill-opacity="0.45" stroke="var(--fail)" stroke-width="1.2"/>`;
+    if (pinAllLabels) {
+      s += `<text x="${secCx + lrW/2 + 8}" y="${l04TopY + l04Px/2 + 3}" fill="var(--fail)" font-size="8.2" font-weight="700" font-family="Fira Code, monospace">L04 TRANSFER / REFUGE (+24.0 m)</text>`;
+    }
 
     const lrTopY = l04TopY - lrHpx;
-    s += `<rect x="${secCx - lrW/2}" y="${lrTopY}" width="${lrW}" height="${lrHpx}" fill="var(--card-solid)" stroke="var(--border-strong)" stroke-width="1.5"/>`;
+    s += `<rect class="svg-hit" data-tip-tag="LOW-RISE TOWER" data-tip-title="Low-Rise Tower (L05–L${4 + m.lrFloors})" data-tip-meta="50.4×33.6 m · ${m.lrFloors} flrs @ 4.0 m" x="${secCx - lrW/2}" y="${lrTopY}" width="${lrW}" height="${lrHpx}" fill="var(--card-solid)" stroke="var(--border-strong)" stroke-width="1.5"/>`;
 
     let curTopY = lrTopY;
     if (m.hasSkyLobby) {
       curTopY = lrTopY - l17Px;
-      s += `<rect x="${secCx - lrW/2}" y="${curTopY}" width="${lrW}" height="${l17Px}" fill="var(--fail)" fill-opacity="0.45" stroke="var(--fail)" stroke-width="1.2"/>`;
-      s += `<text x="${secCx + lrW/2 + 8}" y="${curTopY + l17Px/2 + 3}" fill="var(--fail)" font-size="8.2" font-weight="700" font-family="Fira Code, monospace">L17 SKY-LOBBY / OUTRIG (+77.6 m)</text>`;
+      s += `<rect class="svg-hit" data-tip-tag="OUTRIGGER &amp; REFUGE #2" data-tip-title="L17 Sky-Lobby (+77.6 m)" data-tip-meta="5.6 m mechanical/outrigger + PHE pressure break" x="${secCx - lrW/2}" y="${curTopY}" width="${lrW}" height="${l17Px}" fill="var(--fail)" fill-opacity="0.45" stroke="var(--fail)" stroke-width="1.2"/>`;
+      if (pinAllLabels) {
+        s += `<text x="${secCx + lrW/2 + 8}" y="${curTopY + l17Px/2 + 3}" fill="var(--fail)" font-size="8.2" font-weight="700" font-family="Fira Code, monospace">L17 SKY-LOBBY / OUTRIG (+77.6 m)</text>`;
+      }
     }
 
     const hrTopY = curTopY - hrHpx;
     if (m.hrFloors > 0) {
-      s += `<rect x="${secCx - hrW/2 + 13}" y="${hrTopY}" width="${hrW}" height="${hrHpx}" fill="var(--card-solid)" stroke="var(--border-strong)" stroke-width="1.5"/>`;
+      s += `<rect class="svg-hit" data-tip-tag="HIGH-RISE TOWER" data-tip-title="High-Rise Tower (L18–L${17 + m.hrFloors})" data-tip-meta="42.0×33.6 m · ${m.hrFloors} flrs · Crown +${m.crownH.toFixed(1)} m" x="${secCx - hrW/2 + 13}" y="${hrTopY}" width="${hrW}" height="${hrHpx}" fill="var(--card-solid)" stroke="var(--border-strong)" stroke-width="1.5"/>`;
     }
     const crownTopY = hrTopY - crownPx;
     s += `<rect x="${secCx - (m.hrFloors>0?hrW:lrW)/2 + (m.hrFloors>0?13:0)}" y="${crownTopY}" width="${m.hrFloors>0?hrW:lrW}" height="${crownPx}" fill="var(--border-strong)"/>`;
 
     const coreH = groundY - hrTopY;
-    s += `<rect x="${secCx - 14}" y="${hrTopY}" width="28" height="${coreH}" fill="var(--pass)" fill-opacity="0.14" stroke="var(--pass)" stroke-dasharray="3,2" stroke-width="1.2"/>`;
+    s += `<rect class="svg-hit" data-tip-tag="PRESSURIZED CORE" data-tip-title="RC Core (22.4×12.0 m)" data-tip-meta="50 Pa stair pressurization · ${m.fireLifts} fire lifts" x="${secCx - 14}" y="${hrTopY}" width="28" height="${coreH}" fill="var(--pass)" fill-opacity="0.14" stroke="var(--pass)" stroke-dasharray="3,2" stroke-width="1.2"/>`;
     const pulseY = (animPhase * 42) % Math.max(30, coreH);
     s += `<circle id="animCorePulse" data-top="${hrTopY}" data-h="${coreH}" cx="${secCx}" cy="${hrTopY + pulseY}" r="3" fill="var(--pass)"/>`;
 
-    s += `<rect x="${secCx - 28}" y="${groundY - 12}" width="56" height="12" fill="var(--fail)"/>`;
-    s += `<text x="${secCx}" y="${groundY - 3}" fill="#ffffff" font-size="7.5" font-weight="700" text-anchor="middle" font-family="Fira Code, monospace">50 Pa CUT-OFF</text>`;
+    s += `<rect class="svg-hit" data-tip-tag="FIRE CUT-OFF" data-tip-title="50 Pa Grade Cut-Off Vestibule" data-tip-meta="Separates B1/B2 stair pressurization at ±0.00 m" x="${secCx - 28}" y="${groundY - 12}" width="56" height="12" fill="var(--fail)"/>`;
+    if (pinAllLabels) {
+      s += `<text x="${secCx}" y="${groundY - 3}" fill="#ffffff" font-size="7.5" font-weight="700" text-anchor="middle" font-family="Fira Code, monospace">50 Pa CUT-OFF</text>`;
+    }
 
     s += `<line x1="66" y1="${crownTopY}" x2="66" y2="${groundY}" stroke="var(--text-muted)" stroke-width="1.2"/>`;
     s += `<line x1="60" y1="${crownTopY}" x2="72" y2="${crownTopY}" stroke="var(--text-muted)"/>`;

@@ -1,9 +1,17 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>India High-Rise &amp; Mixed-Use — Architectural Engineering Workbench</title>
+<script>
+  try {
+    var savedTheme = localStorage.getItem("mhr140-theme");
+    if (savedTheme === "dark" || savedTheme === "light") {
+      document.documentElement.setAttribute("data-theme", savedTheme);
+    }
+  } catch (_) {}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -12,52 +20,55 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
 <script src="assets/antigravity-sim.js" defer></script>
 <style>
-  :root {
-    --bg: #07080b;
-    --surface: rgba(16, 17, 22, 0.72);
-    --surface-2: rgba(25, 27, 35, 0.78);
-    --surface-solid: #101116;
-    --border: rgba(255, 255, 255, 0.10);
-    --border-strong: rgba(255, 255, 255, 0.24);
-    --text: #fafafa;
-    --muted: #a1a1aa;
-    --accent: #e05a36;
-    --accent-soft: rgba(224, 90, 54, 0.15);
+  :root,
+  html[data-theme="light"] {
+    --bg: #eef1f6;
+    --surface: rgba(255, 255, 255, 0.72);
+    --surface-2: rgba(255, 255, 255, 0.56);
+    --surface-solid: #ffffff;
+    --border: rgba(15, 23, 42, 0.10);
+    --border-strong: rgba(15, 23, 42, 0.22);
+    --text: #111827;
+    --muted: #4b5563;
+    --accent: #b85028;
+    --accent-soft: rgba(184, 80, 40, 0.11);
+    --pass: #15803d;
+    --pass-soft: rgba(21, 128, 61, 0.11);
+    --warn: #b45309;
+    --warn-soft: rgba(180, 83, 9, 0.11);
+    --fail: #b91c1c;
+    --fail-soft: rgba(185, 28, 28, 0.11);
+    --shadow-float: 0 18px 42px rgba(15, 23, 42, 0.07), 0 2px 8px rgba(15, 23, 42, 0.04), inset 0 1.5px 1px rgba(255, 255, 255, 0.96), inset 0 -1px 1px rgba(15, 23, 42, 0.04);
+    --grid-line: rgba(15, 23, 42, 0.045);
+    --glass-face: rgba(255, 255, 255, 0.58);
+    --glass-face-side: rgba(241, 245, 249, 0.52);
+    --glass-rim: rgba(255, 255, 255, 0.92);
+    --font-sans: 'Outfit', system-ui, -apple-system, sans-serif;
+    --font-mono: 'Fira Code', ui-monospace, monospace;
+  }
+
+  html[data-theme="dark"] {
+    --bg: #0b0d13;
+    --surface: rgba(22, 24, 32, 0.72);
+    --surface-2: rgba(30, 33, 44, 0.78);
+    --surface-solid: #141720;
+    --border: rgba(255, 255, 255, 0.14);
+    --border-strong: rgba(255, 255, 255, 0.28);
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --accent: #e06d44;
+    --accent-soft: rgba(224, 109, 68, 0.16);
     --pass: #22c55e;
     --pass-soft: rgba(34, 197, 94, 0.14);
     --warn: #f59e0b;
     --warn-soft: rgba(245, 158, 11, 0.14);
     --fail: #ef4444;
     --fail-soft: rgba(239, 68, 68, 0.14);
-    --shadow-float: 0 24px 54px rgba(0, 0, 0, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-    --grid-line: rgba(255, 255, 255, 0.038);
-    --orb-1: rgba(224, 90, 54, 0.16);
-    --orb-2: rgba(71, 85, 105, 0.18);
-    --font-sans: 'Outfit', system-ui, -apple-system, sans-serif;
-    --font-mono: 'Fira Code', ui-monospace, monospace;
-  }
-
-  html[data-theme="light"] {
-    --bg: #f5f5f3;
-    --surface: rgba(255, 255, 255, 0.78);
-    --surface-2: rgba(248, 248, 246, 0.90);
-    --surface-solid: #ffffff;
-    --border: rgba(24, 24, 27, 0.10);
-    --border-strong: rgba(24, 24, 27, 0.24);
-    --text: #18181b;
-    --muted: #52525b;
-    --accent: #bf4520;
-    --accent-soft: rgba(191, 69, 32, 0.10);
-    --pass: #15803d;
-    --pass-soft: rgba(21, 128, 61, 0.10);
-    --warn: #b45309;
-    --warn-soft: rgba(180, 83, 9, 0.10);
-    --fail: #b91c1c;
-    --fail-soft: rgba(185, 28, 28, 0.10);
-    --shadow-float: 0 20px 44px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.95);
-    --grid-line: rgba(24, 24, 27, 0.045);
-    --orb-1: rgba(191, 69, 32, 0.11);
-    --orb-2: rgba(100, 116, 139, 0.12);
+    --shadow-float: 0 24px 54px rgba(0, 0, 0, 0.44), 0 2px 10px rgba(0, 0, 0, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.16), inset 0 -1px 0 rgba(255, 255, 255, 0.05);
+    --grid-line: rgba(255, 255, 255, 0.04);
+    --glass-face: rgba(30, 34, 46, 0.66);
+    --glass-face-side: rgba(20, 23, 32, 0.72);
+    --glass-rim: rgba(255, 255, 255, 0.24);
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -70,73 +81,82 @@
   button, input, select { font-family: inherit; }
   button { cursor: pointer; }
   svg { max-width: 100%; height: auto; }
+  code {
+    font-family: var(--font-mono); font-size: 0.84em;
+    padding: 1px 5px; border-radius: 5px;
+    background: var(--surface-2); border: 1px solid var(--border);
+  }
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  section[id] { scroll-margin-top: 86px; }
+  section[id] { scroll-margin-top: 96px; }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after { transition: none !important; animation: none !important; }
   }
 
-  /* Spatial Backdrop */
-  .spatial-backdrop {
-    position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
-    background:
-      radial-gradient(760px circle at 14% 8%, var(--orb-1), transparent 64%),
-      radial-gradient(720px circle at 88% 72%, var(--orb-2), transparent 66%);
+  /* Floating Frosted-Glass Navbar (WWDC25 Liquid Glass) */
+  .nav-shell {
+    position: sticky; top: 12px; z-index: 50;
+    max-width: 1380px; margin: 12px auto 0; padding: 0 24px;
   }
-  .spatial-grid-bg {
-    position: absolute; inset: -16% -6%;
-    background-image:
-      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-    background-size: 48px 48px;
-    mask-image: radial-gradient(ellipse at center, black 45%, transparent 92%);
-  }
-
-  /* Sticky Top Navigation */
   .nav-wrap {
-    position: sticky; top: 0; z-index: 40;
-    background: var(--surface);
-    backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%);
-    border-bottom: 1px solid var(--border);
+    background: var(--lg-surface, var(--surface));
+    backdrop-filter: blur(22px) saturate(185%);
+    -webkit-backdrop-filter: blur(22px) saturate(185%);
+    border: 1px solid var(--lg-border, var(--border));
+    border-radius: 20px;
+    box-shadow: var(--lg-shadow, var(--shadow-float));
   }
   .nav-inner {
-    max-width: 1380px; margin: 0 auto; padding: 12px 28px;
-    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 10px 18px;
+    display: flex; align-items: center; justify-content: space-between; gap: 14px;
   }
-  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); }
+  .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; color: var(--text); }
   .brand-mark {
-    width: 36px; height: 36px; border-radius: 8px; border: 1px solid var(--border-strong);
-    background: var(--surface-2); display: grid; place-items: center; flex-shrink: 0;
+    width: 38px; height: 38px; border-radius: 12px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface-2);
+    box-shadow: inset 0 1px 0 var(--glass-rim);
+    display: grid; place-items: center; flex-shrink: 0; color: var(--accent);
   }
-  .brand-name { font-weight: 700; font-size: 0.98rem; letter-spacing: -0.01em; }
-  .brand-tag { font-family: var(--font-mono); font-size: 0.68rem; color: var(--muted); display: block; }
+  .brand-name { font-weight: 700; font-size: 0.98rem; letter-spacing: -0.015em; }
+  .brand-tag { font-family: var(--font-mono); font-size: 0.67rem; color: var(--muted); display: block; }
 
-  .nav-links { display: flex; align-items: center; gap: 4px; }
-  .nav-link {
-    padding: 8px 12px; border-radius: 7px; font-size: 0.86rem; font-weight: 500;
-    color: var(--muted); text-decoration: none; transition: color 150ms ease, background-color 150ms ease;
+  .nav-links {
+    display: flex; align-items: center; gap: 4px;
+    padding: 4px; border-radius: 999px;
+    background: var(--surface-2); border: 1px solid var(--border);
   }
-  .nav-link:hover { color: var(--text); background: var(--surface-2); }
+  .nav-link {
+    padding: 7px 14px; border-radius: 999px; font-size: 0.85rem; font-weight: 600;
+    color: var(--muted); text-decoration: none;
+    transition: color 160ms ease, background-color 160ms ease, transform 160ms ease;
+  }
+  .nav-link:hover { color: var(--text); background: var(--surface); }
 
   .nav-actions { display: flex; align-items: center; gap: 8px; }
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    min-height: 40px; padding: 0 15px; border-radius: 8px;
-    border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
-    font-size: 0.86rem; font-weight: 600; text-decoration: none;
-    transition: transform 180ms ease, border-color 180ms ease, background-color 180ms ease;
+    min-height: 40px; padding: 0 15px; border-radius: 12px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface-2);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    box-shadow: inset 0 1px 0 var(--glass-rim);
+    color: var(--text); font-size: 0.86rem; font-weight: 600; text-decoration: none;
+    transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease, background-color 180ms ease;
   }
-  .btn:hover { border-color: var(--border-strong); transform: translateY(-1px); }
-  .btn.primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+  .btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .btn.primary {
+    background: var(--accent); border-color: var(--accent); color: #ffffff;
+    box-shadow: 0 8px 20px rgba(184, 80, 40, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+  }
   .btn.primary:hover { filter: brightness(1.06); }
-  .btn.icon-only { width: 40px; padding: 0; }
+  .btn.icon-only { width: 40px; padding: 0; border-radius: 999px; }
 
   /* Main Container */
   main {
     position: relative; z-index: 1;
-    max-width: 1380px; margin: 0 auto; padding: 36px 28px 64px;
-    display: flex; flex-direction: column; gap: 40px; perspective: 1200px;
+    max-width: 1380px; margin: 0 auto; padding: 28px 24px 68px;
+    display: flex; flex-direction: column; gap: 36px; perspective: 1200px;
   }
 
   .eyebrow {
@@ -144,43 +164,74 @@
     text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent);
   }
   .glass-panel {
-    background: var(--surface);
-    backdrop-filter: blur(18px) saturate(135%); -webkit-backdrop-filter: blur(18px) saturate(135%);
-    border: 1px solid var(--border); border-radius: 14px; padding: 26px;
-    box-shadow: var(--shadow-float);
+    background: var(--lg-surface, var(--surface));
+    backdrop-filter: blur(22px) saturate(185%);
+    -webkit-backdrop-filter: blur(22px) saturate(185%);
+    border: 1px solid var(--lg-border, var(--border));
+    border-radius: 22px; padding: 28px;
+    box-shadow: var(--lg-shadow, var(--shadow-float));
   }
 
   /* Hero Landing Showcase */
   .hero {
-    display: grid; grid-template-columns: 1.18fr 0.92fr; gap: 28px; align-items: center;
-    padding: 18px 0 8px;
+    display: grid; grid-template-columns: 1.15fr 0.95fr; gap: 28px; align-items: center;
+    padding: 14px 0 4px;
   }
   .hero-copy h1 {
-    font-size: clamp(2.1rem, 4.1vw, 3.35rem);
-    font-weight: 800; line-height: 1.06; letter-spacing: -0.03em;
+    font-size: clamp(2.15rem, 4.1vw, 3.4rem);
+    font-weight: 800; line-height: 1.05; letter-spacing: -0.032em;
     margin: 12px 0 16px;
   }
   .hero-copy p {
-    font-size: 1.04rem; color: var(--muted); max-width: 54ch; margin-bottom: 24px;
+    font-size: 1.04rem; color: var(--muted); max-width: 55ch; margin-bottom: 24px;
   }
-  .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 26px; }
-  .hero-cta .btn { min-height: 46px; padding: 0 20px; font-size: 0.92rem; }
+  .hero-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 26px; }
+  .hero-cta .btn { min-height: 46px; padding: 0 20px; border-radius: 999px; font-size: 0.92rem; }
   .hero-stats {
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
     border-top: 1px solid var(--border); padding-top: 20px;
   }
-  .stat-v { font-family: var(--font-mono); font-size: 1.25rem; font-weight: 600; }
-  .stat-k { font-size: 0.78rem; color: var(--muted); }
+  .hero-stat-pill {
+    padding: 10px 12px; border-radius: 14px;
+    background: var(--surface-2); border: 1px solid var(--border);
+    box-shadow: inset 0 1px 0 var(--glass-rim);
+  }
+  .stat-v { font-family: var(--font-mono); font-size: 1.12rem; font-weight: 600; letter-spacing: -0.02em; }
+  .stat-k { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
 
-  /* 3D Volumetric Extruded Architectural Massing Tower */
+  /* 6-Face 3D Liquid Glass MHR-140 Tower */
   .iso-card { padding: 22px; display: flex; flex-direction: column; gap: 12px; }
   .iso-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
   .iso-stage {
-    position: relative; height: 295px; display: grid; place-items: center;
-    perspective: 1050px; overflow: hidden; cursor: grab; user-select: none;
-    border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2);
+    position: relative; height: 315px; display: grid; place-items: center;
+    perspective: 1100px; overflow: hidden; cursor: grab; user-select: none;
+    border: 1px solid var(--border); border-radius: 16px;
+    background: radial-gradient(circle at 50% 35%, var(--accent-soft), transparent 68%), var(--surface-2);
+    box-shadow: inset 0 1px 1px var(--glass-rim);
   }
   .iso-stage:active { cursor: grabbing; }
+  .iso-hint {
+    position: absolute; top: 10px; left: 12px; z-index: 4;
+    font-family: var(--font-mono); font-size: 0.66rem; color: var(--muted);
+    padding: 3px 9px; border-radius: 999px;
+    background: var(--surface); border: 1px solid var(--border);
+    pointer-events: none;
+  }
+  .iso-hover-tip {
+    position: absolute; left: 12px; right: 12px; bottom: 12px; z-index: 8;
+    padding: 10px 13px; border-radius: 12px;
+    background: var(--lg-surface, var(--surface));
+    backdrop-filter: blur(18px) saturate(180%);
+    -webkit-backdrop-filter: blur(18px) saturate(180%);
+    border: 1px solid var(--accent);
+    box-shadow: var(--lg-shadow, var(--shadow-float));
+    pointer-events: none; opacity: 0; transform: translateY(6px);
+    transition: opacity 140ms ease, transform 140ms ease;
+  }
+  .iso-hover-tip.visible { opacity: 1; transform: translateY(0); }
+  .iso-hover-title { font-size: 0.82rem; font-weight: 700; color: var(--text); }
+  .iso-hover-sub { font-family: var(--font-mono); font-size: 0.70rem; color: var(--muted); margin-top: 2px; }
+
   .iso-stack {
     position: relative; width: 140px; height: 140px;
     transform-style: preserve-3d;
@@ -190,7 +241,7 @@
   .iso-stack.dragging { transition: none; }
   .iso-stack.flat { transform: translateY(0px) rotateX(0deg) rotateZ(0deg) scale(1.06); }
   .iso-ground {
-    position: absolute; inset: -24px; border-radius: 8px;
+    position: absolute; inset: -24px; border-radius: 12px;
     border: 1px dashed var(--accent);
     background: repeating-linear-gradient(0deg, transparent 0 15px, var(--grid-line) 15px 16px),
                 repeating-linear-gradient(90deg, transparent 0 15px, var(--grid-line) 15px 16px);
@@ -204,7 +255,7 @@
   }
   .iso-core-face {
     position: absolute; inset: 0; border: 1px solid var(--accent);
-    background: var(--accent-soft); opacity: 0.9;
+    background: var(--accent-soft); opacity: 0.88;
   }
   .iso-core-face.top { transform: translateZ(var(--ch)); }
   .iso-core-face.front { height: var(--ch); top: auto; bottom: 0; transform-origin: bottom; transform: rotateX(-90deg); }
@@ -221,8 +272,9 @@
   .iso-face {
     position: absolute; inset: 0;
     border: 1px solid var(--border-strong);
-    background: var(--surface);
-    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    background: var(--glass-face);
+    box-shadow: inset 0 1px 0 var(--glass-rim);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
     transition: border-color 180ms ease, background-color 180ms ease;
   }
   .iso-prism:hover .iso-face, .iso-prism.selected .iso-face {
@@ -231,22 +283,24 @@
   }
   .iso-face.top {
     display: flex; align-items: center; justify-content: center;
-    font-family: var(--font-mono); font-size: 0.65rem; font-weight: 600;
+    font-family: var(--font-mono); font-size: 0.64rem; font-weight: 600;
     color: var(--text); text-align: center; padding: 4px;
     transform: translateZ(var(--h));
   }
   .iso-face.bottom { transform: rotateX(180deg); opacity: 0.45; }
   .iso-prism.selected .iso-face.top { color: var(--accent); }
-  .iso-face.front { height: var(--h); top: auto; bottom: 0; transform-origin: bottom; transform: rotateX(-90deg); opacity: 0.85; }
-  .iso-face.back { height: var(--h); bottom: auto; top: 0; transform-origin: top; transform: rotateX(90deg); opacity: 0.72; }
-  .iso-face.right { width: var(--h); left: auto; right: 0; transform-origin: right; transform: rotateY(90deg); opacity: 0.75; }
-  .iso-face.left { width: var(--h); right: auto; left: 0; transform-origin: left; transform: rotateY(-90deg); opacity: 0.65; }
+  .iso-face.front { height: var(--h); top: auto; bottom: 0; transform-origin: bottom; transform: rotateX(-90deg); background: var(--glass-face-side); }
+  .iso-face.back { height: var(--h); bottom: auto; top: 0; transform-origin: top; transform: rotateX(90deg); opacity: 0.75; }
+  .iso-face.right { width: var(--h); left: auto; right: 0; transform-origin: right; transform: rotateY(90deg); background: var(--glass-face-side); opacity: 0.85; }
+  .iso-face.left { width: var(--h); right: auto; left: 0; transform-origin: left; transform: rotateY(-90deg); opacity: 0.7; }
+
   .iso-readout {
-    padding: 12px 14px; border: 1px solid var(--border); border-radius: 8px;
-    background: var(--surface-2); display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    padding: 12px 14px; border: 1px solid var(--border); border-radius: 14px;
+    background: var(--surface-2); box-shadow: inset 0 1px 0 var(--glass-rim);
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
   }
-  .iso-readout-title { font-weight: 650; font-size: 0.88rem; }
-  .iso-readout-sub { font-family: var(--font-mono); font-size: 0.74rem; color: var(--muted); }
+  .iso-readout-title { font-weight: 700; font-size: 0.88rem; }
+  .iso-readout-sub { font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); }
 
   /* Section Headers */
   .sec-head {
@@ -259,22 +313,26 @@
   /* 10-City Selector */
   .city-strip { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
   .city-pill {
-    padding: 9px 14px; border-radius: 8px; border: 1px solid var(--border);
+    padding: 9px 14px; border-radius: 11px; border: 1px solid var(--border);
     background: var(--surface-2); color: var(--muted); font-size: 0.86rem; font-weight: 600;
+    box-shadow: inset 0 1px 0 var(--glass-rim);
     transition: 150ms ease;
   }
   .city-pill:hover { color: var(--text); border-color: var(--border-strong); }
   .city-pill.active { color: var(--text); border-color: var(--accent); background: var(--accent-soft); }
 
   .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-  .kpi { padding: 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); }
+  .kpi {
+    padding: 14px; border: 1px solid var(--border); border-radius: 14px;
+    background: var(--surface-2); box-shadow: inset 0 1px 0 var(--glass-rim);
+  }
   .kpi-k { font-family: var(--font-mono); font-size: 0.68rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
   .kpi-v { font-family: var(--font-mono); font-size: 1.15rem; font-weight: 600; margin-top: 4px; }
   .kpi-d { font-size: 0.78rem; color: var(--muted); margin-top: 3px; }
 
   .badge {
     display: inline-flex; align-items: center; font-family: var(--font-mono);
-    font-size: 0.7rem; font-weight: 600; padding: 4px 9px; border-radius: 5px; border: 1px solid transparent;
+    font-size: 0.7rem; font-weight: 600; padding: 4px 9px; border-radius: 7px; border: 1px solid transparent;
   }
   .badge.pass { color: var(--pass); background: var(--pass-soft); border-color: var(--pass); }
   .badge.warn { color: var(--warn); background: var(--warn-soft); border-color: var(--warn); }
@@ -283,20 +341,26 @@
   .flag-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 
   /* Collapsible 10-City Matrix */
-  .matrix-wrap { margin-top: 18px; display: none; overflow-x: auto; }
+  .matrix-wrap { margin-top: 18px; display: none; overflow-x: auto; border-radius: 12px; }
   .matrix-wrap.open { display: block; }
   table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
   th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; }
   th { font-family: var(--font-mono); font-size: 0.7rem; text-transform: uppercase; color: var(--muted); background: var(--surface-2); }
   td.mono { font-family: var(--font-mono); font-size: 0.8rem; }
 
-  /* Parametric Workbench Tabs */
-  .lab-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
-  .lab-tab {
-    padding: 8px 14px; border-radius: 8px; border: 1px solid var(--border);
-    background: var(--surface-2); color: var(--muted); font-size: 0.84rem; font-weight: 600;
+  /* Quick-Calc Lab Tabs */
+  .lab-tabs {
+    display: flex; flex-wrap: wrap; gap: 6px; padding: 4px;
+    border-radius: 14px; background: var(--surface-2); border: 1px solid var(--border);
   }
-  .lab-tab.active { color: var(--text); border-color: var(--accent); background: var(--accent-soft); }
+  .lab-tab {
+    padding: 8px 14px; border-radius: 10px; border: 1px solid transparent;
+    background: transparent; color: var(--muted); font-size: 0.84rem; font-weight: 600;
+  }
+  .lab-tab.active {
+    color: var(--text); border-color: var(--accent);
+    background: var(--surface); box-shadow: inset 0 1px 0 var(--glass-rim);
+  }
 
   .split-2 { display: grid; grid-template-columns: 1.08fr 1fr; gap: 22px; align-items: start; }
   .controls { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 6px; }
@@ -305,40 +369,44 @@
   .ctrl-val { font-family: var(--font-mono); font-weight: 600; color: var(--accent); }
   input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
   select {
-    padding: 9px 10px; border-radius: 8px; border: 1px solid var(--border);
+    padding: 9px 10px; border-radius: 10px; border: 1px solid var(--border);
     background: var(--surface-solid); color: var(--text); font-size: 0.86rem;
   }
   .svg-box {
-    width: 100%; border: 1px solid var(--border); border-radius: 10px;
-    background: var(--surface-2); padding: 14px; overflow: hidden;
+    width: 100%; border: 1px solid var(--border); border-radius: 16px;
+    background: var(--surface-2); box-shadow: inset 0 1px 0 var(--glass-rim);
+    padding: 14px; overflow: hidden;
   }
 
   /* Modules Gallery & Filter */
   .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; }
   .filter-btn {
-    padding: 7px 13px; border-radius: 7px; border: 1px solid var(--border);
+    padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border);
     background: var(--surface-2); color: var(--muted); font-size: 0.82rem; font-weight: 600;
   }
   .filter-btn.active { color: var(--text); border-color: var(--accent); background: var(--accent-soft); }
 
   .modules-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
   .mod-card {
-    grid-column: span 4; background: var(--surface);
-    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-    border: 1px solid var(--border); border-radius: 12px; padding: 20px;
-    box-shadow: var(--shadow-float);
+    grid-column: span 4;
+    background: var(--lg-surface, var(--surface));
+    backdrop-filter: blur(20px) saturate(175%); -webkit-backdrop-filter: blur(20px) saturate(175%);
+    border: 1px solid var(--lg-border, var(--border));
+    border-radius: 18px; padding: 22px;
+    box-shadow: var(--lg-shadow, var(--shadow-float));
     display: flex; flex-direction: column; gap: 12px;
     transition: transform 200ms ease, border-color 200ms ease;
   }
   .mod-card.wide { grid-column: span 6; }
   .mod-card:hover { border-color: var(--border-strong); transform: translateY(-3px); }
-  .mod-card h3 { font-size: 1.05rem; font-weight: 700; letter-spacing: -0.01em; }
+  .mod-card h3 { font-size: 1.06rem; font-weight: 700; letter-spacing: -0.01em; }
   .mod-desc { font-size: 0.85rem; color: var(--muted); }
   .mod-links { display: flex; flex-direction: column; gap: 7px; margin-top: auto; }
   .mod-link {
     display: flex; justify-content: space-between; align-items: center; gap: 10px;
-    padding: 9px 11px; border-radius: 7px; border: 1px solid var(--border);
-    background: var(--surface-2); color: var(--text); text-decoration: none; font-size: 0.82rem;
+    padding: 9px 12px; border-radius: 11px; border: 1px solid var(--border);
+    background: var(--surface-2); box-shadow: inset 0 1px 0 var(--glass-rim);
+    color: var(--text); text-decoration: none; font-size: 0.82rem;
     transition: border-color 150ms ease, transform 150ms ease;
   }
   .mod-link:hover { border-color: var(--accent); transform: translateX(2px); }
@@ -348,91 +416,134 @@
   /* References & Citations Panel */
   .ref-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
   .ref-card {
-    padding: 16px 18px; border: 1px solid var(--border); border-radius: 10px;
-    background: var(--surface-2); display: flex; flex-direction: column; gap: 9px;
+    padding: 18px 20px; border: 1px solid var(--border); border-radius: 16px;
+    background: var(--surface-2); box-shadow: inset 0 1px 0 var(--glass-rim);
+    display: flex; flex-direction: column; gap: 9px;
   }
-  .ref-card h3 { font-size: 0.96rem; font-weight: 700; letter-spacing: -0.01em; }
+  .ref-card h3 { font-size: 0.98rem; font-weight: 700; letter-spacing: -0.01em; }
   .ref-list { list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 0.82rem; color: var(--muted); }
   .ref-list li strong { color: var(--text); }
   .ref-eq {
     font-family: var(--font-mono); font-size: 0.74rem; color: var(--text);
-    background: var(--surface); border: 1px solid var(--border); border-radius: 7px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
     padding: 8px 10px; line-height: 1.5; overflow-x: auto;
   }
 
+  /* Liquid Glass Markdown Reader Modal */
+  .md-modal-backdrop {
+    position: fixed; inset: 0; z-index: 120;
+    background: rgba(15, 23, 42, 0.42);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    display: none; align-items: center; justify-content: center; padding: 20px;
+  }
+  .md-modal-backdrop.open { display: flex; }
+  .md-modal-card {
+    width: min(880px, 100%); max-height: 86vh;
+    background: var(--lg-surface, var(--surface));
+    backdrop-filter: blur(26px) saturate(190%); -webkit-backdrop-filter: blur(26px) saturate(190%);
+    border: 1px solid var(--lg-border, var(--border-strong));
+    border-radius: 22px; box-shadow: var(--lg-shadow, var(--shadow-float));
+    display: flex; flex-direction: column; overflow: hidden;
+  }
+  .md-modal-head {
+    padding: 16px 22px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    background: var(--surface-2);
+  }
+  .md-modal-title { font-weight: 700; font-size: 0.98rem; }
+  .md-modal-path { font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); }
+  .md-modal-body {
+    padding: 22px 26px; overflow-y: auto; font-size: 0.92rem; line-height: 1.65;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .md-modal-body h1, .md-modal-body h2, .md-modal-body h3 { margin-top: 8px; letter-spacing: -0.015em; }
+  .md-modal-body pre {
+    font-family: var(--font-mono); font-size: 0.78rem; padding: 12px 14px;
+    border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border); overflow-x: auto;
+  }
+  .md-modal-body ul, .md-modal-body ol { padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+  .md-modal-body blockquote {
+    border-left: 3px solid var(--accent); padding: 6px 12px;
+    background: var(--surface-2); border-radius: 0 8px 8px 0; color: var(--muted);
+  }
+  .md-modal-body table { margin: 6px 0; }
+
   footer {
     position: relative; z-index: 1;
-    border-top: 1px solid var(--border); padding: 26px 28px;
+    border-top: 1px solid var(--border); padding: 26px 24px;
     max-width: 1380px; margin: 0 auto;
     display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;
     font-size: 0.82rem; color: var(--muted);
   }
   .footer-code { font-family: var(--font-mono); font-size: 0.74rem; }
 
-  @media (max-width: 1060px) {
-    .hero { grid-template-columns: 1fr; }
+  @media (max-width: 960px) {
+    .nav-shell { padding: 0 14px; top: 8px; margin-top: 8px; }
     .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
     .split-2 { grid-template-columns: 1fr; }
     .mod-card, .mod-card.wide { grid-column: span 6; }
+    .btn, .city-pill, .lab-tab, .filter-btn, .mod-link, select { min-height: 44px; }
   }
   @media (max-width: 768px) {
     body { font-size: 15px; }
-    .nav-inner { padding: 10px 14px; }
+    .nav-inner { padding: 10px 12px; }
     .brand-tag { display: none; }
     main { padding: 18px 14px 48px; gap: 24px; }
-    .glass-panel { padding: 18px; }
+    .glass-panel { padding: 18px; border-radius: 18px; }
     .hero-stats, .kpi-grid { grid-template-columns: repeat(2, 1fr); }
     .controls, .ref-grid { grid-template-columns: 1fr; }
     .city-strip, .lab-tabs, .filter-bar {
       flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px;
     }
     .city-pill, .lab-tab, .filter-btn { flex: 0 0 auto; white-space: nowrap; min-height: 44px; }
-    .btn, .mod-link, select { min-height: 44px; }
     select, input[type="number"], input[type="text"] { font-size: 16px !important; }
     .mod-card, .mod-card.wide { grid-column: span 12; }
-    .iso-stage { height: 210px; }
+    .iso-stage { height: 235px; }
     footer { padding: 20px 14px; }
   }
   @media (max-width: 440px) {
     .hero-stats, .kpi-grid { grid-template-columns: 1fr; }
   }
 </style>
+<style>.nav-actions a, .nav-links a, .nav-pills a, .hero-kpi strong, .kpi-val, .metric-val { white-space: nowrap; }</style>
 </head>
 <body>
-<div class="spatial-backdrop" aria-hidden="true">
-  <div class="spatial-grid-bg" id="parallaxGrid"></div>
+<div class="ag-backdrop" aria-hidden="true">
+  <div class="ag-backdrop-grid" id="agParallaxGrid"></div>
 </div>
 
-<div class="nav-wrap">
-  <div class="nav-inner">
-    <a class="brand" href="#top">
-      <div class="brand-mark" aria-hidden="true">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l7-4v18M19 21V11l-7-4M9 9h.01M9 12h.01M9 15h.01M9 18h.01"/></svg>
-      </div>
-      <div>
-        <span class="brand-name">India High-Rise Workbench</span>
-        <span class="brand-tag">MIXED-USE · 2B PARKING · OPEN SOURCE</span>
-      </div>
-    </a>
-
-    <nav class="nav-links" aria-label="Primary sections">
-      <a class="nav-link" href="#cities">10 Cities</a>
-      <a class="nav-link" href="#lab">Feasibility Lab</a>
-      <a class="nav-link" href="#modules">7 Modules</a>
-      <a class="nav-link" href="#references">References</a>
-      <a class="nav-link" href="graphify-out/graph.html" target="_blank" rel="noopener">Knowledge Graph</a>
-    </nav>
-
-    <div class="nav-actions">
-      <a class="btn" href="https://github.com/lobhasjaywant-png/MIX-USED-BUILDINGS-HIGH-RISE-" target="_blank" rel="noopener" aria-label="GitHub Repository">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
-        GitHub
+<div class="nav-shell">
+  <header class="nav-wrap">
+    <div class="nav-inner">
+      <a class="brand" href="#top">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l7-4v18M19 21V11l-7-4M9 9h.01M9 12h.01M9 15h.01M9 18h.01"/></svg>
+        </div>
+        <div>
+          <span class="brand-name">India High-Rise Workbench</span>
+          <span class="brand-tag">MHR-140 · MIXED-USE · 2B PARKING · OPEN SOURCE</span>
+        </div>
       </a>
-      <button class="btn icon-only" id="themeBtn" aria-label="Toggle Light/Dark Theme" title="Toggle Theme">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-      </button>
+
+      <nav class="nav-links" aria-label="Primary sections">
+        <a class="nav-link" href="#tower">3D Tower</a>
+        <a class="nav-link" href="#lab">Quick-Calc</a>
+        <a class="nav-link" href="#modules">Modules</a>
+        <a class="nav-link" href="#references">References</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn icon-only" id="themeBtn" aria-label="Toggle Light/Dark Theme" title="Toggle Light/Dark Theme">
+          <svg id="themeIconSun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <a class="btn" href="https://github.com/lobhasjaywant-png/MIX-USED-BUILDINGS-HIGH-RISE-" target="_blank" rel="noopener" aria-label="GitHub Repository">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+          GitHub
+        </a>
+      </div>
     </div>
-  </div>
+  </header>
 </div>
 
 <main id="top">
@@ -443,30 +554,31 @@
       <h1>High-Rise Mixed-Use Systems for Indian Metropolises</h1>
       <p>Verify local DCR floor area caps, IS 875 crown wind suction, IS 1893 seismic drift, NBC basement fire compartments, ECBC shading, and EN 15978 carbon across ten Indian cities in one browser workbench.</p>
       <div class="hero-cta">
-        <a class="btn primary" href="#lab">Launch Feasibility Lab</a>
-        <a class="btn" href="#modules">Explore 16 Simulators</a>
-        <a class="btn" href="graphify-out/graph.html" target="_blank" rel="noopener">Open Mind Map</a>
+        <a class="btn primary" href="#lab">Launch Quick-Calc</a>
+        <a class="btn" href="#modules">Explore 17 Simulators</a>
+        <a class="btn" href="graphify-out/graph.html">Open Knowledge Graph</a>
       </div>
       <div class="hero-stats">
-        <div><div class="stat-v">10</div><div class="stat-k">Indian Cities</div></div>
-        <div><div class="stat-v">16</div><div class="stat-k">Interactive Tools</div></div>
-        <div><div class="stat-v">140 m</div><div class="stat-k">Ref. Prototype</div></div>
-        <div><div class="stat-v">314</div><div class="stat-k">Graph Nodes</div></div>
+        <div class="hero-stat-pill"><div class="stat-v">55,036.8 m²</div><div class="stat-k">GFA</div></div>
+        <div class="hero-stat-pill"><div class="stat-v">71,971.2 m²</div><div class="stat-k">BUA</div></div>
+        <div class="hero-stat-pill"><div class="stat-v">+140.0 m</div><div class="stat-k">Crown</div></div>
+        <div class="hero-stat-pill"><div class="stat-v">FAR 5.27</div><div class="stat-k">MHR-140 Benchmark</div></div>
       </div>
     </div>
 
-    <div class="glass-panel iso-card hero-reveal">
+    <div class="glass-panel iso-card hero-reveal" id="tower">
       <div class="iso-top">
         <div>
           <div class="eyebrow">Interactive 3D Section</div>
           <h2 style="font-size:1.08rem;font-weight:700;">MHR-140 Spatial Strata</h2>
         </div>
         <div style="display:flex;gap:6px;">
-          <button class="btn" id="explodeBtn" onclick="toggleExplode()" style="min-height:34px;padding:0 10px;font-size:0.78rem;">Explode</button>
-          <button class="btn" id="flatBtn" onclick="toggleFlat()" style="min-height:34px;padding:0 10px;font-size:0.78rem;">Plan</button>
+          <button class="btn" id="explodeBtn" onclick="toggleExplode()" style="min-height:36px;padding:0 12px;font-size:0.78rem;">Explode</button>
+          <button class="btn" id="flatBtn" onclick="toggleFlat()" style="min-height:36px;padding:0 12px;font-size:0.78rem;">Plan</button>
         </div>
       </div>
       <div class="iso-stage" id="isoStageBox" title="Drag to orbit 360° in 3D space">
+        <div class="iso-hint">Drag to orbit 360° · Hover strata</div>
         <div class="iso-stack" id="isoStack">
           <div class="iso-ground"></div>
           <div class="iso-core-spine">
@@ -491,13 +603,17 @@
             <div class="iso-face top">Crown +140m</div><div class="iso-face bottom"></div><div class="iso-face front"></div><div class="iso-face back"></div><div class="iso-face right"></div><div class="iso-face left"></div>
           </div>
         </div>
+        <div class="iso-hover-tip" id="isoHoverTip" role="status" aria-live="polite">
+          <div class="iso-hover-title" id="isoHoverTitle"></div>
+          <div class="iso-hover-sub" id="isoHoverSub"></div>
+        </div>
       </div>
       <div class="iso-readout" id="isoReadout">
         <div>
-          <div class="iso-readout-title" id="isoTitle">L17 · Outrigger, Sky-Lobby &amp; PHE Transfer (+72.0 m)</div>
+          <div class="iso-readout-title" id="isoTitle">L17 · Outrigger, Sky-Lobby &amp; PHE Transfer (+77.6 m)</div>
           <div class="iso-readout-sub" id="isoSub">5.60 m F2F · E350 steel outrigger (-70.6% drift) + Titanium PHE pressure break</div>
         </div>
-        <a class="btn" id="isoJumpBtn" href="02_Structures_Tectonics/structural_tectonics_excavation_visualizer.html" target="_blank" rel="noopener" style="min-height:34px;padding:0 10px;font-size:0.76rem;flex-shrink:0;">Open Sim</a>
+        <a class="btn" id="isoJumpBtn" href="02_Structures_Tectonics/structural_tectonics_excavation_visualizer.html" style="min-height:36px;padding:0 12px;font-size:0.78rem;flex-shrink:0;">Open Sim</a>
       </div>
     </div>
   </section>
@@ -536,12 +652,12 @@
     </div>
   </section>
 
-  <!-- CHAPTER 02: INTERACTIVE FEASIBILITY LAB -->
+  <!-- CHAPTER 02: QUICK-CALC LAB -->
   <section class="glass-panel anim-panel" id="lab">
     <div class="sec-head">
       <div>
         <div class="eyebrow">02 · Live Parametric Sizing</div>
-        <h2>Feasibility, Envelope &amp; Carbon Lab</h2>
+        <h2>Quick-Calc Lab: Feasibility, Envelope &amp; Carbon</h2>
         <p>Test massing, wind suction, basement fire compartmentation, ECBC shading, and upfront embodied carbon against your selected city.</p>
       </div>
       <div class="lab-tabs" role="tablist">
@@ -650,13 +766,13 @@
     </div>
   </section>
 
-  <!-- CHAPTER 03: 7 ARCHITECTURAL MODULES & 16 SIMULATORS -->
+  <!-- CHAPTER 03: 7 ARCHITECTURAL MODULES & SIMULATORS -->
   <section id="modules">
     <div class="sec-head">
       <div>
         <div class="eyebrow">03 · Deep Engineering Library</div>
         <h2>7 Architectural Systems &amp; Interactive Simulators</h2>
-        <p>Launch any standalone HTML simulator, CAD-hatched wall section, or technical reference guide below.</p>
+        <p>Launch any standalone simulator or diagram in the same tab, or open technical Markdown guides in the Liquid Glass reader.</p>
       </div>
       <div class="filter-bar" id="filterBar">
         <button class="filter-btn active" data-filter="ALL" onclick="setFilter('ALL')">All Files</button>
@@ -750,6 +866,20 @@
     </div>
   </section>
 </main>
+
+<!-- Liquid Glass Markdown Reader Modal (ONLY for .md files) -->
+<div class="md-modal-backdrop" id="mdModal" role="dialog" aria-modal="true" aria-labelledby="mdModalTitle">
+  <div class="md-modal-card">
+    <div class="md-modal-head">
+      <div>
+        <div class="md-modal-title" id="mdModalTitle">Technical Guide</div>
+        <div class="md-modal-path" id="mdModalPath"></div>
+      </div>
+      <button class="btn" id="mdModalClose" type="button" aria-label="Close Markdown Reader" style="min-height:36px;padding:0 14px;">Close</button>
+    </div>
+    <div class="md-modal-body" id="mdModalBody"></div>
+  </div>
+</div>
 
 <footer>
   <div>India High-Rise &amp; Mixed-Use Open Workbench · MIT License</div>
@@ -944,7 +1074,28 @@ function toggleFlat() {
 (() => {
   const box = document.getElementById("isoStageBox");
   const st = document.getElementById("isoStack");
-  if (!box || !st || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const tip = document.getElementById("isoHoverTip");
+  const tipTitle = document.getElementById("isoHoverTitle");
+  const tipSub = document.getElementById("isoHoverSub");
+
+  if (box && tip) {
+    box.querySelectorAll(".iso-prism").forEach(prism => {
+      prism.addEventListener("pointerenter", () => {
+        const idx = +prism.dataset.idx;
+        const s = STRATA[idx];
+        if (!s) return;
+        tipTitle.textContent = s.title;
+        tipSub.textContent = s.sub;
+        tip.classList.add("visible");
+      });
+      prism.addEventListener("pointerleave", () => {
+        tip.classList.remove("visible");
+      });
+    });
+    box.addEventListener("pointerleave", () => tip.classList.remove("visible"));
+  }
+
+  if (!box || !st || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
   let rotX = 62, rotZ = -42, dragging = false, sx = 0, sy = 0;
   const apply = () => {
     if (!isFlat) st.style.transform = `translateY(24px) rotateX(${rotX}deg) rotateZ(${rotZ}deg)`;
@@ -953,7 +1104,7 @@ function toggleFlat() {
     if (e.target.closest(".iso-prism") || isFlat) return;
     dragging = true; sx = e.clientX; sy = e.clientY;
     st.classList.add("dragging");
-    box.setPointerCapture(e.pointerId);
+    if (box.setPointerCapture) box.setPointerCapture(e.pointerId);
   });
   box.addEventListener("pointermove", (e) => {
     if (!dragging || isFlat) return;
@@ -978,7 +1129,7 @@ function switchLab(tab) {
   document.getElementById("labEnv").style.display = tab === "env" ? "block" : "none";
   document.getElementById("tabBtnMass").classList.toggle("active", tab === "mass");
   document.getElementById("tabBtnEnv").classList.toggle("active", tab === "env");
-  if (window.agSyncControls) requestAnimationFrame(window.agSyncControls);
+  if (window.agSyncControls && window.requestAnimationFrame) requestAnimationFrame(window.agSyncControls);
 }
 
 function setFilter(f) {
@@ -1238,6 +1389,80 @@ function updateAll() {
   `;
 }
 
+function escapeHtml(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function renderSimpleMarkdown(md) {
+  const lines = md.replace(/\r\n/g, "\n").split("\n");
+  let out = [], inCode = false, inList = false;
+  const closeList = () => { if (inList) { out.push("</ul>"); inList = false; } };
+  const inlineFmt = (txt) => escapeHtml(txt)
+    .replace(/`([^`]+)`/g, "<code>$1</code>")
+    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+    .replace(/\*([^*]+)\*/g, "<em>$1</em>");
+
+  for (const line of lines) {
+    if (line.trim().startsWith("```")) {
+      closeList();
+      out.push(inCode ? "</pre>" : "<pre>");
+      inCode = !inCode;
+      continue;
+    }
+    if (inCode) { out.push(escapeHtml(line) + "\n"); continue; }
+    const mHead = line.match(/^(#{1,3})\s+(.*)$/);
+    if (mHead) {
+      closeList();
+      const lvl = mHead[1].length;
+      out.push(`<h${lvl}>${inlineFmt(mHead[2])}</h${lvl}>`);
+    } else if (line.trim().startsWith("- ") || line.trim().startsWith("* ")) {
+      if (!inList) { out.push("<ul>"); inList = true; }
+      out.push(`<li>${inlineFmt(line.trim().slice(2))}</li>`);
+    } else if (line.trim().startsWith("> ")) {
+      closeList();
+      out.push(`<blockquote>${inlineFmt(line.trim().slice(2))}</blockquote>`);
+    } else if (line.trim() === "") {
+      closeList();
+    } else {
+      closeList();
+      out.push(`<p>${inlineFmt(line)}</p>`);
+    }
+  }
+  closeList();
+  if (inCode) out.push("</pre>");
+  return out.join("\n");
+}
+
+function openMdModal(href, title) {
+  const modal = document.getElementById("mdModal");
+  const body = document.getElementById("mdModalBody");
+  document.getElementById("mdModalTitle").textContent = title;
+  document.getElementById("mdModalPath").textContent = href;
+  body.innerHTML = "<p>Loading technical guide...</p>";
+  modal.classList.add("open");
+
+  if (typeof fetch !== "function") {
+    body.innerHTML = `<p>Direct preview unavailable. <a class="btn" href="${href}">Open Markdown File</a></p>`;
+    return;
+  }
+  fetch(href)
+    .then(r => { if (!r.ok) throw new Error(r.statusText); return r.text(); })
+    .then(txt => { body.innerHTML = renderSimpleMarkdown(txt); })
+    .catch(() => {
+      body.innerHTML = `<p>Local file preview requires a local HTTP server (e.g. <code>python -m http.server</code>).</p><p><a class="btn" href="${href}">Open ${escapeHtml(href)} directly</a></p>`;
+    });
+}
+
+function closeMdModal() {
+  document.getElementById("mdModal").classList.remove("open");
+}
+
+document.getElementById("mdModalClose").addEventListener("click", closeMdModal);
+document.getElementById("mdModal").addEventListener("click", (e) => {
+  if (e.target.id === "mdModal") closeMdModal();
+});
+window.addEventListener("keydown", (e) => { if (e.key === "Escape") closeMdModal(); });
+
 function renderModules() {
   const html = MODULES.map(m => {
     const filtered = m.links.filter(l => {
@@ -1257,16 +1482,23 @@ function renderModules() {
         <p class="mod-desc">${m.desc}</p>
         <div class="mod-links">
           ${filtered.map(l => `
-            <a class="mod-link" href="${l.href}" target="_blank" rel="noopener">
+            <a class="mod-link" href="${l.tag === 'MD' ? 'learn.html?doc=' + encodeURIComponent(l.href) : l.href}" data-tag="${l.tag}" data-label="${l.label}">
               <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${l.label}</span>
-              <span class="badge ${l.tag === 'SIM' || l.tag === 'GRAPH' ? 'pass' : 'neutral'}">${l.tag}</span>
+              <span class="badge ${l.tag === 'SIM' || l.tag === 'GRAPH' ? 'pass' : 'neutral'}">${l.tag === 'MD' ? 'TUTORIAL' : l.tag}</span>
             </a>
           `).join("")}
         </div>
       </article>
     `;
   }).join("");
-  document.getElementById("modulesGrid").innerHTML = html;
+  const grid = document.getElementById("modulesGrid");
+  grid.innerHTML = html;
+  grid.querySelectorAll('.mod-link[data-tag="PY"]').forEach(a => {
+    a.addEventListener("click", (e) => {
+      e.preventDefault();
+      openMdModal(a.getAttribute("href"), a.dataset.label || "Source Code");
+    });
+  });
 }
 
 function selectCity(id) {
@@ -1280,18 +1512,33 @@ function selectCity(id) {
   document.getElementById(id).addEventListener("change", updateAll);
 });
 
+function syncThemeIcon() {
+  const isDark = document.documentElement.dataset.theme === "dark";
+  const btn = document.getElementById("themeBtn");
+  if (!btn) return;
+  btn.setAttribute("aria-pressed", isDark ? "true" : "false");
+  btn.innerHTML = isDark
+    ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>'
+    : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
+}
+
 document.getElementById("themeBtn").addEventListener("click", () => {
   const html = document.documentElement;
-  html.dataset.theme = html.dataset.theme === "dark" ? "light" : "dark";
+  const next = html.dataset.theme === "dark" ? "light" : "dark";
+  html.dataset.theme = next;
+  try { localStorage.setItem("mhr140-theme", next); } catch (_) {}
+  syncThemeIcon();
 });
 
+syncThemeIcon();
 renderCitySelector();
 renderMatrix();
 updateAll();
 renderModules();
 
 window.addEventListener("DOMContentLoaded", () => {
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  syncThemeIcon();
+  const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduced || !window.gsap) return;
   if (window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
 
@@ -1309,13 +1556,13 @@ window.addEventListener("DOMContentLoaded", () => {
   });
 
   gsap.from(".mod-card", {
-    y: 24, opacity: 0, duration: 0.5, stagger: 0.1, ease: "power2.out",
+    y: 24, opacity: 0, duration: 0.5, stagger: 0.08, ease: "power2.out",
     clearProps: "transform,opacity",
     scrollTrigger: window.ScrollTrigger ? { trigger: "#modulesGrid", start: "top 90%", once: true } : undefined
   });
 
   if (window.ScrollTrigger) {
-    gsap.to("#parallaxGrid", {
+    gsap.to("#agParallaxGrid", {
       yPercent: -12, ease: "none",
       scrollTrigger: { trigger: "main", scrub: true }
     });

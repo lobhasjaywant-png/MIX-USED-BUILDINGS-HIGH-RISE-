@@ -1,5 +1,5 @@
-<!DOCTYPE html>
-<html lang="en" data-theme="dark">
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -17,20 +17,54 @@
 
 <style>
   :root,
+  [data-theme="light"] {
+    --bg: #eef1f6;
+    --surface: rgba(255, 255, 255, 0.72);
+    --surface-2: rgba(248, 247, 244, 0.80);
+    --surface-3: rgba(238, 241, 246, 0.90);
+    --surface-solid: #ffffff;
+    --ink: #18181b;
+    --ink-2: #27272a;
+    --muted: #52525b;
+    --soft: #646873;
+    --border: rgba(24, 24, 27, 0.10);
+    --border-strong: rgba(24, 24, 27, 0.22);
+    --accent: #b85028;
+    --ag-accent: #b85028;
+    --accent-soft: rgba(184, 80, 40, 0.11);
+    --blue: #1d4ed8;
+    --blue-soft: rgba(29, 78, 216, 0.10);
+    --green: #15803d;
+    --green-soft: rgba(21, 128, 61, 0.10);
+    --amber: #b45309;
+    --amber-soft: rgba(180, 83, 9, 0.11);
+    --red: #b91c1c;
+    --red-soft: rgba(185, 28, 28, 0.10);
+    --canvas-bg: rgba(248, 247, 244, 0.86);
+    --grid-line: rgba(24, 24, 27, 0.075);
+    --soil-fill: rgba(120, 113, 108, 0.085);
+    --glass-shadow: 0 12px 32px rgba(15, 23, 42, 0.06), 0 2px 6px rgba(15, 23, 42, 0.04), inset 0 1.5px 1px rgba(255, 255, 255, 0.96);
+    --lg-blur: blur(22px) saturate(185%);
+    --font-display: 'Outfit', system-ui, -apple-system, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'Fira Code', ui-monospace, 'Cascadia Mono', monospace;
+  }
+
   [data-theme="dark"] {
     --bg: #07080c;
-    --surface: rgba(15, 16, 22, 0.78);
-    --surface-2: rgba(24, 26, 35, 0.84);
-    --surface-3: rgba(36, 39, 52, 0.90);
+    --surface: rgba(22, 24, 32, 0.72);
+    --surface-2: rgba(30, 33, 44, 0.78);
+    --surface-3: rgba(36, 39, 52, 0.88);
     --surface-solid: #111219;
     --ink: #f8fafc;
     --ink-2: #e2e8f0;
     --muted: #a1a1aa;
     --soft: #858b9a;
-    --border: rgba(255, 255, 255, 0.11);
+    --border: rgba(255, 255, 255, 0.12);
     --border-strong: rgba(255, 255, 255, 0.24);
-    --accent: #e05a36;
-    --accent-soft: rgba(224, 90, 54, 0.15);
+    --accent: #e06d44;
+    --ag-accent: #e06d44;
+    --accent-soft: rgba(224, 109, 68, 0.15);
     --blue: #60a5fa;
     --blue-soft: rgba(96, 165, 250, 0.14);
     --green: #34d399;
@@ -42,38 +76,8 @@
     --canvas-bg: #0b0c11;
     --grid-line: rgba(248, 250, 252, 0.065);
     --soil-fill: rgba(148, 163, 184, 0.075);
-    --glass-shadow: 0 22px 48px rgba(0, 0, 0, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.07);
-    --font-display: 'Outfit', system-ui, -apple-system, sans-serif;
-    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-    --font-mono: 'Fira Code', ui-monospace, 'Cascadia Mono', monospace;
-  }
-
-  [data-theme="light"] {
-    --bg: #f4f4f1;
-    --surface: rgba(255, 255, 255, 0.84);
-    --surface-2: rgba(246, 245, 241, 0.92);
-    --surface-3: rgba(235, 233, 227, 0.95);
-    --surface-solid: #ffffff;
-    --ink: #18181b;
-    --ink-2: #27272a;
-    --muted: #52525b;
-    --soft: #646873;
-    --border: rgba(24, 24, 27, 0.12);
-    --border-strong: rgba(24, 24, 27, 0.26);
-    --accent: #bf4520;
-    --accent-soft: rgba(191, 69, 32, 0.10);
-    --blue: #1d5aa8;
-    --blue-soft: rgba(29, 90, 168, 0.10);
-    --green: #0f764a;
-    --green-soft: rgba(15, 118, 74, 0.10);
-    --amber: #a16207;
-    --amber-soft: rgba(161, 98, 7, 0.11);
-    --red: #b91c1c;
-    --red-soft: rgba(185, 28, 28, 0.10);
-    --canvas-bg: #fafaf7;
-    --grid-line: rgba(24, 24, 27, 0.075);
-    --soil-fill: rgba(120, 113, 108, 0.09);
-    --glass-shadow: 0 18px 40px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    --glass-shadow: 0 16px 40px rgba(0, 0, 0, 0.42), 0 2px 8px rgba(0, 0, 0, 0.24), inset 0 1px 1px rgba(255, 255, 255, 0.14);
+    --lg-blur: blur(22px) saturate(185%);
   }
 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -674,17 +678,35 @@
   .hud-tooltip {
     position: absolute;
     pointer-events: none;
-    z-index: 10;
-    padding: 7px 11px;
-    border-radius: 8px;
-    background: var(--surface-solid);
-    border: 1px solid var(--accent);
+    z-index: 14;
+    padding: 9px 13px;
+    border-radius: 11px;
+    background: var(--surface);
+    backdrop-filter: blur(22px) saturate(185%);
+    -webkit-backdrop-filter: blur(22px) saturate(185%);
+    border: 1px solid var(--border-strong);
+    border-left: 3px solid var(--accent);
     font-family: var(--font-mono);
     font-size: 11.5px;
+    line-height: 1.45;
     color: var(--ink);
     box-shadow: var(--glass-shadow);
     display: none;
-    white-space: nowrap;
+    max-width: 280px;
+    white-space: normal;
+  }
+  .hud-tooltip strong {
+    display: block;
+    font-family: var(--font-sans);
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 2px;
+  }
+  .hud-tooltip span {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
   }
 
   .cam-presets {
@@ -1134,7 +1156,8 @@
 <div class="app-shell">
   <!-- Header -->
   <header class="topbar">
-    <div class="brand-wrap">
+    <div class="brand-wrap" style="align-items:center;">
+      <a class="back-link" href="../index.html">← Workbench</a>
       <div class="brand-mark" aria-hidden="true">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square">
           <path d="M4 21h16M6 21V9h12v12M9 9V3h6v6M10 13h4M10 17h4"/>
@@ -1157,9 +1180,9 @@
       </div>
       <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle Light or Dark Editorial Theme">
         <svg class="icon" id="themeIcon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
         </svg>
-        <span id="themeLabel">Light Theme</span>
+        <span id="themeLabel">Dark Theme</span>
       </button>
     </div>
   </header>
@@ -1324,6 +1347,7 @@
           <button type="button" class="play-btn secondary" id="btnZoomOut" aria-label="Zoom out 3D view">-</button>
           <button type="button" class="play-btn secondary" id="btnZoomIn" aria-label="Zoom in 3D view">+</button>
           <button type="button" class="play-btn secondary" id="btnResetCam">Reset 3D</button>
+          <button type="button" class="play-btn secondary" id="btnPinLabels" aria-pressed="false">Pin All Labels</button>
           <div style="display:inline-flex;align-items:center;gap:8px;">
             <span style="font-size:12px;color:var(--muted);font-family:var(--mono);">VT Speed:</span>
             <input type="range" id="stackSpeed" min="0.5" max="2.5" step="0.25" value="1" style="width:96px;" aria-label="Elevator simulation speed">
@@ -1335,10 +1359,11 @@
           <div class="canvas-card stage-2d-pane">
             <div class="canvas-header">
               <span>2D ORTHOGRAPHIC CAD SECTION</span>
-              <span style="color:var(--muted);">Click Floor Zone to Inspect</span>
+              <span style="color:var(--muted);">Hover or Tap Zone to Inspect</span>
             </div>
             <div class="canvas-wrap">
               <canvas id="stackCanvas" height="630"></canvas>
+              <div class="hud-tooltip" id="stack2dTooltip"></div>
             </div>
           </div>
 
@@ -1918,6 +1943,7 @@
     stackTime: 0,
     selectedZoneId: 'L17',
     hoveredZoneId: null,
+    pinLabels: false,
     // 3D Orbit Camera
     yaw: -38,
     pitch: 22,
@@ -2036,13 +2062,29 @@
     });
   });
 
+  function syncThemeUI() {
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    document.getElementById('themeLabel').textContent = isDark ? 'Light Theme' : 'Dark Theme';
+    document.getElementById('themeIcon').innerHTML = isDark
+      ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>'
+      : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+  }
+  try {
+    const savedTheme = localStorage.getItem('mhr140-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    } else if (!document.documentElement.getAttribute('data-theme')) {
+      document.documentElement.setAttribute('data-theme', 'light');
+    }
+  } catch (_) {}
+  syncThemeUI();
+
   document.getElementById('themeToggle').addEventListener('click', () => {
     const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-    document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
-    document.getElementById('themeLabel').textContent = isDark ? 'Dark Theme' : 'Light Theme';
-    document.getElementById('themeIcon').innerHTML = isDark
-      ? '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>'
-      : '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>';
+    const nextTheme = isDark ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', nextTheme);
+    try { localStorage.setItem('mhr140-theme', nextTheme); } catch (_) {}
+    syncThemeUI();
     updateAll();
   });
 
@@ -2261,9 +2303,11 @@
     ctx.strokeStyle = green;
     ctx.lineWidth = 1.6;
     ctx.beginPath(); ctx.moveTo(14, gy); ctx.lineTo(w - 14, gy); ctx.stroke();
-    ctx.fillStyle = green;
-    ctx.font = '700 10px ' + cssVar('--font-mono');
-    ctx.fillText('NGL ±0.00 m · 6.0 m FIRE LOOP', 18, gy - 6);
+    if (state.pinLabels) {
+      ctx.fillStyle = green;
+      ctx.font = '700 10px ' + cssVar('--font-mono');
+      ctx.fillText('NGL ±0.00 m · 6.0 m FIRE LOOP', 18, gy - 6);
+    }
 
     const excY = yOfZ(-9.20);
     ctx.strokeStyle = soft;
@@ -2304,13 +2348,15 @@
         ctx.fillStyle = accent;
         ctx.fillRect(x0 - 4, y1, 4, boxH);
         ctx.fillRect(x0 + halfW * 2, y1, 4, boxH);
-        ctx.font = '700 9.5px ' + cssVar('--font-mono');
-        ctx.fillStyle = accent;
-        ctx.textAlign = 'left';
-        ctx.fillText(`REFUGE ${lv.id} (+${lv.zBot.toFixed(1)}m)`, x0 + halfW * 2 + 8, y1 + boxH * 0.70);
+        if (state.pinLabels) {
+          ctx.font = '700 9.5px ' + cssVar('--font-mono');
+          ctx.fillStyle = accent;
+          ctx.textAlign = 'left';
+          ctx.fillText(`REFUGE ${lv.id} (+${lv.zBot.toFixed(1)}m)`, x0 + halfW * 2 + 8, y1 + boxH * 0.70);
+        }
       }
 
-      const showLeftLabel = ['RAFT', 'B2', 'B1', 'G', 'L04', 'L09', 'L11', 'L16', 'L17', 'L25', 'L32'].includes(lv.id) || (lv === levels[levels.length - 1]);
+      const showLeftLabel = state.pinLabels && (['RAFT', 'B2', 'B1', 'G', 'L04', 'L09', 'L11', 'L16', 'L17', 'L25', 'L32'].includes(lv.id) || (lv === levels[levels.length - 1]));
       if (showLeftLabel) {
         ctx.fillStyle = isSelected ? accent : muted;
         ctx.font = '600 9.5px ' + cssVar('--font-mono');
@@ -2319,7 +2365,7 @@
       }
       ctx.textAlign = 'left';
 
-      stackHitBoxes.push({ x: x0, y: y1, w: halfW * 2, h: boxH, lv });
+      stackHitBoxes.push({ x: x0, y: y1, w: halfW * 2, h: boxH, lv, title: lv.title || lv.id, meta: `${lv.zBot >= 0 ? '+' : ''}${lv.zBot.toFixed(1)} m · ${lv.gfa ? lv.gfa.toFixed(1) + ' m²' : lv.use || ''}` });
     });
 
     const topLv = levels[levels.length - 1];
@@ -2330,9 +2376,11 @@
     ctx.strokeStyle = ink;
     ctx.lineWidth = 1.5;
     ctx.strokeRect(crownX0, yCrown, crownHalfW * 2, yRoof - yCrown);
-    ctx.fillStyle = ink;
-    ctx.font = '700 9.5px ' + cssVar('--font-mono');
-    ctx.fillText(`CROWN +${crownZ.toFixed(1)}m (ROOF +${roofZ.toFixed(1)}m)`, crownX0 + crownHalfW * 2 + 8, yCrown + 8);
+    if (state.pinLabels) {
+      ctx.fillStyle = ink;
+      ctx.font = '700 9.5px ' + cssVar('--font-mono');
+      ctx.fillText(`CROWN +${crownZ.toFixed(1)}m (ROOF +${roofZ.toFixed(1)}m)`, crownX0 + crownHalfW * 2 + 8, yCrown + 8);
+    }
 
     const trLv = levels.find(l => l.type === 'transfer');
     if (trLv) {
@@ -2376,9 +2424,11 @@
         ctx.lineTo(37 + shift, wy - 3); ctx.moveTo(42 + shift, wy); ctx.lineTo(37 + shift, wy + 3);
         ctx.stroke();
       }
-      ctx.fillStyle = blue;
-      ctx.font = '700 9.5px ' + cssVar('--font-mono');
-      ctx.fillText(`WIND ${CITIES[state.city].windVb} m/s`, 18, yOfZ(roofZ * 0.92));
+      if (state.pinLabels) {
+        ctx.fillStyle = blue;
+        ctx.font = '700 9.5px ' + cssVar('--font-mono');
+        ctx.fillText(`WIND ${CITIES[state.city].windVb} m/s`, 18, yOfZ(roofZ * 0.92));
+      }
     }
 
     const coreHalfW = 11.2 * scaleX;
@@ -2388,6 +2438,10 @@
     ctx.strokeStyle = ink;
     ctx.lineWidth = 1.6;
     ctx.strokeRect(cx - coreHalfW, yRoof, coreHalfW * 2, b2BotY - yRoof);
+    stackHitBoxes.push({
+      x: cx - coreHalfW, y: yRoof, w: coreHalfW * 2, h: b2BotY - yRoof,
+      zoneId: 'CORE', title: 'Central RC Core', meta: '22.4 × 12.0 m · 268.8 m² LR / 226.7 m² HR · 50 Pa'
+    });
 
     if (skyLv && model.scaled.hr > 0) {
       const skyTopY = yOfZ(skyLv.zBot + skyLv.f2f);
@@ -2399,9 +2453,15 @@
       ctx.strokeStyle = green;
       ctx.strokeRect(recX, yRoof, recW, skyTopY - yRoof);
       ctx.setLineDash([]);
-      ctx.fillStyle = green;
-      ctx.font = '700 9.5px ' + cssVar('--font-mono');
-      ctx.fillText('+42.1 m² RECLAIMED', cx + coreHalfW + 8, (yRoof + skyTopY) / 2);
+      stackHitBoxes.push({
+        x: recX, y: yRoof, w: recW, h: skyTopY - yRoof,
+        zoneId: 'RECLAIM', title: '+42.1 m² Reclaim', meta: 'L18–L32 dropped express shafts · 83.9% HR NTG'
+      });
+      if (state.pinLabels) {
+        ctx.fillStyle = green;
+        ctx.font = '700 9.5px ' + cssVar('--font-mono');
+        ctx.fillText('+42.1 m² RECLAIMED', cx + coreHalfW + 8, (yRoof + skyTopY) / 2);
+      }
     }
 
     if (showShuttles) {
@@ -2431,9 +2491,11 @@
         ctx.setLineDash([3, 3]);
         ctx.beginPath(); ctx.moveTo(rx + 42, ry - 18); ctx.lineTo(rx - 12.0 * scaleX, ry + 8); ctx.stroke();
         ctx.setLineDash([]);
-        ctx.fillStyle = amber;
-        ctx.font = '600 9.5px ' + cssVar('--font-mono');
-        ctx.fillText('Daylight 8–12.5m', rx + 46, ry - 14);
+        if (state.pinLabels) {
+          ctx.fillStyle = amber;
+          ctx.font = '600 9.5px ' + cssVar('--font-mono');
+          ctx.fillText('Daylight 8–12.5m', rx + 46, ry - 14);
+        }
       }
     }
 
@@ -2455,7 +2517,7 @@
   /* =========================================================================
      TAB 01B: TRUE MATHEMATICAL 3D (x, y, z) PROJECTED ISOMETRIC / ORBIT VIEW
      ========================================================================= */
-  let hitZones3D = [];
+  let hitRegions = [];
 
   function makeCamera(w, h, midZ) {
     const yawRad = (state.yaw * Math.PI) / 180;
@@ -2574,7 +2636,15 @@
       const fill = palette[f.shade] || palette.side;
       paintPoly(ctx, f.proj, fill, palette.stroke, palette.lw, palette.dashed);
       if (zoneMeta && f.front) {
-        hitZones3D.push({ pts: f.proj, zoneId: zoneMeta.zoneId, label: zoneMeta.label, depth: f.depth });
+        hitRegions.push({
+          pts: f.proj,
+          zoneId: zoneMeta.zoneId,
+          label: zoneMeta.label,
+          title: zoneMeta.title || zoneMeta.zoneId,
+          meta: zoneMeta.meta || zoneMeta.label,
+          isCore: !!zoneMeta.isCore,
+          depth: f.depth
+        });
       }
     });
   }
@@ -2603,7 +2673,7 @@
     document.getElementById('eqLiveCam').textContent = `yaw = ${state.yaw}° · pitch = ${state.pitch}° · b = ${(state.persp / 100).toFixed(2)} · zoom = ${state.zoom.toFixed(2)}×`;
 
     ctx.clearRect(0, 0, w, h);
-    hitZones3D = [];
+    hitRegions = [];
 
     const exp = state.explode;
     const { levels, roofZ, crownZ, hasSky, scaled } = model;
@@ -2687,7 +2757,13 @@
           e: 'rgba(52,211,153,0.16)', w: 'rgba(52,211,153,0.16)',
           stroke: green, lw: 1.0, dashed: true
         };
-        drawPrismBatch(ctx, 7.69, 11.2, cy0, cy1, sz0, sz1, cam, recPal, null);
+        drawPrismBatch(ctx, 7.69, 11.2, cy0, cy1, sz0, sz1, cam, recPal, null, {
+          zoneId: 'RECLAIM',
+          title: '+42.1 m² Reclaim',
+          label: '+42.1 m² Reclaim · L18–L32 dropped express shafts (83.9% HR NTG)',
+          meta: 'L18–L32 dropped express shafts · 83.9% HR NTG',
+          isCore: true
+        });
       }
 
       // 3D Elevator Cars inside this Z slice (sorted back-to-front by camera depth)
@@ -2709,7 +2785,13 @@
       });
 
       // Front faces of Core
-      drawPrismBatch(ctx, cx0, cx1, cy0, cy1, sz0, sz1, cam, corePal, 'front');
+      drawPrismBatch(ctx, cx0, cx1, cy0, cy1, sz0, sz1, cam, corePal, 'front', {
+        zoneId: 'CORE',
+        title: 'Core (RC Shafts)',
+        label: 'Central RC Core (22.4×12.0 m · 268.8 m² LR / 226.7 m² HR)',
+        meta: '22.4×12.0 m · 268.8 m² LR / 226.7 m² HR · 50 Pa',
+        isCore: true
+      });
     };
 
     const drawSiteDatum = () => {
@@ -2755,10 +2837,12 @@
         ctx.restore();
 
         // Turning radius fillet markers (R_in = 9.0 m)
-        const tagPt = project3D(hw + lane + 1.5, -hd - lane * 0.4, 0.2, cam);
-        ctx.fillStyle = green;
-        ctx.font = '700 9.5px ' + cssVar('--font-mono');
-        ctx.fillText('6.0m FIRE LOOP (R=9m)', tagPt.sx + 4, tagPt.sy);
+        if (state.pinLabels) {
+          const tagPt = project3D(hw + lane + 1.5, -hd - lane * 0.4, 0.2, cam);
+          ctx.fillStyle = green;
+          ctx.font = '700 9.5px ' + cssVar('--font-mono');
+          ctx.fillText('6.0m FIRE LOOP (R=9m)', tagPt.sx + 4, tagPt.sy);
+        }
       }
     };
 
@@ -2912,25 +2996,27 @@
       }
     }
 
-    // 3D Elevation Leader Callouts
-    const callouts = [
-      [`CROWN +${crownZ.toFixed(1)}m`, topStratum.x1, 0, crownZ + strata[strata.length - 1].ez, ink],
-      hasSky && skyLv ? [`L17 SKY-LOBBY +${skyLv.zBot.toFixed(1)}m`, 25.2, 0, skyLv.zBot + 3.3 * exp, green] : null,
-      [`L04 TRANSFER +18.9m`, scaled.podW / 2, 0, 18.9 + 1.5 * exp, accent],
-      [`RAFT -9.20m`, 50.4, 0, -9.20 - 2.6 * exp, muted]
-    ].filter(Boolean);
+    // 3D Elevation Leader Callouts (only when Pin All Labels is ON)
+    if (state.pinLabels) {
+      const callouts = [
+        [`CROWN +${crownZ.toFixed(1)}m`, topStratum.x1, 0, crownZ + strata[strata.length - 1].ez, ink],
+        hasSky && skyLv ? [`L17 SKY-LOBBY +${skyLv.zBot.toFixed(1)}m`, 25.2, 0, skyLv.zBot + 3.3 * exp, green] : null,
+        [`L04 TRANSFER +18.9m`, scaled.podW / 2, 0, 18.9 + 1.5 * exp, accent],
+        [`RAFT -9.20m`, 50.4, 0, -9.20 - 2.6 * exp, muted]
+      ].filter(Boolean);
 
-    ctx.font = '700 10px ' + cssVar('--font-mono');
-    callouts.forEach(([txt, px, py, pz, col]) => {
-      const p0 = project3D(px, py, pz, cam);
-      const p1 = project3D(px + 10, py, pz, cam);
-      ctx.strokeStyle = col;
-      ctx.lineWidth = 1;
-      ctx.beginPath(); ctx.moveTo(p0.sx, p0.sy); ctx.lineTo(p1.sx, p1.sy); ctx.stroke();
-      ctx.fillStyle = col;
-      const tx = Math.min(w - 130, Math.max(8, p1.sx + 4));
-      ctx.fillText(txt, tx, p1.sy + 3);
-    });
+      ctx.font = '700 10px ' + cssVar('--font-mono');
+      callouts.forEach(([txt, px, py, pz, col]) => {
+        const p0 = project3D(px, py, pz, cam);
+        const p1 = project3D(px + 10, py, pz, cam);
+        ctx.strokeStyle = col;
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(p0.sx, p0.sy); ctx.lineTo(p1.sx, p1.sy); ctx.stroke();
+        ctx.fillStyle = col;
+        const tx = Math.min(w - 130, Math.max(8, p1.sx + 4));
+        ctx.fillText(txt, tx, p1.sy + 3);
+      });
+    }
 
     // Top-right 3D Compass Triad
     const triX = w - 44, triY = 44, rTri = 20;
@@ -3002,22 +3088,63 @@
     return 1;
   }
 
-  // 2D Click Selection
-  document.getElementById('stackCanvas').addEventListener('click', (e) => {
-    const canvas = e.currentTarget;
-    const rect = canvas.getBoundingClientRect();
-    const scaleFixX = rect.width > 0 ? (canvas.clientWidth || rect.width) / rect.width : 1;
-    const scaleFixY = rect.height > 0 ? (canvas.clientHeight || rect.height) / rect.height : 1;
-    const mx = (e.clientX - rect.left) * scaleFixX;
-    const my = (e.clientY - rect.top) * scaleFixY;
-    const hit = stackHitBoxes.find(b => mx >= b.x && mx <= b.x + b.w && my >= b.y && my <= b.y + b.h);
-    if (hit) {
-      state.selectedZoneId = hit.lv.id;
-      drawStacking();
-    }
-  });
+  // 2D Hover Tooltip & Click/Tap Selection
+  (() => {
+    const c2d = document.getElementById('stackCanvas');
+    const tip2d = document.getElementById('stack2dTooltip');
 
-  // 3D Orbit Drag, Scroll Zoom, Hover & Click Picking
+    function pick2D(clientX, clientY) {
+      const rect = c2d.getBoundingClientRect();
+      const scaleFixX = rect.width > 0 ? (c2d.clientWidth || rect.width) / rect.width : 1;
+      const scaleFixY = rect.height > 0 ? (c2d.clientHeight || rect.height) / rect.height : 1;
+      const mx = (clientX - rect.left) * scaleFixX;
+      const my = (clientY - rect.top) * scaleFixY;
+      for (let i = stackHitBoxes.length - 1; i >= 0; i--) {
+        const b = stackHitBoxes[i];
+        if (mx >= b.x && mx <= b.x + b.w && my >= b.y && my <= b.y + b.h) {
+          return { hit: b, mx, my };
+        }
+      }
+      return { hit: null, mx, my };
+    }
+
+    function show2dTip(hit, mx, my) {
+      if (!tip2d) return;
+      if (hit) {
+        tip2d.style.display = 'block';
+        tip2d.innerHTML = `<strong>${hit.title || (hit.lv ? hit.lv.id : hit.zoneId)}</strong><span>${hit.meta || ''}</span>`;
+        const maxLeft = Math.max(10, (c2d.clientWidth || 500) - 240);
+        tip2d.style.left = Math.min(maxLeft, Math.max(10, mx + 14)) + 'px';
+        tip2d.style.top = Math.max(10, my - 36) + 'px';
+      } else {
+        tip2d.style.display = 'none';
+      }
+    }
+
+    c2d.addEventListener('pointermove', (e) => {
+      const { hit, mx, my } = pick2D(e.clientX, e.clientY);
+      show2dTip(hit, mx, my);
+    });
+
+    c2d.addEventListener('pointerleave', () => {
+      if (tip2d) tip2d.style.display = 'none';
+    });
+
+    c2d.addEventListener('click', (e) => {
+      const { hit, mx, my } = pick2D(e.clientX, e.clientY);
+      if (hit) {
+        show2dTip(hit, mx, my);
+        if (hit.lv) {
+          state.selectedZoneId = hit.lv.id;
+          drawStacking();
+        }
+      } else if (tip2d) {
+        tip2d.style.display = 'none';
+      }
+    });
+  })();
+
+  // 3D Orbit Drag, Scroll Zoom, Hover & Click/Tap Picking
   (() => {
     const c3d = document.getElementById('stack3dCanvas');
     const tip = document.getElementById('stack3dTooltip');
@@ -3027,12 +3154,37 @@
       const rect = c3d.getBoundingClientRect();
       const mx = clientX - rect.left;
       const my = clientY - rect.top;
-      for (let i = hitZones3D.length - 1; i >= 0; i--) {
-        if (pointInPoly(mx, my, hitZones3D[i].pts)) {
-          return { hit: hitZones3D[i], mx, my };
+      const xrayOn = document.getElementById('chkXrayCore').checked;
+      if (xrayOn) {
+        for (let i = hitRegions.length - 1; i >= 0; i--) {
+          if (hitRegions[i].isCore && pointInPoly(mx, my, hitRegions[i].pts)) {
+            return { hit: hitRegions[i], mx, my };
+          }
+        }
+      }
+      for (let i = hitRegions.length - 1; i >= 0; i--) {
+        if (!hitRegions[i].isCore && pointInPoly(mx, my, hitRegions[i].pts)) {
+          return { hit: hitRegions[i], mx, my };
+        }
+      }
+      for (let i = hitRegions.length - 1; i >= 0; i--) {
+        if (pointInPoly(mx, my, hitRegions[i].pts)) {
+          return { hit: hitRegions[i], mx, my };
         }
       }
       return { hit: null, mx, my };
+    }
+
+    function show3dTip(hit, mx, my) {
+      if (hit) {
+        tip.style.display = 'block';
+        tip.innerHTML = `<strong>${hit.title || hit.zoneId}</strong><span>${hit.meta || hit.label}</span>`;
+        const maxLeft = Math.max(10, (c3d.clientWidth || 500) - 240);
+        tip.style.left = Math.min(maxLeft, Math.max(10, mx + 12)) + 'px';
+        tip.style.top = Math.max(10, my - 36) + 'px';
+      } else {
+        tip.style.display = 'none';
+      }
     }
 
     c3d.addEventListener('pointerdown', (e) => {
@@ -3070,14 +3222,7 @@
         state.hoveredZoneId = nextHov;
         drawStacking3D(buildBuildingStack());
       }
-      if (hit) {
-        tip.style.display = 'block';
-        tip.textContent = hit.label;
-        tip.style.left = Math.min(c3d.clientWidth - 220, Math.max(10, mx + 12)) + 'px';
-        tip.style.top = Math.max(10, my - 30) + 'px';
-      } else {
-        tip.style.display = 'none';
-      }
+      show3dTip(hit, mx, my);
     });
 
     const stopDrag = (e) => {
@@ -3085,8 +3230,9 @@
       dragging = false;
       c3d.classList.remove('dragging');
       if (moved < 5) {
-        const { hit } = pick3D(e.clientX, e.clientY);
-        if (hit) {
+        const { hit, mx, my } = pick3D(e.clientX, e.clientY);
+        show3dTip(hit, mx, my);
+        if (hit && hit.zoneId !== 'CORE' && hit.zoneId !== 'RECLAIM') {
           state.selectedZoneId = hit.zoneId;
           drawStacking();
         }
@@ -4096,6 +4242,14 @@
     document.getElementById('valZoom').textContent = '1.00x';
     document.getElementById('btnQuickExplode').classList.remove('active');
     drawStacking3D(buildBuildingStack());
+  });
+
+  document.getElementById('btnPinLabels').addEventListener('click', (e) => {
+    state.pinLabels = !state.pinLabels;
+    const btn = e.currentTarget;
+    btn.classList.toggle('active', state.pinLabels);
+    btn.setAttribute('aria-pressed', state.pinLabels ? 'true' : 'false');
+    drawStacking();
   });
 
   ['chkXrayCore', 'chkSiteLoop', 'chkShuttles', 'chkRefuge', 'chkDaylight', 'chkDrift'].forEach(id => {

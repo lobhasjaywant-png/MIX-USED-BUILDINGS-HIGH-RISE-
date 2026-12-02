@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,16 +10,46 @@
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-    :root, [data-theme="dark"] {
-      --bg: #09090b;
-      --surface: rgba(17, 17, 21, 0.78);
+    :root, [data-theme="light"] {
+      --bg: #eef1f6;
+      --surface: rgba(255, 255, 255, 0.72);
+      --surface-solid: #ffffff;
+      --surface-2: rgba(255, 255, 255, 0.56);
+      --ink: #18181B;
+      --muted: #52525B;
+      --soft: #71717A;
+      --border: rgba(15, 23, 42, 0.10);
+      --border-strong: rgba(15, 23, 42, 0.22);
+      --accent: #B85028;
+      --accent-tint: rgba(184, 80, 40, 0.10);
+      --accent-border: rgba(184, 80, 40, 0.44);
+      --steel: #1D4ED8;
+      --steel-tint: rgba(29, 78, 216, 0.10);
+      --sage: #15803D;
+      --sage-tint: rgba(21, 128, 61, 0.10);
+      --ochre: #B45309;
+      --ochre-tint: rgba(180, 83, 9, 0.10);
+      --svg-grid: rgba(24, 24, 27, 0.08);
+      --svg-grid-strong: rgba(24, 24, 27, 0.22);
+      --svg-sub: rgba(24, 24, 27, 0.05);
+      --svg-pod: rgba(180, 83, 9, 0.12);
+      --svg-tower: #ffffff;
+      --svg-core: rgba(184, 80, 40, 0.14);
+      --font-display: 'Outfit', system-ui, -apple-system, sans-serif;
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --font-mono: 'Fira Code', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b0d13;
+      --surface: rgba(22, 24, 32, 0.72);
       --surface-solid: #111114;
-      --surface-2: rgba(24, 24, 29, 0.86);
+      --surface-2: rgba(30, 33, 44, 0.78);
       --ink: #fafafa;
       --muted: #b4b4bd;
       --soft: #9a9aa6;
-      --border: rgba(255, 255, 255, 0.11);
-      --border-strong: rgba(255, 255, 255, 0.24);
+      --border: rgba(255, 255, 255, 0.14);
+      --border-strong: rgba(255, 255, 255, 0.28);
       --accent: #e05a36;
       --accent-tint: rgba(224, 90, 54, 0.14);
       --accent-border: rgba(224, 90, 54, 0.48);
@@ -35,36 +65,6 @@
       --svg-pod: rgba(209, 154, 71, 0.11);
       --svg-tower: #18181b;
       --svg-core: rgba(224, 90, 54, 0.18);
-      --font-display: 'Outfit', system-ui, -apple-system, sans-serif;
-      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
-      --font-mono: 'Fira Code', ui-monospace, 'Cascadia Mono', Consolas, monospace;
-    }
-
-    [data-theme="light"] {
-      --bg: #f4f3f0;
-      --surface: rgba(255, 255, 255, 0.84);
-      --surface-solid: #ffffff;
-      --surface-2: rgba(240, 239, 235, 0.92);
-      --ink: #18181b;
-      --muted: #4a4a52;
-      --soft: #63636c;
-      --border: rgba(24, 24, 27, 0.12);
-      --border-strong: rgba(24, 24, 27, 0.28);
-      --accent: #bf4520;
-      --accent-tint: rgba(191, 69, 32, 0.1);
-      --accent-border: rgba(191, 69, 32, 0.45);
-      --steel: #2e5aa8;
-      --steel-tint: rgba(46, 90, 168, 0.1);
-      --sage: #3f663a;
-      --sage-tint: rgba(63, 102, 58, 0.12);
-      --ochre: #96651c;
-      --ochre-tint: rgba(150, 101, 28, 0.12);
-      --svg-grid: rgba(24, 24, 27, 0.08);
-      --svg-grid-strong: rgba(24, 24, 27, 0.22);
-      --svg-sub: rgba(24, 24, 27, 0.05);
-      --svg-pod: rgba(150, 101, 28, 0.12);
-      --svg-tower: #ffffff;
-      --svg-core: rgba(191, 69, 32, 0.14);
     }
 
     html { scroll-behavior: smooth; }
@@ -602,19 +602,22 @@
       display: block;
     }
 
-    /* Tooltip for SVG charts */
+    /* Tooltip for 3D Canvas & SVG charts (Liquid Glass) */
     .svg-tooltip {
       position: absolute;
       pointer-events: none;
       z-index: 20;
-      background: var(--surface);
-      border: 1px solid var(--accent);
-      border-radius: 3px;
-      padding: 0.55rem 0.75rem;
-      font-size: 0.75rem;
+      background: var(--lg-surface, var(--surface));
+      backdrop-filter: var(--lg-blur, blur(22px) saturate(185%));
+      -webkit-backdrop-filter: var(--lg-blur, blur(22px) saturate(185%));
+      border: 1px solid var(--accent-border);
+      border-radius: 12px;
+      box-shadow: var(--lg-shadow, 0 12px 32px rgba(15, 23, 42, 0.14));
+      padding: 0.62rem 0.82rem;
+      font-size: 0.76rem;
       color: var(--ink);
-      min-width: 190px;
-      max-width: 280px;
+      min-width: 205px;
+      max-width: 295px;
       display: none;
     }
     .svg-tooltip.visible { display: block; }
@@ -909,7 +912,8 @@ svg { max-width: 100%; height: auto; }
   <!-- Header -->
   <header class="top-bar">
     <div>
-      <div class="eyebrow">
+      <div class="eyebrow" style="flex-wrap:wrap; gap:0.65rem;">
+        <a class="back-link" href="../index.html">← Workbench</a>
         <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="18"/><rect x="14" y="8" width="7" height="13"/><path d="M10 12h4"/></svg>
         <span>Track 07 · Precedents &amp; Tectonic Benchmark Workbench</span>
       </div>
@@ -918,9 +922,9 @@ svg { max-width: 100%; height: auto; }
     </div>
     <div class="header-right">
       <button type="button" class="theme-btn" id="theme-toggle" aria-label="Toggle dark or light theme">
-        <svg class="icon-svg" id="theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-        <svg class="icon-svg" id="theme-icon-moon" viewBox="0 0 24 24" style="display:none;" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        <span id="theme-label">Light Editorial</span>
+        <svg class="icon-svg" id="theme-icon-sun" viewBox="0 0 24 24" style="display:none;" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg class="icon-svg" id="theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <span id="theme-label">Dark Mode</span>
       </button>
       <div class="badge-strip">
         <span class="badge focal">MHR-140 LOCKED</span>
@@ -998,12 +1002,14 @@ svg { max-width: 100%; height: auto; }
             <button type="button" class="ctrl-btn" id="cam-top">Top Footprint</button>
             <button type="button" class="ctrl-btn" id="btn-3d-explode">Explode / Isolate Selected</button>
             <button type="button" class="ctrl-btn active" id="btn-3d-xray">Core &amp; Structural X-Ray</button>
+            <button type="button" class="ctrl-btn" id="btn-pin-labels" aria-pressed="false">Pin All Labels</button>
             <button type="button" class="ctrl-btn" id="btn-3d-zoom-in" aria-label="Zoom in 3D view">+</button>
             <button type="button" class="ctrl-btn" id="btn-3d-zoom-out" aria-label="Zoom out 3D view">-</button>
           </div>
         </div>
         <div class="skyline-3d-wrap">
           <canvas id="skyline-3d-canvas" aria-label="Interactive 3D projected skyline and tectonic massing comparison"></canvas>
+          <div class="svg-tooltip" id="skyline-3d-tooltip"></div>
           <div class="skyline-3d-hud">
             <span id="skyline-3d-status">View: Iso Skyline · Full 7-Tower Portfolio · X-Ray: ON</span>
             <span id="skyline-3d-coords">Yaw: -33° · Pitch: +20° · Zoom: 100%</span>
@@ -1282,6 +1288,7 @@ svg { max-width: 100%; height: auto; }
             <div class="controls-row">
               <button type="button" class="ctrl-btn" id="radar-all">All 7</button>
               <button type="button" class="ctrl-btn" id="radar-focus">MHR + Top 3</button>
+              <button type="button" class="ctrl-btn" id="btn-pin-labels-radar" aria-pressed="false">Pin All Labels</button>
             </div>
           </div>
 
@@ -2160,6 +2167,15 @@ svg { max-width: 100%; height: auto; }
   let activeFacadeId = "mhr140";
   let radarActive = new Set(["mhr140", "kohinoor", "capitaspring", "shard"]);
   let matrixFilter = "all";
+  let pinAllLabels = false;
+  let hoveredSkylineId = null;
+
+  const hitRegions = {
+    skyline3d: [],
+    elev2d: [],
+    radar: []
+  };
+  window.__precedentHitRegions = hitRegions;
 
   const OVERLAY_ORDER = ["gravity", "lateral", "thermal", "fire"];
   const OVERLAY_CAPTIONS = {
@@ -2172,18 +2188,54 @@ svg { max-width: 100%; height: auto; }
   function byId(id) { return document.getElementById(id); }
   function getTower(id) { return TOWERS.find(t => t.id === id); }
 
+  function syncPinLabelButtons() {
+    ["btn-pin-labels", "btn-pin-labels-radar"].forEach(id => {
+      const btn = byId(id);
+      if (!btn) return;
+      btn.classList.toggle("active", pinAllLabels);
+      btn.setAttribute("aria-pressed", String(pinAllLabels));
+    });
+  }
+
+  function togglePinAllLabels() {
+    pinAllLabels = !pinAllLabels;
+    syncPinLabelButtons();
+    if (typeof renderSkyline3D === "function") renderSkyline3D();
+    if (typeof renderScaleElevation === "function") renderScaleElevation();
+    if (typeof renderLiveRadar === "function") renderLiveRadar();
+  }
+
   // =========================================================================
-  // THEME TOGGLE (DARK / LIGHT EDITORIAL)
+  // THEME TOGGLE (LIGHT-FIRST LIQUID GLASS / DARK MODE, SYNCED VIA mhr140-theme)
   // =========================================================================
+  const THEME_KEY = "mhr140-theme";
+  function applyThemeUI(theme) {
+    const isLight = theme === "light";
+    document.documentElement.setAttribute("data-theme", theme);
+    const lbl = byId("theme-label");
+    const sun = byId("theme-icon-sun");
+    const moon = byId("theme-icon-moon");
+    if (lbl) lbl.textContent = isLight ? "Dark Mode" : "Light Mode";
+    if (sun) sun.style.display = isLight ? "none" : "block";
+    if (moon) moon.style.display = isLight ? "block" : "none";
+  }
+
+  let initialTheme = "light";
+  try {
+    const savedTheme = localStorage.getItem(THEME_KEY);
+    if (savedTheme === "dark" || savedTheme === "light") initialTheme = savedTheme;
+  } catch (_) {}
+  applyThemeUI(initialTheme);
+
   const themeBtn = byId("theme-toggle");
   themeBtn.addEventListener("click", () => {
-    const html = document.documentElement;
-    const isDark = html.getAttribute("data-theme") !== "light";
-    html.setAttribute("data-theme", isDark ? "light" : "dark");
-    byId("theme-label").textContent = isDark ? "Dark Editorial" : "Light Editorial";
-    byId("theme-icon-sun").style.display = isDark ? "none" : "block";
-    byId("theme-icon-moon").style.display = isDark ? "block" : "none";
+    const cur = document.documentElement.getAttribute("data-theme") || "light";
+    const next = cur === "light" ? "dark" : "light";
+    try { localStorage.setItem(THEME_KEY, next); } catch (_) {}
+    applyThemeUI(next);
     if (typeof renderSkyline3D === "function") renderSkyline3D();
+    if (typeof renderScaleElevation === "function") renderScaleElevation();
+    if (typeof renderLiveRadar === "function") renderLiveRadar();
   });
 
   // =========================================================================
@@ -2228,6 +2280,7 @@ svg { max-width: 100%; height: auto; }
     h += `<text x="42" y="${groundY + 3}" fill="var(--ink)" font-size="9" font-weight="600" font-family="var(--font-mono)" text-anchor="end">±0</text>`;
 
     // Draw each of the 7 towers at true 1:1 vertical scale
+    hitRegions.elev2d = [];
     const colW = 104;
     TOWERS.forEach((t, idx) => {
       const cx = 102 + idx * colW;
@@ -2238,12 +2291,24 @@ svg { max-width: 100%; height: auto; }
       const w = t.id === "wtc" ? 56 : (t.id === "mhr140" ? 44 : 46);
       const subH = showElevSub ? Math.min(44, t.subDepthM * subPxPerM) : 0;
 
+      hitRegions.elev2d.push({
+        id: t.id,
+        name: t.name,
+        short: t.short,
+        x: cx - w / 2 - 8,
+        y: ty,
+        w: w + 16,
+        h: groundY - ty + subH
+      });
+
       h += `<g class="elev-tower" data-id="${t.id}" style="cursor:pointer;">`;
 
       // Subgrade basement block
       if (showElevSub) {
         h += `<rect x="${(cx - w / 2 - 8).toFixed(1)}" y="${groundY}" width="${(w + 16).toFixed(1)}" height="${subH.toFixed(1)}" fill="${t.isMhr ? 'var(--accent-tint)' : 'var(--surface-2)'}" stroke="${t.isMhr ? 'var(--accent)' : 'var(--border-strong)'}" stroke-width="1"/>`;
-        h += `<text x="${cx}" y="${(groundY + subH + 11).toFixed(1)}" fill="${t.isMhr ? 'var(--accent)' : 'var(--soft)'}" font-size="8" font-family="var(--font-mono)" text-anchor="middle">-${t.subDepthM}m</text>`;
+        if (pinAllLabels) {
+          h += `<text x="${cx}" y="${(groundY + subH + 11).toFixed(1)}" fill="${t.isMhr ? 'var(--accent)' : 'var(--soft)'}" font-size="8" font-family="var(--font-mono)" text-anchor="middle">-${t.subDepthM}m</text>`;
+        }
       }
 
       // Main silhouette
@@ -2289,8 +2354,10 @@ svg { max-width: 100%; height: auto; }
         });
       }
 
-      // Height label above crown
-      h += `<text x="${cx}" y="${(ty - 8).toFixed(1)}" fill="${t.isMhr ? 'var(--accent)' : 'var(--ink)'}" font-size="9.5" font-weight="600" font-family="var(--font-mono)" text-anchor="middle">${t.heightM}m</text>`;
+      // Height label above crown (shown when Pin All Labels is ON)
+      if (pinAllLabels) {
+        h += `<text x="${cx}" y="${(ty - 8).toFixed(1)}" fill="${t.isMhr ? 'var(--accent)' : 'var(--ink)'}" font-size="9.5" font-weight="600" font-family="var(--font-mono)" text-anchor="middle">${t.heightM}m</text>`;
+      }
 
       // Bottom tower name & status dot
       const labelY = 408;
@@ -3060,12 +3127,26 @@ svg { max-width: 100%; height: auto; }
       h += `<polygon points="${pts}" fill="${t.color}" fill-opacity="${t.isMhr ? 0.18 : 0.09}" stroke="${t.color}" stroke-width="${t.isMhr ? 2.4 : 1.5}" stroke-linejoin="miter"/>`;
     });
 
-    // Interactive vertex dots
+    // Interactive vertex dots & hitRegions
+    hitRegions.radar = [];
     ordered.forEach(t => {
       if (!radarActive.has(t.id)) return;
       t.scores.forEach((v, i) => {
         const [x, y] = pt(i, v * 10);
+        const scoreVal = Math.round(v * 10);
+        hitRegions.radar.push({
+          id: t.id,
+          name: t.name,
+          axis: RADAR_AXES[i],
+          score: scoreVal,
+          cx: x,
+          cy: y,
+          r: 10
+        });
         h += `<circle class="radar-pt" data-tid="${t.id}" data-axis="${i}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${t.isMhr ? 4.8 : 3.8}" fill="${t.color}" stroke="var(--bg)" stroke-width="1.2" style="cursor:pointer;"/>`;
+        if (pinAllLabels) {
+          h += `<text x="${(x + 6).toFixed(1)}" y="${(y - 5).toFixed(1)}" fill="${t.color}" font-size="8.5" font-weight="600" font-family="var(--font-mono)">${scoreVal}</text>`;
+        }
       });
     });
 
@@ -3073,27 +3154,30 @@ svg { max-width: 100%; height: auto; }
 
     const wrap = byId("radar-svg-wrap");
     const tt = byId("radar-tooltip");
-    svg.querySelectorAll(".radar-pt").forEach(c => {
+    const showRadarTip = (c, clientX, clientY) => {
       const t = getTower(c.dataset.tid);
       const ai = Number(c.dataset.axis);
-      c.addEventListener("mouseenter", () => {
-        tt.innerHTML = `
-          <div class="tt-title">${t.name}</div>
-          <div class="tt-row"><span>${RADAR_AXES[ai]}</span><strong>${Math.round(t.scores[ai] * 10)} / 100 Index</strong></div>
-          <div class="tt-row"><span>Benchmark Basis</span><strong>Normalized</strong></div>
-          <div style="font-size:0.75rem;color:var(--muted);margin-top:2px;">${t.scoreNotes[ai]}</div>
-        `;
-        tt.classList.add("visible");
-      });
-      c.addEventListener("mousemove", e => {
+      tt.innerHTML = `
+        <div class="tt-title">${t.name}</div>
+        <div class="tt-row"><span>${RADAR_AXES[ai]}</span><strong>${Math.round(t.scores[ai] * 10)} / 100 Index</strong></div>
+        <div class="tt-row"><span>Benchmark Basis</span><strong>Normalized</strong></div>
+        <div style="font-size:0.75rem;color:var(--muted);margin-top:2px;">${t.scoreNotes[ai]}</div>
+      `;
+      tt.classList.add("visible");
+      if (clientX !== undefined && clientY !== undefined) {
         const rect = wrap.getBoundingClientRect();
-        let lx = e.clientX - rect.left + 14;
-        let ly = e.clientY - rect.top - 12;
-        if (lx + 245 > rect.width) lx = e.clientX - rect.left - 250;
+        let lx = clientX - rect.left + 14;
+        let ly = clientY - rect.top - 12;
+        if (lx + 245 > rect.width) lx = clientX - rect.left - 250;
         if (ly < 8) ly = 8;
         tt.style.left = lx + "px";
         tt.style.top = ly + "px";
-      });
+      }
+    };
+    svg.querySelectorAll(".radar-pt").forEach(c => {
+      c.addEventListener("mouseenter", e => showRadarTip(c, e.clientX, e.clientY));
+      c.addEventListener("mousemove", e => showRadarTip(c, e.clientX, e.clientY));
+      c.addEventListener("pointerdown", e => showRadarTip(c, e.clientX, e.clientY));
       c.addEventListener("mouseleave", () => tt.classList.remove("visible"));
     });
   }
@@ -3108,6 +3192,9 @@ svg { max-width: 100%; height: auto; }
     renderRadarControls();
     renderLiveRadar();
   });
+  if (byId("btn-pin-labels-radar")) {
+    byId("btn-pin-labels-radar").addEventListener("click", togglePinAllLabels);
+  }
 
   // MASTER MATRIX TABLE
   function renderMatrixTable() {
@@ -3265,9 +3352,9 @@ svg { max-width: 100%; height: auto; }
     }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    const isDark = document.documentElement.getAttribute("data-theme") !== "light";
-    const bg = isDark ? "#09090b" : "#f4f3f0";
-    const gridCol = isDark ? "rgba(250,250,250,0.08)" : "rgba(24,24,27,0.10)";
+    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    const bg = isDark ? "#0b0d13" : "#f8fafc";
+    const gridCol = isDark ? "rgba(250,250,250,0.08)" : "rgba(24,24,27,0.09)";
     const textCol = isDark ? "#fafafa" : "#18181b";
     const mutedCol = isDark ? "#a1a1aa" : "#52525b";
 
@@ -3333,8 +3420,9 @@ svg { max-width: 100%; height: auto; }
 
     const faces = [];
     const labels = [];
+    hitRegions.skyline3d = [];
 
-    function pushBoxFaces(p) {
+    function pushBoxFaces(p, bounds) {
       const hw0 = p.w / 2, hd0 = p.d / 2;
       const hw1 = (p.wTop !== undefined ? p.wTop : p.w) / 2;
       const hd1 = (p.dTop !== undefined ? p.dTop : p.d) / 2;
@@ -3348,6 +3436,14 @@ svg { max-width: 100%; height: auto; }
         project(p.x + hw1, p.y1, p.z + hd1),
         project(p.x - hw1, p.y1, p.z + hd1)
       ];
+      if (bounds) {
+        v.forEach(pt => {
+          if (pt.sx < bounds.minX) bounds.minX = pt.sx;
+          if (pt.sx > bounds.maxX) bounds.maxX = pt.sx;
+          if (pt.sy < bounds.minY) bounds.minY = pt.sy;
+          if (pt.sy > bounds.maxY) bounds.maxY = pt.sy;
+        });
+      }
       const quads = [
         [0, 1, 2, 3], [4, 5, 6, 7],
         [0, 1, 5, 4], [1, 2, 6, 5],
@@ -3356,11 +3452,11 @@ svg { max-width: 100%; height: auto; }
       quads.forEach(q => {
         const pts = q.map(idx => v[idx]);
         const avgD = pts.reduce((s, pt) => s + pt.depth, 0) / pts.length;
-        faces.push({ pts, depth: avgD, fill: p.fill, stroke: p.stroke, alpha: p.alpha, isCore: p.isCore });
+        faces.push({ pts, depth: avgD, fill: p.fill, stroke: p.stroke, alpha: p.alpha, isCore: p.isCore, tid: bounds ? bounds.tid : null });
       });
     }
 
-    function pushTriFaces(p) {
+    function pushTriFaces(p, bounds) {
       const r0 = p.w * 0.56;
       const ptsBot = [0, 1, 2].map(k => {
         const a = (k * 2 * Math.PI) / 3 - Math.PI / 2;
@@ -3370,12 +3466,20 @@ svg { max-width: 100%; height: auto; }
         const a = (k * 2 * Math.PI) / 3 - Math.PI / 2;
         return project(p.x + r0 * Math.cos(a), p.y1, p.z + r0 * Math.sin(a));
       });
-      faces.push({ pts: ptsBot, depth: ptsBot.reduce((s, pt) => s + pt.depth, 0) / 3, fill: p.fill, stroke: p.stroke, alpha: p.alpha, isCore: p.isCore });
-      faces.push({ pts: ptsTop, depth: ptsTop.reduce((s, pt) => s + pt.depth, 0) / 3, fill: p.fill, stroke: p.stroke, alpha: p.alpha, isCore: p.isCore });
+      if (bounds) {
+        [...ptsBot, ...ptsTop].forEach(pt => {
+          if (pt.sx < bounds.minX) bounds.minX = pt.sx;
+          if (pt.sx > bounds.maxX) bounds.maxX = pt.sx;
+          if (pt.sy < bounds.minY) bounds.minY = pt.sy;
+          if (pt.sy > bounds.maxY) bounds.maxY = pt.sy;
+        });
+      }
+      faces.push({ pts: ptsBot, depth: ptsBot.reduce((s, pt) => s + pt.depth, 0) / 3, fill: p.fill, stroke: p.stroke, alpha: p.alpha, isCore: p.isCore, tid: bounds ? bounds.tid : null });
+      faces.push({ pts: ptsTop, depth: ptsTop.reduce((s, pt) => s + pt.depth, 0) / 3, fill: p.fill, stroke: p.stroke, alpha: p.alpha, isCore: p.isCore, tid: bounds ? bounds.tid : null });
       for (let k = 0; k < 3; k++) {
         const nk = (k + 1) % 3;
         const q = [ptsBot[k], ptsBot[nk], ptsTop[nk], ptsTop[k]];
-        faces.push({ pts: q, depth: q.reduce((s, pt) => s + pt.depth, 0) / 4, fill: p.fill, stroke: p.stroke, alpha: p.alpha, isCore: p.isCore });
+        faces.push({ pts: q, depth: q.reduce((s, pt) => s + pt.depth, 0) / 4, fill: p.fill, stroke: p.stroke, alpha: p.alpha, isCore: p.isCore, tid: bounds ? bounds.tid : null });
       }
     }
 
@@ -3383,9 +3487,23 @@ svg { max-width: 100%; height: auto; }
       const cx = startX + idx * spacing;
       const cz = 0;
       const parts = build3DTowerGeometry(t, cx, cz, explodeGap);
+      const bounds = { tid: t.id, minX: Infinity, maxX: -Infinity, minY: Infinity, maxY: -Infinity };
       parts.forEach(p => {
-        if (p.type === "tri") pushTriFaces(p);
-        else pushBoxFaces(p);
+        if (p.type === "tri") pushTriFaces(p, bounds);
+        else pushBoxFaces(p, bounds);
+      });
+      const pad = 8;
+      hitRegions.skyline3d.push({
+        id: t.id,
+        name: t.name,
+        short: t.short,
+        tower: t,
+        x: bounds.minX - pad,
+        y: bounds.minY - pad,
+        w: Math.max(28, (bounds.maxX - bounds.minX) + pad * 2),
+        h: Math.max(28, (bounds.maxY - bounds.minY) + pad * 2),
+        cx: (bounds.minX + bounds.maxX) / 2,
+        cy: (bounds.minY + bounds.maxY) / 2
       });
       const topY = t.heightM + (explodeIsolate3D ? explodeGap * 2.6 : 0);
       const lblTop = project(cx, topY + 14, cz);
@@ -3395,34 +3513,37 @@ svg { max-width: 100%; height: auto; }
 
     faces.sort((a, b) => a.depth - b.depth);
     faces.forEach(f => {
+      const isHovered = hoveredSkylineId && f.tid === hoveredSkylineId;
       ctx.save();
       ctx.beginPath();
       ctx.moveTo(f.pts[0].sx, f.pts[0].sy);
       for (let i = 1; i < f.pts.length; i++) ctx.lineTo(f.pts[i].sx, f.pts[i].sy);
       ctx.closePath();
-      ctx.globalAlpha = f.alpha;
+      ctx.globalAlpha = isHovered ? Math.min(0.95, f.alpha + 0.14) : f.alpha;
       ctx.fillStyle = f.fill;
       ctx.fill();
-      ctx.globalAlpha = f.isCore ? 0.88 : (xray3D ? 0.55 : 0.85);
+      ctx.globalAlpha = f.isCore ? 0.88 : (isHovered ? 0.95 : (xray3D ? 0.55 : 0.85));
       ctx.strokeStyle = f.stroke;
-      ctx.lineWidth = f.isCore ? 1.2 : 0.9;
+      ctx.lineWidth = isHovered ? (f.isCore ? 1.8 : 1.4) : (f.isCore ? 1.2 : 0.9);
       ctx.stroke();
       ctx.restore();
     });
 
-    labels.forEach(({ t, lblTop, lblBot }) => {
-      ctx.save();
-      ctx.textAlign = "center";
-      ctx.font = "700 12px 'Fira Code', monospace";
-      ctx.fillStyle = t.isMhr ? "#e05a36" : textCol;
-      ctx.fillText(t.short, lblTop.sx, lblTop.sy);
-      ctx.font = "500 11px 'Fira Code', monospace";
-      ctx.fillStyle = t.color;
-      ctx.fillText(`${t.heightM} m`, lblTop.sx, lblTop.sy + 14);
-      ctx.fillStyle = mutedCol;
-      ctx.fillText(`Core ${t.corePctNum}%`, lblBot.sx, lblBot.sy);
-      ctx.restore();
-    });
+    if (pinAllLabels) {
+      labels.forEach(({ t, lblTop, lblBot }) => {
+        ctx.save();
+        ctx.textAlign = "center";
+        ctx.font = "700 12px 'Fira Code', monospace";
+        ctx.fillStyle = t.isMhr ? (isDark ? "#e05a36" : "#B85028") : textCol;
+        ctx.fillText(t.short, lblTop.sx, lblTop.sy);
+        ctx.font = "500 11px 'Fira Code', monospace";
+        ctx.fillStyle = t.color;
+        ctx.fillText(`${t.heightM} m`, lblTop.sx, lblTop.sy + 14);
+        ctx.fillStyle = mutedCol;
+        ctx.fillText(`Core ${t.corePctNum}%`, lblBot.sx, lblBot.sy);
+        ctx.restore();
+      });
+    }
 
     const stEl = byId("skyline-3d-status");
     const coEl = byId("skyline-3d-coords");
@@ -3438,29 +3559,108 @@ svg { max-width: 100%; height: auto; }
 
   function bindSkyline3DEvents() {
     const canvas = byId("skyline-3d-canvas");
+    const tt = byId("skyline-3d-tooltip");
     if (!canvas) return;
-    let dragging = false, lastX = 0, lastY = 0;
+    let dragging = false, moved = false, lastX = 0, lastY = 0;
+
+    function hitTest3D(mx, my) {
+      let best = null;
+      let bestDist = Infinity;
+      for (const r of hitRegions.skyline3d) {
+        if (mx >= r.x && mx <= r.x + r.w && my >= r.y && my <= r.y + r.h) {
+          const d = Math.hypot(mx - r.cx, my - r.cy);
+          if (d < bestDist) {
+            bestDist = d;
+            best = r;
+          }
+        }
+      }
+      return best;
+    }
+
+    function showSkylineTooltip(hit, mx, my) {
+      if (!tt || !hit) {
+        if (tt) tt.classList.remove("visible");
+        return;
+      }
+      const t = hit.tower;
+      tt.innerHTML = `
+        <div class="tt-title">${t.name}</div>
+        <div class="tt-row"><span>Location</span><strong>${t.city}</strong></div>
+        <div class="tt-row"><span>Height / Storeys</span><strong>${t.heightM} m · ${t.storeys}</strong></div>
+        <div class="tt-row"><span>Core / Plate NTG</span><strong>${t.corePctStr} · ${t.ntgStr}</strong></div>
+        <div class="tt-row"><span>Upfront Carbon</span><strong>${t.carbonUpfront}</strong></div>
+      `;
+      tt.classList.add("visible");
+      const wrapW = canvas.clientWidth || 960;
+      const wrapH = canvas.clientHeight || 450;
+      let lx = mx + 16;
+      let ly = my - 14;
+      if (lx + 265 > wrapW) lx = mx - 275;
+      if (lx < 8) lx = 8;
+      if (ly < 8) ly = 8;
+      if (ly + 130 > wrapH) ly = wrapH - 135;
+      tt.style.left = lx + "px";
+      tt.style.top = ly + "px";
+    }
 
     canvas.addEventListener("pointerdown", e => {
       dragging = true;
+      moved = false;
       lastX = e.clientX;
       lastY = e.clientY;
       if (canvas.setPointerCapture) canvas.setPointerCapture(e.pointerId);
+      const rect = canvas.getBoundingClientRect();
+      const mx = e.clientX - rect.left;
+      const my = e.clientY - rect.top;
+      const hit = hitTest3D(mx, my);
+      if (hit) {
+        hoveredSkylineId = hit.id;
+        showSkylineTooltip(hit, mx, my);
+        renderSkyline3D();
+      }
     });
     canvas.addEventListener("pointermove", e => {
-      if (!dragging) return;
-      const dx = e.clientX - lastX;
-      const dy = e.clientY - lastY;
-      lastX = e.clientX;
-      lastY = e.clientY;
-      camYaw += dx * 0.008;
-      camPitch = Math.max(-0.25, Math.min(1.5, camPitch + dy * 0.007));
-      camPreset = "custom";
-      renderSkyline3D();
+      const rect = canvas.getBoundingClientRect();
+      const mx = e.clientX - rect.left;
+      const my = e.clientY - rect.top;
+      if (dragging) {
+        const dx = e.clientX - lastX;
+        const dy = e.clientY - lastY;
+        if (Math.abs(dx) > 2 || Math.abs(dy) > 2) moved = true;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        camYaw += dx * 0.008;
+        camPitch = Math.max(-0.25, Math.min(1.5, camPitch + dy * 0.007));
+        camPreset = "custom";
+        if (tt) tt.classList.remove("visible");
+        renderSkyline3D();
+        return;
+      }
+      const hit = hitTest3D(mx, my);
+      const nextId = hit ? hit.id : null;
+      canvas.style.cursor = hit ? "pointer" : "grab";
+      if (nextId !== hoveredSkylineId) {
+        hoveredSkylineId = nextId;
+        renderSkyline3D();
+      }
+      if (hit) {
+        showSkylineTooltip(hit, mx, my);
+      } else if (tt) {
+        tt.classList.remove("visible");
+      }
     });
     const endDrag = () => { dragging = false; };
     canvas.addEventListener("pointerup", endDrag);
     canvas.addEventListener("pointercancel", endDrag);
+    canvas.addEventListener("pointerleave", () => {
+      dragging = false;
+      if (hoveredSkylineId) {
+        hoveredSkylineId = null;
+        renderSkyline3D();
+      }
+      if (tt) tt.classList.remove("visible");
+    });
 
     canvas.addEventListener("wheel", e => {
       e.preventDefault();
@@ -3490,6 +3690,9 @@ svg { max-width: 100%; height: auto; }
       byId("btn-3d-xray").classList.toggle("active", xray3D);
       renderSkyline3D();
     });
+    if (byId("btn-pin-labels")) {
+      byId("btn-pin-labels").addEventListener("click", togglePinAllLabels);
+    }
     byId("btn-3d-zoom-in").addEventListener("click", () => {
       camZoom = Math.min(2.4, camZoom * 1.15);
       renderSkyline3D();
