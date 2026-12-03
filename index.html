@@ -93,7 +93,12 @@
 
   .sec-head h2 { font-family: var(--font-display); font-size: 1.55rem; font-weight: 700; letter-spacing: -0.02em; }
   .sec-head p { color: var(--muted); font-size: 0.95rem; margin-top: 4px; }
-  .topics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; margin-top: 16px; }
+  .topics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-top: 12px; }
+  .part-block { margin-top: 22px; }
+  .part-head { font-family: var(--font-display); font-size: 1.08rem; font-weight: 700; color: var(--accent); }
+  .prog-track { width: 100%; height: 5px; border-radius: 999px; background: var(--border); overflow: hidden; margin-top: 10px; }
+  .prog-bar { height: 100%; border-radius: 999px; background: var(--accent); transition: width 0.25s ease; }
+  .start-pill { display: inline-block; font-size: 0.72rem; font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: 2px 9px; border-radius: 999px; margin-left: 8px; }
   .topic-card {
     background: var(--surface); backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%);
     border: 1px solid var(--border); border-radius: 18px; box-shadow: var(--glass-shadow);
@@ -152,14 +157,15 @@
       <h1>How a 33-Storey High-Rise Works, Layer by Layer</h1>
       <p>Explore a real 140 m Indian mixed-use tower in 3D—from underground parking to roof wind—or check building limits across 10 Indian cities. Built for first-time learners and practicing engineers.</p>
       <div class="hero-cta">
-        <a class="btn primary" href="module.html?m=01">Start Guided Course &rarr;</a>
+        <a class="btn primary" id="heroPrimaryCta" href="module.html?c=1">Start Guided Course &rarr;</a>
+        <a class="quiet-link" id="heroRestartLink" href="module.html?c=1" style="display:none;">Start from the beginning</a>
         <a class="quiet-link" href="calculator.html">Open 10-City Calculator &rarr;</a>
       </div>
       <div class="hero-stats">
         <div class="hero-stat"><div class="stat-v">33 Floors</div><div class="stat-k">140 m tall tower</div></div>
         <div class="hero-stat"><div class="stat-v">2 Basements</div><div class="stat-k">9.2 m underground</div></div>
         <div class="hero-stat"><div class="stat-v">10 Cities</div><div class="stat-k">Mumbai to Kochi</div></div>
-        <div class="hero-stat"><div class="stat-v">7 Topics</div><div class="stat-k">Plain English &amp; Pro</div></div>
+        <div class="hero-stat"><div class="stat-v">8 Chapters</div><div class="stat-k">Plain English &amp; Pro</div></div>
       </div>
     </div>
 
@@ -195,17 +201,17 @@
           <div class="iso-readout-title" id="isoTitle">Sky Lobby &amp; Wind-Brace Floor (Floor 17 · +78 m)</div>
           <div class="iso-readout-sub" id="isoSub">Steel outrigger arms cut wind sway by 70%; water pipes &amp; lifts split here</div>
         </div>
-        <a class="btn" id="isoJumpBtn" href="module.html?m=03" style="min-height:36px;padding:0 14px;font-size:0.8rem;">Explore Layer &rarr;</a>
+        <a class="btn" id="isoJumpBtn" href="module.html?c=5&s=0" style="min-height:36px;padding:0 14px;font-size:0.8rem;">Explore Layer &rarr;</a>
       </div>
     </div>
   </section>
 
   <section id="topics">
     <div class="sec-head">
-      <h2>Learn One Topic at a Time</h2>
-      <p>Each topic opens a calm side-by-side page: plain-English explanation on the left, live 3D visualiser on the right. Switch to Engineer mode anytime.</p>
+      <h2>Your Learning Path</h2>
+      <p>Follow the 8 chapters in order—from understanding the building and city rules to structure, facade, carbon, and global comparisons.</p>
     </div>
-    <div class="topics-grid" id="topicsGrid"></div>
+    <div id="learningPath"></div>
   </section>
 
   <section class="pro-bar">
@@ -229,22 +235,30 @@
 
 <script>
 const STRATA = [
-  { title: "Underground Parking (2 Basements · -9.2 m)", sub: "3 fire-safe parking zones + deep retaining walls against groundwater", href: "module.html?m=01&step=0" },
-  { title: "Retail Podium (Ground to Floor 3 · +19 m)", sub: "Wide column-free shops with a 6 m fire-truck loop all around", href: "module.html?m=06&step=0" },
-  { title: "Structural Transfer & Refuge Deck (Floor 4 · +24 m)", sub: "Deep steel trusses carry upper tower columns over open retail bays", href: "module.html?m=02&step=0" },
-  { title: "Lower Office Floors (Floors 5–16 · +72 m)", sub: "Column-free workspaces wrapped in solar-control glass panels", href: "module.html?m=04&step=0" },
-  { title: "Sky Lobby & Wind-Brace Floor (Floor 17 · +78 m)", sub: "Steel outrigger arms cut wind sway by 70%; water pipes & lifts split here", href: "module.html?m=03&step=0" },
-  { title: "Upper Tower & Roof Crown (Floors 18–32 · +140 m)", sub: "Stepped upper floors reclaim 42 m² per floor where lower lift shafts stop", href: "module.html?m=05&step=2" }
+  { title: "Underground Parking (2 Basements · -9.2 m)", sub: "3 fire-safe parking zones + deep retaining walls against groundwater", href: "module.html?c=3&s=0" },
+  { title: "Retail Podium (Ground to Floor 3 · +19 m)", sub: "Wide column-free shops with a 6 m fire-truck loop all around", href: "module.html?c=2&s=0" },
+  { title: "Structural Transfer & Refuge Deck (Floor 4 · +24 m)", sub: "Deep steel trusses carry upper tower columns over open retail bays", href: "module.html?c=4&s=0" },
+  { title: "Lower Office Floors (Floors 5–16 · +72 m)", sub: "Column-free workspaces wrapped in solar-control glass panels", href: "module.html?c=6&s=0" },
+  { title: "Sky Lobby & Wind-Brace Floor (Floor 17 · +78 m)", sub: "Steel outrigger arms cut wind sway by 70%; water pipes & lifts split here", href: "module.html?c=5&s=0" },
+  { title: "Upper Tower & Roof Crown (Floors 18–32 · +140 m)", sub: "Stepped upper floors reclaim 42 m² per floor where lower lift shafts stop", href: "module.html?c=7&s=2" }
 ];
 
-const TOPICS = [
-  { m: "01", title: "Floors, Lifts & Parking", desc: "How shops, offices, elevators, and 2 basement levels stack cleanly without wasting floor space.", steps: "2 steps" },
-  { m: "02", title: "Structure & Deep Excavation", desc: "Why a tall tower stays steady in cyclones and doesn't float in monsoon groundwater.", steps: "2 steps" },
-  { m: "03", title: "Water, Power & Fire Safety", desc: "How water pressure breaks, express lifts, and basement smoke fans keep occupants safe.", steps: "2 steps" },
-  { m: "04", title: "Glass Facades & Sun Heat", desc: "How shading, double-skin glass, and firestops block afternoon heat while keeping daylight.", steps: "4 steps" },
-  { m: "05", title: "Energy, Water & Carbon", desc: "How solar glass, low-carbon concrete, and wastewater reuse cut building emissions.", steps: "3 steps" },
-  { m: "06", title: "Indian City Building Rules", desc: "Why the same tower passes in Mumbai but breaks height or FAR rules in Bengaluru.", steps: "1 step" },
-  { m: "07", title: "Famous Skyscrapers Compared", desc: "Compare this tower in 3D against real Indian and global high-rise benchmarks.", steps: "3 steps" }
+const PARTS = [
+  { id: "A", title: "Part A · Understand the Building" },
+  { id: "B", title: "Part B · Make It Stand" },
+  { id: "C", title: "Part C · Make It Work" },
+  { id: "D", title: "Part D · Make It Responsible" }
+];
+
+const CHAPTERS = [
+  { c: "1", part: "A", title: "Meet the Tower", q: "What are the main parts of a skyscraper, from basement to roof?", min: 5, keys: ["07:0"] },
+  { c: "2", part: "A", title: "City Rules Decide the Size", q: "Why can the same tower be legal in Mumbai but not in Bengaluru?", min: 8, keys: ["06:0"] },
+  { c: "3", part: "A", title: "Floors, Lifts & Parking", q: "How do shops, offices, lifts and parking stack without wasting space?", min: 10, keys: ["01:0", "01:1"] },
+  { c: "4", part: "B", title: "Standing Up & Digging Down", q: "How does a 140 m tower resist wind and stay put in wet ground?", min: 12, keys: ["02:0", "02:1"] },
+  { c: "5", part: "C", title: "Lifts, Water & Fire Safety", q: "How do water, lifts and smoke control keep 3,000 people safe?", min: 10, keys: ["03:0", "03:1"] },
+  { c: "6", part: "C", title: "The Skin: Sun, Daylight & Weather", q: "How does the glass skin keep offices cool, bright, dry and safe?", min: 16, keys: ["04:0", "04:1", "04:2", "04:3"] },
+  { c: "7", part: "D", title: "Energy, Water & Carbon", q: "How much carbon does a tower cost, and how do we cut it?", min: 12, keys: ["05:0", "05:1", "05:2"] },
+  { c: "8", part: "D", title: "Compare with Real Skyscrapers", q: "How does this tower compare with real skyscrapers?", min: 8, keys: ["07:1", "07:2"] }
 ];
 
 let isExploded = false, isFlat = false;
@@ -269,19 +283,52 @@ function toggleFlat() {
   document.getElementById("flatBtn").textContent = isFlat ? "Isometric" : "Plan";
 }
 
-document.getElementById("topicsGrid").innerHTML = TOPICS.map(t => `
-  <article class="topic-card">
-    <div>
-      <span class="topic-num">TOPIC ${t.m}</span>
-      <h3>${t.title}</h3>
-      <p>${t.desc}</p>
-    </div>
-    <div class="topic-foot">
-      <span>${t.steps}</span>
-      <a class="btn" href="module.html?m=${t.m}" style="min-height:36px;padding:0 14px;font-size:0.82rem;">Start &rarr;</a>
-    </div>
-  </article>
-`).join("");
+let progMap = {};
+try { progMap = JSON.parse(localStorage.getItem("mhr140-progress") || "{}") || {}; } catch (_) {}
+try {
+  const last = JSON.parse(localStorage.getItem("strata-last") || "null");
+  if (last && last.c) {
+    const ch = CHAPTERS.find(x => x.c === String(last.c));
+    if (ch) {
+      const cta = document.getElementById("heroPrimaryCta");
+      cta.textContent = `Continue: Chapter ${ch.c} \u2192`;
+      cta.href = `module.html?c=${encodeURIComponent(ch.c)}&s=${parseInt(last.s || 0, 10) || 0}`;
+      document.getElementById("heroRestartLink").style.display = "inline";
+    }
+  }
+} catch (_) {}
+
+function chapterDoneCount(ch) {
+  return ch.keys.filter(k => {
+    const arr = Array.isArray(progMap[`${k}|plain`]) ? progMap[`${k}|plain`] : (Array.isArray(progMap[k]) ? progMap[k] : []);
+    return arr.length >= 1;
+  }).length;
+}
+
+document.getElementById("learningPath").innerHTML = PARTS.map(p => {
+  const cards = CHAPTERS.filter(ch => ch.part === p.id).map(ch => {
+    const done = chapterDoneCount(ch);
+    const total = ch.keys.length;
+    const pct = Math.round((done / total) * 100);
+    return `
+      <article class="topic-card">
+        <div>
+          <span class="topic-num">CHAPTER ${ch.c}</span>${ch.c === "1" ? '<span class="start-pill">Start here</span>' : ''}
+          <h3>${ch.title}</h3>
+          <p>${ch.q}</p>
+        </div>
+        <div>
+          <div class="prog-track" aria-label="${done} of ${total} steps started"><div class="prog-bar" style="width:${pct}%"></div></div>
+          <div class="topic-foot" style="border-top:none;padding-top:10px;">
+            <span>~${ch.min} min · ${total} ${total === 1 ? 'step' : 'steps'}</span>
+            <a class="btn" href="module.html?c=${ch.c}" style="min-height:36px;padding:0 14px;font-size:0.82rem;">${done > 0 ? 'Resume' : 'Start'} &rarr;</a>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join("");
+  return `<div class="part-block"><div class="part-head">${p.title}</div><div class="topics-grid">${cards}</div></div>`;
+}).join("");
 
 document.getElementById("themeBtn").addEventListener("click", () => {
   const html = document.documentElement;

@@ -190,7 +190,7 @@
     </a>
     <nav class="nav-links" aria-label="Primary">
       <a class="nav-link" href="index.html">Home</a>
-      <a class="nav-link" href="module.html?m=01">Guided Course</a>
+      <a class="nav-link" href="module.html?c=1">Guided Course</a>
       <a class="nav-link active" href="calculator.html">Calculator</a>
       <a class="nav-link" href="simulators.html">Simulators</a>
       <a class="nav-link" href="codes.html">Codes</a>
@@ -572,7 +572,8 @@ function updateAll() {
   document.getElementById("vShgc").textContent = shgc.toFixed(2);
   document.getElementById("vPf").textContent = pf.toFixed(2);
   document.getElementById("vOri").textContent = ori;
-  document.getElementById("vShadeType").textContent = shadeType;
+  const shadeLabels = { "OH+Fin": "Overhang + Fins", OH: "Overhang Only", Fin: "Side Fins Only" };
+  document.getElementById("vShadeType").textContent = shadeLabels[shadeType] || shadeType;
 
   const sef = calcSEF(c.lat, ori, shadeType, pf);
   const shgcEq = shgc / sef;

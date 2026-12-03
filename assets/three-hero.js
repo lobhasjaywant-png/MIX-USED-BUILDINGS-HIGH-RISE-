@@ -153,22 +153,22 @@ async function initThreeHero() {
 
     const next = [
       { w: baseSide * 1.08, d: baseSide * 0.92, h: baseH, x: 0, y: y0, ey: -1.4 - baseH * 0.4,
-        title: `B1–B${p.baseLvls || 2} · Substructure (-${(p.cutDepth || 9.2).toFixed(1)} m)`,
-        sub: `${Math.round(p.baseAreaPerLvl || 8467).toLocaleString()} m²/lvl · ${p.compartments || 3} NBC compartments` },
+        title: `Underground Parking (${p.baseLvls || 2} Basements · -${(p.cutDepth || 9.2).toFixed(1)} m)`,
+        sub: `${Math.round(p.baseAreaPerLvl || 8467).toLocaleString()} m²/lvl · ${p.compartments || 3} fire-safe zones` },
       { w: podSide * 1.14, d: podSide * 0.88, h: podH, x: 0, y: y1, ey: y1 + 0.2,
-        title: `G–L0${p.podiumFloors || 3} · Podium (+${(p.podiumH || 18.9).toFixed(1)} m)`,
+        title: `Retail Podium (Ground to Floor ${p.podiumFloors || 3} · +${(p.podiumH || 18.9).toFixed(1)} m)`,
         sub: `${Math.round(p.podiumPlate || 3386).toLocaleString()} m² plate · ${p.cityName || "Mumbai"}` },
       { w: twrW, d: twrD, h: xferH, x: 0, y: y2, ey: y2 + 1.0,
-        title: `L0${(p.podiumFloors || 3) + 1} · Transfer & Refuge (+${(p.podiumH + 5.1).toFixed(1)} m)`,
-        sub: `5.0 m E350 Steel Truss · Acoustic & fire buffer` },
+        title: `Structural Transfer Deck (Floor ${(p.podiumFloors || 3) + 1})`,
+        sub: `Deep steel trusses carry upper tower columns over open retail bays` },
       { w: twrW, d: twrD, h: lowH, x: 0, y: y3, ey: y3 + 1.8,
-        title: `Low-Rise Tower · ${Math.round(p.plate || 1550).toLocaleString()} m²/plate`,
-        sub: `${p.floors || 32}F total · FAR ${(p.far || 5.27).toFixed(2)} (${p.farPass === false ? "Exceeds Cap" : "Compliant"})` },
+        title: `Lower Office Floors`,
+        sub: `${p.floors || 32} floors total · FAR ${(p.far || 5.27).toFixed(2)} (${p.farPass === false ? "Exceeds Cap" : "Compliant"})` },
       { w: twrW, d: twrD, h: skyH, x: 0, y: y4, ey: y4 + 2.8,
-        title: hasSky ? `Mid-Rise Outrigger & Sky-Lobby` : `Mid-Rise Refuge & MEP Zone`,
-        sub: hasSky ? `5.60 m F2F · E350 outrigger + PHE pressure break` : `Refuge deck + intermediate PHE break` },
+        title: hasSky ? `Sky Lobby & Wind-Brace Floor` : `Mid-Height Refuge Floor`,
+        sub: hasSky ? `Outrigger arms cut wind sway; water pipes & lifts split here` : `Refuge deck + intermediate water pressure break` },
       { w: twrW * 0.84, d: twrD, h: highH, x: twrW * 0.08, y: y5, ey: y5 + 4.0,
-        title: `High-Rise & Crown (+${(p.heightCrown || 140).toFixed(1)} m)`,
+        title: `Upper Tower & Roof Crown (+${(p.heightCrown || 140).toFixed(1)} m)`,
         sub: `${p.cityName || "Mumbai"} · ${(p.cornerSuction || 2.1).toFixed(2)} kPa corner wind suction` }
     ];
 
