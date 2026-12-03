@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Strata India — Interactive Simulators Directory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/antigravity-sim.css">
+<script src="assets/antigravity-sim.js" defer></script>
+<style>
+  :root {
+    --bg: #eef2f6; --surface: rgba(255,255,255,0.72); --surface-2: rgba(248,252,255,0.82);
+    --text: #0f172a; --muted: #475569; --accent: #0B66A8; --accent-soft: rgba(102,196,255,0.22);
+    --border: rgba(15,23,42,0.10); --border-strong: rgba(15,23,42,0.18);
+    --glass-rim: rgba(255,255,255,0.85); --glass-shadow: 0 18px 42px rgba(10,30,48,0.10), inset 0 1px 0 var(--glass-rim);
+    --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif; --font-display: 'Outfit', system-ui, sans-serif;
+  }
+  html[data-theme="dark"] {
+    --bg: #090d14; --surface: rgba(15,23,38,0.76); --surface-2: rgba(22,32,52,0.82);
+    --text: #f1f5f9; --muted: #94a3b8; --accent: #66C4FF; --accent-soft: rgba(102,196,255,0.16);
+    --border: rgba(255,255,255,0.11); --border-strong: rgba(255,255,255,0.22);
+    --glass-rim: rgba(255,255,255,0.16); --glass-shadow: 0 20px 50px rgba(0,0,0,0.45), inset 0 1px 0 var(--glass-rim);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font-sans); background: var(--bg); color: var(--text); line-height: 1.55; min-height: 100vh; }
+  .nav-shell { position: sticky; top: 12px; z-index: 90; max-width: 1240px; margin: 12px auto 0; padding: 0 18px; }
+  .nav-wrap {
+    background: var(--surface); backdrop-filter: blur(22px) saturate(185%); -webkit-backdrop-filter: blur(22px) saturate(185%);
+    border: 1px solid var(--border); border-radius: 18px; box-shadow: var(--glass-shadow);
+    padding: 10px 18px; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+  }
+  .brand { display: flex; flex-direction: column; text-decoration: none; color: inherit; }
+  .brand-name { font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; }
+  .brand-tag { font-size: 0.72rem; color: var(--muted); }
+  .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+  .nav-link { padding: 7px 13px; border-radius: 999px; font-size: 0.86rem; font-weight: 600; color: var(--muted); text-decoration: none; }
+  .nav-link:hover { color: var(--text); background: var(--surface-2); }
+  .nav-link.active { color: var(--accent); background: var(--accent-soft); }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 38px; padding: 0 14px;
+    border-radius: 999px; border: 1px solid var(--border-strong); background: var(--surface-2); color: var(--text);
+    font-family: inherit; font-size: 0.84rem; font-weight: 600; cursor: pointer; text-decoration: none; white-space: nowrap;
+  }
+  .btn.primary { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+  html[data-theme="dark"] .btn.primary { color: #062136; }
+
+  main { max-width: 1240px; margin: 0 auto; padding: 24px 18px 64px; display: flex; flex-direction: column; gap: 22px; }
+  h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.02em; }
+  h1 { font-size: clamp(1.5rem, 2.6vw, 2.1rem); }
+  .group-panel {
+    background: var(--surface); backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid var(--border); border-radius: 20px; box-shadow: var(--glass-shadow); padding: 22px;
+  }
+  .sim-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; margin-top: 14px; }
+  .sim-card {
+    display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+    padding: 16px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--border);
+  }
+  .sim-card h3 { font-size: 1.02rem; }
+  .sim-card p { font-size: 0.86rem; color: var(--muted); margin-top: 4px; }
+  .sim-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 10px; border-top: 1px solid var(--border); }
+  .guide-link { font-size: 0.82rem; font-weight: 600; color: var(--muted); text-decoration: none; }
+  .guide-link:hover { color: var(--accent); text-decoration: underline; }
+</style>
+</head>
+<body>
+<div class="ag-backdrop" aria-hidden="true"><div class="ag-backdrop-grid" id="agParallaxGrid"></div></div>
+
+<div class="nav-shell">
+  <header class="nav-wrap">
+    <a class="brand" href="index.html">
+      <span class="brand-name">Strata India</span>
+      <span class="brand-tag">High-Rise Feasibility &amp; Tectonics</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a class="nav-link" href="index.html">Home</a>
+      <a class="nav-link" href="module.html?m=01">Guided Course</a>
+      <a class="nav-link" href="calculator.html">Calculator</a>
+      <a class="nav-link active" href="simulators.html">Simulators</a>
+      <a class="nav-link" href="codes.html">Codes</a>
+    </nav>
+    <button class="btn" id="themeBtn" type="button">Theme</button>
+  </header>
+</div>
+
+<main>
+  <div>
+    <h1>Direct Interactive Simulators</h1>
+    <p style="color:var(--muted);font-size:0.95rem;margin-top:6px;">For engineers and architects who want to jump straight into a tool. New to high-rise design? Use the <strong>Open with Guide</strong> link on any card.</p>
+  </div>
+
+  <section class="group-panel">
+    <h2>Massing, Floor Plans &amp; City Rules</h2>
+    <div class="sim-grid">
+      <article class="sim-card">
+        <div><h3>Stacking, Core &amp; Basement</h3><p>Orbit the 33-storey tower, test Floor 17 elevator splits (+42 m² floor gain), and check basement ramp clearance.</p></div>
+        <div class="sim-actions"><a class="guide-link" href="module.html?m=01&step=0">Open with Guide</a><a class="btn primary" href="01_Typology_Core/02_Stacking_Core_Basement_Interactive_Visualizer.html">Open Tool &rarr;</a></div>
+      </article>
+      <article class="sim-card">
+        <div><h3>4-City Code &amp; Setback Solver</h3><p>See how the exact same tower fits Mumbai, Delhi, Bengaluru, or Hyderabad FAR and fire-truck loop rules in 3D.</p></div>
+        <div class="sim-actions"><a class="guide-link" href="module.html?m=06&step=0">Open with Guide</a><a class="btn primary" href="06_Building_Codes_Compliance/03_4City_Compliance_Feasibility_Visualizer.html">Open Tool &rarr;</a></div>
+      </article>
+      <article class="sim-card">
+        <div><h3>Precedent Skyline &amp; Radar</h3><p>Compare this 140 m tower side-by-side at 1:1 scale against Indian and global skyscrapers.</p></div>
+        <div class="sim-actions"><a class="guide-link" href="module.html?m=07&step=1">Open with Guide</a><a class="btn primary" href="07_Precedents_Case_Studies/precedent_tectonic_explorer.html">Open Tool &rarr;</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="group-panel">
+    <h2>Structure, Wind Sway &amp; Deep Basements</h2>
+    <div class="sim-grid">
+      <article class="sim-card">
+        <div><h3>Structures, Outriggers &amp; Excavation</h3><p>Test 8 lateral wind systems, 6 transfer trusses at Floor 4, and deep retaining walls against groundwater uplift.</p></div>
+        <div class="sim-actions"><a class="guide-link" href="module.html?m=02&step=1">Open with Guide</a><a class="btn primary" href="02_Structures_Tectonics/structural_tectonics_excavation_visualizer.html">Open Tool &rarr;</a></div>
+      </article>
+      <article class="sim-card">
+        <div><h3>Structural Load-Path Diagram</h3><p>Trace how gravity loads and lateral wind forces travel from the roof down to the foundation piles.</p></div>
+        <div class="sim-actions"><a class="guide-link" href="module.html?m=02&step=0">Open with Guide</a><a class="btn primary" href="02_Structures_Tectonics/structural_load_path_diagram.html">Open Tool &rarr;</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="group-panel">
+    <h2>Elevators, Water Pressure &amp; Fire Safety</h2>
+    <div class="sim-grid">
+      <article class="sim-card">
+        <div><h3>MEP, Elevators &amp; Basement Smoke</h3><p>Simulate double-deck lift traffic, Floor 17 water pressure breaks, and 12 ACH basement smoke extraction.</p></div>
+        <div class="sim-actions"><a class="guide-link" href="module.html?m=03&step=0">Open with Guide</a><a class="btn primary" href="03_MEP_Fire_Safety/04_MEP_FIRE_VT_INTERACTIVE_SIMULATOR.html">Open Tool &rarr;</a></div>
+      </article>
+      <article class="sim-card">
+        <div><h3>Ceiling Void &amp; Atrium Smoke</h3><p>Inspect how beams, AC ducts, and sprinklers fit inside a 900 mm ceiling zone and size atrium smoke fans.</p></div>
+        <div class="sim-actions"><a class="guide-link" href="module.html?m=03&step=1">Open with Guide</a><a class="btn primary" href="03_MEP_Fire_Safety/06_CEILING_VOID_AND_ATRIUM_SMOKE_EXPLORER.html">Open Tool &rarr;</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="group-panel">
+    <h2>Glass Facades, Sun Heat &amp; Daylight</h2>
+    <div class="sim-grid">
+      <article class="sim-card">
+        <div><h3>Solar Shading &amp; ECBC Check</h3><p>Test overhangs and vertical fins on East/West/South/North glass to cut solar heat gain per ECBC 2017.</p></div>
+        <div class="sim-actions"><a class="guide-link" href="module.html?m=04&step=0">Open with Guide</a><a class="btn primary" href="04_Facade_Envelope/03_Solar_Shading_SHGC_VLT_Simulator.html">Open Tool &rarr;</a></div>
+      </article>
+      <article class="sim-card">
+        <div><h3>Double-Skin Facade &amp; Daylight</h3><p>See how a ventilated glass cavity exhausts solar heat while angled blinds bounce daylight deep indoors.</p></div>
+        <div class="sim-actions"><a class="guide-link" href="module.html?m=04&step=1">Open with Guide</a><a class="btn primary" href="04_Facade_Envelope/07_DSF_Thermal_Stack_and_Daylight_Simulator.html">Open Tool &rarr;</a></div>
+      </article>
+      <article class="sim-card">
+        <div><h3>Glaser Monsoon, Wind &amp; Noise Lab</h3><p>Prevent hidden monsoon condensation in wall layers, size mullions for wind, and check traffic-noise blocking.</p></div>
+        <div class="sim-actions"><a class="guide-link" href="module.html?m=04&step=2">Open with Guide</a><a class="btn primary" href="04_Facade_Envelope/06_Facade_Physics_Wind_Acoustic_Hygrothermal_Lab.html">Open Tool &rarr;</a></div>
+      </article>
+      <article class="sim-card">
+        <div><h3>Unitized Curtain-Wall &amp; Firestop</h3><p>Explode a 3D facade corner joint to inspect seismic drift movement (±22 mm) and 3-hour perimeter firestopping.</p></div>
+        <div class="sim-actions"><a class="guide-link" href="module.html?m=04&step=3">Open with Guide</a><a class="btn primary" href="04_Facade_Envelope/04_Unitized_CurtainWall_Firestop_Section.html">Open Tool &rarr;</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="group-panel">
+    <h2>Energy, Water Recycling &amp; Carbon</h2>
+    <div class="sim-grid">
+      <article class="sim-card">
+        <div><h3>Whole-Life Carbon &amp; Solar Glass</h3><p>Swap ordinary cement for GGBS/LC³ concrete, add BIPV facade solar panels, and track LETI 2030 carbon targets.</p></div>
+        <div class="sim-actions"><a class="guide-link" href="module.html?m=05&step=2">Open with Guide</a><a class="btn primary" href="05_Sustainability_Carbon/03_Whole_Life_Carbon_and_BIPV_Dashboard.html">Open Tool &rarr;</a></div>
+      </article>
+      <article class="sim-card">
+        <div><h3>Closed-Loop Energy &amp; Water (ZLD)</h3><p>Trace how treated wastewater and heat recovery eliminate municipal sewer discharge and cut cooling loads.</p></div>
+        <div class="sim-actions"><a class="guide-link" href="module.html?m=05&step=1">Open with Guide</a><a class="btn primary" href="05_Sustainability_Carbon/06_Integrated_Sustainability_System_Architecture.html">Open Tool &rarr;</a></div>
+      </article>
+      <article class="sim-card">
+        <div><h3>Knowledge Graph (314 Nodes)</h3><p>Explore how every code clause, structural system, and discipline connects across the project.</p></div>
+        <div class="sim-actions"><a class="guide-link" href="index.html">Back Home</a><a class="btn primary" href="graphify-out/graph.html">Open Map &rarr;</a></div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<script>
+document.getElementById("themeBtn").addEventListener("click", () => {
+  const html = document.documentElement;
+  const next = html.dataset.theme === "dark" ? "light" : "dark";
+  html.dataset.theme = next;
+  try { localStorage.setItem("mhr140-theme", next); } catch (_) {}
+});
+</script>
+</body>
+</html>

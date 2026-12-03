@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Strata India — Governing Codes &amp; Calculation Basis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/antigravity-sim.css">
+<script src="assets/antigravity-sim.js" defer></script>
+<style>
+  :root {
+    --bg: #eef2f6; --surface: rgba(255,255,255,0.72); --surface-2: rgba(248,252,255,0.82);
+    --text: #0f172a; --muted: #475569; --accent: #0B66A8; --accent-soft: rgba(102,196,255,0.22);
+    --border: rgba(15,23,42,0.10); --border-strong: rgba(15,23,42,0.18);
+    --glass-rim: rgba(255,255,255,0.85); --glass-shadow: 0 18px 42px rgba(10,30,48,0.10), inset 0 1px 0 var(--glass-rim);
+    --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif; --font-display: 'Outfit', system-ui, sans-serif; --font-mono: 'Fira Code', monospace;
+  }
+  html[data-theme="dark"] {
+    --bg: #090d14; --surface: rgba(15,23,38,0.76); --surface-2: rgba(22,32,52,0.82);
+    --text: #f1f5f9; --muted: #94a3b8; --accent: #66C4FF; --accent-soft: rgba(102,196,255,0.16);
+    --border: rgba(255,255,255,0.11); --border-strong: rgba(255,255,255,0.22);
+    --glass-rim: rgba(255,255,255,0.16); --glass-shadow: 0 20px 50px rgba(0,0,0,0.45), inset 0 1px 0 var(--glass-rim);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font-sans); background: var(--bg); color: var(--text); line-height: 1.6; min-height: 100vh; }
+  .nav-shell { position: sticky; top: 12px; z-index: 90; max-width: 1240px; margin: 12px auto 0; padding: 0 18px; }
+  .nav-wrap {
+    background: var(--surface); backdrop-filter: blur(22px) saturate(185%); -webkit-backdrop-filter: blur(22px) saturate(185%);
+    border: 1px solid var(--border); border-radius: 18px; box-shadow: var(--glass-shadow);
+    padding: 10px 18px; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+  }
+  .brand { display: flex; flex-direction: column; text-decoration: none; color: inherit; }
+  .brand-name { font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; }
+  .brand-tag { font-size: 0.72rem; color: var(--muted); }
+  .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+  .nav-link { padding: 7px 13px; border-radius: 999px; font-size: 0.86rem; font-weight: 600; color: var(--muted); text-decoration: none; }
+  .nav-link:hover { color: var(--text); background: var(--surface-2); }
+  .nav-link.active { color: var(--accent); background: var(--accent-soft); }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 38px; padding: 0 14px;
+    border-radius: 999px; border: 1px solid var(--border-strong); background: var(--surface-2); color: var(--text);
+    font-family: inherit; font-size: 0.84rem; font-weight: 600; cursor: pointer;
+  }
+
+  main { max-width: 1240px; margin: 0 auto; padding: 24px 18px 64px; display: flex; flex-direction: column; gap: 20px; }
+  h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.02em; }
+  h1 { font-size: clamp(1.5rem, 2.6vw, 2.1rem); }
+  .search-input {
+    width: 100%; max-width: 440px; min-height: 44px; padding: 10px 16px; border-radius: 999px;
+    border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); font-family: inherit; font-size: 0.92rem;
+  }
+  .ref-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
+  .ref-card {
+    background: var(--surface); backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid var(--border); border-radius: 20px; box-shadow: var(--glass-shadow); padding: 22px;
+  }
+  .ref-card h2 { font-size: 1.08rem; margin-bottom: 10px; }
+  .ref-eq {
+    font-family: var(--font-mono); font-size: 0.8rem; padding: 8px 12px; border-radius: 10px;
+    background: var(--surface-2); border: 1px solid var(--border); color: var(--accent); margin-bottom: 12px; overflow-x: auto;
+  }
+  .ref-list { padding-left: 18px; display: flex; flex-direction: column; gap: 8px; font-size: 0.88rem; }
+  .ref-list code { font-family: var(--font-mono); font-size: 0.84em; padding: 1px 5px; border-radius: 5px; background: var(--accent-soft); }
+</style>
+</head>
+<body>
+<div class="ag-backdrop" aria-hidden="true"><div class="ag-backdrop-grid" id="agParallaxGrid"></div></div>
+
+<div class="nav-shell">
+  <header class="nav-wrap">
+    <a class="brand" href="index.html">
+      <span class="brand-name">Strata India</span>
+      <span class="brand-tag">High-Rise Feasibility &amp; Tectonics</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a class="nav-link" href="index.html">Home</a>
+      <a class="nav-link" href="module.html?m=01">Guided Course</a>
+      <a class="nav-link" href="calculator.html">Calculator</a>
+      <a class="nav-link" href="simulators.html">Simulators</a>
+      <a class="nav-link active" href="codes.html">Codes</a>
+    </nav>
+    <button class="btn" id="themeBtn" type="button">Theme</button>
+  </header>
+</div>
+
+<main>
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:14px;">
+    <div>
+      <h1>Governing Indian Codes &amp; Calculation Basis</h1>
+      <p style="color:var(--muted);font-size:0.94rem;margin-top:4px;">First-principles standards, structural equations, energy limits, and municipal DCR rules used across every calculator and simulator.</p>
+    </div>
+    <input type="search" class="search-input" id="codeSearch" placeholder="Filter by code, city, or keyword (e.g. NBC, Mumbai, SHGC)..." aria-label="Filter codes">
+  </div>
+
+  <div class="ref-grid" id="refGrid">
+    <article class="ref-card">
+      <h2>NBC 2016 (SP 7:2016), RPwD 2021 &amp; EIA 2006</h2>
+      <ul class="ref-list">
+        <li><strong>NBC 2016 Part 4 (Fire &amp; Life Safety):</strong> Cl. 4.5.2 caps sprinklered basement car-park compartments at <code>&le; 3,000 m²</code>; Cl. 3.4.6.3–3.4.6.4 restrict transformers &amp; DG sets strictly to B1; Cl. 4.7 mandates <code>6.0 m</code> clear perimeter fire tender loop (<code>9.0 m</code> radius); Cl. 4.8 defines refuge intervals; <code>12 ACH</code> basement smoke extract.</li>
+        <li><strong>NBC 2016 Part 3 &amp; Part 8:</strong> Mixed-use occupancy separation (Group E Business / Group F Mercantile), MEP zoning, and building services criteria.</li>
+        <li><strong>RPwD Act 2016 &amp; MoHUA 2021:</strong> Universal barrier-free routes, <code>&ge; 2%</code> accessible B1 bays (<code>3,600 × 5,000 mm</code>), and stair landing refuge bays.</li>
+        <li><strong>MoEFCC EIA 2006 &amp; AAI NOCAS 2.0:</strong> Cat. 8(a) SEIAA EC at <code>&ge; 20,000 m²</code> BUA and Cat. 8(b) at <code>&ge; 150,000 m²</code>.</li>
+      </ul>
+    </article>
+
+    <article class="ref-card">
+      <h2>IS 875 Pt 3 · IS 1893 · IS 16700 · IS 456</h2>
+      <div class="ref-eq">Vz = Vb · k1 · k2(z, Cat 3) · k3 · k4 &nbsp;|&nbsp; pz = 0.6 · Vz² (Pa)</div>
+      <ul class="ref-list">
+        <li><strong>IS 875 (Part 3):2015:</strong> Annex A basic wind speed <code>Vb</code> (<code>33–50 m/s</code>); Table 2 Terrain Category 3 <code>k2</code> profile; Cl. 6.3.4 <code>k4 = 1.00</code> commercial; Cl. 7.3.3.1 corner suction <code>|Cpe − Cpi| = 1.4</code>.</li>
+        <li><strong>IS 1893:2016 &amp; IS 13920:2016:</strong> Seismic Zones II (<code>0.10</code>), III (<code>0.16</code>), IV (<code>0.24</code>); elastic inter-storey drift <code>&le; 0.004h</code>; ductile detailing in Zones III–V.</li>
+        <li><strong>IS 16700:2017 &amp; Concrete Standards:</strong> Tall concrete drift limit (<code>H/500</code>); IS 456 durability, IS 455 / IS 16714 GGBS, IS 18189 LC³ clay cement, IS 2911 tension piles.</li>
+      </ul>
+    </article>
+
+    <article class="ref-card">
+      <h2>ECBC 2017 (§4.3.3) &amp; Facade BIPV</h2>
+      <div class="ref-eq">SEF = C3·PF³ + C2·PF² + C1·PF + C0 &nbsp;|&nbsp; SHGC_eq = SHGC / SEF</div>
+      <ul class="ref-list">
+        <li><strong>ECBC 2017 Tables 4-12 &amp; 4-13:</strong> Latitude-split (<code>&ge; 15°N</code> vs <code>&lt; 15°N</code>) cubic SEF polynomials for overhangs and vertical fins.</li>
+        <li><strong>North Glazing Rule:</strong> Non-North &amp; <code>&lt; 15°N</code> North screened against SuperECBC <code>SHGC_eq &le; 0.25</code> and <code>WWR &le; 40%</code>; <code>&ge; 15°N</code> North allows <code>0.50</code>.</li>
+        <li><strong>BIPV Spandrels:</strong> <code>1,400 × 1,050 mm</code> modules (<code>260 Wp</code> STC = <code>0.1769 kWp/m²</code>) across South/East/West spandrels with MLPE <code>&lt; 30 V</code> rapid shutdown.</li>
+      </ul>
+    </article>
+
+    <article class="ref-card">
+      <h2>EN 15978 Carbon (A1–A5) &amp; LETI 2030</h2>
+      <div class="ref-eq">A1–A5 = [V_sub·EPD_sub + V_sup·EPD_sup + M_st·EPD_st + 78·BUA + A4 + A5] / BUA</div>
+      <ul class="ref-list">
+        <li><strong>Concrete EPD:</strong> OPC baseline (<code>360–390 kgCO₂e/m³</code>) vs 50% GGBS/LC³ (<code>215–225</code>) vs 70% GGBS (<code>160</code>).</li>
+        <li><strong>Steel EPD:</strong> Virgin BOF (<code>2.45 tCO₂e/t</code>) vs Green Scrap EAF (<code>0.68 tCO₂e/t</code>).</li>
+        <li><strong>Benchmark:</strong> Envelope &amp; MEP (<code>78 kgCO₂e/m²</code>), A4 transport, and A5 site wastage compared against <strong>LETI 2030</strong> (<code>&le; 350 kgCO₂e/m²</code>).</li>
+      </ul>
+    </article>
+
+    <article class="ref-card">
+      <h2>Municipal DCRs: Mumbai · Delhi · Ahmedabad · Hyderabad · Bengaluru</h2>
+      <ul class="ref-list">
+        <li><strong>Mumbai (DCPR 2034):</strong> Reg 33(19) commercial FSI (<code>3.0 / 4.0 / 5.0</code>) + 20% fungible = <code>6.00</code> max on <code>&ge; 27 m</code> road; HRC <code>&gt; 120 m</code>.</li>
+        <li><strong>Delhi NCR (MPD / HBC / Noida):</strong> Indicative <code>4.50</code> TOD/mixed-use cap across regional corridors (<code>3.50–5.00</code>).</li>
+        <li><strong>Ahmedabad / GIFT (CGDCR 2017):</strong> Base <code>1.80</code>, General <code>2.70</code>, TOZ <code>4.00</code>, CBD <code>5.40</code> (<code>&ge; 36 m</code> corridor); STC <code>&ge; 70 m</code>.</li>
+        <li><strong>Hyderabad (G.O.Ms.No. 168):</strong> Unlimited FAR capped by Rule 7 Table IV setbacks (<code>16 m + 0.5 m / 5 m &gt; 55 m</code>).</li>
+        <li><strong>Bengaluru (RMP 2015):</strong> Road-width FAR (<code>3.25</code> on <code>&gt; 30 m</code>, <code>3.00</code> on <code>24–30 m</code>, <code>2.50</code> on <code>18–24 m</code>), AAI OLS &amp; <code>30 m</code> lake buffers.</li>
+      </ul>
+    </article>
+
+    <article class="ref-card">
+      <h2>Municipal DCRs: Pune · Chennai · Kolkata · Chandigarh · Kochi</h2>
+      <ul class="ref-list">
+        <li><strong>Pune (UDCPR 2020):</strong> Approx. <code>4.00</code> TOD commercial ceiling; ECBC Warm-Humid classification.</li>
+        <li><strong>Chennai (TNCDBR 2019):</strong> Base FSI <code>3.25</code> (<code>&ge; 18 m</code> road) + Rule 49 50% Premium = <code>4.875</code> max; <code>50 m/s</code> wind &amp; <code>&lt; 15°N</code>.</li>
+        <li><strong>Kolkata (KMC / NKDA):</strong> KMC <code>2.75–3.00</code> on <code>&gt; 24 m</code> road; NKDA / New Town incentives up to <code>3.50–4.00</code>; <code>50 m/s</code> wind.</li>
+        <li><strong>Chandigarh / Mohali:</strong> Mohali/GMADA high-rise zones (<code>3.00–3.50+</code>) vs Chandigarh UT heritage caps (<code>&le; 2.00</code>).</li>
+        <li><strong>Kochi (KMBR 2019):</strong> Group E/F base FSI <code>3.00</code>, extendable to <code>4.00</code> with fee; CRZ &amp; <code>&lt; 15°N</code>.</li>
+      </ul>
+    </article>
+  </div>
+</main>
+
+<script>
+const search = document.getElementById("codeSearch");
+search.addEventListener("input", () => {
+  const q = search.value.trim().toLowerCase();
+  document.querySelectorAll("#refGrid .ref-card").forEach(card => {
+    card.style.display = !q || card.textContent.toLowerCase().includes(q) ? "block" : "none";
+  });
+});
+document.getElementById("themeBtn").addEventListener("click", () => {
+  const html = document.documentElement;
+  const next = html.dataset.theme === "dark" ? "light" : "dark";
+  html.dataset.theme = next;
+  try { localStorage.setItem("mhr140-theme", next); } catch (_) {}
+});
+</script>
+</body>
+</html>

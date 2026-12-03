@@ -2,12 +2,12 @@
 const THREE_URL = "https://unpkg.com/three@0.160.0/build/three.module.js";
 
 const TIER_SPECS = [
-  { idx: 0, mod: "01", title: "B1 / B2 · Substructure (-9.20 m)", sub: "100.8 × 84.0 m · 3 × 2,822.4 m² compartments · 104.4 m³/s", w: 10.08, d: 8.40, h: 0.92, x: 0, y: 0.46, ey: -1.4, color: 0x7d99aa, op: 0.40 },
-  { idx: 1, mod: "06", title: "G–L03 · Podium (+18.9 m)", sub: "67.2 × 50.4 m · 8.4 × 16.8 m PT bays · 6.0 m Fire Loop", w: 6.72, d: 5.04, h: 1.89, x: 0, y: 1.87, ey: 0.4, color: 0x7d99aa, op: 0.46 },
-  { idx: 2, mod: "02", title: "L04 · Transfer & Refuge #1 (+24.0 m)", sub: "5.0 m E350 Steel Vierendeel Truss · STC 60+ acoustic buffer", w: 5.04, d: 3.36, h: 0.51, x: 0, y: 3.08, ey: 2.3, color: 0xffc067, op: 0.64 },
-  { idx: 3, mod: "04", title: "L05–L16 · Low-Rise Tower (+72.0 m)", sub: "50.4 × 33.6 m · 84.1% plate NTG · 1,400 × 4,000 mm BIPV CW", w: 5.04, d: 3.36, h: 4.80, x: 0, y: 5.75, ey: 5.5, color: 0x66c4ff, op: 0.36, bipv: 12 },
-  { idx: 4, mod: "03", title: "L17 · Outrigger, Skylobby & PHE (+77.6 m)", sub: "5.60 m F2F · E350 outrigger + Titanium PHE pressure break", w: 5.04, d: 3.36, h: 0.56, x: 0, y: 8.44, ey: 8.9, color: 0x66f4ff, op: 0.60 },
-  { idx: 5, mod: "05", title: "L18–L32 · High-Rise & Crown (+140.0 m)", sub: "42.0 × 33.6 m (8.4 m West setback) · +42.1 m² core reclaim", w: 4.20, d: 3.36, h: 6.24, x: 0.42, y: 11.86, ey: 12.8, color: 0x0b66a8, op: 0.38, bipv: 15 }
+  { idx: 0, mod: "01", title: "Underground Parking (2 Basements · -9.2 m)", sub: "3 fire-safe parking zones + deep foundation walls against groundwater", w: 10.08, d: 8.40, h: 0.92, x: 0, y: 0.46, ey: -1.4, color: 0x7d99aa, op: 0.40 },
+  { idx: 1, mod: "06", title: "Retail Podium (Ground to Floor 3 · +19 m)", sub: "Wide column-free shops with a 6 m fire-truck loop all around", w: 6.72, d: 5.04, h: 1.89, x: 0, y: 1.87, ey: 0.4, color: 0x7d99aa, op: 0.46 },
+  { idx: 2, mod: "02", title: "Structural Transfer & Refuge Deck (Floor 4 · +24 m)", sub: "Deep steel trusses carry upper tower columns over open retail bays", w: 5.04, d: 3.36, h: 0.51, x: 0, y: 3.08, ey: 2.3, color: 0xffc067, op: 0.64 },
+  { idx: 3, mod: "04", title: "Lower Office Floors (Floors 5–16 · +72 m)", sub: "Column-free workspaces wrapped in solar-control glass panels", w: 5.04, d: 3.36, h: 4.80, x: 0, y: 5.75, ey: 5.5, color: 0x66c4ff, op: 0.36, bipv: 12 },
+  { idx: 4, mod: "03", title: "Sky Lobby & Wind-Brace Floor (Floor 17 · +78 m)", sub: "Steel outrigger arms cut wind sway by 70%; water pipes & lifts split here", w: 5.04, d: 3.36, h: 0.56, x: 0, y: 8.44, ey: 8.9, color: 0x66f4ff, op: 0.60 },
+  { idx: 5, mod: "05", title: "Upper Tower & Roof Crown (Floors 18–32 · +140 m)", sub: "Stepped upper floors reclaim 42 m² per floor where lower lift shafts stop", w: 4.20, d: 3.36, h: 6.24, x: 0.42, y: 11.86, ey: 12.8, color: 0x0b66a8, op: 0.38, bipv: 15 }
 ];
 
 async function initThreeHero() {

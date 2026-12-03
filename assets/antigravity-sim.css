@@ -390,6 +390,67 @@ button:active {
   text-decoration: none;
   margin-top: auto;
 }
+.lg-drawer-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--lg-surface-2);
+  border: 1px solid var(--ag-border);
+}
+.lg-dtab {
+  flex: 1 1 auto;
+  min-height: 36px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  opacity: 0.72;
+  cursor: pointer;
+}
+.lg-dtab.active {
+  background: var(--lg-btn-active);
+  color: var(--lg-btn-active-ink);
+  opacity: 1;
+}
+.lg-gloss-search {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--ag-border-hi);
+  background: var(--lg-surface-2);
+  color: inherit;
+  font-family: inherit;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+.lg-gloss-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.lg-gloss-item {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--ag-border);
+  background: var(--lg-surface-2);
+}
+.lg-gloss-item strong {
+  display: block;
+  font-size: 13px;
+  color: var(--ag-cerulean);
+  margin-bottom: 2px;
+}
+.lg-gloss-item span {
+  display: block;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
 
 /* Custom Pill Option Group */
 .ag-pill-group {
