@@ -36,7 +36,7 @@ Legacy links using `?m=01..07&step=i` are translated automatically inside `modul
 ## Platform Map
 
 1. **Home (`index.html`)** — Explores the 140 m tower layer-by-layer in 3D and shows your 8-chapter progress (including a *Continue: Chapter N* shortcut saved in `localStorage['strata-last']`).
-2. **Guided Course (`module.html`)** — Covers all 8 chapters one step at a time, with a **`Plain English | Engineer`** toggle (`strata-level`), per-mode step checklists (`mhr140-progress`), and chapter Quick Checks (`strata-quiz`).
+2. **Guided Course (`module.html`)** — Covers all 8 chapters (18 live interactive steps, zero static slides) with a **`Plain English | Engineer`** toggle (`strata-level`), a **"What you're looking at"** orientation box, one-click **`Show me →`** spotlight buttons that highlight the exact control inside the simulator, per-mode step checklists (`mhr140-progress`), and chapter Quick Checks (`strata-quiz`).
 3. **10-City Calculator (`calculator.html`)** — Starts with 4 core sliders (Plot Area, Floors, Basements, Road Width) and a live 3D tower + pass/fail verdict, with an expandable **Advanced Engineer Controls** panel for plate size, solar shading, and carbon mixes.
-4. **Simulators Directory (`simulators.html`)** — Organizes all 11 interactive 2D/3D simulators by engineering question. Every simulator includes a floating **`Help & Glossary`** button in the bottom-right corner.
+4. **Simulators Directory (`simulators.html`)** — Organizes all 11 interactive 2D/3D simulators by engineering question. Standalone simulators include a 1-line **In Plain English** orientation bar, hover tooltips on engineering acronyms, and a floating **`Help & Glossary`** drawer in the bottom-right corner.
 5. **Codes Reference (`codes.html`)** — Filterable lookup of Indian and international standards.

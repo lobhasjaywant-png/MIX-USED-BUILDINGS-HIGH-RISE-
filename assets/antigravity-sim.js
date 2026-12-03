@@ -5,11 +5,61 @@
   const isEmbedded = (window.self !== window.top) || /[?&]embed=1\b/.test(window.location.search || "");
   if (isEmbedded) document.documentElement.classList.add("ag-embedded");
 
+  function activateSimTab(tabName) {
+    if (!tabName) return false;
+    const safe = String(tabName).replace(/"/g, "");
+    const btn = document.querySelector(`[data-tab="${safe}"], [data-t="${safe}"]`);
+    if (btn && typeof btn.click === "function") {
+      btn.click();
+      requestAnimationFrame(() => {
+        window.dispatchEvent(new Event("resize"));
+        if (window.agSyncControls) window.agSyncControls();
+        setTimeout(() => window.dispatchEvent(new Event("resize")), 80);
+      });
+      return true;
+    }
+    return false;
+  }
+
+  function runSimSpotlight(data) {
+    if (!data) return;
+    if (data.tab) activateSimTab(data.tab);
+    setTimeout(() => {
+      let el = null;
+      if (data.selector) {
+        try { el = document.querySelector(data.selector); } catch (_) {}
+      }
+      if (!el && data.buttonText) {
+        const needle = String(data.buttonText).trim().toLowerCase();
+        const candidates = Array.from(document.querySelectorAll("button, label, .ag-pill-opt, .tab-btn, .preset-btn, .cam-btn, .seg-btn"));
+        el = candidates.find(c => (c.textContent || "").trim().toLowerCase().includes(needle)) || null;
+      }
+      if (el && el.tagName === "SELECT" && el.nextElementSibling && el.nextElementSibling.classList.contains("ag-pill-group")) {
+        el = el.nextElementSibling;
+      }
+      if (!el) return;
+      if (data.click && typeof el.click === "function" && (el.tagName !== "INPUT" || el.type === "checkbox" || el.type === "radio" || el.type === "button")) {
+        el.click();
+      }
+      const pulseEl = (el.tagName === "INPUT" && (el.type === "checkbox" || el.type === "radio") && el.closest("label")) ? el.closest("label") : el;
+      try { pulseEl.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "nearest" }); } catch (_) {}
+      pulseEl.classList.remove("ag-spotlight-pulse");
+      void pulseEl.offsetWidth;
+      pulseEl.classList.add("ag-spotlight-pulse");
+      setTimeout(() => pulseEl.classList.remove("ag-spotlight-pulse"), 2300);
+    }, data.tab ? 90 : 10);
+  }
+
   window.addEventListener("message", (e) => {
-    if (e && e.data && e.data.type === "mhr140-theme" && (e.data.theme === "light" || e.data.theme === "dark")) {
+    if (!e || !e.data) return;
+    if (e.data.type === "mhr140-theme" && (e.data.theme === "light" || e.data.theme === "dark")) {
       document.documentElement.setAttribute("data-theme", e.data.theme);
       try { localStorage.setItem(THEME_KEY, e.data.theme); } catch (_) {}
       window.dispatchEvent(new Event("resize"));
+    } else if (e.data.type === "strata-tab" && e.data.tab) {
+      activateSimTab(e.data.tab);
+    } else if (e.data.type === "strata-run") {
+      runSimSpotlight(e.data);
     }
   });
 
@@ -264,16 +314,16 @@
     "06_": {
       track: "Topic 06 · Indian City Building Rules",
       title: "National Codes vs Municipal DCR Constraints",
-      plainSummary: "Compare Mumbai, Delhi, Bengaluru, and Hyderabad building rules side by side in 3D to see why the exact same tower passes in one city and breaks height or setback rules in another.",
+      plainSummary: "Compare Mumbai, Ahmedabad, Hyderabad, and Bengaluru building rules side by side in 3D to see why the exact same tower passes in one city and breaks height or setback rules in another.",
       plainClicks: [
-        "Click Mumbai, Delhi, Bengaluru, and Hyderabad buttons and watch the allowable 3D building box resize.",
-        "Hover the 6.0 m outer road loop around the site—every city requires this space for fire trucks.",
-        "Click a Fix preset in Bengaluru or Hyderabad to see how stepping down makes the tower legal."
+        "Switch to the 3D Envelope tab and click Mumbai, Ahmedabad, Hyderabad, and Bengaluru to watch the allowable 3D building box resize.",
+        "Inspect the 6.0 m outer road loop around the site—every city requires this space for fire trucks.",
+        "Click a Fix preset for Bengaluru or Hyderabad to see how stepping down makes the tower legal."
       ],
       intuition: "The same 55,036.8 m² prototype passes Mumbai DCPR 2034 (FAR 6.00) but fails Bengaluru RMP 2015 (FAR 3.25) and Hyderabad GO 168 Table IV setback unless stepped down. Fire tender access (6.0 m loop, 9.0 m outer radius) remains non-negotiable across all cities.",
       tests: [
-        "Switch between Mumbai, Delhi, Bengaluru, and Hyderabad to watch the 3D Allowable Envelope Shell resize live.",
-        "Hover the 6.0 m fire tender loop and podium setback zones to verify clearance margins.",
+        "Switch between Mumbai, Ahmedabad, Hyderabad, and Bengaluru on Tab 02 to watch the 3D Allowable Envelope Shell resize live.",
+        "Inspect the 6.0 m fire tender loop and podium setback zones to verify clearance margins.",
         "Test the Bengaluru FAR Cap or Hyderabad Setback Fix presets to observe code compliance recovery."
       ],
       doc: "06_Building_Codes_Compliance/01_India_4City_MixedUse_HighRise_Code_Matrix.md"
@@ -410,6 +460,74 @@
     });
   }
 
+  const ACRONYM_HINTS = [
+    [/\bSHGC\b/i, "SHGC (Solar Heat Gain Coefficient, 0–1): fraction of sun heat passing through glass. Lower = cooler indoors."],
+    [/\bVLT\b/i, "VLT (Visible Light Transmittance): percentage of natural daylight passing through the glass."],
+    [/\bWWR\b/i, "WWR (Window-to-Wall Ratio): percentage of the outer wall that is glass."],
+    [/\bSEF\b/i, "SEF (Shading Equivalent Factor): ECBC multiplier showing how much external sunshades cut heat gain."],
+    [/\bOITC\b/i, "OITC: rating (in dB) of how well the facade blocks outdoor city and traffic noise."],
+    [/\bVCL\b/i, "VCL (Vapor Control Layer): moisture barrier stopping humid monsoon air from condensing inside insulation."],
+    [/\bDSF\b/i, "DSF (Double-Skin Facade): two glass skins with a ventilated cavity that exhausts trapped solar heat."],
+    [/\bPHE\b/i, "PHE (Plate Heat Exchanger): splits water loops at Floor 17 so high pressure doesn't burst lower-floor valves."],
+    [/\bACH\b/i, "ACH (Air Changes per Hour): how many times per hour fans replace smoky basement air during a fire."],
+    [/\bERV\b/i, "ERV (Energy Recovery Ventilator): transfers coolness from stale exhaust air to fresh incoming air."],
+    [/\bBIPV\b/i, "BIPV: solar electricity panels built directly into opaque facade glass bands."],
+    [/\bGGBS\b|\bSCM\b|\bLC³\b|\bLC3\b/i, "Low-carbon cement replacements (slag / calcined clay) that cut concrete CO2 by 40–60%."],
+    [/\bOPC\b/i, "OPC (Ordinary Portland Cement): standard high-carbon cement baseline."],
+    [/\bEAF\b/i, "EAF (Electric Arc Furnace): recycled steel made with ~70% lower carbon than blast-furnace (BOF) steel."],
+    [/\bZLD\b/i, "ZLD (Zero Liquid Discharge): recycling 100% of wastewater on-site so zero sewage enters city drains."],
+    [/\bNTG\b/i, "NTG (Net-to-Gross): percentage of floor area that is usable workspace after subtracting lifts, stairs, and columns."],
+    [/\bFAR\b|\bFSI\b/i, "FAR / FSI: total building floor area divided by site plot area."],
+    [/\bGFA\b|\bBUA\b/i, "GFA is above-ground floor area; BUA includes basements and service areas."],
+    [/\bD-Wall\b/i, "Diaphragm Wall: deep concrete perimeter wall built in the ground before excavating basements."],
+    [/\bGWT\b/i, "GWT (Groundwater Table): underground water level that pushes upward on deep basements."]
+  ];
+
+  function initAcronymTooltips() {
+    document.querySelectorAll("label, button, .kpi-k, .kpi-label, th, h3, h4").forEach((el) => {
+      if (el.title) return;
+      const txt = (el.textContent || "").trim();
+      if (!txt || txt.length > 90) return;
+      for (let i = 0; i < ACRONYM_HINTS.length; i++) {
+        if (ACRONYM_HINTS[i][0].test(txt)) {
+          el.title = ACRONYM_HINTS[i][1];
+          break;
+        }
+      }
+    });
+  }
+
+  function initQuickStartBar() {
+    const m = (window.location.pathname || "").match(/\/(0[1-7]_)[^/]+\//i);
+    if (!m) return;
+    const g = TRACK_GUIDES[m[1]];
+    if (!g) return;
+    try { if (sessionStorage.getItem("ag-qs-" + m[1]) === "1") return; } catch (_) {}
+
+    const bar = document.createElement("div");
+    bar.className = "ag-quickstart-bar";
+    bar.innerHTML =
+      `<div style="min-width:0;flex:1;"><strong>In Plain English:</strong> ${g.plainSummary} <span style="opacity:0.75;">(Hover any acronym for its meaning.)</span></div>` +
+      `<div class="ag-qs-actions">` +
+      `<button type="button" class="ag-qs-btn" id="agQsHelpBtn">Steps &amp; Glossary</button>` +
+      `<button type="button" class="ag-qs-btn" id="agQsCloseBtn" aria-label="Dismiss tip">Got it &times;</button>` +
+      `</div>`;
+    const firstMain = document.body.querySelector(".app-shell, .shell, .wrap, .container, main, header, .topbar");
+    if (firstMain && firstMain.parentNode === document.body) {
+      document.body.insertBefore(bar, firstMain);
+    } else {
+      document.body.prepend(bar);
+    }
+    bar.querySelector("#agQsHelpBtn").addEventListener("click", () => {
+      const guideBtn = document.getElementById("lgGuideOpenBtn");
+      if (guideBtn) guideBtn.click();
+    });
+    bar.querySelector("#agQsCloseBtn").addEventListener("click", () => {
+      bar.remove();
+      try { sessionStorage.setItem("ag-qs-" + m[1], "1"); } catch (_) {}
+    });
+  }
+
   window.addEventListener("DOMContentLoaded", () => {
     initThemeSync();
     initBackdrop();
@@ -417,9 +535,17 @@
     if (!isEmbedded) {
       ensureBackButton();
       initLearnDrawer();
+      initQuickStartBar();
     }
     enhanceSelectsToPills();
     enhanceRanges();
+    initAcronymTooltips();
+    try {
+      const qTab = new URLSearchParams(window.location.search).get("tab");
+      if (qTab) {
+        requestAnimationFrame(() => setTimeout(() => activateSimTab(qTab), 80));
+      }
+    } catch (_) {}
     setTimeout(initGsapMotion, 40);
   });
 })();

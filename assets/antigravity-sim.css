@@ -587,16 +587,88 @@ input[type="range"]::-moz-range-thumb {
 html.ag-embedded .back-link,
 html.ag-embedded .lg-back-bar,
 html.ag-embedded .lg-guide-bar,
+html.ag-embedded .ag-quickstart-bar,
 html.ag-embedded .arch-tut-footer,
 html.ag-embedded .brand-block,
 html.ag-embedded .topbar h1,
 html.ag-embedded .topbar .subtitle,
 html.ag-embedded .topbar .eyebrow-row,
+html.ag-embedded .container > .header,
 html.ag-embedded #themeToggleBtn,
 html.ag-embedded #btnThemeToggle,
 html.ag-embedded #btn-theme,
+html.ag-embedded #themeToggle,
+html.ag-embedded #theme-toggle,
+html.ag-embedded #themeBtn,
 html.ag-embedded .theme-btn {
   display: none !important;
+}
+
+/* Responsive SVG & Dark Mode Fixes for Standalone Diagram Pages */
+.diagram-container svg {
+  min-width: 0 !important;
+  width: 100% !important;
+  height: auto !important;
+}
+html[data-theme="dark"] .cards .card {
+  background: var(--lg-surface-2) !important;
+  color: #f1f5f9 !important;
+  border-color: var(--ag-border) !important;
+}
+html[data-theme="dark"] .cards .card h3 {
+  color: #f8fafc !important;
+}
+html[data-theme="dark"] .cards .card p,
+html[data-theme="dark"] .cards .card ul {
+  color: #cbd5e1 !important;
+}
+
+/* Spotlight Ring for Guided "Show me" Actions */
+@keyframes agSpotlightPulse {
+  0% { box-shadow: 0 0 0 0 rgba(102, 244, 255, 0.95), 0 0 0 3px #0B66A8; }
+  50% { box-shadow: 0 0 0 10px rgba(102, 244, 255, 0.25), 0 0 22px 4px rgba(102, 196, 255, 0.75); }
+  100% { box-shadow: 0 0 0 0 rgba(102, 244, 255, 0), 0 0 0 0 transparent; }
+}
+.ag-spotlight-pulse {
+  outline: 2.5px solid #66F4FF !important;
+  outline-offset: 3px !important;
+  animation: agSpotlightPulse 1.1s ease-out 2 !important;
+  border-radius: 10px;
+}
+
+/* Standalone Plain-English Quick-Start Banner */
+.ag-quickstart-bar {
+  max-width: 1460px;
+  margin: 56px auto 10px;
+  padding: 10px 16px;
+  border-radius: 14px;
+  background: var(--lg-surface);
+  backdrop-filter: var(--lg-blur);
+  -webkit-backdrop-filter: var(--lg-blur);
+  border: 1px solid var(--ag-border-hi);
+  box-shadow: var(--lg-shadow);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.ag-qs-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.ag-qs-btn {
+  min-height: 32px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
 }
 html.ag-embedded .app-shell,
 html.ag-embedded .shell,
