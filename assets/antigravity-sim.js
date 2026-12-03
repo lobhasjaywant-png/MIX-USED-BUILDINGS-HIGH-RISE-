@@ -51,7 +51,10 @@
   }
 
   window.addEventListener("message", (e) => {
-    if (!e || !e.data) return;
+    if (!e || !e.data || typeof e.data !== "object") return;
+    const okOrigin = !e.origin || e.origin === "null" || e.origin === window.location.origin;
+    if (!okOrigin) return;
+    if (window.parent && window.parent !== window && e.source !== window.parent) return;
     if (e.data.type === "mhr140-theme" && (e.data.theme === "light" || e.data.theme === "dark")) {
       document.documentElement.setAttribute("data-theme", e.data.theme);
       try { localStorage.setItem(THEME_KEY, e.data.theme); } catch (_) {}

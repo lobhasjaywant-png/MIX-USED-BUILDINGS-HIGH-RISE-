@@ -1336,7 +1336,15 @@
         }
       ];
 
-      function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+      function esc(s) {
+        return String(s == null ? "" : s)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+      const POST_ORIGIN = (window.location.origin && window.location.origin !== "null") ? window.location.origin : "*";
       function cleanLatex(expr) {
         return expr.replace(/\\text\{([^}]*)\}/g, "$1").replace(/\^\\circ/g, "°").replace(/\\circ/g, "°")
           .replace(/\\Delta/g, "Δ").replace(/\\alpha/g, "α").replace(/\\times/g, "×").replace(/\\le/g, "≤")
@@ -1649,7 +1657,7 @@
         if (simLoadingEl) simLoadingEl.classList.remove("visible");
         const pTab = simFrameEl.dataset.pendingTab;
         if (pTab && simFrameEl.contentWindow) {
-          try { simFrameEl.contentWindow.postMessage({ type: "strata-tab", tab: pTab }, "*"); } catch (_) {}
+          try { simFrameEl.contentWindow.postMessage({ type: "strata-tab", tab: pTab }, POST_ORIGIN); } catch (_) {}
         }
         syncTheme();
       });
@@ -1778,7 +1786,7 @@
               }
               if (simFrameEl && simFrameEl.contentWindow) {
                 try {
-                  simFrameEl.contentWindow.postMessage(Object.assign({ type: "strata-run" }, actionRun), "*");
+                  simFrameEl.contentWindow.postMessage(Object.assign({ type: "strata-run" }, actionRun), POST_ORIGIN);
                 } catch (_) {}
               }
             });
@@ -1863,7 +1871,7 @@
         const embedUrl = step.sim + (step.sim.includes("?") ? "&" : "?") + "embed=1";
         if (simFrameEl.dataset.baseSim === baseSim && simFrameEl.getAttribute("src")) {
           if (targetTab && simFrameEl.contentWindow && (!simLoadingEl || !simLoadingEl.classList.contains("visible"))) {
-            try { simFrameEl.contentWindow.postMessage({ type: "strata-tab", tab: targetTab }, "*"); } catch (_) {}
+            try { simFrameEl.contentWindow.postMessage({ type: "strata-tab", tab: targetTab }, POST_ORIGIN); } catch (_) {}
           }
         } else {
           simFrameEl.dataset.baseSim = baseSim;
@@ -1933,7 +1941,7 @@
         const cur = document.documentElement.getAttribute("data-theme") || "light";
         tLbl.textContent = cur === "dark" ? "Light" : "Dark";
         try {
-          document.getElementById("simFrame").contentWindow.postMessage({ type: "mhr140-theme", theme: cur }, "*");
+          document.getElementById("simFrame").contentWindow.postMessage({ type: "mhr140-theme", theme: cur }, POST_ORIGIN);
         } catch (_) {}
       }
       tBtn.addEventListener("click", () => {
@@ -1959,7 +1967,9 @@
       }
 
       window.addEventListener("message", (e) => {
-        if (!e || !e.data) return;
+        if (!e || !e.data || typeof e.data !== "object") return;
+        const okOrigin = !e.origin || e.origin === "null" || e.origin === window.location.origin;
+        if (!okOrigin || (simFrameEl && e.source !== simFrameEl.contentWindow)) return;
         if (e.data.type === "strata-project-updated" && e.data.project) {
           renderActiveProjectBar(e.data.project);
         } else if (e.data.type === "strata-next-chapter") {

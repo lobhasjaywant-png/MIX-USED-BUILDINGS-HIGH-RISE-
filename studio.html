@@ -546,6 +546,31 @@ let targetCenter = { x: 0, y: 6, z: 0 };
 let dragging = false, dragPan = false, lastX = 0, lastY = 0;
 let uploadedThreeObj = null;
 
+function escHtml(s) {
+  return String(s == null ? "" : s)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+function clampNum(v, min, max, fallback) {
+  const n = Number(v);
+  if (!Number.isFinite(n)) return fallback;
+  return Math.max(min, Math.min(max, n));
+}
+function getTargetOrigin() {
+  return (window.location.origin && window.location.origin !== "null") ? window.location.origin : "*";
+}
+function disposeGroup(grp) {
+  if (!grp) return;
+  grp.traverse((obj) => {
+    if (obj.geometry && typeof obj.geometry.dispose === "function") obj.geometry.dispose();
+    if (obj.material) {
+      if (Array.isArray(obj.material)) obj.material.forEach(m => m && typeof m.dispose === "function" && m.dispose());
+      else if (typeof obj.material.dispose === "function") obj.material.dispose();
+    }
+  });
+  while (grp.children.length) grp.remove(grp.children[0]);
+}
+
 // --- Pure-JS Client Parsers for .DXF, .IFC, .OBJ ---
 function parseDXF(text) {
   const raw = text.replace(/\r\n/g, "\n").split("\n");
@@ -693,7 +718,7 @@ function saveProjectState(m) {
   try { localStorage.setItem("strata-project", JSON.stringify(payload)); } catch (_) {}
   try {
     if (window.parent && window.parent !== window) {
-      window.parent.postMessage({ type: "strata-project-updated", project: payload }, "*");
+      window.parent.postMessage({ type: "strata-project-updated", project: payload }, getTargetOrigin());
     }
   } catch (_) {}
 }
@@ -708,15 +733,15 @@ function renderFallbackSvg(m) {
     <rect x="110" y="${gY}" width="240" height="${Math.min(44, m.cutDepth * 3.5)}" fill="var(--surface-2)" stroke="var(--border-strong)"/>
     <rect x="135" y="${gY - 38}" width="190" height="38" fill="rgba(194,149,99,0.28)" stroke="var(--brass)"/>
     <rect x="170" y="${gY - hPx}" width="120" height="${Math.max(30, hPx - 38)}" fill="rgba(122,14,30,0.24)" stroke="var(--accent)" stroke-width="1.6"/>
-    <text x="230" y="${gY - hPx - 10}" text-anchor="middle" fill="var(--text)" font-family="Fira Code" font-size="11">${state.name} · +${m.crownH.toFixed(1)} m · FAR ${m.far.toFixed(2)}</text>
+    <text x="230" y="${gY - hPx - 10}" text-anchor="middle" fill="var(--text)" font-family="Fira Code" font-size="11">${escHtml(state.name)} · +${m.crownH.toFixed(1)} m · FAR ${m.far.toFixed(2)}</text>
   </svg>`;
 }
 
 function rebuild3D(m) {
   if (!THREE || !scene) { renderFallbackSvg(m); return; }
   const S = 0.1; // 10 m = 1 scene unit
-  while (siteGroup.children.length) siteGroup.remove(siteGroup.children[0]);
-  while (paramGroup.children.length) paramGroup.remove(paramGroup.children[0]);
+  disposeGroup(siteGroup);
+  disposeGroup(paramGroup);
 
   const pL = state.plotL * S, pW = state.plotW * S;
   const isDark = document.documentElement.getAttribute("data-theme") === "dark";
@@ -939,7 +964,7 @@ function showUploadMsg(html, cls) {
 
 function attachImportedObject(obj3d, fileName, fmt, dimsMeters) {
   if (!THREE || !uploadGroup) return;
-  while (uploadGroup.children.length) uploadGroup.remove(uploadGroup.children[0]);
+  disposeGroup(uploadGroup);
   uploadedThreeObj = obj3d;
   uploadGroup.add(obj3d);
   state.uploaded = { fileName, format: fmt, dims: dimsMeters };
@@ -950,11 +975,13 @@ function attachImportedObject(obj3d, fileName, fmt, dimsMeters) {
 async function handleImportedFile(file) {
   if (!file) return;
   const ext = (file.name.split(".").pop() || "").toLowerCase();
+  const safeName = escHtml(file.name);
+  const safeExt = escHtml(ext);
   const unitPref = document.getElementById("inImportUnit").value;
 
   if (ext === "rvt" || ext === "dwg") {
     showUploadMsg(
-      `<strong>${file.name}</strong> detected (${ext.toUpperCase()} binary). Browsers cannot natively decode proprietary Autodesk ${ext.toUpperCase()} binaries. ` +
+      `<strong>${safeName}</strong> detected (${safeExt.toUpperCase()} binary). Browsers cannot natively decode proprietary Autodesk ${safeExt.toUpperCase()} binaries. ` +
       `Export as <strong>${ext === "rvt" ? ".IFC or .GLB" : ".DXF"}</strong> from ${ext === "rvt" ? "Revit" : "AutoCAD"} and drop it here — or enter your drawing dimensions manually in Tab 1.`,
       "warn"
     );
@@ -964,7 +991,7 @@ async function handleImportedFile(file) {
   if (ext === "dxf") {
     const text = await file.text();
     const parsed = parseDXF(text);
-    if (!parsed) { showUploadMsg(`Could not find 2D/3D polyline geometry inside <strong>${file.name}</strong>. Ensure it is an ASCII DXF.`, "warn"); return; }
+    if (!parsed) { showUploadMsg(`Could not find 2D/3D polyline geometry inside <strong>${safeName}</strong>. Ensure it is an ASCII DXF.`, "warn"); return; }
     const u = resolveUnitFactor(Math.max(parsed.spanX, parsed.spanY), unitPref);
     const wM = Math.max(8, parsed.spanX * u.scale);
     const dM = Math.max(8, parsed.spanY * u.scale);
@@ -988,7 +1015,7 @@ async function handleImportedFile(file) {
       attachImportedObject(grp, file.name, "DXF", { w: wM, d: dM, h: hM, floors: estFloors, plate: Math.round(wM * dM * 0.85) });
     }
     showUploadMsg(
-      `<strong>Imported CAD .DXF: ${file.name}</strong> (${parsed.pts.length} vertices · ${u.label})<br>` +
+      `<strong>Imported CAD .DXF: ${safeName}</strong> (${parsed.pts.length} vertices · ${u.label})<br>` +
       `Measured footprint: <strong>${wM.toFixed(1)} × ${dM.toFixed(1)} m</strong> (~${Math.round(wM * dM)} m²) · Extruded height: <strong>${hM.toFixed(1)} m</strong> (~${estFloors} floors).`,
       "ok"
     );
@@ -1010,8 +1037,8 @@ async function handleImportedFile(file) {
     updateUI();
     document.getElementById("uploadActions").hidden = false;
     showUploadMsg(
-      `<strong>Imported Revit/BIM .IFC: ${file.name}</strong><br>` +
-      `Project: <strong>${parsed.projectName}</strong> · Detected <strong>${parsed.storeyCount} building storeys</strong> · Height: <strong>${hM.toFixed(1)} m</strong> (${u.label}). Synced directly to 3D massing.`,
+      `<strong>Imported Revit/BIM .IFC: ${safeName}</strong><br>` +
+      `Project: <strong>${escHtml(parsed.projectName)}</strong> · Detected <strong>${parsed.storeyCount} building storeys</strong> · Height: <strong>${hM.toFixed(1)} m</strong> (${u.label}). Synced directly to 3D massing.`,
       "ok"
     );
     return;
@@ -1020,8 +1047,8 @@ async function handleImportedFile(file) {
   if (ext === "obj") {
     const text = await file.text();
     const { verts, faces } = parseOBJ(text);
-    if (!verts.length) { showUploadMsg(`No vertex geometry found inside <strong>${file.name}</strong>.`, "warn"); return; }
-    if (!THREE) { showUploadMsg(`3D renderer offline — parsed ${verts.length} vertices from ${file.name}.`, "warn"); return; }
+    if (!verts.length) { showUploadMsg(`No vertex geometry found inside <strong>${safeName}</strong>.`, "warn"); return; }
+    if (!THREE) { showUploadMsg(`3D renderer offline — parsed ${verts.length} vertices from ${safeName}.`, "warn"); return; }
     const pos = [];
     if (faces.length) {
       faces.forEach(([a, b, c]) => {
@@ -1049,7 +1076,7 @@ async function handleImportedFile(file) {
     const estFloors = Math.max(4, Math.round(hM / 4.0));
     attachImportedObject(grp, file.name, "OBJ", { w: wM, d: dM, h: hM, floors: estFloors, plate: Math.round(wM * dM * 0.78) });
     showUploadMsg(
-      `<strong>Imported 3D .OBJ: ${file.name}</strong> (${verts.length} vertices, ${faces.length} triangles · ${u.label})<br>` +
+      `<strong>Imported 3D .OBJ: ${safeName}</strong> (${verts.length} vertices, ${faces.length} triangles · ${u.label})<br>` +
       `Bounding box: <strong>${wM.toFixed(1)} × ${dM.toFixed(1)} m</strong> · Height: <strong>${hM.toFixed(1)} m</strong> (~${estFloors} floors).`,
       "ok"
     );
@@ -1058,7 +1085,7 @@ async function handleImportedFile(file) {
 
   if (ext === "glb" || ext === "gltf") {
     if (!THREE) { showUploadMsg(`Three.js offline — cannot load GLB mesh without network CDN.`, "warn"); return; }
-    showUploadMsg(`Loading <strong>${file.name}</strong> via GLTFLoader...`, "");
+    showUploadMsg(`Loading <strong>${safeName}</strong> via GLTFLoader...`, "");
     try {
       const { GLTFLoader } = await import("https://unpkg.com/three@0.160.0/examples/jsm/loaders/GLTFLoader.js");
       const loader = new GLTFLoader();
@@ -1076,10 +1103,10 @@ async function handleImportedFile(file) {
         wrap.scale.setScalar(0.1 * u.scale);
         const estFloors = Math.max(4, Math.round(hM / 4.0));
         attachImportedObject(wrap, file.name, ext.toUpperCase(), { w: wM, d: dM, h: hM, floors: estFloors, plate: Math.round(wM * dM * 0.78) });
-        showUploadMsg(`<strong>Imported .${ext.toUpperCase()}: ${file.name}</strong> (${u.label})<br>Measured: <strong>${wM.toFixed(1)} × ${dM.toFixed(1)} × ${hM.toFixed(1)} m</strong> (~${estFloors} floors).`, "ok");
-      }, (err) => showUploadMsg(`Could not parse GLB: ${err.message || err}`, "warn"));
+        showUploadMsg(`<strong>Imported .${safeExt.toUpperCase()}: ${safeName}</strong> (${u.label})<br>Measured: <strong>${wM.toFixed(1)} × ${dM.toFixed(1)} × ${hM.toFixed(1)} m</strong> (~${estFloors} floors).`, "ok");
+      }, (err) => showUploadMsg(`Could not parse GLB: ${escHtml(err && err.message ? err.message : err)}`, "warn"));
     } catch (e) {
-      showUploadMsg(`GLTFLoader could not load from CDN (${e.message}). Export as <strong>.OBJ</strong> or <strong>.DXF</strong> for offline import.`, "warn");
+      showUploadMsg(`GLTFLoader could not load from CDN (${escHtml(e && e.message ? e.message : e)}). Export as <strong>.OBJ</strong> or <strong>.DXF</strong> for offline import.`, "warn");
     }
     return;
   }
@@ -1092,73 +1119,76 @@ async function handleImportedFile(file) {
       const arr = new Uint8Array(await file.arrayBuffer());
       const doc = rhino.File3dm.fromByteArray(arr);
       if (!doc) throw new Error("Invalid Rhino 3dm file");
-      const objs = doc.objects();
-      let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity, minZ = Infinity, maxZ = -Infinity;
-      const grp = THREE ? new THREE.Group() : null;
-      let meshCount = 0;
-      for (let i = 0; i < objs.count; i++) {
-        const geom = objs.get(i).geometry();
-        if (!geom) continue;
-        const bb = geom.getBoundingBox();
-        if (bb) {
-          minX = Math.min(minX, bb.min[0]); maxX = Math.max(maxX, bb.max[0]);
-          minY = Math.min(minY, bb.min[1]); maxY = Math.max(maxY, bb.max[1]);
-          minZ = Math.min(minZ, bb.min[2]); maxZ = Math.max(maxZ, bb.max[2]);
-        }
-        if (THREE && geom.objectType === rhino.ObjectType.Mesh) {
-          const verts = geom.vertices();
-          const faces = geom.faces();
-          const pos = [];
-          for (let f = 0; f < faces.count; f++) {
-            const fc = faces.get(f);
-            const p0 = verts.get(fc[0]), p1 = verts.get(fc[1]), p2 = verts.get(fc[2]);
-            pos.push(p0[0], p0[2], -p0[1], p1[0], p1[2], -p1[1], p2[0], p2[2], -p2[1]);
-            if (fc[2] !== fc[3]) {
-              const p3 = verts.get(fc[3]);
-              pos.push(p0[0], p0[2], -p0[1], p2[0], p2[2], -p2[1], p3[0], p3[2], -p3[1]);
+      try {
+        const objs = doc.objects();
+        let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity, minZ = Infinity, maxZ = -Infinity;
+        const grp = THREE ? new THREE.Group() : null;
+        let meshCount = 0;
+        for (let i = 0; i < objs.count; i++) {
+          const geom = objs.get(i).geometry();
+          if (!geom) continue;
+          const bb = geom.getBoundingBox();
+          if (bb) {
+            minX = Math.min(minX, bb.min[0]); maxX = Math.max(maxX, bb.max[0]);
+            minY = Math.min(minY, bb.min[1]); maxY = Math.max(maxY, bb.max[1]);
+            minZ = Math.min(minZ, bb.min[2]); maxZ = Math.max(maxZ, bb.max[2]);
+          }
+          if (THREE && geom.objectType === rhino.ObjectType.Mesh) {
+            const verts = geom.vertices();
+            const faces = geom.faces();
+            const pos = [];
+            for (let f = 0; f < faces.count; f++) {
+              const fc = faces.get(f);
+              const p0 = verts.get(fc[0]), p1 = verts.get(fc[1]), p2 = verts.get(fc[2]);
+              pos.push(p0[0], p0[2], -p0[1], p1[0], p1[2], -p1[1], p2[0], p2[2], -p2[1]);
+              if (fc[2] !== fc[3]) {
+                const p3 = verts.get(fc[3]);
+                pos.push(p0[0], p0[2], -p0[1], p2[0], p2[2], -p2[1], p3[0], p3[2], -p3[1]);
+              }
+            }
+            if (pos.length) {
+              const g3 = new THREE.BufferGeometry();
+              g3.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+              g3.computeVertexNormals();
+              grp.add(new THREE.Mesh(g3, new THREE.MeshPhysicalMaterial({ color: 0x8f162a, transparent: true, opacity: 0.65, side: THREE.DoubleSide })));
+              meshCount++;
             }
           }
-          if (pos.length) {
-            const g3 = new THREE.BufferGeometry();
-            g3.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
-            g3.computeVertexNormals();
-            grp.add(new THREE.Mesh(g3, new THREE.MeshPhysicalMaterial({ color: 0x8f162a, transparent: true, opacity: 0.65, side: THREE.DoubleSide })));
-            meshCount++;
+        }
+        if (!Number.isFinite(minX)) throw new Error("No readable geometry in .3dm");
+        const rawW = maxX - minX, rawD = maxY - minY, rawH = maxZ - minZ;
+        const u = resolveUnitFactor(Math.max(rawW, rawD, rawH), unitPref);
+        const wM = Math.max(5, rawW * u.scale), dM = Math.max(5, rawD * u.scale), hM = Math.max(8, rawH * u.scale);
+        const estFloors = Math.max(4, Math.round(hM / 4.0));
+        if (THREE && grp) {
+          if (meshCount === 0) {
+            const box = new THREE.Mesh(new THREE.BoxGeometry(wM * 0.1, hM * 0.1, dM * 0.1), new THREE.MeshPhysicalMaterial({ color: 0x8f162a, transparent: true, opacity: 0.5 }));
+            box.position.y = (hM * 0.1) / 2;
+            grp.add(box);
+            grp.add(new THREE.LineSegments(new THREE.EdgesGeometry(box.geometry), new THREE.LineBasicMaterial({ color: 0xd4a874 })).translateY((hM * 0.1) / 2));
+          } else {
+            const bb3 = new THREE.Box3().setFromObject(grp);
+            const ctr = new THREE.Vector3(); bb3.getCenter(ctr);
+            grp.children.forEach(ch => ch.position.set(-ctr.x, -bb3.min.y, -ctr.z));
+            grp.scale.setScalar(0.1 * u.scale);
           }
+          attachImportedObject(grp, file.name, "3DM", { w: wM, d: dM, h: hM, floors: estFloors, plate: Math.round(wM * dM * 0.8) });
         }
+        showUploadMsg(
+          `<strong>Imported Rhino .3DM: ${safeName}</strong> (${objs.count} objects · ${meshCount} render meshes · ${u.label})<br>` +
+          `Measured Rhino Bounding Envelope: <strong>${wM.toFixed(1)} × ${dM.toFixed(1)} m</strong> · Height: <strong>${hM.toFixed(1)} m</strong> (~${estFloors} floors).`,
+          "ok"
+        );
+      } finally {
+        doc.delete();
       }
-      if (!Number.isFinite(minX)) throw new Error("No readable geometry in .3dm");
-      const rawW = maxX - minX, rawD = maxY - minY, rawH = maxZ - minZ;
-      const u = resolveUnitFactor(Math.max(rawW, rawD, rawH), unitPref);
-      const wM = Math.max(5, rawW * u.scale), dM = Math.max(5, rawD * u.scale), hM = Math.max(8, rawH * u.scale);
-      const estFloors = Math.max(4, Math.round(hM / 4.0));
-      if (THREE && grp) {
-        if (meshCount === 0) {
-          const box = new THREE.Mesh(new THREE.BoxGeometry(wM * 0.1, hM * 0.1, dM * 0.1), new THREE.MeshPhysicalMaterial({ color: 0x8f162a, transparent: true, opacity: 0.5 }));
-          box.position.y = (hM * 0.1) / 2;
-          grp.add(box);
-          grp.add(new THREE.LineSegments(new THREE.EdgesGeometry(box.geometry), new THREE.LineBasicMaterial({ color: 0xd4a874 })).translateY((hM * 0.1) / 2));
-        } else {
-          const bb3 = new THREE.Box3().setFromObject(grp);
-          const ctr = new THREE.Vector3(); bb3.getCenter(ctr);
-          grp.children.forEach(ch => ch.position.set(-ctr.x, -bb3.min.y, -ctr.z));
-          grp.scale.setScalar(0.1 * u.scale);
-        }
-        attachImportedObject(grp, file.name, "3DM", { w: wM, d: dM, h: hM, floors: estFloors, plate: Math.round(wM * dM * 0.8) });
-      }
-      showUploadMsg(
-        `<strong>Imported Rhino .3DM: ${file.name}</strong> (${objs.count} objects · ${meshCount} render meshes · ${u.label})<br>` +
-        `Measured Rhino Bounding Envelope: <strong>${wM.toFixed(1)} × ${dM.toFixed(1)} m</strong> · Height: <strong>${hM.toFixed(1)} m</strong> (~${estFloors} floors).`,
-        "ok"
-      );
-      doc.delete();
     } catch (e) {
-      showUploadMsg(`Could not decode <strong>${file.name}</strong> via rhino3dm (${e.message}). Try exporting <strong>.OBJ</strong> or <strong>.GLB</strong> from Rhino.`, "warn");
+      showUploadMsg(`Could not decode <strong>${safeName}</strong> via rhino3dm (${escHtml(e && e.message ? e.message : e)}). Try exporting <strong>.OBJ</strong> or <strong>.GLB</strong> from Rhino.`, "warn");
     }
     return;
   }
 
-  showUploadMsg(`Unsupported extension <code>.${ext}</code>. Please drop <code>.dxf</code>, <code>.ifc</code>, <code>.3dm</code>, <code>.obj</code>, or <code>.glb</code>.`, "warn");
+  showUploadMsg(`Unsupported extension <code>.${safeExt}</code>. Please drop <code>.dxf</code>, <code>.ifc</code>, <code>.3dm</code>, <code>.obj</code>, or <code>.glb</code>.`, "warn");
 }
 
 // --- Wire Up UI Events ---
@@ -1185,8 +1215,14 @@ document.querySelectorAll("[data-preset]").forEach(btn => {
 
 function bindPair(rangeId, numId, key) {
   const r = document.getElementById(rangeId), n = document.getElementById(numId);
+  const min = parseFloat(r.min), max = parseFloat(r.max);
   r.addEventListener("input", () => { state[key] = +r.value; n.value = r.value; updateUI(); });
-  n.addEventListener("change", () => { state[key] = +n.value; r.value = n.value; updateUI(); });
+  n.addEventListener("change", () => {
+    const v = clampNum(n.value, min, max, state[key]);
+    state[key] = v; r.value = v; n.value = v;
+    if (window.agSyncControls) window.agSyncControls();
+    updateUI();
+  });
 }
 bindPair("inRoad", "inRoadNum", "road");
 bindPair("inFloors", "inFloorsNum", "floors");
@@ -1196,12 +1232,12 @@ bindPair("inBase", "inBaseNum", "basements");
 
 document.getElementById("inName").addEventListener("input", e => { state.name = e.target.value || "My Mixed-Use Tower"; updateUI(); });
 document.getElementById("inCity").addEventListener("change", e => { state.city = e.target.value; updateUI(); });
-document.getElementById("inCustFar").addEventListener("input", e => { state.custFar = +e.target.value; updateUI(); });
-document.getElementById("inCustWind").addEventListener("input", e => { state.custWind = +e.target.value; updateUI(); });
-document.getElementById("inPlotL").addEventListener("input", e => { state.plotL = Math.max(25, +e.target.value || 100); updateUI(); });
-document.getElementById("inPlotW").addEventListener("input", e => { state.plotW = Math.max(25, +e.target.value || 90); updateUI(); });
+document.getElementById("inCustFar").addEventListener("input", e => { state.custFar = clampNum(e.target.value, 1, 15, 4.5); updateUI(); });
+document.getElementById("inCustWind").addEventListener("input", e => { state.custWind = clampNum(e.target.value, 25, 65, 44); updateUI(); });
+document.getElementById("inPlotL").addEventListener("input", e => { state.plotL = clampNum(e.target.value, 30, 260, 110); updateUI(); });
+document.getElementById("inPlotW").addEventListener("input", e => { state.plotW = clampNum(e.target.value, 30, 240, 95); updateUI(); });
 ["inMixRetail", "inMixOffice", "inMixRes", "inMixHotel"].forEach((id, idx) => {
-  document.getElementById(id).addEventListener("input", e => { state.mix[idx] = Math.max(0, +e.target.value || 0); updateUI(); });
+  document.getElementById(id).addEventListener("input", e => { state.mix[idx] = clampNum(e.target.value, 0, 100, 0); updateUI(); });
 });
 
 document.querySelectorAll("#formGrid .choice-btn").forEach(b => {
@@ -1253,7 +1289,7 @@ document.getElementById("btnSyncUpload").addEventListener("click", () => {
 document.getElementById("btnClearUpload").addEventListener("click", () => {
   uploadedThreeObj = null;
   state.uploaded = null;
-  if (uploadGroup) while (uploadGroup.children.length) uploadGroup.remove(uploadGroup.children[0]);
+  disposeGroup(uploadGroup);
   document.getElementById("uploadActions").hidden = true;
   document.getElementById("uploadStatus").className = "upload-status";
   updateUI();
@@ -1274,21 +1310,20 @@ document.getElementById("btnResetCam").addEventListener("click", () => {
 document.getElementById("btnContinueCourse").addEventListener("click", () => {
   updateUI();
   if (window.parent && window.parent !== window) {
-    window.parent.postMessage({ type: "strata-next-chapter" }, "*");
+    window.parent.postMessage({ type: "strata-next-chapter" }, getTargetOrigin());
   } else {
     window.location.href = "module.html?c=2";
   }
 });
 
 const themeBtn = document.getElementById("themeBtn");
+const syncT = () => { if (themeBtn) themeBtn.textContent = document.documentElement.dataset.theme === "dark" ? "Light Mode" : "Dark Mode"; };
 if (themeBtn) {
-  const syncT = () => { themeBtn.textContent = document.documentElement.dataset.theme === "dark" ? "Light Mode" : "Dark Mode"; };
   themeBtn.addEventListener("click", () => {
     const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
     document.documentElement.dataset.theme = next;
     try { localStorage.setItem("mhr140-theme", next); } catch (_) {}
     syncT();
-    updateUI();
   });
   syncT();
 }
@@ -1346,7 +1381,7 @@ async function bootThree() {
     camera.aspect = rw / rh; camera.updateProjectionMatrix(); renderer.setSize(rw, rh, false);
   });
 
-  new MutationObserver(() => updateUI()).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  new MutationObserver(() => { syncT(); updateUI(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
   hydrateInputsFromState();
   updateUI();

@@ -604,7 +604,12 @@
       ];
 
       function esc(s) {
-        return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        return String(s == null ? "" : s)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
       }
 
       function cleanLatex(expr) {
@@ -636,17 +641,21 @@
         out = out.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
         out = out.replace(/\*([^*]+)\*/g, "<em>$1</em>");
         out = out.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, url) => {
-          const cleanUrl = url.trim();
-          if (/^(javascript|data|vbscript):/i.test(cleanUrl)) {
+          const cleanUrl = url.trim().replace(/&quot;|&#39;|["'<>]/g, "");
+          if (!cleanUrl || /^(javascript|data|vbscript|file):/i.test(cleanUrl) || /^\/\//.test(cleanUrl)) {
             return label;
           }
-          if (/\.md$/i.test(cleanUrl) && !/^https?:/i.test(cleanUrl)) {
+          const isHttp = /^https?:\/\//i.test(cleanUrl);
+          if (!isHttp && /^[a-z][a-z0-9+.-]*:/i.test(cleanUrl)) {
+            return label;
+          }
+          if (/\.md$/i.test(cleanUrl) && !isHttp) {
             return `<a href="learn.html?doc=${encodeURIComponent(cleanUrl)}">${label}</a>`;
           }
-          if (/\.html$/i.test(cleanUrl) && !/^https?:/i.test(cleanUrl)) {
+          if (/\.html(?:[?#].*)?$/i.test(cleanUrl) && !isHttp) {
             return `<a href="${cleanUrl}">${label}</a>`;
           }
-          const ext = /^https?:/i.test(cleanUrl) ? ' target="_blank" rel="noopener"' : "";
+          const ext = isHttp ? ' target="_blank" rel="noopener noreferrer"' : "";
           return `<a href="${cleanUrl}"${ext}>${label}</a>`;
         });
         return out;
@@ -755,8 +764,11 @@
         return html.join("\n");
       }
 
+      const DEFAULT_DOC = "01_Typology_Core/01_Mixed_Use_Core_and_Basement_Technical_Guide.md";
       const params = new URLSearchParams(window.location.search);
-      const requestedDoc = params.get("doc") || "01_Typology_Core/01_Mixed_Use_Core_and_Basement_Technical_Guide.md";
+      const rawDoc = (params.get("doc") || DEFAULT_DOC).trim();
+      const SAFE_DOC_RE = /^(?:0[1-7]_[A-Za-z0-9_]+\/)?[A-Za-z0-9_.-]+\.md$/;
+      const requestedDoc = (SAFE_DOC_RE.test(rawDoc) && !rawDoc.includes("..")) ? rawDoc : DEFAULT_DOC;
 
       const sel = document.getElementById("chapterSelect");
       CURRICULUM.forEach((c) => {

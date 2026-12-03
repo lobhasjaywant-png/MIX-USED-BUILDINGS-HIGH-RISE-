@@ -330,11 +330,11 @@
 
       <div class="iso-stage" id="isoStageBox" title="Drag to orbit 360° · Scroll to zoom">
         <div class="elev-ruler" aria-hidden="true">
-          <span>+140.0 m</span>
-          <span>+78.0 m · L17</span>
-          <span>+24.0 m · L04</span>
+          <span id="rulerTop">+140.0 m</span>
+          <span id="rulerMid">+78.0 m · L17</span>
+          <span id="rulerLow">+24.0 m · L04</span>
           <span>0.0 m · GL</span>
-          <span>-9.2 m · B2</span>
+          <span id="rulerBase">-9.2 m · B2</span>
         </div>
         <div class="iso-stack" id="isoStack">
           <div class="iso-prism" data-idx="0" data-z="-14" data-ez="-46" onclick="selectStratum(0)" style="width:136px;height:136px;margin:-68px 0 0 -68px;transform:translateZ(-14px)"><div class="iso-face"></div></div>
@@ -413,7 +413,7 @@
       <div class="overall-prog">
         <div class="overall-prog-row">
           <span>COURSE PROGRESS</span>
-          <span id="overallProgTxt">0 / 18 steps</span>
+          <span id="overallProgTxt">0 / 19 steps</span>
         </div>
         <div class="prog-track"><div class="prog-bar" id="overallProgBar" style="width:0%"></div></div>
       </div>
@@ -500,14 +500,22 @@ try {
   const proj = JSON.parse(localStorage.getItem("strata-project") || "null");
   if (proj && proj.computed) {
     const c = proj.computed;
+    const baseLvls = Number.isFinite(Number(proj.basements)) ? Number(proj.basements) : 2;
+    const cutDepth = baseLvls > 0 ? baseLvls * 3.9 + 1.4 : 0;
+    const crownH = Number(c.crownH) || 140;
+    const podH = (Number(proj.podium) || 4) * 4.8;
     document.getElementById("heroPrimaryCta").textContent = `Continue Designing: ${proj.name} \u2192`;
-    document.getElementById("heroDatumTag").textContent = `ACTIVE PROJECT · ${c.cityName.toUpperCase()} · ${proj.floors}F (+${c.crownH} M) · FAR ${c.far}`;
+    document.getElementById("heroDatumTag").textContent = `ACTIVE PROJECT · ${c.cityName.toUpperCase()} · ${proj.floors}F (+${crownH} M) · FAR ${c.far}`;
     document.getElementById("heroModelTitle").textContent = proj.name;
+    document.getElementById("rulerTop").textContent = `+${crownH.toFixed(1)} m`;
+    document.getElementById("rulerMid").textContent = `+${(crownH * 0.55).toFixed(1)} m`;
+    document.getElementById("rulerLow").textContent = `+${podH.toFixed(1)} m`;
+    document.getElementById("rulerBase").textContent = cutDepth > 0 ? `-${cutDepth.toFixed(1)} m · B${baseLvls}` : "0.0 m · Slab";
     window.__pendingHeroParams = {
       floors: proj.floors, podiumFloors: proj.podium || 4, towerFloors: Math.max(1, proj.floors - (proj.podium || 4)),
       plate: proj.plate || 1550, podiumPlate: Math.min((c.plotArea || 10450) * 0.44, (proj.plate || 1550) * 2.05),
-      baseLvls: proj.basements || 2, baseAreaPerLvl: (c.plotArea || 10450) * 0.78, compartments: 3,
-      heightCrown: c.crownH || 140, podiumH: (proj.podium || 4) * 4.8, cutDepth: (proj.basements || 2) * 3.9 + 1.4,
+      baseLvls, baseAreaPerLvl: (c.plotArea || 10450) * 0.78, compartments: 3,
+      heightCrown: crownH, podiumH: podH, cutDepth,
       far: c.far || 5.27, farPass: c.farPass, cornerSuction: 2.1, cityName: c.cityName
     };
   }
