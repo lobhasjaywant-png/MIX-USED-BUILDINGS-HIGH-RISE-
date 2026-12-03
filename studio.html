@@ -392,7 +392,7 @@
             <button type="button" class="choice-btn active" data-form="stepped"><strong>Stepped Setback</strong><span>Sky terrace + upper core reclaim</span></button>
             <button type="button" class="choice-btn" data-form="tapered"><strong>Tapered Crown</strong><span>Aerodynamic silhouette (-18% wind)</span></button>
             <button type="button" class="choice-btn" data-form="twin"><strong>Twin Towers + Bridge</strong><span>Dual daylit bars over shared podium</span></button>
-            <button type="button" class="choice-btn" data-form="twisted"><strong>Twisted Sculptural</strong><span>Subtle 30° twist breaks vortex sway</span></button>
+            <button type="button" class="choice-btn" data-form="twisted"><strong>Twisted Form</strong><span>Subtle 30° twist breaks vortex sway</span></button>
             <button type="button" class="choice-btn" data-form="cantilever" style="grid-column:span 2;"><strong>Cantilevered Podium Shift</strong><span>Dramatic overhang shading the public retail plaza below</span></button>
           </div>
         </div>
@@ -402,7 +402,7 @@
           <div class="choice-grid" id="facadeGrid">
             <button type="button" class="choice-btn active" data-facade="fins"><strong>Deep Fins &amp; Terracotta</strong><span>Warm vertical shading + crisp shadow rhythm</span></button>
             <button type="button" class="choice-btn" data-facade="dsf"><strong>Double-Skin Glass</strong><span>Ventilated glass veil + daylight bounce</span></button>
-            <button type="button" class="choice-btn" data-facade="diagrid"><strong>Diagrid Exoskeleton</strong><span>Expressive diamond steel lattice</span></button>
+            <button type="button" class="choice-btn" data-facade="diagrid"><strong>Diagrid Exoskeleton</strong><span>distinct diamond steel lattice</span></button>
             <button type="button" class="choice-btn" data-facade="biophilic"><strong>Biophilic Sky-Gardens</strong><span>Carved green terraces every 6 floors</span></button>
             <button type="button" class="choice-btn" data-facade="bipv" style="grid-column:span 2;"><strong>Solar BIPV Banded Curtain Wall</strong><span>Champagne &amp; dark-crimson power-generating spandrel bands</span></button>
           </div>
@@ -821,7 +821,7 @@ function rebuild3D(m) {
   coreMesh.position.set(coreX, totalH / 2, 0);
   paramGroup.add(coreMesh);
 
-  // Sculpted Tower Segments (Program + Form + Aesthetics)
+  // Tower segments (Program + Form + Aesthetics)
   const twW = m.towerW * S, twD = m.towerD * S;
   const remH = Math.max(1.2, totalH - podH);
   const segCount = state.form === "twisted" ? 8 : (state.form === "tapered" ? 5 : 4);

@@ -232,7 +232,7 @@
     "01_": {
       track: "Topic 01 · Floors, Lifts & Parking",
       title: "Core Ratio, Stacking & Ramp Clearance",
-      plainSummary: "See how a 33-storey tower fits shops at the bottom, offices in the middle, and 2 levels of parking underground—and why stopping half the lifts at Floor 17 frees up valuable floor space above.",
+      plainSummary: "See how a 33-storey tower fits shops at the bottom, offices in the middle, and 2 levels of parking underground, and why stopping half the lifts at Floor 17 frees up valuable floor space above.",
       plainClicks: [
         "Drag on the 3D building to spin it around and look at the stepped podium and upper tower.",
         "Switch on the Floor 17 Sky-Lobby option to see the green reclaimed floor area appear on Floors 18–32.",
@@ -320,7 +320,7 @@
       plainSummary: "Compare Mumbai, Ahmedabad, Hyderabad, and Bengaluru building rules side by side in 3D to see why the exact same tower passes in one city and breaks height or setback rules in another.",
       plainClicks: [
         "Switch to the 3D Envelope tab and click Mumbai, Ahmedabad, Hyderabad, and Bengaluru to watch the allowable 3D building box resize.",
-        "Inspect the 6.0 m outer road loop around the site—every city requires this space for fire trucks.",
+        "Inspect the 6.0 m outer road loop around the site, every city requires this space for fire trucks.",
         "Click a Fix preset for Bengaluru or Hyderabad to see how stepping down makes the tower legal."
       ],
       intuition: "The same 55,036.8 m² prototype passes Mumbai DCPR 2034 (FAR 6.00) but fails Bengaluru RMP 2015 (FAR 3.25) and Hyderabad GO 168 Table IV setback unless stepped down. Fire tender access (6.0 m loop, 9.0 m outer radius) remains non-negotiable across all cities.",
@@ -371,7 +371,7 @@
     ["Stack Joint", "A telescopic horizontal gap between factory-made glass panels that lets floors sway safely in wind or quakes."],
     ["BIPV", "Building-Integrated Photovoltaics: solar panels built directly into opaque facade glass bands to generate electricity."],
     ["GGBS / LC³ Concrete", "Low-carbon concrete replacing ordinary cement with slag (GGBS) or calcined clay (LC³) to cut CO2."],
-    ["EAF Steel", "Recycled steel melted in an Electric Arc Furnace using cleaner power—cuts steel carbon by ~70%."],
+    ["EAF Steel", "Recycled steel melted in an Electric Arc Furnace using cleaner power, cuts steel carbon by ~70%."],
     ["Zero Liquid Discharge (ZLD)", "Treating 100% of wastewater on-site for reuse in cooling and flushing so zero sewage leaves the plot."],
     ["LETI 2030", "An international low-carbon benchmark targeting <= 350 kgCO2e/m² upfront embodied carbon."],
     ["NBC / IS / ECBC Codes", "India's National Building Code (fire/life safety), Indian Standards (wind/seismic), and Energy Conservation Building Code."]

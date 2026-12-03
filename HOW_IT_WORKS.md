@@ -1,6 +1,6 @@
 # How Strata India Works
 
-**Strata India** is an interactive mixed-use high-rise creation and learning studio for Indian cities. Instead of only reading about a fixed example tower, you start in **Step 1 (`studio.html`)** by creating your own building—manually or by importing CAD (`.dxf`), Revit BIM (`.ifc`), Rhino (`.3dm`), or 3D (`.obj`/`.glb`) geometry—and then learn how to make it legal, structurally sound, visually iconic, and low-carbon.
+**Strata India** is an interactive mixed-use high-rise creation and learning studio for Indian cities. Instead of only reading about a fixed example tower, you start in **Step 1 (`studio.html`)** by creating your own building, manually or by importing CAD (`.dxf`), Revit BIM (`.ifc`), Rhino (`.3dm`), or 3D (`.obj`/`.glb`) geometry, and then learn how to make it legal, structurally sound, visually iconic, and low-carbon.
 
 ---
 
@@ -17,17 +17,17 @@
 ## The 8-Chapter Creation & Learning Path (`module.html?c=1..8&s=0..`)
 
 1. **Part A · Create & Locate Your Building:**
-   - **Chapter 1 · Create or Import Your Tower** — Build your mixed-use brief manually or upload `.dxf`, `.ifc`, `.3dm`, `.obj`, or `.glb`, then sculpt massing form, facade aesthetics, and low-carbon mixes.
+   - **Chapter 1 · Create or Import Your Tower** — Build your mixed-use brief manually or upload `.dxf`, `.ifc`, `.3dm`, `.obj`, or `.glb`, then shape massing form, facade aesthetics, and low-carbon mixes.
    - **Chapter 2 · City Rules Decide the Size** — Why can the same tower be legal in Mumbai but break FAR or setback rules in Bengaluru or Hyderabad?
    - **Chapter 3 · Floors, Lifts & Parking** — How do shops, offices, homes, lifts, and basement ramps stack without wasting space?
 2. **Part B · Make It Stand & Stay Safe:**
    - **Chapter 4 · Standing Up & Digging Down** — How does your tower resist cyclone wind, transfer wide podium spans, and anchor against wet ground?
    - **Chapter 5 · Lifts, Water & Fire Safety** — How do water pressure breaks, express lifts, and 12 ACH smoke fans keep 3,000 people safe?
 3. **Part C · Make It Beautiful & Low-Carbon:**
-   - **Chapter 6 · Beauty, Facade & Climate Skin** — How do you sculpt shading fins, double-skin glass, and monsoon-proof joints so your tower looks iconic and stays cool?
+   - **Chapter 6 · Beauty, Facade & Climate Skin** — How do you shape shading fins, double-skin glass, and monsoon-proof joints so your tower looks distinct and stays cool?
    - **Chapter 7 · Energy, Water & Carbon Savings** — How do low-carbon slag concrete, recycled steel, solar glass, and ZLD water loops cut lifetime CO₂?
-4. **Part D · Benchmark Against Iconic Towers:**
-   - **Chapter 8 · Compare with Iconic Skyscrapers** — How does your design stack up at 1:1 scale against benchmark Indian and global mixed-use towers?
+4. **Part D · Benchmark Against Real Towers:**
+   - **Chapter 8 · Compare with Real Skyscrapers** — How does your design stack up at 1:1 scale against benchmark Indian and global mixed-use towers?
 
 Legacy links using `?m=01..07&step=i` are translated automatically inside `module.html`.
 
@@ -35,8 +35,8 @@ Legacy links using `?m=01..07&step=i` are translated automatically inside `modul
 
 ## Platform Map
 
-1. **Home (`index.html`)** — Explores the 140 m tower layer-by-layer in 3D and shows your 8-chapter progress (including a *Continue: Chapter N* shortcut saved in `localStorage['strata-last']`).
-2. **Guided Course (`module.html`)** — Covers all 8 chapters (18 live interactive steps, zero static slides) with a **`Plain English | Engineer`** toggle (`strata-level`), a **"What you're looking at"** orientation box, one-click **`Show me →`** spotlight buttons that highlight the exact control inside the simulator, per-mode step checklists (`mhr140-progress`), and chapter Quick Checks (`strata-quiz`).
+1. **Home (`index.html`)** — Shows a 3D tower you can explode by layer, links to the Creation Studio, and tracks your 8-chapter progress (including a *Continue: Chapter N* shortcut saved in `localStorage['strata-last']`).
+2. **Guided Course (`module.html`)** — Covers all 8 chapters (19 live interactive steps, zero static slides) with a **`Plain English | Engineer`** toggle (`strata-level`), a **"What you're looking at"** orientation box, one-click **`Show me →`** spotlight buttons that highlight the exact control inside the simulator, per-mode step checklists (`mhr140-progress`), and chapter Quick Checks (`strata-quiz`).
 3. **10-City Calculator (`calculator.html`)** — Starts with 4 core sliders (Plot Area, Floors, Basements, Road Width) and a live 3D tower + pass/fail verdict, with an expandable **Advanced Engineer Controls** panel for plate size, solar shading, and carbon mixes.
 4. **Simulators Directory (`simulators.html`)** — Organizes all 11 interactive 2D/3D simulators by engineering question. Standalone simulators include a 1-line **In Plain English** orientation bar, hover tooltips on engineering acronyms, and a floating **`Help & Glossary`** drawer in the bottom-right corner.
 5. **Codes Reference (`codes.html`)** — Filterable lookup of Indian and international standards.
