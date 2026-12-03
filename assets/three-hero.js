@@ -2,12 +2,12 @@
 const THREE_URL = "https://unpkg.com/three@0.160.0/build/three.module.js";
 
 const TIER_SPECS = [
-  { idx: 0, mod: "01", title: "Underground Parking (2 Basements · -9.2 m)", sub: "3 fire-safe parking zones + deep foundation walls against groundwater", w: 10.08, d: 8.40, h: 0.92, x: 0, y: 0.46, ey: -1.4, color: 0x7d99aa, op: 0.40 },
-  { idx: 1, mod: "06", title: "Retail Podium (Ground to Floor 3 · +19 m)", sub: "Wide column-free shops with a 6 m fire-truck loop all around", w: 6.72, d: 5.04, h: 1.89, x: 0, y: 1.87, ey: 0.4, color: 0x7d99aa, op: 0.46 },
-  { idx: 2, mod: "02", title: "Structural Transfer & Refuge Deck (Floor 4 · +24 m)", sub: "Deep steel trusses carry upper tower columns over open retail bays", w: 5.04, d: 3.36, h: 0.51, x: 0, y: 3.08, ey: 2.3, color: 0xffc067, op: 0.64 },
-  { idx: 3, mod: "04", title: "Lower Office Floors (Floors 5–16 · +72 m)", sub: "Column-free workspaces wrapped in solar-control glass panels", w: 5.04, d: 3.36, h: 4.80, x: 0, y: 5.75, ey: 5.5, color: 0x66c4ff, op: 0.36, bipv: 12 },
-  { idx: 4, mod: "03", title: "Sky Lobby & Wind-Brace Floor (Floor 17 · +78 m)", sub: "Steel outrigger arms cut wind sway by 70%; water pipes & lifts split here", w: 5.04, d: 3.36, h: 0.56, x: 0, y: 8.44, ey: 8.9, color: 0x66f4ff, op: 0.60 },
-  { idx: 5, mod: "05", title: "Upper Tower & Roof Crown (Floors 18–32 · +140 m)", sub: "Stepped upper floors reclaim 42 m² per floor where lower lift shafts stop", w: 4.20, d: 3.36, h: 6.24, x: 0.42, y: 11.86, ey: 12.8, color: 0x0b66a8, op: 0.38, bipv: 15 }
+  { idx: 0, mod: "01", title: "Underground Parking (2 Basements · -9.2 m)", sub: "3 fire-safe parking zones + deep foundation walls against groundwater", w: 10.08, d: 8.40, h: 0.92, x: 0, y: 0.46, ey: -1.4, color: 0x524447, op: 0.44 },
+  { idx: 1, mod: "06", title: "Retail Podium (Ground to Floor 3 · +19 m)", sub: "Wide column-free shops with a 6 m fire-truck loop all around", w: 6.72, d: 5.04, h: 1.89, x: 0, y: 1.87, ey: 0.4, color: 0x6b575b, op: 0.48 },
+  { idx: 2, mod: "02", title: "Structural Transfer & Refuge Deck (Floor 4 · +24 m)", sub: "Deep steel trusses carry upper tower columns over open retail bays", w: 5.04, d: 3.36, h: 0.51, x: 0, y: 3.08, ey: 2.3, color: 0xc29563, op: 0.72 },
+  { idx: 3, mod: "04", title: "Lower Office Floors (Floors 5–16 · +72 m)", sub: "Column-free workspaces wrapped in solar-control glass panels", w: 5.04, d: 3.36, h: 4.80, x: 0, y: 5.75, ey: 5.5, color: 0x8f162a, op: 0.38, bipv: 12 },
+  { idx: 4, mod: "03", title: "Sky Lobby & Wind-Brace Floor (Floor 17 · +78 m)", sub: "Steel outrigger arms cut wind sway by 70%; water pipes & lifts split here", w: 5.04, d: 3.36, h: 0.56, x: 0, y: 8.44, ey: 8.9, color: 0xc8233c, op: 0.72 },
+  { idx: 5, mod: "05", title: "Upper Tower & Roof Crown (Floors 18–32 · +140 m)", sub: "Stepped upper floors reclaim 42 m² per floor where lower lift shafts stop", w: 4.20, d: 3.36, h: 6.24, x: 0.42, y: 11.86, ey: 12.8, color: 0x5c0a17, op: 0.44, bipv: 15 }
 ];
 
 async function initThreeHero() {
@@ -44,21 +44,21 @@ async function initThreeHero() {
   const camera = new THREE.PerspectiveCamera(35, w0 / h0, 0.1, 120);
   const target = new THREE.Vector3(0, 6.8, 0);
 
-  // Architectural studio lighting
-  const amb = new THREE.AmbientLight(0xffffff, 0.85);
-  const key = new THREE.DirectionalLight(0xfff7ed, 1.35);
+  // Architectural studio lighting (warm stone key + rose-crimson rim)
+  const amb = new THREE.AmbientLight(0xfff5f5, 0.85);
+  const key = new THREE.DirectionalLight(0xfff5eb, 1.38);
   key.position.set(14, 24, 16);
-  const rim = new THREE.DirectionalLight(0x93c5fd, 0.75);
+  const rim = new THREE.DirectionalLight(0xe89ca6, 0.72);
   rim.position.set(-16, 12, -14);
   scene.add(amb, key, rim);
 
   // Site Datum (110 x 95 m) + 6.0 m Fire Tender Perimeter Loop
-  const groundMat = new THREE.MeshBasicMaterial({ color: 0x64748b, transparent: true, opacity: 0.08, side: THREE.DoubleSide });
+  const groundMat = new THREE.MeshBasicMaterial({ color: 0x6b575b, transparent: true, opacity: 0.09, side: THREE.DoubleSide });
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(11.0, 9.5), groundMat);
   ground.rotation.x = -Math.PI / 2;
   scene.add(ground);
 
-  const siteLoopMat = new THREE.LineBasicMaterial({ color: 0x0b66a8, transparent: true, opacity: 0.55 });
+  const siteLoopMat = new THREE.LineBasicMaterial({ color: 0x7a0e1e, transparent: true, opacity: 0.62 });
   const siteLoop = new THREE.LineLoop(
     new THREE.BufferGeometry().setFromPoints([
       new THREE.Vector3(-5.5, 0.02, -4.75),
@@ -70,8 +70,8 @@ async function initThreeHero() {
   );
   scene.add(siteLoop);
 
-  // Internal Coastal Slate-Cerulean RC Core Spine (22.4 x 12.0 m stepping above L17 for +42.1 m2 reclaim)
-  const coreMat = new THREE.MeshPhysicalMaterial({ color: 0x0b66a8, roughness: 0.38, metalness: 0.12, transparent: true, opacity: 0.88 });
+  // Internal Oxblood Maroon RC Core Spine (22.4 x 12.0 m stepping above L17 for +42.1 m2 reclaim)
+  const coreMat = new THREE.MeshPhysicalMaterial({ color: 0x7a0e1e, roughness: 0.38, metalness: 0.14, transparent: true, opacity: 0.90 });
   const coreLow = new THREE.Mesh(new THREE.BoxGeometry(2.24, 8.7, 1.20), coreMat);
   coreLow.position.set(0, 4.35, 0);
   const coreHigh = new THREE.Mesh(new THREE.BoxGeometry(1.89, 6.0, 1.20), coreMat);
@@ -80,7 +80,7 @@ async function initThreeHero() {
 
   const tierMeshes = [];
   const edgeMats = [];
-  const bipvMat = new THREE.MeshBasicMaterial({ color: 0xffc067, transparent: true, opacity: 0.72 });
+  const bipvMat = new THREE.MeshBasicMaterial({ color: 0xd4a874, transparent: true, opacity: 0.72 });
 
   TIER_SPECS.forEach((t) => {
     const grp = new THREE.Group();
@@ -127,6 +127,8 @@ async function initThreeHero() {
   let explodeTarget = 0, explodeCur = 0;
   let dragging = false, lastX = 0, lastY = 0;
   let hoveredIdx = -1;
+  let selectedIdx = 4;
+  window.highlightThreeStratum = (idx) => { selectedIdx = idx; };
 
   function applyLiveParams(p) {
     if (!p) return;
@@ -190,8 +192,8 @@ async function initThreeHero() {
     coreHigh.position.x = twrW * 0.04;
 
     targetY = Math.max(3.6, Math.min(11.0, totalH * 0.48));
-    siteLoopMat.color.setHex(p.farPass === false ? 0xf87171 : 0x0b66a8);
-    siteLoopMat.opacity = p.farPass === false ? 0.85 : 0.55;
+    siteLoopMat.color.setHex(p.farPass === false ? 0xef4444 : 0x7a0e1e);
+    siteLoopMat.opacity = p.farPass === false ? 0.90 : 0.62;
   }
 
   window.updateThreeHero = applyLiveParams;
@@ -208,8 +210,9 @@ async function initThreeHero() {
 
   function syncThemeMaterials() {
     const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-    edgeMats.forEach(m => { m.color.setHex(isDark ? 0xe2e8f0 : 0x1e293b); });
-    groundMat.opacity = isDark ? 0.14 : 0.08;
+    edgeMats.forEach(m => { m.color.setHex(isDark ? 0xf2dde0 : 0x2a1418); });
+    groundMat.opacity = isDark ? 0.16 : 0.09;
+    siteLoopMat.color.setHex(isDark ? 0xd9384f : 0x7a0e1e);
   }
   syncThemeMaterials();
   new MutationObserver(syncThemeMaterials).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
@@ -332,8 +335,9 @@ async function initThreeHero() {
       const yTarget = baseY + (expY - baseY) * explodeCur;
       t.grp.position.y = yTarget;
       const isHov = hoveredIdx === t.spec.idx;
-      t.mat.opacity = isHov ? Math.min(0.85, t.spec.op + 0.25) : t.spec.op;
-      t.eMat.opacity = isHov ? 0.85 : 0.32;
+      const isSel = selectedIdx === t.spec.idx;
+      t.mat.opacity = isHov ? Math.min(0.88, t.spec.op + 0.28) : (isSel ? Math.min(0.80, t.spec.op + 0.16) : t.spec.op);
+      t.eMat.opacity = isHov ? 0.90 : (isSel ? 0.65 : 0.30);
     });
 
     const cy = Math.cos(pitch);

@@ -11,20 +11,20 @@
   <script src="assets/antigravity-sim.js" defer></script>
   <style>
     :root {
-      --bg: #eef1f6;
+      --bg: #F6F2F1;
       --ink: #18181b;
       --muted: #52525b;
-      --accent: #0B66A8;
-      --cobalt: #1d4ed8;
+      --accent: #7A0E1E;
+      --cobalt: #9E1428;
       --sage: #15803d;
-      --border: rgba(15, 23, 42, 0.10);
+      --border: rgba(42, 14, 19, 0.10);
     }
     html[data-theme="dark"] {
-      --bg: #0b0d13;
+      --bg: #0C0708;
       --ink: #f4f4f5;
       --muted: #a1a1aa;
-      --accent: #66C4FF;
-      --cobalt: #60a5fa;
+      --accent: #D9384F;
+      --cobalt: #E05A6E;
       --sage: #4ade80;
       --border: rgba(255, 255, 255, 0.14);
     }
@@ -85,9 +85,9 @@
       font-weight: 600;
       padding: 3px 9px;
       border-radius: 999px;
-      background: rgba(11, 102, 168, 0.12);
+      background: rgba(122, 14, 30, 0.12);
       color: var(--accent);
-      border: 1px solid rgba(11, 102, 168, 0.25);
+      border: 1px solid rgba(122, 14, 30, 0.25);
       white-space: nowrap;
     }
 
@@ -533,8 +533,8 @@
     .chapter-intro {
       padding: 13px 15px;
       border-radius: 12px;
-      background: rgba(11, 102, 168, 0.08);
-      border: 1px solid rgba(11, 102, 168, 0.22);
+      background: rgba(122, 14, 30, 0.08);
+      border: 1px solid rgba(122, 14, 30, 0.22);
     }
     .chapter-intro-q {
       font-weight: 700;
@@ -673,9 +673,10 @@
     <main class="split-grid" id="splitGrid">
       <section class="tut-pane panel" aria-label="Step-by-Step Illustrated Tutorial">
         <div class="tut-meta-row">
-          <span class="tut-scale" id="stepScale">Chapter 1 · Step 1 of 1</span>
+          <span class="tut-scale" id="stepScale">Chapter 1 · Step 1 of 2</span>
           <span class="prog-pill" id="stepProgPill">0 / 3 Done</span>
         </div>
+        <div id="activeProjectBar" style="display:none;padding:9px 12px;border-radius:10px;background:var(--lg-surface-2);border:1px solid var(--ag-border-hi);font-size:12.5px;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;"></div>
         <div class="chapter-intro" id="chapterIntro" style="display:none;"></div>
         <h2 class="tut-heading" id="stepTitle">Step Title</h2>
 
@@ -735,122 +736,122 @@
       const SVG_COMMON = 'viewBox="0 0 320 140" fill="none" xmlns="http://www.w3.org/2000/svg"';
       const VISUALS = {
         stacking: `<svg ${SVG_COMMON}>
-          <rect x="40" y="106" width="240" height="22" rx="2" stroke="currentColor" stroke-width="1.3" fill="rgba(29,78,216,0.08)"/>
+          <rect x="40" y="106" width="240" height="22" rx="2" stroke="currentColor" stroke-width="1.3" fill="rgba(122, 14, 30,0.08)"/>
           <rect x="75" y="78" width="170" height="28" rx="2" stroke="currentColor" stroke-width="1.3" fill="rgba(24,24,27,0.06)"/>
-          <rect x="102" y="42" width="116" height="36" rx="2" stroke="currentColor" stroke-width="1.3" fill="rgba(29,78,216,0.10)"/>
-          <rect x="118" y="14" width="96" height="28" rx="2" stroke="currentColor" stroke-width="1.3" fill="rgba(29,78,216,0.14)"/>
-          <rect x="148" y="14" width="24" height="114" stroke="#0B66A8" stroke-width="1.6" fill="rgba(11, 102, 168,0.16)"/>
+          <rect x="102" y="42" width="116" height="36" rx="2" stroke="currentColor" stroke-width="1.3" fill="rgba(122, 14, 30,0.10)"/>
+          <rect x="118" y="14" width="96" height="28" rx="2" stroke="currentColor" stroke-width="1.3" fill="rgba(122, 14, 30,0.14)"/>
+          <rect x="148" y="14" width="24" height="114" stroke="#7A0E1E" stroke-width="1.6" fill="rgba(122, 14, 30,0.16)"/>
           <rect x="164" y="14" width="8" height="28" fill="rgba(21,128,61,0.38)" stroke="#15803d" stroke-width="1"/>
-          <line x1="25" y1="106" x2="295" y2="106" stroke="#0B66A8" stroke-dasharray="4 3" stroke-width="1.1"/>
+          <line x1="25" y1="106" x2="295" y2="106" stroke="#7A0E1E" stroke-dasharray="4 3" stroke-width="1.1"/>
           <text x="48" y="121" font-family="Fira Code,monospace" font-size="9" fill="currentColor">B1/B2 3x2,822m²</text>
           <text x="178" y="29" font-family="Fira Code,monospace" font-size="9" fill="#15803d">+42.1m² Reclaim</text>
-          <text x="232" y="101" font-family="Fira Code,monospace" font-size="9" fill="#0B66A8">G (0.0m)</text>
+          <text x="232" y="101" font-family="Fira Code,monospace" font-size="9" fill="#7A0E1E">G (0.0m)</text>
         </svg>`,
         core: `<svg ${SVG_COMMON}>
-          <rect x="52" y="22" width="216" height="96" rx="3" stroke="currentColor" stroke-width="1.4" fill="rgba(29,78,216,0.06)"/>
-          <rect x="116" y="46" width="88" height="48" rx="2" stroke="#0B66A8" stroke-width="1.6" fill="rgba(11, 102, 168,0.14)"/>
+          <rect x="52" y="22" width="216" height="96" rx="3" stroke="currentColor" stroke-width="1.4" fill="rgba(122, 14, 30,0.06)"/>
+          <rect x="116" y="46" width="88" height="48" rx="2" stroke="#7A0E1E" stroke-width="1.6" fill="rgba(122, 14, 30,0.14)"/>
           <line x1="116" y1="46" x2="204" y2="94" stroke="#15803d" stroke-dasharray="4 3" stroke-width="1.4"/>
           <line x1="52" y1="22" x2="268" y2="118" stroke="currentColor" stroke-dasharray="2 3" stroke-opacity="0.45"/>
           <circle cx="116" cy="46" r="4" fill="#15803d"/><circle cx="204" cy="94" r="4" fill="#15803d"/>
           <text x="60" y="36" font-family="Fira Code,monospace" font-size="9" fill="currentColor">50.4 x 33.6 m Plate (84% NTG)</text>
-          <text x="122" y="73" font-family="Fira Code,monospace" font-size="9" fill="#0B66A8">22.4x12m Core</text>
+          <text x="122" y="73" font-family="Fira Code,monospace" font-size="9" fill="#7A0E1E">22.4x12m Core</text>
           <text x="150" y="110" font-family="Fira Code,monospace" font-size="9" fill="#15803d">Stair Diag >= 1/3</text>
         </svg>`,
         loadpath: `<svg ${SVG_COMMON}>
           <line x1="48" y1="118" x2="272" y2="118" stroke="currentColor" stroke-width="1.6"/>
-          <path d="M130 18 L130 118 M190 18 L190 118" stroke="#1d4ed8" stroke-width="2"/>
+          <path d="M130 18 L130 118 M190 18 L190 118" stroke="#9E1428" stroke-width="2"/>
           <path d="M90 88 L230 88 L230 118 M90 88 L90 118" stroke="currentColor" stroke-width="1.4"/>
-          <rect x="90" y="76" width="140" height="12" fill="rgba(11, 102, 168,0.22)" stroke="#0B66A8" stroke-width="1.3"/>
+          <rect x="90" y="76" width="140" height="12" fill="rgba(122, 14, 30,0.22)" stroke="#7A0E1E" stroke-width="1.3"/>
           <rect x="115" y="42" width="90" height="10" fill="rgba(21,128,61,0.22)" stroke="#15803d" stroke-width="1.3"/>
-          <path d="M40 35 L78 35 M40 55 L78 55" stroke="#0B66A8" stroke-width="1.4"/>
+          <path d="M40 35 L78 35 M40 55 L78 55" stroke="#7A0E1E" stroke-width="1.4"/>
           <text x="220" y="49" font-family="Fira Code,monospace" font-size="9" fill="#15803d">L17 Outrigger</text>
-          <text x="236" y="85" font-family="Fira Code,monospace" font-size="9" fill="#0B66A8">L04 Transfer</text>
+          <text x="236" y="85" font-family="Fira Code,monospace" font-size="9" fill="#7A0E1E">L04 Transfer</text>
         </svg>`,
         struct3d: `<svg ${SVG_COMMON}>
-          <path d="M150 16 Q165 55 156 104" stroke="#0B66A8" stroke-dasharray="4 3" stroke-width="1.6"/>
+          <path d="M150 16 Q165 55 156 104" stroke="#7A0E1E" stroke-dasharray="4 3" stroke-width="1.6"/>
           <path d="M150 16 C140 42 162 68 150 104" stroke="#15803d" stroke-width="2.2"/>
           <rect x="112" y="48" width="76" height="8" stroke="#15803d" fill="rgba(21,128,61,0.22)"/>
           <line x1="80" y1="104" x2="240" y2="104" stroke="currentColor" stroke-width="1.4"/>
-          <line x1="100" y1="104" x2="100" y2="130" stroke="#1d4ed8" stroke-width="2"/>
-          <line x1="220" y1="104" x2="220" y2="130" stroke="#1d4ed8" stroke-width="2"/>
+          <line x1="100" y1="104" x2="100" y2="130" stroke="#9E1428" stroke-width="2"/>
+          <line x1="220" y1="104" x2="220" y2="130" stroke="#9E1428" stroke-width="2"/>
           <text x="195" y="54" font-family="Fira Code,monospace" font-size="9" fill="#15803d">Drift <= H/500</text>
-          <text x="106" y="126" font-family="Fira Code,monospace" font-size="9" fill="#1d4ed8">IS 2911 Uplift Piles</text>
+          <text x="106" y="126" font-family="Fira Code,monospace" font-size="9" fill="#9E1428">IS 2911 Uplift Piles</text>
         </svg>`,
         mepvt: `<svg ${SVG_COMMON}>
-          <rect x="70" y="96" width="180" height="28" stroke="currentColor" fill="rgba(29,78,216,0.08)"/>
-          <line x1="115" y1="16" x2="115" y2="96" stroke="#1d4ed8" stroke-width="2.2"/>
-          <line x1="160" y1="16" x2="160" y2="96" stroke="#0B66A8" stroke-width="2.2"/>
+          <rect x="70" y="96" width="180" height="28" stroke="currentColor" fill="rgba(122, 14, 30,0.08)"/>
+          <line x1="115" y1="16" x2="115" y2="96" stroke="#9E1428" stroke-width="2.2"/>
+          <line x1="160" y1="16" x2="160" y2="96" stroke="#7A0E1E" stroke-width="2.2"/>
           <line x1="205" y1="16" x2="205" y2="96" stroke="#15803d" stroke-width="2.2"/>
-          <rect x="96" y="52" width="128" height="12" fill="rgba(255,255,255,0.85)" stroke="#0B66A8" stroke-width="1.4"/>
-          <text x="104" y="61" font-family="Fira Code,monospace" font-size="8.5" fill="#0B66A8">L17 Titanium PHE (< 16 bar)</text>
+          <rect x="96" y="52" width="128" height="12" fill="rgba(255,255,255,0.85)" stroke="#7A0E1E" stroke-width="1.4"/>
+          <text x="104" y="61" font-family="Fira Code,monospace" font-size="8.5" fill="#7A0E1E">L17 Titanium PHE (< 16 bar)</text>
           <text x="76" y="114" font-family="Fira Code,monospace" font-size="9" fill="currentColor">B1 Plantroom + 12 ACH Extract</text>
         </svg>`,
         voidsmoke: `<svg ${SVG_COMMON}>
           <rect x="36" y="20" width="248" height="16" fill="rgba(24,24,27,0.12)" stroke="currentColor"/>
-          <rect x="36" y="36" width="248" height="44" fill="rgba(29,78,216,0.07)" stroke="#1d4ed8" stroke-dasharray="3 3"/>
-          <rect x="64" y="42" width="76" height="26" fill="rgba(11, 102, 168,0.18)" stroke="#0B66A8"/>
+          <rect x="36" y="36" width="248" height="44" fill="rgba(122, 14, 30,0.07)" stroke="#9E1428" stroke-dasharray="3 3"/>
+          <rect x="64" y="42" width="76" height="26" fill="rgba(122, 14, 30,0.18)" stroke="#7A0E1E"/>
           <circle cx="185" cy="56" r="11" fill="rgba(21,128,61,0.18)" stroke="#15803d"/>
           <line x1="36" y1="80" x2="284" y2="80" stroke="currentColor" stroke-width="1.6"/>
-          <text x="70" y="58" font-family="Fira Code,monospace" font-size="8.5" fill="#0B66A8">Supply Duct</text>
+          <text x="70" y="58" font-family="Fira Code,monospace" font-size="8.5" fill="#7A0E1E">Supply Duct</text>
           <text x="168" y="60" font-family="Fira Code,monospace" font-size="8.5" fill="#15803d">CHW</text>
           <text x="42" y="102" font-family="Fira Code,monospace" font-size="9" fill="currentColor">900 mm Coordinated MEP Void + Smoke Layer</text>
         </svg>`,
         solar: `<svg ${SVG_COMMON}>
           <line x1="205" y1="22" x2="205" y2="122" stroke="currentColor" stroke-width="2"/>
-          <line x1="145" y1="42" x2="205" y2="42" stroke="#0B66A8" stroke-width="3"/>
+          <line x1="145" y1="42" x2="205" y2="42" stroke="#7A0E1E" stroke-width="3"/>
           <line x1="70" y1="16" x2="205" y2="92" stroke="#d97706" stroke-width="1.6" stroke-dasharray="4 3"/>
-          <rect x="202" y="42" width="6" height="50" fill="rgba(29,78,216,0.35)"/>
+          <rect x="202" y="42" width="6" height="50" fill="rgba(122, 14, 30,0.35)"/>
           <circle cx="62" cy="18" r="8" fill="#d97706"/>
-          <text x="92" y="36" font-family="Fira Code,monospace" font-size="9" fill="#0B66A8">Overhang PF</text>
-          <text x="216" y="70" font-family="Fira Code,monospace" font-size="9" fill="#1d4ed8">Shaded Vision</text>
+          <text x="92" y="36" font-family="Fira Code,monospace" font-size="9" fill="#7A0E1E">Overhang PF</text>
+          <text x="216" y="70" font-family="Fira Code,monospace" font-size="9" fill="#9E1428">Shaded Vision</text>
         </svg>`,
         dsf: `<svg ${SVG_COMMON}>
-          <line x1="78" y1="20" x2="78" y2="118" stroke="#1d4ed8" stroke-width="2"/>
+          <line x1="78" y1="20" x2="78" y2="118" stroke="#9E1428" stroke-width="2"/>
           <line x1="112" y1="20" x2="112" y2="118" stroke="currentColor" stroke-width="2"/>
-          <rect x="78" y="20" width="34" height="98" fill="rgba(11, 102, 168,0.08)"/>
-          <path d="M95 112 C90 80 100 50 95 22" stroke="#0B66A8" stroke-width="1.8" stroke-dasharray="4 3"/>
+          <rect x="78" y="20" width="34" height="98" fill="rgba(122, 14, 30,0.08)"/>
+          <path d="M95 112 C90 80 100 50 95 22" stroke="#7A0E1E" stroke-width="1.8" stroke-dasharray="4 3"/>
           <polygon points="112,96 270,96 270,118 112,118" fill="rgba(21,128,61,0.16)" stroke="currentColor"/>
           <text x="116" y="110" font-family="Fira Code,monospace" font-size="8.5" fill="#15803d">12.6 m Daylight Plate (DF%)</text>
-          <text x="32" y="68" font-family="Fira Code,monospace" font-size="8.5" fill="#0B66A8">Stack</text>
+          <text x="32" y="68" font-family="Fira Code,monospace" font-size="8.5" fill="#7A0E1E">Stack</text>
         </svg>`,
         glaser: `<svg ${SVG_COMMON}>
-          <rect x="110" y="22" width="16" height="92" fill="rgba(29,78,216,0.18)" stroke="#1d4ed8"/>
+          <rect x="110" y="22" width="16" height="92" fill="rgba(122, 14, 30,0.18)" stroke="#9E1428"/>
           <rect x="126" y="22" width="54" height="92" fill="rgba(21,128,61,0.12)" stroke="#15803d"/>
-          <rect x="180" y="22" width="8" height="92" fill="#0B66A8"/>
-          <path d="M52 38 L110 46 L180 86 L256 92" stroke="#0B66A8" stroke-width="2"/>
-          <path d="M52 58 L110 62 L180 78 L256 80" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="4 2"/>
-          <text x="38" y="32" font-family="Fira Code,monospace" font-size="8.5" fill="#0B66A8">Outdoor Vapor (Monsoon)</text>
+          <rect x="180" y="22" width="8" height="92" fill="#7A0E1E"/>
+          <path d="M52 38 L110 46 L180 86 L256 92" stroke="#7A0E1E" stroke-width="2"/>
+          <path d="M52 58 L110 62 L180 78 L256 80" stroke="#9E1428" stroke-width="2" stroke-dasharray="4 2"/>
+          <text x="38" y="32" font-family="Fira Code,monospace" font-size="8.5" fill="#7A0E1E">Outdoor Vapor (Monsoon)</text>
           <text x="196" y="70" font-family="Fira Code,monospace" font-size="8.5" fill="currentColor">VCL Warm/Ext Side</text>
         </svg>`,
         cwdetail: `<svg ${SVG_COMMON}>
           <rect x="165" y="48" width="98" height="32" fill="rgba(24,24,27,0.14)" stroke="currentColor" stroke-width="1.4"/>
-          <rect x="115" y="48" width="50" height="32" fill="rgba(11, 102, 168,0.28)" stroke="#0B66A8" stroke-width="1.4"/>
-          <rect x="98" y="18" width="16" height="106" fill="rgba(29,78,216,0.24)" stroke="#1d4ed8" stroke-width="1.4"/>
-          <line x1="88" y1="64" x2="122" y2="64" stroke="#0B66A8" stroke-width="1.5"/>
+          <rect x="115" y="48" width="50" height="32" fill="rgba(122, 14, 30,0.28)" stroke="#7A0E1E" stroke-width="1.4"/>
+          <rect x="98" y="18" width="16" height="106" fill="rgba(122, 14, 30,0.24)" stroke="#9E1428" stroke-width="1.4"/>
+          <line x1="88" y1="64" x2="122" y2="64" stroke="#7A0E1E" stroke-width="1.5"/>
           <text x="174" y="68" font-family="Fira Code,monospace" font-size="8.5" fill="currentColor">200mm RC Slab</text>
-          <text x="114" y="40" font-family="Fira Code,monospace" font-size="8.5" fill="#0B66A8">3-Hr Safing</text>
-          <text x="34" y="96" font-family="Fira Code,monospace" font-size="8.5" fill="#1d4ed8">+-22mm Drift</text>
+          <text x="114" y="40" font-family="Fira Code,monospace" font-size="8.5" fill="#7A0E1E">3-Hr Safing</text>
+          <text x="34" y="96" font-family="Fira Code,monospace" font-size="8.5" fill="#9E1428">+-22mm Drift</text>
         </svg>`,
         sankey: `<svg ${SVG_COMMON}>
-          <rect x="34" y="24" width="42" height="92" rx="3" fill="rgba(11, 102, 168,0.22)" stroke="#0B66A8"/>
-          <path d="M76 42 C135 42 145 34 210 34" stroke="#0B66A8" stroke-width="8" stroke-opacity="0.45"/>
-          <path d="M76 74 C135 74 145 78 210 78" stroke="#1d4ed8" stroke-width="6" stroke-opacity="0.45"/>
+          <rect x="34" y="24" width="42" height="92" rx="3" fill="rgba(122, 14, 30,0.22)" stroke="#7A0E1E"/>
+          <path d="M76 42 C135 42 145 34 210 34" stroke="#7A0E1E" stroke-width="8" stroke-opacity="0.45"/>
+          <path d="M76 74 C135 74 145 78 210 78" stroke="#9E1428" stroke-width="6" stroke-opacity="0.45"/>
           <path d="M76 102 C135 102 145 108 210 108" stroke="#15803d" stroke-width="5" stroke-opacity="0.45"/>
-          <text x="218" y="38" font-family="Fira Code,monospace" font-size="8.5" fill="#0B66A8">Cooling + Fans</text>
-          <text x="218" y="82" font-family="Fira Code,monospace" font-size="8.5" fill="#1d4ed8">Lighting + Plugs</text>
+          <text x="218" y="38" font-family="Fira Code,monospace" font-size="8.5" fill="#7A0E1E">Cooling + Fans</text>
+          <text x="218" y="82" font-family="Fira Code,monospace" font-size="8.5" fill="#9E1428">Lighting + Plugs</text>
           <text x="218" y="112" font-family="Fira Code,monospace" font-size="8.5" fill="#15803d">BIPV Offset</text>
         </svg>`,
         zldloop: `<svg ${SVG_COMMON}>
-          <circle cx="96" cy="70" r="34" stroke="#0B66A8" stroke-width="2" fill="rgba(11, 102, 168,0.08)"/>
-          <circle cx="224" cy="70" r="34" stroke="#1d4ed8" stroke-width="2" fill="rgba(29,78,216,0.08)"/>
+          <circle cx="96" cy="70" r="34" stroke="#7A0E1E" stroke-width="2" fill="rgba(122, 14, 30,0.08)"/>
+          <circle cx="224" cy="70" r="34" stroke="#9E1428" stroke-width="2" fill="rgba(122, 14, 30,0.08)"/>
           <path d="M130 56 C155 44 165 44 190 56" stroke="#15803d" stroke-width="2" marker-end=""/>
-          <path d="M190 84 C165 96 155 96 130 84" stroke="#1d4ed8" stroke-width="2"/>
-          <text x="72" y="73" font-family="Fira Code,monospace" font-size="8.5" fill="#0B66A8">PV + HVAC</text>
-          <text x="200" y="73" font-family="Fira Code,monospace" font-size="8.5" fill="#1d4ed8">MBR + ZLD</text>
+          <path d="M190 84 C165 96 155 96 130 84" stroke="#9E1428" stroke-width="2"/>
+          <text x="72" y="73" font-family="Fira Code,monospace" font-size="8.5" fill="#7A0E1E">PV + HVAC</text>
+          <text x="200" y="73" font-family="Fira Code,monospace" font-size="8.5" fill="#9E1428">MBR + ZLD</text>
         </svg>`,
         wlc: `<svg ${SVG_COMMON}>
-          <rect x="48" y="48" width="44" height="66" fill="rgba(11, 102, 168,0.28)" stroke="#0B66A8"/>
-          <rect x="108" y="28" width="44" height="86" fill="rgba(29,78,216,0.24)" stroke="#1d4ed8"/>
+          <rect x="48" y="48" width="44" height="66" fill="rgba(122, 14, 30,0.28)" stroke="#7A0E1E"/>
+          <rect x="108" y="28" width="44" height="86" fill="rgba(122, 14, 30,0.24)" stroke="#9E1428"/>
           <rect x="168" y="90" width="44" height="24" fill="rgba(24,24,27,0.14)" stroke="currentColor"/>
           <rect x="228" y="78" width="44" height="36" fill="rgba(21,128,61,0.24)" stroke="#15803d"/>
           <text x="50" y="128" font-family="Fira Code,monospace" font-size="8.5" fill="currentColor">A1-A5</text>
@@ -860,22 +861,22 @@
         </svg>`,
         codes: `<svg ${SVG_COMMON}>
           <rect x="46" y="24" width="228" height="92" stroke="currentColor" stroke-dasharray="4 3" fill="none"/>
-          <rect x="64" y="38" width="192" height="64" stroke="#0B66A8" stroke-width="1.6" fill="rgba(11, 102, 168,0.06)"/>
-          <rect x="92" y="52" width="136" height="36" stroke="#1d4ed8" stroke-width="1.6" fill="rgba(29,78,216,0.12)"/>
-          <text x="72" y="34" font-family="Fira Code,monospace" font-size="8.5" fill="#0B66A8">6.0 m Fire Tender Loop (R=9m)</text>
-          <text x="114" y="73" font-family="Fira Code,monospace" font-size="8.5" fill="#1d4ed8">FAR Envelope</text>
+          <rect x="64" y="38" width="192" height="64" stroke="#7A0E1E" stroke-width="1.6" fill="rgba(122, 14, 30,0.06)"/>
+          <rect x="92" y="52" width="136" height="36" stroke="#9E1428" stroke-width="1.6" fill="rgba(122, 14, 30,0.12)"/>
+          <text x="72" y="34" font-family="Fira Code,monospace" font-size="8.5" fill="#7A0E1E">6.0 m Fire Tender Loop (R=9m)</text>
+          <text x="114" y="73" font-family="Fira Code,monospace" font-size="8.5" fill="#9E1428">FAR Envelope</text>
         </svg>`,
         skyline: `<svg ${SVG_COMMON}>
-          <rect x="42" y="58" width="28" height="62" fill="rgba(29,78,216,0.18)" stroke="#1d4ed8"/>
-          <rect x="88" y="32" width="32" height="88" fill="rgba(11, 102, 168,0.22)" stroke="#0B66A8"/>
+          <rect x="42" y="58" width="28" height="62" fill="rgba(122, 14, 30,0.18)" stroke="#9E1428"/>
+          <rect x="88" y="32" width="32" height="88" fill="rgba(122, 14, 30,0.22)" stroke="#7A0E1E"/>
           <rect x="142" y="18" width="30" height="102" fill="rgba(24,24,27,0.12)" stroke="currentColor"/>
           <rect x="194" y="42" width="34" height="78" fill="rgba(21,128,61,0.18)" stroke="#15803d"/>
-          <rect x="248" y="24" width="30" height="96" fill="rgba(29,78,216,0.18)" stroke="#1d4ed8"/>
-          <text x="86" y="132" font-family="Fira Code,monospace" font-size="8.5" fill="#0B66A8">MHR-140 (+140m)</text>
+          <rect x="248" y="24" width="30" height="96" fill="rgba(122, 14, 30,0.18)" stroke="#9E1428"/>
+          <text x="86" y="132" font-family="Fira Code,monospace" font-size="8.5" fill="#7A0E1E">MHR-140 (+140m)</text>
         </svg>`,
         radar: `<svg ${SVG_COMMON}>
           <polygon points="160,18 228,58 202,118 118,118 92,58" stroke="currentColor" stroke-opacity="0.3" fill="none"/>
-          <polygon points="160,36 206,64 190,104 130,104 114,64" stroke="#0B66A8" stroke-width="1.8" fill="rgba(11, 102, 168,0.18)"/>
+          <polygon points="160,36 206,64 190,104 130,104 114,64" stroke="#7A0E1E" stroke-width="1.8" fill="rgba(122, 14, 30,0.18)"/>
           <text x="136" y="14" font-family="Fira Code,monospace" font-size="8.5" fill="currentColor">0-100 Normalized Radar</text>
         </svg>`
       };
@@ -884,42 +885,59 @@
         {
           id: "1",
           part: "A",
-          partTitle: "Understand the Building",
-          title: "Meet the Tower",
-          engTitle: "Integrated Podium-Tower Tectonic Synthesis",
-          question: "What are the main parts of a skyscraper, from basement to roof?",
-          outcome: "name the 6 layers of this tower and say what each one does.",
-          minutes: 5,
+          partTitle: "Create & Locate Your Building",
+          title: "Create or Import Your Tower",
+          engTitle: "Step 1 · Parametric Brief, Location & CAD/BIM/3DM Import",
+          question: "What mixed-use building are you creating—and what does your city allow?",
+          outcome: "define your own mixed-use tower by location and program—or import your CAD (.dxf), Revit (.ifc), Rhino (.3dm), or 3D model—and check feasibility live.",
+          minutes: 6,
           quiz: {
-            q: "Which floor carries the upper tower's columns over the wide shops below?",
-            options: ["Floor 4 transfer deck", "Floor 17 sky lobby", "Basement 2"],
+            q: "Before sculpting a tower's facade, what must be locked first for any Indian city?",
+            options: ["Location FAR cap, setbacks, and 6.0 m fire-truck access", "Roof antenna color", "Lobby marble brand"],
             answer: 0,
-            explain: "The Floor 4 transfer deck uses deep steel trusses to move column loads sideways onto fewer, stronger columns."
+            explain: "Your city's FAR cap, setback rules, and 6.0 m perimeter fire-tender loop legally control how large and tall your building envelope can be."
           },
           steps: [
             {
-              key: "07:0",
-              scale: "Step 1 · FULL TOWER ANATOMY",
-              title: "Full 33-Storey Massing, Podium, Decks & 2 Basements",
-              hint: "3D + 2D Explorer · Drag the 3D tower to rotate · Hover any floor zone",
-              lookAt: "On the right is the complete 33-storey building (-9.2 m underground to +140 m roof): 2 basement parking floors, 4 wide shop floors (podium), the Floor 4 transfer deck, office floors, and the Floor 17 wind-brace & sky lobby.",
+              key: "00:0",
+              scale: "Step 1 · CREATE OR UPLOAD YOUR BUILDING",
+              title: "Choose Location, Enter Your Specs, or Upload CAD / BIM / 3DM",
+              hint: "Creation Studio · Edit location & floors manually OR open Tab 2 to drop .dxf / .ifc / .3dm / .obj / .glb",
+              lookAt: "On the right is your live Creation Studio: pick any Indian city (or Custom rules), set plot size, floors, and retail/office/residential mix—or switch to Tab 2 to drop your own CAD, Revit IFC, Rhino 3DM, or 3D massing file.",
               visual: "stacking",
-              visCap: "MHR-140 Section: B2/B1 (-9.20 m) → Podium → L04 Transfer → L17 Skylobby → +140.0 m Crown",
-              why: "Effective tall-building design aligns structure, fire refuge, water pressure breaks, and elevator transfers onto the exact same shared floors (Floor 4 and Floor 17) so office floors stay clean and column-free.",
+              visCap: "User-Driven Parametric Brief + Client-Side .DXF / .IFC / .3DM / .OBJ / .GLB Parser",
+              why: "Every great mixed-use tower starts from site reality, not a copy-pasted template. Setting your location, plot dimensions, abutting road width, and program mix (or importing your existing geometry) establishes the live brief that every later structural, facade, and carbon decision responds to.",
               actions: [
-                { text: "Click 'Explode View' to pull the 6 vertical zones apart in 3D space.", run: { tab: "stacking", selector: "#btnQuickExplode", click: true } },
-                { text: "Drag on the 3D building canvas (right pane) or hover any colored zone on the 2D section to inspect its height and role.", run: { tab: "stacking", selector: "#stack3dCanvas", click: false } },
-                { text: "Toggle 'Core X-Ray Glass Mode' in the left sidebar to peek inside the central elevator spine.", run: { tab: "stacking", selector: "#chkXrayCore", click: true } }
+                { text: "Choose your target Indian city (or 'Custom Location') in the Location dropdown to load local FAR, wind, and seismic rules.", run: { tab: "design", selector: "#inCity", click: false } },
+                { text: "Adjust Total Floors, Plot Length/Width, or Mixed-Use Program %—watch your 3D building and legal FAR verdict update live.", run: { tab: "design", selector: "#inFloors", click: false } },
+                { text: "Open Tab 2 ('Upload CAD / Revit IFC / Rhino 3DM / 3D') to drop your own file—or click 'Demo .DXF' to test geometry import immediately.", run: { tab: "upload", selector: "#btnSampleDxf", click: false } }
               ],
-              sim: "01_Typology_Core/02_Stacking_Core_Basement_Interactive_Visualizer.html?tab=stacking",
-              doc: "07_Precedents_Case_Studies/00_PRECEDENT_TEARDOWN_AND_COMPARATIVE_MATRIX.md"
+              sim: "studio.html?tab=design",
+              doc: "HOW_IT_WORKS.md"
+            },
+            {
+              key: "00:1",
+              scale: "Step 2 · SCULPT FORM, BEAUTY & CARBON",
+              title: "Massing Silhouette, Facade Aesthetics & Low-Carbon Material Mix",
+              hint: "Aesthetics & Carbon Tab · Test 5 tower silhouettes, 5 facade styles, and GGBS/LC³ concrete",
+              lookAt: "On the right (Tab 3), sculpt how your building looks and performs—comparing stepped, tapered, twin-tower, twisted, and cantilevered silhouettes paired with shading fins, diagrids, biophilic gardens, or solar BIPV glass.",
+              visual: "solar",
+              visCap: "Architectural Form & Expression · Wind Aerodynamics · Shading Rhythm · LETI 2030 Carbon <= 350",
+              why: "Architecture is never a choice between beauty and engineering. Tapered or twisted forms reduce cyclone wind loads; deep terracotta fins, double-skin glass, and biophilic sky-gardens give a tower unmistakable presence while cutting cooling energy and embodied CO₂.",
+              actions: [
+                { text: "In Tab 3, switch Architectural Massing Silhouette (Stepped, Tapered, Twin Towers, Twisted, Cantilever) to reshape your tower in 3D.", run: { tab: "aesthetics", selector: "#formGrid", click: false } },
+                { text: "Switch Facade Beauty & Climate Expression (Deep Fins, Double-Skin Glass, Diagrid, Biophilic Sky-Gardens, Solar BIPV) to compare aesthetics and performance.", run: { tab: "aesthetics", selector: "#facadeGrid", click: false } },
+                { text: "Switch Concrete Mix to '70% GGBS / LC³' and click 'Explode' to inspect your building's low-carbon score against the LETI 2030 target (≤ 350 kg/m²).", run: { tab: "aesthetics", selector: "#inConcrete", click: false } }
+              ],
+              sim: "studio.html?tab=aesthetics",
+              doc: "04_Facade_Envelope/01_Facade_Engineering_Technical_Guide.md"
             }
           ]
         },
         {
           id: "2",
           part: "A",
-          partTitle: "Understand the Building",
+          partTitle: "Create & Locate Your Building",
           title: "City Rules Decide the Size",
           engTitle: "4-City FAR, Setbacks & 6.0 m Fire Tender Loop",
           question: "Why can the same tower be legal in Mumbai but not in Bengaluru?",
@@ -1137,11 +1155,11 @@
         {
           id: "6",
           part: "C",
-          partTitle: "Make It Work",
-          title: "The Skin: Sun, Daylight & Weather",
-          engTitle: "High-Performance Facade & Envelope",
-          question: "How does the glass skin keep offices cool, bright, dry and safe?",
-          outcome: "use shading, double-skin glass, vapour barriers and stack joints to fix heat, glare, condensation and sway.",
+          partTitle: "Make It Beautiful & Low-Carbon",
+          title: "Beauty, Facade & Climate Skin",
+          engTitle: "Architectural Expression, High-Performance Facade & Envelope",
+          question: "How do you make your tower visually iconic while keeping it cool, bright, dry and safe?",
+          outcome: "combine shading architecture, double-skin glass, vapour barriers and stack joints so your facade is both beautiful and climate-proof.",
           minutes: 16,
           quiz: {
             q: "Which facade needs the most shading in Indian cities?",
@@ -1356,15 +1374,26 @@
       }
 
       const PLAIN_STEPS = {
-        "07:0": {
-          title: "How All 6 Building Layers Stack Together",
-          lookAt: "On the right is the complete 33-storey building (-9.2 m underground to +140 m roof): 2 basement parking levels, 4 wide shop floors, the Floor 4 bridge deck, office floors, and the Floor 17 wind-brace & sky lobby.",
-          why: "A well-designed skyscraper puts structural bracing, fire refuge, water pressure breaks, and elevator transfers onto the exact same shared floors (Floor 4 and Floor 17) instead of scattering mechanical rooms everywhere.",
-          terms: [["Podium", "The wider lower 4 floors holding shops and lobbies"], ["Shared Service Floors", "Floor 4 and Floor 17 handle structure, water, and lifts together so office floors stay open"]],
+        "00:0": {
+          title: "Build Your Own Tower (Or Upload CAD / BIM / 3DM)",
+          lookAt: "On the right is your live Creation Studio: pick your city, type or slide your plot size, floors, and mixed-use program—or open Tab 2 to drop your own .dxf, .ifc, .3dm, .obj, or .glb file.",
+          why: "You learn high-rise design fastest by designing YOUR OWN building for a real city—not staring at someone else's fixed model. Start with your site, road width, and uses so every structural, aesthetic, and carbon tool later solves your actual project.",
+          terms: [["Mixed-Use Program", "Combining shops at street level with offices, homes, or a hotel above on one shared site"], ["CAD / IFC / 3DM Import", "Drop AutoCAD (.dxf), Revit (.ifc), Rhino (.3dm), or 3D (.obj/.glb) models to measure size and city compliance automatically"]],
           actions: [
-            { text: "Click 'Explode View' to pull the 6 vertical layers apart in 3D.", run: { tab: "stacking", selector: "#btnQuickExplode", click: true } },
-            { text: "Drag on the 3D tower (or hover any floor band on the 2D section) to inspect its height and role.", run: { tab: "stacking", selector: "#stack3dCanvas", click: false } },
-            { text: "Turn on 'Core X-Ray Glass Mode' to look inside the central elevator spine.", run: { tab: "stacking", selector: "#chkXrayCore", click: true } }
+            { text: "Pick your target city (or 'Custom Location') so local FAR, wind, and earthquake limits load automatically.", run: { tab: "design", selector: "#inCity", click: false } },
+            { text: "Adjust Total Floors, Plot Dimensions, or Program Mix—watch your 3D building and legal verdict update instantly.", run: { tab: "design", selector: "#inFloors", click: false } },
+            { text: "Switch to Tab 2 to upload your own CAD / Revit IFC / Rhino 3DM file—or click 'Demo .DXF' to see instant import.", run: { tab: "upload", selector: "#btnSampleDxf", click: false } }
+          ]
+        },
+        "00:1": {
+          title: "Make It Beautiful, Expressive & Carbon-Smart",
+          lookAt: "On the right (Tab 3), shape your tower's silhouette (Stepped, Tapered, Twin, Twisted, Cantilevered), pick its facade architecture, and choose low-carbon concrete and steel.",
+          why: "A memorable skyline tower doesn't fight physics—it turns shading, wind aerodynamics, sky gardens, and solar glass into its signature look while cutting lifetime CO₂ in half.",
+          terms: [["Massing Silhouette", "The overall 3D sculptural shape of the tower—affecting skyline presence, wind sway, and daylight"], ["Facade Expression", "Exterior fins, double-skin glass, diagrid frames, or green sky-terraces that create beauty while cutting heat gain"]],
+          actions: [
+            { text: "Test all 5 Architectural Massing Silhouettes in Tab 3 to sculpt your building's skyline form.", run: { tab: "aesthetics", selector: "#formGrid", click: false } },
+            { text: "Switch between Deep Fins, Double-Skin Glass, Diagrid, Biophilic Sky-Gardens, and Solar BIPV to see how beauty and performance align.", run: { tab: "aesthetics", selector: "#facadeGrid", click: false } },
+            { text: "Choose '70% GGBS / LC³' low-carbon concrete and watch your upfront carbon score drop into the green 2030 target band.", run: { tab: "aesthetics", selector: "#inConcrete", click: false } }
           ]
         },
         "06:0": {
@@ -1542,6 +1571,7 @@
       };
 
       const LEGACY_MAP = {
+        "00:0": { c: "1", s: 0 }, "00:1": { c: "1", s: 1 },
         "01:0": { c: "3", s: 0 }, "01:1": { c: "3", s: 1 }, "01:2": { c: "3", s: 2 },
         "02:0": { c: "4", s: 0 }, "02:1": { c: "4", s: 1 }, "02:2": { c: "4", s: 2 },
         "03:0": { c: "5", s: 0 }, "03:1": { c: "5", s: 1 },
@@ -1912,6 +1942,32 @@
         syncTheme();
       });
 
+      function renderActiveProjectBar(projOverride) {
+        const bar = document.getElementById("activeProjectBar");
+        if (!bar) return;
+        let p = projOverride;
+        if (!p) {
+          try { p = JSON.parse(localStorage.getItem("strata-project") || "null"); } catch (_) {}
+        }
+        if (!p || !p.computed) { bar.style.display = "none"; return; }
+        const c = p.computed;
+        const badgeCol = c.farPass ? "#15803d" : "#dc2626";
+        bar.style.display = "flex";
+        bar.innerHTML =
+          `<div><strong style="color:var(--accent);">Your Building:</strong> ${esc(p.name || "Custom Tower")} · ${esc(c.cityName)} · ${p.floors}F (+${c.crownH} m) · <span style="font-weight:700;color:${badgeCol};">FAR ${c.far}</span></div>` +
+          `<a href="studio.html" style="font-weight:700;color:var(--accent);text-decoration:underline;white-space:nowrap;">Edit / Upload &rarr;</a>`;
+      }
+
+      window.addEventListener("message", (e) => {
+        if (!e || !e.data) return;
+        if (e.data.type === "strata-project-updated" && e.data.project) {
+          renderActiveProjectBar(e.data.project);
+        } else if (e.data.type === "strata-next-chapter") {
+          if (activeModIdx < CURRICULUM.length - 1) { activeModIdx++; activeStepIdx = 0; renderAll(); }
+        }
+      });
+
+      renderActiveProjectBar();
       renderAll();
       syncTheme();
     })();

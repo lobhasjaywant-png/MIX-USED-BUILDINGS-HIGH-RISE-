@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Strata India — Step 1: Create or Import Your Mixed-Use Tower</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/antigravity-sim.css">
+<script src="assets/antigravity-sim.js" defer></script>
+<style>
+  :root {
+    --bg: #F6F2F1;
+    --surface: rgba(255, 252, 251, 0.84);
+    --surface-2: rgba(250, 242, 241, 0.88);
+    --surface-solid: #FFFFFF;
+    --text: #1A1113;
+    --muted: #5F4D50;
+    --accent: #7A0E1E;
+    --accent-deep: #4E0611;
+    --accent-soft: rgba(122, 14, 30, 0.11);
+    --brass: #A67C52;
+    --border: rgba(42, 14, 19, 0.12);
+    --border-strong: rgba(122, 14, 30, 0.30);
+    --glass-rim: rgba(255, 255, 255, 0.92);
+    --glass-shadow: 0 18px 44px rgba(42, 8, 14, 0.08), inset 0 1px 0 var(--glass-rim);
+    --pass: #15803D; --pass-bg: rgba(21, 128, 61, 0.11);
+    --warn: #B45309; --warn-bg: rgba(180, 83, 9, 0.11);
+    --fail: #DC2626; --fail-bg: rgba(220, 38, 38, 0.11);
+    --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-display: 'Outfit', system-ui, sans-serif;
+    --font-mono: 'Fira Code', monospace;
+  }
+  html[data-theme="dark"] {
+    --bg: #0C0708;
+    --surface: rgba(24, 12, 16, 0.84);
+    --surface-2: rgba(34, 16, 22, 0.88);
+    --surface-solid: #1B0F12;
+    --text: #F6ECEE;
+    --muted: #B89EA4;
+    --accent: #D9384F;
+    --accent-deep: #8C1124;
+    --accent-soft: rgba(217, 56, 79, 0.18);
+    --brass: #D4A874;
+    --border: rgba(246, 210, 216, 0.12);
+    --border-strong: rgba(217, 56, 79, 0.38);
+    --glass-rim: rgba(255, 210, 218, 0.14);
+    --glass-shadow: 0 22px 54px rgba(0, 0, 0, 0.56), inset 0 1px 0 var(--glass-rim);
+    --pass: #4ADE80; --pass-bg: rgba(74, 222, 128, 0.14);
+    --warn: #FBBF24; --warn-bg: rgba(251, 191, 36, 0.14);
+    --fail: #F87171; --fail-bg: rgba(248, 113, 113, 0.14);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { overflow-x: clip; }
+  body { font-family: var(--font-sans); background: var(--bg); color: var(--text); line-height: 1.54; min-height: 100vh; }
+
+  /* Standalone Nav Bar (auto-hidden when embedded in module.html) */
+  .nav-shell { position: sticky; top: 12px; z-index: 90; max-width: 1440px; margin: 12px auto 0; padding: 0 18px; }
+  html.ag-embedded .nav-shell { display: none !important; }
+  .nav-wrap {
+    background: var(--surface); backdrop-filter: blur(22px) saturate(185%); -webkit-backdrop-filter: blur(22px) saturate(185%);
+    border: 1px solid var(--border); border-radius: 18px; box-shadow: var(--glass-shadow);
+    padding: 10px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; }
+  .brand-mark {
+    width: 32px; height: 32px; border-radius: 9px; background: linear-gradient(145deg, #7A0E1E, #4A0611);
+    display: grid; place-items: center; flex-shrink: 0; box-shadow: 0 4px 12px rgba(122, 14, 30, 0.28);
+  }
+  .brand-name { font-family: var(--font-display); font-weight: 800; font-size: 1.04rem; letter-spacing: -0.02em; display: block; line-height: 1.1; }
+  .brand-tag { font-family: var(--font-mono); font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+  .nav-links { display: flex; gap: 4px; flex-wrap: wrap; }
+  .nav-link { padding: 7px 13px; border-radius: 999px; font-size: 0.84rem; font-weight: 600; color: var(--muted); text-decoration: none; }
+  .nav-link:hover { color: var(--accent); background: var(--accent-soft); }
+  .nav-link.active { color: var(--accent); background: var(--accent-soft); }
+
+  .studio-wrap { max-width: 1440px; margin: 0 auto; padding: 16px 18px 44px; display: flex; flex-direction: column; gap: 14px; }
+  html.ag-embedded .studio-wrap { padding: 10px 12px 18px; }
+
+  .tab-bar { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tab-btn {
+    flex: 1 1 160px; min-height: 40px; padding: 8px 14px; border-radius: 10px;
+    font-family: inherit; font-size: 0.84rem; font-weight: 700; color: var(--text); cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  }
+
+  .studio-grid { display: grid; grid-template-columns: minmax(340px, 430px) minmax(0, 1fr); gap: 16px; align-items: start; }
+  .panel-box {
+    background: var(--surface); backdrop-filter: blur(20px) saturate(185%); -webkit-backdrop-filter: blur(20px) saturate(185%);
+    border: 1px solid var(--border); border-radius: 18px; box-shadow: var(--glass-shadow); padding: 16px;
+  }
+  .left-panel { display: flex; flex-direction: column; gap: 12px; max-height: calc(100vh - 150px); overflow-y: auto; }
+  html.ag-embedded .left-panel { max-height: calc(100vh - 90px); }
+
+  .sec-lbl {
+    font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 6px; display: block;
+  }
+  .field-card {
+    padding: 12px; border-radius: 13px; background: var(--surface-2); border: 1px solid var(--border);
+    display: flex; flex-direction: column; gap: 9px;
+  }
+  .text-in, .num-in, select.plain-sel {
+    width: 100%; min-height: 36px; padding: 6px 10px; border-radius: 9px;
+    border: 1px solid var(--border-strong); background: var(--surface-solid); color: var(--text);
+    font-family: inherit; font-size: 0.85rem; font-weight: 600;
+  }
+  .num-in { font-family: var(--font-mono); width: 84px; text-align: right; padding: 4px 8px; min-height: 30px; font-size: 0.8rem; }
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .ctrl-row { display: flex; flex-direction: column; gap: 4px; }
+  .ctrl-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.82rem; font-weight: 600; }
+  .ctrl-sub { font-size: 0.73rem; color: var(--muted); }
+  .preset-row { display: flex; flex-wrap: wrap; gap: 5px; }
+  .preset-chip {
+    min-height: 30px; padding: 4px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 600;
+    color: var(--text); cursor: pointer;
+  }
+
+  .mix-bar { height: 10px; border-radius: 999px; overflow: hidden; display: flex; border: 1px solid var(--border); margin-top: 2px; }
+  .mix-seg { height: 100%; transition: width 160ms ease; }
+
+  /* Upload Dropzone */
+  .drop-zone {
+    border: 2px dashed var(--border-strong); border-radius: 15px; padding: 20px 14px; text-align: center;
+    background: var(--accent-soft); cursor: pointer; transition: border-color 150ms ease, background 150ms ease;
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+  }
+  .drop-zone.dragover { border-color: var(--accent); background: rgba(122, 14, 30, 0.18); }
+  .drop-zone h3 { font-family: var(--font-display); font-size: 1rem; font-weight: 700; }
+  .drop-zone p { font-size: 0.8rem; color: var(--muted); max-width: 34ch; }
+  .fmt-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; margin-top: 4px; }
+  .fmt-pill {
+    font-family: var(--font-mono); font-size: 0.69rem; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+    background: var(--surface-solid); border: 1px solid var(--border-strong); color: var(--accent);
+  }
+  .upload-status {
+    padding: 11px 12px; border-radius: 12px; border: 1px solid var(--border-strong);
+    background: var(--surface-solid); font-size: 0.8rem; line-height: 1.5; display: none;
+  }
+  .upload-status.visible { display: block; }
+  .upload-status.ok { border-color: rgba(21, 128, 61, 0.45); background: var(--pass-bg); }
+  .upload-status.warn { border-color: rgba(180, 83, 9, 0.45); background: var(--warn-bg); }
+
+  /* Choice Cards (Form / Facade Aesthetics) */
+  .choice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+  .choice-btn {
+    text-align: left; padding: 9px 10px; border-radius: 11px; cursor: pointer; color: var(--text);
+    display: flex; flex-direction: column; gap: 2px; min-height: 54px;
+  }
+  .choice-btn strong { font-size: 0.8rem; display: block; }
+  .choice-btn span { font-size: 0.71rem; opacity: 0.78; line-height: 1.3; display: block; }
+
+  /* Right 3D Stage & Scorecard */
+  .right-col { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .verdict-strip {
+    padding: 11px 15px; border-radius: 13px; border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    font-size: 0.86rem; font-weight: 600;
+  }
+  .verdict-strip.pass { background: var(--pass-bg); color: var(--pass); border-color: rgba(21, 128, 61, 0.35); }
+  .verdict-strip.fail { background: var(--fail-bg); color: var(--fail); border-color: rgba(220, 38, 38, 0.35); }
+
+  .stage-card { padding: 14px; border-radius: 18px; display: flex; flex-direction: column; gap: 10px; }
+  .stage-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .stage-title { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; }
+  .stage-tools { display: flex; flex-wrap: wrap; gap: 6px; }
+  .mini-btn { min-height: 32px; padding: 4px 11px; border-radius: 999px; font-size: 0.76rem; font-weight: 600; color: var(--text); cursor: pointer; }
+
+  .viewport-box {
+    position: relative; width: 100%; height: 430px; min-height: 380px; border-radius: 14px;
+    overflow: hidden; border: 1px solid var(--border);
+    background: radial-gradient(circle at 50% 42%, rgba(122, 14, 30, 0.08), transparent 70%);
+  }
+  html[data-theme="dark"] .viewport-box {
+    background: radial-gradient(circle at 50% 42%, rgba(158, 20, 40, 0.16), rgba(8, 3, 5, 0.52) 72%);
+  }
+  .vp-hud {
+    position: absolute; left: 10px; top: 10px; z-index: 6; pointer-events: none;
+    display: flex; flex-wrap: wrap; gap: 6px;
+  }
+  .vp-chip {
+    font-family: var(--font-mono); font-size: 0.7rem; font-weight: 600; padding: 3px 9px;
+    border-radius: 999px; background: var(--surface); border: 1px solid var(--border-strong); color: var(--text);
+  }
+  .vp-legend {
+    position: absolute; left: 10px; bottom: 10px; z-index: 6; pointer-events: none;
+    display: flex; flex-wrap: wrap; gap: 8px; padding: 5px 10px; border-radius: 10px;
+    background: var(--surface); border: 1px solid var(--border); font-family: var(--font-mono); font-size: 0.68rem;
+  }
+  .leg-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
+
+  .score-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .score-card {
+    padding: 11px 12px; border-radius: 13px; background: var(--surface-2); border: 1px solid var(--border);
+  }
+  .score-k { font-family: var(--font-mono); font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); }
+  .score-v { font-family: var(--font-display); font-size: 1.15rem; font-weight: 800; margin-top: 3px; }
+  .score-d { font-size: 0.74rem; color: var(--muted); margin-top: 2px; line-height: 1.35; }
+
+  .save-footer {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    padding: 13px 16px; border-radius: 16px; background: var(--surface); border: 1px solid var(--border-strong);
+  }
+  .save-note { font-size: 0.82rem; color: var(--muted); }
+  .save-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+  @media (max-width: 980px) {
+    .studio-grid { grid-template-columns: 1fr; }
+    .left-panel { max-height: none; }
+    .score-grid { grid-template-columns: repeat(2, 1fr); }
+    .viewport-box { height: 350px; }
+  }
+</style>
+</head>
+<body>
+<div class="ag-backdrop" aria-hidden="true"><div class="ag-backdrop-grid" id="agParallaxGrid"></div></div>
+
+<div class="nav-shell">
+  <header class="nav-wrap">
+    <a class="brand" href="index.html">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="4" y="17" width="16" height="3.2" rx="1" fill="#FFF9FA" fill-opacity="0.92"/><rect x="6" y="12.2" width="12" height="3.2" rx="1" fill="#FFF9FA" fill-opacity="0.78"/><rect x="8" y="7.4" width="8.5" height="3.2" rx="1" fill="#D4A874"/><rect x="9.5" y="2.8" width="6" height="3.2" rx="1" fill="#FFF9FA"/></svg>
+      </div>
+      <div>
+        <span class="brand-name">Strata India</span>
+        <span class="brand-tag">Mixed-Use Creation Studio</span>
+      </div>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a class="nav-link" href="index.html">Home</a>
+      <a class="nav-link active" href="studio.html">Create Tower</a>
+      <a class="nav-link" href="module.html?c=1">Guided Course</a>
+      <a class="nav-link" href="calculator.html">Calculator</a>
+      <a class="nav-link" href="simulators.html">Simulators</a>
+      <a class="nav-link" href="codes.html">Codes</a>
+    </nav>
+    <button class="mini-btn" id="themeBtn" type="button">Dark Mode</button>
+  </header>
+</div>
+
+<div class="studio-wrap">
+  <div class="tab-bar" role="tablist" aria-label="Studio Workflow">
+    <button type="button" class="tab-btn active" data-tab="design">1 · Location, Site &amp; Manual Specs</button>
+    <button type="button" class="tab-btn" data-tab="upload">2 · Upload CAD / Revit IFC / Rhino 3DM / 3D</button>
+    <button type="button" class="tab-btn" data-tab="aesthetics">3 · Form, Beauty &amp; Carbon Mix</button>
+  </div>
+
+  <div class="studio-grid">
+    <!-- LEFT CONTROLS -->
+    <div class="panel-box left-panel">
+      <!-- TAB 1: DESIGN MANUALLY -->
+      <div class="tab-pane" data-pane="design">
+        <div class="field-card">
+          <span class="sec-lbl">Project Identity &amp; Starters</span>
+          <input type="text" class="text-in" id="inName" value="My Mumbai Mixed-Use Tower" aria-label="Project Name">
+          <div class="preset-row" id="presetRow">
+            <button type="button" class="preset-chip" data-preset="mumbai32">Mumbai CBD (32F)</button>
+            <button type="button" class="preset-chip" data-preset="blr20">Bengaluru Tech (20F)</button>
+            <button type="button" class="preset-chip" data-preset="hyd34">Hyderabad Twin (34F)</button>
+            <button type="button" class="preset-chip" data-preset="ahm26">GIFT City (26F)</button>
+            <button type="button" class="preset-chip" data-preset="mid12">Boutique (12F)</button>
+          </div>
+        </div>
+
+        <div class="field-card" style="margin-top:10px;">
+          <span class="sec-lbl">Location &amp; Governing City Code</span>
+          <select class="plain-sel" id="inCity" aria-label="Select Indian City or Custom">
+            <option value="mumbai">Mumbai — DCPR 2034 (FAR 6.0 · Wind 44 m/s · Zone III)</option>
+            <option value="delhi">Delhi NCR — MPD 2041 (FAR 4.0 · Wind 47 m/s · Zone IV)</option>
+            <option value="bengaluru">Bengaluru — RMP 2015 (FAR 3.25 · Wind 33 m/s · Zone II)</option>
+            <option value="hyderabad">Hyderabad — GO 168 (No FAR Cap · Wind 44 m/s · Zone II)</option>
+            <option value="ahmedabad">Ahmedabad / GIFT — CGDCR (FAR 5.4 · Wind 39 m/s · Zone III)</option>
+            <option value="pune">Pune — UDCPR (FAR 4.0 · Wind 39 m/s · Zone III)</option>
+            <option value="chennai">Chennai — TNCDBR (FAR 4.875 · Wind 50 m/s · Zone III)</option>
+            <option value="kolkata">Kolkata — KMC (FAR 3.5 · Wind 50 m/s · Zone III)</option>
+            <option value="gurugram">Gurugram — HBC TOD (FAR 3.5 · Wind 47 m/s · Zone IV)</option>
+            <option value="kochi">Kochi — KMBR (FAR 4.0 · Wind 39 m/s · Zone III)</option>
+            <option value="custom">Custom Location — Enter Your Own Rules</option>
+          </select>
+          <div id="customCityBox" class="row-2" style="display:none;margin-top:4px;">
+            <div><label class="ctrl-sub">Max FAR Cap</label><input type="number" class="text-in" id="inCustFar" value="4.5" step="0.25" min="1" max="15"></div>
+            <div><label class="ctrl-sub">Wind Speed (m/s)</label><input type="number" class="text-in" id="inCustWind" value="44" step="1" min="25" max="65"></div>
+          </div>
+        </div>
+
+        <div class="field-card" style="margin-top:10px;">
+          <span class="sec-lbl">Site Plot &amp; Tower Dimensions (Slider or Type)</span>
+          <div class="row-2">
+            <div><label class="ctrl-sub">Plot Length (m)</label><input type="number" class="text-in" id="inPlotL" value="110" min="30" max="260" step="2"></div>
+            <div><label class="ctrl-sub">Plot Width (m)</label><input type="number" class="text-in" id="inPlotW" value="95" min="30" max="240" step="2"></div>
+          </div>
+          <div class="ctrl-row">
+            <div class="ctrl-head"><span>Abutting Road Width</span><input type="number" class="num-in" id="inRoadNum" value="30" min="12" max="60"></div>
+            <input type="range" id="inRoad" min="12" max="60" step="3" value="30">
+          </div>
+          <div class="ctrl-row">
+            <div class="ctrl-head"><span>Total Floors Above Ground</span><input type="number" class="num-in" id="inFloorsNum" value="32" min="6" max="60"></div>
+            <input type="range" id="inFloors" min="6" max="60" step="1" value="32">
+          </div>
+          <div class="ctrl-row">
+            <div class="ctrl-head"><span>Retail / Public Podium Floors</span><input type="number" class="num-in" id="inPodiumNum" value="4" min="1" max="6"></div>
+            <input type="range" id="inPodium" min="1" max="6" step="1" value="4">
+          </div>
+          <div class="ctrl-row">
+            <div class="ctrl-head"><span>Typical Tower Floor Plate (m²)</span><input type="number" class="num-in" id="inPlateNum" value="1550" min="500" max="3500" step="50"></div>
+            <input type="range" id="inPlate" min="500" max="3500" step="50" value="1550">
+          </div>
+          <div class="ctrl-row">
+            <div class="ctrl-head"><span>Underground Basements</span><input type="number" class="num-in" id="inBaseNum" value="2" min="0" max="4"></div>
+            <input type="range" id="inBase" min="0" max="4" step="1" value="2">
+          </div>
+        </div>
+
+        <div class="field-card" style="margin-top:10px;">
+          <span class="sec-lbl">Mixed-Use Program Split (Lives in 3D)</span>
+          <div class="row-2">
+            <div><label class="ctrl-sub">Retail / Dining %</label><input type="number" class="text-in" id="inMixRetail" value="20" min="0" max="60" step="5"></div>
+            <div><label class="ctrl-sub">Grade-A Office %</label><input type="number" class="text-in" id="inMixOffice" value="55" min="0" max="90" step="5"></div>
+          </div>
+          <div class="row-2">
+            <div><label class="ctrl-sub">Residential / Suites %</label><input type="number" class="text-in" id="inMixRes" value="15" min="0" max="80" step="5"></div>
+            <div><label class="ctrl-sub">Hotel / Amenity %</label><input type="number" class="text-in" id="inMixHotel" value="10" min="0" max="60" step="5"></div>
+          </div>
+          <div class="mix-bar" id="mixBar" aria-label="Mixed-use program distribution"></div>
+          <div class="ctrl-sub" id="mixSummary">Retail 20% · Office 55% · Residential 15% · Hotel 10%</div>
+        </div>
+      </div>
+
+      <!-- TAB 2: UPLOAD CAD / BIM / 3DM -->
+      <div class="tab-pane" data-pane="upload" style="display:none;">
+        <div class="field-card">
+          <span class="sec-lbl">Bring Your Own Drawing or 3D Massing</span>
+          <div class="drop-zone" id="dropZone" tabindex="0" role="button" aria-label="Upload CAD, BIM, or 3D Geometry">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <h3>Drop Your File Here or Click to Browse</h3>
+            <p>Analyzed 100% locally in your browser (nothing leaves your computer). Auto-measures footprint, height, storeys, and city FAR compliance.</p>
+            <div class="fmt-pills">
+              <span class="fmt-pill">.DXF (CAD)</span>
+              <span class="fmt-pill">.IFC (Revit BIM)</span>
+              <span class="fmt-pill">.3DM (Rhino)</span>
+              <span class="fmt-pill">.OBJ</span>
+              <span class="fmt-pill">.GLB / .GLTF</span>
+            </div>
+            <input type="file" id="fileInput" accept=".dxf,.ifc,.3dm,.obj,.glb,.gltf,.rvt,.dwg" style="display:none;">
+          </div>
+
+          <div class="row-2" style="margin-top:4px;">
+            <div>
+              <label class="ctrl-sub">Drawing Units</label>
+              <select class="plain-sel" id="inImportUnit">
+                <option value="auto">Auto-Detect (m / mm)</option>
+                <option value="m">Meters (m)</option>
+                <option value="mm">Millimeters (mm)</option>
+                <option value="ft">Feet (ft)</option>
+              </select>
+            </div>
+            <div>
+              <label class="ctrl-sub">Try Instant Demo Import</label>
+              <div style="display:flex;gap:5px;">
+                <button type="button" class="mini-btn" id="btnSampleDxf" style="flex:1;">Demo .DXF</button>
+                <button type="button" class="mini-btn" id="btnSampleIfc" style="flex:1;">Demo .IFC</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="upload-status" id="uploadStatus"></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;" id="uploadActions" hidden>
+            <button type="button" class="mini-btn" id="btnSyncUpload" style="background:var(--accent);color:#FFF9FA;border-color:var(--accent);">Sync Dimensions to Project</button>
+            <button type="button" class="mini-btn" id="btnClearUpload">Clear Uploaded Geometry</button>
+          </div>
+        </div>
+
+        <div class="field-card" style="margin-top:10px;">
+          <span class="sec-lbl">Using Revit (.rvt) or AutoCAD (.dwg)?</span>
+          <p class="ctrl-sub" style="line-height:1.55;">
+            Proprietary binary <code>.rvt</code> and <code>.dwg</code> files cannot be decoded directly inside a browser sandbox. Export in 10 seconds with zero data loss:
+          </p>
+          <ul style="padding-left:16px;font-size:0.78rem;color:var(--muted);display:flex;flex-direction:column;gap:5px;">
+            <li><strong>Revit:</strong> <code>File &rarr; Export &rarr; IFC</code> (preserves every floor level &amp; height) or <code>.GLB / .OBJ</code> for full 3D massing.</li>
+            <li><strong>AutoCAD / BricsCAD:</strong> <code>SAVEAS &rarr; AutoCAD DXF</code> (2D footprint polylines auto-extrude into 3D here).</li>
+            <li><strong>Rhino 3D:</strong> Drop your <code>.3dm</code> directly (or export <code>.glb</code> / <code>.obj</code> for fastest mesh display).</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- TAB 3: AESTHETICS, FORM & CARBON -->
+      <div class="tab-pane" data-pane="aesthetics" style="display:none;">
+        <div class="field-card">
+          <span class="sec-lbl">Architectural Massing Silhouette</span>
+          <div class="choice-grid" id="formGrid">
+            <button type="button" class="choice-btn active" data-form="stepped"><strong>Stepped Setback</strong><span>Sky terrace + upper core reclaim</span></button>
+            <button type="button" class="choice-btn" data-form="tapered"><strong>Tapered Crown</strong><span>Aerodynamic silhouette (-18% wind)</span></button>
+            <button type="button" class="choice-btn" data-form="twin"><strong>Twin Towers + Bridge</strong><span>Dual daylit bars over shared podium</span></button>
+            <button type="button" class="choice-btn" data-form="twisted"><strong>Twisted Sculptural</strong><span>Subtle 30° twist breaks vortex sway</span></button>
+            <button type="button" class="choice-btn" data-form="cantilever" style="grid-column:span 2;"><strong>Cantilevered Podium Shift</strong><span>Dramatic overhang shading the public retail plaza below</span></button>
+          </div>
+        </div>
+
+        <div class="field-card" style="margin-top:10px;">
+          <span class="sec-lbl">Facade Beauty &amp; Climate Expression</span>
+          <div class="choice-grid" id="facadeGrid">
+            <button type="button" class="choice-btn active" data-facade="fins"><strong>Deep Fins &amp; Terracotta</strong><span>Warm vertical shading + crisp shadow rhythm</span></button>
+            <button type="button" class="choice-btn" data-facade="dsf"><strong>Double-Skin Glass</strong><span>Ventilated glass veil + daylight bounce</span></button>
+            <button type="button" class="choice-btn" data-facade="diagrid"><strong>Diagrid Exoskeleton</strong><span>Expressive diamond steel lattice</span></button>
+            <button type="button" class="choice-btn" data-facade="biophilic"><strong>Biophilic Sky-Gardens</strong><span>Carved green terraces every 6 floors</span></button>
+            <button type="button" class="choice-btn" data-facade="bipv" style="grid-column:span 2;"><strong>Solar BIPV Banded Curtain Wall</strong><span>Champagne &amp; dark-crimson power-generating spandrel bands</span></button>
+          </div>
+        </div>
+
+        <div class="field-card" style="margin-top:10px;">
+          <span class="sec-lbl">Core Strategy &amp; Carbon-Saving Mix</span>
+          <div class="ctrl-row">
+            <label class="ctrl-sub">Elevator &amp; Stair Core Layout</label>
+            <select class="plain-sel" id="inCore">
+              <option value="central">Central Core (84% usable efficiency · symmetric stiffness)</option>
+              <option value="side">Side / Edge Core (Unbroken panoramic views · blocks West sun)</option>
+              <option value="split">Split Twin Core (Best for deep or twin-bar plates)</option>
+            </select>
+          </div>
+          <div class="ctrl-row">
+            <label class="ctrl-sub">Low-Carbon Concrete Mix</label>
+            <select class="plain-sel" id="inConcrete">
+              <option value="opc">Standard OPC Cement (High upfront CO₂)</option>
+              <option value="ggbs50" selected>50% GGBS Slag Concrete (-38% CO₂)</option>
+              <option value="lc3">70% GGBS / LC³ Clay Blend (-55% CO₂ · LETI 2030)</option>
+            </select>
+          </div>
+          <div class="ctrl-row">
+            <label class="ctrl-sub">Structural Steel &amp; Water Loop</label>
+            <select class="plain-sel" id="inSteelZld">
+              <option value="base">Standard BOF Steel + Municipal Sewer</option>
+              <option value="eaf" selected>Recycled EAF Steel (-70% Steel CO₂) + ZLD Water Reuse</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT 3D VIEWPORT & SCORECARD -->
+    <div class="right-col">
+      <div class="verdict-strip pass" id="verdictStrip">
+        <span id="verdictText">Legal in Mumbai: Achieved FAR 5.27 is within the 6.00 limit.</span>
+        <span style="font-family:var(--font-mono);font-size:0.78rem;" id="verdictTag">CAT 8(a) EIA · 6.0 m FIRE LOOP OK</span>
+      </div>
+
+      <div class="panel-box stage-card">
+        <div class="stage-bar">
+          <div>
+            <div class="stage-title" id="stageTitle">My Mumbai Mixed-Use Tower — Live 3D Site &amp; Massing</div>
+            <div style="font-size:0.76rem;color:var(--muted);">Left-drag: Orbit · Right/Shift-drag: Pan · Scroll: Zoom · Legal setback box shown in wireframe</div>
+          </div>
+          <div class="stage-tools">
+            <button type="button" class="mini-btn" id="btnEnvToggle">Legal Box: ON</button>
+            <button type="button" class="mini-btn" id="btnExplode3d">Explode</button>
+            <button type="button" class="mini-btn" id="btnResetCam">Reset View</button>
+          </div>
+        </div>
+
+        <div class="viewport-box" id="studioViewport">
+          <div class="vp-hud">
+            <span class="vp-chip" id="hudHeight">+140.0 m Crown</span>
+            <span class="vp-chip" id="hudPlot">110 × 95 m Plot</span>
+            <span class="vp-chip" id="hudMode">Parametric Massing</span>
+          </div>
+          <div class="vp-legend">
+            <span><i class="leg-dot" style="background:#7A0E1E"></i>Core / Loop</span>
+            <span><i class="leg-dot" style="background:#C29563"></i>Retail / Podium</span>
+            <span><i class="leg-dot" style="background:#9E1428"></i>Office</span>
+            <span><i class="leg-dot" style="background:#B67A62"></i>Residential</span>
+            <span><i class="leg-dot" style="background:#4A7C59"></i>Sky Gardens</span>
+          </div>
+          <div id="fallbackSvg" style="width:100%;height:100%;display:grid;place-items:center;"></div>
+        </div>
+
+        <div class="score-grid">
+          <div class="score-card">
+            <div class="score-k">1 · Code &amp; FAR</div>
+            <div class="score-v" id="scFar">FAR 5.27</div>
+            <div class="score-d" id="scFarSub">Cap 6.00 · Mumbai</div>
+          </div>
+          <div class="score-card">
+            <div class="score-k">2 · Space &amp; Yield</div>
+            <div class="score-v" id="scGfa">55,037 m²</div>
+            <div class="score-d" id="scGfaSub">84% NTG · 2 Basements</div>
+          </div>
+          <div class="score-card">
+            <div class="score-k">3 · Beauty &amp; Climate</div>
+            <div class="score-v" id="scAes">88 / 100</div>
+            <div class="score-d" id="scAesSub">Fins · Stepped Form</div>
+          </div>
+          <div class="score-card">
+            <div class="score-k">4 · Carbon (A1–A5)</div>
+            <div class="score-v" id="scCarb">348 kg/m²</div>
+            <div class="score-d" id="scCarbSub">LETI 2030 ≤ 350 · ZLD</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="save-footer">
+        <div class="save-note" id="saveStatus">Auto-saved to your browser workspace. Every chapter &amp; calculator adapts to this building.</div>
+        <div class="save-actions">
+          <a class="mini-btn" href="calculator.html" target="_top" style="text-decoration:none;display:inline-flex;align-items:center;">Deep 10-City Check &rarr;</a>
+          <button type="button" class="btn primary" id="btnContinueCourse" style="min-height:40px;padding:0 18px;font-size:0.84rem;">Save &amp; Continue to City Rules &rarr;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+const CITIES = {
+  mumbai:    { name: "Mumbai",    dcr: "DCPR 2034",       far: 6.0,   wind: 44, z: 0.16, seismic: "Zone III", climate: "Warm-Humid", setback: 12.0 },
+  delhi:     { name: "Delhi NCR", dcr: "MPD 2041",        far: 4.0,   wind: 47, z: 0.24, seismic: "Zone IV",  climate: "Composite",  setback: 15.0 },
+  bengaluru: { name: "Bengaluru", dcr: "RMP 2015",        far: 3.25,  wind: 33, z: 0.10, seismic: "Zone II",  climate: "Temperate",  setback: 14.0 },
+  hyderabad: { name: "Hyderabad", dcr: "GO 168",          far: null,  wind: 44, z: 0.10, seismic: "Zone II",  climate: "Composite",  setback: 20.0 },
+  ahmedabad: { name: "Ahmedabad", dcr: "CGDCR / GIFT",    far: 5.4,   wind: 39, z: 0.16, seismic: "Zone III", climate: "Hot-Dry",    setback: 12.0 },
+  pune:      { name: "Pune",      dcr: "UDCPR",           far: 4.0,   wind: 39, z: 0.16, seismic: "Zone III", climate: "Warm-Humid", setback: 12.0 },
+  chennai:   { name: "Chennai",   dcr: "TNCDBR 2019",     far: 4.875, wind: 50, z: 0.16, seismic: "Zone III", climate: "Warm-Humid", setback: 14.0 },
+  kolkata:   { name: "Kolkata",   dcr: "KMC Rules",       far: 3.5,   wind: 50, z: 0.16, seismic: "Zone III", climate: "Warm-Humid", setback: 15.0 },
+  gurugram:  { name: "Gurugram",  dcr: "HBC TOD",         far: 3.5,   wind: 47, z: 0.24, seismic: "Zone IV",  climate: "Composite",  setback: 15.0 },
+  kochi:     { name: "Kochi",     dcr: "KMBR 2019",       far: 4.0,   wind: 39, z: 0.16, seismic: "Zone III", climate: "Warm-Humid", setback: 12.0 },
+  custom:    { name: "Custom",    dcr: "User Rules",      far: 4.5,   wind: 44, z: 0.16, seismic: "Zone III", climate: "Composite",  setback: 12.0 }
+};
+
+const PRESETS = {
+  mumbai32: { name: "Mumbai CBD Mixed-Use Tower", city: "mumbai", plotL: 110, plotW: 95, road: 30, floors: 32, podium: 4, plate: 1550, basements: 2, mix: [20, 55, 15, 10], form: "stepped", facade: "fins", core: "central", concrete: "ggbs50", steelZld: "eaf" },
+  blr20:    { name: "Bengaluru Biophilic Tech Hub", city: "bengaluru", plotL: 115, plotW: 90, road: 30, floors: 19, podium: 3, plate: 1450, basements: 2, mix: [18, 62, 12, 8], form: "tapered", facade: "biophilic", core: "central", concrete: "lc3", steelZld: "eaf" },
+  hyd34:    { name: "Hyderabad HITEC Twin Towers", city: "hyderabad", plotL: 130, plotW: 105, road: 36, floors: 34, podium: 4, plate: 1800, basements: 3, mix: [15, 55, 20, 10], form: "twin", facade: "dsf", core: "split", concrete: "ggbs50", steelZld: "eaf" },
+  ahm26:    { name: "GIFT City Solar-Diagrid Tower", city: "ahmedabad", plotL: 100, plotW: 88, road: 30, floors: 26, podium: 3, plate: 1500, basements: 2, mix: [16, 60, 14, 10], form: "twisted", facade: "diagrid", core: "central", concrete: "lc3", steelZld: "eaf" },
+  mid12:    { name: "Boutique Urban Mixed-Use (12F)", city: "pune", plotL: 72, plotW: 60, road: 24, floors: 12, podium: 2, plate: 1100, basements: 2, mix: [25, 35, 30, 10], form: "cantilever", facade: "bipv", core: "side", concrete: "lc3", steelZld: "eaf" }
+};
+
+let state = { ...PRESETS.mumbai32, custFar: 4.5, custWind: 44, uploaded: null };
+try {
+  const saved = JSON.parse(localStorage.getItem("strata-project") || "null");
+  if (saved && saved.city) state = { ...state, ...saved, uploaded: null };
+} catch (_) {}
+
+// Three.js Scene Handles
+let THREE = null, scene = null, camera = null, renderer = null;
+let siteGroup = null, paramGroup = null, uploadGroup = null, legalWire = null;
+let showLegalBox = true, exploded = false, explodeCur = 0;
+let yaw = -0.68, pitch = 0.44, dist = 28, targetYaw = -0.68, targetPitch = 0.44, targetDist = 28;
+let targetCenter = { x: 0, y: 6, z: 0 };
+let dragging = false, dragPan = false, lastX = 0, lastY = 0;
+let uploadedThreeObj = null;
+
+// --- Pure-JS Client Parsers for .DXF, .IFC, .OBJ ---
+function parseDXF(text) {
+  const raw = text.replace(/\r\n/g, "\n").split("\n");
+  const pts = [];
+  let inEntities = false;
+  for (let i = 0; i < raw.length - 1; i += 2) {
+    const code = raw[i].trim();
+    const val = raw[i + 1].trim();
+    if (code === "2" && val.toUpperCase() === "ENTITIES") { inEntities = true; continue; }
+    if (code === "0" && val.toUpperCase() === "ENDSEC" && inEntities) break;
+    if (!inEntities) continue;
+    if (code === "10" || code === "11") {
+      const x = parseFloat(val);
+      let y = 0, z = 0;
+      for (let j = i + 2; j < Math.min(raw.length - 1, i + 10); j += 2) {
+        const c2 = raw[j].trim();
+        if (c2 === "20" || c2 === "21") y = parseFloat(raw[j + 1].trim()) || 0;
+        if (c2 === "30" || c2 === "31") z = parseFloat(raw[j + 1].trim()) || 0;
+        if (c2 === "0" || c2 === "10" || c2 === "11") break;
+      }
+      if (Number.isFinite(x) && Number.isFinite(y)) pts.push({ x, y, z });
+    }
+  }
+  if (!pts.length) return null;
+  let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity, minZ = Infinity, maxZ = -Infinity;
+  pts.forEach(p => {
+    if (p.x < minX) minX = p.x; if (p.x > maxX) maxX = p.x;
+    if (p.y < minY) minY = p.y; if (p.y > maxY) maxY = p.y;
+    if (p.z < minZ) minZ = p.z; if (p.z > maxZ) maxZ = p.z;
+  });
+  return { pts, spanX: maxX - minX, spanY: maxY - minY, spanZ: maxZ - minZ, minX, minY, minZ };
+}
+
+function parseIFC(text) {
+  const projLine = text.match(/IFCPROJECT\s*\(([^;]+)\);/i);
+  const projQuotes = projLine ? (projLine[1].match(/'([^']*)'/g) || []).map(s => s.slice(1, -1)) : [];
+  const projectName = (projQuotes[1] && projQuotes[1].trim()) || (projQuotes[0] && projQuotes[0].trim()) || "Imported Revit IFC Model";
+  const storeyRe = /IFCBUILDINGSTOREY\s*\(([^;]+)\);/gi;
+  const storeys = [];
+  let m;
+  while ((m = storeyRe.exec(text)) !== null) {
+    const parts = m[1].split(",");
+    const nameMatch = m[1].match(/'([^']+)'/g);
+    const label = nameMatch && nameMatch.length >= 2 ? nameMatch[1].replace(/'/g, "") : `Level ${storeys.length + 1}`;
+    const lastNum = parseFloat(parts[parts.length - 1]);
+    storeys.push({ label, elev: Number.isFinite(lastNum) ? lastNum : storeys.length * 4 });
+  }
+  return {
+    projectName,
+    storeyCount: storeys.length,
+    elevations: storeys.map(s => s.elev).sort((a, b) => a - b)
+  };
+}
+
+function parseOBJ(text) {
+  const verts = [];
+  const faces = [];
+  const lines = text.split(/\r?\n/);
+  for (const l of lines) {
+    const t = l.trim();
+    if (t.startsWith("v ")) {
+      const p = t.split(/\s+/);
+      if (p.length >= 4) verts.push([parseFloat(p[1]) || 0, parseFloat(p[2]) || 0, parseFloat(p[3]) || 0]);
+    } else if (t.startsWith("f ")) {
+      const p = t.split(/\s+/).slice(1).map(tok => parseInt(tok.split("/")[0], 10) - 1);
+      for (let k = 1; k < p.length - 1; k++) {
+        if (p[0] >= 0 && p[k] >= 0 && p[k + 1] >= 0) faces.push([p[0], p[k], p[k + 1]]);
+      }
+    }
+  }
+  return { verts, faces };
+}
+
+function resolveUnitFactor(rawSpan, pref) {
+  if (pref === "m") return { scale: 1, label: "Meters (m)" };
+  if (pref === "mm") return { scale: 0.001, label: "Millimeters (mm)" };
+  if (pref === "ft") return { scale: 0.3048, label: "Feet (ft)" };
+  if (rawSpan > 500) return { scale: 0.001, label: "Auto: Millimeters" };
+  return { scale: 1, label: "Auto: Meters" };
+}
+
+function getActiveCity() {
+  const c = { ...CITIES[state.city] || CITIES.mumbai };
+  if (state.city === "custom") {
+    c.far = Math.max(1, parseFloat(state.custFar) || 4.5);
+    c.wind = Math.max(25, parseFloat(state.custWind) || 44);
+  }
+  return c;
+}
+
+function computeMetrics() {
+  const c = getActiveCity();
+  const plotArea = state.plotL * state.plotW;
+  const podiumF = Math.min(state.podium, Math.max(1, state.floors - 2));
+  const towerF = Math.max(1, state.floors - podiumF);
+  const podiumPlate = Math.min(plotArea * 0.44, state.plate * 2.05);
+  const gfa = podiumF * podiumPlate + towerF * state.plate;
+  const far = gfa / Math.max(1, plotArea);
+  const baseAreaLvl = plotArea * 0.78;
+  const bua = gfa + baseAreaLvl * state.basements;
+  const podiumH = podiumF * 4.8;
+  const hasSky = towerF >= 14;
+  const crownH = podiumH + 5.0 + (towerF - 1) * 4.0 + (hasSky ? 1.8 : 0) + 2.4;
+  const cutDepth = state.basements > 0 ? state.basements * 3.9 + 1.4 : 0;
+
+  let farCap = c.far;
+  if (farCap !== null && state.road < 18) farCap = Math.min(farCap, 2.5);
+  else if (farCap !== null && state.road < 24) farCap = Math.min(farCap, 3.5);
+  const farPass = farCap === null ? true : far <= farCap + 0.01;
+
+  const hydSetback = state.city === "hyderabad" && crownH > 55 ? 16 + Math.ceil((crownH - 55) / 5) * 0.5 : c.setback;
+  const maxFootL = Math.max(16, state.plotL - 2 * Math.max(6, hydSetback * 0.65));
+  const maxFootW = Math.max(14, state.plotW - 2 * Math.max(6, hydSetback * 0.65));
+  const towerW = Math.sqrt(state.plate * 1.45);
+  const towerD = state.plate / towerW;
+  const fireLoopOk = (state.plotL - towerW >= 12) && (state.plotW - towerD >= 12);
+
+  // Aesthetics & Climate composite (0-100)
+  const formBonus = { stepped: 8, tapered: 11, twin: 9, twisted: 12, cantilever: 7 }[state.form] || 8;
+  const facBonus = { fins: 12, dsf: 14, diagrid: 13, biophilic: 15, bipv: 13 }[state.facade] || 10;
+  const slenderness = crownH / Math.max(12, Math.min(towerW, towerD));
+  const propScore = slenderness >= 2.2 && slenderness <= 7.5 ? 14 : 8;
+  const aesScore = Math.min(98, 60 + formBonus + facBonus + propScore);
+
+  // Upfront Carbon (A1-A5 kgCO2e/m2)
+  const concBase = state.concrete === "opc" ? 510 : (state.concrete === "ggbs50" ? 378 : 318);
+  const steelDelta = state.steelZld === "eaf" ? -42 : 48;
+  const facDelta = state.facade === "bipv" ? -18 : (state.facade === "biophilic" ? -8 : 0);
+  const a1a5 = Math.max(240, Math.round(concBase + steelDelta + facDelta + state.basements * 14));
+  const ntg = state.core === "central" ? 84 : (state.core === "side" ? 81 : 82);
+
+  return { c, plotArea, podiumF, towerF, podiumPlate, gfa, bua, far, farCap, farPass, crownH, podiumH, cutDepth, hydSetback, maxFootL, maxFootW, towerW, towerD, fireLoopOk, aesScore, a1a5, ntg };
+}
+
+function saveProjectState(m) {
+  const payload = {
+    ...state,
+    uploaded: state.uploaded ? { fileName: state.uploaded.fileName, format: state.uploaded.format, dims: state.uploaded.dims } : null,
+    computed: {
+      cityName: m.c.name, dcr: m.c.dcr, plotArea: Math.round(m.plotArea), gfa: Math.round(m.gfa),
+      bua: Math.round(m.bua), far: +m.far.toFixed(2), farCap: m.farCap, farPass: m.farPass,
+      crownH: +m.crownH.toFixed(1), a1a5: m.a1a5, aesScore: m.aesScore, ntg: m.ntg
+    }
+  };
+  try { localStorage.setItem("strata-project", JSON.stringify(payload)); } catch (_) {}
+  try {
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage({ type: "strata-project-updated", project: payload }, "*");
+    }
+  } catch (_) {}
+}
+
+function renderFallbackSvg(m) {
+  const wrap = document.getElementById("fallbackSvg");
+  if (!wrap || renderer) return;
+  const hPx = Math.min(250, Math.max(70, m.crownH * 1.55));
+  const gY = 305;
+  wrap.innerHTML = `<svg viewBox="0 0 460 360" width="94%" height="340">
+    <line x1="28" y1="${gY}" x2="432" y2="${gY}" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="5 3"/>
+    <rect x="110" y="${gY}" width="240" height="${Math.min(44, m.cutDepth * 3.5)}" fill="var(--surface-2)" stroke="var(--border-strong)"/>
+    <rect x="135" y="${gY - 38}" width="190" height="38" fill="rgba(194,149,99,0.28)" stroke="var(--brass)"/>
+    <rect x="170" y="${gY - hPx}" width="120" height="${Math.max(30, hPx - 38)}" fill="rgba(122,14,30,0.24)" stroke="var(--accent)" stroke-width="1.6"/>
+    <text x="230" y="${gY - hPx - 10}" text-anchor="middle" fill="var(--text)" font-family="Fira Code" font-size="11">${state.name} · +${m.crownH.toFixed(1)} m · FAR ${m.far.toFixed(2)}</text>
+  </svg>`;
+}
+
+function rebuild3D(m) {
+  if (!THREE || !scene) { renderFallbackSvg(m); return; }
+  const S = 0.1; // 10 m = 1 scene unit
+  while (siteGroup.children.length) siteGroup.remove(siteGroup.children[0]);
+  while (paramGroup.children.length) paramGroup.remove(paramGroup.children[0]);
+
+  const pL = state.plotL * S, pW = state.plotW * S;
+  const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+
+  // Ground Plot Slab
+  const ground = new THREE.Mesh(
+    new THREE.PlaneGeometry(pL, pW),
+    new THREE.MeshBasicMaterial({ color: isDark ? 0x3a2429 : 0x7a6468, transparent: true, opacity: isDark ? 0.25 : 0.11, side: THREE.DoubleSide })
+  );
+  ground.rotation.x = -Math.PI / 2;
+  siteGroup.add(ground);
+
+  // 6.0 m Fire Tender Perimeter Loop
+  const loopColor = !m.farPass || !m.fireLoopOk ? 0xef4444 : (isDark ? 0xd9384f : 0x7a0e1e);
+  const outerPts = [
+    new THREE.Vector3(-pL/2, 0.03, -pW/2), new THREE.Vector3(pL/2, 0.03, -pW/2),
+    new THREE.Vector3(pL/2, 0.03, pW/2), new THREE.Vector3(-pL/2, 0.03, pW/2)
+  ];
+  siteGroup.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(outerPts), new THREE.LineBasicMaterial({ color: loopColor, transparent: true, opacity: 0.85 })));
+
+  const iL = Math.max(1, pL - 1.2), iW = Math.max(1, pW - 1.2);
+  const innerPts = [
+    new THREE.Vector3(-iL/2, 0.03, -iW/2), new THREE.Vector3(iL/2, 0.03, -iW/2),
+    new THREE.Vector3(iL/2, 0.03, iW/2), new THREE.Vector3(-iL/2, 0.03, iW/2)
+  ];
+  siteGroup.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(innerPts), new THREE.LineBasicMaterial({ color: 0xc29563, transparent: true, opacity: 0.65 })));
+
+  // Legal Envelope Wireframe
+  const legalH = Math.max(4, Math.min(26, (m.farCap ? (m.farCap * m.plotArea / Math.max(500, state.plate)) * 4.0 : m.crownH * 1.15) * S));
+  const envGeo = new THREE.EdgesGeometry(new THREE.BoxGeometry(m.maxFootL * S, legalH, m.maxFootW * S));
+  legalWire = new THREE.LineSegments(envGeo, new THREE.LineBasicMaterial({ color: m.farPass ? 0x15803d : 0xef4444, transparent: true, opacity: 0.35 }));
+  legalWire.position.y = legalH / 2;
+  legalWire.visible = showLegalBox;
+  siteGroup.add(legalWire);
+
+  // If uploaded 3D mesh is present, show it prominently; otherwise build parametric architectural massing
+  paramGroup.visible = !uploadedThreeObj;
+  if (uploadGroup) uploadGroup.visible = !!uploadedThreeObj;
+  if (uploadedThreeObj) {
+    targetCenter.y = Math.max(2.5, (state.uploaded && state.uploaded.dims ? state.uploaded.dims.h * S * 0.45 : 5));
+    return;
+  }
+
+  const edgeCol = isDark ? 0xf2dde0 : 0x2a1418;
+  const addBox = (w, h, d, x, y, z, color, op, rotY = 0, expOff = 0) => {
+    const grp = new THREE.Group();
+    grp.position.set(x, y, z);
+    grp.rotation.y = rotY;
+    grp.userData = { baseY: y, expY: y + expOff };
+    const mesh = new THREE.Mesh(
+      new THREE.BoxGeometry(w, h, d),
+      new THREE.MeshPhysicalMaterial({ color, transparent: true, opacity: op, roughness: 0.22, metalness: 0.08, depthWrite: false })
+    );
+    grp.add(mesh);
+    grp.add(new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry), new THREE.LineBasicMaterial({ color: edgeCol, transparent: true, opacity: 0.34 })));
+    paramGroup.add(grp);
+    return grp;
+  };
+
+  // Basements
+  if (state.basements > 0) {
+    const bH = m.cutDepth * S;
+    addBox(pL * 0.86, bH, pW * 0.84, 0, -bH / 2, 0, 0x524447, 0.46, 0, -1.6);
+  }
+
+  // Retail Podium
+  const podW = Math.min(pL - 1.4, Math.sqrt(m.podiumPlate * 1.25) * S);
+  const podD = Math.min(pW - 1.4, (m.podiumPlate / (podW / S)) * S);
+  const podH = m.podiumH * S;
+  addBox(podW, podH, podD, 0, podH / 2, 0, 0xc29563, 0.56, 0, 0.2);
+
+  // Core Spine
+  const coreX = state.core === "side" ? -m.towerW * S * 0.32 : 0;
+  const totalH = m.crownH * S;
+  const coreMat = new THREE.MeshPhysicalMaterial({ color: 0x7a0e1e, roughness: 0.35, transparent: true, opacity: 0.88 });
+  const coreMesh = new THREE.Mesh(new THREE.BoxGeometry(Math.max(0.8, m.towerW * S * 0.28), totalH, Math.max(0.7, m.towerD * S * 0.34)), coreMat);
+  coreMesh.position.set(coreX, totalH / 2, 0);
+  paramGroup.add(coreMesh);
+
+  // Sculpted Tower Segments (Program + Form + Aesthetics)
+  const twW = m.towerW * S, twD = m.towerD * S;
+  const remH = Math.max(1.2, totalH - podH);
+  const segCount = state.form === "twisted" ? 8 : (state.form === "tapered" ? 5 : 4);
+  const segH = remH / segCount;
+
+  // Color stack by program mix (Office -> Deep Maroon, Res -> Warm Terracotta Rose, Hotel -> Crown Oxblood)
+  const totalMix = Math.max(1, state.mix[1] + state.mix[2] + state.mix[3]);
+  const offFrac = state.mix[1] / totalMix;
+  const resFrac = state.mix[2] / totalMix;
+
+  const towers = state.form === "twin" ? [-twW * 0.36, twW * 0.36] : [0];
+  const wScale = state.form === "twin" ? 0.56 : 1.0;
+
+  towers.forEach((txBase) => {
+    for (let i = 0; i < segCount; i++) {
+      const frac = i / segCount;
+      let sw = twW * wScale, sd = twD;
+      let tx = txBase, rotY = 0;
+      if (state.form === "stepped" && i >= Math.floor(segCount / 2)) { sw *= 0.84; tx += twW * 0.06; }
+      if (state.form === "tapered") { const f = 1 - frac * 0.28; sw *= f; sd *= f; }
+      if (state.form === "twisted") { rotY = frac * 0.52; }
+      if (state.form === "cantilever" && i >= 1) { tx += twW * 0.14; }
+
+      const col = frac < offFrac ? 0x8f162a : (frac < offFrac + resFrac ? 0xb67a62 : 0x5c0a17);
+      const yPos = podH + i * segH + segH / 2;
+      const g = addBox(sw, segH * 0.96, sd, tx, yPos, 0, col, 0.44, rotY, (i + 1) * 0.55);
+
+      // Facade Aesthetic Articulation
+      if (state.facade === "fins") {
+        const finMat = new THREE.MeshBasicMaterial({ color: 0xd4a874, transparent: true, opacity: 0.72 });
+        for (let k = -2; k <= 2; k++) {
+          const fin = new THREE.Mesh(new THREE.BoxGeometry(0.05, segH * 0.92, sd + 0.12), finMat);
+          fin.position.x = (k / 2.6) * (sw * 0.48);
+          g.add(fin);
+        }
+      } else if (state.facade === "bipv") {
+        const bp = new THREE.Mesh(new THREE.BoxGeometry(sw + 0.06, 0.12, sd + 0.06), new THREE.MeshBasicMaterial({ color: 0xd4a874, transparent: true, opacity: 0.85 }));
+        bp.position.y = -segH * 0.35;
+        g.add(bp);
+      } else if (state.facade === "biophilic" && i % 2 === 1) {
+        const garden = new THREE.Mesh(new THREE.BoxGeometry(sw * 1.04, 0.18, sd * 1.04), new THREE.MeshBasicMaterial({ color: 0x3b7a57, transparent: true, opacity: 0.88 }));
+        garden.position.y = -segH * 0.46;
+        g.add(garden);
+      } else if (state.facade === "diagrid") {
+        const dPts = [
+          new THREE.Vector3(-sw/2, -segH/2, sd/2 + 0.04), new THREE.Vector3(0, segH/2, sd/2 + 0.04),
+          new THREE.Vector3(0, segH/2, sd/2 + 0.04), new THREE.Vector3(sw/2, -segH/2, sd/2 + 0.04),
+          new THREE.Vector3(-sw/2, segH/2, sd/2 + 0.04), new THREE.Vector3(0, -segH/2, sd/2 + 0.04),
+          new THREE.Vector3(0, -segH/2, sd/2 + 0.04), new THREE.Vector3(sw/2, segH/2, sd/2 + 0.04)
+        ];
+        g.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(dPts), new THREE.LineBasicMaterial({ color: 0xd4a874, transparent: true, opacity: 0.85 })));
+      } else if (state.facade === "dsf") {
+        const veil = new THREE.Mesh(new THREE.BoxGeometry(sw + 0.18, segH * 0.96, sd + 0.18), new THREE.MeshBasicMaterial({ color: 0xf6ecee, transparent: true, opacity: 0.12, depthWrite: false }));
+        g.add(veil);
+      }
+    }
+  });
+
+  // Twin-Tower Sky Bridge
+  if (state.form === "twin") {
+    addBox(twW * 0.65, 0.42, twD * 0.55, 0, podH + remH * 0.55, 0, 0xc8233c, 0.85, 0, 1.8);
+  }
+  targetCenter.y = Math.max(3.2, totalH * 0.46);
+}
+
+function updateUI() {
+  const m = computeMetrics();
+  document.getElementById("customCityBox").style.display = state.city === "custom" ? "grid" : "none";
+
+  // Program mix bar
+  const mixSum = Math.max(1, state.mix.reduce((a, b) => a + b, 0));
+  const norm = state.mix.map(v => Math.round((v / mixSum) * 100));
+  const cols = ["#C29563", "#8F162A", "#B67A62", "#520713"];
+  document.getElementById("mixBar").innerHTML = norm.map((p, i) => `<div class="mix-seg" style="width:${p}%;background:${cols[i]}"></div>`).join("");
+  document.getElementById("mixSummary").textContent = `Retail ${norm[0]}% · Office ${norm[1]}% · Residential ${norm[2]}% · Hotel ${norm[3]}%`;
+
+  // Verdict
+  const vs = document.getElementById("verdictStrip");
+  const ok = m.farPass && m.fireLoopOk;
+  vs.className = "verdict-strip " + (ok ? "pass" : "fail");
+  document.getElementById("verdictText").textContent = ok
+    ? `Fits ${m.c.name} (${m.c.dcr}): Achieved FAR ${m.far.toFixed(2)} within ${m.farCap === null ? "Unlimited" : m.farCap.toFixed(2)} cap.`
+    : (!m.farPass
+        ? `Exceeds ${m.c.name}'s FAR cap (${m.far.toFixed(2)} vs ${m.farCap.toFixed(2)} max). Reduce floors, trim plate, or enlarge plot.`
+        : `Footprint encroaches on mandatory 6.0 m NBC fire-truck perimeter loop.`);
+  const eia = m.bua >= 150000 ? "EIA CAT 8(b)" : (m.bua >= 20000 ? "EIA CAT 8(a)" : "BELOW EIA");
+  document.getElementById("verdictTag").textContent = `${eia} · ${m.c.wind} m/s WIND · ${m.c.seismic.toUpperCase()}`;
+
+  // Stage HUD & Scorecard
+  document.getElementById("stageTitle").textContent = `${state.name} — Live 3D Site & Massing`;
+  document.getElementById("hudHeight").textContent = `+${m.crownH.toFixed(1)} m (${state.floors}F)`;
+  document.getElementById("hudPlot").textContent = `${state.plotL} × ${state.plotW} m (${Math.round(m.plotArea).toLocaleString()} m²)`;
+  document.getElementById("hudMode").textContent = uploadedThreeObj ? `Imported: ${state.uploaded.fileName}` : `Form: ${state.form} · ${state.facade}`;
+
+  document.getElementById("scFar").textContent = `FAR ${m.far.toFixed(2)}`;
+  document.getElementById("scFar").style.color = m.farPass ? "var(--pass)" : "var(--fail)";
+  document.getElementById("scFarSub").textContent = `Cap ${m.farCap === null ? "Unlimited" : m.farCap.toFixed(2)} · ${m.c.name}`;
+  document.getElementById("scGfa").textContent = `${Math.round(m.gfa).toLocaleString()} m²`;
+  document.getElementById("scGfaSub").textContent = `${m.ntg}% NTG · ${state.basements}B (${Math.round(m.bua).toLocaleString()} BUA)`;
+  document.getElementById("scAes").textContent = `${m.aesScore} / 100`;
+  document.getElementById("scAesSub").textContent = `${state.facade.toUpperCase()} · ${state.form}`;
+  document.getElementById("scCarb").textContent = `${m.a1a5} kg/m²`;
+  document.getElementById("scCarb").style.color = m.a1a5 <= 350 ? "var(--pass)" : "var(--warn)";
+  document.getElementById("scCarbSub").textContent = m.a1a5 <= 350 ? "Passes LETI 2030 (≤350)" : "Switch to LC³/GGBS + EAF";
+
+  rebuild3D(m);
+  saveProjectState(m);
+}
+
+function hydrateInputsFromState() {
+  document.getElementById("inName").value = state.name;
+  document.getElementById("inCity").value = state.city;
+  document.getElementById("inCustFar").value = state.custFar;
+  document.getElementById("inCustWind").value = state.custWind;
+  document.getElementById("inPlotL").value = state.plotL;
+  document.getElementById("inPlotW").value = state.plotW;
+  document.getElementById("inRoad").value = document.getElementById("inRoadNum").value = state.road;
+  document.getElementById("inFloors").value = document.getElementById("inFloorsNum").value = state.floors;
+  document.getElementById("inPodium").value = document.getElementById("inPodiumNum").value = state.podium;
+  document.getElementById("inPlate").value = document.getElementById("inPlateNum").value = state.plate;
+  document.getElementById("inBase").value = document.getElementById("inBaseNum").value = state.basements;
+  document.getElementById("inMixRetail").value = state.mix[0];
+  document.getElementById("inMixOffice").value = state.mix[1];
+  document.getElementById("inMixRes").value = state.mix[2];
+  document.getElementById("inMixHotel").value = state.mix[3];
+  document.getElementById("inCore").value = state.core;
+  document.getElementById("inConcrete").value = state.concrete;
+  document.getElementById("inSteelZld").value = state.steelZld;
+  document.querySelectorAll("#formGrid .choice-btn").forEach(b => b.classList.toggle("active", b.dataset.form === state.form));
+  document.querySelectorAll("#facadeGrid .choice-btn").forEach(b => b.classList.toggle("active", b.dataset.facade === state.facade));
+  if (window.agSyncControls) window.agSyncControls();
+}
+
+// --- File Import Engine (.dxf, .ifc, .obj, .glb/.gltf, .3dm, .rvt/.dwg guidance) ---
+function showUploadMsg(html, cls) {
+  const box = document.getElementById("uploadStatus");
+  box.innerHTML = html;
+  box.className = "upload-status visible " + (cls || "");
+}
+
+function attachImportedObject(obj3d, fileName, fmt, dimsMeters) {
+  if (!THREE || !uploadGroup) return;
+  while (uploadGroup.children.length) uploadGroup.remove(uploadGroup.children[0]);
+  uploadedThreeObj = obj3d;
+  uploadGroup.add(obj3d);
+  state.uploaded = { fileName, format: fmt, dims: dimsMeters };
+  document.getElementById("uploadActions").hidden = false;
+  updateUI();
+}
+
+async function handleImportedFile(file) {
+  if (!file) return;
+  const ext = (file.name.split(".").pop() || "").toLowerCase();
+  const unitPref = document.getElementById("inImportUnit").value;
+
+  if (ext === "rvt" || ext === "dwg") {
+    showUploadMsg(
+      `<strong>${file.name}</strong> detected (${ext.toUpperCase()} binary). Browsers cannot natively decode proprietary Autodesk ${ext.toUpperCase()} binaries. ` +
+      `Export as <strong>${ext === "rvt" ? ".IFC or .GLB" : ".DXF"}</strong> from ${ext === "rvt" ? "Revit" : "AutoCAD"} and drop it here — or enter your drawing dimensions manually in Tab 1.`,
+      "warn"
+    );
+    return;
+  }
+
+  if (ext === "dxf") {
+    const text = await file.text();
+    const parsed = parseDXF(text);
+    if (!parsed) { showUploadMsg(`Could not find 2D/3D polyline geometry inside <strong>${file.name}</strong>. Ensure it is an ASCII DXF.`, "warn"); return; }
+    const u = resolveUnitFactor(Math.max(parsed.spanX, parsed.spanY), unitPref);
+    const wM = Math.max(8, parsed.spanX * u.scale);
+    const dM = Math.max(8, parsed.spanY * u.scale);
+    const hM = parsed.spanZ * u.scale > 6 ? parsed.spanZ * u.scale : state.floors * 4.0;
+    const estFloors = Math.max(4, Math.round(hM / 4.0));
+    if (THREE) {
+      const S = 0.1;
+      const shapePts = parsed.pts.slice(0, 600).map(p => new THREE.Vector2(((p.x - parsed.minX) * u.scale - wM/2) * S, ((p.y - parsed.minY) * u.scale - dM/2) * S));
+      const grp = new THREE.Group();
+      const box = new THREE.Mesh(
+        new THREE.BoxGeometry(wM * S, hM * S, dM * S),
+        new THREE.MeshPhysicalMaterial({ color: 0x8f162a, transparent: true, opacity: 0.45, roughness: 0.25 })
+      );
+      box.position.y = (hM * S) / 2;
+      grp.add(box);
+      grp.add(new THREE.LineSegments(new THREE.EdgesGeometry(box.geometry), new THREE.LineBasicMaterial({ color: 0xd4a874 })).translateY((hM * S) / 2));
+      if (shapePts.length >= 2) {
+        const lineGeo = new THREE.BufferGeometry().setFromPoints(shapePts.map(v => new THREE.Vector3(v.x, 0.08, v.y)));
+        grp.add(new THREE.Line(lineGeo, new THREE.LineBasicMaterial({ color: 0xd9384f })));
+      }
+      attachImportedObject(grp, file.name, "DXF", { w: wM, d: dM, h: hM, floors: estFloors, plate: Math.round(wM * dM * 0.85) });
+    }
+    showUploadMsg(
+      `<strong>Imported CAD .DXF: ${file.name}</strong> (${parsed.pts.length} vertices · ${u.label})<br>` +
+      `Measured footprint: <strong>${wM.toFixed(1)} × ${dM.toFixed(1)} m</strong> (~${Math.round(wM * dM)} m²) · Extruded height: <strong>${hM.toFixed(1)} m</strong> (~${estFloors} floors).`,
+      "ok"
+    );
+    return;
+  }
+
+  if (ext === "ifc") {
+    const text = await file.text();
+    const parsed = parseIFC(text);
+    const floors = Math.max(4, parsed.storeyCount || 24);
+    const maxElev = parsed.elevations.length ? Math.max(...parsed.elevations) : floors * 4.0;
+    const u = resolveUnitFactor(maxElev, unitPref);
+    const hM = Math.max(16, (maxElev * u.scale) + 4.0);
+    state.name = parsed.projectName || state.name;
+    state.floors = Math.min(60, Math.max(6, floors));
+    state.uploaded = { fileName: file.name, format: "IFC", dims: { w: 50, d: 34, h: hM, floors, plate: state.plate } };
+    uploadedThreeObj = null;
+    hydrateInputsFromState();
+    updateUI();
+    document.getElementById("uploadActions").hidden = false;
+    showUploadMsg(
+      `<strong>Imported Revit/BIM .IFC: ${file.name}</strong><br>` +
+      `Project: <strong>${parsed.projectName}</strong> · Detected <strong>${parsed.storeyCount} building storeys</strong> · Height: <strong>${hM.toFixed(1)} m</strong> (${u.label}). Synced directly to 3D massing.`,
+      "ok"
+    );
+    return;
+  }
+
+  if (ext === "obj") {
+    const text = await file.text();
+    const { verts, faces } = parseOBJ(text);
+    if (!verts.length) { showUploadMsg(`No vertex geometry found inside <strong>${file.name}</strong>.`, "warn"); return; }
+    if (!THREE) { showUploadMsg(`3D renderer offline — parsed ${verts.length} vertices from ${file.name}.`, "warn"); return; }
+    const pos = [];
+    if (faces.length) {
+      faces.forEach(([a, b, c]) => {
+        if (verts[a] && verts[b] && verts[c]) pos.push(...verts[a], ...verts[b], ...verts[c]);
+      });
+    } else {
+      verts.forEach(v => pos.push(...v));
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+    geo.computeVertexNormals();
+    geo.computeBoundingBox();
+    const bb = geo.boundingBox;
+    const rawSize = new THREE.Vector3(); bb.getSize(rawSize);
+    const u = resolveUnitFactor(Math.max(rawSize.x, rawSize.y, rawSize.z), unitPref);
+    const wM = Math.max(5, rawSize.x * u.scale), hM = Math.max(5, rawSize.y * u.scale), dM = Math.max(5, rawSize.z * u.scale);
+    const S = 0.1 * u.scale;
+    const center = new THREE.Vector3(); bb.getCenter(center);
+    geo.translate(-center.x, -bb.min.y, -center.z);
+    geo.scale(S, S, S);
+    const grp = new THREE.Group();
+    const mesh = new THREE.Mesh(geo, new THREE.MeshPhysicalMaterial({ color: 0x8f162a, transparent: true, opacity: 0.65, roughness: 0.25, side: THREE.DoubleSide }));
+    grp.add(mesh);
+    grp.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo, 22), new THREE.LineBasicMaterial({ color: 0xd4a874, transparent: true, opacity: 0.5 })));
+    const estFloors = Math.max(4, Math.round(hM / 4.0));
+    attachImportedObject(grp, file.name, "OBJ", { w: wM, d: dM, h: hM, floors: estFloors, plate: Math.round(wM * dM * 0.78) });
+    showUploadMsg(
+      `<strong>Imported 3D .OBJ: ${file.name}</strong> (${verts.length} vertices, ${faces.length} triangles · ${u.label})<br>` +
+      `Bounding box: <strong>${wM.toFixed(1)} × ${dM.toFixed(1)} m</strong> · Height: <strong>${hM.toFixed(1)} m</strong> (~${estFloors} floors).`,
+      "ok"
+    );
+    return;
+  }
+
+  if (ext === "glb" || ext === "gltf") {
+    if (!THREE) { showUploadMsg(`Three.js offline — cannot load GLB mesh without network CDN.`, "warn"); return; }
+    showUploadMsg(`Loading <strong>${file.name}</strong> via GLTFLoader...`, "");
+    try {
+      const { GLTFLoader } = await import("https://unpkg.com/three@0.160.0/examples/jsm/loaders/GLTFLoader.js");
+      const loader = new GLTFLoader();
+      const buf = await file.arrayBuffer();
+      loader.parse(buf, "", (gltf) => {
+        const root = gltf.scene;
+        const bb = new THREE.Box3().setFromObject(root);
+        const sz = new THREE.Vector3(); bb.getSize(sz);
+        const u = resolveUnitFactor(Math.max(sz.x, sz.y, sz.z), unitPref);
+        const wM = Math.max(5, sz.x * u.scale), hM = Math.max(5, sz.y * u.scale), dM = Math.max(5, sz.z * u.scale);
+        const ctr = new THREE.Vector3(); bb.getCenter(ctr);
+        root.position.set(-ctr.x, -bb.min.y, -ctr.z);
+        const wrap = new THREE.Group();
+        wrap.add(root);
+        wrap.scale.setScalar(0.1 * u.scale);
+        const estFloors = Math.max(4, Math.round(hM / 4.0));
+        attachImportedObject(wrap, file.name, ext.toUpperCase(), { w: wM, d: dM, h: hM, floors: estFloors, plate: Math.round(wM * dM * 0.78) });
+        showUploadMsg(`<strong>Imported .${ext.toUpperCase()}: ${file.name}</strong> (${u.label})<br>Measured: <strong>${wM.toFixed(1)} × ${dM.toFixed(1)} × ${hM.toFixed(1)} m</strong> (~${estFloors} floors).`, "ok");
+      }, (err) => showUploadMsg(`Could not parse GLB: ${err.message || err}`, "warn"));
+    } catch (e) {
+      showUploadMsg(`GLTFLoader could not load from CDN (${e.message}). Export as <strong>.OBJ</strong> or <strong>.DXF</strong> for offline import.`, "warn");
+    }
+    return;
+  }
+
+  if (ext === "3dm") {
+    showUploadMsg(`Loading Rhino <strong>.3dm</strong> parser (rhino3dm WebAssembly)...`, "");
+    try {
+      const rhinoMod = await import("https://cdn.jsdelivr.net/npm/rhino3dm@8.4.0/rhino3dm.module.js");
+      const rhino = await rhinoMod.default();
+      const arr = new Uint8Array(await file.arrayBuffer());
+      const doc = rhino.File3dm.fromByteArray(arr);
+      if (!doc) throw new Error("Invalid Rhino 3dm file");
+      const objs = doc.objects();
+      let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity, minZ = Infinity, maxZ = -Infinity;
+      const grp = THREE ? new THREE.Group() : null;
+      let meshCount = 0;
+      for (let i = 0; i < objs.count; i++) {
+        const geom = objs.get(i).geometry();
+        if (!geom) continue;
+        const bb = geom.getBoundingBox();
+        if (bb) {
+          minX = Math.min(minX, bb.min[0]); maxX = Math.max(maxX, bb.max[0]);
+          minY = Math.min(minY, bb.min[1]); maxY = Math.max(maxY, bb.max[1]);
+          minZ = Math.min(minZ, bb.min[2]); maxZ = Math.max(maxZ, bb.max[2]);
+        }
+        if (THREE && geom.objectType === rhino.ObjectType.Mesh) {
+          const verts = geom.vertices();
+          const faces = geom.faces();
+          const pos = [];
+          for (let f = 0; f < faces.count; f++) {
+            const fc = faces.get(f);
+            const p0 = verts.get(fc[0]), p1 = verts.get(fc[1]), p2 = verts.get(fc[2]);
+            pos.push(p0[0], p0[2], -p0[1], p1[0], p1[2], -p1[1], p2[0], p2[2], -p2[1]);
+            if (fc[2] !== fc[3]) {
+              const p3 = verts.get(fc[3]);
+              pos.push(p0[0], p0[2], -p0[1], p2[0], p2[2], -p2[1], p3[0], p3[2], -p3[1]);
+            }
+          }
+          if (pos.length) {
+            const g3 = new THREE.BufferGeometry();
+            g3.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+            g3.computeVertexNormals();
+            grp.add(new THREE.Mesh(g3, new THREE.MeshPhysicalMaterial({ color: 0x8f162a, transparent: true, opacity: 0.65, side: THREE.DoubleSide })));
+            meshCount++;
+          }
+        }
+      }
+      if (!Number.isFinite(minX)) throw new Error("No readable geometry in .3dm");
+      const rawW = maxX - minX, rawD = maxY - minY, rawH = maxZ - minZ;
+      const u = resolveUnitFactor(Math.max(rawW, rawD, rawH), unitPref);
+      const wM = Math.max(5, rawW * u.scale), dM = Math.max(5, rawD * u.scale), hM = Math.max(8, rawH * u.scale);
+      const estFloors = Math.max(4, Math.round(hM / 4.0));
+      if (THREE && grp) {
+        if (meshCount === 0) {
+          const box = new THREE.Mesh(new THREE.BoxGeometry(wM * 0.1, hM * 0.1, dM * 0.1), new THREE.MeshPhysicalMaterial({ color: 0x8f162a, transparent: true, opacity: 0.5 }));
+          box.position.y = (hM * 0.1) / 2;
+          grp.add(box);
+          grp.add(new THREE.LineSegments(new THREE.EdgesGeometry(box.geometry), new THREE.LineBasicMaterial({ color: 0xd4a874 })).translateY((hM * 0.1) / 2));
+        } else {
+          const bb3 = new THREE.Box3().setFromObject(grp);
+          const ctr = new THREE.Vector3(); bb3.getCenter(ctr);
+          grp.children.forEach(ch => ch.position.set(-ctr.x, -bb3.min.y, -ctr.z));
+          grp.scale.setScalar(0.1 * u.scale);
+        }
+        attachImportedObject(grp, file.name, "3DM", { w: wM, d: dM, h: hM, floors: estFloors, plate: Math.round(wM * dM * 0.8) });
+      }
+      showUploadMsg(
+        `<strong>Imported Rhino .3DM: ${file.name}</strong> (${objs.count} objects · ${meshCount} render meshes · ${u.label})<br>` +
+        `Measured Rhino Bounding Envelope: <strong>${wM.toFixed(1)} × ${dM.toFixed(1)} m</strong> · Height: <strong>${hM.toFixed(1)} m</strong> (~${estFloors} floors).`,
+        "ok"
+      );
+      doc.delete();
+    } catch (e) {
+      showUploadMsg(`Could not decode <strong>${file.name}</strong> via rhino3dm (${e.message}). Try exporting <strong>.OBJ</strong> or <strong>.GLB</strong> from Rhino.`, "warn");
+    }
+    return;
+  }
+
+  showUploadMsg(`Unsupported extension <code>.${ext}</code>. Please drop <code>.dxf</code>, <code>.ifc</code>, <code>.3dm</code>, <code>.obj</code>, or <code>.glb</code>.`, "warn");
+}
+
+// --- Wire Up UI Events ---
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const t = btn.dataset.tab;
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b === btn));
+    document.querySelectorAll(".tab-pane").forEach(p => { p.style.display = p.dataset.pane === t ? "block" : "none"; });
+  });
+});
+
+document.querySelectorAll("[data-preset]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const p = PRESETS[btn.dataset.preset];
+    if (!p) return;
+    uploadedThreeObj = null;
+    state = { ...state, ...p, mix: [...p.mix], uploaded: null };
+    document.getElementById("uploadActions").hidden = true;
+    document.getElementById("uploadStatus").className = "upload-status";
+    hydrateInputsFromState();
+    updateUI();
+  });
+});
+
+function bindPair(rangeId, numId, key) {
+  const r = document.getElementById(rangeId), n = document.getElementById(numId);
+  r.addEventListener("input", () => { state[key] = +r.value; n.value = r.value; updateUI(); });
+  n.addEventListener("change", () => { state[key] = +n.value; r.value = n.value; updateUI(); });
+}
+bindPair("inRoad", "inRoadNum", "road");
+bindPair("inFloors", "inFloorsNum", "floors");
+bindPair("inPodium", "inPodiumNum", "podium");
+bindPair("inPlate", "inPlateNum", "plate");
+bindPair("inBase", "inBaseNum", "basements");
+
+document.getElementById("inName").addEventListener("input", e => { state.name = e.target.value || "My Mixed-Use Tower"; updateUI(); });
+document.getElementById("inCity").addEventListener("change", e => { state.city = e.target.value; updateUI(); });
+document.getElementById("inCustFar").addEventListener("input", e => { state.custFar = +e.target.value; updateUI(); });
+document.getElementById("inCustWind").addEventListener("input", e => { state.custWind = +e.target.value; updateUI(); });
+document.getElementById("inPlotL").addEventListener("input", e => { state.plotL = Math.max(25, +e.target.value || 100); updateUI(); });
+document.getElementById("inPlotW").addEventListener("input", e => { state.plotW = Math.max(25, +e.target.value || 90); updateUI(); });
+["inMixRetail", "inMixOffice", "inMixRes", "inMixHotel"].forEach((id, idx) => {
+  document.getElementById(id).addEventListener("input", e => { state.mix[idx] = Math.max(0, +e.target.value || 0); updateUI(); });
+});
+
+document.querySelectorAll("#formGrid .choice-btn").forEach(b => {
+  b.addEventListener("click", () => {
+    state.form = b.dataset.form;
+    document.querySelectorAll("#formGrid .choice-btn").forEach(x => x.classList.toggle("active", x === b));
+    updateUI();
+  });
+});
+document.querySelectorAll("#facadeGrid .choice-btn").forEach(b => {
+  b.addEventListener("click", () => {
+    state.facade = b.dataset.facade;
+    document.querySelectorAll("#facadeGrid .choice-btn").forEach(x => x.classList.toggle("active", x === b));
+    updateUI();
+  });
+});
+document.getElementById("inCore").addEventListener("change", e => { state.core = e.target.value; updateUI(); });
+document.getElementById("inConcrete").addEventListener("change", e => { state.concrete = e.target.value; updateUI(); });
+document.getElementById("inSteelZld").addEventListener("change", e => { state.steelZld = e.target.value; updateUI(); });
+
+// Dropzone
+const dz = document.getElementById("dropZone");
+const fi = document.getElementById("fileInput");
+dz.addEventListener("click", () => fi.click());
+dz.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fi.click(); } });
+dz.addEventListener("dragover", e => { e.preventDefault(); dz.classList.add("dragover"); });
+dz.addEventListener("dragleave", () => dz.classList.remove("dragover"));
+dz.addEventListener("drop", e => { e.preventDefault(); dz.classList.remove("dragover"); if (e.dataTransfer.files[0]) handleImportedFile(e.dataTransfer.files[0]); });
+fi.addEventListener("change", () => { if (fi.files[0]) handleImportedFile(fi.files[0]); });
+
+document.getElementById("btnSampleDxf").addEventListener("click", () => {
+  const sampleDxf = "0\nSECTION\n2\nENTITIES\n0\nLWPOLYLINE\n10\n0\n20\n0\n30\n0\n10\n54\n20\n0\n30\n0\n10\n54\n20\n36\n30\n0\n10\n18\n20\n36\n30\n0\n10\n18\n20\n22\n30\n0\n10\n0\n20\n22\n30\n0\n10\n0\n20\n0\n30\n116\n0\nENDSEC\n0\nEOF";
+  handleImportedFile(new File([sampleDxf], "Site_L_Tower_Footprint.dxf", { type: "text/plain" }));
+});
+document.getElementById("btnSampleIfc").addEventListener("click", () => {
+  const storeys = Array.from({ length: 28 }, (_, i) => `#${100 + i}=IFCBUILDINGSTOREY('id${i}',#1,'Level ${i + 1}',$,$,$,$,$,.ELEMENT.,${i * 4.0});`).join("\n");
+  const sampleIfc = `ISO-10303-21;\nDATA;\n#1=IFCPROJECT('001',#2,'Bandra Mixed-Use BIM Tower',$,$,$,$,$,$);\n${storeys}\nENDSEC;`;
+  handleImportedFile(new File([sampleIfc], "Bandra_BIM_Tower_28F.ifc", { type: "text/plain" }));
+});
+document.getElementById("btnSyncUpload").addEventListener("click", () => {
+  if (!state.uploaded || !state.uploaded.dims) return;
+  const d = state.uploaded.dims;
+  state.floors = Math.min(60, Math.max(6, d.floors));
+  state.plate = Math.min(3500, Math.max(500, Math.round(d.plate / 50) * 50));
+  hydrateInputsFromState();
+  updateUI();
+  document.getElementById("saveStatus").textContent = "Synced extracted CAD/BIM dimensions to your active project.";
+});
+document.getElementById("btnClearUpload").addEventListener("click", () => {
+  uploadedThreeObj = null;
+  state.uploaded = null;
+  if (uploadGroup) while (uploadGroup.children.length) uploadGroup.remove(uploadGroup.children[0]);
+  document.getElementById("uploadActions").hidden = true;
+  document.getElementById("uploadStatus").className = "upload-status";
+  updateUI();
+});
+
+document.getElementById("btnEnvToggle").addEventListener("click", e => {
+  showLegalBox = !showLegalBox;
+  e.target.textContent = showLegalBox ? "Legal Box: ON" : "Legal Box: OFF";
+  if (legalWire) legalWire.visible = showLegalBox;
+});
+document.getElementById("btnExplode3d").addEventListener("click", e => {
+  exploded = !exploded;
+  e.target.textContent = exploded ? "Collapse" : "Explode";
+});
+document.getElementById("btnResetCam").addEventListener("click", () => {
+  targetYaw = -0.68; targetPitch = 0.44; targetDist = 28; targetCenter.x = 0; targetCenter.z = 0;
+});
+document.getElementById("btnContinueCourse").addEventListener("click", () => {
+  updateUI();
+  if (window.parent && window.parent !== window) {
+    window.parent.postMessage({ type: "strata-next-chapter" }, "*");
+  } else {
+    window.location.href = "module.html?c=2";
+  }
+});
+
+const themeBtn = document.getElementById("themeBtn");
+if (themeBtn) {
+  const syncT = () => { themeBtn.textContent = document.documentElement.dataset.theme === "dark" ? "Light Mode" : "Dark Mode"; };
+  themeBtn.addEventListener("click", () => {
+    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem("mhr140-theme", next); } catch (_) {}
+    syncT();
+    updateUI();
+  });
+  syncT();
+}
+
+// --- Boot Three.js Interactive 3D Viewport ---
+async function bootThree() {
+  const vp = document.getElementById("studioViewport");
+  try {
+    THREE = await import("https://unpkg.com/three@0.160.0/build/three.module.js");
+    renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
+  } catch (_) {
+    updateUI();
+    return;
+  }
+  const w0 = Math.max(320, vp.clientWidth || 640);
+  const h0 = Math.max(360, vp.clientHeight || 430);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setSize(w0, h0, false);
+  renderer.domElement.style.cssText = "position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none;";
+  document.getElementById("fallbackSvg").style.display = "none";
+  vp.appendChild(renderer.domElement);
+
+  scene = new THREE.Scene();
+  camera = new THREE.PerspectiveCamera(36, w0 / h0, 0.1, 200);
+  scene.add(new THREE.AmbientLight(0xfff5f5, 0.9));
+  const key = new THREE.DirectionalLight(0xfff5eb, 1.35); key.position.set(16, 26, 18); scene.add(key);
+  const rim = new THREE.DirectionalLight(0xe89ca6, 0.72); rim.position.set(-18, 12, -14); scene.add(rim);
+
+  siteGroup = new THREE.Group();
+  paramGroup = new THREE.Group();
+  uploadGroup = new THREE.Group();
+  scene.add(siteGroup, paramGroup, uploadGroup);
+
+  const dom = renderer.domElement;
+  dom.addEventListener("contextmenu", e => e.preventDefault());
+  dom.addEventListener("pointerdown", e => { dragging = true; dragPan = (e.button === 2 || e.shiftKey); lastX = e.clientX; lastY = e.clientY; dom.style.cursor = "grabbing"; });
+  window.addEventListener("pointerup", () => { dragging = false; dragPan = false; dom.style.cursor = "grab"; });
+  dom.addEventListener("pointermove", e => {
+    if (!dragging) return;
+    const dx = e.clientX - lastX, dy = e.clientY - lastY;
+    if (dragPan) {
+      targetCenter.x -= dx * Math.cos(yaw) * 0.03;
+      targetCenter.z += dx * Math.sin(yaw) * 0.03;
+      targetCenter.y = Math.max(1, Math.min(18, targetCenter.y + dy * 0.03));
+    } else {
+      targetYaw -= dx * 0.008;
+      targetPitch = Math.max(0.05, Math.min(1.48, targetPitch + dy * 0.006));
+    }
+    lastX = e.clientX; lastY = e.clientY;
+  });
+  dom.addEventListener("wheel", e => { e.preventDefault(); targetDist = Math.max(12, Math.min(54, targetDist + e.deltaY * 0.02)); }, { passive: false });
+
+  window.addEventListener("resize", () => {
+    const rw = Math.max(300, vp.clientWidth || 640), rh = Math.max(320, vp.clientHeight || 430);
+    camera.aspect = rw / rh; camera.updateProjectionMatrix(); renderer.setSize(rw, rh, false);
+  });
+
+  new MutationObserver(() => updateUI()).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
+  hydrateInputsFromState();
+  updateUI();
+
+  function loop() {
+    requestAnimationFrame(loop);
+    if (!dragging) targetYaw += 0.0016;
+    yaw += (targetYaw - yaw) * 0.12;
+    pitch += (targetPitch - pitch) * 0.12;
+    dist += (targetDist - dist) * 0.12;
+    explodeCur += ((exploded ? 1 : 0) - explodeCur) * 0.14;
+    paramGroup.children.forEach(ch => {
+      if (ch.userData && ch.userData.baseY !== undefined) {
+        ch.position.y = ch.userData.baseY + (ch.userData.expY - ch.userData.baseY) * explodeCur;
+      }
+    });
+    const cy = Math.cos(pitch);
+    camera.position.set(targetCenter.x + dist * cy * Math.sin(yaw), targetCenter.y + dist * Math.sin(pitch), targetCenter.z + dist * cy * Math.cos(yaw));
+    camera.lookAt(targetCenter.x, targetCenter.y, targetCenter.z);
+    renderer.render(scene, camera);
+  }
+  loop();
+}
+
+hydrateInputsFromState();
+bootThree();
+</script>
+</body>
+</html>
