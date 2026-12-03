@@ -50,9 +50,11 @@
     }
     .progress-fill {
       height: 100%;
-      width: 0%;
+      width: 100%;
+      transform-origin: left center;
+      transform: scaleX(0);
       background: linear-gradient(90deg, var(--accent), var(--cobalt));
-      transition: width 80ms linear;
+      transition: transform 80ms linear;
     }
 
     /* Sticky Top Liquid Glass Header */
@@ -850,8 +852,8 @@
       // Reading progress
       window.addEventListener("scroll", () => {
         const max = document.documentElement.scrollHeight - window.innerHeight;
-        const pct = max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0;
-        document.getElementById("readProgress").style.width = pct.toFixed(1) + "%";
+        const pct = max > 0 ? Math.min(1, window.scrollY / max) : 0;
+        document.getElementById("readProgress").style.transform = `scaleX(${pct.toFixed(4)})`;
       }, { passive: true });
 
       // Theme toggle

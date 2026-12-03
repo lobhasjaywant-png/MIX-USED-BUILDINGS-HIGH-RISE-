@@ -149,18 +149,21 @@
     pointer-events: none; font-family: var(--font-mono); font-size: 0.66rem; color: var(--muted);
     border-left: 1px dashed var(--border-strong); padding-left: 7px; opacity: 0.85;
   }
-  .iso-stack { position: relative; width: 200px; height: 200px; transform-style: preserve-3d; transform: translateY(24px) rotateX(62deg) rotateZ(-42deg); transition: transform 0.35s ease; }
+  .iso-stack { position: relative; width: 200px; height: 200px; transform-style: preserve-3d; transform: translateY(24px) rotateX(62deg) rotateZ(-42deg); transition: transform 280ms var(--ease-in-out); }
   .iso-stack.flat { transform: translateY(0px) rotateX(0deg) rotateZ(0deg) scale(1.06); }
-  .iso-prism { position: absolute; left: 50%; top: 50%; transform-style: preserve-3d; transition: transform 0.35s ease; cursor: pointer; }
+  .iso-prism { position: absolute; left: 50%; top: 50%; transform-style: preserve-3d; transition: transform 280ms var(--ease-in-out); cursor: pointer; }
   .iso-face { position: absolute; inset: 0; border: 1px solid rgba(122, 14, 30, 0.48); background: rgba(122, 14, 30, 0.18); }
   .iso-prism.selected .iso-face { border-color: var(--accent); background: rgba(122, 14, 30, 0.34); }
 
   .iso-hover-tip {
     position: absolute; left: 12px; right: 12px; bottom: 12px; z-index: 8; padding: 10px 13px; border-radius: 12px;
     background: var(--surface); backdrop-filter: blur(18px); border: 1px solid var(--border-strong);
-    opacity: 0; pointer-events: none; transition: opacity 160ms ease;
+    transform-origin: bottom center;
+    transform: translateY(4px) scale(0.97);
+    opacity: 0; pointer-events: none;
+    transition: opacity 150ms var(--ease-out), transform 150ms var(--ease-out);
   }
-  .iso-hover-tip.visible { opacity: 1; }
+  .iso-hover-tip.visible { opacity: 1; transform: translateY(0) scale(1); }
   .iso-hover-title { font-weight: 700; font-size: 0.85rem; }
   .iso-hover-sub { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
 
@@ -169,9 +172,10 @@
     min-height: 32px; padding: 4px 6px; border-radius: 9px; border: 1px solid var(--border);
     background: var(--surface-2); color: var(--muted); font-family: var(--font-mono);
     font-size: 0.69rem; font-weight: 600; cursor: pointer; text-align: center;
-    transition: all 140ms ease;
+    transition: transform 140ms var(--ease-out), background-color 160ms ease, border-color 160ms ease, color 160ms ease;
   }
   .layer-chip:hover { border-color: var(--border-strong); color: var(--text); }
+  .layer-chip:active { transform: scale(0.97); }
   .layer-chip.active {
     background: linear-gradient(135deg, #7A0E1E, #4E0611) !important;
     color: #FFF9FA !important; border-color: rgba(180, 32, 54, 0.55) !important;
@@ -184,19 +188,6 @@
   .iso-readout-title { font-weight: 700; font-size: 0.9rem; }
   .iso-readout-sub { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
 
-  /* 3-Track Studio Entry Band */
-  .entry-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-  .entry-card {
-    background: var(--surface); backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%);
-    border: 1px solid var(--border); border-top: 3px solid var(--accent);
-    border-radius: 18px; box-shadow: var(--glass-shadow);
-    padding: 20px 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
-  }
-  .entry-idx { font-family: var(--font-mono); font-size: 0.74rem; font-weight: 700; color: var(--accent); letter-spacing: 0.08em; }
-  .entry-card h3 { font-family: var(--font-display); font-size: 1.14rem; font-weight: 700; margin-top: 5px; letter-spacing: -0.015em; }
-  .entry-card p { font-size: 0.87rem; color: var(--muted); margin-top: 6px; line-height: 1.56; }
-  .entry-actions { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 10px; border-top: 1px solid var(--border); }
-
   /* 4-Part Architectural Curriculum */
   .sec-head-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
   .sec-head h2 { font-family: var(--font-display); font-size: clamp(1.45rem, 2.5vw, 1.95rem); font-weight: 800; letter-spacing: -0.025em; }
@@ -207,7 +198,12 @@
   }
   .overall-prog-row { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.74rem; font-weight: 600; color: var(--accent); }
   .prog-track { width: 100%; height: 5px; border-radius: 999px; background: var(--border); overflow: hidden; margin-top: 8px; }
-  .prog-bar { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--accent-deep)); transition: width 0.25s ease; }
+  .prog-bar {
+    width: 100%; height: 100%; border-radius: 999px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-deep));
+    transform-origin: left center; transform: scaleX(0);
+    transition: transform 240ms var(--ease-out);
+  }
 
   .part-block { margin-top: 26px; }
   .part-header {
@@ -232,9 +228,15 @@
     border: 1px solid var(--border); border-left: 3.5px solid var(--accent);
     border-radius: 18px; box-shadow: var(--glass-shadow);
     padding: 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
-    transition: transform 0.2s ease, border-color 0.2s ease;
+    transition: transform 180ms var(--ease-out), border-color 160ms ease;
   }
-  .topic-card:hover { transform: translateY(-2px); border-color: var(--border-strong); }
+  @media (hover: hover) and (pointer: fine) {
+    .topic-card:hover { transform: translateY(-2px); border-color: var(--border-strong); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .iso-stack, .iso-prism, .iso-hover-tip, .topic-card { transition: opacity 150ms ease, border-color 150ms ease !important; transform: none !important; }
+    .iso-hover-tip.visible { transform: none !important; }
+  }
   .topic-num { font-family: var(--font-mono); font-size: 0.74rem; color: var(--accent); font-weight: 700; letter-spacing: 0.06em; }
   .topic-card h3 { font-family: var(--font-display); font-size: 1.14rem; font-weight: 700; margin-top: 5px; }
   .topic-card p { font-size: 0.88rem; color: var(--muted); margin-top: 6px; line-height: 1.55; }
@@ -257,7 +259,6 @@
 
   @media (max-width: 960px) {
     .hero { grid-template-columns: 1fr; }
-    .entry-grid { grid-template-columns: 1fr; }
     .hero-stats { grid-template-columns: repeat(2, 1fr); gap: 12px; }
     .hero-stat { border-left: none; padding-left: 0; }
     .layer-rail { grid-template-columns: repeat(3, 1fr); }
@@ -299,12 +300,12 @@
 
 <main id="top">
   <section class="hero">
-    <div class="hero-copy">
-      <div class="hero-eyebrow">Mixed-Use High-Rise Creation &amp; Learning Studio · India</div>
-      <h1>Design Your Mixed-Use High-Rise, <span class="ink-blood">From Location to Low-Carbon Detail</span></h1>
-      <p>Start by creating your own building for any Indian city, or upload CAD (<code>.dxf</code>), Revit (<code>.ifc</code>), Rhino (<code>.3dm</code>), or 3D geometry. Then learn step-by-step how to make it legal, structurally sound, easy on the eye, and low in carbon.</p>
+    <div class="hero-copy ag-enter ag-enter-1">
+      <div class="hero-eyebrow">Mixed-Use High-Rise Studio · India</div>
+      <h1>Design Your Mixed-Use High-Rise, <span class="ink-blood">From Site Rules to Low-Carbon Form</span></h1>
+      <p>Build a mixed-use tower for any Indian city from scratch, or upload your CAD (<code>.dxf</code>), Revit (<code>.ifc</code>), Rhino (<code>.3dm</code>), or 3D file. Then test its city rules, structure, facade beauty, and lifetime carbon step by step.</p>
       <div class="hero-cta">
-        <a class="btn primary" id="heroPrimaryCta" href="studio.html">Step 1: Create or Upload Your Tower &rarr;</a>
+        <a class="btn primary" id="heroPrimaryCta" href="studio.html">Create or Upload Tower &rarr;</a>
         <a class="btn" id="heroCourseCta" href="module.html?c=1">Start Guided Course &rarr;</a>
         <a class="quiet-link" id="heroRestartLink" href="module.html?c=1" style="display:none;">Restart Course</a>
       </div>
@@ -316,7 +317,7 @@
       </div>
     </div>
 
-    <div class="glass-panel iso-card" id="tower">
+    <div class="glass-panel iso-card ag-enter ag-enter-2" id="tower">
       <div class="iso-top">
         <div>
           <span class="iso-datum-tag" id="heroDatumTag">INTERACTIVE 3D PREVIEW · EDIT OR UPLOAD YOUR OWN</span>
@@ -369,53 +370,18 @@
     </div>
   </section>
 
-  <section class="entry-grid" aria-label="Quick Start Paths">
-    <article class="entry-card">
-      <div>
-        <span class="entry-idx">01 · BUILD OR IMPORT</span>
-        <h3>Create Your Tower First</h3>
-        <p>Pick your location, enter plot &amp; program manually, shape massing &amp; facade aesthetics, or upload <strong>.DXF</strong>, <strong>.IFC</strong>, <strong>.3DM</strong>, <strong>.OBJ</strong>, or <strong>.GLB</strong> geometry.</p>
-      </div>
-      <div class="entry-actions">
-        <a class="btn primary" href="studio.html" style="min-height:38px;padding:0 16px;font-size:0.82rem;">Open Creation Studio &rarr;</a>
-      </div>
-    </article>
-    <article class="entry-card">
-      <div>
-        <span class="entry-idx">02 · LEARN BY BUILDING</span>
-        <h3>8-Chapter Guided Course</h3>
-        <p>Take your project from location rules and structure to <strong>facade design</strong> and <strong>low-carbon concrete &amp; solar glass</strong>, with Plain English and <strong>Show me</strong> spotlights.</p>
-      </div>
-      <div class="entry-actions">
-        <a class="btn" href="module.html?c=1" style="min-height:38px;padding:0 16px;font-size:0.82rem;">Start Chapter 1 &rarr;</a>
-      </div>
-    </article>
-    <article class="entry-card">
-      <div>
-        <span class="entry-idx">03 · ENGINEER &amp; VERIFY</span>
-        <h3>10-City Calculator &amp; 11 Labs</h3>
-        <p>Stress-test your building across 10 Indian cities, launch standalone 3D structural, MEP, facade, and carbon labs, or search NBC / IS / ECBC codes.</p>
-      </div>
-      <div class="entry-actions">
-        <a class="btn" href="calculator.html" style="min-height:38px;padding:0 14px;font-size:0.82rem;">Calculator</a>
-        <a class="btn" href="simulators.html" style="min-height:38px;padding:0 14px;font-size:0.82rem;">Simulators</a>
-        <a class="btn" href="codes.html" style="min-height:38px;padding:0 14px;font-size:0.82rem;">Codes</a>
-      </div>
-    </article>
-  </section>
-
   <section id="topics">
     <div class="sec-head-row">
       <div class="sec-head">
-        <h2>From Your Brief to a Low-Carbon Tower</h2>
-        <p>Start by creating or importing your own building in Chapter 1, then refine its space, structure, safety, architectural beauty, and carbon footprint.</p>
+        <h2>8-Chapter Learning Path</h2>
+        <p>Move from city rules and massing to structure, facade design, and low-carbon systems.</p>
       </div>
       <div class="overall-prog">
         <div class="overall-prog-row">
           <span>COURSE PROGRESS</span>
           <span id="overallProgTxt">0 / 19 steps</span>
         </div>
-        <div class="prog-track"><div class="prog-bar" id="overallProgBar" style="width:0%"></div></div>
+        <div class="prog-track"><div class="prog-bar" id="overallProgBar" style="transform:scaleX(0)"></div></div>
       </div>
     </div>
     <div id="learningPath"></div>
@@ -423,8 +389,8 @@
 
   <section class="pro-bar">
     <div>
-      <strong style="font-family:var(--font-display);font-size:1.05rem;">Need the technical documentation or graph map?</strong>
-      <span style="display:block;font-size:0.86rem;color:var(--muted);margin-top:2px;">Open the full platform walkthrough, searchable code ledger, or 314-node cross-discipline knowledge graph.</span>
+      <strong style="font-family:var(--font-display);font-size:1.05rem;">Documentation &amp; System Map</strong>
+      <span style="display:block;font-size:0.86rem;color:var(--muted);margin-top:2px;">Read the full architecture guide, search Indian building codes, or inspect the cross-discipline graph.</span>
     </div>
     <div class="pro-links">
       <a class="btn" href="learn.html?doc=HOW_IT_WORKS.md">How It Works</a>
@@ -435,7 +401,7 @@
 </main>
 
 <footer>
-  <div>Strata India · High-Rise Feasibility &amp; Tectonics · All Rights Reserved</div>
+  <div>Strata India · Mixed-Use High-Rise Studio</div>
   <div>NBC 2016 · ECBC 2017 · IS 875 / 1893 / 16700 · EN 15978</div>
 </footer>
 
@@ -457,14 +423,14 @@ const PARTS = [
 ];
 
 const CHAPTERS = [
-  { c: "1", part: "A", title: "Create or Import Your Tower", q: "Pick your city, enter plot & program manually, or upload CAD (.dxf), Revit (.ifc), Rhino (.3dm), or 3D models.", min: 6, keys: ["00:0", "00:1"] },
-  { c: "2", part: "A", title: "City Rules Decide the Size", q: "Why can the same tower be legal in Mumbai but break FAR or setback rules in Bengaluru or Hyderabad?", min: 8, keys: ["06:0"] },
-  { c: "3", part: "A", title: "Floors, Lifts & Parking", q: "How do shops, offices, homes, lifts, and basement ramps stack without wasting space?", min: 12, keys: ["01:0", "01:1", "01:2"] },
-  { c: "4", part: "B", title: "Standing Up & Digging Down", q: "How does your tower resist cyclone wind, transfer wide podium spans, and anchor against wet ground?", min: 14, keys: ["02:0", "02:1", "02:2"] },
-  { c: "5", part: "B", title: "Lifts, Water & Fire Safety", q: "How do water pressure breaks, express lifts, and 12 ACH smoke fans keep 3,000 people safe?", min: 10, keys: ["03:0", "03:1"] },
-  { c: "6", part: "C", title: "Beauty, Facade & Climate Skin", q: "How do you shape shading fins, double-skin glass, and monsoon-proof joints so your tower looks distinct and stays cool?", min: 16, keys: ["04:0", "04:1", "04:2", "04:3"] },
-  { c: "7", part: "C", title: "Energy, Water & Carbon Savings", q: "How do low-carbon slag concrete, recycled steel, solar glass, and ZLD water loops cut lifetime CO₂?", min: 10, keys: ["05:1", "05:2"] },
-  { c: "8", part: "D", title: "Compare with Real Skyscrapers", q: "How does your design stack up at 1:1 scale against benchmark Indian and global mixed-use towers?", min: 8, keys: ["07:1", "07:2"] }
+  { c: "1", part: "A", title: "Create or Import Your Tower", q: "Pick your city, set plot and program manually, or upload .dxf, .ifc, .3dm, or 3D geometry.", min: 6, keys: ["00:0", "00:1"] },
+  { c: "2", part: "A", title: "City Rules Decide the Size", q: "Why does the same tower pass in Mumbai yet break FAR or setback limits in Bengaluru?", min: 8, keys: ["06:0"] },
+  { c: "3", part: "A", title: "Floors, Lifts & Parking", q: "How do retail, offices, apartments, lifts, and basement ramps stack without wasted area?", min: 12, keys: ["01:0", "01:1", "01:2"] },
+  { c: "4", part: "B", title: "Standing Up & Digging Down", q: "How does the frame resist cyclone wind, transfer wide podium spans, and anchor in wet ground?", min: 14, keys: ["02:0", "02:1", "02:2"] },
+  { c: "5", part: "B", title: "Lifts, Water & Fire Safety", q: "How do water pressure breaks, express lifts, and smoke fans protect 3,000 occupants?", min: 10, keys: ["03:0", "03:1"] },
+  { c: "6", part: "C", title: "Beauty, Facade & Climate Skin", q: "How do shading fins, double-skin glass, and monsoon joints keep the tower cool and distinct?", min: 16, keys: ["04:0", "04:1", "04:2", "04:3"] },
+  { c: "7", part: "C", title: "Energy, Water & Carbon Savings", q: "How do slag concrete, recycled steel, solar glass, and ZLD water loops cut lifetime CO₂?", min: 10, keys: ["05:1", "05:2"] },
+  { c: "8", part: "D", title: "Compare with Real Skyscrapers", q: "How does your tower compare at 1:1 scale against Indian and global mixed-use benchmarks?", min: 8, keys: ["07:1", "07:2"] }
 ];
 
 let isExploded = false, isFlat = false;
@@ -544,13 +510,13 @@ function chapterDoneCount(ch) {
 const totalStepsAll = CHAPTERS.reduce((sum, ch) => sum + ch.keys.length, 0);
 const doneStepsAll = CHAPTERS.reduce((sum, ch) => sum + chapterDoneCount(ch), 0);
 document.getElementById("overallProgTxt").textContent = `${doneStepsAll} / ${totalStepsAll} steps`;
-document.getElementById("overallProgBar").style.width = `${Math.round((doneStepsAll / totalStepsAll) * 100)}%`;
+document.getElementById("overallProgBar").style.transform = `scaleX(${(doneStepsAll / totalStepsAll).toFixed(4)})`;
 
 document.getElementById("learningPath").innerHTML = PARTS.map(p => {
   const cards = CHAPTERS.filter(ch => ch.part === p.id).map(ch => {
     const done = chapterDoneCount(ch);
     const total = ch.keys.length;
-    const pct = Math.round((done / total) * 100);
+    const scale = (done / total).toFixed(4);
     return `
       <article class="topic-card">
         <div>
@@ -559,7 +525,7 @@ document.getElementById("learningPath").innerHTML = PARTS.map(p => {
           <p>${ch.q}</p>
         </div>
         <div>
-          <div class="prog-track" aria-label="${done} of ${total} steps started"><div class="prog-bar" style="width:${pct}%"></div></div>
+          <div class="prog-track" aria-label="${done} of ${total} steps started"><div class="prog-bar" style="transform:scaleX(${scale})"></div></div>
           <div class="topic-foot">
             <span>~${ch.min} min · ${total} ${total === 1 ? 'step' : 'steps'}</span>
             <a class="btn" href="module.html?c=${ch.c}" style="min-height:34px;padding:0 14px;font-size:0.8rem;">${done > 0 ? 'Resume' : 'Start'} &rarr;</a>

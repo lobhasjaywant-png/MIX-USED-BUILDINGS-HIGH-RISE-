@@ -641,6 +641,9 @@
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
           <span>Home</span>
         </a>
+        <a class="back-link" href="studio.html">
+          <span>Create Tower</span>
+        </a>
         <div class="h-title-wrap">
           <h1 class="mod-title" id="modTitle">Loading Topic...</h1>
           <span class="scale-badge" id="modScale">Topic 1 of 7</span>
@@ -903,10 +906,10 @@
               scale: "Step 1 · CREATE OR UPLOAD YOUR BUILDING",
               title: "Choose Location, Enter Your Specs, or Upload CAD / BIM / 3DM",
               hint: "Creation Studio · Edit location & floors manually OR open Tab 2 to drop .dxf / .ifc / .3dm / .obj / .glb",
-              lookAt: "On the right is your live Creation Studio: pick any Indian city (or Custom rules), set plot size, floors, and retail/office/residential mix, or switch to Tab 2 to drop your own CAD, Revit IFC, Rhino 3DM, or 3D massing file.",
+              lookAt: "Live Creation Studio: pick any Indian city (or Custom rules), set plot size, floors, and retail/office/residential mix, or switch to Tab 2 to drop your own CAD, Revit IFC, Rhino 3DM, or 3D massing file.",
               visual: "stacking",
               visCap: "User-Driven Parametric Brief + Client-Side .DXF / .IFC / .3DM / .OBJ / .GLB Parser",
-              why: "Every great mixed-use tower starts from site reality, not a copy-pasted template. Setting your location, plot dimensions, abutting road width, and program mix (or importing your existing geometry) establishes the live brief that every later structural, facade, and carbon decision responds to.",
+              why: "Every mixed-use tower starts from site constraints rather than a fixed template. Setting your location, plot dimensions, road width, and program mix (or importing your geometry) creates the live brief that every later structural, facade, and carbon check reads.",
               actions: [
                 { text: "Choose your target Indian city (or 'Custom Location') in the Location dropdown to load local FAR, wind, and seismic rules.", run: { tab: "design", selector: "#inCity", click: false } },
                 { text: "Adjust Total Floors, Plot Length/Width, or Mixed-Use Program %, watch your 3D building and legal FAR verdict update live.", run: { tab: "design", selector: "#inFloors", click: false } },
@@ -917,13 +920,13 @@
             },
             {
               key: "00:1",
-              scale: "Step 2 · Shape FORM, BEAUTY & CARBON",
+              scale: "Step 2 · SHAPE FORM, FACADE & CARBON",
               title: "Massing Silhouette, Facade Aesthetics & Low-Carbon Material Mix",
               hint: "Aesthetics & Carbon Tab · Test 5 tower silhouettes, 5 facade styles, and GGBS/LC³ concrete",
-              lookAt: "On the right (Tab 3), shape how your building looks and performs, comparing stepped, tapered, twin-tower, twisted, and cantilevered silhouettes paired with shading fins, diagrids, biophilic gardens, or solar BIPV glass.",
+              lookAt: "Tab 3 lets you shape how your building looks and performs, comparing stepped, tapered, twin-tower, twisted, and cantilevered silhouettes paired with shading fins, diagrids, biophilic gardens, or solar BIPV glass.",
               visual: "solar",
               visCap: "Architectural Form & Expression · Wind Aerodynamics · Shading Rhythm · LETI 2030 Carbon <= 350",
-              why: "Architecture is never a choice between beauty and engineering. Tapered or twisted forms reduce cyclone wind loads; deep terracotta fins, double-skin glass, and biophilic sky-gardens give a tower unmistakable presence while cutting cooling energy and embodied CO₂.",
+              why: "Form and performance work together: tapered or twisted silhouettes cut cyclone wind loads, while deep terracotta fins, double-skin glass, and biophilic sky-gardens reduce cooling energy and embodied CO₂.",
               actions: [
                 { text: "In Tab 3, switch Architectural Massing Silhouette (Stepped, Tapered, Twin Towers, Twisted, Cantilever) to reshape your tower in 3D.", run: { tab: "aesthetics", selector: "#formGrid", click: false } },
                 { text: "Switch Facade Beauty & Climate Expression (Deep Fins, Double-Skin Glass, Diagrid, Biophilic Sky-Gardens, Solar BIPV) to compare aesthetics and performance.", run: { tab: "aesthetics", selector: "#facadeGrid", click: false } },
@@ -955,7 +958,7 @@
               scale: "Step 1 · 3D STATUTORY ENVELOPE",
               title: "4-City FAR, Setbacks & 6.0 m Fire Tender Loop",
               hint: "3D Site Envelope · Drag to rotate · Click Mumbai, Ahmedabad, Hyderabad, or Bengaluru",
-              lookAt: "On the right is the 3D legal building envelope on a 110 × 95 m plot, surrounded by the mandatory 6.0 m red/amber fire-truck loop.",
+              lookAt: "The 3D legal building envelope on a 110 × 95 m plot, surrounded by the mandatory 6.0 m red/amber fire-truck loop.",
               visual: "codes",
               visCap: "Mumbai DCPR 2034 · Ahmedabad CGDCR 2017 · Hyderabad GO 168 · Bengaluru RMP 2015",
               why: "An architectural prototype valid in Mumbai (FAR 6.00) violates Bengaluru (FAR 3.25) and Hyderabad's deep Table IV setbacks unless stepped down. Meanwhile, the 6.0 m perimeter fire tender loop and 9.0 m outer turning radius (NBC Pt 4) are mandatory everywhere.",
@@ -990,7 +993,7 @@
               scale: "Step 1 · ELEVATOR SPLITTING & RECLAIM",
               title: "Stepped Tower Stacking & +42.1 m² Sky-Lobby Reclaim",
               hint: "3D + 2D Stack · Watch animated elevator cars & toggle Sky-Lobby shaft reclaim",
-              lookAt: "On the right, animated elevator cars move inside the central concrete core, showing how express shuttles transfer passengers at Floor 17.",
+              lookAt: "Animated elevator cars move inside the central concrete core, showing how express shuttles transfer passengers at Floor 17.",
               visual: "stacking",
               visCap: "L17 Express Skylobby (+72.0 m) → +42.1 m² Core Reclaim on Floors L18–L32",
               why: "Tall mixed-use towers lose floor efficiency if low-rise elevator shafts continue needlessly to the roof. Splitting elevators at the L17 skylobby (+72.0 m) reclaims 42.1 m² per floor above L17.",
@@ -1006,7 +1009,7 @@
               scale: "Step 2 · FLOOR-PLATE & DAYLIGHT LAB",
               title: "Core-to-Facade Depth, NTG Yield & Diagonal Fire Stairs",
               hint: "Interactive 2D Floor Plan · Adjust floor width/depth & toggle daylight/egress overlays",
-              lookAt: "On the right is a top-down office floor plan showing the central concrete core (lifts & fire stairs) surrounded by rentable workspace and perimeter windows.",
+              lookAt: "A top-down office floor plan showing the central concrete core (lifts & fire stairs) surrounded by rentable workspace and perimeter windows.",
               visual: "core",
               visCap: "22.4 × 12.0 m Central RC Core · 84.1% LR / 83.9% HR NTG · >= 1/3 Floor Diagonal Exit Separation",
               why: "Floor-plate depth and exit placement govern daylight reach and fire egress. Sprinklered high-rises under NBC Cl. 4.4.2.4.2 require pressurized staircases separated by at least 1/3 of the floor diagonal.",
@@ -1022,7 +1025,7 @@
               scale: "Step 3 · BASEMENT FIRE ZONES & RAMP LAB",
               title: "B1/B2 3-Compartment Parking & Ramp Crest Clearance",
               hint: "Interactive Basement Lab · Inspect the 3 fire zones and test car ramp slope",
-              lookAt: "On the right is the 100.8 × 84.0 m underground car park split into 3 fire-door compartments (<= 3,000 m² each) plus a side-view car ramp clearance diagram.",
+              lookAt: "The 100.8 × 84.0 m underground car park split into 3 fire-door compartments (<= 3,000 m² each) plus a side-view car ramp clearance diagram.",
               visual: "stacking",
               visCap: "3 × 2,822.4 m² NBC Fire Compartments · 1:10 Ramp with Transition Blend (>= 150 mm Clearance)",
               why: "Indian fire code (NBC Part 4 Cl. 4.5.2) forbids giant open basements: every sprinklered car-park zone must stay under 3,000 m². Meanwhile, steep 1:8 ramps scrape low car underbodies unless curved transition blends are provided.",
@@ -1056,7 +1059,7 @@
               scale: "Step 1 · ANIMATED LOAD PATHS",
               title: "Gravity & Lateral Load Transfer Architecture",
               hint: "Animated Diagram · Click Play, Next, Previous, or Replay at the top of the diagram",
-              lookAt: "On the right is a step-by-step animated structural diagram showing how downward gravity weight and sideways wind/earthquake forces travel down into the ground.",
+              lookAt: "A step-by-step animated structural diagram showing how downward gravity weight and sideways wind/earthquake forces travel down into the ground.",
               visual: "loadpath",
               visCap: "Gravity columns → L04 Vierendeel Transfer → B1/B2 Substructure | Wind & Seismic → Core + L17 Outrigger",
               why: "Column-free 8.4 x 16.8 m podium retail bays cannot align directly with 8.4 x 8.4 m office bays above. Understanding the global load path first clarifies why L04 needs a deep transfer and L17 needs an outrigger.",
@@ -1072,7 +1075,7 @@
               scale: "Step 2 · OUTRIGGER WIND BRACING",
               title: "Floor 17 Outriggers & 8 Lateral Stability Systems",
               hint: "3D Structural Twin · Drag to rotate · Compare lateral bracing systems in Lab 01",
-              lookAt: "On the right is the 3D structural skeleton of the tower bending under wind and earthquake forces, paired with live roof-drift charts.",
+              lookAt: "The 3D structural skeleton of the tower bending under wind and earthquake forces, paired with live roof-drift charts.",
               visual: "struct3d",
               visCap: "IS 16700 H/500 = 280 mm Drift Limit · Bare Core vs Core + L17 Outrigger vs Diagrid",
               why: "An unbraced core bends like a cantilever and exceeds the 280 mm (H/500) sway limit. Coupling the core to perimeter columns at L17 creates reverse curvature and cuts roof sway by ~70%.",
@@ -1088,7 +1091,7 @@
               scale: "Step 3 · TRANSFER TRUSS & DEEP EXCAVATION",
               title: "Floor 4 Transfer Systems & -9.20 m Groundwater Uplift",
               hint: "3D Structural Twin · Switch between Tab 02 (Transfer) and Tab 03 (Excavation)",
-              lookAt: "On the right, inspect the green Floor 4 transfer truss bridging wide shop bays, and the -22 m underground diaphragm wall & tension piles.",
+              lookAt: "Inspect the green Floor 4 transfer truss bridging wide shop bays, and the -22 m underground diaphragm wall & tension piles.",
               visual: "struct3d",
               visCap: "5.0 m E350 Steel Vierendeel vs 2.4 m PT Girder · -22.0 m D-Wall & IS 2911 Tension Piles",
               why: "At Floor 4, deep steel Vierendeel trusses carry interrupted upper columns across 16.8 m retail spans. Underground, when monsoon groundwater rises to -1.5 m, upward buoyancy tries to float the basement, requiring deep rock-socketed tension piles.",
@@ -1122,7 +1125,7 @@
               scale: "Step 1 · 3D CORE, WATER BREAK & SMOKE",
               title: "L17 Pressure Break, Express Lifts & 12 ACH Smoke Fans",
               hint: "3D Service Core · Drag to rotate · Switch Mode 1 (Lifts), Mode 2 (Water), Mode 3 (Smoke)",
-              lookAt: "On the right is a 3D X-ray of the building's vertical arteries: elevators, chilled-water risers with the Floor 17 heat exchanger, and basement smoke fans.",
+              lookAt: "A 3D X-ray of the building's vertical arteries: elevators, chilled-water risers with the Floor 17 heat exchanger, and basement smoke fans.",
               visual: "mepvt",
               visCap: "B1 Dry Transformers/DG (NBC Cl. 3.4.6) → L17 Titanium PHE (< 16 bar) → 104.4 m³/s Extract",
               why: "Direct chilled-water risers over 70 m exceed PN16 valve limits (>17 bar). A Titanium PHE break at L17 keeps system pressures safe. Simultaneously, CIBSE Guide D shuttle elevators and EN 12101-6 pressurized stairs protect life safety.",
@@ -1139,7 +1142,7 @@
               scale: "Step 2 · CEILING PLENUM & ATRIUM SMOKE",
               title: "900 mm Ceiling Void Coordination & Atrium Smoke",
               hint: "Interactive 2D Section · Switch between Tab 1 (Ceiling Void) and Tab 2 (Atrium Smoke)",
-              lookAt: "On the right is a 1:20 cross-section of the 900 mm gap above an office false ceiling (Tab 1) and a smoke-plume calculator for the retail atrium (Tab 2).",
+              lookAt: "A 1:20 cross-section of the 900 mm gap above an office false ceiling (Tab 1) and a smoke-plume calculator for the retail atrium (Tab 2).",
               visual: "voidsmoke",
               visCap: "900 mm MEP Plenum · Structural Beam Soffit vs Ducts/Sprinklers · Atrium Buoyancy Plume",
               why: "Floor-to-floor heights fail when structural beams clash with supply ducts and sloped drainage. Coordinated 900 mm plenums preserve a clean 3.15 m clear office height and unobstructed smoke-control make-up.",
@@ -1158,7 +1161,7 @@
           partTitle: "Make It Beautiful & Low-Carbon",
           title: "Beauty, Facade & Climate Skin",
           engTitle: "Architectural Expression, High-Performance Facade & Envelope",
-          question: "How do you make your tower distinctive while keeping it cool, bright, dry and safe?",
+          question: "How do shading fins, double-skin glass, and monsoon joints keep the tower cool and dry?",
           outcome: "combine shading architecture, double-skin glass, vapour barriers and stack joints so your facade is both beautiful and climate-proof.",
           minutes: 16,
           quiz: {
@@ -1173,7 +1176,7 @@
               scale: "Step 1 · SOLAR SHADING & ECBC",
               title: "Solar Shading Geometry, ECBC SHGC & 140 m Wind",
               hint: "3D Facade Bay · Drag to rotate · Click W / N orientation & adjust Overhang Depth",
-              lookAt: "On the right is a single 1.4 × 4.0 m office window bay in 3D with live yellow sun rays casting shadows from exterior overhangs and side fins.",
+              lookAt: "A single 1.4 × 4.0 m office window bay in 3D with live yellow sun rays casting shadows from exterior overhangs and side fins.",
               visual: "solar",
               visCap: "ECBC 2017 Tables 4-12/4-13 · PF = Depth / Glass Height · SHGC_eff = SHGC / SEF",
               why: "Before detailing glass layers, external shading orientation decides cooling load. West and South-West facades in Indian latitudes receive low-angle afternoon sun, where combined overhangs + vertical fins multiply ECBC Shading Equivalent Factor (SEF).",
@@ -1189,7 +1192,7 @@
               scale: "Step 2 · DOUBLE-SKIN CAVITY & DAYLIGHT",
               title: "Double-Skin Facade (DSF) Thermal Stack & Daylight",
               hint: "3D Cavity + Daylight Floor · Drag to rotate · Tilt Venetian Blind Angle",
-              lookAt: "On the right is a ventilated two-layer glass facade attached to a 12.6 m deep office floor showing rising warm cavity air and indoor daylight contours.",
+              lookAt: "A ventilated two-layer glass facade attached to a 12.6 m deep office floor showing rising warm cavity air and indoor daylight contours.",
               visual: "dsf",
               visCap: "ISO 15099 Stack Buoyancy Velocity · Venetian Blind Angle · BRE Digest 309 Daylight Factor across 12.6 m Plate",
               why: "In high-rise offices, blocking solar heat often starves interior desks of natural daylight. A ventilated Double-Skin Facade traps solar heat inside an outer cavity, exhausting it via thermal buoyancy while an angled blind bounces usable daylight deep into the 12.6 m floor plate.",
@@ -1205,7 +1208,7 @@
               scale: "Step 3 · MONSOON CONDENSATION, WIND & NOISE",
               title: "Hygrothermal Glaser Dew-Point, Wind & Acoustic OITC",
               hint: "3-in-1 Physics Lab · Switch between Glaser, 140m Wind, and Acoustic OITC tabs",
-              lookAt: "On the right is a cross-section of the insulated wall assembly plotting temperature vs dew-point across each layer to spot hidden moisture condensation.",
+              lookAt: "A cross-section of the insulated wall assembly plotting temperature vs dew-point across each layer to spot hidden moisture condensation.",
               visual: "glaser",
               visCap: "ISO 13788 Monsoon Vapor Reversal · IS 875 Pt 3 Mullion I_xx · ASTM E1332 OITC",
               why: "Cold-climate textbooks place vapor barriers indoors. In Mumbai's warm-humid monsoon (34 deg C / 85% RH outside vs 23 deg C AC inside), vapor drives INWARD. Placing the VCL on the wrong side causes hidden interstitial condensation inside spandrel insulation.",
@@ -1222,7 +1225,7 @@
               scale: "Step 4 · SEISMIC DRIFT & 3-HR FIRESTOP",
               title: "Unitized Curtain-Wall, ±22 mm Drift & 3-Hr Firestop",
               hint: "3D Corner Cutaway · Drag Explode Assembly · Click Animate Drift",
-              lookAt: "On the right is a close-up 3D cutaway where two glass curtain-wall panels meet the concrete floor slab, showing the sliding stack joint and compressed mineral-wool firestop.",
+              lookAt: "A close-up 3D cutaway where two glass curtain-wall panels meet the concrete floor slab, showing the sliding stack joint and compressed mineral-wool firestop.",
               visual: "cwdetail",
               visCap: "1,400 x 4,000 mm Unitized Module · 30/36 mm Stack Joint · ASTM E2307 3-Hr Safing",
               why: "At 140 m, concrete floors sway +-22 mm relative to each other and expand thermally. A factory-unitized male/female split mullion with a 30/36 mm telescopic stack joint absorbs movement, while compressed 100 kg/m³ mineral wool safing stops fire leapfrogging between floors.",
@@ -1256,7 +1259,7 @@
               scale: "Step 1 · CLOSED-LOOP ENERGY & WATER",
               title: "Integrated Energy & Zero Liquid Discharge (ZLD) Loop",
               hint: "3D Closed-Loop System · Drag to rotate · Click Presets & filter Energy vs Water loops",
-              lookAt: "On the right is a live 3D systems model showing solar power, heat-recovery cooling, sewage treatment (MBR STP), and rainwater reuse circulating through the tower.",
+              lookAt: "A live 3D systems model showing solar power, heat-recovery cooling, sewage treatment (MBR STP), and rainwater reuse circulating through the tower.",
               visual: "zldloop",
               visCap: "Rooftop/BIPV Microgrid + High-COP ERV Loop paired with MBR STP + Cooling Reuse (0.0 KLD Sewer)",
               why: "In dense urban towers, energy and water systems interlock: cooling towers consume huge make-up water, which closed-loop MBR sewage treatment and rainwater harvesting can supply completely, achieving Zero Liquid Discharge.",
@@ -1272,7 +1275,7 @@
               scale: "Step 2 · LOW-CARBON CONCRETE & SOLAR GLASS",
               title: "EN 15978 Carbon Takeoff, 260 Wp BIPV & Water Balance",
               hint: "Carbon & 3D Solar Lab · Compare Concrete/Steel presets & open Tab 2 (3D BIPV Tower)",
-              lookAt: "On the right is the 60-year carbon calculator (Tab 1) paired with a 3D solar-facade yield model (Tab 2) and daily water balance (Tab 3).",
+              lookAt: "The 60-year carbon calculator (Tab 1) paired with a 3D solar-facade yield model (Tab 2) and daily water balance (Tab 3).",
               visual: "wlc",
               visCap: "M60/M50/M40 + GGBS SCM% · 1,400 x 1,050 mm BIPV Spandrel NOCT Derate · LETI <= 350",
               why: "Swapping 50-70% Ordinary Portland Cement with GGBS/slag and specifying recycled EAF Fe550D rebar drops upfront A1-A5 embodied carbon into the LETI/RIBA 2030 target band, while 3,358 facade BIPV spandrels offset ~19% of building load.",
@@ -1306,7 +1309,7 @@
               scale: "Step 1 · 1:1 3D SKYLINE COMPARISON",
               title: "1:1 Precedent Skyline & Core X-Ray",
               hint: "3D Skyline · Drag to rotate · Toggle Core & Structural X-Ray",
-              lookAt: "On the right, our 140 m prototype stands side-by-side at true 1:1 scale next to Kohinoor Square (Mumbai), GIFT One, WTC Bengaluru, CapitaSpring (Singapore), and The Shard (London).",
+              lookAt: "Our 140 m prototype stands side-by-side at true 1:1 scale next to Kohinoor Square (Mumbai), GIFT One, WTC Bengaluru, CapitaSpring (Singapore), and The Shard (London).",
               visual: "skyline",
               visCap: "MHR-140 (+140 m) vs Kohinoor (203 m), GIFT (122 m), WTC Blr (128 m), CapitaSpring (280 m), Shard (309.6 m)",
               why: "Benchmarking MHR-140 directly against real Indian and global high-rises proves whether its 84.1% plate efficiency, 15.9% core ratio, and daylight depth outperform regional norms.",
@@ -1322,7 +1325,7 @@
               scale: "Step 2 · INTERACTIVE RADAR & MATRIX",
               title: "Multi-Criteria Performance Radar & Master Matrix",
               hint: "Interactive Radar & Matrix · Compare 0–100 scores across all benchmark towers",
-              lookAt: "On the right is the interactive 0–100 Performance Radar and comparison table scoring structural efficiency, floor yield, daylight, and carbon across all towers.",
+              lookAt: "The interactive 0–100 Performance Radar and comparison table scoring structural efficiency, floor yield, daylight, and carbon across all towers.",
               visual: "radar",
               visCap: "0-100 Normalized Composite Rubric Across Structural, Spatial, Facade & Carbon Metrics",
               why: "Visualizing all KPIs on one radar exposes design trade-offs clearly, showing how aggressive BIPV and SCM concrete boost carbon scores without sacrificing floor-plate efficiency.",
@@ -1384,7 +1387,7 @@
       const PLAIN_STEPS = {
         "00:0": {
           title: "Build Your Own Tower (Or Upload CAD / BIM / 3DM)",
-          lookAt: "On the right is your live Creation Studio: pick your city, type or slide your plot size, floors, and mixed-use program, or open Tab 2 to drop your own .dxf, .ifc, .3dm, .obj, or .glb file.",
+          lookAt: "Your live Creation Studio: pick your city, type or slide your plot size, floors, and mixed-use program, or open Tab 2 to drop your own .dxf, .ifc, .3dm, .obj, or .glb file.",
           why: "You learn high-rise design fastest by designing YOUR OWN building for a real city, not staring at someone else's fixed model. Start with your site, road width, and uses so every structural, aesthetic, and carbon tool later solves your actual project.",
           terms: [["Mixed-Use Program", "Combining shops at street level with offices, homes, or a hotel above on one shared site"], ["CAD / IFC / 3DM Import", "Drop AutoCAD (.dxf), Revit (.ifc), Rhino (.3dm), or 3D (.obj/.glb) models to measure size and city compliance automatically"]],
           actions: [
@@ -1394,8 +1397,8 @@
           ]
         },
         "00:1": {
-          title: "Make It Beautiful, distinct & Carbon-Smart",
-          lookAt: "On the right (Tab 3), shape your tower's silhouette (Stepped, Tapered, Twin, Twisted, Cantilevered), pick its facade architecture, and choose low-carbon concrete and steel.",
+          title: "Shape Form, Facade & Carbon",
+          lookAt: "Tab 3 lets you shape your tower's silhouette (Stepped, Tapered, Twin, Twisted, Cantilevered), pick its facade architecture, and choose low-carbon concrete and steel.",
           why: "A memorable skyline tower doesn't fight physics, it turns shading, wind aerodynamics, sky gardens, and solar glass into its signature look while cutting lifetime CO₂ in half.",
           terms: [["Massing Silhouette", "The overall 3D shape of the tower, affecting skyline presence, wind sway, and daylight"], ["Facade Expression", "Exterior fins, double-skin glass, diagrid frames, or green sky-terraces that create beauty while cutting heat gain"]],
           actions: [
@@ -1406,7 +1409,7 @@
         },
         "06:0": {
           title: "Why City Rules Change What You Can Build",
-          lookAt: "On the right is the legal 3D building box on a 110 × 95 m plot, surrounded by the mandatory 6.0 m road loop for fire trucks.",
+          lookAt: "The legal 3D building box on a 110 × 95 m plot, surrounded by the mandatory 6.0 m road loop for fire trucks.",
           why: "The exact same 33-storey tower is legal in Mumbai (high FAR limit) but breaks Bengaluru's floor-area cap and Hyderabad's deep setback rules. Every Indian city also requires an unobstructed 6 m road loop for fire-brigade ladders.",
           terms: [["FAR / FSI", "Maximum allowed total floor area divided by plot size, different in each city"], ["Fire Tender Loop", "A mandatory 6 m wide clear road around the building with 9 m turning corners"]],
           actions: [
@@ -1417,7 +1420,7 @@
         },
         "01:0": {
           title: "Why Elevators Split Halfway Up at Floor 17",
-          lookAt: "On the right, animated elevator cars move inside the central concrete core, showing passengers switching from express shuttles to upper-floor lifts at Floor 17.",
+          lookAt: "Animated elevator cars move inside the central concrete core, showing passengers switching from express shuttles to upper-floor lifts at Floor 17.",
           why: "If every elevator ran all the way from Basement 2 to Floor 32, lift shafts would eat up too much office space. Stopping the lower-floor lifts at Floor 17 frees up 42 m² of rentable floor area on every upper floor.",
           terms: [["Core", "The solid central concrete spine holding lifts, fire stairs, and main pipes"], ["Sky-Lobby", "Floor 17 transfer lobby where express riders switch to upper-zone lifts"]],
           actions: [
@@ -1427,7 +1430,7 @@
         },
         "01:1": {
           title: "Floor Plan: Daylight Reach & Fire-Stair Spacing",
-          lookAt: "On the right is a top-down office floor plan showing the central concrete core (lifts & fire stairs) surrounded by open workspace and perimeter windows.",
+          lookAt: "A top-down office floor plan showing the central concrete core (lifts & fire stairs) surrounded by open workspace and perimeter windows.",
           why: "Good office floors keep desks within ~12 m of windows for natural daylight while placing two fire-safe staircases far apart so nobody gets trapped if smoke blocks one side.",
           terms: [["NTG Efficiency", "Percentage of a floor that is usable workspace after subtracting lifts, stairs, and columns (84% here)"], ["1/3 Diagonal Rule", "Fire code rule requiring two staircases to sit at least one-third of the floor diagonal apart"]],
           actions: [
@@ -1437,7 +1440,7 @@
         },
         "01:2": {
           title: "Underground Parking: 3 Fire Zones & No-Scrape Ramps",
-          lookAt: "On the right is the 2-level basement car park divided into 3 fire-door compartments, plus a side-view car ramp clearance check.",
+          lookAt: "The 2-level basement car park divided into 3 fire-door compartments, plus a side-view car ramp clearance check.",
           why: "Indian fire rules forbid one giant underground parking hall: automatic fire doors split each basement into three smaller zones (< 3,000 m²) so smoke stays contained. Gentle curved transitions at ramp ends stop low sedans from scraping.",
           terms: [["Fire Compartment", "A fire-walled parking zone under 3,000 m² sealed by automatic fire shutters"], ["Ramp Transition", "A gentler slope at the top and bottom of a steep ramp so car underbodies clear by >= 150 mm"]],
           actions: [
@@ -1447,7 +1450,7 @@
         },
         "02:0": {
           title: "How Weight & Wind Travel Down to the Ground",
-          lookAt: "On the right is an animated step-by-step diagram tracing downward building weight and sideways wind forces from the roof into the foundation.",
+          lookAt: "An animated step-by-step diagram tracing downward building weight and sideways wind forces from the roof into the foundation.",
           why: "Upper office floors sit on closely spaced columns, while ground-floor shops need wide open spans. Before testing 3D beams, follow how Floor 17 handles wind and Floor 4 bridges weight across the shops.",
           terms: [["Load Path", "The continuous chain of slabs, columns, walls, and piles carrying forces into the earth"], ["Transfer Deck", "Floor 4 steel trusses that shift upper column loads onto wider-spaced columns below"]],
           actions: [
@@ -1457,7 +1460,7 @@
         },
         "02:1": {
           title: "Stopping Cyclone Wind Sway with Floor 17 Outriggers",
-          lookAt: "On the right is the 3D structural frame bending under wind and earthquake loads, paired with live roof-sway numbers.",
+          lookAt: "The 3D structural frame bending under wind and earthquake loads, paired with live roof-sway numbers.",
           why: "Left alone, a slender 140 m core bends like a fishing rod in cyclone winds and sways past the 280 mm comfort limit. Steel outrigger arms at Floor 17 tie the core to outer columns, like planting your feet wide, cutting sway by ~70%.",
           terms: [["Outrigger", "Stiff steel arms at Floor 17 connecting the core to outer columns to cut wind sway"], ["H/500 Drift Limit", "Maximum allowed sideways roof movement in high winds (280 mm for a 140 m tower)"]],
           actions: [
@@ -1467,7 +1470,7 @@
         },
         "02:2": {
           title: "Floor 4 Bridge Trusses & Stopping Basement Floating",
-          lookAt: "On the right, inspect the Floor 4 transfer truss over wide shop bays (Tab 02) and the -22 m underground retaining wall & anchor piles (Tab 03).",
+          lookAt: "Inspect the Floor 4 transfer truss over wide shop bays (Tab 02) and the -22 m underground retaining wall & anchor piles (Tab 03).",
           why: "Floor 4 uses a 5 m tall steel truss with walk-through openings to carry upper floors over wide shops. Underground, monsoon groundwater pushes upward like water under a boat, so deep rock-socketed piles anchor the basement down.",
           terms: [["Vierendeel Truss", "A rectangular steel truss without diagonal bars, leaving rectangular openings for corridors and ducts"], ["Tension Piles", "Deep concrete piles anchored into rock so monsoon groundwater cannot float the basement"]],
           actions: [
@@ -1477,7 +1480,7 @@
         },
         "03:0": {
           title: "Water Pressure Breaks, Express Lifts & Smoke Fans",
-          lookAt: "On the right is a 3D X-ray of the building's vertical arteries: elevators, chilled-water pipes split at Floor 17, and basement smoke-exhaust fans.",
+          lookAt: "A 3D X-ray of the building's vertical arteries: elevators, chilled-water pipes split at Floor 17, and basement smoke-exhaust fans.",
           why: "A single 140 m tall pipe creates over 14 bar of water pressure at the bottom, enough to burst standard valves. Splitting pipes with a heat exchanger at Floor 17 halves the pressure, while giant fans clear smoky basement air 12 times per hour.",
           terms: [["Pressure Break (PHE)", "A Floor 17 heat exchanger that transfers cooling between lower and upper pipe loops without mixing pressure"], ["12 ACH Smoke Extract", "Emergency exhaust fans replacing basement air 12 times per hour during a fire"]],
           actions: [
@@ -1488,7 +1491,7 @@
         },
         "03:1": {
           title: "Fitting AC Ducts, Beams & Sprinklers Above the Ceiling",
-          lookAt: "On the right is a close-up cross-section of the 900 mm service gap above an office ceiling (Tab 1) and an atrium smoke calculator (Tab 2).",
+          lookAt: "A close-up cross-section of the 900 mm service gap above an office ceiling (Tab 1) and an atrium smoke calculator (Tab 2).",
           why: "Every office floor packs concrete beams, AC ducts, chilled-water pipes, and fire sprinklers into a 900 mm zone above the false ceiling so workers still get a generous 3.15 m room height.",
           terms: [["Ceiling Plenum", "The hidden 900 mm gap between the concrete floor slab and suspended ceiling"], ["Atrium Smoke Plume", "Rising hot smoke inside the open 4-storey retail lobby that exhaust fans must clear"]],
           actions: [
@@ -1498,7 +1501,7 @@
         },
         "04:0": {
           title: "Blocking Harsh Afternoon Sun with Exterior Shades",
-          lookAt: "On the right is one 3D office window bay with yellow sun rays casting live shadows from horizontal overhangs and side fins.",
+          lookAt: "One 3D office window bay with yellow sun rays casting live shadows from horizontal overhangs and side fins.",
           why: "All-glass towers in India bake in low West afternoon sun. Adding even modest exterior overhangs and vertical fins blocks direct sun before it touches the glass, slashing AC electricity.",
           terms: [["SHGC", "Solar Heat Gain Coefficient (0 to 1): lower means less sun heat enters the room"], ["Overhang & Fin", "Horizontal roof-like ledges and vertical side blades outside a window that cast shade"]],
           actions: [
@@ -1508,7 +1511,7 @@
         },
         "04:1": {
           title: "Double-Skin Glass: Venting Heat Without Losing Daylight",
-          lookAt: "On the right is a two-layer ventilated glass wall attached to a 12.6 m deep office floor, showing rising warm air in the gap and daylight on desks.",
+          lookAt: "A two-layer ventilated glass wall attached to a 12.6 m deep office floor, showing rising warm air in the gap and daylight on desks.",
           why: "Heavily tinted dark glass blocks heat but makes offices gloomy, forcing electric lights on all day. A Double-Skin Facade traps sun heat inside a ventilated outer glass gap while tilted blinds bounce soft daylight deep indoors.",
           terms: [["Double-Skin Facade", "Two glass walls with a ventilated air channel that flushes out trapped solar heat"], ["Daylight Factor", "Percentage of outdoor sky light reaching desks inside the room (>= 2% feels bright)"]],
           actions: [
@@ -1518,7 +1521,7 @@
         },
         "04:2": {
           title: "Stopping Monsoon Dampness, Wind Flex & Street Noise",
-          lookAt: "On the right is a wall cross-section plotting temperature vs dew-point across each layer to catch hidden monsoon water condensation.",
+          lookAt: "A wall cross-section plotting temperature vs dew-point across each layer to catch hidden monsoon water condensation.",
           why: "In Mumbai's sticky monsoon, warm humid air pushes INWARD toward cool air-conditioned rooms, the exact opposite of European winters. Putting the moisture barrier on the wrong side traps water and mold inside wall insulation.",
           terms: [["Vapor Barrier (VCL)", "A moisture-blocking membrane placed on the warm humid outer side in tropical climates"], ["OITC", "Sound rating showing how well laminated glass blocks honking and traffic noise"]],
           actions: [
@@ -1529,7 +1532,7 @@
         },
         "04:3": {
           title: "Sliding Earthquake Joints & 3-Hour Floor-Edge Firestops",
-          lookAt: "On the right is a 3D close-up where two glass facade panels meet the concrete floor slab, showing the sliding joint and mineral-wool fire barrier.",
+          lookAt: "A 3D close-up where two glass facade panels meet the concrete floor slab, showing the sliding joint and mineral-wool fire barrier.",
           why: "During high winds or earthquakes, each floor sways ±22 mm relative to the next. Factory glass panels hang from telescopic sliding joints so glass never cracks, while compressed mineral wool seals the slab gap so fire cannot jump upstairs.",
           terms: [["Stack Joint", "A telescopic horizontal joint letting facade panels slide ±22 mm without breaking glass"], ["3-Hr Safing", "Dense fireproof mineral wool packed into the gap between the floor slab and curtain wall"]],
           actions: [
@@ -1539,7 +1542,7 @@
         },
         "05:1": {
           title: "Closed-Loop Energy & Zero Wastewater Discharge",
-          lookAt: "On the right is a 3D model of the building's solar power, heat-recovery cooling, sewage treatment plant, and rainwater tanks working as one loop.",
+          lookAt: "A 3D model of the building's solar power, heat-recovery cooling, sewage treatment plant, and rainwater tanks working as one loop.",
           why: "Air-conditioning cooling towers evaporate huge amounts of water every day. Treating 100% of building sewage on-site (MBR plant) supplies all cooling and toilet-flushing water, sending zero sewage to city drains.",
           terms: [["Zero Liquid Discharge", "Recycling 100% of wastewater on-site so 0.0 litres/day enters municipal sewers"], ["Heat Recovery (ERV)", "Pre-cooling fresh outdoor air using cold stale air leaving the offices"]],
           actions: [
@@ -1549,7 +1552,7 @@
         },
         "05:2": {
           title: "Low-Carbon Slag Concrete & Solar Facade Glass",
-          lookAt: "On the right is a 60-year carbon calculator (Tab 1), a 3D solar-clad tower model (Tab 2), and a daily water-balance check (Tab 3).",
+          lookAt: "A 60-year carbon calculator (Tab 1), a 3D solar-clad tower model (Tab 2), and a daily water-balance check (Tab 3).",
           why: "Ordinary cement and blast-furnace steel release massive CO₂ before the building even opens. Replacing 50–70% of cement with industrial slag (GGBS) and using recycled steel cuts upfront carbon nearly in half, while solar glass bands generate clean power.",
           terms: [["GGBS Slag Concrete", "Concrete replacing high-CO₂ cement with steel-industry slag by-product"], ["BIPV Spandrel", "Opaque solar-panel glass bands installed between floors on sunny facades"]],
           actions: [
@@ -1559,7 +1562,7 @@
         },
         "07:1": {
           title: "Our 140 m Tower Next to Famous Skyscrapers",
-          lookAt: "On the right, our 140 m tower stands at true 1:1 scale beside Kohinoor Square (Mumbai), GIFT One, WTC Bengaluru, CapitaSpring (Singapore), and The Shard (London).",
+          lookAt: "Our 140 m tower stands at true 1:1 scale beside Kohinoor Square (Mumbai), GIFT One, WTC Bengaluru, CapitaSpring (Singapore), and The Shard (London).",
           why: "Seeing real skyscrapers side by side at true scale reveals how height, central vs side lift cores, and floor depth shape usable space.",
           terms: [["1:1 Scale Skyline", "True height and width comparison across real Indian and global towers"], ["Central vs Side Core", "Putting lifts in the middle vs on one edge changes views, daylight, and wind stiffness"]],
           actions: [
@@ -1569,7 +1572,7 @@
         },
         "07:2": {
           title: "Overall Scoreboard: Structure, Space, Daylight & Carbon",
-          lookAt: "On the right is the interactive 0–100 radar chart and comparison matrix scoring every tower across structure, usable floor area, daylight, and carbon.",
+          lookAt: "The interactive 0–100 radar chart and comparison matrix scoring every tower across structure, usable floor area, daylight, and carbon.",
           why: "A single change, like darker glass, can help cooling while hurting daylight. Plotting every metric on one 0–100 radar web lets anyone spot balanced designs vs one-sided trade-offs immediately.",
           terms: [["0–100 Performance Radar", "A spider-web chart where a wider shape means stronger performance across all categories"]],
           actions: [
@@ -1650,6 +1653,7 @@
       function saveQuiz() { try { localStorage.setItem(QUIZ_KEY, JSON.stringify(quizMap)); } catch (_) {} }
       const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       let hasRenderedOnce = false;
+      let navDir = 1, paneAnim = null;
 
       const simFrameEl = document.getElementById("simFrame");
       const simLoadingEl = document.getElementById("simLoading");
@@ -1707,7 +1711,7 @@
           btn.className = "step-chip" + (idx === activeStepIdx ? " active" : "");
           const label = (isPlain && p) ? p.title : s.title;
           btn.innerHTML = `<span class="step-tag">0${idx + 1}</span><span>${esc(label)}</span>${allDone ? '<span class="step-done-dot" title="Completed"></span>' : ''}`;
-          btn.addEventListener("click", () => { activeStepIdx = idx; renderAll(); });
+          btn.addEventListener("click", () => { navDir = idx >= activeStepIdx ? 1 : -1; activeStepIdx = idx; renderAll(); });
           stepper.appendChild(btn);
         });
 
@@ -1828,15 +1832,16 @@
           quizCard.style.display = "none";
         }
 
-        // Smooth interruptible WAAPI transition on step switch
+        // Smooth interruptible direction-aware WAAPI transition on step switch
         if (hasRenderedOnce) {
           const pane = document.querySelector(".tut-pane");
           if (pane && pane.animate) {
-            pane.animate(
+            if (paneAnim) paneAnim.cancel();
+            paneAnim = pane.animate(
               reducedMotion
                 ? [{ opacity: 0.6 }, { opacity: 1 }]
-                : [{ opacity: 0.45, transform: "translateY(8px)" }, { opacity: 1, transform: "translateY(0)" }],
-              { duration: 200, easing: "cubic-bezier(0.23, 1, 0.32, 1)" }
+                : [{ opacity: 0.45, transform: `translateX(${(navDir || 1) * 14}px)` }, { opacity: 1, transform: "translateX(0)" }],
+              { duration: reducedMotion ? 140 : 200, easing: "cubic-bezier(0.23, 1, 0.32, 1)" }
             );
           }
         }
@@ -1899,11 +1904,13 @@
       });
 
       document.getElementById("prevStepBtn").addEventListener("click", () => {
+        navDir = -1;
         if (activeStepIdx > 0) activeStepIdx--;
         else if (activeModIdx > 0) { activeModIdx--; activeStepIdx = CURRICULUM[activeModIdx].steps.length - 1; }
         renderAll();
       });
       document.getElementById("nextStepBtn").addEventListener("click", () => {
+        navDir = 1;
         const mod = CURRICULUM[activeModIdx];
         if (activeStepIdx < mod.steps.length - 1) { activeStepIdx++; renderAll(); }
         else if (activeModIdx < CURRICULUM.length - 1) { activeModIdx++; activeStepIdx = 0; renderAll(); }

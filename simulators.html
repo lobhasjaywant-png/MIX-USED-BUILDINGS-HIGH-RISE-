@@ -79,19 +79,23 @@
       <a class="nav-link active" href="simulators.html">Simulators</a>
       <a class="nav-link" href="codes.html">Codes</a>
     </nav>
-    <button class="btn" id="themeBtn" type="button">Theme</button>
+    <button class="btn" id="themeBtn" type="button">Dark Mode</button>
   </header>
 </div>
 
 <main>
   <div>
     <h1>Direct Interactive Simulators</h1>
-    <p style="color:var(--muted);font-size:0.95rem;margin-top:6px;">For engineers and architects who want to jump straight into a tool. New to high-rise design? Use the <strong>Open with Guide</strong> link on any card.</p>
+    <p style="color:var(--muted);font-size:0.95rem;margin-top:6px;">Launch any 3D simulator directly, or use <strong>Open with Guide</strong> to pair it with step-by-step explanations.</p>
   </div>
 
   <section class="group-panel">
     <h2>Massing, Floor Plans &amp; City Rules</h2>
     <div class="sim-grid">
+      <article class="sim-card">
+        <div><h3>Tower Creation &amp; CAD / BIM / 3DM Studio</h3><p>Pick your city, enter plot and program specs manually, or upload .dxf, .ifc, .3dm, .obj, or .glb geometry.</p></div>
+        <div class="sim-actions"><a class="guide-link" href="module.html?c=1&s=0">Open with Guide</a><a class="btn primary" href="studio.html">Open Tool &rarr;</a></div>
+      </article>
       <article class="sim-card">
         <div><h3>Stacking, Core &amp; Basement</h3><p>Orbit the 33-storey tower, test Floor 17 elevator splits (+42 m² floor gain), and check basement ramp clearance.</p></div>
         <div class="sim-actions"><a class="guide-link" href="module.html?c=3&s=0">Open with Guide</a><a class="btn primary" href="01_Typology_Core/02_Stacking_Core_Basement_Interactive_Visualizer.html">Open Tool &rarr;</a></div>
@@ -177,12 +181,18 @@
 </main>
 
 <script>
-document.getElementById("themeBtn").addEventListener("click", () => {
+const simThemeBtn = document.getElementById("themeBtn");
+function syncSimThemeBtn() {
+  simThemeBtn.textContent = document.documentElement.dataset.theme === "dark" ? "Light Mode" : "Dark Mode";
+}
+simThemeBtn.addEventListener("click", () => {
   const html = document.documentElement;
   const next = html.dataset.theme === "dark" ? "light" : "dark";
   html.dataset.theme = next;
   try { localStorage.setItem("mhr140-theme", next); } catch (_) {}
+  syncSimThemeBtn();
 });
+syncSimThemeBtn();
 </script>
 </body>
 </html>

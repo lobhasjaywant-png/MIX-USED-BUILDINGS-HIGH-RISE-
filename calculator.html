@@ -130,16 +130,23 @@
   html[data-theme="dark"] .vtab.active { color: #FFF8F9; }
 
   .iso-stage { position: relative; height: 330px; display: grid; place-items: center; perspective: 1100px; overflow: hidden; cursor: grab; user-select: none; }
-  .iso-stack { position: relative; width: 200px; height: 200px; transform-style: preserve-3d; transform: translateY(24px) rotateX(62deg) rotateZ(-42deg); transition: transform 0.35s ease; }
+  .iso-stack { position: relative; width: 200px; height: 200px; transform-style: preserve-3d; transform: translateY(24px) rotateX(62deg) rotateZ(-42deg); transition: transform 280ms var(--ease-in-out); }
   .iso-stack.flat { transform: translateY(0px) rotateX(0deg) rotateZ(0deg) scale(1.06); }
-  .iso-prism { position: absolute; left: 50%; top: 50%; transform-style: preserve-3d; transition: transform 0.35s ease; }
+  .iso-prism { position: absolute; left: 50%; top: 50%; transform-style: preserve-3d; transition: transform 280ms var(--ease-in-out); }
   .iso-face { position: absolute; inset: 0; border: 1px solid rgba(122, 14, 30,0.35); background: rgba(217, 56, 79,0.22); }
   .iso-hover-tip {
     position: absolute; left: 12px; right: 12px; bottom: 12px; z-index: 8; padding: 10px 13px; border-radius: 12px;
     background: var(--surface); backdrop-filter: blur(18px); border: 1px solid var(--border-strong);
-    opacity: 0; pointer-events: none; transition: opacity 160ms ease;
+    transform-origin: bottom center;
+    transform: translateY(4px) scale(0.97);
+    opacity: 0; pointer-events: none;
+    transition: opacity 150ms var(--ease-out), transform 150ms var(--ease-out);
   }
-  .iso-hover-tip.visible { opacity: 1; }
+  .iso-hover-tip.visible { opacity: 1; transform: translateY(0) scale(1); }
+  @media (prefers-reduced-motion: reduce) {
+    .iso-stack, .iso-prism, .iso-hover-tip { transition: opacity 150ms ease !important; transform: none !important; }
+    .iso-hover-tip.visible { transform: none !important; }
+  }
   .iso-hover-title { font-weight: 700; font-size: 0.84rem; }
   .iso-hover-sub { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
 
@@ -193,7 +200,7 @@
       <a class="nav-link" href="simulators.html">Simulators</a>
       <a class="nav-link" href="codes.html">Codes</a>
     </nav>
-    <button class="btn" id="themeBtn" type="button" aria-label="Toggle Light/Dark Theme">Theme</button>
+    <button class="btn" id="themeBtn" type="button" aria-label="Toggle Light/Dark Theme">Dark Mode</button>
   </header>
 </div>
 
@@ -202,9 +209,12 @@
     <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
       <div>
         <h1>10-City Tower Feasibility Calculator</h1>
-        <p style="color:var(--muted);font-size:0.94rem;margin-top:4px;">Pick an Indian city and adjust plot size, floors, and basements to check if your building fits local rules, both the 3D tower and numbers update live.</p>
+        <p style="color:var(--muted);font-size:0.94rem;margin-top:4px;">Pick an Indian city and adjust plot size, floors, and basements to test FAR, height, and parking rules live in 3D.</p>
       </div>
-      <button class="btn" type="button" onclick="resetMhr140()">Reset to 140 m Baseline</button>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="btn" href="studio.html">Edit in Studio &rarr;</a>
+        <button class="btn" type="button" onclick="resetMhr140()">Reset Defaults</button>
+      </div>
     </div>
 
     <div class="city-strip" id="cityGrid"></div>
@@ -626,12 +636,18 @@ function resetMhr140() {
   if (el) { el.addEventListener("input", updateAll); el.addEventListener("change", updateAll); }
 });
 
-document.getElementById("themeBtn").addEventListener("click", () => {
+const calcThemeBtn = document.getElementById("themeBtn");
+function syncCalcThemeBtn() {
+  calcThemeBtn.textContent = document.documentElement.dataset.theme === "dark" ? "Light Mode" : "Dark Mode";
+}
+calcThemeBtn.addEventListener("click", () => {
   const html = document.documentElement;
   const next = html.dataset.theme === "dark" ? "light" : "dark";
   html.dataset.theme = next;
   try { localStorage.setItem("mhr140-theme", next); } catch (_) {}
+  syncCalcThemeBtn();
 });
+syncCalcThemeBtn();
 
 try {
   const sp = JSON.parse(localStorage.getItem("strata-project") || "null");

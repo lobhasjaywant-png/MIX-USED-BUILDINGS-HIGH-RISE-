@@ -586,6 +586,12 @@ input[type="range"]::-moz-range-thumb {
     transform: none !important;
   }
   .lg-drawer { transition: opacity 150ms ease !important; }
+  .ag-enter {
+    animation-name: agFadeOnly;
+    animation-duration: 160ms;
+    animation-delay: 0ms !important;
+  }
+  .ag-shake { animation: none !important; }
 }
 
 html.ag-embedded .back-link,
@@ -723,4 +729,38 @@ html.ag-embedded .topbar {
   input[type="range"]::-webkit-slider-thumb { width: 24px; height: 24px; }
   .ag-pill-opt { min-height: 44px; font-size: 13px; }
   .lg-back-pill, .back-link { min-height: 44px; }
+}
+
+/* Tabular numbers for live readouts, KPIs, and numeric inputs */
+.kpi-v, .metric-v, .score-v, .stat-v, .ctrl-val, .vp-chip, .num-in, .prog-pill {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Staggered entrance & micro-shake feedback (GPU-only) */
+@keyframes agFadeSlide {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes agFadeOnly {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.ag-enter {
+  opacity: 0;
+  animation: agFadeSlide 260ms var(--ease-out) forwards;
+}
+.ag-enter-1 { animation-delay: 40ms; }
+.ag-enter-2 { animation-delay: 85ms; }
+.ag-enter-3 { animation-delay: 130ms; }
+
+@keyframes agMicroShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-3px); }
+  75% { transform: translateX(3px); }
+}
+
+.ag-shake {
+  animation: agMicroShake 220ms var(--ease-out);
 }

@@ -79,7 +79,7 @@
       <a class="nav-link" href="simulators.html">Simulators</a>
       <a class="nav-link active" href="codes.html">Codes</a>
     </nav>
-    <button class="btn" id="themeBtn" type="button">Theme</button>
+    <button class="btn" id="themeBtn" type="button">Dark Mode</button>
   </header>
 </div>
 
@@ -87,7 +87,7 @@
   <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:14px;">
     <div>
       <h1>Governing Indian Codes &amp; Calculation Basis</h1>
-      <p style="color:var(--muted);font-size:0.94rem;margin-top:4px;">First-principles standards, structural equations, energy limits, and municipal DCR rules used across every calculator and simulator.</p>
+      <p style="color:var(--muted);font-size:0.94rem;margin-top:4px;">Standards, structural equations, energy limits, and municipal DCR rules used across the studio and calculators.</p>
     </div>
     <input type="search" class="search-input" id="codeSearch" placeholder="Filter by code, city, or keyword (e.g. NBC, Mumbai, SHGC)..." aria-label="Filter codes">
   </div>
@@ -165,12 +165,18 @@ search.addEventListener("input", () => {
     card.style.display = !q || card.textContent.toLowerCase().includes(q) ? "block" : "none";
   });
 });
-document.getElementById("themeBtn").addEventListener("click", () => {
+const codeThemeBtn = document.getElementById("themeBtn");
+function syncCodeThemeBtn() {
+  codeThemeBtn.textContent = document.documentElement.dataset.theme === "dark" ? "Light Mode" : "Dark Mode";
+}
+codeThemeBtn.addEventListener("click", () => {
   const html = document.documentElement;
   const next = html.dataset.theme === "dark" ? "light" : "dark";
   html.dataset.theme = next;
   try { localStorage.setItem("mhr140-theme", next); } catch (_) {}
+  syncCodeThemeBtn();
 });
+syncCodeThemeBtn();
 </script>
 </body>
 </html>

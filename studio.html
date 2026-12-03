@@ -78,11 +78,44 @@
   .studio-wrap { max-width: 1440px; margin: 0 auto; padding: 16px 18px 44px; display: flex; flex-direction: column; gap: 14px; }
   html.ag-embedded .studio-wrap { padding: 10px 12px 18px; }
 
-  .tab-bar { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tab-bar {
+    position: relative; display: grid; grid-template-columns: repeat(3, 1fr);
+    padding: 4px; border-radius: 14px; background: var(--surface);
+    border: 1px solid var(--border); box-shadow: var(--glass-shadow);
+  }
+  .tab-indicator {
+    position: absolute; top: 4px; bottom: 4px; left: 4px;
+    width: calc((100% - 8px) / 3); border-radius: 10px;
+    background: linear-gradient(135deg, #7A0E1E, #4E0611);
+    box-shadow: 0 4px 14px rgba(122, 14, 30, 0.28);
+    transform: translateX(calc(var(--tab-idx, 0) * 100%));
+    transition: transform 220ms var(--ease-in-out);
+    pointer-events: none; z-index: 0;
+  }
   .tab-btn {
-    flex: 1 1 160px; min-height: 40px; padding: 8px 14px; border-radius: 10px;
-    font-family: inherit; font-size: 0.84rem; font-weight: 700; color: var(--text); cursor: pointer;
+    position: relative; z-index: 1; min-height: 40px; padding: 8px 12px; border-radius: 10px;
+    font-family: inherit; font-size: 0.83rem; font-weight: 700; color: var(--muted); cursor: pointer;
     display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    background: transparent !important; border: none !important; box-shadow: none !important;
+    transition: color 160ms ease, transform 140ms var(--ease-out);
+  }
+  .tab-btn:hover { color: var(--text); transform: none !important; }
+  .tab-btn.active {
+    background: transparent !important; border: none !important; box-shadow: none !important;
+    color: #FFF9FA !important;
+  }
+  .tab-btn:active, .preset-chip:active, .choice-btn:active, .mini-btn:active { transform: scale(0.97); }
+  .pane-nav {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border);
+  }
+  @media (max-width: 720px) {
+    .tab-bar { grid-template-columns: 1fr; gap: 4px; }
+    .tab-indicator { display: none; }
+    .tab-btn.active { background: linear-gradient(135deg, #7A0E1E, #4E0611) !important; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tab-indicator { transition: none !important; }
   }
 
   .studio-grid { display: grid; grid-template-columns: minmax(340px, 430px) minmax(0, 1fr); gap: 16px; align-items: start; }
@@ -240,10 +273,11 @@
 </div>
 
 <div class="studio-wrap">
-  <div class="tab-bar" role="tablist" aria-label="Studio Workflow">
-    <button type="button" class="tab-btn active" data-tab="design">1 · Location, Site &amp; Manual Specs</button>
-    <button type="button" class="tab-btn" data-tab="upload">2 · Upload CAD / Revit IFC / Rhino 3DM / 3D</button>
-    <button type="button" class="tab-btn" data-tab="aesthetics">3 · Form, Beauty &amp; Carbon Mix</button>
+  <div class="tab-bar" id="studioTabBar" role="tablist" aria-label="Studio Workflow" style="--tab-idx: 0;">
+    <span class="tab-indicator" aria-hidden="true"></span>
+    <button type="button" class="tab-btn active" data-tab="design">1 · Location &amp; Specs</button>
+    <button type="button" class="tab-btn" data-tab="upload">2 · Upload CAD / IFC / 3DM</button>
+    <button type="button" class="tab-btn" data-tab="aesthetics">3 · Form, Facade &amp; Carbon</button>
   </div>
 
   <div class="studio-grid">
@@ -313,7 +347,7 @@
         </div>
 
         <div class="field-card" style="margin-top:10px;">
-          <span class="sec-lbl">Mixed-Use Program Split (Lives in 3D)</span>
+          <span class="sec-lbl">Mixed-Use Program Split</span>
           <div class="row-2">
             <div><label class="ctrl-sub">Retail / Dining %</label><input type="number" class="text-in" id="inMixRetail" value="20" min="0" max="60" step="5"></div>
             <div><label class="ctrl-sub">Grade-A Office %</label><input type="number" class="text-in" id="inMixOffice" value="55" min="0" max="90" step="5"></div>
@@ -324,6 +358,10 @@
           </div>
           <div class="mix-bar" id="mixBar" aria-label="Mixed-use program distribution"></div>
           <div class="ctrl-sub" id="mixSummary">Retail 20% · Office 55% · Residential 15% · Hotel 10%</div>
+        </div>
+        <div class="pane-nav">
+          <span></span>
+          <button type="button" class="mini-btn" data-goto-tab="upload">Next: Upload Geometry &rarr;</button>
         </div>
       </div>
 
@@ -382,6 +420,10 @@
             <li><strong>Rhino 3D:</strong> Drop your <code>.3dm</code> directly (or export <code>.glb</code> / <code>.obj</code> for fastest mesh display).</li>
           </ul>
         </div>
+        <div class="pane-nav">
+          <button type="button" class="mini-btn" data-goto-tab="design">&larr; Location &amp; Specs</button>
+          <button type="button" class="mini-btn" data-goto-tab="aesthetics">Next: Form &amp; Carbon &rarr;</button>
+        </div>
       </div>
 
       <!-- TAB 3: AESTHETICS, FORM & CARBON -->
@@ -402,7 +444,7 @@
           <div class="choice-grid" id="facadeGrid">
             <button type="button" class="choice-btn active" data-facade="fins"><strong>Deep Fins &amp; Terracotta</strong><span>Warm vertical shading + crisp shadow rhythm</span></button>
             <button type="button" class="choice-btn" data-facade="dsf"><strong>Double-Skin Glass</strong><span>Ventilated glass veil + daylight bounce</span></button>
-            <button type="button" class="choice-btn" data-facade="diagrid"><strong>Diagrid Exoskeleton</strong><span>distinct diamond steel lattice</span></button>
+            <button type="button" class="choice-btn" data-facade="diagrid"><strong>Diagrid Exoskeleton</strong><span>Exposed diamond steel frame</span></button>
             <button type="button" class="choice-btn" data-facade="biophilic"><strong>Biophilic Sky-Gardens</strong><span>Carved green terraces every 6 floors</span></button>
             <button type="button" class="choice-btn" data-facade="bipv" style="grid-column:span 2;"><strong>Solar BIPV Banded Curtain Wall</strong><span>Champagne &amp; dark-crimson power-generating spandrel bands</span></button>
           </div>
@@ -434,6 +476,10 @@
             </select>
           </div>
         </div>
+        <div class="pane-nav">
+          <button type="button" class="mini-btn" data-goto-tab="upload">&larr; Upload Geometry</button>
+          <span></span>
+        </div>
       </div>
     </div>
 
@@ -447,7 +493,7 @@
       <div class="panel-box stage-card">
         <div class="stage-bar">
           <div>
-            <div class="stage-title" id="stageTitle">My Mumbai Mixed-Use Tower — Live 3D Site &amp; Massing</div>
+            <div class="stage-title" id="stageTitle">My Mumbai Mixed-Use Tower</div>
             <div style="font-size:0.76rem;color:var(--muted);">Left-drag: Orbit · Right/Shift-drag: Pan · Scroll: Zoom · Legal setback box shown in wireframe</div>
           </div>
           <div class="stage-tools">
@@ -887,6 +933,7 @@ function rebuild3D(m) {
   targetCenter.y = Math.max(3.2, totalH * 0.46);
 }
 
+let lastVerdictOk = null;
 function updateUI() {
   const m = computeMetrics();
   document.getElementById("customCityBox").style.display = state.city === "custom" ? "grid" : "none";
@@ -902,6 +949,12 @@ function updateUI() {
   const vs = document.getElementById("verdictStrip");
   const ok = m.farPass && m.fireLoopOk;
   vs.className = "verdict-strip " + (ok ? "pass" : "fail");
+  if (lastVerdictOk === true && !ok) {
+    vs.classList.remove("ag-shake");
+    void vs.offsetWidth;
+    vs.classList.add("ag-shake");
+  }
+  lastVerdictOk = ok;
   document.getElementById("verdictText").textContent = ok
     ? `Fits ${m.c.name} (${m.c.dcr}): Achieved FAR ${m.far.toFixed(2)} within ${m.farCap === null ? "Unlimited" : m.farCap.toFixed(2)} cap.`
     : (!m.farPass
@@ -1192,11 +1245,40 @@ async function handleImportedFile(file) {
 }
 
 // --- Wire Up UI Events ---
+let curTabIdx = 0, paneAnim = null;
+const tabOrder = { design: 0, upload: 1, aesthetics: 2 };
 document.querySelectorAll(".tab-btn").forEach(btn => {
   btn.addEventListener("click", () => {
     const t = btn.dataset.tab;
+    const nextIdx = tabOrder[t] ?? 0;
+    const dir = nextIdx >= curTabIdx ? 1 : -1;
+    curTabIdx = nextIdx;
+    const bar = document.getElementById("studioTabBar");
+    if (bar) bar.style.setProperty("--tab-idx", String(nextIdx));
     document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b === btn));
-    document.querySelectorAll(".tab-pane").forEach(p => { p.style.display = p.dataset.pane === t ? "block" : "none"; });
+    let activePane = null;
+    document.querySelectorAll(".tab-pane").forEach(p => {
+      const match = p.dataset.pane === t;
+      p.style.display = match ? "block" : "none";
+      if (match) activePane = p;
+    });
+    if (activePane && activePane.animate) {
+      if (paneAnim) paneAnim.cancel();
+      const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      paneAnim = activePane.animate(
+        reduce
+          ? [{ opacity: 0 }, { opacity: 1 }]
+          : [{ opacity: 0, transform: `translateX(${dir * 12}px)` }, { opacity: 1, transform: "translateX(0)" }],
+        { duration: reduce ? 140 : 190, easing: "cubic-bezier(0.23, 1, 0.32, 1)" }
+      );
+    }
+  });
+});
+
+document.querySelectorAll("[data-goto-tab]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const targetBtn = document.querySelector(`.tab-btn[data-tab="${btn.dataset.gotoTab}"]`);
+    if (targetBtn) targetBtn.click();
   });
 });
 

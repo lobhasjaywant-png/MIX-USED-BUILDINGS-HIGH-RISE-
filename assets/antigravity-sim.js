@@ -197,7 +197,7 @@
     const panels = document.querySelectorAll(".panel, .card");
     if (panels.length) {
       gsap.from(panels, {
-        y: 16, opacity: 0, duration: 0.45, stagger: 0.06, ease: "power2.out",
+        y: 8, opacity: 0, duration: 0.22, stagger: 0.03, ease: "power3.out",
         clearProps: "transform,opacity"
       });
     }
@@ -205,7 +205,7 @@
     const kpis = document.querySelectorAll(".kpi, .kpi-card");
     if (kpis.length) {
       gsap.from(kpis, {
-        y: 10, opacity: 0, duration: 0.4, stagger: 0.05, delay: 0.08, ease: "power2.out",
+        y: 6, opacity: 0, duration: 0.20, stagger: 0.025, delay: 0.04, ease: "power3.out",
         clearProps: "transform,opacity"
       });
     }
