@@ -679,33 +679,47 @@
           <span class="tut-scale" id="stepScale">Chapter 1 · Step 1 of 2</span>
           <span class="prog-pill" id="stepProgPill">0 / 3 Done</span>
         </div>
-        <div id="activeProjectBar" style="display:none;padding:9px 12px;border-radius:10px;background:var(--lg-surface-2);border:1px solid var(--ag-border-hi);font-size:12.5px;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;"></div>
-        <div class="chapter-intro" id="chapterIntro" style="display:none;"></div>
+        <div id="activeProjectBar" style="display:none;padding:8px 11px;border-radius:10px;background:var(--lg-surface-2);border:1px solid var(--ag-border-hi);font-size:12px;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;"></div>
         <h2 class="tut-heading" id="stepTitle">Step Title</h2>
-
-        <div class="vis-box">
-          <div id="stepVisual"></div>
-          <div class="vis-cap" id="stepVisCap"></div>
-        </div>
-
-        <div class="look-at-box" id="stepLookAt"></div>
+        <div class="chapter-intro" id="chapterIntro" style="display:none;"></div>
 
         <div class="tut-card">
-          <h3 id="whyHeading">How It Works</h3>
+          <h3 id="whyHeading">1 · Understand the Concept</h3>
           <p id="stepWhy"></p>
-        </div>
-
-        <div class="tut-card" id="termsCard" style="display:none;">
-          <h3>Key Terms in Plain English</h3>
-          <div class="terms-list" id="stepTerms"></div>
+          <div class="look-at-box" id="stepLookAt" style="margin-top:8px;"></div>
         </div>
 
         <div class="tut-card">
-          <h3>Try It in the Visualiser</h3>
+          <h3>2 · Try It in the 3D View</h3>
           <ul class="check-list" id="stepActions"></ul>
         </div>
 
-        <div class="tut-card" id="quizCard" style="display:none;"></div>
+        <details class="md-accordion" id="visAccordion">
+          <summary>
+            <span>Quick Diagram</span>
+            <span style="font-family:'Fira Code',monospace;font-size:11px;color:var(--muted);">SHOW</span>
+          </summary>
+          <div class="vis-box" style="margin-top:8px;">
+            <div id="stepVisual"></div>
+            <div class="vis-cap" id="stepVisCap"></div>
+          </div>
+        </details>
+
+        <details class="md-accordion" id="termsCard" style="display:none;">
+          <summary>
+            <span>Key Terms in Plain English</span>
+            <span style="font-family:'Fira Code',monospace;font-size:11px;color:var(--muted);">GLOSSARY</span>
+          </summary>
+          <div class="terms-list" id="stepTerms" style="margin-top:8px;"></div>
+        </details>
+
+        <details class="md-accordion" id="quizAccordion" style="display:none;">
+          <summary>
+            <span>Quick Check (1-Question Quiz)</span>
+            <span style="font-family:'Fira Code',monospace;font-size:11px;color:var(--muted);">CHECK</span>
+          </summary>
+          <div id="quizCard" style="margin-top:8px;"></div>
+        </details>
 
         <details class="md-accordion" id="mdAccordion">
           <summary>
@@ -1715,11 +1729,11 @@
           stepper.appendChild(btn);
         });
 
-        // Chapter Intro card (only on step 0)
+        // Chapter Intro (compact 1-line goal on step 0)
         const introEl = document.getElementById("chapterIntro");
         if (activeStepIdx === 0) {
           introEl.style.display = "block";
-          introEl.innerHTML = `<div class="chapter-intro-q">${esc(mod.question)}</div><div class="chapter-intro-meta"><strong>By the end you can</strong> ${esc(mod.outcome)} · ~${mod.minutes} min</div>`;
+          introEl.innerHTML = `<div class="chapter-intro-meta" style="margin-top:0;"><strong style="color:var(--accent);">Goal:</strong> ${esc(mod.question)} (~${mod.minutes} min)</div>`;
         } else {
           introEl.style.display = "none";
         }
@@ -1728,22 +1742,25 @@
         document.getElementById("stepScale").textContent = `Chapter ${mod.id} · Step ${activeStepIdx + 1} of ${mod.steps.length}`;
         document.getElementById("stepTitle").textContent = (isPlain && plain) ? plain.title : step.title;
         document.getElementById("stepVisual").innerHTML = VISUALS[step.visual] || VISUALS.stacking;
-        document.getElementById("stepVisCap").textContent = isPlain ? "Summary diagram — use the live interactive view on the right" : step.visCap;
+        document.getElementById("stepVisCap").textContent = isPlain ? "Summary diagram — explore the live 3D view on the right" : step.visCap;
+        const visAcc = document.getElementById("visAccordion");
+        if (visAcc) visAcc.open = false;
         const lookEl = document.getElementById("stepLookAt");
         const lookTxt = (isPlain && plain && plain.lookAt) ? plain.lookAt : (step.lookAt || "");
         if (lookEl) {
           lookEl.style.display = lookTxt ? "block" : "none";
-          lookEl.innerHTML = lookTxt ? `<strong>What you're looking at:</strong> ${esc(lookTxt)}` : "";
+          lookEl.innerHTML = lookTxt ? `<strong>In the 3D view:</strong> ${esc(lookTxt)}` : "";
         }
-        document.getElementById("whyHeading").textContent = isPlain ? "How It Works (Plain English)" : "Engineering Intuition";
+        document.getElementById("whyHeading").textContent = isPlain ? "1 · Understand (Plain English)" : "1 · Engineering Intuition";
         document.getElementById("stepWhy").textContent = (isPlain && plain) ? plain.why : step.why;
         document.getElementById("simPathLabel").textContent = step.hint || "Interactive Visualiser";
 
-        // Key Terms Card (shown in Plain English mode)
+        // Key Terms Drawer (collapsed by default in Plain English mode)
         const termsCard = document.getElementById("termsCard");
         const stepTerms = document.getElementById("stepTerms");
         if (isPlain && plain && plain.terms && plain.terms.length) {
           termsCard.style.display = "block";
+          termsCard.open = false;
           stepTerms.innerHTML = plain.terms.map(([t, d]) => `<div class="term-row"><strong>${esc(t)}:</strong>${esc(d)}</div>`).join("");
         } else {
           termsCard.style.display = "none";
@@ -1802,13 +1819,15 @@
         });
         document.getElementById("stepProgPill").textContent = `${doneArr.length} / ${actionItems.length} Done`;
 
-        // Quick Check quiz on the last step of each chapter (shown in both modes)
+        // Quick Check quiz on the last step of each chapter (collapsed drawer)
+        const quizAcc = document.getElementById("quizAccordion");
         const quizCard = document.getElementById("quizCard");
         const isLastStepOfChapter = (activeStepIdx === mod.steps.length - 1);
         if (isLastStepOfChapter && mod.quiz) {
-          quizCard.style.display = "block";
+          quizAcc.style.display = "block";
+          quizAcc.open = false;
           const passedPreviously = !!quizMap[mod.id];
-          quizCard.innerHTML = `<h3>Quick Check</h3><p style="font-weight:600;">${esc(mod.quiz.q)}</p><div class="quiz-opts">${mod.quiz.options.map((opt, idx) => `<button type="button" class="quiz-opt${passedPreviously && idx === mod.quiz.answer ? ' correct' : ''}" data-qidx="${idx}">${esc(opt)}</button>`).join("")}</div><div class="quiz-feedback${passedPreviously ? ' correct' : ''}" id="quizFeedback" style="display:${passedPreviously ? 'block' : 'none'};">${passedPreviously ? esc(mod.quiz.explain) : ''}</div>`;
+          quizCard.innerHTML = `<p style="font-weight:600;margin-bottom:6px;">${esc(mod.quiz.q)}</p><div class="quiz-opts">${mod.quiz.options.map((opt, idx) => `<button type="button" class="quiz-opt${passedPreviously && idx === mod.quiz.answer ? ' correct' : ''}" data-qidx="${idx}">${esc(opt)}</button>`).join("")}</div><div class="quiz-feedback${passedPreviously ? ' correct' : ''}" id="quizFeedback" style="display:${passedPreviously ? 'block' : 'none'};">${passedPreviously ? esc(mod.quiz.explain) : ''}</div>`;
           quizCard.querySelectorAll(".quiz-opt").forEach(btn => {
             btn.addEventListener("click", () => {
               const chosen = parseInt(btn.dataset.qidx, 10);
@@ -1829,8 +1848,9 @@
             });
           });
         } else {
-          quizCard.style.display = "none";
+          quizAcc.style.display = "none";
         }
+        renderActiveProjectBar();
 
         // Smooth interruptible direction-aware WAAPI transition on step switch
         if (hasRenderedOnce) {
@@ -1969,8 +1989,8 @@
         const badgeCol = c.farPass ? "#15803d" : "#dc2626";
         bar.style.display = "flex";
         bar.innerHTML =
-          `<div><strong style="color:var(--accent);">Your Building:</strong> ${esc(p.name || "Custom Tower")} · ${esc(c.cityName)} · ${p.floors}F (+${c.crownH} m) · <span style="font-weight:700;color:${badgeCol};">FAR ${c.far}</span></div>` +
-          `<a href="studio.html" style="font-weight:700;color:var(--accent);text-decoration:underline;white-space:nowrap;">Edit / Upload &rarr;</a>`;
+          `<div><strong style="color:var(--accent);">Your Tower:</strong> ${esc(p.name || "Custom Tower")} · ${esc(c.cityName)} · ${p.floors}F (+${c.crownH} m) · <span style="font-weight:700;color:${badgeCol};">FAR ${c.far}</span>${activeModIdx > 0 ? ' <span style="color:var(--muted);">· Reference lab on right</span>' : ''}</div>` +
+          `<a href="studio.html" style="font-weight:700;color:var(--accent);text-decoration:underline;white-space:nowrap;">Edit in Studio &rarr;</a>`;
       }
 
       window.addEventListener("message", (e) => {
