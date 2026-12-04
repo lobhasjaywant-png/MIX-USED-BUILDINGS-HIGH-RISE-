@@ -531,6 +531,34 @@
     });
   }
 
+  function initActiveProjectStrip() {
+    if (!/\/(0[1-7]_)[^/]+\//i.test(window.location.pathname || "")) return;
+    const escTxt = (v) => String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    let strip = null;
+    function renderStrip() {
+      let proj = null;
+      try { proj = JSON.parse(localStorage.getItem("strata-project") || "null"); } catch (_) {}
+      if (!proj || !proj.computed) {
+        if (strip) { strip.remove(); strip = null; }
+        return;
+      }
+      const c = proj.computed;
+      const col = c.farPass ? "#15803d" : "#dc2626";
+      if (!strip) {
+        strip = document.createElement("div");
+        strip.className = "ag-project-strip";
+        const firstMain = document.body.querySelector(".ag-quickstart-bar, .app-shell, .shell, .wrap, .container, main, header, .topbar");
+        if (firstMain && firstMain.parentNode === document.body) document.body.insertBefore(strip, firstMain);
+        else document.body.prepend(strip);
+      }
+      strip.innerHTML =
+        `<div><strong style="color:var(--ag-accent);">Your Active Tower:</strong> ${escTxt(proj.name || "Custom Tower")} &middot; ${escTxt(c.cityName)} &middot; ${escTxt(proj.floors)}F (+${escTxt(c.crownH)} m) &middot; <strong style="color:${col};">FAR ${escTxt(c.far)}</strong> &middot; ${escTxt(c.a1a5)} kgCO₂e/m²</div>` +
+        `<a href="../studio.html">Edit in Studio &rarr;</a>`;
+    }
+    renderStrip();
+    window.addEventListener("storage", (e) => { if (!e.key || e.key === "strata-project") renderStrip(); });
+  }
+
   window.addEventListener("DOMContentLoaded", () => {
     initThemeSync();
     initBackdrop();
@@ -539,6 +567,7 @@
       ensureBackButton();
       initLearnDrawer();
       initQuickStartBar();
+      initActiveProjectStrip();
     }
     enhanceSelectsToPills();
     enhanceRanges();
