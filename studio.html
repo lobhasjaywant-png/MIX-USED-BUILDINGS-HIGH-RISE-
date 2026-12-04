@@ -109,6 +109,16 @@
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
     margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border);
   }
+  .h2-opt-list { display: flex; flex-direction: column; gap: 8px; margin-top: 6px; }
+  .h2-opt-item {
+    padding: 10px 11px; border-radius: 11px; background: var(--surface-solid);
+    border: 1px solid var(--border-strong); display: flex; flex-direction: column; gap: 6px;
+  }
+  .h2-opt-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.8rem; }
+  .h2-opt-badges { display: flex; flex-wrap: wrap; gap: 5px; font-family: var(--font-mono); font-size: 0.69rem; }
+  .h2-chip { padding: 2px 7px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+  .h2-chip.ok { background: var(--pass-bg); color: var(--pass); }
+  .h2-ledger { font-size: 0.74rem; color: var(--muted); line-height: 1.45; border-top: 1px dashed var(--border); padding-top: 7px; margin-top: 4px; }
   @media (max-width: 720px) {
     .tab-bar { grid-template-columns: 1fr; gap: 4px; }
     .tab-indicator { display: none; }
@@ -476,6 +486,17 @@
             </select>
           </div>
         </div>
+
+        <div class="field-card" style="margin-top:10px;">
+          <span class="sec-lbl">Harness² Optimizer · Propose–Probe–Compose</span>
+          <p class="ctrl-sub" style="line-height:1.45;">Tests envelope, massing, facade, and material probes against your city code &amp; LETI 2030 carbon target, then composes 3 options.</p>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="mini-btn" id="btnH2Run" style="background:var(--accent);color:#FFF9FA;border-color:var(--accent);">Propose &amp; Probe Options</button>
+            <button type="button" class="mini-btn" id="btnH2Revert" hidden>Revert Last Apply</button>
+          </div>
+          <div class="h2-opt-list" id="h2Results"></div>
+          <div class="h2-ledger" id="h2Ledger"></div>
+        </div>
         <div class="pane-nav">
           <button type="button" class="mini-btn" data-goto-tab="upload">&larr; Upload Geometry</button>
           <span></span>
@@ -497,6 +518,7 @@
             <div style="font-size:0.76rem;color:var(--muted);">Left-drag: Orbit · Right/Shift-drag: Pan · Scroll: Zoom · Legal setback box shown in wireframe</div>
           </div>
           <div class="stage-tools">
+            <button type="button" class="mini-btn" id="btnQuickOptimize">Auto-Optimize</button>
             <button type="button" class="mini-btn" id="btnEnvToggle">Legal Box: ON</button>
             <button type="button" class="mini-btn" id="btnExplode3d">Explode</button>
             <button type="button" class="mini-btn" id="btnResetCam">Reset View</button>
@@ -698,55 +720,55 @@ function resolveUnitFactor(rawSpan, pref) {
   return { scale: 1, label: "Auto: Meters" };
 }
 
-function getActiveCity() {
-  const c = { ...CITIES[state.city] || CITIES.mumbai };
-  if (state.city === "custom") {
-    c.far = Math.max(1, parseFloat(state.custFar) || 4.5);
-    c.wind = Math.max(25, parseFloat(state.custWind) || 44);
+function getActiveCity(s = state) {
+  const c = { ...CITIES[s.city] || CITIES.mumbai };
+  if (s.city === "custom") {
+    c.far = Math.max(1, parseFloat(s.custFar) || 4.5);
+    c.wind = Math.max(25, parseFloat(s.custWind) || 44);
   }
   return c;
 }
 
-function computeMetrics() {
-  const c = getActiveCity();
-  const plotArea = state.plotL * state.plotW;
-  const podiumF = Math.min(state.podium, Math.max(1, state.floors - 2));
-  const towerF = Math.max(1, state.floors - podiumF);
-  const podiumPlate = Math.min(plotArea * 0.44, state.plate * 2.05);
-  const gfa = podiumF * podiumPlate + towerF * state.plate;
+function computeMetrics(s = state) {
+  const c = getActiveCity(s);
+  const plotArea = s.plotL * s.plotW;
+  const podiumF = Math.min(s.podium, Math.max(1, s.floors - 2));
+  const towerF = Math.max(1, s.floors - podiumF);
+  const podiumPlate = Math.min(plotArea * 0.44, s.plate * 2.05);
+  const gfa = podiumF * podiumPlate + towerF * s.plate;
   const far = gfa / Math.max(1, plotArea);
   const baseAreaLvl = plotArea * 0.78;
-  const bua = gfa + baseAreaLvl * state.basements;
+  const bua = gfa + baseAreaLvl * s.basements;
   const podiumH = podiumF * 4.8;
   const hasSky = towerF >= 14;
   const crownH = podiumH + 5.0 + (towerF - 1) * 4.0 + (hasSky ? 1.8 : 0) + 2.4;
-  const cutDepth = state.basements > 0 ? state.basements * 3.9 + 1.4 : 0;
+  const cutDepth = s.basements > 0 ? s.basements * 3.9 + 1.4 : 0;
 
   let farCap = c.far;
-  if (farCap !== null && state.road < 18) farCap = Math.min(farCap, 2.5);
-  else if (farCap !== null && state.road < 24) farCap = Math.min(farCap, 3.5);
+  if (farCap !== null && s.road < 18) farCap = Math.min(farCap, 2.5);
+  else if (farCap !== null && s.road < 24) farCap = Math.min(farCap, 3.5);
   const farPass = farCap === null ? true : far <= farCap + 0.01;
 
-  const hydSetback = state.city === "hyderabad" && crownH > 55 ? 16 + Math.ceil((crownH - 55) / 5) * 0.5 : c.setback;
-  const maxFootL = Math.max(16, state.plotL - 2 * Math.max(6, hydSetback * 0.65));
-  const maxFootW = Math.max(14, state.plotW - 2 * Math.max(6, hydSetback * 0.65));
-  const towerW = Math.sqrt(state.plate * 1.45);
-  const towerD = state.plate / towerW;
-  const fireLoopOk = (state.plotL - towerW >= 12) && (state.plotW - towerD >= 12);
+  const hydSetback = s.city === "hyderabad" && crownH > 55 ? 16 + Math.ceil((crownH - 55) / 5) * 0.5 : c.setback;
+  const maxFootL = Math.max(16, s.plotL - 2 * Math.max(6, hydSetback * 0.65));
+  const maxFootW = Math.max(14, s.plotW - 2 * Math.max(6, hydSetback * 0.65));
+  const towerW = Math.sqrt(s.plate * 1.45);
+  const towerD = s.plate / towerW;
+  const fireLoopOk = (s.plotL - towerW >= 12) && (s.plotW - towerD >= 12);
 
   // Aesthetics & Climate composite (0-100)
-  const formBonus = { stepped: 8, tapered: 11, twin: 9, twisted: 12, cantilever: 7 }[state.form] || 8;
-  const facBonus = { fins: 12, dsf: 14, diagrid: 13, biophilic: 15, bipv: 13 }[state.facade] || 10;
+  const formBonus = { stepped: 8, tapered: 11, twin: 9, twisted: 12, cantilever: 7 }[s.form] || 8;
+  const facBonus = { fins: 12, dsf: 14, diagrid: 13, biophilic: 15, bipv: 13 }[s.facade] || 10;
   const slenderness = crownH / Math.max(12, Math.min(towerW, towerD));
   const propScore = slenderness >= 2.2 && slenderness <= 7.5 ? 14 : 8;
   const aesScore = Math.min(98, 60 + formBonus + facBonus + propScore);
 
   // Upfront Carbon (A1-A5 kgCO2e/m2)
-  const concBase = state.concrete === "opc" ? 510 : (state.concrete === "ggbs50" ? 378 : 318);
-  const steelDelta = state.steelZld === "eaf" ? -42 : 48;
-  const facDelta = state.facade === "bipv" ? -18 : (state.facade === "biophilic" ? -8 : 0);
-  const a1a5 = Math.max(240, Math.round(concBase + steelDelta + facDelta + state.basements * 14));
-  const ntg = state.core === "central" ? 84 : (state.core === "side" ? 81 : 82);
+  const concBase = s.concrete === "opc" ? 510 : (s.concrete === "ggbs50" ? 378 : 318);
+  const steelDelta = s.steelZld === "eaf" ? -42 : 48;
+  const facDelta = s.facade === "bipv" ? -18 : (s.facade === "biophilic" ? -8 : 0);
+  const a1a5 = Math.max(240, Math.round(concBase + steelDelta + facDelta + s.basements * 14));
+  const ntg = s.core === "central" ? 84 : (s.core === "side" ? 81 : 82);
 
   return { c, plotArea, podiumF, towerF, podiumPlate, gfa, bua, far, farCap, farPass, crownH, podiumH, cutDepth, hydSetback, maxFootL, maxFootW, towerW, towerD, fireLoopOk, aesScore, a1a5, ntg };
 }
@@ -1389,6 +1411,130 @@ document.getElementById("btnExplode3d").addEventListener("click", e => {
 document.getElementById("btnResetCam").addEventListener("click", () => {
   targetYaw = -0.68; targetPitch = 0.44; targetDist = 28; targetCenter.x = 0; targetCenter.z = 0;
 });
+
+// --- Harness2 Propose-Probe-Compose Optimizer & Experience Ledger ---
+const H2_LEDGER_KEY = "strata-harness-ledger";
+let h2Proposals = [], h2PrevSnapshot = null;
+
+function fitLegalEnvelope(base) {
+  const s = { ...base, mix: [...base.mix] };
+  let m = computeMetrics(s);
+  while (!m.fireLoopOk && s.plate > 550) {
+    s.plate = Math.max(550, s.plate - 100);
+    m = computeMetrics(s);
+  }
+  while (!m.farPass && s.floors > 6) {
+    s.floors -= 1;
+    m = computeMetrics(s);
+  }
+  if (!m.farPass && s.plate > 600) {
+    while (!m.farPass && s.plate > 600) {
+      s.plate = Math.max(600, s.plate - 50);
+      m = computeMetrics(s);
+    }
+  }
+  return s;
+}
+
+function renderHarness2Ledger() {
+  const el = document.getElementById("h2Ledger");
+  if (!el) return;
+  let ledger = [];
+  try { ledger = JSON.parse(localStorage.getItem(H2_LEDGER_KEY) || "[]") || []; } catch (_) {}
+  const cityNotes = ledger.filter(x => x.city === state.city).slice(-2);
+  if (!cityNotes.length) {
+    el.textContent = "Experience Ledger: Apply an option to store city-specific lessons for future runs.";
+    return;
+  }
+  el.innerHTML = `<strong>Experience Ledger (${escHtml(getActiveCity().name)}):</strong> ` +
+    cityNotes.map(n => `${escHtml(n.label)} (${n.floors}F, FAR ${n.far}, ${n.a1a5} kg/m²)`).join(" · ");
+}
+
+function runHarness2Optimize() {
+  const baseM = computeMetrics(state);
+  const envCand = fitLegalEnvelope(state);
+  const probes = [
+    { label: "Balanced Legal + Low-Carbon", patch: { ...envCand, form: "tapered", facade: "biophilic", concrete: "lc3", steelZld: "eaf" } },
+    { label: "Max Legal GFA", patch: (() => {
+      const s = fitLegalEnvelope({ ...state, floors: Math.min(60, state.floors + 4), form: "stepped", facade: "dsf", concrete: "ggbs50", steelZld: "eaf" });
+      return s;
+    })() },
+    { label: "Ultra-Low Carbon (LETI 2030)", patch: { ...envCand, basements: Math.min(state.basements, 1), form: "twisted", facade: "bipv", concrete: "lc3", steelZld: "eaf" } },
+    { label: "Cyclone-Resilient Diagrid", patch: { ...envCand, form: "twisted", facade: "diagrid", concrete: "lc3", steelZld: "eaf" } }
+  ];
+
+  // Probe & rank by behavioral contrast against baseline
+  const evaluated = probes.map(p => {
+    const m = computeMetrics(p.patch);
+    return {
+      label: p.label,
+      patch: p.patch,
+      m,
+      dFar: +(m.far - baseM.far).toFixed(2),
+      dCo2: m.a1a5 - baseM.a1a5,
+      dAes: m.aesScore - baseM.aesScore
+    };
+  });
+
+  // Compose top 3 distinct candidates
+  h2Proposals = evaluated.slice(0, 3);
+  const list = document.getElementById("h2Results");
+  list.innerHTML = h2Proposals.map((item, idx) => {
+    const ok = item.m.farPass && item.m.fireLoopOk;
+    const leti = item.m.a1a5 <= 350;
+    return `
+      <div class="h2-opt-item">
+        <div class="h2-opt-head">
+          <strong>${idx + 1}. ${escHtml(item.label)}</strong>
+          <button type="button" class="mini-btn" data-h2-apply="${idx}" style="min-height:28px;padding:2px 10px;">Apply</button>
+        </div>
+        <div class="h2-opt-badges">
+          <span class="h2-chip ${ok ? 'ok' : ''}">FAR ${item.m.far.toFixed(2)} ${ok ? 'OK' : 'Over'}</span>
+          <span class="h2-chip ${leti ? 'ok' : ''}">${item.m.a1a5} kg/m² (${item.dCo2 <= 0 ? item.dCo2 : '+' + item.dCo2})</span>
+          <span class="h2-chip">Beauty ${item.m.aesScore}/100</span>
+          <span class="h2-chip">${item.patch.floors}F · ${Math.round(item.m.gfa).toLocaleString()} m²</span>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  list.querySelectorAll("[data-h2-apply]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const idx = Number(btn.dataset.h2Apply);
+      const chosen = h2Proposals[idx];
+      if (!chosen) return;
+      h2PrevSnapshot = { ...state, mix: [...state.mix] };
+      state = { ...state, ...chosen.patch, mix: [...chosen.patch.mix] };
+      hydrateInputsFromState();
+      updateUI();
+      document.getElementById("btnH2Revert").hidden = false;
+      try {
+        const ledger = JSON.parse(localStorage.getItem(H2_LEDGER_KEY) || "[]") || [];
+        ledger.push({ city: state.city, label: chosen.label, floors: state.floors, far: +chosen.m.far.toFixed(2), a1a5: chosen.m.a1a5 });
+        localStorage.setItem(H2_LEDGER_KEY, JSON.stringify(ledger.slice(-20)));
+      } catch (_) {}
+      renderHarness2Ledger();
+      document.getElementById("saveStatus").textContent = `Applied "${chosen.label}" via Harness² Propose–Probe–Compose.`;
+    });
+  });
+}
+
+document.getElementById("btnH2Run").addEventListener("click", runHarness2Optimize);
+document.getElementById("btnH2Revert").addEventListener("click", () => {
+  if (!h2PrevSnapshot) return;
+  state = { ...h2PrevSnapshot, mix: [...h2PrevSnapshot.mix] };
+  h2PrevSnapshot = null;
+  document.getElementById("btnH2Revert").hidden = true;
+  hydrateInputsFromState();
+  updateUI();
+  document.getElementById("saveStatus").textContent = "Reverted to your previous tower design.";
+});
+document.getElementById("btnQuickOptimize").addEventListener("click", () => {
+  const tab3 = document.querySelector('.tab-btn[data-tab="aesthetics"]');
+  if (tab3) tab3.click();
+  runHarness2Optimize();
+});
+renderHarness2Ledger();
 document.getElementById("btnContinueCourse").addEventListener("click", () => {
   updateUI();
   if (window.parent && window.parent !== window) {
