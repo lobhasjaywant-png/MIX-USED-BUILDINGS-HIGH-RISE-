@@ -178,6 +178,12 @@ search.addEventListener("input", () => {
     card.style.display = !q || card.textContent.toLowerCase().includes(q) ? "block" : "none";
   });
 });
+try {
+  const savedTheme = localStorage.getItem("mhr140-theme");
+  if (savedTheme === "light" || savedTheme === "dark") {
+    document.documentElement.dataset.theme = savedTheme;
+  }
+} catch (_) {}
 const codeThemeBtn = document.getElementById("themeBtn");
 function syncCodeThemeBtn() {
   codeThemeBtn.textContent = document.documentElement.dataset.theme === "dark" ? "Light Mode" : "Dark Mode";
@@ -190,6 +196,7 @@ codeThemeBtn.addEventListener("click", () => {
   syncCodeThemeBtn();
 });
 syncCodeThemeBtn();
+window.addEventListener("DOMContentLoaded", syncCodeThemeBtn);
 </script>
 </body>
 </html>

@@ -190,6 +190,12 @@
 </main>
 
 <script>
+try {
+  const savedTheme = localStorage.getItem("mhr140-theme");
+  if (savedTheme === "light" || savedTheme === "dark") {
+    document.documentElement.dataset.theme = savedTheme;
+  }
+} catch (_) {}
 const simThemeBtn = document.getElementById("themeBtn");
 function syncSimThemeBtn() {
   simThemeBtn.textContent = document.documentElement.dataset.theme === "dark" ? "Light Mode" : "Dark Mode";
@@ -202,6 +208,7 @@ simThemeBtn.addEventListener("click", () => {
   syncSimThemeBtn();
 });
 syncSimThemeBtn();
+window.addEventListener("DOMContentLoaded", syncSimThemeBtn);
 </script>
 </body>
 </html>

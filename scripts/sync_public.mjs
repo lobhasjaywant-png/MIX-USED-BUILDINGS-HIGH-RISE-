@@ -27,13 +27,25 @@ const directFiles = [
   "scripts/sync_public.mjs"
 ];
 
+function copyWithRetry(src, dst, retries = 4) {
+  for (let i = 0; i <= retries; i++) {
+    try {
+      fs.copyFileSync(src, dst);
+      return;
+    } catch (err) {
+      if (i === retries) throw err;
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 80 * (i + 1));
+    }
+  }
+}
+
 let copied = 0;
 for (const rel of directFiles) {
   const src = path.join(pubDir, rel);
   const dst = path.join(rootDir, rel);
   if (!fs.existsSync(src)) continue;
   fs.mkdirSync(path.dirname(dst), { recursive: true });
-  fs.copyFileSync(src, dst);
+  copyWithRetry(src, dst);
   copied++;
 }
 

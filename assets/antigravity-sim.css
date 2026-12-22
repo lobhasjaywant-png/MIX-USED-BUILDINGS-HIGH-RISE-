@@ -664,9 +664,17 @@ body.has-lg-back .ag-project-strip + .ag-quickstart-bar {
   min-height: 32px;
   padding: 4px 12px;
   border-radius: 6px;
+  border: 1px solid var(--ag-border-hi);
+  background: var(--lg-surface-2);
+  color: var(--lg-ink);
+  font-family: inherit;
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
+}
+.ag-qs-btn:hover {
+  border-color: var(--ag-accent);
+  color: var(--ag-accent);
 }
 html.ag-embedded .app-shell,
 html.ag-embedded .shell,

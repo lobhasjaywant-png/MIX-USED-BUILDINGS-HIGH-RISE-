@@ -65,7 +65,7 @@
       transition: transform 80ms linear;
     }
 
-    /* Sticky Top Liquid Glass Header */
+    /* Sticky Top Header */
     .guide-header {
       position: sticky;
       top: 12px;
@@ -923,6 +923,12 @@
       }, { passive: true });
 
       // Theme toggle
+      try {
+        const savedTheme = localStorage.getItem("mhr140-theme");
+        if (savedTheme === "light" || savedTheme === "dark") {
+          document.documentElement.setAttribute("data-theme", savedTheme);
+        }
+      } catch (_) {}
       const tBtn = document.getElementById("themeToggleBtn");
       const tLbl = document.getElementById("themeLabel");
       function syncThemeBtn() {
@@ -932,9 +938,11 @@
       tBtn.addEventListener("click", () => {
         const cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
         document.documentElement.setAttribute("data-theme", cur);
+        try { localStorage.setItem("mhr140-theme", cur); } catch (_) {}
         syncThemeBtn();
       });
       syncThemeBtn();
+      window.addEventListener("DOMContentLoaded", syncThemeBtn);
     })();
   </script>
 </body>

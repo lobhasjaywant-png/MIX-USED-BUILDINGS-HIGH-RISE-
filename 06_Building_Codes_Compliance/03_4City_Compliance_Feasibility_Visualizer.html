@@ -1287,7 +1287,7 @@
       </div>
       <div class="field">
         <div class="field-row"><span>Plot Area (110:95 Aspect)</span><span class="field-val" id="lblPlotArea">10,450 m²</span></div>
-        <input id="inPlotArea" type="range" min="1500" max="60000" step="50" value="10450" />
+        <input id="inPlotArea" type="range" min="900" max="65000" step="1" value="10450" />
         <div class="field-row" style="margin-top:4px; font-size:12.5px;">
           <span>Dimensions (W × D)</span>
           <span class="field-val" id="lblPlotDims">110.0 × 95.0 m</span>
@@ -1298,7 +1298,7 @@
         <select id="inRoad">
           <option value="12">12 m (Collector — Hyd High-Rise Min)</option>
           <option value="18">18 m (Major Road — Mum 4.0 / Ahd C2)</option>
-          <option value="24">24 m (Corridor — Ahd 4.0 / Blr 2.50)</option>
+          <option value="24">24 m (Corridor — Ahd 4.0 / Blr 3.00)</option>
           <option value="27">27 m (Mumbai Reg 33(19) 5.0 Trigger)</option>
           <option value="30">30 m (Arterial — Ahd TOZ / Blr 3.00)</option>
           <option value="36" selected>36 m (Metropolitan — Ahd CBD 5.40 / Blr 3.25)</option>
@@ -1314,10 +1314,10 @@
       </div>
       <div class="field">
         <div class="field-row"><span>Habitable Tower Floors</span><span class="field-val" id="lblTowerFloors">27F (12 LR + 15 HR)</span></div>
-        <input id="inTowerFloors" type="range" min="4" max="56" step="1" value="27" />
+        <input id="inTowerFloors" type="range" min="1" max="56" step="1" value="27" />
       </div>
       <div class="field">
-        <div class="field-row"><span>Podium Footprint (4F, +18.9 m)</span><span class="field-val" id="lblPodiumFoot">67.2 × 50.4 m</span></div>
+        <div class="field-row"><span id="lblPodiumHead">Podium Footprint (4F, +18.9 m)</span><span class="field-val" id="lblPodiumFoot">67.2 × 50.4 m</span></div>
         <input id="inPodiumScale" type="range" min="0" max="4" step="1" value="2" />
         <div class="field-row" style="margin-top:4px; font-size:12.5px;">
           <span>Podium Plate / 4F GFA</span>
@@ -1560,8 +1560,8 @@
         </div>
 
         <div class="legend-row">
-          <span class="legend-item"><span class="swatch" style="background: #38bdf8;"></span> Allowable FAR &amp; Setback Shell</span>
-          <span class="legend-item"><span class="swatch" style="background: var(--accent);"></span> Podium (67.2×50.4 m, +18.9 m)</span>
+          <span class="legend-item"><span class="swatch" style="background: #2FA697;"></span> Allowable FAR &amp; Setback Shell</span>
+          <span class="legend-item"><span class="swatch" style="background: var(--accent);"></span> Podium Footprint</span>
           <span class="legend-item"><span class="swatch" style="background: var(--fail);"></span> Refuge Decks (L04 / L17) &amp; 45T Fire Tender</span>
           <span class="legend-item"><span class="swatch" style="background: var(--pass);"></span> Central RC Core (22.4×12.0 m) &amp; Setback Zone</span>
           <span class="legend-item"><span class="swatch" style="background: var(--warn);"></span> 6.0 m Fire Tender Loop (R = 9.0 m)</span>
@@ -1782,9 +1782,9 @@
   ];
   let isSyncing = false;
   inputIds.forEach(id => {
-    const onUserEdit = (ev) => {
+    const onUserEdit = () => {
       if (isSyncing) return;
-      if (id === 'inPodiumScale' && ev && ev.isTrusted) podiumOverride = true;
+      if (id === 'inPodiumScale') podiumOverride = true;
       setPresetActive(null);
       updateAll();
     };
@@ -2226,7 +2226,7 @@
     const proj = getActiveStudioProject();
     const useStrataSync = !!(proj && SE);
 
-    const plotArea = +$('inPlotArea').value;
+    const rawPlotArea = +$('inPlotArea').value;
     const roadW = +$('inRoad').value;
     const towerFloors = +$('inTowerFloors').value;
     const podPreset = PODIUM_PRESETS[+$('inPodiumScale').value];
@@ -2241,22 +2241,28 @@
       lake: $('chkLake').checked
     };
 
+    let plotArea = rawPlotArea;
     let plotW, plotD, podiumFloors, podiumH, podiumW, podiumD, podiumPlate, retailBua;
     let lrFloors, hrFloors, hasSkyLobby, lrPlate, hrPlate, towerW, towerD, officeBua;
     let fsiBua, impliedFar, roofH, crownH, bAreaPerLvl, bW, bD, bTotalArea, totalConstBua;
     let avgTowerF2F = 4.0;
+    let hasTransfer = true;
+    let transferH = 5.1;
+    let skyLobbyH = 5.6;
     let basementsCount = 2;
 
     if (useStrataSync) {
       const pL = Math.max(25, Number(proj.plotL) || 110);
       const pW = Math.max(25, Number(proj.plotW) || 95);
-      if (Math.abs(plotArea - pL * pW) < 55) {
+      if (Math.abs(rawPlotArea - pL * pW) < 2) {
         plotW = pL;
         plotD = pW;
+        plotArea = pL * pW;
       } else {
         const aspect = pL / pW;
-        plotD = Math.sqrt(plotArea / aspect);
-        plotW = plotArea / plotD;
+        plotD = Math.sqrt(rawPlotArea / aspect);
+        plotW = rawPlotArea / plotD;
+        plotArea = rawPlotArea;
       }
       podiumFloors = Math.max(1, Math.min(6, Math.round(Number(proj.podium) || 4)));
       const totalFloors = podiumFloors + towerFloors;
@@ -2289,7 +2295,10 @@
         impliedFar = fsiBua / plotArea;
       }
 
-      hasSkyLobby = eng.hasSkyLobby;
+      hasTransfer = !!eng.hasTransfer;
+      transferH = hasTransfer ? eng.transferExtra : 0;
+      hasSkyLobby = !!eng.hasSkyLobby;
+      skyLobbyH = hasSkyLobby ? 1.8 : 0;
       lrFloors = hasSkyLobby ? Math.min(12, towerFloors) : towerFloors;
       hrFloors = hasSkyLobby ? Math.max(0, towerFloors - lrFloors) : 0;
       lrPlate = Number(proj.plate) || 1550;
@@ -2301,11 +2310,18 @@
       crownH = +eng.crownH.toFixed(1);
 
       basementsCount = eng.basements;
-      bAreaPerLvl = +eng.baseAreaLvl.toFixed(1);
-      bTotalArea = +eng.totalBaseArea.toFixed(1);
-      const bScale = Math.sqrt(Math.max(0.45, Math.min(0.92, eng.baseAreaLvl / Math.max(1, plotArea))));
-      bW = +(plotW * bScale).toFixed(1);
-      bD = +(plotD * bScale).toFixed(1);
+      if (basementsCount > 0) {
+        bAreaPerLvl = +eng.baseAreaLvl.toFixed(1);
+        bTotalArea = +eng.totalBaseArea.toFixed(1);
+        const bScale = Math.sqrt(Math.max(0.45, Math.min(0.92, eng.baseAreaLvl / Math.max(1, plotArea))));
+        bW = +(plotW * bScale).toFixed(1);
+        bD = +(plotD * bScale).toFixed(1);
+      } else {
+        bAreaPerLvl = 0;
+        bTotalArea = 0;
+        bW = 0;
+        bD = 0;
+      }
       totalConstBua = +(fsiBua + bTotalArea).toFixed(1);
     } else {
       // Locked MHR-140 Reference Geometry (used in ?ref=1 or reference presets)
@@ -2319,9 +2335,12 @@
       podiumPlate = podiumW * podiumD;
       retailBua = podiumPlate * podiumFloors;
 
+      hasTransfer = true;
+      transferH = 5.1;
       lrFloors = Math.min(12, towerFloors);
       hrFloors = Math.max(0, towerFloors - 12);
       hasSkyLobby = hrFloors > 0;
+      skyLobbyH = hasSkyLobby ? 5.6 : 0;
       lrPlate = 50.4 * 33.6;
       hrPlate = 42.0 * 33.6;
       towerW = 50.4;
@@ -2330,7 +2349,7 @@
       fsiBua = retailBua + officeBua;
       impliedFar = fsiBua / plotArea;
 
-      roofH = +(podiumH + 5.1 + lrFloors * 4.0 + (hasSkyLobby ? 5.6 : 0) + hrFloors * 4.0).toFixed(1);
+      roofH = +(podiumH + transferH + lrFloors * 4.0 + skyLobbyH + hrFloors * 4.0).toFixed(1);
       crownH = +(roofH + 2.4).toFixed(1);
 
       const bRatio = 8467.2 / 10450.0;
@@ -2343,10 +2362,14 @@
 
     // Basement Parking Capacity
     const convEcs = Math.floor(bTotalArea / 32.0);
-    const stackB2Ecs = Math.floor((bAreaPerLvl / 32.0) + (bAreaPerLvl / 32.0) * 1.75);
+    const stackB2Ecs = basementsCount <= 0
+      ? 0
+      : (basementsCount === 1
+        ? Math.floor((bAreaPerLvl / 32.0) * 1.75)
+        : Math.floor(((bTotalArea - bAreaPerLvl) / 32.0) + (bAreaPerLvl / 32.0) * 1.75));
     const autoAllEcs = Math.floor((bTotalArea / 32.0) * 1.85);
     const providedEcs = parkTech === 'conv' ? convEcs : (parkTech === 'stack_b2' ? stackB2Ecs : autoAllEcs);
-    const parkModeLabel = parkTech === 'conv' ? 'Conventional (32 m²/ECS)' : (parkTech === 'stack_b2' ? 'B2 2-Tier Stackers' : 'Automated B1+B2');
+    const parkModeLabel = basementsCount <= 0 ? 'Slab-on-Grade (0B)' : (parkTech === 'conv' ? 'Conventional (32 m²/ECS)' : (parkTech === 'stack_b2' ? 'B2 2-Tier Stackers' : 'Automated B1+B2'));
 
     // Basement Fire Compartments & Smoke Extract (NBC Cl. 4.5.2)
     const maxCompArea = sprinklered ? 3000.0 : 750.0;
@@ -2375,6 +2398,7 @@
     $('lblPlotDims').textContent = `${plotW.toFixed(1)} × ${plotD.toFixed(1)} m`;
     $('lblRoad').textContent = `${roadW} m`;
     $('lblTowerFloors').textContent = `${towerFloors}F (${lrFloors} LR${hrFloors ? ' + ' + hrFloors + ' HR' : ''})`;
+    if ($('lblPodiumHead')) $('lblPodiumHead').textContent = `Podium Footprint (${podiumFloors}F, +${podiumH.toFixed(1)} m)`;
     $('lblPodiumFoot').textContent = `${podiumW.toFixed(1)} × ${podiumD.toFixed(1)} m`;
     $('lblPodiumArea').textContent = `${podiumPlate.toFixed(1)} / ${retailBua.toFixed(1)} m²`;
 
@@ -2389,8 +2413,8 @@
       : `4P + L04 + ${towerFloors}T${hasSkyLobby ? ' + L17' : ''}`;
     $('kpiGc').textContent = `${gcPct.toFixed(1)}%`;
     $('kpiMargin').textContent = `Min Margin ${minPodiumMargin.toFixed(1)} m`;
-    $('kpiComp').textContent = `${compartmentsPerLvl} × ${compSizeEach.toLocaleString()} m²`;
-    $('kpiSmoke').textContent = `${smokeExtractM3s} m³/s @ 12 ACH`;
+    $('kpiComp').textContent = basementsCount > 0 ? `${compartmentsPerLvl} × ${compSizeEach.toLocaleString()} m²` : '0 (Slab-on-Grade)';
+    $('kpiSmoke').textContent = basementsCount > 0 ? `${smokeExtractM3s} m³/s @ 12 ACH` : '0 m³/s (No Basements)';
     $('kpiEcs').textContent = `${providedEcs} ECS`;
     $('kpiParkMode').textContent = parkModeLabel;
 
@@ -2568,7 +2592,7 @@
 
     return {
       plotArea, plotW, plotD, roadW, podiumFloors, podiumH, podiumW, podiumD, podiumPlate,
-      retailBua, towerFloors, lrFloors, hrFloors, hasSkyLobby, towerW, towerD, lrPlate, hrPlate,
+      retailBua, towerFloors, lrFloors, hrFloors, hasTransfer, transferH, hasSkyLobby, skyLobbyH, avgTowerF2F, towerW, towerD, lrPlate, hrPlate,
       officeBua, fsiBua, impliedFar, roofH, crownH, bAreaPerLvl, bW, bD, bTotalArea, totalConstBua,
       convEcs, stackB2Ecs, autoAllEcs, providedEcs, parkTech, sprinklered, basementsCount, useStrataSync,
       compartmentsPerLvl, compSizeEach, smokeExtractM3s, gcPct, marginX, marginY, minPodiumMargin,
@@ -2951,48 +2975,60 @@
     const ex = cam.explode ? 10 : 0;
     const massAlpha = cam.xray ? 0.34 : 0.86;
 
-    // B1/B2 Substructure (-9.2 to 0 m)
-    addBox(0, 0, -9.2 - ex * 0.8, 0 - ex * 0.8, m.bW, m.bD,
-      isLight ? 'rgba(100, 116, 139, 0.28)' : 'rgba(148, 163, 184, 0.22)',
-      isLight ? '#475569' : '#64748b', 0.45, 1);
+    // Substructure (-cutDepth to 0 m)
+    if (m.basementsCount > 0 && m.bW > 0 && m.bD > 0) {
+      const bDepth3d = m.useStrataSync ? (m.basementsCount * 3.9 + 1.4) : 9.2;
+      addBox(0, 0, -bDepth3d - ex * 0.8, 0 - ex * 0.8, m.bW, m.bD,
+        isLight ? 'rgba(100, 116, 139, 0.28)' : 'rgba(148, 163, 184, 0.22)',
+        isLight ? '#475569' : '#64748b', 0.45, 1);
+    }
 
     // Podium (0 to podiumH)
     const podColor = c.podiumSetbackOk ? 'rgba(15, 92, 84, 0.72)' : 'rgba(239, 68, 68, 0.82)';
     addBox(0, 0, 0, m.podiumH, m.podiumW, m.podiumD, podColor, '#2FA697', massAlpha, 1.3);
-    registerHitBox('podium', 'Podium G–L03', 'RETAIL / COMMERCIAL PODIUM', `${m.podiumW.toFixed(1)}×${m.podiumD.toFixed(1)} m · +${m.podiumH.toFixed(1)} m · ${Math.round(m.retailBua).toLocaleString()} m² GFA`, 0, 0, 0, m.podiumH, m.podiumW, m.podiumD, 4);
+    registerHitBox('podium', `Podium (${m.podiumFloors}F)`, 'RETAIL / COMMERCIAL PODIUM', `${m.podiumW.toFixed(1)}×${m.podiumD.toFixed(1)} m · +${m.podiumH.toFixed(1)} m · ${Math.round(m.retailBua).toLocaleString()} m² GFA`, 0, 0, 0, m.podiumH, m.podiumW, m.podiumD, 4);
 
-    // L04 Transfer / Refuge #1 (+18.9 to +24.0 m)
+    // Transfer / Refuge Deck #1 (matches StrataEngine or MHR-140 exact vertical datum)
     const tW = m.towerW || 50.4;
     const tD = m.towerD || 33.6;
+    const f2f = m.avgTowerF2F || 4.0;
     const zL04 = m.podiumH + ex;
-    addBox(0, 0, zL04, zL04 + 5.1, tW, tD, 'rgba(239, 68, 68, 0.72)', '#ef4444', cam.xray ? 0.55 : 0.9, 1.2);
-    registerHitBox('l04_refuge', 'L04 Transfer/Refuge', 'DUAL TRANSFER & REFUGE', `+${m.podiumH.toFixed(1)} to +${(m.podiumH + 5.1).toFixed(1)} m · Open-to-air refuge + transfer girder`, 0, 0, zL04, zL04 + 5.1, tW, tD, 2);
+    let zLR0 = zL04;
+    if (m.hasTransfer && m.transferH > 0.1) {
+      addBox(0, 0, zL04, zL04 + m.transferH, tW, tD, 'rgba(239, 68, 68, 0.72)', '#ef4444', cam.xray ? 0.55 : 0.9, 1.2);
+      registerHitBox('l04_refuge', 'Transfer / Refuge Deck', 'DUAL TRANSFER & REFUGE', `+${m.podiumH.toFixed(1)} to +${(m.podiumH + m.transferH).toFixed(1)} m · Structural transfer + refuge`, 0, 0, zL04, zL04 + m.transferH, tW, tD, 2);
+      zLR0 = zL04 + m.transferH + ex * 0.6;
+    }
 
-    // Low-Rise Tower (L05-L16)
-    const zLR0 = zL04 + 5.1 + ex * 0.6;
-    const lrH = m.lrFloors * 4.0;
+    // Low-Rise Tower
+    const lrH = m.lrFloors * f2f;
     addBox(0, 0, zLR0, zLR0 + lrH, tW, tD,
       isLight ? 'rgba(51, 65, 85, 0.72)' : 'rgba(148, 163, 184, 0.68)',
       isLight ? '#1e293b' : '#cbd5e1', massAlpha, 1.1);
-    registerHitBox('low_rise', 'Low-Rise Tower', `L05–L${4 + m.lrFloors} OFFICE PLATE`, `${tW.toFixed(1)}×${tD.toFixed(1)} m · ${m.lrFloors} flrs · ${Math.round(m.lrFloors * (m.lrPlate || 1693.44)).toLocaleString()} m²`, 0, 0, zLR0, zLR0 + lrH, tW, tD, 3);
+    registerHitBox('low_rise', 'Low-Rise Tower', `${m.lrFloors}F LOWER TOWER PLATE`, `${tW.toFixed(1)}×${tD.toFixed(1)} m · ${m.lrFloors} flrs · ${Math.round(m.lrFloors * (m.lrPlate || 1693.44)).toLocaleString()} m²`, 0, 0, zLR0, zLR0 + lrH, tW, tD, 3);
 
-    // L17 Sky-Lobby / Outrigger & High-Rise Tower
+    // Sky-Lobby / Outrigger & High-Rise Tower
     let topZ = zLR0 + lrH;
     if (m.hasSkyLobby) {
       const hrW3d = m.useStrataSync ? tW * 0.9 : 42.0;
       const zL17 = topZ + ex * 0.8;
-      addBox(0, 0, zL17, zL17 + 5.6, tW, tD, 'rgba(239, 68, 68, 0.72)', '#ef4444', cam.xray ? 0.55 : 0.9, 1.2);
-      registerHitBox('l17_skylobby', 'L17 Sky-Lobby', 'OUTRIGGER & REFUGE #2', `+72.0 to +77.6 m · PHE pressure break + outrigger truss`, 0, 0, zL17, zL17 + 5.6, tW, tD, 2);
-      const zHR0 = zL17 + 5.6 + ex * 0.6;
-      const hrH = m.hrFloors * 4.0;
+      const l17H = m.skyLobbyH || 1.8;
+      addBox(0, 0, zL17, zL17 + l17H, tW, tD, 'rgba(239, 68, 68, 0.72)', '#ef4444', cam.xray ? 0.55 : 0.9, 1.2);
+      registerHitBox('l17_skylobby', 'Mid-Height Sky-Lobby', 'OUTRIGGER & REFUGE #2', `+${(m.podiumH + m.transferH + lrH).toFixed(1)} m · PHE pressure break + outrigger truss`, 0, 0, zL17, zL17 + l17H, tW, tD, 2);
+      const zHR0 = zL17 + l17H + ex * 0.6;
+      const hrH = m.hrFloors * f2f;
       const hrShift = (tW - hrW3d) / 2;
       addBox(hrShift, 0, zHR0, zHR0 + hrH, hrW3d, tD,
         isLight ? 'rgba(30, 41, 59, 0.75)' : 'rgba(203, 213, 225, 0.72)',
         isLight ? '#0f172a' : '#e2e8f0', massAlpha, 1.1);
-      registerHitBox('high_rise', 'High-Rise Tower', `L18–L${17 + m.hrFloors} SETBACK PLATE`, `${hrW3d.toFixed(1)}×${tD.toFixed(1)} m · ${m.hrFloors} flrs · Crown +${m.crownH.toFixed(1)} m`, hrShift, 0, zHR0, zHR0 + hrH, hrW3d, tD, 3);
+      registerHitBox('high_rise', 'High-Rise Tower', `${m.hrFloors}F UPPER TOWER PLATE`, `${hrW3d.toFixed(1)}×${tD.toFixed(1)} m · ${m.hrFloors} flrs · Crown +${m.crownH.toFixed(1)} m`, hrShift, 0, zHR0, zHR0 + hrH, hrW3d, tD, 3);
       // Crown (+2.4 m)
       addBox(hrShift, 0, zHR0 + hrH, zHR0 + hrH + 2.4, hrW3d, tD, 'rgba(15, 92, 84, 0.82)', '#2FA697', 0.85, 1.2);
       topZ = zHR0 + hrH + 2.4;
+    } else {
+      // Crown (+2.4 m) on towers without a mid-height sky-lobby
+      addBox(0, 0, topZ, topZ + 2.4, tW, tD, 'rgba(15, 92, 84, 0.82)', '#2FA697', 0.85, 1.2);
+      topZ = topZ + 2.4;
     }
 
     // Central RC Core (22.4 x 12.0 m) visible in X-Ray or Explode
@@ -3147,9 +3183,11 @@
       p += `<text x="${px0}" y="${py0 - 8}" fill="var(--text)" font-size="10.5" font-weight="600" font-family="Fira Code, monospace">PLOT: ${m.plotW.toFixed(1)} × ${m.plotD.toFixed(1)} m (${m.plotArea.toLocaleString()} m²)</text>`;
     }
 
-    const bwPx = m.bW * scaleP;
-    const bdPx = m.bD * scaleP;
-    p += `<rect class="svg-hit" data-tip-tag="SUBSTRUCTURE" data-tip-title="B1/B2 Basement Footprint" data-tip-meta="${m.bW.toFixed(1)}×${m.bD.toFixed(1)} m · ${m.compartmentsPerLvl}×${m.compSizeEach} m² zones" x="${cx - bwPx/2}" y="${cy - bdPx/2}" width="${bwPx}" height="${bdPx}" fill="var(--neutral-bar)" fill-opacity="0.12" stroke="var(--text-dim)" stroke-dasharray="5,4" stroke-width="1.2"/>`;
+    if (m.basementsCount > 0 && m.bW > 0 && m.bD > 0) {
+      const bwPx = m.bW * scaleP;
+      const bdPx = m.bD * scaleP;
+      p += `<rect class="svg-hit" data-tip-tag="SUBSTRUCTURE" data-tip-title="${m.basementsCount}B Basement Footprint" data-tip-meta="${m.bW.toFixed(1)}×${m.bD.toFixed(1)} m · ${m.compartmentsPerLvl}×${m.compSizeEach} m² zones" x="${cx - bwPx/2}" y="${cy - bdPx/2}" width="${bwPx}" height="${bdPx}" fill="var(--neutral-bar)" fill-opacity="0.12" stroke="var(--text-dim)" stroke-dasharray="5,4" stroke-width="1.2"/>`;
+    }
 
     const fOff = 5.0 * scaleP;
     const fx = px0 + fOff, fy = py0 + fOff, fw = Math.max(12, pw - 2 * fOff), fd = Math.max(12, pd - 2 * fOff);
@@ -3170,16 +3208,17 @@
       p += `<rect class="svg-hit" data-tip-tag="${c.name.toUpperCase()} SETBACK" data-tip-title="Podium Setback Envelope" data-tip-meta="${c.reqSetback.toFixed(1)} m all-round · Env ${c.envW.toFixed(1)}×${c.envD.toFixed(1)} m" x="${px0 + sbPx}" y="${py0 + sbPx}" width="${ew}" height="${ed}" fill="transparent" stroke="${envCol}" stroke-width="1.8" stroke-dasharray="6,3"/>`;
     }
 
-    const lrWpx = Math.min(podWpx, 50.4 * scaleP);
-    const lrDpx = Math.min(podDpx, 33.6 * scaleP);
-    p += `<rect class="svg-hit" data-tip-tag="TOWER PLATE" data-tip-title="Low-Rise Tower (50.4×33.6 m)" data-tip-meta="6×4 structural bays (8.4 m grid) · ${m.lrFloors} flrs" x="${cx - lrWpx/2}" y="${cy - lrDpx/2}" width="${lrWpx}" height="${lrDpx}" fill="var(--pass)" fill-opacity="0.16" stroke="var(--pass)" stroke-width="1.4"/>`;
+    const lrWpx = Math.min(podWpx, m.towerW * scaleP);
+    const lrDpx = Math.min(podDpx, m.towerD * scaleP);
+    p += `<rect class="svg-hit" data-tip-tag="TOWER PLATE" data-tip-title="Low-Rise Tower (${m.towerW.toFixed(1)}×${m.towerD.toFixed(1)} m)" data-tip-meta="${Math.round(m.lrPlate).toLocaleString()} m² plate · ${m.lrFloors} flrs" x="${cx - lrWpx/2}" y="${cy - lrDpx/2}" width="${lrWpx}" height="${lrDpx}" fill="var(--pass)" fill-opacity="0.16" stroke="var(--pass)" stroke-width="1.4"/>`;
     if (m.hrFloors > 0) {
-      const hrWpx = Math.min(lrWpx, 42.0 * scaleP);
-      const hrDpx = Math.min(lrDpx, 33.6 * scaleP);
-      p += `<rect class="svg-hit" data-tip-tag="UPPER TOWER" data-tip-title="High-Rise Tower (42.0×33.6 m)" data-tip-meta="1-bay (8.4 m) West setback · ${m.hrFloors} flrs" x="${cx - lrWpx/2 + (lrWpx - hrWpx)}" y="${cy - hrDpx/2}" width="${hrWpx}" height="${hrDpx}" fill="transparent" stroke="var(--text-muted)" stroke-width="1" stroke-dasharray="3,2"/>`;
+      const hrW = m.useStrataSync ? m.towerW * 0.9 : 42.0;
+      const hrWpx = Math.min(lrWpx, hrW * scaleP);
+      const hrDpx = Math.min(lrDpx, m.towerD * scaleP);
+      p += `<rect class="svg-hit" data-tip-tag="UPPER TOWER" data-tip-title="High-Rise Tower (${hrW.toFixed(1)}×${m.towerD.toFixed(1)} m)" data-tip-meta="Upper tier setback · ${m.hrFloors} flrs" x="${cx - lrWpx/2 + (lrWpx - hrWpx)}" y="${cy - hrDpx/2}" width="${hrWpx}" height="${hrDpx}" fill="transparent" stroke="var(--text-muted)" stroke-width="1" stroke-dasharray="3,2"/>`;
     }
     if (pinAllLabels) {
-      p += `<text x="${cx}" y="${cy - 4}" fill="var(--text)" font-size="10" font-weight="700" text-anchor="middle" font-family="Fira Code, monospace">TOWER 50.4×33.6m</text>`;
+      p += `<text x="${cx}" y="${cy - 4}" fill="var(--text)" font-size="10" font-weight="700" text-anchor="middle" font-family="Fira Code, monospace">TOWER ${m.towerW.toFixed(1)}×${m.towerD.toFixed(1)}m</text>`;
       p += `<text x="${cx}" y="${cy + 10}" fill="var(--text-muted)" font-size="9" text-anchor="middle" font-family="Fira Code, monospace">PODIUM ${m.podiumW.toFixed(1)}×${m.podiumD.toFixed(1)}m</text>`;
     }
 
@@ -3218,13 +3257,14 @@
           <button class="btn primary" id="btnInlineHydFix">Apply 58.8×42.0 m Fix</button>
         </div>`;
       $('btnInlineHydFix').addEventListener('click', () => {
+        podiumOverride = true;
         $('inPodiumScale').value = 1;
         syncEnhancedControls();
-        setPresetActive('btnPresetHydFix');
+        setPresetActive(m.useStrataSync ? null : 'btnPresetHydFix');
         updateAll();
       });
     } else if (!c.towerFits) {
-      $('planAlertBox').innerHTML = `<div class="callout fail"><div><strong>Tower Envelope Squeeze:</strong> ${c.reqSetback.toFixed(1)} m all-round setback leaves ${c.envW.toFixed(1)}×${c.envD.toFixed(1)} m, smaller than 50.4×33.6 m tower plate.</div></div>`;
+      $('planAlertBox').innerHTML = `<div class="callout fail"><div><strong>Tower Envelope Squeeze:</strong> ${c.reqSetback.toFixed(1)} m all-round setback leaves ${c.envW.toFixed(1)}×${c.envD.toFixed(1)} m, smaller than ${m.towerW.toFixed(1)}×${m.towerD.toFixed(1)} m tower plate.</div></div>`;
     } else {
       $('planAlertBox').innerHTML = `<div class="callout pass"><div><strong>Setback &amp; Fire Loop Compliant (${c.name}):</strong> ${m.minPodiumMargin.toFixed(1)} m podium margin clears ${c.minFireLane.toFixed(1)} m fire lane + continuous 6.0 m / 9.0 m inner-R fire tender path.</div></div>`;
     }
@@ -3232,12 +3272,13 @@
     // --- 2. VERTICAL CROSS SECTION SVG ---
     const groundY = 345;
     const scaleY = Math.min(2.1, 295 / Math.max(60, m.crownH));
-    const bDepthPx = 46;
+    const f2fSec = m.avgTowerF2F || 4.0;
+    const bDepthPx = m.basementsCount > 0 ? 46 : 12;
     const podHpx = m.podiumH * scaleY;
-    const l04Px = 5.1 * scaleY;
-    const lrHpx = m.lrFloors * 4.0 * scaleY;
-    const l17Px = m.hasSkyLobby ? 5.6 * scaleY : 0;
-    const hrHpx = m.hrFloors * 4.0 * scaleY;
+    const l04Px = (m.hasTransfer ? m.transferH : 0) * scaleY;
+    const lrHpx = m.lrFloors * f2fSec * scaleY;
+    const l17Px = m.hasSkyLobby ? (m.skyLobbyH || 1.8) * scaleY : 0;
+    const hrHpx = m.hrFloors * f2fSec * scaleY;
     const crownPx = 2.4 * scaleY;
 
     const secCx = 238;
@@ -3269,32 +3310,36 @@
     s += `</g>`;
 
     const podTopY = groundY - podHpx;
-    s += `<rect class="svg-hit" data-tip-tag="PODIUM" data-tip-title="Podium G–L03 (+${m.podiumH.toFixed(1)} m)" data-tip-meta="${m.podiumW.toFixed(1)}×${m.podiumD.toFixed(1)} m · ${Math.round(m.retailBua).toLocaleString()} m² GFA" x="${secCx - podW/2}" y="${podTopY}" width="${podW}" height="${podHpx}" fill="var(--accent)" fill-opacity="0.14" stroke="var(--accent)" stroke-width="1.6"/>`;
+    s += `<rect class="svg-hit" data-tip-tag="PODIUM" data-tip-title="Podium ${m.podiumFloors}F (+${m.podiumH.toFixed(1)} m)" data-tip-meta="${m.podiumW.toFixed(1)}×${m.podiumD.toFixed(1)} m · ${Math.round(m.retailBua).toLocaleString()} m² GFA" x="${secCx - podW/2}" y="${podTopY}" width="${podW}" height="${podHpx}" fill="var(--accent)" fill-opacity="0.14" stroke="var(--accent)" stroke-width="1.6"/>`;
     if (pinAllLabels) {
-      s += `<text x="${secCx - podW/2 + 8}" y="${podTopY + 14}" fill="var(--text)" font-size="8.5" font-weight="600" font-family="Fira Code, monospace">PODIUM G–L03 (+18.9 m)</text>`;
+      s += `<text x="${secCx - podW/2 + 8}" y="${podTopY + 14}" fill="var(--text)" font-size="8.5" font-weight="600" font-family="Fira Code, monospace">PODIUM ${m.podiumFloors}F (+${m.podiumH.toFixed(1)} m)</text>`;
     }
 
     const l04TopY = podTopY - l04Px;
-    s += `<rect class="svg-hit" data-tip-tag="REFUGE &amp; TRANSFER" data-tip-title="L04 Transfer/Refuge (+24.0 m)" data-tip-meta="5.1 m structural transfer + open-to-air refuge" x="${secCx - lrW/2}" y="${l04TopY}" width="${lrW}" height="${l04Px}" fill="var(--fail)" fill-opacity="0.45" stroke="var(--fail)" stroke-width="1.2"/>`;
-    if (pinAllLabels) {
-      s += `<text x="${secCx + lrW/2 + 8}" y="${l04TopY + l04Px/2 + 3}" fill="var(--fail)" font-size="8.2" font-weight="700" font-family="Fira Code, monospace">L04 TRANSFER / REFUGE (+24.0 m)</text>`;
+    if (l04Px > 0.5) {
+      s += `<rect class="svg-hit" data-tip-tag="REFUGE &amp; TRANSFER" data-tip-title="Transfer / Refuge (+${(m.podiumH + m.transferH).toFixed(1)} m)" data-tip-meta="Structural transfer + open-to-air refuge" x="${secCx - lrW/2}" y="${l04TopY}" width="${lrW}" height="${l04Px}" fill="var(--fail)" fill-opacity="0.45" stroke="var(--fail)" stroke-width="1.2"/>`;
+      if (pinAllLabels) {
+        s += `<text x="${secCx + lrW/2 + 8}" y="${l04TopY + l04Px/2 + 3}" fill="var(--fail)" font-size="8.2" font-weight="700" font-family="Fira Code, monospace">TRANSFER / REFUGE (+${(m.podiumH + m.transferH).toFixed(1)} m)</text>`;
+      }
     }
 
     const lrTopY = l04TopY - lrHpx;
-    s += `<rect class="svg-hit" data-tip-tag="LOW-RISE TOWER" data-tip-title="Low-Rise Tower (L05–L${4 + m.lrFloors})" data-tip-meta="50.4×33.6 m · ${m.lrFloors} flrs @ 4.0 m" x="${secCx - lrW/2}" y="${lrTopY}" width="${lrW}" height="${lrHpx}" fill="var(--card-solid)" stroke="var(--border-strong)" stroke-width="1.5"/>`;
+    s += `<rect class="svg-hit" data-tip-tag="LOW-RISE TOWER" data-tip-title="Low-Rise Tower (${m.lrFloors}F)" data-tip-meta="${m.towerW.toFixed(1)}×${m.towerD.toFixed(1)} m · ${m.lrFloors} flrs @ ${f2fSec.toFixed(2)} m" x="${secCx - lrW/2}" y="${lrTopY}" width="${lrW}" height="${lrHpx}" fill="var(--card-solid)" stroke="var(--border-strong)" stroke-width="1.5"/>`;
 
     let curTopY = lrTopY;
     if (m.hasSkyLobby) {
       curTopY = lrTopY - l17Px;
-      s += `<rect class="svg-hit" data-tip-tag="OUTRIGGER &amp; REFUGE #2" data-tip-title="L17 Sky-Lobby (+77.6 m)" data-tip-meta="5.6 m mechanical/outrigger + PHE pressure break" x="${secCx - lrW/2}" y="${curTopY}" width="${lrW}" height="${l17Px}" fill="var(--fail)" fill-opacity="0.45" stroke="var(--fail)" stroke-width="1.2"/>`;
+      const skyElev = (m.podiumH + (m.hasTransfer ? m.transferH : 0) + m.lrFloors * f2fSec + (m.skyLobbyH || 1.8)).toFixed(1);
+      s += `<rect class="svg-hit" data-tip-tag="OUTRIGGER &amp; REFUGE #2" data-tip-title="Mid-Height Sky-Lobby (+${skyElev} m)" data-tip-meta="Mechanical / outrigger + PHE pressure break" x="${secCx - lrW/2}" y="${curTopY}" width="${lrW}" height="${l17Px}" fill="var(--fail)" fill-opacity="0.45" stroke="var(--fail)" stroke-width="1.2"/>`;
       if (pinAllLabels) {
-        s += `<text x="${secCx + lrW/2 + 8}" y="${curTopY + l17Px/2 + 3}" fill="var(--fail)" font-size="8.2" font-weight="700" font-family="Fira Code, monospace">L17 SKY-LOBBY / OUTRIG (+77.6 m)</text>`;
+        s += `<text x="${secCx + lrW/2 + 8}" y="${curTopY + l17Px/2 + 3}" fill="var(--fail)" font-size="8.2" font-weight="700" font-family="Fira Code, monospace">SKY-LOBBY / OUTRIG (+${skyElev} m)</text>`;
       }
     }
 
     const hrTopY = curTopY - hrHpx;
     if (m.hrFloors > 0) {
-      s += `<rect class="svg-hit" data-tip-tag="HIGH-RISE TOWER" data-tip-title="High-Rise Tower (L18–L${17 + m.hrFloors})" data-tip-meta="42.0×33.6 m · ${m.hrFloors} flrs · Crown +${m.crownH.toFixed(1)} m" x="${secCx - hrW/2 + 13}" y="${hrTopY}" width="${hrW}" height="${hrHpx}" fill="var(--card-solid)" stroke="var(--border-strong)" stroke-width="1.5"/>`;
+      const hrWsec = m.useStrataSync ? (m.towerW * 0.9) : 42.0;
+      s += `<rect class="svg-hit" data-tip-tag="HIGH-RISE TOWER" data-tip-title="High-Rise Tower (${m.hrFloors}F)" data-tip-meta="${hrWsec.toFixed(1)}×${m.towerD.toFixed(1)} m · ${m.hrFloors} flrs · Crown +${m.crownH.toFixed(1)} m" x="${secCx - hrW/2 + 13}" y="${hrTopY}" width="${hrW}" height="${hrHpx}" fill="var(--card-solid)" stroke="var(--border-strong)" stroke-width="1.5"/>`;
     }
     const crownTopY = hrTopY - crownPx;
     s += `<rect x="${secCx - (m.hrFloors>0?hrW:lrW)/2 + (m.hrFloors>0?13:0)}" y="${crownTopY}" width="${m.hrFloors>0?hrW:lrW}" height="${crownPx}" fill="var(--border-strong)"/>`;

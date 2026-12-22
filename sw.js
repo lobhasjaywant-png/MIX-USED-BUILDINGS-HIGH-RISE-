@@ -1,4 +1,4 @@
-const CACHE_NAME = "strata-india-v3";
+const CACHE_NAME = "strata-india-v4";
 const CORE_ASSETS = [
   "./index.html",
   "./studio.html",

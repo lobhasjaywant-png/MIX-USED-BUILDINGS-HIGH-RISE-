@@ -238,7 +238,7 @@ async function run() {
     })`);
 
     // 4. Sub-simulator hydration & StrataEngine parity check (Track 06)
-    await visit("06_Building_Codes_Compliance/03_4City_Compliance_Feasibility_Visualizer.html", 800);
+    await visit("06_Building_Codes_Compliance/03_4City_Compliance_Feasibility_Visualizer.html?tab=tab-site", 850);
     results.hydrationChecks.track06 = await cdp.evalExpr(`(() => {
       const proj = JSON.parse(localStorage.getItem("strata-project") || "null");
       const farTxt = (document.getElementById("kpiFar") || {}).textContent || "";
@@ -249,27 +249,44 @@ async function run() {
       const t6Crown = hMatches.length >= 2 ? parseFloat(hMatches[1]) : null;
       const studioFar = proj && proj.computed ? Number(proj.computed.far) : null;
       const studioCrown = proj && proj.computed ? Number(proj.computed.crownH) : null;
+      // Also verify Hyderabad inline podium fix button works in Studio-synced mode
+      const hydCityBtn = document.querySelector('[data-sim-city="hyderabad"]');
+      let hydInlineFixWorked = true;
+      if (hydCityBtn) {
+        hydCityBtn.click();
+        const fixBtn = document.getElementById("btnInlineHydFix");
+        if (fixBtn) {
+          fixBtn.click();
+          const after = window.__mhr140Compute();
+          hydInlineFixWorked = Math.abs(after.podiumW - 58.8) < 0.2 && Math.abs(after.podiumD - 42.0) < 0.2;
+        }
+      }
       return {
         stripPresent: !!document.querySelector(".ag-project-strip"),
         towerFloors: document.getElementById("inTowerFloors") ? document.getElementById("inTowerFloors").value : null,
         t6Far, studioFar, farDelta: (t6Far !== null && studioFar !== null) ? +Math.abs(t6Far - studioFar).toFixed(3) : null,
-        t6Crown, studioCrown, crownDelta: (t6Crown !== null && studioCrown !== null) ? +Math.abs(t6Crown - studioCrown).toFixed(2) : null
+        t6Crown, studioCrown, crownDelta: (t6Crown !== null && studioCrown !== null) ? +Math.abs(t6Crown - studioCrown).toFixed(2) : null,
+        hydInlineFixWorked
       };
     })()`);
 
-    // 4b. Learn platform guide dropdown match check
+    // 4b. Learn platform guide dropdown & dark-mode theme toggle label check
     const guideDoc = fs.existsSync(path.join(targetDir, "HOW_IT_WORKS.md")) ? "HOW_IT_WORKS.md" : "APP_ARCHITECTURE_AND_GUIDE.md";
+    await cdp.evalExpr(`localStorage.setItem("mhr140-theme", "dark");`);
     await visit("learn.html?doc=" + encodeURIComponent(guideDoc), 700);
     results.hydrationChecks.learnGuide = await cdp.evalExpr(`(() => {
       const sel = document.getElementById("chapterSelect");
       const opt = sel && sel.options[sel.selectedIndex];
       const badge = (document.getElementById("trackBadge") || {}).textContent || "";
       const mdLen = ((document.getElementById("mdContent") || {}).textContent || "").trim().length;
+      const darkThemeBtnLabel = (document.getElementById("themeLabel") || {}).textContent || "";
+      localStorage.setItem("mhr140-theme", "light");
       return {
         selectedValue: sel ? sel.value : null,
         selectedLabel: opt ? opt.textContent : null,
         badge,
-        mdLen
+        mdLen,
+        darkThemeBtnLabel
       };
     })()`);
 
@@ -314,8 +331,10 @@ async function run() {
       results.hydrationChecks.track06.stripPresent &&
       results.hydrationChecks.track06.farDelta !== null && results.hydrationChecks.track06.farDelta <= 0.01 &&
       results.hydrationChecks.track06.crownDelta !== null && results.hydrationChecks.track06.crownDelta <= 0.15 &&
+      results.hydrationChecks.track06.hydInlineFixWorked &&
       results.hydrationChecks.learnGuide.selectedValue === guideDoc &&
       results.hydrationChecks.learnGuide.selectedLabel && results.hydrationChecks.learnGuide.selectedLabel.includes("Platform Guide") &&
+      results.hydrationChecks.learnGuide.darkThemeBtnLabel === "Light Mode" &&
       results.hydrationChecks.learnGuide.mdLen > 200;
     if (!ok) process.exit(1);
   } finally {

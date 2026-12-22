@@ -91,11 +91,11 @@ def audit_city(city: str, args) -> dict:
         ecs_o = min(1500.0, office_bua) / 37.5 + max(0.0, office_bua - 1500.0) / 75.0
         req_ecs = math.ceil((ecs_r + ecs_o) * 1.10)
         refuge_count = len(list(range(6, args.podium_floors + args.tower_floors, 7)))
-        hrc_trigger = total_height > 120.0
+        hrc_trigger = total_height > 70.0
         seismic, wind, climate = "Zone III (Z=0.16)", "44 m/s (Zone 3)", "Warm-Humid"
         podium_setback_ok = min_podium_margin >= min_fire_lane
     elif city == "ahmedabad":
-        max_fsi = 5.40 if args.road_w >= 36 else (4.00 if args.road_w >= 30 else 2.70)
+        max_fsi = 5.40 if args.road_w >= 36 else (4.00 if args.road_w >= 24 else (2.70 if args.road_w >= 18 else 2.25))
         max_gc = 0.40
         req_setback = 12.0 if total_height > 45 else (9.0 if total_height > 25 else 6.0)
         min_fire_lane = 6.0

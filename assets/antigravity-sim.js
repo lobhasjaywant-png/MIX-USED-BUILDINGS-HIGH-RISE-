@@ -111,7 +111,7 @@
     if (document.querySelector('a[href="../index.html"], a.back-link, a.lg-back-pill')) return;
     const bar = document.createElement("div");
     bar.className = "lg-back-bar";
-    bar.innerHTML = '<a class="lg-back-pill" href="../index.html" aria-label="Back to Home"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg><span>Home</span></a>';
+    bar.innerHTML = '<a class="lg-back-pill" href="../index.html" aria-label="Back to Overview"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg><span>Overview</span></a>';
     document.body.classList.add("has-lg-back");
     document.body.appendChild(bar);
   }
@@ -667,13 +667,24 @@
     }
     // Track 06
     setRange("inPlotArea", c.plotArea);
-    setRange("inTowerFloors", Math.max(4, (Number(proj.floors) || 32) - (Number(proj.podium) || 4)));
+    setRange("inTowerFloors", Math.max(1, (Number(proj.floors) || 32) - (Number(proj.podium) || 4)));
     const roadSel = document.getElementById("inRoad");
     if (roadSel && roadSel.tagName === "SELECT" && Number.isFinite(Number(proj.road))) {
-      const roadOpts = Array.from(roadSel.options).map(o => parseFloat(o.value)).filter(Number.isFinite);
-      if (roadOpts.length) {
-        const nearest = roadOpts.reduce((best, cur) => Math.abs(cur - proj.road) < Math.abs(best - proj.road) ? cur : best, roadOpts[0]);
-        setExactSelect("inRoad", nearest);
+      const roadVal = Math.round(Number(proj.road));
+      const existing = Array.from(roadSel.options).find(o => !o.dataset.agSyncedRoad && parseFloat(o.value) === roadVal);
+      if (existing) {
+        roadSel.querySelectorAll('option[data-ag-synced-road="1"]').forEach(o => o.remove());
+        setExactSelect("inRoad", existing.value);
+      } else {
+        let dyn = roadSel.querySelector('option[data-ag-synced-road="1"]');
+        if (!dyn) {
+          dyn = document.createElement("option");
+          dyn.dataset.agSyncedRoad = "1";
+          roadSel.appendChild(dyn);
+        }
+        dyn.value = String(roadVal);
+        dyn.textContent = `${roadVal} m (Synced from Studio)`;
+        setExactSelect("inRoad", String(roadVal));
       }
     }
     // Track 07

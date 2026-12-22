@@ -17,7 +17,7 @@ export function probeDirectory(baseDir, { isPublic = false } = {}) {
   const htmlFiles = files.filter((f) => f.endsWith(".html"));
   const cssFiles = files.filter((f) => f.endsWith(".css"));
   const jsFiles = files.filter((f) => f.endsWith(".js") && !f.includes(`${path.sep}vendor${path.sep}`));
-  const LEGACY_MAROON_RE = /#(7a0e1e|9e1428|630816|4e0611|4a0611|520713|8c1124|d9384f|f06477|fff8f9|fff9fa|f6ecee|f6f2f1|d2bcc1|8a6b70|7a6468|5f4d50|b89ea4|0c0708|1a1113)\b/gi;
+  const LEGACY_MAROON_RE = /#(7a0e1e|9e1428|630816|4e0611|4a0611|520713|8c1124|d9384f|f06477|fff8f9|fff9fa|f6ecee|f6f2f1|d2bcc1|8a6b70|7a6468|5f4d50|b89ea4|0c0708|1a1113)\b|rgba?\(\s*(?:122\s*,\s*14\s*,\s*30|158\s*,\s*20\s*,\s*40|99\s*,\s*8\s*,\s*22|140\s*,\s*17\s*,\s*36|217\s*,\s*56\s*,\s*79|240\s*,\s*100\s*,\s*119)\b/gi;
   const res = {
     totalHtml: htmlFiles.length,
     jsSyntaxErrors: [],
