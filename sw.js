@@ -1,4 +1,4 @@
-const CACHE_NAME = "strata-india-v1";
+const CACHE_NAME = "strata-india-v3";
 const CORE_ASSETS = [
   "./index.html",
   "./studio.html",
@@ -10,6 +10,7 @@ const CORE_ASSETS = [
   "./manifest.json",
   "./assets/antigravity-sim.css",
   "./assets/antigravity-sim.js",
+  "./assets/strata-engine.js",
   "./assets/three-hero.js",
   "./assets/vendor/three.module.js",
   "./assets/og-card.png"

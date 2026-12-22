@@ -15,11 +15,15 @@ function walk(dir, out = []) {
 export function probeDirectory(baseDir, { isPublic = false } = {}) {
   const files = walk(baseDir);
   const htmlFiles = files.filter((f) => f.endsWith(".html"));
+  const cssFiles = files.filter((f) => f.endsWith(".css"));
+  const jsFiles = files.filter((f) => f.endsWith(".js") && !f.includes(`${path.sep}vendor${path.sep}`));
+  const LEGACY_MAROON_RE = /#(7a0e1e|9e1428|630816|4e0611|4a0611|520713|8c1124|d9384f|f06477|fff8f9|fff9fa|f6ecee|f6f2f1|d2bcc1|8a6b70|7a6468|5f4d50|b89ea4|0c0708|1a1113)\b/gi;
   const res = {
     totalHtml: htmlFiles.length,
     jsSyntaxErrors: [],
     brokenLinks: [],
     blueHexLeaks: [],
+    legacyMaroonHexLeaks: [],
     transitionAll: [],
     sanitizeHits: [],
     targetBlankNoRel: [],
@@ -28,13 +32,23 @@ export function probeDirectory(baseDir, { isPublic = false } = {}) {
     subSimsTotal: 0
   };
 
-  // Validate shared antigravity-sim.js
-  const simJsPath = path.join(baseDir, "assets", "antigravity-sim.js");
+  // Validate shared assets/antigravity-sim.js and assets/strata-engine.js
   let sharedHasProjectSync = false;
-  if (fs.existsSync(simJsPath)) {
-    const js = fs.readFileSync(simJsPath, "utf8");
-    try { new vm.Script(js); } catch (e) { res.jsSyntaxErrors.push({ rel: "assets/antigravity-sim.js", err: e.message }); }
-    sharedHasProjectSync = js.includes("strata-project");
+  for (const relJs of ["assets/antigravity-sim.js", "assets/strata-engine.js"]) {
+    const jsPath = path.join(baseDir, relJs);
+    if (fs.existsSync(jsPath)) {
+      const js = fs.readFileSync(jsPath, "utf8");
+      try { new vm.Script(js); } catch (e) { res.jsSyntaxErrors.push({ rel: relJs, err: e.message }); }
+      if (relJs === "assets/antigravity-sim.js") sharedHasProjectSync = js.includes("strata-project");
+    }
+  }
+
+  for (const fp of [...cssFiles, ...jsFiles]) {
+    const rel = path.relative(baseDir, fp).replace(/\\/g, "/");
+    if (rel.startsWith("scripts/")) continue;
+    const txt = fs.readFileSync(fp, "utf8");
+    const maroon = txt.match(LEGACY_MAROON_RE);
+    if (maroon) res.legacyMaroonHexLeaks.push({ rel, count: maroon.length, hits: [...new Set(maroon.map(x => x.toLowerCase()))] });
   }
 
   for (const fp of htmlFiles) {
@@ -57,6 +71,9 @@ export function probeDirectory(baseDir, { isPublic = false } = {}) {
     const styleBlocks = [...html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)].map((m) => m[1]).join("\n");
     const blues = styleBlocks.match(/#(0052cc|0071e3|2563eb|3b82f6|1d4ed8|0284c7|0ea5e9|38bdf8|60a5fa)/gi);
     if (blues) res.blueHexLeaks.push({ rel, count: blues.length });
+
+    const maroonHtml = html.match(LEGACY_MAROON_RE);
+    if (maroonHtml) res.legacyMaroonHexLeaks.push({ rel, count: maroonHtml.length, hits: [...new Set(maroonHtml.map(x => x.toLowerCase()))] });
 
     const transAll = styleBlocks.match(/transition:\s*all\b/gi);
     if (transAll) res.transitionAll.push({ rel, count: transAll.length });
@@ -98,6 +115,7 @@ const failed =
   report.jsSyntaxErrors.length ||
   report.brokenLinks.length ||
   report.blueHexLeaks.length ||
+  report.legacyMaroonHexLeaks.length ||
   report.transitionAll.length ||
   report.sanitizeHits.length ||
   report.targetBlankNoRel.length ||

@@ -16,21 +16,21 @@
     --input: rgba(11, 13, 18, 0.85);
     --border: rgba(255, 255, 255, 0.11);
     --border-strong: rgba(255, 255, 255, 0.24);
-    --text: #FCF9F9;
+    --text: #EEF2F1;
     --text-muted: #a1a1aa;
     --text-dim: #8b94a5;
-    --accent: #D9384F;
-    --accent-soft: rgba(217, 56, 79, 0.14);
-    --accent-border: rgba(217, 56, 79, 0.45);
+    --accent: #2FA697;
+    --accent-soft: rgba(47, 166, 151, 0.14);
+    --accent-border: rgba(47, 166, 151, 0.45);
     --pass: #10b981;
     --pass-soft: rgba(16, 185, 129, 0.14);
     --warn: #f59e0b;
     --warn-soft: rgba(245, 158, 11, 0.14);
     --fail: #ef4444;
     --fail-soft: rgba(239, 68, 68, 0.14);
-    --sky: #D9384F;
-    --sky-soft: rgba(217, 56, 79, 0.14);
-    --neutral-bar: #7A6468;
+    --sky: #2FA697;
+    --sky-soft: rgba(47, 166, 151, 0.14);
+    --neutral-bar: #647472;
     --grid-line: rgba(250, 250, 250, 0.045);
     --glass-shadow: 0 18px 40px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.06);
     --font-display: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -39,30 +39,30 @@
   }
 
   html[data-theme="light"] {
-    --bg: #F6F2F1;
+    --bg: #F7F8F7;
     --surface: rgba(255, 255, 255, 0.72);
     --card: rgba(255, 255, 255, 0.70);
     --card-solid: #ffffff;
     --input: rgba(255, 255, 255, 0.62);
-    --border: rgba(42, 14, 19, 0.10);
-    --border-strong: rgba(42, 14, 19, 0.22);
+    --border: rgba(20, 25, 24, 0.10);
+    --border-strong: rgba(20, 25, 24, 0.22);
     --text: #18181B;
     --text-muted: #52525B;
     --text-dim: #71717A;
-    --accent: #7A0E1E;
-    --accent-soft: rgba(122, 14, 30, 0.11);
-    --accent-border: rgba(122, 14, 30, 0.42);
+    --accent: #0F5C54;
+    --accent-soft: rgba(15, 92, 84, 0.11);
+    --accent-border: rgba(15, 92, 84, 0.42);
     --pass: #15803D;
     --pass-soft: rgba(21, 128, 61, 0.11);
     --warn: #b45309;
     --warn-soft: rgba(180, 83, 9, 0.11);
     --fail: #dc2626;
     --fail-soft: rgba(220, 38, 38, 0.10);
-    --sky: #8C1224;
-    --sky-soft: rgba(140, 18, 36, 0.11);
-    --neutral-bar: #7A6468;
-    --grid-line: rgba(42, 14, 19, 0.045);
-    --glass-shadow: 0 12px 32px rgba(42, 14, 19, 0.06), 0 2px 6px rgba(42, 14, 19, 0.04), inset 0 1.5px 1px rgba(255, 255, 255, 0.96);
+    --sky: #0B4741;
+    --sky-soft: rgba(15, 92, 84, 0.11);
+    --neutral-bar: #647472;
+    --grid-line: rgba(20, 25, 24, 0.045);
+    --glass-shadow: 0 12px 32px rgba(20, 25, 24, 0.06), 0 2px 6px rgba(20, 25, 24, 0.04), inset 0 1.5px 1px rgba(255, 255, 255, 0.96);
   }
 
   * {
@@ -292,9 +292,9 @@
 
   input[type="range"] {
     width: 100%;
-    min-height: 28px;
+    height: 4px;
     accent-color: var(--accent);
-    margin: 2px 0;
+    margin: 10px 0;
   }
 
   select {
@@ -722,7 +722,7 @@
     position: relative;
     border: 1px solid var(--border);
     border-radius: 10px;
-    background: radial-gradient(circle at 50% 35%, rgba(217, 56, 79, 0.08), transparent 65%), var(--input);
+    background: radial-gradient(circle at 50% 35%, rgba(47, 166, 151, 0.08), transparent 65%), var(--input);
     overflow: hidden;
   }
 
@@ -1240,6 +1240,7 @@
 
 <!-- ANTIGRAVITY_SIM_HEAD_START -->
 <link rel="stylesheet" href="../assets/antigravity-sim.css">
+<script src="../assets/strata-engine.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
 <script src="../assets/antigravity-sim.js" defer></script>
@@ -1286,7 +1287,7 @@
       </div>
       <div class="field">
         <div class="field-row"><span>Plot Area (110:95 Aspect)</span><span class="field-val" id="lblPlotArea">10,450 m²</span></div>
-        <input id="inPlotArea" type="range" min="4500" max="20000" step="50" value="10450" />
+        <input id="inPlotArea" type="range" min="1500" max="60000" step="50" value="10450" />
         <div class="field-row" style="margin-top:4px; font-size:12.5px;">
           <span>Dimensions (W × D)</span>
           <span class="field-val" id="lblPlotDims">110.0 × 95.0 m</span>
@@ -1313,7 +1314,7 @@
       </div>
       <div class="field">
         <div class="field-row"><span>Habitable Tower Floors</span><span class="field-val" id="lblTowerFloors">27F (12 LR + 15 HR)</span></div>
-        <input id="inTowerFloors" type="range" min="8" max="36" step="1" value="27" />
+        <input id="inTowerFloors" type="range" min="4" max="56" step="1" value="27" />
       </div>
       <div class="field">
         <div class="field-row"><span>Podium Footprint (4F, +18.9 m)</span><span class="field-val" id="lblPodiumFoot">67.2 × 50.4 m</span></div>
@@ -1475,7 +1476,7 @@
         <div class="flag-strip">
           <div class="flag-box">
             <strong style="color:var(--pass);">STATUTORY CODE CLAUSES (VERIFIED)</strong>
-            DCPR 2034 Reg 33(19)+31(3) (6.00 FSI, 7th-flr refuge, HRC &gt;120 m) · CGDCR 2017 (5.40 CBD, STC &gt;=70 m) · GO 168 Rule 7 Table IV setbacks · BBMP RMP 2015 (3.25 cap, 16 m max setback) · NBC 2016 Pt 4 Cl. 4.5.2 (3,000 m²), Cl. 4.6/4.7 (6.0 m / R=9.0 m fire loop).
+            DCPR 2034 Reg 33(19)+31(3) (6.00 FSI, 7th-flr refuge, HRC &gt;70 m / Peer &gt;120 m) · CGDCR 2017 (5.40 CBD, STC &gt;=70 m) · GO 168 Rule 7 Table IV setbacks · BBMP RMP 2015 (3.25 cap, 16 m max setback) · NBC 2016 Pt 4 Cl. 4.5.2 (3,000 m²), Cl. 4.6/4.7 (6.0 m / R=9.0 m fire loop).
           </div>
           <div class="flag-box">
             <strong style="color:var(--sky);">PARAMETRIC DESIGN ASSUMPTIONS (MHR-140)</strong>
@@ -1675,7 +1676,7 @@
                 <td><strong>Mumbai</strong></td>
                 <td>MCGM / BMC (AutoDCR)</td>
                 <td class="mono">IOD &rarr; Plinth CC &rarr; Superstructure CC &rarr; OC</td>
-                <td>Mumbai Fire Brigade (CFO), <strong>HRC (&gt;120 m)</strong>, MCZMA, MMRDA/MMRCL</td>
+                <td>Mumbai Fire Brigade (CFO), <strong>HRC (&gt;70 m) / Peer (&gt;120 m)</strong>, MCZMA, MMRDA/MMRCL</td>
                 <td>Maharashtra ECBC 2018; SEIAA 8(a)</td>
               </tr>
               <tr>
@@ -1729,6 +1730,10 @@
 
   // State
   let simCityKey = 'mumbai';
+  let refModeOverride = (() => {
+    try { return new URLSearchParams(window.location.search).get('ref') === '1'; } catch (_) { return false; }
+  })();
+  let podiumOverride = false;
   let animRunning = !prefersReduced;
   let animPhase = 0;
   let activeAuthFilter = 'ALL';
@@ -1737,6 +1742,15 @@
   let pinAllLabels = false;
   let hitRegions = [];
   window.__mhr140HitRegions = hitRegions;
+
+  function getActiveStudioProject() {
+    if (refModeOverride) return null;
+    try {
+      const raw = localStorage.getItem('strata-project');
+      const parsed = raw ? JSON.parse(raw) : null;
+      return (parsed && typeof parsed === 'object' && parsed.city) ? parsed : null;
+    } catch (_) { return null; }
+  }
 
   // 3D Orbit Camera State
   const cam = {
@@ -1768,8 +1782,9 @@
   ];
   let isSyncing = false;
   inputIds.forEach(id => {
-    const onUserEdit = () => {
+    const onUserEdit = (ev) => {
       if (isSyncing) return;
+      if (id === 'inPodiumScale' && ev && ev.isTrusted) podiumOverride = true;
       setPresetActive(null);
       updateAll();
     };
@@ -1793,6 +1808,7 @@
 
   document.querySelectorAll('[data-pod-idx]').forEach(btn => {
     btn.addEventListener('click', () => {
+      podiumOverride = true;
       $('inPodiumScale').value = btn.dataset.podIdx;
       setPresetActive(null);
       syncEnhancedControls();
@@ -1807,6 +1823,8 @@
   }
 
   $('btnPresetMHR140').addEventListener('click', () => {
+    refModeOverride = true;
+    podiumOverride = true;
     $('inPlotArea').value = 10450;
     $('inRoad').value = '36';
     $('inTowerFloors').value = 27;
@@ -1824,6 +1842,8 @@
   });
 
   $('btnPresetHydFix').addEventListener('click', () => {
+    refModeOverride = true;
+    podiumOverride = true;
     $('inPlotArea').value = 10450;
     $('inRoad').value = '36';
     $('inTowerFloors').value = 27;
@@ -1839,6 +1859,8 @@
   });
 
   $('btnPresetBlrScale').addEventListener('click', () => {
+    refModeOverride = true;
+    podiumOverride = true;
     $('inPlotArea').value = 10450;
     $('inRoad').value = '36';
     $('inTowerFloors').value = 12;
@@ -2200,10 +2222,11 @@
   }
 
   function computeModel() {
+    const SE = window.StrataEngine || null;
+    const proj = getActiveStudioProject();
+    const useStrataSync = !!(proj && SE);
+
     const plotArea = +$('inPlotArea').value;
-    const aspect = 110.0 / 95.0;
-    const plotD = Math.sqrt(plotArea / aspect);
-    const plotW = plotArea / plotD;
     const roadW = +$('inRoad').value;
     const towerFloors = +$('inTowerFloors').value;
     const podPreset = PODIUM_PRESETS[+$('inPodiumScale').value];
@@ -2218,35 +2241,105 @@
       lake: $('chkLake').checked
     };
 
-    // Podium (G-L03, 4 floors: 5.4 + 4.5 + 4.5 + 4.5 = 18.9 m)
-    const podiumFloors = 4;
-    const podiumH = 18.9;
-    const podiumW = podPreset.w;
-    const podiumD = podPreset.d;
-    const podiumPlate = podiumW * podiumD;
-    const retailBua = podiumPlate * podiumFloors;
+    let plotW, plotD, podiumFloors, podiumH, podiumW, podiumD, podiumPlate, retailBua;
+    let lrFloors, hrFloors, hasSkyLobby, lrPlate, hrPlate, towerW, towerD, officeBua;
+    let fsiBua, impliedFar, roofH, crownH, bAreaPerLvl, bW, bD, bTotalArea, totalConstBua;
+    let avgTowerF2F = 4.0;
+    let basementsCount = 2;
 
-    // Transfer L04 (+18.9 to +24.0 = 5.1 m) + Low-Rise (up to 12F @ 50.4x33.6 = 1,693.44 m2)
-    // + Sky-Lobby L17 (5.6 m if >12F) + High-Rise (remaining @ 42.0x33.6 = 1,411.20 m2)
-    const lrFloors = Math.min(12, towerFloors);
-    const hrFloors = Math.max(0, towerFloors - 12);
-    const hasSkyLobby = hrFloors > 0;
-    const lrPlate = 50.4 * 33.6;
-    const hrPlate = 42.0 * 33.6;
-    const officeBua = lrFloors * lrPlate + hrFloors * hrPlate;
-    const fsiBua = retailBua + officeBua;
-    const impliedFar = fsiBua / plotArea;
+    if (useStrataSync) {
+      const pL = Math.max(25, Number(proj.plotL) || 110);
+      const pW = Math.max(25, Number(proj.plotW) || 95);
+      if (Math.abs(plotArea - pL * pW) < 55) {
+        plotW = pL;
+        plotD = pW;
+      } else {
+        const aspect = pL / pW;
+        plotD = Math.sqrt(plotArea / aspect);
+        plotW = plotArea / plotD;
+      }
+      podiumFloors = Math.max(1, Math.min(6, Math.round(Number(proj.podium) || 4)));
+      const totalFloors = podiumFloors + towerFloors;
+      const eng = SE.computeMetrics(Object.assign({}, proj, {
+        city: proj.city || simCityKey,
+        plotL: plotW,
+        plotW: plotD,
+        plotAreaOverride: plotArea,
+        road: roadW,
+        floors: totalFloors,
+        podium: podiumFloors
+      }));
 
-    const roofH = +(podiumH + 5.1 + lrFloors * 4.0 + (hasSkyLobby ? 5.6 : 0) + hrFloors * 4.0).toFixed(1);
-    const crownH = +(roofH + 2.4).toFixed(1);
+      podiumH = +eng.podiumH.toFixed(1);
+      if (!podiumOverride) {
+        podiumW = +eng.podW.toFixed(1);
+        podiumD = +eng.podD.toFixed(1);
+        podiumPlate = eng.podiumPlate;
+        retailBua = podiumFloors * podiumPlate;
+        officeBua = towerFloors * (Number(proj.plate) || 1550);
+        fsiBua = eng.gfa;
+        impliedFar = eng.far;
+      } else {
+        podiumW = podPreset.w;
+        podiumD = podPreset.d;
+        podiumPlate = podiumW * podiumD;
+        retailBua = podiumFloors * podiumPlate;
+        officeBua = towerFloors * (Number(proj.plate) || 1550);
+        fsiBua = retailBua + officeBua;
+        impliedFar = fsiBua / plotArea;
+      }
 
-    // 2-Level Basement B1/B2 (100.8 x 84.0 = 8,467.2 m2/lvl at 10,450 m2 plot)
-    const bRatio = 8467.2 / 10450.0;
-    const bAreaPerLvl = +(plotArea * bRatio).toFixed(1);
-    const bW = +(plotW * (100.8 / 110.0)).toFixed(1);
-    const bD = +(plotD * (84.0 / 95.0)).toFixed(1);
-    const bTotalArea = +(bAreaPerLvl * 2).toFixed(1);
-    const totalConstBua = +(fsiBua + bTotalArea).toFixed(1);
+      hasSkyLobby = eng.hasSkyLobby;
+      lrFloors = hasSkyLobby ? Math.min(12, towerFloors) : towerFloors;
+      hrFloors = hasSkyLobby ? Math.max(0, towerFloors - lrFloors) : 0;
+      lrPlate = Number(proj.plate) || 1550;
+      hrPlate = lrPlate;
+      towerW = +eng.towerW.toFixed(1);
+      towerD = +eng.towerD.toFixed(1);
+      avgTowerF2F = eng.avgTowerF2F || 4.0;
+      roofH = +eng.heightRoof.toFixed(1);
+      crownH = +eng.crownH.toFixed(1);
+
+      basementsCount = eng.basements;
+      bAreaPerLvl = +eng.baseAreaLvl.toFixed(1);
+      bTotalArea = +eng.totalBaseArea.toFixed(1);
+      const bScale = Math.sqrt(Math.max(0.45, Math.min(0.92, eng.baseAreaLvl / Math.max(1, plotArea))));
+      bW = +(plotW * bScale).toFixed(1);
+      bD = +(plotD * bScale).toFixed(1);
+      totalConstBua = +(fsiBua + bTotalArea).toFixed(1);
+    } else {
+      // Locked MHR-140 Reference Geometry (used in ?ref=1 or reference presets)
+      const aspect = 110.0 / 95.0;
+      plotD = Math.sqrt(plotArea / aspect);
+      plotW = plotArea / plotD;
+      podiumFloors = 4;
+      podiumH = 18.9;
+      podiumW = podPreset.w;
+      podiumD = podPreset.d;
+      podiumPlate = podiumW * podiumD;
+      retailBua = podiumPlate * podiumFloors;
+
+      lrFloors = Math.min(12, towerFloors);
+      hrFloors = Math.max(0, towerFloors - 12);
+      hasSkyLobby = hrFloors > 0;
+      lrPlate = 50.4 * 33.6;
+      hrPlate = 42.0 * 33.6;
+      towerW = 50.4;
+      towerD = 33.6;
+      officeBua = lrFloors * lrPlate + hrFloors * hrPlate;
+      fsiBua = retailBua + officeBua;
+      impliedFar = fsiBua / plotArea;
+
+      roofH = +(podiumH + 5.1 + lrFloors * 4.0 + (hasSkyLobby ? 5.6 : 0) + hrFloors * 4.0).toFixed(1);
+      crownH = +(roofH + 2.4).toFixed(1);
+
+      const bRatio = 8467.2 / 10450.0;
+      bAreaPerLvl = +(plotArea * bRatio).toFixed(1);
+      bW = +(plotW * (100.8 / 110.0)).toFixed(1);
+      bD = +(plotD * (84.0 / 95.0)).toFixed(1);
+      bTotalArea = +(bAreaPerLvl * 2).toFixed(1);
+      totalConstBua = +(fsiBua + bTotalArea).toFixed(1);
+    }
 
     // Basement Parking Capacity
     const convEcs = Math.floor(bTotalArea / 32.0);
@@ -2257,9 +2350,9 @@
 
     // Basement Fire Compartments & Smoke Extract (NBC Cl. 4.5.2)
     const maxCompArea = sprinklered ? 3000.0 : 750.0;
-    const compartmentsPerLvl = Math.ceil(bAreaPerLvl / maxCompArea);
-    const compSizeEach = +(bAreaPerLvl / compartmentsPerLvl).toFixed(1);
-    const smokeExtractM3s = +((bAreaPerLvl * 3.7 * 12.0) / 3600.0).toFixed(1);
+    const compartmentsPerLvl = bAreaPerLvl > 0 ? Math.ceil(bAreaPerLvl / maxCompArea) : 0;
+    const compSizeEach = compartmentsPerLvl > 0 ? +(bAreaPerLvl / compartmentsPerLvl).toFixed(1) : 0;
+    const smokeExtractM3s = bAreaPerLvl > 0 ? +((bAreaPerLvl * 3.7 * 12.0) / 3600.0).toFixed(1) : 0;
 
     // Margins & Ground Coverage
     const gcPct = +((podiumPlate / plotArea) * 100.0).toFixed(1);
@@ -2291,7 +2384,9 @@
     $('kpiBua').textContent = `${totalConstBua.toLocaleString(undefined, {minimumFractionDigits:1, maximumFractionDigits:1})} m²`;
     $('kpiEia').textContent = eiaCat;
     $('kpiHeight').textContent = `${roofH.toFixed(1)} / ${crownH.toFixed(1)} m`;
-    $('kpiStoreys').textContent = `4P + L04 + ${towerFloors}T${hasSkyLobby ? ' + L17' : ''}`;
+    $('kpiStoreys').textContent = useStrataSync
+      ? `${podiumFloors}P + ${towerFloors}T (${podiumFloors + towerFloors}F${hasSkyLobby ? ' · L17' : ''})`
+      : `4P + L04 + ${towerFloors}T${hasSkyLobby ? ' + L17' : ''}`;
     $('kpiGc').textContent = `${gcPct.toFixed(1)}%`;
     $('kpiMargin').textContent = `Min Margin ${minPodiumMargin.toFixed(1)} m`;
     $('kpiComp').textContent = `${compartmentsPerLvl} × ${compSizeEach.toLocaleString()} m²`;
@@ -2299,15 +2394,18 @@
     $('kpiEcs').textContent = `${providedEcs} ECS`;
     $('kpiParkMode').textContent = parkModeLabel;
 
-    // 4-City Rules (100% parity with 04_India_HighRise_Code_Solver.py)
-    const mumBasePerm = roadW >= 27 ? 5.0 : (roadW >= 18 ? 4.0 : 3.0);
-    const mumMaxFar = +(mumBasePerm * 1.20).toFixed(2);
+    // 4-City Rules routed through StrataEngine single source of truth
+    const mumMeta = SE && SE.CITY_MAP ? SE.CITY_MAP.mumbai : null;
+    const ahdMeta = SE && SE.CITY_MAP ? SE.CITY_MAP.ahmedabad : null;
+    const hydMeta = SE && SE.CITY_MAP ? SE.CITY_MAP.hyderabad : null;
+    const blrMeta = SE && SE.CITY_MAP ? SE.CITY_MAP.bengaluru : null;
+
+    const mumMaxFar = SE ? SE.getEffectiveFar('mumbai', mumMeta.farMax, roadW) : (roadW >= 27 ? 6.00 : (roadW >= 18 ? 4.80 : 3.60));
+    const ahdBaseFar = SE ? SE.getEffectiveFar('ahmedabad', ahdMeta.farMax, roadW) : (roadW >= 36 ? 5.40 : (roadW >= 24 ? 4.00 : (roadW >= 18 ? 2.70 : 2.25)));
     const ahdMaxFar = ahdMode === 'cbd'
-      ? (roadW >= 36 ? 5.40 : (roadW >= 30 ? 4.00 : (roadW >= 18 ? 2.70 : 1.80)))
-      : ahdMode === 'toz'
-      ? (roadW >= 30 ? 4.00 : (roadW >= 18 ? 2.70 : 1.80))
-      : (roadW >= 18 ? 2.70 : 1.80);
-    const blrMaxFar = roadW > 30 ? 3.25 : (roadW >= 24 ? 3.00 : (roadW >= 18 ? 2.50 : 2.25));
+      ? ahdBaseFar
+      : (ahdMode === 'toz' ? Math.min(4.00, ahdBaseFar) : Math.min(2.70, ahdBaseFar));
+    const blrMaxFar = SE ? SE.getEffectiveFar('bengaluru', blrMeta.farMax, roadW) : (roadW > 30 ? 3.25 : (roadW >= 24 ? 3.00 : (roadW >= 18 ? 2.50 : 2.25)));
     const blrMaxGc = roadW >= 24 ? 45.0 : 50.0;
     const aaiCap = overlays.airport ? 150.0 : 210.0;
 
@@ -2315,9 +2413,9 @@
       if (!farCap) return aaiCap;
       const permGfa = farCap * plotArea;
       const remAfterPod = Math.max(0, permGfa - retailBua);
-      const avgTowerPlate = hrFloors > 0 ? 1550 : lrPlate;
-      const approxTowerFloors = remAfterPod / avgTowerPlate;
-      const h = podiumH + 5.1 + approxTowerFloors * 4.0 + (approxTowerFloors > 12 ? 5.6 : 0) + 2.4;
+      const avgTowerPlate = useStrataSync ? lrPlate : (hrFloors > 0 ? 1550 : lrPlate);
+      const approxTowerFloors = remAfterPod / Math.max(400, avgTowerPlate);
+      const h = podiumH + (useStrataSync ? 1.2 : 5.1) + approxTowerFloors * avgTowerF2F + (approxTowerFloors > 12 ? (useStrataSync ? 1.8 : 5.6) : 0) + 2.4;
       return Math.min(aaiCap, Math.max(24.0, +h.toFixed(1)));
     }
 
@@ -2330,15 +2428,16 @@
         const reqEcs = Math.ceil((ecsR + ecsO) * 1.10);
         const refugeLevels = [];
         for (let f = 6; f < (podiumFloors + 1 + towerFloors + (hasSkyLobby ? 1 : 0)); f += 7) refugeLevels.push(f);
-        const farOk = impliedFar <= mumMaxFar + 0.001;
+        const farOk = impliedFar <= mumMaxFar + 0.01;
         const gcOk = gcPct <= 50.0;
         const podiumSetbackOk = minPodiumMargin >= minFireLane;
         const envW = Math.max(0, plotW - 2 * reqSetback);
         const envD = Math.max(0, plotD - 2 * reqSetback);
-        const towerFits = envW >= 50.4 && envD >= 33.6;
-        const hrc = roofH > 120.0;
+        const towerFits = envW >= towerW && envD >= towerD;
+        const hrc = roofH > 70.0;
+        const peer = roofH > 120.0;
         const triggers = [eiaCat];
-        if (hrc) triggers.push('HRC >120 m');
+        if (hrc) triggers.push(peer ? 'HRC >70 m + Peer >120 m' : 'HRC >70 m');
         if (overlays.airport) triggers.push('AAI NOCAS');
         if (overlays.crz) triggers.push('CRZ-II MCZMA');
         if (overlays.metro) triggers.push('MMRCL NOC');
@@ -2350,11 +2449,13 @@
           reqEcs, parkDiff: providedEcs - reqEcs, parkRule: 'Reg 44 T-21 +10% vis',
           accessibleEcs: Math.max(2, Math.ceil(reqEcs * 0.02)),
           refugeLevels, refugeRule: 'DCPR 24m + every 7th flr (4% FSI-free)',
-          hrcLabel: hrc ? 'HRC Mandatory (>120 m)' : 'Below 120 m HRC', hrcActive: hrc,
-          seismic: 'Zone III (Z=0.16)', wind: '44 m/s (Zone 3)', climate: 'Warm-Humid',
+          hrcLabel: hrc ? (peer ? 'HRC (>70 m) + Peer (>120 m)' : 'HRC Mandatory (>70 m)') : 'Below 70 m HRC', hrcActive: hrc,
+          seismic: mumMeta ? `${mumMeta.seismic} (Z=${mumMeta.z.toFixed(2)})` : 'Zone III (Z=0.16)',
+          wind: mumMeta ? `${mumMeta.wind} m/s (IS 875)` : '44 m/s (IS 875)',
+          climate: mumMeta ? mumMeta.climate : 'Warm-Humid',
           triggers,
           note: farOk
-            ? `PASS: FAR ${impliedFar.toFixed(2)} <= ${mumMaxFar.toFixed(2)} cap; ${hrc ? 'HRC >120 m wind-tunnel & peer review required.' : 'Below 120 m HRC threshold.'}`
+            ? `PASS: FAR ${impliedFar.toFixed(2)} <= ${mumMaxFar.toFixed(2)} cap; ${hrc ? (peer ? 'HRC (>70 m) + wind-tunnel & structural peer review (>120 m) required.' : 'MCGM High-Rise Committee (>70 m) clearance required.') : 'Below 70 m HRC threshold.'}`
             : `FAIL: FAR ${impliedFar.toFixed(2)} exceeds ${mumMaxFar.toFixed(2)} cap on ${roadW} m road.`
         };
       })(),
@@ -2364,12 +2465,12 @@
         const minFireLane = 6.0;
         const reqEcs = Math.ceil((retailBua * 0.50 + officeBua * 0.30) / 32.0);
         const refugeLevels = [24, 39, 60, 90, 120, 150].filter(h => roofH > h);
-        const farOk = impliedFar <= ahdMaxFar + 0.001;
+        const farOk = impliedFar <= ahdMaxFar + 0.01;
         const gcOk = gcPct <= 40.0;
         const podiumSetbackOk = minPodiumMargin >= minFireLane;
         const envW = Math.max(0, plotW - 2 * reqSetback);
         const envD = Math.max(0, plotD - 2 * reqSetback);
-        const towerFits = envW >= 50.4 && envD >= 33.6;
+        const towerFits = envW >= towerW && envD >= towerD;
         const stc = roofH >= 70.0;
         const triggers = [eiaCat];
         if (stc) triggers.push('STC >=70 m');
@@ -2384,7 +2485,9 @@
           accessibleEcs: Math.max(2, Math.ceil(reqEcs * 0.02)),
           refugeLevels, refugeRule: 'NBC Cl. 4.8 (24/39/60/90/120 m)',
           hrcLabel: stc ? 'STC Mandatory (>=70 m)' : 'Below 70 m STC', hrcActive: stc,
-          seismic: 'Zone III (Z=0.16)', wind: '39 m/s (Zone 2)', climate: 'Hot-Dry',
+          seismic: ahdMeta ? `${ahdMeta.seismic} (Z=${ahdMeta.z.toFixed(2)})` : 'Zone III (Z=0.16)',
+          wind: ahdMeta ? `${ahdMeta.wind} m/s (IS 875)` : '39 m/s (IS 875)',
+          climate: ahdMeta ? ahdMeta.climate : 'Hot-Dry',
           triggers,
           note: farOk
             ? `PASS: FAR ${impliedFar.toFixed(2)} <= ${ahdMaxFar.toFixed(2)} ${ahdMode.toUpperCase()} cap; ${stc ? 'STC >=70 m triggered; ' : ''}${stackB2Ecs >= reqEcs ? `B2 stackers (${stackB2Ecs} ECS) clear ${reqEcs} ECS demand.` : `Requires automated B1+B2 (${autoAllEcs} ECS).`}`
@@ -2402,7 +2505,7 @@
         const podiumSetbackOk = minPodiumMargin >= reqSetback;
         const envW = Math.max(0, plotW - 2 * reqSetback);
         const envD = Math.max(0, plotD - 2 * reqSetback);
-        const towerFits = envW >= 50.4 && envD >= 33.6;
+        const towerFits = envW >= towerW && envD >= towerD;
         const triggers = [eiaCat, 'TG-bPASS 21-Day'];
         if (overlays.airport) triggers.push('AAI NOCAS');
         if (overlays.metro) triggers.push('HMRL NOC');
@@ -2417,7 +2520,9 @@
           accessibleEcs: Math.max(2, Math.ceil(reqEcs * 0.02)),
           refugeLevels, refugeRule: 'NBC Cl. 4.8 (24/39/60/90/120 m)',
           hrcLabel: 'No separate HRC (TSDRFS)', hrcActive: false,
-          seismic: 'Zone II (Z=0.10)', wind: '44 m/s (Zone 3)', climate: 'Composite',
+          seismic: hydMeta ? `${hydMeta.seismic} (Z=${hydMeta.z.toFixed(2)})` : 'Zone II (Z=0.10)',
+          wind: hydMeta ? `${hydMeta.wind} m/s (IS 875)` : '44 m/s (IS 875)',
+          climate: hydMeta ? hydMeta.climate : 'Composite',
           triggers,
           note: podiumSetbackOk
             ? `PASS: Unlimited FAR & podium margin (${minPodiumMargin.toFixed(1)} m) clears Table IV ${reqSetback.toFixed(1)} m all-round setback.`
@@ -2430,12 +2535,12 @@
         const minFireLane = roofH > 21 ? 8.0 : 6.0;
         const reqEcs = Math.ceil((fsiBua / 50.0) * 1.10);
         const refugeLevels = [24, 39, 60, 90, 120, 150].filter(h => roofH > h);
-        const farOk = impliedFar <= blrMaxFar + 0.001;
+        const farOk = impliedFar <= blrMaxFar + 0.01;
         const gcOk = gcPct <= blrMaxGc;
         const podiumSetbackOk = minPodiumMargin >= minFireLane;
         const envW = Math.max(0, plotW - 2 * reqSetback);
         const envD = Math.max(0, plotD - 2 * reqSetback);
-        const towerFits = envW >= 50.4 && envD >= 33.6;
+        const towerFits = envW >= towerW && envD >= towerD;
         const maxPermBua = Math.round(plotArea * blrMaxFar);
         const triggers = [eiaCat, 'KSPCB ZLD'];
         if (overlays.airport) triggers.push('AAI NOCAS');
@@ -2450,7 +2555,9 @@
           accessibleEcs: Math.max(2, Math.ceil(reqEcs * 0.02)),
           refugeLevels, refugeRule: 'NBC Cl. 4.8 (24/39/60/90/120 m)',
           hrcLabel: 'No separate HRC (KSFES)', hrcActive: false,
-          seismic: 'Zone II (Z=0.10)', wind: '33 m/s (Zone 1)', climate: 'Temperate',
+          seismic: blrMeta ? `${blrMeta.seismic} (Z=${blrMeta.z.toFixed(2)})` : 'Zone II (Z=0.10)',
+          wind: blrMeta ? `${blrMeta.wind} m/s (IS 875)` : '33 m/s (IS 875)',
+          climate: blrMeta ? blrMeta.climate : 'Temperate',
           triggers,
           note: farOk
             ? `PASS: Downscaled FAR ${impliedFar.toFixed(2)} <= ${blrMaxFar.toFixed(2)} RMP 2015 cap (${maxPermBua.toLocaleString()} m² max).`
@@ -2461,9 +2568,9 @@
 
     return {
       plotArea, plotW, plotD, roadW, podiumFloors, podiumH, podiumW, podiumD, podiumPlate,
-      retailBua, towerFloors, lrFloors, hrFloors, hasSkyLobby, officeBua, fsiBua, impliedFar,
-      roofH, crownH, bAreaPerLvl, bW, bD, bTotalArea, totalConstBua,
-      convEcs, stackB2Ecs, autoAllEcs, providedEcs, parkTech, sprinklered,
+      retailBua, towerFloors, lrFloors, hrFloors, hasSkyLobby, towerW, towerD, lrPlate, hrPlate,
+      officeBua, fsiBua, impliedFar, roofH, crownH, bAreaPerLvl, bW, bD, bTotalArea, totalConstBua,
+      convEcs, stackB2Ecs, autoAllEcs, providedEcs, parkTech, sprinklered, basementsCount, useStrataSync,
       compartmentsPerLvl, compSizeEach, smokeExtractM3s, gcPct, marginX, marginY, minPodiumMargin,
       occRetailFlr, occOfficeFlr, podiumStairs2m, officeStairs15m, fireLifts, eiaCat, overlays, aaiCap, cities
     };
@@ -2849,38 +2956,42 @@
       isLight ? 'rgba(100, 116, 139, 0.28)' : 'rgba(148, 163, 184, 0.22)',
       isLight ? '#475569' : '#64748b', 0.45, 1);
 
-    // Podium (0 to 18.9 m)
-    const podColor = c.podiumSetbackOk ? 'rgba(102, 196, 255, 0.78)' : 'rgba(239, 68, 68, 0.82)';
-    addBox(0, 0, 0, m.podiumH, m.podiumW, m.podiumD, podColor, '#66C4FF', massAlpha, 1.3);
+    // Podium (0 to podiumH)
+    const podColor = c.podiumSetbackOk ? 'rgba(15, 92, 84, 0.72)' : 'rgba(239, 68, 68, 0.82)';
+    addBox(0, 0, 0, m.podiumH, m.podiumW, m.podiumD, podColor, '#2FA697', massAlpha, 1.3);
     registerHitBox('podium', 'Podium G–L03', 'RETAIL / COMMERCIAL PODIUM', `${m.podiumW.toFixed(1)}×${m.podiumD.toFixed(1)} m · +${m.podiumH.toFixed(1)} m · ${Math.round(m.retailBua).toLocaleString()} m² GFA`, 0, 0, 0, m.podiumH, m.podiumW, m.podiumD, 4);
 
     // L04 Transfer / Refuge #1 (+18.9 to +24.0 m)
+    const tW = m.towerW || 50.4;
+    const tD = m.towerD || 33.6;
     const zL04 = m.podiumH + ex;
-    addBox(0, 0, zL04, zL04 + 5.1, 50.4, 33.6, 'rgba(239, 68, 68, 0.72)', '#ef4444', cam.xray ? 0.55 : 0.9, 1.2);
-    registerHitBox('l04_refuge', 'L04 Transfer/Refuge', 'DUAL TRANSFER & REFUGE', `+${m.podiumH.toFixed(1)} to +${(m.podiumH + 5.1).toFixed(1)} m · Open-to-air refuge + transfer girder`, 0, 0, zL04, zL04 + 5.1, 50.4, 33.6, 2);
+    addBox(0, 0, zL04, zL04 + 5.1, tW, tD, 'rgba(239, 68, 68, 0.72)', '#ef4444', cam.xray ? 0.55 : 0.9, 1.2);
+    registerHitBox('l04_refuge', 'L04 Transfer/Refuge', 'DUAL TRANSFER & REFUGE', `+${m.podiumH.toFixed(1)} to +${(m.podiumH + 5.1).toFixed(1)} m · Open-to-air refuge + transfer girder`, 0, 0, zL04, zL04 + 5.1, tW, tD, 2);
 
     // Low-Rise Tower (L05-L16)
     const zLR0 = zL04 + 5.1 + ex * 0.6;
     const lrH = m.lrFloors * 4.0;
-    addBox(0, 0, zLR0, zLR0 + lrH, 50.4, 33.6,
+    addBox(0, 0, zLR0, zLR0 + lrH, tW, tD,
       isLight ? 'rgba(51, 65, 85, 0.72)' : 'rgba(148, 163, 184, 0.68)',
       isLight ? '#1e293b' : '#cbd5e1', massAlpha, 1.1);
-    registerHitBox('low_rise', 'Low-Rise Tower', `L05–L${4 + m.lrFloors} OFFICE PLATE`, `50.4×33.6 m (6×4 bays) · ${m.lrFloors} flrs @ 4.0 m · ${Math.round(m.lrFloors * 1693.44).toLocaleString()} m²`, 0, 0, zLR0, zLR0 + lrH, 50.4, 33.6, 3);
+    registerHitBox('low_rise', 'Low-Rise Tower', `L05–L${4 + m.lrFloors} OFFICE PLATE`, `${tW.toFixed(1)}×${tD.toFixed(1)} m · ${m.lrFloors} flrs · ${Math.round(m.lrFloors * (m.lrPlate || 1693.44)).toLocaleString()} m²`, 0, 0, zLR0, zLR0 + lrH, tW, tD, 3);
 
-    // L17 Sky-Lobby / Outrigger & High-Rise Tower (L18-L32, 1-bay 8.4m West setback -> +4.2m X shift)
+    // L17 Sky-Lobby / Outrigger & High-Rise Tower
     let topZ = zLR0 + lrH;
     if (m.hasSkyLobby) {
+      const hrW3d = m.useStrataSync ? tW * 0.9 : 42.0;
       const zL17 = topZ + ex * 0.8;
-      addBox(0, 0, zL17, zL17 + 5.6, 50.4, 33.6, 'rgba(239, 68, 68, 0.72)', '#ef4444', cam.xray ? 0.55 : 0.9, 1.2);
-      registerHitBox('l17_skylobby', 'L17 Sky-Lobby', 'OUTRIGGER & REFUGE #2', `+72.0 to +77.6 m · PHE pressure break + outrigger truss`, 0, 0, zL17, zL17 + 5.6, 50.4, 33.6, 2);
+      addBox(0, 0, zL17, zL17 + 5.6, tW, tD, 'rgba(239, 68, 68, 0.72)', '#ef4444', cam.xray ? 0.55 : 0.9, 1.2);
+      registerHitBox('l17_skylobby', 'L17 Sky-Lobby', 'OUTRIGGER & REFUGE #2', `+72.0 to +77.6 m · PHE pressure break + outrigger truss`, 0, 0, zL17, zL17 + 5.6, tW, tD, 2);
       const zHR0 = zL17 + 5.6 + ex * 0.6;
       const hrH = m.hrFloors * 4.0;
-      addBox(4.2, 0, zHR0, zHR0 + hrH, 42.0, 33.6,
+      const hrShift = (tW - hrW3d) / 2;
+      addBox(hrShift, 0, zHR0, zHR0 + hrH, hrW3d, tD,
         isLight ? 'rgba(30, 41, 59, 0.75)' : 'rgba(203, 213, 225, 0.72)',
         isLight ? '#0f172a' : '#e2e8f0', massAlpha, 1.1);
-      registerHitBox('high_rise', 'High-Rise Tower', `L18–L${17 + m.hrFloors} SETBACK PLATE`, `42.0×33.6 m (5×4 bays) · ${m.hrFloors} flrs · Crown +${m.crownH.toFixed(1)} m`, 4.2, 0, zHR0, zHR0 + hrH, 42.0, 33.6, 3);
+      registerHitBox('high_rise', 'High-Rise Tower', `L18–L${17 + m.hrFloors} SETBACK PLATE`, `${hrW3d.toFixed(1)}×${tD.toFixed(1)} m · ${m.hrFloors} flrs · Crown +${m.crownH.toFixed(1)} m`, hrShift, 0, zHR0, zHR0 + hrH, hrW3d, tD, 3);
       // Crown (+2.4 m)
-      addBox(4.2, 0, zHR0 + hrH, zHR0 + hrH + 2.4, 42.0, 33.6, 'rgba(102, 196, 255, 0.8)', '#66C4FF', 0.85, 1.2);
+      addBox(hrShift, 0, zHR0 + hrH, zHR0 + hrH + 2.4, hrW3d, tD, 'rgba(15, 92, 84, 0.82)', '#2FA697', 0.85, 1.2);
       topZ = zHR0 + hrH + 2.4;
     }
 
@@ -2891,10 +3002,10 @@
     }
 
     // Allowable FAR & Setback Wireframe Envelope Shell
-    const shellCol = envPass ? '#38bdf8' : '#ef4444';
+    const shellCol = envPass ? '#2FA697' : '#ef4444';
     const shellH = c.allowHeight + (cam.explode ? ex * 3.0 : 0);
     addWireBox(0, 0, 0, shellH, sbW, sbD, shellCol, [6, 4], 1.6);
-    registerHitBox('far_envelope', 'Allowable FAR Envelope', `${c.name.toUpperCase()} STATUTORY SHELL`, `${sbW.toFixed(1)}×${sbD.toFixed(1)} m × ${c.allowHeight.toFixed(1)} m max · FAR ${c.maxFar ? c.maxFar.toFixed(2) : 'Unlim.'}`, 0, 0, 0, shellH, sbW, sbD, 6);
+    registerHitBox('far_envelope', 'Allowable FAR Envelope', `${c.name.toUpperCase()} STATUTORY SHELL`, `${sbW.toFixed(1)}×${sbD.toFixed(1)} m × ${c.allowHeight.toFixed(1)} m max · FAR ${c.farCap ? c.farCap.toFixed(2) : 'Unlim.'}`, 0, 0, 0, shellH, sbW, sbD, 6);
     window.__mhr140HitRegions = hitRegions;
 
     // Animated 45T Fire Tender on 3D Perimeter Loop
@@ -2936,7 +3047,7 @@
     if (cam.ortho) {
       ctx.save();
       const dimCol = isLight ? 'rgba(15, 23, 42, 0.55)' : 'rgba(226, 232, 240, 0.55)';
-      const datumCol = isLight ? 'rgba(59, 130, 246, 0.45)' : 'rgba(56, 189, 248, 0.45)';
+      const datumCol = isLight ? 'rgba(15, 92, 84, 0.48)' : 'rgba(47, 166, 151, 0.48)';
       ctx.font = '600 10.5px "Fira Code", monospace';
       if (cam.pitch > 1.2) {
         // 2D Plan: Plot Width & Depth dimension lines
@@ -3248,7 +3359,7 @@
       { id: 'G1.1', gate: 'Gate 1', auth: 'Local DCR', title: '4-City FSI / FAR Statutory Ceiling', desc: `Implied FAR ${m.impliedFar.toFixed(2)}: Mum (${mum.farOk?'PASS':'FAIL'}), Ahd (${ahd.farOk?'PASS':'FAIL'}), Hyd (Unlim.), Blr (${blr.farOk?'PASS':'FAIL'}).`, clause: '4-City DCR', liveStatus: (mum.farOk && ahd.farOk && hyd.farOk && blr.farOk) ? 'pass' : 'warn' },
       { id: 'G1.2', gate: 'Gate 1', auth: 'Local DCR', title: 'Ground Coverage & All-Round Setbacks', desc: `GC ${m.gcPct}% (<=40% Ahd); Min podium margin ${m.minPodiumMargin} m vs Hyd Table IV ${hyd.reqSetback} m.`, clause: 'GO 168 T-IV / RMP T-9', liveStatus: (mum.gcOk && ahd.gcOk && hyd.gcOk && blr.gcOk && hyd.podiumSetbackOk && mum.towerFits && ahd.towerFits && hyd.towerFits && blr.towerFits) ? 'pass' : 'fail' },
       { id: 'G1.3', gate: 'Gate 1', auth: 'NBC Part 4', title: '6.0 m Fire Tender Loop & 9.0 m Inner Radius', desc: `Continuous 6.0 m clear hardstanding (9.0 m inner R, 4.5 m headroom, 45T ALP slab load; ${m.cities[simCityKey].name} min ${m.cities[simCityKey].minFireLane.toFixed(1)} m).`, clause: 'NBC Pt 4 Cl. 4.6 / 4.7', liveStatus: (m.minPodiumMargin >= m.cities[simCityKey].minFireLane && m.minPodiumMargin >= 6.0) ? 'pass' : 'fail' },
-      { id: 'G1.4', gate: 'Gate 1', auth: 'Local DCR', title: 'High-Rise Committee (HRC >120 m / STC >=70 m)', desc: `Roof ${m.roofH.toFixed(1)} m / Crown ${m.crownH.toFixed(1)} m triggers Mumbai HRC (>120 m) and Ahmedabad STC (>=70 m).`, clause: 'DCPR / CGDCR', liveStatus: m.roofH > 120 ? 'warn' : 'pass' },
+      { id: 'G1.4', gate: 'Gate 1', auth: 'Local DCR', title: 'High-Rise Committee (HRC >70 m / Peer >120 m / STC >=70 m)', desc: `Roof ${m.roofH.toFixed(1)} m / Crown ${m.crownH.toFixed(1)} m triggers Mumbai HRC (>120 m) and Ahmedabad STC (>=70 m).`, clause: 'DCPR / CGDCR', liveStatus: m.roofH > 120 ? 'warn' : 'pass' },
       { id: 'G2.1', gate: 'Gate 2', auth: 'NBC Part 4', title: 'Travel Distance & Common Path Limits', desc: `Sprinklered max 45.0 m travel, 22.5 m common path, 15.0 m dead-end (Group E/F).`, clause: 'NBC Pt 4 Table 5', liveStatus: m.sprinklered ? 'pass' : 'fail' },
       { id: 'G2.2', gate: 'Gate 2', auth: 'NBC Part 4', title: 'Independent Podium (2.0 m) & Tower (1.5 m) Stairs', desc: `${m.podiumStairs2m}×2.0 m podium perimeter stairs discharging to open grade; ${m.officeStairs15m}×1.5 m tower stairs (22.9 m separation).`, clause: 'NBC Pt 4 Table 4', liveStatus: 'pass' },
       { id: 'G2.3', gate: 'Gate 2', auth: 'NBC Part 4', title: 'Stair Pressurization (50 Pa) & Fire Lifts', desc: `50 Pa closed / 25 Pa open pressurization (EN 12101-6); ${m.fireLifts} fire lifts (1 per 1,200 m², 2-hr lobby).`, clause: 'NBC Pt 4 Cl. 4.6.2', liveStatus: 'pass' },
@@ -3361,6 +3472,23 @@
     requestAnimationFrame(tick);
   }
 
+  // Sync active city from Studio project when available
+  const initProj = getActiveStudioProject();
+  if (initProj && ['mumbai', 'ahmedabad', 'hyderabad', 'bengaluru'].includes(initProj.city)) {
+    simCityKey = initProj.city;
+    syncCityButtons();
+  }
+  window.addEventListener('storage', (e) => {
+    if (!e.key || e.key === 'strata-project') {
+      const p = getActiveStudioProject();
+      if (p && ['mumbai', 'ahmedabad', 'hyderabad', 'bengaluru'].includes(p.city)) {
+        simCityKey = p.city;
+        syncCityButtons();
+      }
+      updateAll();
+    }
+  });
+
   updateAll();
   requestAnimationFrame(tick);
 })();
@@ -3380,10 +3508,10 @@
       <figure class="arch-tut-fig">
         <svg viewBox="0 0 260 145" fill="none" stroke="currentColor" stroke-width="1.3">
           <rect x="20" y="16" width="220" height="112" stroke-opacity="0.6"/>
-          <rect x="34" y="28" width="192" height="88" rx="14" stroke="#66C4FF" stroke-dasharray="4 3"/>
+          <rect x="34" y="28" width="192" height="88" rx="14" stroke="#0F5C54" stroke-dasharray="4 3"/>
           <rect x="64" y="46" width="132" height="52"/>
           <text x="130" y="75" text-anchor="middle" fill="currentColor" stroke="none" font-family="Fira Code" font-size="8.5">PODIUM FOOTPRINT</text>
-          <text x="130" y="110" text-anchor="middle" fill="#66C4FF" stroke="none" font-family="Fira Code" font-size="7.5">6.0 m FIRE LOOP · R=9.0 m</text>
+          <text x="130" y="110" text-anchor="middle" fill="#0F5C54" stroke="none" font-family="Fira Code" font-size="7.5">6.0 m FIRE LOOP · R=9.0 m</text>
         </svg>
         <figcaption class="arch-tut-figcap">Site Setback Envelope + 6.0 m Fire Tender Loop (9.0 m Radius)</figcaption>
       </figure>

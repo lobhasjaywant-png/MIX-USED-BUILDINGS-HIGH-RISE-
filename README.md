@@ -15,8 +15,8 @@ Built for **architects, structural/MEP/facade engineers, urban planners, and lea
 | **Home Hub** | `index.html` | Interactive 3D stratum massing preview synced to your active tower, 8-chapter learning path, and progress tracking. |
 | **Tower Creation Studio** | `studio.html` | Design manually or drop **`.DXF`**, **`.IFC`**, **`.3DM`**, **`.OBJ`**, **`.GLB`**, or **`.strata.json`** files (with horizontal **3D section slicer**). Includes live **3D / 2D Plan / 2D Section** views, latitude-driven **solar shadow study**, **Option A vs. B** comparison, **shareable URLs**, **NBC 2016 / IS 16700 / ECBC / RPwD Red-Team checks**, **Harness² Propose–Probe–Compose Optimizer**, and **ISO 19650 (S0 / P01)** 1:1 SI exports (`.IFC` IFC4, `.GLB`, `.OBJ`, `.DXF` plan, `.SVG` sheet, **RERA/Cost `.CSV` BOQ**, `.strata.json`, and **Print / PDF Dossier**). |
 | **8-Chapter Guided Course** | `module.html` | Action-first split-screen tutorial pairing Plain-English & Engineer modes, **live "For Your Tower" engineering insights**, theme-adaptive editorial diagrams, checklists, live 3D labs, and printable **Course Summary PDF**. |
-| **11-City Feasibility Calculator** | `calculator.html` | Compare road-width FAR caps, IS 875 crown wind suction, ECBC 2017 SHGC/SEF shading, and EN 15978 A1–A5 carbon across 11 Indian cities. |
-| **18 Interactive Labs** | `simulators.html` | Direct access to all 3D/2D simulators (core stacking, L17 outriggers, L04 transfer trusses, deep excavation, MEP pressure breaks, 12 ACH basement smoke, DSF daylight, Glaser monsoon condensation, unitized firestop drift, BIPV/ZLD, and 1:1 precedent skyline), auto-synced to your active tower. |
+| **11-City Feasibility Matrix** | `calculator.html` | Compare road-width FAR caps, IS 875 crown wind suction, ECBC 2017 SHGC/SEF shading, and EN 15978 A1–A5 carbon across 11 Indian cities via the unified `assets/strata-engine.js` engine (with bidirectional Studio sync). |
+| **14 Interactive Labs** | `simulators.html` | Direct access to all 14 interactive 3D/2D engineering labs (Studio, core stacking, L17 outriggers, L04 transfer trusses, deep excavation, MEP pressure breaks, 12 ACH basement smoke, DSF daylight, Glaser monsoon condensation, unitized firestop drift, BIPV/ZLD, 4-city envelope solver, and 1:1 precedent skyline), auto-synced to your active tower. |
 | **Governing Codes Reference** | `codes.html` | Searchable reference for NBC 2016, IS 875/1893/16700, ECBC 2017, RPwD 2021, EN 15978, ISO 19650, and municipal DCRs. |
 
 ---
@@ -41,8 +41,9 @@ Built for **architects, structural/MEP/facade engineers, urban planners, and lea
 
 ## Offline PWA, Sync & Verification Gates
 
+- **Unified Physics & Code Engine (`assets/strata-engine.js`):** Single source of truth for all 11 Indian cities, road-width FAR caps, IS 875 wind pressure, ECBC 2017 cubic SEF/SHGC polynomials, parking ECS, and EN 15978 A1–A5 carbon shared across `studio.html`, `calculator.html`, `index.html`, and Track 06.
 - **Offline-First 3D & PWA:** Bundled `assets/vendor/three.module.js`, `manifest.json`, and `sw.js` let Strata India load 3D massing offline and install as a desktop/tablet app.
-- `node scripts/verify_workbench.mjs . --public` — runs in **GitHub Actions CI** (`.github/workflows/verify.yml`) to verify JS syntax, broken links, zero blue hex leaks, zero `transition: all`, WCAG landmarks, `rel="noopener"`, and public mirror sanitization.
+- `node scripts/verify_workbench.mjs . --public` — runs in **GitHub Actions CI** (`.github/workflows/verify.yml`) to verify JS syntax, broken links, zero generic-blue and zero legacy maroon/oxblood/blush-pink hex leaks, zero `transition: all`, WCAG landmarks, `rel="noopener"`, and public mirror sanitization.
 - `node scripts/e2e_headless_check.mjs .` — headless Chromium CDP smoke test verifying zero runtime errors, Studio Harness², 2D/3D modes, Option A/B compare, CAD/BIM exports (`.ifc`, `.glb`, `.obj`, `.dxf`, `.svg`, `.csv`, `.strata.json`), and cross-page `localStorage` project hydration.
 
 ---

@@ -11,35 +11,35 @@
   <meta property="og:image" content="assets/og-card.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#7A0E1E" />
+  <meta name="theme-color" content="#0F5C54" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/antigravity-sim.css" />
   <script src="assets/antigravity-sim.js" defer></script>
   <style>
     :root {
-      --bg: #F6F2F1;
-      --ink: #18181b;
-      --muted: #52525b;
-      --accent: #7A0E1E;
-      --cobalt: #9E1428;
-      --sage: #166534;
-      --border: rgba(42, 14, 19, 0.10);
+      --bg: #F7F8F7;
+      --ink: #141918;
+      --muted: #4E5A58;
+      --accent: #0F5C54;
+      --cobalt: #0B4741;
+      --sage: #15693F;
+      --border: #DCE1DF;
     }
     html[data-theme="dark"] {
-      --bg: #0C0708;
-      --ink: #f4f4f5;
-      --muted: #a1a1aa;
-      --accent: #F06477;
-      --cobalt: #F06477;
-      --sage: #4ade80;
-      --border: rgba(255, 255, 255, 0.14);
+      --bg: #0F1314;
+      --ink: #EEF2F1;
+      --muted: #97A5A2;
+      --accent: #2FA697;
+      --cobalt: #2FA697;
+      --sage: #34D399;
+      --border: rgba(226, 234, 232, 0.12);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { overflow-x: clip; scroll-behavior: smooth; }
     body {
-      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      font-family: 'IBM Plex Sans', system-ui, sans-serif;
       font-size: 15.5px;
       line-height: 1.72;
       color: var(--ink);
@@ -88,17 +88,17 @@
       flex-wrap: wrap;
     }
     .track-pill {
-      font-family: 'Fira Code', monospace;
+      font-family: 'JetBrains Mono', monospace;
       font-size: 11.5px;
       font-weight: 600;
       padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(122, 14, 30, 0.12);
+      border-radius: 5px;
+      background: var(--ag-accent-soft);
       color: var(--accent);
-      border: 1px solid rgba(122, 14, 30, 0.28);
+      border: 1px solid var(--ag-border-hi);
     }
     .read-time {
-      font-family: 'Fira Code', monospace;
+      font-family: 'JetBrains Mono', monospace;
       font-size: 12px;
       color: var(--muted);
     }
@@ -111,13 +111,13 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      min-height: 38px;
+      min-height: 36px;
       padding: 6px 13px;
-      border-radius: 999px;
+      border-radius: 7px;
       border: 1px solid var(--ag-border-hi);
       background: var(--lg-surface-2);
       color: var(--ink);
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: 'IBM Plex Sans', sans-serif;
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
@@ -145,18 +145,17 @@
       overflow-y: auto;
     }
     .toc-label {
-      font-family: 'Fira Code', monospace;
+      font-family: 'JetBrains Mono', monospace;
       font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+      font-weight: 600;
+      letter-spacing: 0.04em;
       color: var(--muted);
       margin-bottom: 10px;
     }
     .doc-select {
       width: 100%;
       margin-bottom: 16px;
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: 'IBM Plex Sans', sans-serif;
       font-size: 13px;
       color: var(--ink);
     }
@@ -207,18 +206,17 @@
       flex-wrap: wrap;
     }
     .sim-banner-eyebrow {
-      font-family: 'Fira Code', monospace;
+      font-family: 'JetBrains Mono', monospace;
       font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
+      font-weight: 600;
+      letter-spacing: 0.04em;
       color: var(--accent);
       margin-bottom: 3px;
     }
     .sim-banner-title {
-      font-family: 'Outfit', sans-serif;
+      font-family: 'Space Grotesk', sans-serif;
       font-size: 19px;
-      font-weight: 600;
+      font-weight: 700;
     }
     .sim-banner-actions {
       display: flex;
@@ -229,15 +227,15 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      min-height: 40px;
-      padding: 8px 15px;
-      border-radius: 999px;
-      background: var(--ag-accent);
-      color: var(--ag-accent-ink);
+      min-height: 38px;
+      padding: 8px 14px;
+      border-radius: 7px;
+      background: var(--lg-btn-active);
+      color: var(--lg-btn-active-ink);
       font-size: 13px;
       font-weight: 600;
       text-decoration: none;
-      transition: transform 150ms ease, opacity 150ms ease;
+      transition: opacity 150ms ease;
     }
     .sim-launch-btn.secondary {
       background: var(--lg-surface-2);
@@ -255,15 +253,15 @@
       overflow-x: hidden;
     }
     .md-body h1 {
-      font-family: 'Outfit', sans-serif;
+      font-family: 'Space Grotesk', sans-serif;
       font-size: clamp(1.75rem, 3vw, 2.25rem);
       font-weight: 700;
       line-height: 1.2;
       margin-bottom: 16px;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.025em;
     }
     .md-body h2 {
-      font-family: 'Outfit', sans-serif;
+      font-family: 'Space Grotesk', sans-serif;
       font-size: 1.42rem;
       font-weight: 600;
       margin-top: 30px;
@@ -272,15 +270,15 @@
       border-top: 1px solid var(--border);
     }
     .md-body h3 {
-      font-family: 'Outfit', sans-serif;
+      font-family: 'Space Grotesk', sans-serif;
       font-size: 1.15rem;
       font-weight: 600;
       margin-top: 22px;
       margin-bottom: 8px;
-      color: var(--cobalt);
+      color: var(--accent);
     }
     .md-body h4 {
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: 'IBM Plex Sans', sans-serif;
       font-size: 1rem;
       font-weight: 700;
       margin-top: 16px;
@@ -288,30 +286,30 @@
     }
     .md-body p {
       margin-bottom: 14px;
-      max-width: 74ch;
+      max-width: 72ch;
     }
     .md-body ul, .md-body ol {
       margin: 0 0 16px 22px;
-      max-width: 72ch;
+      max-width: 70ch;
     }
     .md-body li {
       margin-bottom: 6px;
     }
     .md-body code {
-      font-family: 'Fira Code', monospace;
-      font-size: 0.86em;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85em;
       padding: 2px 6px;
-      border-radius: 6px;
+      border-radius: 4px;
       background: var(--ag-accent-soft);
     }
     .md-body pre {
       margin: 16px 0;
       padding: 14px 16px;
-      border-radius: 12px;
+      border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--lg-surface-2);
       overflow-x: auto;
-      font-family: 'Fira Code', monospace;
+      font-family: 'JetBrains Mono', monospace;
       font-size: 13px;
       line-height: 1.55;
     }
@@ -322,9 +320,9 @@
     .md-body blockquote {
       margin: 16px 0;
       padding: 12px 16px;
-      border-left: 3px solid var(--accent);
-      border-radius: 0 12px 12px 0;
-      background: rgba(122, 14, 30, 0.08);
+      border: 1px solid var(--ag-border-hi);
+      border-radius: 8px;
+      background: var(--ag-accent-soft);
       font-size: 14.5px;
     }
     .md-table-wrap {
@@ -345,7 +343,7 @@
       vertical-align: top;
     }
     .md-body th {
-      font-family: 'Fira Code', monospace;
+      font-family: 'JetBrains Mono', monospace;
       font-size: 11.5px;
       text-transform: uppercase;
       letter-spacing: 0.04em;
@@ -353,7 +351,7 @@
       background: var(--lg-surface-2);
     }
     .md-body a {
-      color: var(--cobalt);
+      color: var(--accent);
       text-decoration: underline;
       text-underline-offset: 2px;
     }
@@ -366,7 +364,7 @@
     }
     .chap-btn {
       padding: 14px 18px;
-      border-radius: 14px;
+      border-radius: 10px;
       border: 1px solid var(--lg-border);
       text-decoration: none;
       color: var(--ink);
@@ -376,13 +374,12 @@
     }
     .chap-btn.next { text-align: right; }
     .chap-k {
-      font-family: 'Fira Code', monospace;
+      font-family: 'JetBrains Mono', monospace;
       font-size: 11px;
       color: var(--muted);
-      text-transform: uppercase;
     }
     .chap-v {
-      font-family: 'Outfit', sans-serif;
+      font-family: 'Space Grotesk', sans-serif;
       font-size: 15.5px;
       font-weight: 600;
     }
@@ -407,7 +404,7 @@
     <div class="header-left">
       <a class="back-link" href="index.html">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
-        <span>Workbench</span>
+        <span>Overview</span>
       </a>
       <span class="track-pill" id="trackBadge">TUTORIAL GUIDE</span>
       <span class="read-time" id="readTimeBadge">Loading...</span>
@@ -775,32 +772,91 @@
       }
 
       const DEFAULT_DOC = "01_Typology_Core/01_Mixed_Use_Core_and_Basement_Technical_Guide.md";
+      const PRIMARY_GUIDE_DOC = "HOW_IT_WORKS.md";
+      const GUIDE_META = new Map([
+        ["HOW_IT_WORKS" + ".md", {
+          track: "PLATFORM GUIDE",
+          title: "Platform Guide · How Strata India Works",
+          sims: [
+            { label: "Open Design Studio", href: "studio.html" },
+            { label: "Open 11-City Matrix", href: "calculator.html" }
+          ]
+        }],
+        ["APP_ARCHITECTURE_AND_GUIDE.md", {
+          track: "PLATFORM GUIDE",
+          title: "Platform Guide · App Architecture & Guide",
+          sims: [
+            { label: "Open Design Studio", href: "studio.html" },
+            { label: "Open 11-City Matrix", href: "calculator.html" }
+          ]
+        }],
+        ["README.md", {
+          track: "PLATFORM GUIDE",
+          title: "Platform Guide · Workbench Overview",
+          sims: [
+            { label: "Open Design Studio", href: "studio.html" }
+          ]
+        }]
+      ]);
+      function humanDocTitle(docPath) {
+        const base = docPath.split("/").pop().replace(/\.md$/i, "").replace(/[_-]+/g, " ").trim();
+        return "Document · " + base;
+      }
+
       const params = new URLSearchParams(window.location.search);
       const rawDoc = (params.get("doc") || DEFAULT_DOC).trim();
       const SAFE_DOC_RE = /^(?:0[1-7]_[A-Za-z0-9_]+\/)?[A-Za-z0-9_.-]+\.md$/;
       const requestedDoc = (SAFE_DOC_RE.test(rawDoc) && !rawDoc.includes("..")) ? rawDoc : DEFAULT_DOC;
 
+      const entryIdx = CURRICULUM.findIndex(c => c.doc === requestedDoc);
+      const isCurriculumDoc = entryIdx >= 0;
+      const guideMeta = GUIDE_META.get(requestedDoc) || null;
+      const entry = isCurriculumDoc
+        ? CURRICULUM[entryIdx]
+        : (guideMeta || { track: "PLATFORM GUIDE", title: humanDocTitle(requestedDoc), sims: [] });
+
       const sel = document.getElementById("chapterSelect");
+      const grpGuide = document.createElement("optgroup");
+      grpGuide.label = "Platform Guide";
+      const primaryGuideMeta = GUIDE_META.get(PRIMARY_GUIDE_DOC) || { title: humanDocTitle(PRIMARY_GUIDE_DOC) };
+      const pOpt = document.createElement("option");
+      pOpt.value = PRIMARY_GUIDE_DOC;
+      pOpt.textContent = primaryGuideMeta.title;
+      if (PRIMARY_GUIDE_DOC === requestedDoc) pOpt.selected = true;
+      grpGuide.appendChild(pOpt);
+
+      if (!isCurriculumDoc && requestedDoc !== PRIMARY_GUIDE_DOC) {
+        const dynOpt = document.createElement("option");
+        dynOpt.value = requestedDoc;
+        dynOpt.textContent = entry.title;
+        dynOpt.selected = true;
+        grpGuide.appendChild(dynOpt);
+      }
+      sel.appendChild(grpGuide);
+
+      const grpCurr = document.createElement("optgroup");
+      grpCurr.label = "Technical Curriculum";
       CURRICULUM.forEach((c) => {
         const opt = document.createElement("option");
         opt.value = c.doc;
         opt.textContent = c.title;
         if (c.doc === requestedDoc) opt.selected = true;
-        sel.appendChild(opt);
+        grpCurr.appendChild(opt);
       });
+      sel.appendChild(grpCurr);
+      sel.value = requestedDoc;
+
       sel.addEventListener("change", () => {
         window.location.href = "learn.html?doc=" + encodeURIComponent(sel.value);
       });
 
-      const entryIdx = CURRICULUM.findIndex(c => c.doc === requestedDoc);
-      const isKnownDoc = entryIdx >= 0;
-      const entry = isKnownDoc ? CURRICULUM[entryIdx] : { track: "GUIDE", title: requestedDoc, sims: [] };
       document.getElementById("trackBadge").textContent = entry.track;
+      document.title = `${entry.title} — Strata India`;
 
       function renderSimBanners() {
         const topBanner = document.getElementById("topSimBanner");
         const botBanner = document.getElementById("botSimBanner");
-        if (!isKnownDoc || !(entry.sims && entry.sims.length)) {
+        if (!(entry.sims && entry.sims.length)) {
           if (topBanner) topBanner.style.display = "none";
           if (botBanner) botBanner.style.display = "none";
           return;
@@ -810,7 +866,9 @@
         const btns = entry.sims.map((s, idx) =>
           `<a class="sim-launch-btn ${idx > 0 ? "secondary" : ""}" href="${s.href}">${esc(s.label)} &rarr;</a>`
         ).join("");
-        document.getElementById("simBannerEyebrow").textContent = `${entry.track} · PAIRED INTERACTIVE LAB`;
+        document.getElementById("simBannerEyebrow").textContent = isCurriculumDoc
+          ? `${entry.track} · PAIRED INTERACTIVE LAB`
+          : `${entry.track} · QUICK LAUNCH`;
         document.getElementById("simBannerTitle").textContent = entry.title.replace(/^[^·]+·\s*/, "");
         document.getElementById("topSimActions").innerHTML = btns;
         document.getElementById("botSimActions").innerHTML = btns;
@@ -818,7 +876,7 @@
       renderSimBanners();
 
       // Chapter Prev / Next
-      if (isKnownDoc) {
+      if (isCurriculumDoc) {
         const prev = entryIdx > 0 ? CURRICULUM[entryIdx - 1] : null;
         const next = entryIdx < CURRICULUM.length - 1 ? CURRICULUM[entryIdx + 1] : null;
         document.getElementById("chapterNav").innerHTML =

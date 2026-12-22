@@ -14,11 +14,11 @@ const directFiles = [
   "calculator.html",
   "codes.html",
   "simulators.html",
-  "learn.html",
   "manifest.json",
   "sw.js",
   "assets/antigravity-sim.css",
   "assets/antigravity-sim.js",
+  "assets/strata-engine.js",
   "assets/three-hero.js",
   "assets/og-card.png",
   "assets/vendor/three.module.js",
@@ -37,12 +37,15 @@ for (const rel of directFiles) {
   copied++;
 }
 
-// Sync index.html and module.html while preserving private doc links in root
-for (const rel of ["index.html", "module.html"]) {
+// Sync index.html, module.html, and learn.html while preserving private doc links in root
+for (const rel of ["index.html", "module.html", "learn.html"]) {
   const src = path.join(pubDir, rel);
   const dst = path.join(rootDir, rel);
   if (!fs.existsSync(src)) continue;
-  const txt = fs.readFileSync(src, "utf8").replaceAll("HOW_IT_WORKS.md", "APP_ARCHITECTURE_AND_GUIDE.md");
+  let txt = fs.readFileSync(src, "utf8").replaceAll("HOW_IT_WORKS.md", "APP_ARCHITECTURE_AND_GUIDE.md");
+  if (rel === "learn.html") {
+    txt = txt.replaceAll("REFERENCE_PARAMETERS.md", "DESIGN_PARAMETERS.md");
+  }
   fs.writeFileSync(dst, txt, "utf8");
   copied++;
 }

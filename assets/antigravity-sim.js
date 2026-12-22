@@ -1,4 +1,4 @@
-/* Apple WWDC25 Liquid Glass & Antigravity Motion Kit */
+/* Strata India — Architectural Workbench Runtime & Project Sync Kit */
 (function () {
   const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const THEME_KEY = "mhr140-theme";
@@ -112,6 +112,7 @@
     const bar = document.createElement("div");
     bar.className = "lg-back-bar";
     bar.innerHTML = '<a class="lg-back-pill" href="../index.html" aria-label="Back to Home"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg><span>Home</span></a>';
+    document.body.classList.add("has-lg-back");
     document.body.appendChild(bar);
   }
 
@@ -666,7 +667,7 @@
     }
     // Track 06
     setRange("inPlotArea", c.plotArea);
-    setRange("inTowerFloors", Math.max(8, (Number(proj.floors) || 32) - (Number(proj.podium) || 4)));
+    setRange("inTowerFloors", Math.max(4, (Number(proj.floors) || 32) - (Number(proj.podium) || 4)));
     const roadSel = document.getElementById("inRoad");
     if (roadSel && roadSel.tagName === "SELECT" && Number.isFinite(Number(proj.road))) {
       const roadOpts = Array.from(roadSel.options).map(o => parseFloat(o.value)).filter(Number.isFinite);
@@ -696,7 +697,7 @@
         return;
       }
       const c = proj.computed;
-      const col = c.farPass ? "#166534" : "#B91C1C";
+      const col = c.farPass ? "var(--pass, #15693F)" : "var(--fail, #B42318)";
       if (!strip) {
         strip = document.createElement("div");
         strip.className = "ag-project-strip";

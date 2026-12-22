@@ -8,9 +8,9 @@
 
 | If you are... | Start here | What you will see |
 |---|---|---|
-| **Creating or importing your own building** | [studio.html](studio.html) → **Step 1 Creation Studio** | Pick any of 10 Indian cities (or Custom rules), set plot/floors/program/form/facade aesthetics manually, or upload `.dxf` / `.ifc` / `.3dm` / `.obj` / `.glb` files. |
+| **Creating or importing your own building** | [studio.html](studio.html) → **Design Studio** | Pick any of 11 Indian cities (or Custom rules), set plot/floors/program/form/facade aesthetics manually, or upload `.dxf` / `.ifc` / `.3dm` / `.obj` / `.glb` files. |
 | **Learning step-by-step from scratch** | [module.html?c=1](module.html?c=1) → **Guided Course** | Plain-English explanations on the left, live 3D visualiser on the right, **Your Building** status bar, **Show me →** spotlights, and Quick Checks. |
-| **Stress-testing feasibility or codes** | [calculator.html](calculator.html) or [codes.html](codes.html) | 10-city FAR/wind/seismic calculator auto-loaded from your project + searchable NBC 2016, IS, ECBC 2017, and EN 15978 clauses. |
+| **Stress-testing feasibility or codes** | [calculator.html](calculator.html) or [codes.html](codes.html) | 11-city FAR/wind/seismic/carbon matrix auto-synced with your Studio project via `assets/strata-engine.js` + searchable NBC 2016, IS, ECBC 2017, and EN 15978 clauses. |
 
 ---
 
@@ -37,6 +37,6 @@ Legacy links using `?m=01..07&step=i` are translated automatically inside `modul
 
 1. **Home (`index.html`)** — Shows a 3D tower you can explode by layer, links to the Creation Studio, and tracks your 8-chapter progress (including a *Continue: Chapter N* shortcut saved in `localStorage['strata-last']`).
 2. **Guided Course (`module.html`)** — Covers all 8 chapters (19 live interactive steps, zero static slides) with a **`Plain English | Engineer`** toggle (`strata-level`), a **"What you're looking at"** orientation box, one-click **`Show me →`** spotlight buttons that highlight the exact control inside the simulator, per-mode step checklists (`mhr140-progress`), and chapter Quick Checks (`strata-quiz`).
-3. **10-City Calculator (`calculator.html`)** — Starts with 4 core sliders (Plot Area, Floors, Basements, Road Width) and a live 3D tower + pass/fail verdict, with an expandable **Advanced Engineer Controls** panel for plate size, solar shading, and carbon mixes.
-4. **Simulators Directory (`simulators.html`)** — Organizes all 11 interactive 2D/3D simulators by engineering question. Standalone simulators include a 1-line **In Plain English** orientation bar, hover tooltips on engineering acronyms, and a floating **`Help & Glossary`** drawer in the bottom-right corner.
-5. **Codes Reference (`codes.html`)** — Filterable lookup of Indian and international standards.
+3. **11-City Matrix (`calculator.html`)** — Starts with core sliders (Plot Area, Floors, Basements, Road Width) and a live 3D tower + pass/fail verdict powered by the unified `assets/strata-engine.js` physics engine, with bidirectional `localStorage['strata-project']` sync back to `studio.html` and an expandable **Advanced Engineer Controls** panel for plate size, solar shading, and carbon mixes.
+4. **Interactive Labs Directory (`simulators.html`)** — Organizes all 14 interactive 2D/3D labs by engineering question. Standalone labs include a 1-line **In Plain English** orientation bar, active tower hydration, hover tooltips on engineering acronyms, and a floating **`Help & Glossary`** drawer in the bottom-right corner.
+5. **Codes Reference (`codes.html`)** — Filterable lookup of Indian and international standards across all 11 metropolitan jurisdictions.

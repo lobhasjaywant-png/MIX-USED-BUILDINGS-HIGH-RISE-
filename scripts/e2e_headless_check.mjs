@@ -116,6 +116,7 @@ async function run() {
     await cdp.ready;
     await cdp.send("Page.enable");
     await cdp.send("Runtime.enable");
+    await cdp.send("Emulation.setDeviceMetricsOverride", { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
 
     const visit = async (relUrl, waitMs = 600) => {
       cdp.exceptions = [];
@@ -204,7 +205,29 @@ async function run() {
       citiesCount: document.querySelectorAll("#cityGrid .city-pill").length
     })`);
 
-    // 3. Module check (Ch 5 static water pressure personal insight)
+    // 3. Module Ch 1 check (single-row header + embedded studio 3D canvas above fold)
+    await visit("module.html?c=1&s=0", 1100);
+    results.hydrationChecks.moduleCh1 = await cdp.evalExpr(`(() => {
+      const hdr = document.querySelector(".mod-header");
+      const hdrRect = hdr ? hdr.getBoundingClientRect() : { height: 999 };
+      const hdrLinks = Array.from(document.querySelectorAll(".mod-header .back-link")).map(a => a.textContent.trim());
+      const f = document.getElementById("simFrame");
+      const doc = f && f.contentDocument;
+      const vp = doc && doc.getElementById("studioViewport");
+      const vpRect = vp ? vp.getBoundingClientRect() : null;
+      const fRect = f ? f.getBoundingClientRect() : null;
+      return {
+        headerHeight: Math.round(hdrRect.height),
+        headerSingleRow: hdrRect.height <= 68,
+        hasUnifiedNavLabels: hdrLinks.includes("Overview") && hdrLinks.includes("Design Studio"),
+        isEmbeddedClass: !!(doc && doc.documentElement.classList.contains("ag-embedded")),
+        studio3dVisibleAboveFold: !!(vpRect && fRect && vpRect.width >= 320 && vpRect.height >= 260 && vpRect.top < 260 && (fRect.top + vpRect.bottom) <= 900),
+        vpRect: vpRect ? { top: Math.round(vpRect.top), bottom: Math.round(vpRect.bottom), width: Math.round(vpRect.width), height: Math.round(vpRect.height) } : null,
+        iframeHeight: fRect ? Math.round(fRect.height) : null
+      };
+    })()`);
+
+    // 3b. Module Ch 5 check (static water pressure personal insight)
     await visit("module.html?c=5&s=0", 700);
     results.hydrationChecks.module = await cdp.evalExpr(`({
       barVisible: getComputedStyle(document.getElementById("activeProjectBar")).display !== "none",
@@ -214,12 +237,41 @@ async function run() {
       svgHasMarker: document.getElementById("stepVisual").innerHTML.includes("agArr")
     })`);
 
-    // 4. Sub-simulator hydration check (Track 06)
-    await visit("06_Building_Codes_Compliance/03_4City_Compliance_Feasibility_Visualizer.html", 700);
-    results.hydrationChecks.track06 = await cdp.evalExpr(`({
-      stripPresent: !!document.querySelector(".ag-project-strip"),
-      towerFloors: document.getElementById("inTowerFloors") ? document.getElementById("inTowerFloors").value : null
-    })`);
+    // 4. Sub-simulator hydration & StrataEngine parity check (Track 06)
+    await visit("06_Building_Codes_Compliance/03_4City_Compliance_Feasibility_Visualizer.html", 800);
+    results.hydrationChecks.track06 = await cdp.evalExpr(`(() => {
+      const proj = JSON.parse(localStorage.getItem("strata-project") || "null");
+      const farTxt = (document.getElementById("kpiFar") || {}).textContent || "";
+      const hTxt = (document.getElementById("kpiHeight") || {}).textContent || "";
+      const farMatch = farTxt.match(/([0-9]+\\.[0-9]+)/);
+      const hMatches = hTxt.match(/([0-9]+\\.[0-9]+)/g) || [];
+      const t6Far = farMatch ? parseFloat(farMatch[1]) : null;
+      const t6Crown = hMatches.length >= 2 ? parseFloat(hMatches[1]) : null;
+      const studioFar = proj && proj.computed ? Number(proj.computed.far) : null;
+      const studioCrown = proj && proj.computed ? Number(proj.computed.crownH) : null;
+      return {
+        stripPresent: !!document.querySelector(".ag-project-strip"),
+        towerFloors: document.getElementById("inTowerFloors") ? document.getElementById("inTowerFloors").value : null,
+        t6Far, studioFar, farDelta: (t6Far !== null && studioFar !== null) ? +Math.abs(t6Far - studioFar).toFixed(3) : null,
+        t6Crown, studioCrown, crownDelta: (t6Crown !== null && studioCrown !== null) ? +Math.abs(t6Crown - studioCrown).toFixed(2) : null
+      };
+    })()`);
+
+    // 4b. Learn platform guide dropdown match check
+    const guideDoc = fs.existsSync(path.join(targetDir, "HOW_IT_WORKS.md")) ? "HOW_IT_WORKS.md" : "APP_ARCHITECTURE_AND_GUIDE.md";
+    await visit("learn.html?doc=" + encodeURIComponent(guideDoc), 700);
+    results.hydrationChecks.learnGuide = await cdp.evalExpr(`(() => {
+      const sel = document.getElementById("chapterSelect");
+      const opt = sel && sel.options[sel.selectedIndex];
+      const badge = (document.getElementById("trackBadge") || {}).textContent || "";
+      const mdLen = ((document.getElementById("mdContent") || {}).textContent || "").trim().length;
+      return {
+        selectedValue: sel ? sel.value : null,
+        selectedLabel: opt ? opt.textContent : null,
+        badge,
+        mdLen
+      };
+    })()`);
 
     // 5. Remaining main pages & representative sub-simulators
     for (const p of [
@@ -253,10 +305,18 @@ async function run() {
       results.studioChecks.savedCity === "bengaluru" &&
       results.hydrationChecks.calculator.floors === "22" &&
       results.hydrationChecks.calculator.citiesCount === 11 &&
+      results.hydrationChecks.moduleCh1.headerSingleRow &&
+      results.hydrationChecks.moduleCh1.hasUnifiedNavLabels &&
+      results.hydrationChecks.moduleCh1.studio3dVisibleAboveFold &&
       results.hydrationChecks.module.barVisible &&
       results.hydrationChecks.module.yourTowerVisible &&
       results.hydrationChecks.module.yourTowerHasBar &&
-      results.hydrationChecks.track06.stripPresent;
+      results.hydrationChecks.track06.stripPresent &&
+      results.hydrationChecks.track06.farDelta !== null && results.hydrationChecks.track06.farDelta <= 0.01 &&
+      results.hydrationChecks.track06.crownDelta !== null && results.hydrationChecks.track06.crownDelta <= 0.15 &&
+      results.hydrationChecks.learnGuide.selectedValue === guideDoc &&
+      results.hydrationChecks.learnGuide.selectedLabel && results.hydrationChecks.learnGuide.selectedLabel.includes("Platform Guide") &&
+      results.hydrationChecks.learnGuide.mdLen > 200;
     if (!ok) process.exit(1);
   } finally {
     if (cdp) cdp.close();

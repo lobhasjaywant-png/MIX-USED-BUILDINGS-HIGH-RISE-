@@ -11,52 +11,51 @@
 <meta property="og:image" content="assets/og-card.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#7A0E1E">
+<meta name="theme-color" content="#0F5C54">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/antigravity-sim.css">
+<script src="assets/strata-engine.js"></script>
 <script src="assets/antigravity-sim.js" defer></script>
 <style>
   :root {
-    --bg: #F6F2F1;
-    --surface: rgba(255, 252, 251, 0.84);
-    --surface-2: rgba(250, 242, 241, 0.88);
+    --bg: #F7F8F7;
+    --surface: #FFFFFF;
+    --surface-2: #F1F3F2;
     --surface-solid: #FFFFFF;
-    --text: #1A1113;
-    --muted: #5F4D50;
-    --accent: #7A0E1E;
-    --accent-deep: #4E0611;
-    --accent-soft: rgba(122, 14, 30, 0.11);
-    --brass: #A67C52;
-    --border: rgba(42, 14, 19, 0.12);
-    --border-strong: rgba(122, 14, 30, 0.30);
-    --glass-rim: rgba(255, 255, 255, 0.92);
-    --glass-shadow: 0 18px 44px rgba(42, 8, 14, 0.08), inset 0 1px 0 var(--glass-rim);
-    --pass: #166534; --pass-bg: rgba(22, 101, 52, 0.11);
-    --warn: #92400E; --warn-bg: rgba(146, 64, 14, 0.11);
-    --fail: #B91C1C; --fail-bg: rgba(185, 28, 28, 0.11);
-    --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
-    --font-display: 'Outfit', system-ui, sans-serif;
-    --font-mono: 'Fira Code', monospace;
+    --text: #141918;
+    --muted: #4E5A58;
+    --accent: #0F5C54;
+    --accent-deep: #0B4741;
+    --accent-soft: rgba(15, 92, 84, 0.09);
+    --brass: #9A6B2F;
+    --border: #DCE1DF;
+    --border-strong: #BAC4C1;
+    --glass-shadow: 0 1px 2px rgba(15, 23, 22, 0.04), 0 8px 24px rgba(15, 23, 22, 0.04);
+    --pass: #15693F; --pass-bg: #ECF7F1;
+    --warn: #9A5608; --warn-bg: #FDF6E9;
+    --fail: #B42318; --fail-bg: #FEF2F2;
+    --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+    --font-display: 'Space Grotesk', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
   }
   html[data-theme="dark"] {
-    --bg: #0C0708;
-    --surface: rgba(24, 12, 16, 0.84);
-    --surface-2: rgba(34, 16, 22, 0.88);
-    --surface-solid: #1B0F12;
-    --text: #F6ECEE;
-    --muted: #B89EA4;
-    --accent: #F06477;
-    --accent-deep: #8C1124;
-    --accent-soft: rgba(240, 100, 119, 0.18);
-    --brass: #D4A874;
-    --border: rgba(246, 210, 216, 0.12);
-    --border-strong: rgba(240, 100, 119, 0.38);
-    --glass-rim: rgba(255, 210, 218, 0.14);
-    --glass-shadow: 0 22px 54px rgba(0, 0, 0, 0.56), inset 0 1px 0 var(--glass-rim);
-    --pass: #4ADE80; --pass-bg: rgba(74, 222, 128, 0.14);
-    --warn: #FBBF24; --warn-bg: rgba(251, 191, 36, 0.14);
+    --bg: #0F1314;
+    --surface: #161B1D;
+    --surface-2: #1E2528;
+    --surface-solid: #161B1D;
+    --text: #EEF2F1;
+    --muted: #97A5A2;
+    --accent: #2FA697;
+    --accent-deep: #14756B;
+    --accent-soft: rgba(47, 166, 151, 0.14);
+    --brass: #D4A15A;
+    --border: rgba(226, 234, 232, 0.10);
+    --border-strong: rgba(226, 234, 232, 0.22);
+    --glass-shadow: 0 1px 2px rgba(0, 0, 0, 0.30), 0 12px 30px rgba(0, 0, 0, 0.26);
+    --pass: #34D399; --pass-bg: rgba(52, 211, 153, 0.13);
+    --warn: #FBBF24; --warn-bg: rgba(251, 191, 36, 0.13);
     --fail: #F87171; --fail-bg: rgba(248, 113, 113, 0.14);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -64,73 +63,74 @@
   body { font-family: var(--font-sans); background: var(--bg); color: var(--text); line-height: 1.54; min-height: 100vh; }
 
   /* Standalone Nav Bar (auto-hidden when embedded in module.html) */
-  .nav-shell { position: sticky; top: 12px; z-index: 90; max-width: 1440px; margin: 12px auto 0; padding: 0 18px; }
+  .nav-shell { position: sticky; top: 0; z-index: 90; background: rgba(247, 248, 247, 0.88); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+  html[data-theme="dark"] .nav-shell { background: rgba(15, 19, 20, 0.88); }
   html.ag-embedded .nav-shell { display: none !important; }
   .nav-wrap {
-    background: var(--surface); backdrop-filter: blur(22px) saturate(185%); -webkit-backdrop-filter: blur(22px) saturate(185%);
-    border: 1px solid var(--border); border-radius: 18px; box-shadow: var(--glass-shadow);
-    padding: 10px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    max-width: 1440px; margin: 0 auto; padding: 11px 20px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
   }
   .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; }
   .brand-mark {
-    width: 32px; height: 32px; border-radius: 9px; background: linear-gradient(145deg, #7A0E1E, #4A0611);
-    display: grid; place-items: center; flex-shrink: 0; box-shadow: 0 4px 12px rgba(122, 14, 30, 0.28);
+    width: 30px; height: 30px; border-radius: 7px; background: #0F5C54;
+    display: grid; place-items: center; flex-shrink: 0;
   }
-  .brand-name { font-family: var(--font-display); font-weight: 800; font-size: 1.04rem; letter-spacing: -0.02em; display: block; line-height: 1.1; }
-  .brand-tag { font-family: var(--font-mono); font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+  .brand-name { font-family: var(--font-display); font-weight: 700; font-size: 1.04rem; letter-spacing: -0.02em; display: block; line-height: 1.1; }
+  .brand-tag { font-size: 0.72rem; color: var(--muted); }
   .nav-links { display: flex; gap: 4px; flex-wrap: wrap; }
-  .nav-link { padding: 7px 13px; border-radius: 999px; font-size: 0.84rem; font-weight: 600; color: var(--muted); text-decoration: none; }
-  .nav-link:hover { color: var(--accent); background: var(--accent-soft); }
-  .nav-link.active { color: var(--accent); background: var(--accent-soft); }
+  .nav-link { padding: 6px 12px; border-radius: 6px; font-size: 0.85rem; font-weight: 500; color: var(--muted); text-decoration: none; }
+  .nav-link:hover { color: var(--text); background: var(--surface-2); }
+  .nav-link.active { color: var(--accent); background: var(--accent-soft); font-weight: 600; }
 
-  .studio-wrap { max-width: 1440px; margin: 0 auto; padding: 16px 18px 44px; display: flex; flex-direction: column; gap: 14px; }
+  .studio-wrap { max-width: 1440px; margin: 0 auto; padding: 16px 20px 44px; display: flex; flex-direction: column; gap: 14px; }
   html.ag-embedded .studio-wrap { padding: 10px 12px 18px; }
 
   .tab-bar {
     position: relative; display: grid; grid-template-columns: repeat(3, 1fr);
-    padding: 4px; border-radius: 14px; background: var(--surface);
+    padding: 4px; border-radius: 9px; background: var(--surface);
     border: 1px solid var(--border); box-shadow: var(--glass-shadow);
   }
   .tab-indicator {
     position: absolute; top: 4px; bottom: 4px; left: 4px;
-    width: calc((100% - 8px) / 3); border-radius: 10px;
-    background: linear-gradient(135deg, #7A0E1E, #4E0611);
-    box-shadow: 0 4px 14px rgba(122, 14, 30, 0.28);
+    width: calc((100% - 8px) / 3); border-radius: 6px;
+    background: #0F5C54;
     transform: translateX(calc(var(--tab-idx, 0) * 100%));
-    transition: transform 220ms var(--ease-in-out);
+    transition: transform 200ms var(--ease-in-out);
     pointer-events: none; z-index: 0;
   }
+  html[data-theme="dark"] .tab-indicator { background: #14756B; }
   .tab-btn {
-    position: relative; z-index: 1; min-height: 40px; padding: 8px 12px; border-radius: 10px;
-    font-family: inherit; font-size: 0.83rem; font-weight: 700; color: var(--muted); cursor: pointer;
+    position: relative; z-index: 1; min-height: 38px; padding: 7px 12px; border-radius: 6px;
+    font-family: inherit; font-size: 0.83rem; font-weight: 600; color: var(--muted); cursor: pointer;
     display: inline-flex; align-items: center; justify-content: center; gap: 7px;
     background: transparent !important; border: none !important; box-shadow: none !important;
-    transition: color 160ms ease, transform 140ms var(--ease-out);
+    transition: color 150ms ease;
   }
-  .tab-btn:hover { color: var(--text); transform: none !important; }
+  .tab-btn:hover { color: var(--text); }
   .tab-btn.active {
     background: transparent !important; border: none !important; box-shadow: none !important;
-    color: #FFF9FA !important;
+    color: #FFFFFF !important;
   }
-  .tab-btn:active, .preset-chip:active, .choice-btn:active, .mini-btn:active { transform: scale(0.97); }
+  .tab-btn:active, .preset-chip:active, .choice-btn:active, .mini-btn:active { transform: scale(0.985); }
   .pane-nav {
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
     margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border);
   }
   .h2-opt-list { display: flex; flex-direction: column; gap: 8px; margin-top: 6px; }
   .h2-opt-item {
-    padding: 10px 11px; border-radius: 11px; background: var(--surface-solid);
+    padding: 10px 11px; border-radius: 8px; background: var(--surface-solid);
     border: 1px solid var(--border-strong); display: flex; flex-direction: column; gap: 6px;
   }
   .h2-opt-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.8rem; }
   .h2-opt-badges { display: flex; flex-wrap: wrap; gap: 5px; font-family: var(--font-mono); font-size: 0.69rem; }
-  .h2-chip { padding: 2px 7px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+  .h2-chip { padding: 2px 7px; border-radius: 4px; background: var(--accent-soft); color: var(--accent); font-weight: 600; }
   .h2-chip.ok { background: var(--pass-bg); color: var(--pass); }
+  .h2-chip.warn { background: var(--warn-bg); color: var(--warn); }
   .h2-ledger { font-size: 0.74rem; color: var(--muted); line-height: 1.45; border-top: 1px dashed var(--border); padding-top: 7px; margin-top: 4px; }
   @media (max-width: 720px) {
     .tab-bar { grid-template-columns: 1fr; gap: 4px; }
     .tab-indicator { display: none; }
-    .tab-btn.active { background: linear-gradient(135deg, #7A0E1E, #4E0611) !important; }
+    .tab-btn.active { background: #0F5C54 !important; }
   }
   @media (prefers-reduced-motion: reduce) {
     .tab-indicator { transition: none !important; }
@@ -138,24 +138,23 @@
 
   .studio-grid { display: grid; grid-template-columns: minmax(340px, 430px) minmax(0, 1fr); gap: 16px; align-items: start; }
   .panel-box {
-    background: var(--surface); backdrop-filter: blur(20px) saturate(185%); -webkit-backdrop-filter: blur(20px) saturate(185%);
-    border: 1px solid var(--border); border-radius: 18px; box-shadow: var(--glass-shadow); padding: 16px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--glass-shadow); padding: 16px;
   }
-  .left-panel { display: flex; flex-direction: column; gap: 12px; max-height: calc(100vh - 150px); overflow-y: auto; }
-  html.ag-embedded .left-panel { max-height: calc(100vh - 90px); }
+  .left-panel { display: flex; flex-direction: column; gap: 12px; max-height: calc(100vh - 140px); overflow-y: auto; }
+  html.ag-embedded .left-panel { max-height: calc(100vh - 86px); }
 
   .sec-lbl {
-    font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em;
-    text-transform: uppercase; color: var(--accent); margin-bottom: 6px; display: block;
+    font-family: var(--font-mono); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.04em;
+    color: var(--accent); margin-bottom: 6px; display: block;
   }
   .field-card {
-    padding: 12px; border-radius: 13px; background: var(--surface-2); border: 1px solid var(--border);
+    padding: 12px; border-radius: 8px; background: var(--surface-2); border: 1px solid var(--border);
     display: flex; flex-direction: column; gap: 9px;
   }
   .text-in, .num-in, select.plain-sel {
-    width: 100%; min-height: 36px; padding: 6px 10px; border-radius: 9px;
+    width: 100%; min-height: 36px; padding: 6px 10px; border-radius: 6px;
     border: 1px solid var(--border-strong); background: var(--surface-solid); color: var(--text);
-    font-family: inherit; font-size: 0.85rem; font-weight: 600;
+    font-family: inherit; font-size: 0.84rem; font-weight: 500;
   }
   .num-in { font-family: var(--font-mono); width: 84px; text-align: right; padding: 4px 8px; min-height: 30px; font-size: 0.8rem; }
   .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -164,77 +163,83 @@
   .ctrl-sub { font-size: 0.73rem; color: var(--muted); }
   .preset-row { display: flex; flex-wrap: wrap; gap: 5px; }
   .preset-chip {
-    min-height: 30px; padding: 4px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 600;
+    min-height: 29px; padding: 4px 9px; border-radius: 5px; font-size: 0.74rem; font-weight: 600;
     color: var(--text); cursor: pointer;
   }
 
-  .mix-bar { height: 10px; border-radius: 999px; overflow: hidden; display: flex; border: 1px solid var(--border); margin-top: 2px; }
+  .mix-bar { height: 8px; border-radius: 4px; overflow: hidden; display: flex; border: 1px solid var(--border); margin-top: 2px; }
   .mix-seg { height: 100%; transition: width 160ms ease; }
 
   /* Upload Dropzone */
   .drop-zone {
-    border: 2px dashed var(--border-strong); border-radius: 15px; padding: 20px 14px; text-align: center;
-    background: var(--accent-soft); cursor: pointer; transition: border-color 150ms ease, background 150ms ease;
+    border: 1.5px dashed var(--border-strong); border-radius: 9px; padding: 20px 14px; text-align: center;
+    background: var(--accent-soft); cursor: pointer; transition: border-color 150ms ease, background-color 150ms ease;
     display: flex; flex-direction: column; align-items: center; gap: 8px;
   }
-  .drop-zone.dragover { border-color: var(--accent); background: rgba(122, 14, 30, 0.18); }
+  .drop-zone.dragover { border-color: var(--accent); background: rgba(15, 92, 84, 0.16); }
   .drop-zone h3 { font-family: var(--font-display); font-size: 1rem; font-weight: 700; }
   .drop-zone p { font-size: 0.8rem; color: var(--muted); max-width: 34ch; }
   .fmt-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; margin-top: 4px; }
   .fmt-pill {
-    font-family: var(--font-mono); font-size: 0.69rem; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+    font-family: var(--font-mono); font-size: 0.69rem; font-weight: 600; padding: 2px 7px; border-radius: 4px;
     background: var(--surface-solid); border: 1px solid var(--border-strong); color: var(--accent);
   }
   .upload-status {
-    padding: 11px 12px; border-radius: 12px; border: 1px solid var(--border-strong);
+    padding: 11px 12px; border-radius: 8px; border: 1px solid var(--border-strong);
     background: var(--surface-solid); font-size: 0.8rem; line-height: 1.5; display: none;
   }
   .upload-status.visible { display: block; }
-  .upload-status.ok { border-color: rgba(21, 128, 61, 0.45); background: var(--pass-bg); }
-  .upload-status.warn { border-color: rgba(180, 83, 9, 0.45); background: var(--warn-bg); }
+  .upload-status.ok { border-color: rgba(21, 105, 63, 0.45); background: var(--pass-bg); }
+  .upload-status.warn { border-color: rgba(154, 86, 8, 0.45); background: var(--warn-bg); }
 
-  /* Choice Cards (Form / Facade Aesthetics) */
+  /* Choice Cards */
   .choice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
   .choice-btn {
-    text-align: left; padding: 9px 10px; border-radius: 11px; cursor: pointer; color: var(--text);
+    text-align: left; padding: 9px 10px; border-radius: 7px; cursor: pointer; color: var(--text);
     display: flex; flex-direction: column; gap: 2px; min-height: 54px;
   }
+  .choice-btn.active {
+    background: #0F5C54 !important; color: #FFFFFF !important; border-color: #0F5C54 !important;
+  }
+  html[data-theme="dark"] .choice-btn.active { background: #14756B !important; border-color: #14756B !important; }
   .choice-btn strong { font-size: 0.8rem; display: block; }
-  .choice-btn span { font-size: 0.71rem; opacity: 0.78; line-height: 1.3; display: block; }
+  .choice-btn span { font-size: 0.71rem; opacity: 0.82; line-height: 1.3; display: block; }
 
   /* Right 3D Stage & Scorecard */
   .right-col { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
   .verdict-strip {
-    padding: 11px 15px; border-radius: 13px; border: 1px solid var(--border);
+    padding: 11px 15px; border-radius: 8px; border: 1px solid var(--border);
     display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
     font-size: 0.86rem; font-weight: 600;
   }
-  .verdict-strip.pass { background: var(--pass-bg); color: var(--pass); border-color: rgba(21, 128, 61, 0.35); }
-  .verdict-strip.fail { background: var(--fail-bg); color: var(--fail); border-color: rgba(220, 38, 38, 0.35); }
+  .verdict-strip.pass { background: var(--pass-bg); color: var(--pass); border-color: rgba(21, 105, 63, 0.32); }
+  .verdict-strip.warn { background: var(--warn-bg); color: var(--warn); border-color: rgba(154, 86, 8, 0.34); }
+  .verdict-strip.fail { background: var(--fail-bg); color: var(--fail); border-color: rgba(180, 35, 24, 0.34); }
 
-  .stage-card { padding: 14px; border-radius: 18px; display: flex; flex-direction: column; gap: 10px; }
+  .stage-card { padding: 14px; border-radius: 10px; display: flex; flex-direction: column; gap: 10px; }
   .stage-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-  .stage-title { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; }
+  .stage-title { font-family: var(--font-display); font-size: 1.04rem; font-weight: 700; }
   .stage-tools { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-  .mini-btn { min-height: 32px; padding: 4px 11px; border-radius: 999px; font-size: 0.76rem; font-weight: 600; color: var(--text); cursor: pointer; }
+  .mini-btn { min-height: 31px; padding: 4px 10px; border-radius: 6px; font-size: 0.76rem; font-weight: 600; color: var(--text); cursor: pointer; }
   .stage-mode-seg {
-    display: inline-flex; gap: 3px; padding: 3px; border-radius: 999px;
+    display: inline-flex; gap: 3px; padding: 3px; border-radius: 7px;
     background: var(--surface-2); border: 1px solid var(--border);
   }
   .stage-mode-btn {
-    min-height: 28px; padding: 2px 10px; border-radius: 999px; border: none; background: transparent;
-    color: var(--muted); font-family: inherit; font-size: 0.74rem; font-weight: 700; cursor: pointer;
+    min-height: 27px; padding: 2px 10px; border-radius: 5px; border: none; background: transparent;
+    color: var(--muted); font-family: inherit; font-size: 0.74rem; font-weight: 600; cursor: pointer;
   }
-  .stage-mode-btn.active { background: var(--accent) !important; color: #FFF9FA !important; }
+  .stage-mode-btn.active { background: #0F5C54 !important; color: #FFFFFF !important; }
+  html[data-theme="dark"] .stage-mode-btn.active { background: #14756B !important; }
   .sun-strip {
     display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
-    padding: 8px 12px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border);
+    padding: 8px 12px; border-radius: 8px; background: var(--surface-2); border: 1px solid var(--border);
     font-size: 0.75rem;
   }
-  .sun-strip label { font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700; color: var(--accent); text-transform: uppercase; }
+  .sun-strip label { font-family: var(--font-mono); font-size: 0.7rem; font-weight: 600; color: var(--accent); }
   .sun-grp { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .compare-panel {
-    padding: 11px 13px; border-radius: 13px; background: var(--surface-2); border: 1px solid var(--border-strong);
+    padding: 11px 13px; border-radius: 9px; background: var(--surface-2); border: 1px solid var(--border-strong);
     display: none; flex-direction: column; gap: 8px;
   }
   .compare-panel.visible { display: flex; }
@@ -244,44 +249,41 @@
   .delta-good { color: var(--pass); font-weight: 700; }
   .delta-bad { color: var(--fail); font-weight: 700; }
   .slice-box {
-    width: 100%; padding: 8px 10px; border-radius: 10px; background: var(--surface-solid);
+    width: 100%; padding: 8px 10px; border-radius: 7px; background: var(--surface-solid);
     border: 1px solid var(--border); display: flex; flex-direction: column; gap: 5px;
   }
 
   .viewport-box {
-    position: relative; width: 100%; height: 430px; min-height: 380px; border-radius: 14px;
+    position: relative; width: 100%; height: 430px; min-height: 380px; border-radius: 8px;
     overflow: hidden; border: 1px solid var(--border);
-    background: radial-gradient(circle at 50% 42%, rgba(122, 14, 30, 0.08), transparent 70%);
-  }
-  html[data-theme="dark"] .viewport-box {
-    background: radial-gradient(circle at 50% 42%, rgba(158, 20, 40, 0.16), rgba(8, 3, 5, 0.52) 72%);
+    background: var(--surface-2);
   }
   .vp-hud {
     position: absolute; left: 10px; top: 10px; z-index: 6; pointer-events: none;
     display: flex; flex-wrap: wrap; gap: 6px;
   }
   .vp-chip {
-    font-family: var(--font-mono); font-size: 0.7rem; font-weight: 600; padding: 3px 9px;
-    border-radius: 999px; background: var(--surface); border: 1px solid var(--border-strong); color: var(--text);
+    font-family: var(--font-mono); font-size: 0.7rem; font-weight: 500; padding: 3px 8px;
+    border-radius: 5px; background: var(--surface); border: 1px solid var(--border-strong); color: var(--text);
   }
   .vp-legend {
     position: absolute; left: 10px; bottom: 10px; z-index: 6; pointer-events: none;
-    display: flex; flex-wrap: wrap; gap: 8px; padding: 5px 10px; border-radius: 10px;
+    display: flex; flex-wrap: wrap; gap: 10px; padding: 5px 10px; border-radius: 6px;
     background: var(--surface); border: 1px solid var(--border); font-family: var(--font-mono); font-size: 0.68rem;
   }
-  .leg-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
+  .leg-dot { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 4px; vertical-align: middle; }
 
   .score-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
   .score-card {
-    padding: 11px 12px; border-radius: 13px; background: var(--surface-2); border: 1px solid var(--border);
+    padding: 11px 12px; border-radius: 8px; background: var(--surface-2); border: 1px solid var(--border);
   }
-  .score-k { font-family: var(--font-mono); font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); }
-  .score-v { font-family: var(--font-display); font-size: 1.15rem; font-weight: 800; margin-top: 3px; }
+  .score-k { font-family: var(--font-mono); font-size: 0.68rem; font-weight: 600; color: var(--muted); }
+  .score-v { font-family: var(--font-display); font-size: 1.14rem; font-weight: 700; margin-top: 3px; }
   .score-d { font-size: 0.74rem; color: var(--muted); margin-top: 2px; line-height: 1.35; }
 
   .save-footer {
     display: flex; flex-direction: column; gap: 10px;
-    padding: 13px 16px; border-radius: 16px; background: var(--surface); border: 1px solid var(--border-strong);
+    padding: 13px 16px; border-radius: 10px; background: var(--surface); border: 1px solid var(--border-strong);
   }
   .save-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
   .save-note { font-size: 0.82rem; color: var(--muted); }
@@ -290,21 +292,21 @@
     display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
     padding-top: 10px; border-top: 1px dashed var(--border);
   }
-  .export-label { font-family: var(--font-mono); font-size: 0.69rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); }
+  .export-label { font-family: var(--font-mono); font-size: 0.69rem; font-weight: 600; color: var(--accent); }
   .export-btns { display: flex; flex-wrap: wrap; gap: 6px; }
-  .redteam-drawer { padding: 11px 14px; border-radius: 14px; }
+  .redteam-drawer { padding: 11px 14px; border-radius: 9px; }
   .redteam-drawer > summary {
     cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    font-family: var(--font-mono); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--accent);
+    font-family: var(--font-mono); font-size: 0.74rem; font-weight: 600; color: var(--accent);
   }
   .redteam-drawer > summary::-webkit-details-marker { display: none; }
   .rt-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; margin-top: 10px; }
-  .rt-item { padding: 9px 10px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border); font-size: 0.77rem; line-height: 1.4; }
-  .rt-item.pass { border-color: rgba(22, 101, 52, 0.35); }
-  .rt-item.warn { border-color: rgba(146, 64, 14, 0.42); }
-  .rt-item.fail { border-color: rgba(185, 28, 28, 0.45); }
+  .rt-item { padding: 9px 10px; border-radius: 7px; background: var(--surface-2); border: 1px solid var(--border); font-size: 0.77rem; line-height: 1.42; }
+  .rt-item.pass { border-color: rgba(21, 105, 63, 0.35); }
+  .rt-item.warn { border-color: rgba(154, 86, 8, 0.42); }
+  .rt-item.fail { border-color: rgba(180, 35, 24, 0.45); }
   .rt-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-weight: 700; margin-bottom: 3px; }
-  .rt-pill { font-family: var(--font-mono); font-size: 0.66rem; padding: 1px 7px; border-radius: 999px; }
+  .rt-pill { font-family: var(--font-mono); font-size: 0.65rem; padding: 1px 6px; border-radius: 4px; }
   .rt-item.pass .rt-pill { background: var(--pass-bg); color: var(--pass); }
   .rt-item.warn .rt-pill { background: var(--warn-bg); color: var(--warn); }
   .rt-item.fail .rt-pill { background: var(--fail-bg); color: var(--fail); }
@@ -312,20 +314,20 @@
   /* Print / PDF Feasibility Dossier */
   .print-dossier { display: none; }
   @media print {
-    body { background: #FFFFFF !important; color: #1A1113 !important; font-size: 10.5pt; }
+    body { background: #FFFFFF !important; color: #141918 !important; font-size: 10.5pt; }
     .ag-backdrop, .nav-shell, .studio-wrap, .lg-back-bar, .lg-guide-bar, .ag-skip-link { display: none !important; }
-    .print-dossier { display: block !important; max-width: 100%; padding: 0; color: #1A1113; }
-    .pd-header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #7A0E1E; padding-bottom: 10px; margin-bottom: 14px; }
-    .pd-title { font-family: 'Outfit', sans-serif; font-size: 18pt; font-weight: 800; color: #1A1113; }
-    .pd-stamp { font-family: 'Fira Code', monospace; font-size: 8.5pt; font-weight: 700; color: #7A0E1E; border: 1.5px solid #7A0E1E; padding: 4px 8px; border-radius: 4px; text-transform: uppercase; }
+    .print-dossier { display: block !important; max-width: 100%; padding: 0; color: #141918; }
+    .pd-header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #0F5C54; padding-bottom: 10px; margin-bottom: 14px; }
+    .pd-title { font-family: 'Space Grotesk', sans-serif; font-size: 18pt; font-weight: 700; color: #141918; }
+    .pd-stamp { font-family: 'JetBrains Mono', monospace; font-size: 8.5pt; font-weight: 600; color: #0F5C54; border: 1.5px solid #0F5C54; padding: 4px 8px; border-radius: 4px; text-transform: uppercase; }
     .pd-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
-    .pd-box { border: 1px solid #D6C9CB; border-radius: 6px; padding: 10px; break-inside: avoid; }
-    .pd-box h3 { font-family: 'Fira Code', monospace; font-size: 8.5pt; text-transform: uppercase; color: #7A0E1E; margin-bottom: 6px; }
+    .pd-box { border: 1px solid #DCE1DF; border-radius: 6px; padding: 10px; break-inside: avoid; }
+    .pd-box h3 { font-family: 'JetBrains Mono', monospace; font-size: 8.5pt; text-transform: uppercase; color: #0F5C54; margin-bottom: 6px; }
     .pd-table { width: 100%; border-collapse: collapse; font-size: 9pt; }
-    .pd-table th, .pd-table td { text-align: left; padding: 4px 6px; border-bottom: 1px solid #E5DCDE; }
-    .pd-table th { font-family: 'Fira Code', monospace; font-size: 8pt; color: #5F4D50; }
-    .pd-svg-wrap { border: 1px solid #D6C9CB; border-radius: 6px; padding: 8px; margin-bottom: 12px; text-align: center; break-inside: avoid; }
-    .pd-foot { font-family: 'Fira Code', monospace; font-size: 7.5pt; color: #5F4D50; border-top: 1px solid #D6C9CB; padding-top: 8px; margin-top: 10px; }
+    .pd-table th, .pd-table td { text-align: left; padding: 4px 6px; border-bottom: 1px solid #E5EAE8; }
+    .pd-table th { font-family: 'JetBrains Mono', monospace; font-size: 8pt; color: #4E5A58; }
+    .pd-svg-wrap { border: 1px solid #DCE1DF; border-radius: 6px; padding: 8px; margin-bottom: 12px; text-align: center; break-inside: avoid; }
+    .pd-foot { font-family: 'JetBrains Mono', monospace; font-size: 7.5pt; color: #4E5A58; border-top: 1px solid #DCE1DF; padding-top: 8px; margin-top: 10px; }
   }
 
   @media (max-width: 980px) {
@@ -333,6 +335,40 @@
     .left-panel { max-height: none; }
     .score-grid { grid-template-columns: repeat(2, 1fr); }
     .viewport-box { height: 350px; }
+  }
+  @media (max-width: 768px) {
+    .nav-shell { position: relative; }
+  }
+
+  /* Embedded inside module.html split pane (~760-960px iframe width): keep live 3D stage above the fold */
+  html.ag-embedded .studio-wrap { padding: 6px 8px 14px; gap: 8px; }
+  html.ag-embedded .tab-btn { min-height: 32px; padding: 4px 8px; font-size: 0.76rem; }
+  html.ag-embedded .studio-grid {
+    grid-template-columns: minmax(255px, 300px) minmax(0, 1fr);
+    gap: 10px;
+  }
+  html.ag-embedded .panel-box { padding: 10px; }
+  html.ag-embedded .left-panel { max-height: calc(100vh - 64px); gap: 8px; }
+  html.ag-embedded .right-col { gap: 8px; }
+  html.ag-embedded .field-card { padding: 9px; gap: 6px; }
+  html.ag-embedded .num-in { width: 68px; }
+  html.ag-embedded .verdict-strip { padding: 6px 10px; font-size: 0.77rem; gap: 4px 10px; }
+  html.ag-embedded .stage-card { padding: 9px 10px; gap: 6px; }
+  html.ag-embedded .stage-bar { gap: 6px; }
+  html.ag-embedded .stage-bar > div:first-child > div:not(.stage-title) { display: none; }
+  html.ag-embedded .stage-title { font-size: 0.92rem; }
+  html.ag-embedded .stage-tools { gap: 4px; }
+  html.ag-embedded .mini-btn { min-height: 26px; padding: 2px 7px; font-size: 0.71rem; }
+  html.ag-embedded .stage-mode-btn { min-height: 24px; padding: 1px 7px; font-size: 0.71rem; }
+  html.ag-embedded .viewport-box { height: 360px; min-height: 300px; }
+  html.ag-embedded .score-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  html.ag-embedded .score-card { padding: 8px 10px; }
+  html.ag-embedded .save-footer { padding: 10px 12px; }
+  @media (max-width: 720px) {
+    html.ag-embedded .studio-grid { grid-template-columns: 1fr; }
+    html.ag-embedded .right-col { order: -1; }
+    html.ag-embedded .left-panel { max-height: none; }
+    html.ag-embedded .viewport-box { height: 310px; min-height: 260px; }
   }
 </style>
 </head>
@@ -343,7 +379,7 @@
   <header class="nav-wrap">
     <a class="brand" href="index.html">
       <div class="brand-mark" aria-hidden="true">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="4" y="17" width="16" height="3.2" rx="1" fill="#FFF9FA" fill-opacity="0.92"/><rect x="6" y="12.2" width="12" height="3.2" rx="1" fill="#FFF9FA" fill-opacity="0.78"/><rect x="8" y="7.4" width="8.5" height="3.2" rx="1" fill="#D4A874"/><rect x="9.5" y="2.8" width="6" height="3.2" rx="1" fill="#FFF9FA"/></svg>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><rect x="4" y="17" width="16" height="3" rx="0.8" fill="#FFFFFF" fill-opacity="0.95"/><rect x="6" y="12.2" width="12" height="3" rx="0.8" fill="#FFFFFF" fill-opacity="0.78"/><rect x="8" y="7.4" width="8.5" height="3" rx="0.8" fill="#D4A15A"/><rect x="9.5" y="2.8" width="6" height="3" rx="0.8" fill="#FFFFFF"/></svg>
       </div>
       <div>
         <span class="brand-name">Strata India</span>
@@ -351,11 +387,11 @@
       </div>
     </a>
     <nav class="nav-links" aria-label="Primary">
-      <a class="nav-link" href="index.html">Home</a>
-      <a class="nav-link active" href="studio.html">Create Tower</a>
+      <a class="nav-link" href="index.html">Overview</a>
+      <a class="nav-link active" href="studio.html">Design Studio</a>
+      <a class="nav-link" href="calculator.html">11-City Matrix</a>
       <a class="nav-link" href="module.html?c=1">Guided Course</a>
-      <a class="nav-link" href="calculator.html">Calculator</a>
-      <a class="nav-link" href="simulators.html">Simulators</a>
+      <a class="nav-link" href="simulators.html">Labs</a>
       <a class="nav-link" href="codes.html">Codes</a>
     </nav>
     <button class="mini-btn" id="themeBtn" type="button">Dark Mode</button>
@@ -391,7 +427,7 @@
           <span class="sec-lbl">Location &amp; Governing City Code</span>
           <select class="plain-sel" id="inCity" aria-label="Select Indian City or Custom">
             <option value="mumbai">Mumbai — DCPR 2034 (FAR 6.0 · Wind 44 m/s · Zone III)</option>
-            <option value="delhi">Delhi NCR — MPD 2041 (FAR 4.0 · Wind 47 m/s · Zone IV)</option>
+            <option value="delhi">Delhi NCR — MPD 2041 (FAR 4.5 TOD · Wind 47 m/s · Zone IV)</option>
             <option value="bengaluru">Bengaluru — RMP 2015 (FAR 3.25 · Wind 33 m/s · Zone II)</option>
             <option value="hyderabad">Hyderabad — GO 168 (No FAR Cap · Wind 44 m/s · Zone II)</option>
             <option value="ahmedabad">Ahmedabad / GIFT — CGDCR (FAR 5.4 · Wind 39 m/s · Zone III)</option>
@@ -500,7 +536,7 @@
               <div class="ctrl-head" style="font-size:0.75rem;"><label for="inSliceElev">3D Horizontal Section Slicer</label><span class="vp-chip" id="sliceReadout">Full Height</span></div>
               <input type="range" id="inSliceElev" min="5" max="100" step="1" value="100" aria-label="Uploaded model horizontal slice elevation percentage">
             </div>
-            <button type="button" class="mini-btn" id="btnSyncUpload" style="background:var(--accent);color:#FFF9FA;border-color:var(--accent);">Sync Dimensions to Project</button>
+            <button type="button" class="mini-btn" id="btnSyncUpload" style="background:var(--accent);color:#FFFFFF;border-color:var(--accent);">Sync Dimensions to Project</button>
             <button type="button" class="mini-btn" id="btnClearUpload">Clear Uploaded Geometry</button>
           </div>
         </div>
@@ -528,7 +564,7 @@
           <span class="sec-lbl">Architectural Massing Silhouette</span>
           <div class="choice-grid" id="formGrid">
             <button type="button" class="choice-btn active" data-form="stepped"><strong>Stepped Setback</strong><span>Sky terrace + upper core reclaim</span></button>
-            <button type="button" class="choice-btn" data-form="tapered"><strong>Tapered Crown</strong><span>Aerodynamic silhouette (-18% wind)</span></button>
+            <button type="button" class="choice-btn" data-form="tapered"><strong>Tapered Crown</strong><span>Aerodynamic silhouette (-16% wind)</span></button>
             <button type="button" class="choice-btn" data-form="twin"><strong>Twin Towers + Bridge</strong><span>Dual daylit bars over shared podium</span></button>
             <button type="button" class="choice-btn" data-form="twisted"><strong>Twisted Form</strong><span>Subtle 30° twist breaks vortex sway</span></button>
             <button type="button" class="choice-btn" data-form="cantilever" style="grid-column:span 2;"><strong>Cantilevered Podium Shift</strong><span>Dramatic overhang shading the public retail plaza below</span></button>
@@ -542,7 +578,7 @@
             <button type="button" class="choice-btn" data-facade="dsf"><strong>Double-Skin Glass</strong><span>Ventilated glass veil + daylight bounce</span></button>
             <button type="button" class="choice-btn" data-facade="diagrid"><strong>Diagrid Exoskeleton</strong><span>Exposed diamond steel frame</span></button>
             <button type="button" class="choice-btn" data-facade="biophilic"><strong>Biophilic Sky-Gardens</strong><span>Carved green terraces every 6 floors</span></button>
-            <button type="button" class="choice-btn" data-facade="bipv" style="grid-column:span 2;"><strong>Solar BIPV Banded Curtain Wall</strong><span>Champagne &amp; dark-crimson power-generating spandrel bands</span></button>
+            <button type="button" class="choice-btn" data-facade="bipv" style="grid-column:span 2;"><strong>Solar BIPV Banded Curtain Wall</strong><span>Anodized bronze &amp; solar spandrels (adds A1–A5, offsets B6 grid CO₂)</span></button>
           </div>
         </div>
 
@@ -551,7 +587,7 @@
           <div class="ctrl-row">
             <label class="ctrl-sub" for="inCore">Elevator &amp; Stair Core Layout</label>
             <select class="plain-sel" id="inCore">
-              <option value="central">Central Core (84% usable efficiency · symmetric stiffness)</option>
+              <option value="central">Central Core (Optimal NTG · symmetric stiffness)</option>
               <option value="side">Side / Edge Core (Unbroken panoramic views · blocks West sun)</option>
               <option value="split">Split Twin Core (Best for deep or twin-bar plates)</option>
             </select>
@@ -577,7 +613,7 @@
           <span class="sec-lbl">Harness² Optimizer · Propose–Probe–Compose</span>
           <p class="ctrl-sub" style="line-height:1.45;">Tests envelope, massing, facade, and material probes against your city code &amp; LETI 2030 carbon target, then composes 3 options.</p>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <button type="button" class="mini-btn" id="btnH2Run" style="background:var(--accent);color:#FFF9FA;border-color:var(--accent);">Propose &amp; Probe Options</button>
+            <button type="button" class="mini-btn" id="btnH2Run" style="background:var(--accent);color:#FFFFFF;border-color:var(--accent);">Propose &amp; Probe Options</button>
             <button type="button" class="mini-btn" id="btnH2Revert" hidden>Revert Last Apply</button>
           </div>
           <div class="h2-opt-list" id="h2Results"></div>
@@ -593,8 +629,8 @@
     <!-- RIGHT 3D VIEWPORT & SCORECARD -->
     <div class="right-col">
       <div class="verdict-strip pass" id="verdictStrip" role="status" aria-live="polite">
-        <span id="verdictText">Legal in Mumbai: Achieved FAR 5.27 is within the 6.00 limit.</span>
-        <span style="font-family:var(--font-mono);font-size:0.78rem;" id="verdictTag">CAT 8(a) EIA · 6.0 m FIRE LOOP OK</span>
+        <span id="verdictText">Fits Mumbai (DCPR 2034): FAR 5.37 ≤ 6.00, 6.0 m loop clear.</span>
+        <span style="font-family:var(--font-mono);font-size:0.78rem;" id="verdictTag">EIA CAT 8(a) · 44 m/s WIND · ZONE III</span>
       </div>
 
       <div class="panel-box stage-card">
@@ -620,16 +656,16 @@
 
         <div class="viewport-box" id="studioViewport">
           <div class="vp-hud">
-            <span class="vp-chip" id="hudHeight">+140.0 m Crown</span>
+            <span class="vp-chip" id="hudHeight">+131.0 m (32F)</span>
             <span class="vp-chip" id="hudPlot">110 × 95 m Plot</span>
             <span class="vp-chip" id="hudMode">Parametric Massing</span>
           </div>
           <div class="vp-legend">
-            <span><i class="leg-dot" style="background:#7A0E1E"></i>Core / Loop</span>
-            <span><i class="leg-dot" style="background:#C29563"></i>Retail / Podium</span>
-            <span><i class="leg-dot" style="background:#9E1428"></i>Office</span>
-            <span><i class="leg-dot" style="background:#B67A62"></i>Residential</span>
-            <span><i class="leg-dot" style="background:#4A7C59"></i>Sky Gardens</span>
+            <span><i class="leg-dot" style="background:#164E48"></i>Core / Loop</span>
+            <span><i class="leg-dot" style="background:#C49A6C"></i>Retail Podium</span>
+            <span><i class="leg-dot" style="background:#4A7C82"></i>Office</span>
+            <span><i class="leg-dot" style="background:#B88B68"></i>Residential</span>
+            <span><i class="leg-dot" style="background:#3D7A5A"></i>Sky Gardens</span>
           </div>
           <div id="fallbackSvg" style="width:100%;height:100%;display:grid;place-items:center;"></div>
           <div id="stage2dView" style="display:none;position:absolute;inset:0;z-index:8;padding:10px;background:var(--surface-solid);overflow:auto;place-items:center;"></div>
@@ -665,23 +701,23 @@
         <div class="score-grid">
           <div class="score-card">
             <div class="score-k">1 · Code &amp; FAR</div>
-            <div class="score-v" id="scFar">FAR 5.27</div>
+            <div class="score-v" id="scFar">FAR 5.37</div>
             <div class="score-d" id="scFarSub">Cap 6.00 · Mumbai</div>
           </div>
           <div class="score-card">
             <div class="score-k">2 · Space &amp; Yield</div>
-            <div class="score-v" id="scGfa">55,037 m²</div>
-            <div class="score-d" id="scGfaSub">84% NTG · 2 Basements</div>
+            <div class="score-v" id="scGfa">56,110 m²</div>
+            <div class="score-d" id="scGfaSub">78% NTG · 3 Basements</div>
           </div>
           <div class="score-card">
-            <div class="score-k">3 · Beauty &amp; Climate</div>
-            <div class="score-v" id="scAes">88 / 100</div>
-            <div class="score-d" id="scAesSub">Fins · Stepped Form</div>
+            <div class="score-k">3 · Envelope &amp; ECBC</div>
+            <div class="score-v" id="scAes">SHGC 0.16</div>
+            <div class="score-d" id="scAesSub">ECBC Pass · 2.1 kPa wind</div>
           </div>
           <div class="score-card">
             <div class="score-k">4 · Carbon (A1–A5)</div>
-            <div class="score-v" id="scCarb">348 kg/m²</div>
-            <div class="score-d" id="scCarbSub">LETI 2030 ≤ 350 · ZLD</div>
+            <div class="score-v" id="scCarb">302 kg/m²</div>
+            <div class="score-d" id="scCarbSub">Passes LETI 2030 (≤350)</div>
           </div>
         </div>
         <details class="panel-box redteam-drawer" id="redTeamDrawer">
@@ -711,7 +747,7 @@
             <button type="button" class="mini-btn" id="btnExpSvg">Plan Sheet .SVG</button>
             <button type="button" class="mini-btn" id="btnExpCsv">RERA / Cost .CSV</button>
             <button type="button" class="mini-btn" id="btnExpJson">Save .strata.json</button>
-            <button type="button" class="mini-btn" id="btnPrintDossier" style="background:var(--accent);color:#FFF9FA;border-color:var(--accent);">Print / PDF Dossier</button>
+            <button type="button" class="mini-btn" id="btnPrintDossier" style="background:var(--accent);color:#FFFFFF;border-color:var(--accent);">Print / PDF Dossier</button>
           </div>
         </div>
       </div>
@@ -722,26 +758,14 @@
 <section class="print-dossier" id="printDossier" aria-label="Printable Feasibility Dossier"></section>
 
 <script type="module">
-const CITIES = {
-  mumbai:    { name: "Mumbai",    dcr: "DCPR 2034",       far: 6.0,   wind: 44, z: 0.16, seismic: "Zone III", climate: "Warm-Humid", setback: 12.0, lat: 19.08, cost: 72000 },
-  delhi:     { name: "Delhi NCR", dcr: "MPD 2041",        far: 4.0,   wind: 47, z: 0.24, seismic: "Zone IV",  climate: "Composite",  setback: 15.0, lat: 28.61, cost: 64000 },
-  bengaluru: { name: "Bengaluru", dcr: "RMP 2015",        far: 3.25,  wind: 33, z: 0.10, seismic: "Zone II",  climate: "Temperate",  setback: 14.0, lat: 12.97, cost: 58000 },
-  hyderabad: { name: "Hyderabad", dcr: "GO 168",          far: null,  wind: 44, z: 0.10, seismic: "Zone II",  climate: "Composite",  setback: 20.0, lat: 17.39, cost: 58000 },
-  ahmedabad: { name: "Ahmedabad", dcr: "CGDCR / GIFT",    far: 5.4,   wind: 39, z: 0.16, seismic: "Zone III", climate: "Hot-Dry",    setback: 12.0, lat: 23.02, cost: 54000 },
-  pune:      { name: "Pune",      dcr: "UDCPR",           far: 4.0,   wind: 39, z: 0.16, seismic: "Zone III", climate: "Warm-Humid", setback: 12.0, lat: 18.52, cost: 58000 },
-  chennai:   { name: "Chennai",   dcr: "TNCDBR 2019",     far: 4.875, wind: 50, z: 0.16, seismic: "Zone III", climate: "Warm-Humid", setback: 14.0, lat: 13.08, cost: 58000 },
-  kolkata:   { name: "Kolkata",   dcr: "KMC Rules",       far: 3.5,   wind: 50, z: 0.16, seismic: "Zone III", climate: "Warm-Humid", setback: 15.0, lat: 22.57, cost: 54000 },
-  gurugram:  { name: "Gurugram",  dcr: "HBC TOD",         far: 3.5,   wind: 47, z: 0.24, seismic: "Zone IV",  climate: "Composite",  setback: 15.0, lat: 28.46, cost: 64000 },
-  chandigarh:{ name: "Chandigarh / Mohali", dcr: "CBR 2017 · GMADA", far: 3.5, wind: 47, z: 0.24, seismic: "Zone IV", climate: "Composite", setback: 15.0, lat: 30.73, cost: 54000 },
-  kochi:     { name: "Kochi",     dcr: "KMBR 2019",       far: 4.0,   wind: 39, z: 0.16, seismic: "Zone III", climate: "Warm-Humid", setback: 12.0, lat: 9.93,  cost: 54000 },
-  custom:    { name: "Custom",    dcr: "User Rules",      far: 4.5,   wind: 44, z: 0.16, seismic: "Zone III", climate: "Composite",  setback: 12.0, lat: 21.00, cost: 60000 }
-};
+const ENG = window.StrataEngine;
+const CITIES = ENG.CITY_MAP;
 
 const PRESETS = {
-  mumbai32: { name: "Mumbai CBD Mixed-Use Tower", city: "mumbai", plotL: 110, plotW: 95, road: 30, floors: 32, podium: 4, plate: 1550, basements: 2, mix: [20, 55, 15, 10], form: "stepped", facade: "fins", core: "central", concrete: "ggbs50", steelZld: "eaf" },
+  mumbai32: { name: "Mumbai CBD Mixed-Use Tower", city: "mumbai", plotL: 110, plotW: 95, road: 30, floors: 32, podium: 4, plate: 1550, basements: 3, mix: [20, 55, 15, 10], form: "stepped", facade: "fins", core: "central", concrete: "ggbs50", steelZld: "eaf" },
   blr20:    { name: "Bengaluru Biophilic Tech Hub", city: "bengaluru", plotL: 115, plotW: 90, road: 30, floors: 19, podium: 3, plate: 1450, basements: 2, mix: [18, 62, 12, 8], form: "tapered", facade: "biophilic", core: "central", concrete: "lc3", steelZld: "eaf" },
   hyd34:    { name: "Hyderabad HITEC Twin Towers", city: "hyderabad", plotL: 130, plotW: 105, road: 36, floors: 34, podium: 4, plate: 1800, basements: 3, mix: [15, 55, 20, 10], form: "twin", facade: "dsf", core: "split", concrete: "ggbs50", steelZld: "eaf" },
-  ahm26:    { name: "GIFT City Solar-Diagrid Tower", city: "ahmedabad", plotL: 100, plotW: 88, road: 30, floors: 26, podium: 3, plate: 1500, basements: 2, mix: [16, 60, 14, 10], form: "twisted", facade: "diagrid", core: "central", concrete: "lc3", steelZld: "eaf" },
+  ahm26:    { name: "GIFT City Solar-Diagrid Tower", city: "ahmedabad", plotL: 100, plotW: 88, road: 30, floors: 26, podium: 3, plate: 1500, basements: 3, mix: [16, 60, 14, 10], form: "twisted", facade: "diagrid", core: "central", concrete: "lc3", steelZld: "eaf" },
   mid12:    { name: "Boutique Urban Mixed-Use (12F)", city: "pune", plotL: 72, plotW: 60, road: 24, floors: 12, podium: 2, plate: 1100, basements: 2, mix: [25, 35, 30, 10], form: "cantilever", facade: "bipv", core: "side", concrete: "lc3", steelZld: "eaf" }
 };
 
@@ -879,84 +903,11 @@ function resolveUnitFactor(rawSpan, pref) {
 }
 
 function getActiveCity(s = state) {
-  const c = { ...CITIES[s.city] || CITIES.mumbai };
-  if (s.city === "custom") {
-    c.far = Math.max(1, parseFloat(s.custFar) || 4.5);
-    c.wind = Math.max(25, parseFloat(s.custWind) || 44);
-  }
-  return c;
-}
-
-function getEffectiveFar(cityId, baseFar, road) {
-  if (baseFar === null) return null;
-  if (cityId === "mumbai") return road >= 27 ? 6.00 : (road >= 18 ? 4.80 : 3.60);
-  if (cityId === "ahmedabad") return road >= 30 ? 5.40 : (road >= 18 ? 2.70 : 2.25);
-  if (cityId === "bengaluru") return road > 30 ? 3.25 : (road >= 24 ? 3.00 : (road >= 18 ? 2.50 : 2.25));
-  if (cityId === "chennai") return road >= 18 ? 4.875 : 3.50;
-  if (road < 18) return Math.min(baseFar, 2.5);
-  if (road < 24) return Math.min(baseFar, 3.5);
-  return baseFar;
+  return ENG.getCity(s.city, s.custFar, s.custWind);
 }
 
 function computeMetrics(s = state) {
-  const c = getActiveCity(s);
-  const plotArea = s.plotL * s.plotW;
-  const podiumF = Math.min(s.podium, Math.max(1, s.floors - 2));
-  const towerF = Math.max(1, s.floors - podiumF);
-  const podiumPlate = Math.min(plotArea * 0.44, s.plate * 2.05);
-  const gfa = podiumF * podiumPlate + towerF * s.plate;
-  const far = gfa / Math.max(1, plotArea);
-  const baseAreaLvl = plotArea * 0.78;
-  const bua = gfa + baseAreaLvl * s.basements;
-  const podiumH = podiumF * 4.8;
-  const hasSky = towerF >= 14;
-  const crownH = podiumH + 5.0 + (towerF - 1) * 4.0 + (hasSky ? 1.8 : 0) + 2.4;
-  const cutDepth = s.basements > 0 ? s.basements * 3.9 + 1.4 : 0;
-
-  const farCap = getEffectiveFar(s.city, c.far, s.road);
-  const farPass = farCap === null ? true : far <= farCap + 0.01;
-
-  const hydSetback = s.city === "hyderabad" && crownH > 55 ? 16 + Math.ceil((crownH - 55) / 5) * 0.5 : c.setback;
-  const maxFootL = Math.max(16, s.plotL - 2 * Math.max(6, hydSetback * 0.65));
-  const maxFootW = Math.max(14, s.plotW - 2 * Math.max(6, hydSetback * 0.65));
-  const towerW = Math.sqrt(s.plate * 1.45);
-  const towerD = s.plate / towerW;
-  const fireLoopOk = (s.plotL - towerW >= 12) && (s.plotW - towerD >= 12);
-
-  // Architectural & Regulatory Red-Team Metrics (IS 16700, NBC 2016 Pt 4, ECBC, RPwD 2021)
-  const slenderness = +(crownH / Math.max(10, Math.min(towerW, towerD))).toFixed(2);
-  const windTunnelReq = crownH > 100 || slenderness > 5.0;
-  const slendernessOk = slenderness <= 8.0;
-  const leaseSpanM = s.core === "side" ? +(towerD * 0.72).toFixed(1) : +((towerD * 0.66) / 2).toFixed(1);
-  const leaseSpanOk = leaseSpanM <= 13.5;
-  const refugeCount = crownH > 24 ? 1 + Math.max(0, Math.floor((crownH - 24) / 28)) : 0;
-  const compartments = s.basements > 0 ? Math.ceil(baseAreaLvl / 3000) : 0;
-  const ecsTotal = Math.round(gfa / 70);
-  const rpwdBays = Math.max(2, Math.ceil(ecsTotal * 0.02));
-  const ecbcFacadeOk = s.facade === "fins" || s.facade === "dsf" || s.facade === "biophilic" || s.facade === "bipv";
-
-  // Aesthetics & Climate composite (0-100)
-  const formBonus = { stepped: 8, tapered: 11, twin: 9, twisted: 12, cantilever: 7 }[s.form] || 8;
-  const facBonus = { fins: 12, dsf: 14, diagrid: 13, biophilic: 15, bipv: 13 }[s.facade] || 10;
-  const propScore = slenderness >= 2.2 && slenderness <= 7.5 ? 14 : 8;
-  const aesScore = Math.min(98, 60 + formBonus + facBonus + propScore);
-
-  // Upfront Carbon (A1-A5 kgCO2e/m2)
-  const concBase = s.concrete === "opc" ? 510 : (s.concrete === "ggbs50" ? 378 : 318);
-  const steelDelta = s.steelZld === "eaf" ? -42 : 48;
-  const facDelta = s.facade === "bipv" ? -18 : (s.facade === "biophilic" ? -8 : 0);
-  const a1a5 = Math.max(240, Math.round(concBase + steelDelta + facDelta + s.basements * 14));
-  const ntg = s.core === "central" ? 84 : (s.core === "side" ? 81 : 82);
-  const reraCarpet = Math.round(gfa * (ntg / 100) * 0.90);
-  const facMult = s.facade === "dsf" ? 1.07 : (s.facade === "diagrid" ? 1.06 : (s.facade === "bipv" ? 1.05 : 1.0));
-  const estCostCr = +(((gfa * (c.cost || 60000) + baseAreaLvl * s.basements * 44000) * facMult) / 1e7).toFixed(1);
-
-  return {
-    c, plotArea, podiumF, towerF, podiumPlate, gfa, bua, far, farCap, farPass, crownH, podiumH, cutDepth,
-    hydSetback, maxFootL, maxFootW, towerW, towerD, fireLoopOk, aesScore, a1a5, ntg,
-    slenderness, windTunnelReq, slendernessOk, leaseSpanM, leaseSpanOk, refugeCount, compartments, ecsTotal, rpwdBays, ecbcFacadeOk,
-    reraCarpet, estCostCr
-  };
+  return ENG.computeMetrics(s);
 }
 
 function saveProjectState(m) {
@@ -966,9 +917,11 @@ function saveProjectState(m) {
     computed: {
       cityName: m.c.name, dcr: m.c.dcr, plotArea: Math.round(m.plotArea), gfa: Math.round(m.gfa),
       bua: Math.round(m.bua), far: +m.far.toFixed(2), farCap: m.farCap, farPass: m.farPass,
-      crownH: +m.crownH.toFixed(1), a1a5: m.a1a5, aesScore: m.aesScore, ntg: m.ntg,
+      crownH: +m.crownH.toFixed(1), a1a5: m.a1a5, ntg: m.ntg,
       slenderness: m.slenderness, leaseSpanM: m.leaseSpanM, refugeCount: m.refugeCount,
-      compartments: m.compartments, rpwdBays: m.rpwdBays
+      compartments: m.compartments, rpwdBays: m.rpwdBays,
+      shgcEq: m.shgcEq, ecbcFacadeOk: m.ecbcFacadeOk,
+      ecsDemand: m.ecsDemand, ecsProvided: m.ecsProvided, parkingOk: m.parkingOk
     }
   };
   try { localStorage.setItem("strata-project", JSON.stringify(payload)); } catch (_) {}
@@ -987,9 +940,9 @@ function renderFallbackSvg(m) {
   wrap.innerHTML = `<svg viewBox="0 0 460 360" width="94%" height="340">
     <line x1="28" y1="${gY}" x2="432" y2="${gY}" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="5 3"/>
     <rect x="110" y="${gY}" width="240" height="${Math.min(44, m.cutDepth * 3.5)}" fill="var(--surface-2)" stroke="var(--border-strong)"/>
-    <rect x="135" y="${gY - 38}" width="190" height="38" fill="rgba(194,149,99,0.28)" stroke="var(--brass)"/>
-    <rect x="170" y="${gY - hPx}" width="120" height="${Math.max(30, hPx - 38)}" fill="rgba(122,14,30,0.24)" stroke="var(--accent)" stroke-width="1.6"/>
-    <text x="230" y="${gY - hPx - 10}" text-anchor="middle" fill="var(--text)" font-family="Fira Code" font-size="11">${escHtml(state.name)} · +${m.crownH.toFixed(1)} m · FAR ${m.far.toFixed(2)}</text>
+    <rect x="135" y="${gY - 38}" width="190" height="38" fill="rgba(196,154,108,0.28)" stroke="var(--brass)"/>
+    <rect x="170" y="${gY - hPx}" width="120" height="${Math.max(30, hPx - 38)}" fill="rgba(15,92,84,0.20)" stroke="var(--accent)" stroke-width="1.6"/>
+    <text x="230" y="${gY - hPx - 10}" text-anchor="middle" fill="var(--text)" font-family="JetBrains Mono" font-size="11">${escHtml(state.name)} · +${m.crownH.toFixed(1)} m · FAR ${m.far.toFixed(2)}</text>
   </svg>`;
 }
 
@@ -1005,14 +958,14 @@ function rebuild3D(m) {
   // Ground Plot Slab
   const ground = new THREE.Mesh(
     new THREE.PlaneGeometry(pL, pW),
-    new THREE.MeshStandardMaterial({ color: isDark ? 0x2c1b20 : 0xeae2e0, roughness: 0.92, metalness: 0.0, transparent: true, opacity: isDark ? 0.65 : 0.72, side: THREE.DoubleSide })
+    new THREE.MeshStandardMaterial({ color: isDark ? 0x1E2528 : 0xE7EAE8, roughness: 0.92, metalness: 0.0, transparent: true, opacity: isDark ? 0.72 : 0.78, side: THREE.DoubleSide })
   );
   ground.rotation.x = -Math.PI / 2;
   ground.receiveShadow = true;
   siteGroup.add(ground);
 
   // 6.0 m Fire Tender Perimeter Loop
-  const loopColor = !m.farPass || !m.fireLoopOk ? 0xef4444 : (isDark ? 0xd9384f : 0x7a0e1e);
+  const loopColor = !m.farPass || !m.fireLoopOk ? 0xDC2626 : (isDark ? 0x2FA697 : 0x0F5C54);
   const outerPts = [
     new THREE.Vector3(-pL/2, 0.03, -pW/2), new THREE.Vector3(pL/2, 0.03, -pW/2),
     new THREE.Vector3(pL/2, 0.03, pW/2), new THREE.Vector3(-pL/2, 0.03, pW/2)
@@ -1024,17 +977,16 @@ function rebuild3D(m) {
     new THREE.Vector3(-iL/2, 0.03, -iW/2), new THREE.Vector3(iL/2, 0.03, -iW/2),
     new THREE.Vector3(iL/2, 0.03, iW/2), new THREE.Vector3(-iL/2, 0.03, iW/2)
   ];
-  siteGroup.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(innerPts), new THREE.LineBasicMaterial({ color: 0xc29563, transparent: true, opacity: 0.65 })));
+  siteGroup.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(innerPts), new THREE.LineBasicMaterial({ color: 0xC49A6C, transparent: true, opacity: 0.70 })));
 
   // Legal Envelope Wireframe
   const legalH = Math.max(4, Math.min(26, (m.farCap ? (m.farCap * m.plotArea / Math.max(500, state.plate)) * 4.0 : m.crownH * 1.15) * S));
   const envGeo = new THREE.EdgesGeometry(new THREE.BoxGeometry(m.maxFootL * S, legalH, m.maxFootW * S));
-  legalWire = new THREE.LineSegments(envGeo, new THREE.LineBasicMaterial({ color: m.farPass ? 0x15803d : 0xef4444, transparent: true, opacity: 0.35 }));
+  legalWire = new THREE.LineSegments(envGeo, new THREE.LineBasicMaterial({ color: m.farPass ? 0x15693F : 0xDC2626, transparent: true, opacity: 0.38 }));
   legalWire.position.y = legalH / 2;
   legalWire.visible = showLegalBox;
   siteGroup.add(legalWire);
 
-  // If uploaded 3D mesh is present, show it prominently; otherwise build parametric architectural massing
   paramGroup.visible = !uploadedThreeObj;
   if (uploadGroup) uploadGroup.visible = !!uploadedThreeObj;
   if (uploadedThreeObj) {
@@ -1042,7 +994,7 @@ function rebuild3D(m) {
     return;
   }
 
-  const edgeCol = isDark ? 0xf2dde0 : 0x2a1418;
+  const edgeCol = isDark ? 0xD7E2E0 : 0x1E292B;
   const addBox = (w, h, d, x, y, z, color, op, rotY = 0, expOff = 0) => {
     const grp = new THREE.Group();
     grp.position.set(x, y, z);
@@ -1050,12 +1002,12 @@ function rebuild3D(m) {
     grp.userData = { baseY: y, expY: y + expOff };
     const mesh = new THREE.Mesh(
       new THREE.BoxGeometry(w, h, d),
-      new THREE.MeshPhysicalMaterial({ color, transparent: true, opacity: op, roughness: 0.22, metalness: 0.08, depthWrite: false })
+      new THREE.MeshPhysicalMaterial({ color, transparent: true, opacity: op, roughness: 0.24, metalness: 0.06, depthWrite: false })
     );
     mesh.castShadow = y >= 0;
     mesh.receiveShadow = y >= 0;
     grp.add(mesh);
-    grp.add(new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry), new THREE.LineBasicMaterial({ color: edgeCol, transparent: true, opacity: 0.34 })));
+    grp.add(new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry), new THREE.LineBasicMaterial({ color: edgeCol, transparent: true, opacity: 0.30 })));
     paramGroup.add(grp);
     return grp;
   };
@@ -1063,31 +1015,30 @@ function rebuild3D(m) {
   // Basements
   if (state.basements > 0) {
     const bH = m.cutDepth * S;
-    addBox(pL * 0.86, bH, pW * 0.84, 0, -bH / 2, 0, 0x524447, 0.46, 0, -1.6);
+    addBox(pL * 0.86, bH, pW * 0.84, 0, -bH / 2, 0, 0x5B676A, 0.46, 0, -1.6);
   }
 
   // Retail Podium
-  const podW = Math.min(pL - 1.4, Math.sqrt(m.podiumPlate * 1.25) * S);
-  const podD = Math.min(pW - 1.4, (m.podiumPlate / (podW / S)) * S);
+  const podW = m.podW * S;
+  const podD = m.podD * S;
   const podH = m.podiumH * S;
-  addBox(podW, podH, podD, 0, podH / 2, 0, 0xc29563, 0.56, 0, 0.2);
+  addBox(podW, podH, podD, 0, podH / 2, 0, 0xC49A6C, 0.56, 0, 0.2);
 
   // Core Spine
   const coreX = state.core === "side" ? -m.towerW * S * 0.32 : 0;
   const totalH = m.crownH * S;
-  const coreMat = new THREE.MeshPhysicalMaterial({ color: 0x7a0e1e, roughness: 0.35, transparent: true, opacity: 0.88 });
+  const coreMat = new THREE.MeshPhysicalMaterial({ color: 0x164E48, roughness: 0.38, transparent: true, opacity: 0.88 });
   const coreMesh = new THREE.Mesh(new THREE.BoxGeometry(Math.max(0.8, m.towerW * S * 0.28), totalH, Math.max(0.7, m.towerD * S * 0.34)), coreMat);
   coreMesh.position.set(coreX, totalH / 2, 0);
   coreMesh.castShadow = true;
   paramGroup.add(coreMesh);
 
-  // Tower segments (Program + Form + Aesthetics)
+  // Tower segments (Program + Form + Facade)
   const twW = m.towerW * S, twD = m.towerD * S;
   const remH = Math.max(1.2, totalH - podH);
   const segCount = state.form === "twisted" ? 8 : (state.form === "tapered" ? 5 : 4);
   const segH = remH / segCount;
 
-  // Color stack by program mix (Office -> Deep Maroon, Res -> Warm Terracotta Rose, Hotel -> Crown Oxblood)
   const totalMix = Math.max(1, state.mix[1] + state.mix[2] + state.mix[3]);
   const offFrac = state.mix[1] / totalMix;
   const resFrac = state.mix[2] / totalMix;
@@ -1105,24 +1056,24 @@ function rebuild3D(m) {
       if (state.form === "twisted") { rotY = frac * 0.52; }
       if (state.form === "cantilever" && i >= 1) { tx += twW * 0.14; }
 
-      const col = frac < offFrac ? 0x8f162a : (frac < offFrac + resFrac ? 0xb67a62 : 0x5c0a17);
+      // Mineral Curtain-Wall Glass (Office), Warm Architectural Stone (Residential), Anodized Bronze (Hotel Crown)
+      const col = frac < offFrac ? 0x4A7C82 : (frac < offFrac + resFrac ? 0xB88B68 : 0x8C6A43);
       const yPos = podH + i * segH + segH / 2;
       const g = addBox(sw, segH * 0.96, sd, tx, yPos, 0, col, 0.44, rotY, (i + 1) * 0.55);
 
-      // Facade Aesthetic Articulation
       if (state.facade === "fins") {
-        const finMat = new THREE.MeshBasicMaterial({ color: 0xd4a874, transparent: true, opacity: 0.72 });
+        const finMat = new THREE.MeshBasicMaterial({ color: 0xC8A26A, transparent: true, opacity: 0.74 });
         for (let k = -2; k <= 2; k++) {
           const fin = new THREE.Mesh(new THREE.BoxGeometry(0.05, segH * 0.92, sd + 0.12), finMat);
           fin.position.x = (k / 2.6) * (sw * 0.48);
           g.add(fin);
         }
       } else if (state.facade === "bipv") {
-        const bp = new THREE.Mesh(new THREE.BoxGeometry(sw + 0.06, 0.12, sd + 0.06), new THREE.MeshBasicMaterial({ color: 0xd4a874, transparent: true, opacity: 0.85 }));
+        const bp = new THREE.Mesh(new THREE.BoxGeometry(sw + 0.06, 0.12, sd + 0.06), new THREE.MeshBasicMaterial({ color: 0xC8A26A, transparent: true, opacity: 0.86 }));
         bp.position.y = -segH * 0.35;
         g.add(bp);
       } else if (state.facade === "biophilic" && i % 2 === 1) {
-        const garden = new THREE.Mesh(new THREE.BoxGeometry(sw * 1.04, 0.18, sd * 1.04), new THREE.MeshBasicMaterial({ color: 0x3b7a57, transparent: true, opacity: 0.88 }));
+        const garden = new THREE.Mesh(new THREE.BoxGeometry(sw * 1.04, 0.18, sd * 1.04), new THREE.MeshBasicMaterial({ color: 0x3D7A5A, transparent: true, opacity: 0.88 }));
         garden.position.y = -segH * 0.46;
         g.add(garden);
       } else if (state.facade === "diagrid") {
@@ -1132,17 +1083,16 @@ function rebuild3D(m) {
           new THREE.Vector3(-sw/2, segH/2, sd/2 + 0.04), new THREE.Vector3(0, -segH/2, sd/2 + 0.04),
           new THREE.Vector3(0, -segH/2, sd/2 + 0.04), new THREE.Vector3(sw/2, segH/2, sd/2 + 0.04)
         ];
-        g.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(dPts), new THREE.LineBasicMaterial({ color: 0xd4a874, transparent: true, opacity: 0.85 })));
+        g.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(dPts), new THREE.LineBasicMaterial({ color: 0xC8A26A, transparent: true, opacity: 0.85 })));
       } else if (state.facade === "dsf") {
-        const veil = new THREE.Mesh(new THREE.BoxGeometry(sw + 0.18, segH * 0.96, sd + 0.18), new THREE.MeshBasicMaterial({ color: 0xf6ecee, transparent: true, opacity: 0.12, depthWrite: false }));
+        const veil = new THREE.Mesh(new THREE.BoxGeometry(sw + 0.18, segH * 0.96, sd + 0.18), new THREE.MeshBasicMaterial({ color: 0xDCEAE8, transparent: true, opacity: 0.14, depthWrite: false }));
         g.add(veil);
       }
     }
   });
 
-  // Twin-Tower Sky Bridge
   if (state.form === "twin") {
-    addBox(twW * 0.65, 0.42, twD * 0.55, 0, podH + remH * 0.55, 0, 0xc8233c, 0.85, 0, 1.8);
+    addBox(twW * 0.65, 0.42, twD * 0.55, 0, podH + remH * 0.55, 0, 0x1E6F64, 0.85, 0, 1.8);
   }
   targetCenter.y = Math.max(3.2, totalH * 0.46);
 }
@@ -1152,30 +1102,34 @@ function updateUI() {
   const m = computeMetrics();
   document.getElementById("customCityBox").style.display = state.city === "custom" ? "grid" : "none";
 
-  // Program mix bar
-  const mixSum = Math.max(1, state.mix.reduce((a, b) => a + b, 0));
-  const norm = state.mix.map(v => Math.round((v / mixSum) * 100));
-  const cols = ["#C29563", "#8F162A", "#B67A62", "#520713"];
+  // Program mix bar + transparent normalization feedback
+  const norm = m.mixNorm.map(v => Math.round(v * 100));
+  const cols = ["#C49A6C", "#4A7C82", "#B88B68", "#8C6A43"];
   document.getElementById("mixBar").innerHTML = norm.map((p, i) => `<div class="mix-seg" style="width:${p}%;background:${cols[i]}"></div>`).join("");
-  document.getElementById("mixSummary").textContent = `Retail ${norm[0]}% · Office ${norm[1]}% · Residential ${norm[2]}% · Hotel ${norm[3]}%`;
+  const sumNote = m.mixRawSum !== 100 ? ` (Raw sum ${m.mixRawSum}% → normalized)` : "";
+  document.getElementById("mixSummary").textContent = `Retail ${norm[0]}% · Office ${norm[1]}% · Res ${norm[2]}% · Hotel ${norm[3]}%${sumNote}`;
 
   // Verdict
   const vs = document.getElementById("verdictStrip");
-  const ok = m.farPass && m.fireLoopOk;
-  vs.className = "verdict-strip " + (ok ? "pass" : "fail");
-  if (lastVerdictOk === true && !ok) {
+  const hardOk = m.farPass && m.fireLoopOk;
+  const fullOk = hardOk && m.parkingOk && m.setbackOk;
+  vs.className = "verdict-strip " + (!hardOk ? "fail" : (fullOk ? "pass" : "warn"));
+  if (lastVerdictOk === true && !hardOk) {
     vs.classList.remove("ag-shake");
     void vs.offsetWidth;
     vs.classList.add("ag-shake");
   }
-  lastVerdictOk = ok;
-  document.getElementById("verdictText").textContent = ok
-    ? `Fits ${m.c.name} (${m.c.dcr}): Achieved FAR ${m.far.toFixed(2)} within ${m.farCap === null ? "Unlimited" : m.farCap.toFixed(2)} cap.`
-    : (!m.farPass
-        ? `Exceeds ${m.c.name}'s FAR cap (${m.far.toFixed(2)} vs ${m.farCap.toFixed(2)} max). Reduce floors, trim plate, or enlarge plot.`
-        : `Footprint encroaches on mandatory 6.0 m NBC fire-truck perimeter loop.`);
-  const eia = m.bua >= 150000 ? "EIA CAT 8(b)" : (m.bua >= 20000 ? "EIA CAT 8(a)" : "BELOW EIA");
-  document.getElementById("verdictTag").textContent = `${eia} · ${m.c.wind} m/s WIND · ${m.c.seismic.toUpperCase()}`;
+  lastVerdictOk = hardOk;
+  document.getElementById("verdictText").textContent = !m.farPass
+    ? `Exceeds ${m.c.name} FAR cap (${m.far.toFixed(2)} vs ${m.farCap.toFixed(2)} max). Reduce floors, trim plate, or enlarge plot.`
+    : (!m.fireLoopOk
+      ? `Podium footprint encroaches on mandatory 6.0 m NBC fire-truck perimeter loop (${m.minPerimeterClear.toFixed(1)} m clear).`
+      : (!m.towerSetbackOk
+        ? `FAR & 6.0 m fire loop pass, but upper tower setback (${m.minTowerClear.toFixed(1)} m) is below ${m.c.name} ${m.reqSetback.toFixed(1)} m requirement.`
+        : (!m.parkingOk
+          ? `FAR & setbacks fit ${m.c.name}, but basements cover ${m.parkingCoveragePct}% of ${m.ecsDemand} ECS demand (${m.ecsProvided} provided).`
+          : `Fits ${m.c.name} (${m.c.dcr}): FAR ${m.far.toFixed(2)} ≤ ${m.farCap === null ? "Unlimited" : m.farCap.toFixed(2)}, setbacks & 6.0 m loop clear, ${m.parkingCoveragePct}% ECS met.`)));
+  document.getElementById("verdictTag").textContent = `${m.eiaShort} · ${m.c.wind} m/s WIND · ${m.c.seismic.toUpperCase()}`;
 
   // Stage HUD & Scorecard
   document.getElementById("stageTitle").textContent = `${state.name} — Live 3D Site & Massing`;
@@ -1185,52 +1139,57 @@ function updateUI() {
 
   document.getElementById("scFar").textContent = `FAR ${m.far.toFixed(2)}`;
   document.getElementById("scFar").style.color = m.farPass ? "var(--pass)" : "var(--fail)";
-  document.getElementById("scFarSub").textContent = `Cap ${m.farCap === null ? "Unlimited" : m.farCap.toFixed(2)} · ${m.c.name}`;
+  document.getElementById("scFarSub").textContent = `Cap ${m.farCap === null ? "Unlimited" : m.farCap.toFixed(2)} · Cov ${Math.round(m.groundCov * 100)}%`;
   document.getElementById("scGfa").textContent = `${Math.round(m.gfa).toLocaleString()} m²`;
-  document.getElementById("scGfaSub").textContent = `${m.ntg}% NTG · ${state.basements}B (${Math.round(m.bua).toLocaleString()} BUA)`;
-  document.getElementById("scAes").textContent = `${m.aesScore} / 100`;
-  document.getElementById("scAesSub").textContent = `${state.facade.toUpperCase()} · ${state.form}`;
+  document.getElementById("scGfaSub").textContent = `${m.ntg}% NTG · ${m.ecsProvided}/${m.ecsDemand} ECS`;
+  document.getElementById("scAes").textContent = `SHGC ${m.shgcEq.toFixed(2)}`;
+  document.getElementById("scAes").style.color = m.ecbcFacadeOk ? "var(--pass)" : "var(--warn)";
+  document.getElementById("scAesSub").textContent = `${m.ecbcFacadeOk ? "ECBC Pass" : "Check WWR/SHGC"} · ${m.cornerSuction} kPa wind`;
   document.getElementById("scCarb").textContent = `${m.a1a5} kg/m²`;
-  document.getElementById("scCarb").style.color = m.a1a5 <= 350 ? "var(--pass)" : "var(--warn)";
-  document.getElementById("scCarbSub").textContent = m.a1a5 <= 350 ? "Passes LETI 2030 (≤350)" : "Switch to LC³/GGBS + EAF";
+  document.getElementById("scCarb").style.color = m.letiPass ? "var(--pass)" : "var(--warn)";
+  document.getElementById("scCarbSub").textContent = m.bipvKwp > 0
+    ? `${m.letiPass ? "LETI OK" : ">350"} · BIPV ${m.bipvKwp} kWp (${m.bipvMwhYr} MWh/yr)`
+    : (m.letiPass ? "Passes LETI 2030 (≤350)" : "Switch to LC³/GGBS + EAF");
 
-  // Red-Team NBC / IS 16700 / ECBC / RPwD Diagnostics
+  // 6 Rigorous Red-Team Engineering & Regulatory Checks
   const checks = [
     {
-      title: "DCR FAR & Road Width",
-      status: m.farPass ? "pass" : "fail",
-      pill: m.farPass ? "PASS" : "OVER CAP",
-      detail: `FAR ${m.far.toFixed(2)} vs ${m.farCap === null ? "Unlimited" : m.farCap.toFixed(2)} (${m.c.dcr}, ${state.road} m rd).`
+      title: "DCR FAR, Road & Coverage",
+      status: m.farPass && m.groundCovOk ? "pass" : "fail",
+      pill: m.farPass ? `${Math.round(m.groundCov * 100)}% COV` : "OVER FAR",
+      detail: `FAR ${m.far.toFixed(2)} vs ${m.farCap === null ? "Unlimited" : m.farCap.toFixed(2)} (${m.c.dcr}, ${state.road} m rd); podium cov ${Math.round(m.groundCov * 100)}% vs ${Math.round(m.maxCovCap * 100)}% max.`
     },
     {
-      title: "NBC Pt 4 Fire Loop",
-      status: m.fireLoopOk ? "pass" : "fail",
-      pill: m.fireLoopOk ? "6.0 m OK" : "BLOCKED",
-      detail: `Min 6.0 m perimeter apron & 9.0 m outer turning radius around ${m.towerW.toFixed(1)}×${m.towerD.toFixed(1)} m tower.`
+      title: "NBC Fire Loop & Setbacks",
+      status: m.fireLoopOk && m.setbackOk ? "pass" : (m.fireLoopOk ? "warn" : "fail"),
+      pill: !m.fireLoopOk ? "LOOP BLOCKED" : (m.towerSetbackOk ? `${m.minTowerClear.toFixed(1)} m SETBACK` : `${m.minTowerClear.toFixed(1)}/${m.reqSetback.toFixed(0)} m`),
+      detail: `Podium (${m.podW.toFixed(1)}×${m.podD.toFixed(1)} m) leaves ${m.minPerimeterClear.toFixed(1)} m apron vs 6.0 m NBC loop; tower setback ${m.minTowerClear.toFixed(1)} m vs ${m.reqSetback.toFixed(1)} m ${m.c.name} req.`
     },
     {
-      title: "IS 16700 Slenderness",
+      title: "IS 16700 Wind & Slenderness",
       status: !m.slendernessOk ? "fail" : (m.windTunnelReq ? "warn" : "pass"),
-      pill: `H/B ${m.slenderness}`,
-      detail: !m.slendernessOk ? `Exceeds 8.0 RC core limit; add outriggers or widen base.` : (m.windTunnelReq ? `Wind-tunnel test triggered (H>${100}m or H/B>5).` : `Within RC core-wall stiffness envelope.`)
+      pill: `H/B ${m.slenderness} · ${m.cornerSuction} kPa`,
+      detail: !m.slendernessOk
+        ? `H/B > 8.0 RC core limit; add outriggers or widen plate. Drift cap H/500 = ${m.driftLimitMm} mm.`
+        : (m.windTunnelReq ? `Wind-tunnel study required (H>100 m or H/B>5). Vz=${m.vz.toFixed(1)} m/s, H/500=${m.driftLimitMm} mm.` : `Within RC core-wall stiffness envelope (Vz=${m.vz.toFixed(1)} m/s, H/500=${m.driftLimitMm} mm).`)
     },
     {
-      title: "Lease-Span & Daylight",
-      status: m.leaseSpanOk ? "pass" : "warn",
-      pill: `${m.leaseSpanM} m`,
-      detail: m.leaseSpanOk ? `Core-to-glass ≤ 13.5 m supports ≥ 2% DF & NBC 45 m egress.` : `Deep > 13.5 m lease span; consider split core or twin bars.`
+      title: "Core NTG, Span & Mix Separation",
+      status: m.leaseSpanOk && !m.hasMixedUpper ? "pass" : "warn",
+      pill: `${m.ntg}% NTG · ${m.leaseSpanM} m`,
+      detail: `${m.passLiftCount} pass + ${m.fireLiftCount} fire lifts, ${m.stairCount} stairs (${m.corePct}% core).${m.hasMixedUpper ? " Mixed Office+Res/Hotel: NBC mandates fire-isolated separate lift cores." : " Core-to-glass span supports daylight & 45 m egress."}`
     },
     {
-      title: "NBC Refuge & Basements",
-      status: "pass",
-      pill: `${m.refugeCount} REFUGE · ${m.compartments} ZONES`,
-      detail: `${m.refugeCount} refuge floor(s) (>24 m, 7F interval); ${m.compartments} B1/B2 fire zone(s) ≤ 3,000 m²; DG/Tx in B1 only.`
+      title: "Parking ECS & NBC Refuge",
+      status: m.parkingOk ? "pass" : (m.basements === 0 ? "fail" : "warn"),
+      pill: `${m.parkingCoveragePct}% ECS · ${m.refugeCount} REFUGE`,
+      detail: `${m.ecsProvided} / ${m.ecsDemand} ECS across ${state.basements}B (${m.compartments} B1/B2 zones ≤3,000 m²; DG/Tx in B1 only); ${m.refugeCount} refuge level(s).`
     },
     {
-      title: "RPwD 2021 & ECBC Skin",
+      title: "ECBC 2017 Skin & RPwD 2021",
       status: m.ecbcFacadeOk ? "pass" : "warn",
-      pill: `${m.rpwdBays} BAYS · ${m.ecbcFacadeOk ? "SHADED" : "CHECK SHGC"}`,
-      detail: `≥ ${m.rpwdBays} accessible B1 bays (3.6×5.0 m, ≥2% of ${m.ecsTotal} ECS); ${m.c.climate} SHGC_eq ≤ 0.25.`
+      pill: `SHGC ${m.shgcEq.toFixed(2)} · ${m.rpwdBays} BAYS`,
+      detail: `WWR ${m.wwr}%, SEF ${m.sef.toFixed(2)}× → SHGC_eq ${m.shgcEq.toFixed(3)} vs ≤${m.shgcLimit.toFixed(2)} (${m.c.lat.toFixed(1)}°N); ≥${m.rpwdBays} RPwD B1 bays.`
     }
   ];
   const rtGrid = document.getElementById("redTeamGrid");
@@ -1385,14 +1344,14 @@ async function handleImportedFile(file) {
       const grp = new THREE.Group();
       const box = new THREE.Mesh(
         new THREE.BoxGeometry(wM * S, hM * S, dM * S),
-        new THREE.MeshPhysicalMaterial({ color: 0x8f162a, transparent: true, opacity: 0.45, roughness: 0.25 })
+        new THREE.MeshPhysicalMaterial({ color: 0x4A7C82, transparent: true, opacity: 0.45, roughness: 0.25 })
       );
       box.position.y = (hM * S) / 2;
       grp.add(box);
-      grp.add(new THREE.LineSegments(new THREE.EdgesGeometry(box.geometry), new THREE.LineBasicMaterial({ color: 0xd4a874 })).translateY((hM * S) / 2));
+      grp.add(new THREE.LineSegments(new THREE.EdgesGeometry(box.geometry), new THREE.LineBasicMaterial({ color: 0xC8A26A })).translateY((hM * S) / 2));
       if (shapePts.length >= 2) {
         const lineGeo = new THREE.BufferGeometry().setFromPoints(shapePts.map(v => new THREE.Vector3(v.x, 0.08, v.y)));
-        grp.add(new THREE.Line(lineGeo, new THREE.LineBasicMaterial({ color: 0xd9384f })));
+        grp.add(new THREE.Line(lineGeo, new THREE.LineBasicMaterial({ color: 0x0F5C54 })));
       }
       attachImportedObject(grp, file.name, "DXF", { w: wM, d: dM, h: hM, floors: estFloors, plate: Math.round(wM * dM * 0.85) });
     }
@@ -1412,16 +1371,36 @@ async function handleImportedFile(file) {
     const maxElev = parsed.elevations.length ? Math.max(...parsed.elevations) : floors * 4.0;
     const u = resolveUnitFactor(maxElev, unitPref);
     const hM = Math.max(16, (maxElev * u.scale) + 4.0);
+    // Attempt to read footprint span from IFCCARTESIANPOINT entries if present
+    let estW = null, estD = null;
+    const ptRe = /IFCCARTESIANPOINT\s*\(\(\s*([-+]?\d*\.?\d+(?:[eE][-+]?\d+)?)\s*,\s*([-+]?\d*\.?\d+(?:[eE][-+]?\d+)?)/gi;
+    let pm, minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity, ptCount = 0;
+    while ((pm = ptRe.exec(text)) !== null && ptCount < 4000) {
+      const px = parseFloat(pm[1]), py = parseFloat(pm[2]);
+      if (Number.isFinite(px) && Number.isFinite(py)) {
+        if (px < minX) minX = px; if (px > maxX) maxX = px;
+        if (py < minY) minY = py; if (py > maxY) maxY = py;
+        ptCount++;
+      }
+    }
+    const hasFoot = ptCount >= 4 && (maxX - minX) > 1 && (maxY - minY) > 1;
+    if (hasFoot) {
+      const fu = resolveUnitFactor(Math.max(maxX - minX, maxY - minY), unitPref);
+      estW = Math.max(12, Math.min(180, (maxX - minX) * fu.scale));
+      estD = Math.max(12, Math.min(180, (maxY - minY) * fu.scale));
+    }
+    const plateEst = hasFoot ? Math.min(3500, Math.max(500, Math.round(estW * estD * 0.85))) : state.plate;
     state.name = parsed.projectName || state.name;
     state.floors = Math.min(60, Math.max(6, floors));
-    state.uploaded = { fileName: file.name, format: "IFC", dims: { w: 50, d: 34, h: hM, floors, plate: state.plate } };
+    state.uploaded = { fileName: file.name, format: "IFC", dims: { w: estW || Math.sqrt(plateEst * 1.45), d: estD || (plateEst / Math.sqrt(plateEst * 1.45)), h: hM, floors, plate: plateEst } };
     uploadedThreeObj = null;
     hydrateInputsFromState();
     updateUI();
     document.getElementById("uploadActions").hidden = false;
     showUploadMsg(
       `<strong>Imported Revit/BIM .IFC: ${safeName}</strong><br>` +
-      `Project: <strong>${escHtml(parsed.projectName)}</strong> · Detected <strong>${parsed.storeyCount} building storeys</strong> · Height: <strong>${hM.toFixed(1)} m</strong> (${u.label}). Synced directly to 3D massing.`,
+      `Project: <strong>${escHtml(parsed.projectName)}</strong> · Detected <strong>${parsed.storeyCount} storeys</strong> · Height: <strong>${hM.toFixed(1)} m</strong> (${u.label}). ` +
+      (hasFoot ? `Extracted footprint <strong>${estW.toFixed(1)} × ${estD.toFixed(1)} m</strong>.` : `Storey heights synced; no 2D footprint geometry found in STEP header, so active plate (${state.plate} m²) was retained — adjust in Tab 1 if needed.`),
       "ok"
     );
     return;
@@ -1453,9 +1432,9 @@ async function handleImportedFile(file) {
     geo.translate(-center.x, -bb.min.y, -center.z);
     geo.scale(S, S, S);
     const grp = new THREE.Group();
-    const mesh = new THREE.Mesh(geo, new THREE.MeshPhysicalMaterial({ color: 0x8f162a, transparent: true, opacity: 0.65, roughness: 0.25, side: THREE.DoubleSide }));
+    const mesh = new THREE.Mesh(geo, new THREE.MeshPhysicalMaterial({ color: 0x4A7C82, transparent: true, opacity: 0.65, roughness: 0.25, side: THREE.DoubleSide }));
     grp.add(mesh);
-    grp.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo, 22), new THREE.LineBasicMaterial({ color: 0xd4a874, transparent: true, opacity: 0.5 })));
+    grp.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo, 22), new THREE.LineBasicMaterial({ color: 0xC8A26A, transparent: true, opacity: 0.5 })));
     const estFloors = Math.max(4, Math.round(hM / 4.0));
     attachImportedObject(grp, file.name, "OBJ", { w: wM, d: dM, h: hM, floors: estFloors, plate: Math.round(wM * dM * 0.78) });
     showUploadMsg(
@@ -1534,7 +1513,7 @@ async function handleImportedFile(file) {
               const g3 = new THREE.BufferGeometry();
               g3.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
               g3.computeVertexNormals();
-              grp.add(new THREE.Mesh(g3, new THREE.MeshPhysicalMaterial({ color: 0x8f162a, transparent: true, opacity: 0.65, side: THREE.DoubleSide })));
+              grp.add(new THREE.Mesh(g3, new THREE.MeshPhysicalMaterial({ color: 0x4A7C82, transparent: true, opacity: 0.65, side: THREE.DoubleSide })));
               meshCount++;
             }
           }
@@ -1546,10 +1525,10 @@ async function handleImportedFile(file) {
         const estFloors = Math.max(4, Math.round(hM / 4.0));
         if (THREE && grp) {
           if (meshCount === 0) {
-            const box = new THREE.Mesh(new THREE.BoxGeometry(wM * 0.1, hM * 0.1, dM * 0.1), new THREE.MeshPhysicalMaterial({ color: 0x8f162a, transparent: true, opacity: 0.5 }));
+            const box = new THREE.Mesh(new THREE.BoxGeometry(wM * 0.1, hM * 0.1, dM * 0.1), new THREE.MeshPhysicalMaterial({ color: 0x4A7C82, transparent: true, opacity: 0.5 }));
             box.position.y = (hM * 0.1) / 2;
             grp.add(box);
-            grp.add(new THREE.LineSegments(new THREE.EdgesGeometry(box.geometry), new THREE.LineBasicMaterial({ color: 0xd4a874 })).translateY((hM * 0.1) / 2));
+            grp.add(new THREE.LineSegments(new THREE.EdgesGeometry(box.geometry), new THREE.LineBasicMaterial({ color: 0xC8A26A })).translateY((hM * 0.1) / 2));
           } else {
             const bb3 = new THREE.Box3().setFromObject(grp);
             const ctr = new THREE.Vector3(); bb3.getCenter(ctr);
@@ -1659,7 +1638,17 @@ bindPair("inPlate", "inPlateNum", "plate");
 bindPair("inBase", "inBaseNum", "basements");
 
 document.getElementById("inName").addEventListener("input", e => { state.name = e.target.value || "My Mixed-Use Tower"; updateUI(); });
-document.getElementById("inCity").addEventListener("change", e => { state.city = e.target.value; updateUI(); });
+document.getElementById("inCity").addEventListener("change", e => {
+  const prevCity = getActiveCity().name;
+  state.city = e.target.value;
+  const nextCity = getActiveCity().name;
+  if (state.name && (state.name === "My Mumbai Mixed-Use Tower" || state.name.startsWith(prevCity + " "))) {
+    state.name = `${nextCity} Mixed-Use Tower`;
+    const nameIn = document.getElementById("inName");
+    if (nameIn) nameIn.value = state.name;
+  }
+  updateUI();
+});
 document.getElementById("inCustFar").addEventListener("input", e => { state.custFar = clampNum(e.target.value, 1, 15, 4.5); updateUI(); });
 document.getElementById("inCustWind").addEventListener("input", e => { state.custWind = clampNum(e.target.value, 25, 65, 44); updateUI(); });
 document.getElementById("inPlotL").addEventListener("input", e => { state.plotL = clampNum(e.target.value, 30, 260, 110); updateUI(); });
@@ -1742,7 +1731,7 @@ document.getElementById("btnResetCam").addEventListener("click", () => {
 const H2_LEDGER_KEY = "strata-harness-ledger";
 let h2Proposals = [], h2PrevSnapshot = null;
 
-function fitLegalEnvelope(base) {
+function fitLegalEnvelope(base, ensureParking = true) {
   const s = { ...base, mix: [...base.mix] };
   let m = computeMetrics(s);
   while (!m.fireLoopOk && s.plate > 550) {
@@ -1758,6 +1747,29 @@ function fitLegalEnvelope(base) {
       s.plate = Math.max(600, s.plate - 50);
       m = computeMetrics(s);
     }
+  }
+  if (ensureParking) {
+    while (!m.parkingOk && s.basements < 4) {
+      s.basements += 1;
+      m = computeMetrics(s);
+    }
+  }
+  return s;
+}
+
+function solveMaxLegalGfa(base) {
+  const s = fitLegalEnvelope({ ...base, form: "stepped", facade: "fins", concrete: "lc3", steelZld: "eaf" }, true);
+  let m = computeMetrics(s);
+  while (m.farCap !== null && s.floors < 58) {
+    const trial = { ...s, floors: s.floors + 1 };
+    const tm = computeMetrics(trial);
+    if (!tm.farPass || !tm.slendernessOk) break;
+    s.floors += 1;
+    m = tm;
+  }
+  while (!m.parkingOk && s.basements < 4) {
+    s.basements += 1;
+    m = computeMetrics(s);
   }
   return s;
 }
@@ -1778,36 +1790,58 @@ function renderHarness2Ledger() {
 
 function runHarness2Optimize() {
   const baseM = computeMetrics(state);
-  const envCand = fitLegalEnvelope(state);
+  const envCand = fitLegalEnvelope(state, true);
+  const isHighWind = baseM.c.wind >= 47;
   const probes = [
-    { label: "Balanced Legal + Low-Carbon", patch: { ...envCand, form: "tapered", facade: "biophilic", concrete: "lc3", steelZld: "eaf" } },
-    { label: "Max Legal GFA", patch: (() => {
-      const s = fitLegalEnvelope({ ...state, floors: Math.min(60, state.floors + 4), form: "stepped", facade: "dsf", concrete: "ggbs50", steelZld: "eaf" });
-      return s;
-    })() },
-    { label: "Ultra-Low Carbon (LETI 2030)", patch: { ...envCand, basements: Math.min(state.basements, 1), form: "twisted", facade: "bipv", concrete: "lc3", steelZld: "eaf" } },
-    { label: "Cyclone-Resilient Diagrid", patch: { ...envCand, form: "twisted", facade: "diagrid", concrete: "lc3", steelZld: "eaf" } }
+    {
+      label: "Balanced Legal + Parking + LETI",
+      patch: { ...envCand, form: "tapered", facade: "biophilic", concrete: "lc3", steelZld: "eaf" },
+      priority: 10
+    },
+    {
+      label: "Max Legal GFA Envelope",
+      patch: solveMaxLegalGfa(state),
+      priority: 9
+    },
+    {
+      label: "Low-Carbon Passive (LETI 2030)",
+      patch: fitLegalEnvelope({ ...state, form: "stepped", facade: "fins", concrete: "lc3", steelZld: "eaf" }, false),
+      priority: isHighWind ? 7 : 9
+    },
+    {
+      label: "Cyclone-Resilient Aerodynamic",
+      patch: { ...envCand, form: "twisted", facade: "fins", concrete: "lc3", steelZld: "eaf" },
+      priority: isHighWind ? 11 : 6
+    }
   ];
 
-  // Probe & rank by behavioral contrast against baseline
+  // Probe & score by true multi-objective engineering fitness
   const evaluated = probes.map(p => {
     const m = computeMetrics(p.patch);
+    const fitness =
+      p.priority * 10 +
+      (m.farPass ? 25 : -40) +
+      (m.fireLoopOk ? 20 : -40) +
+      (m.parkingOk ? 15 : -10) +
+      (m.ecbcFacadeOk ? 12 : -8) +
+      (m.letiPass ? 15 : 0) -
+      Math.max(0, m.a1a5 - 320) * 0.08 -
+      (isHighWind ? m.cornerSuction * 8 : 0);
     return {
       label: p.label,
       patch: p.patch,
       m,
+      fitness,
       dFar: +(m.far - baseM.far).toFixed(2),
-      dCo2: m.a1a5 - baseM.a1a5,
-      dAes: m.aesScore - baseM.aesScore
+      dCo2: m.a1a5 - baseM.a1a5
     };
-  });
+  }).sort((a, b) => b.fitness - a.fitness);
 
-  // Compose top 3 distinct candidates
   h2Proposals = evaluated.slice(0, 3);
   const list = document.getElementById("h2Results");
   list.innerHTML = h2Proposals.map((item, idx) => {
     const ok = item.m.farPass && item.m.fireLoopOk;
-    const leti = item.m.a1a5 <= 350;
+    const leti = item.m.letiPass;
     return `
       <div class="h2-opt-item">
         <div class="h2-opt-head">
@@ -1817,8 +1851,8 @@ function runHarness2Optimize() {
         <div class="h2-opt-badges">
           <span class="h2-chip ${ok ? 'ok' : ''}">FAR ${item.m.far.toFixed(2)} ${ok ? 'OK' : 'Over'}</span>
           <span class="h2-chip ${leti ? 'ok' : ''}">${item.m.a1a5} kg/m² (${item.dCo2 <= 0 ? item.dCo2 : '+' + item.dCo2})</span>
-          <span class="h2-chip">Beauty ${item.m.aesScore}/100</span>
-          <span class="h2-chip">${item.patch.floors}F · ${Math.round(item.m.gfa).toLocaleString()} m²</span>
+          <span class="h2-chip ${item.m.parkingOk ? 'ok' : 'warn'}">${item.m.parkingCoveragePct}% ECS</span>
+          <span class="h2-chip">SHGC ${item.m.shgcEq.toFixed(2)} · ${item.patch.floors}F</span>
         </div>
       </div>
     `;
@@ -1879,13 +1913,11 @@ function downloadBlob(blob, filename) {
 function collectMassingBoxesMeters(s = state, m = computeMetrics(s)) {
   const boxes = [];
   if (s.basements > 0) {
-    boxes.push({ name: "Basement_Substructure", w: s.plotL * 0.86, h: m.cutDepth, d: s.plotW * 0.84, x: 0, y: -m.cutDepth / 2, z: 0, rotY: 0, rgba: [0.32, 0.27, 0.28, 1] });
+    boxes.push({ name: "Basement_Substructure", w: s.plotL * 0.86, h: m.cutDepth, d: s.plotW * 0.84, x: 0, y: -m.cutDepth / 2, z: 0, rotY: 0, rgba: [0.36, 0.40, 0.42, 1] });
   }
-  const podW = Math.min(s.plotL - 14, Math.sqrt(m.podiumPlate * 1.25));
-  const podD = Math.min(s.plotW - 14, m.podiumPlate / Math.max(10, podW));
-  boxes.push({ name: "Retail_Podium", w: podW, h: m.podiumH, d: podD, x: 0, y: m.podiumH / 2, z: 0, rotY: 0, rgba: [0.76, 0.58, 0.39, 1] });
+  boxes.push({ name: "Retail_Podium", w: m.podW, h: m.podiumH, d: m.podD, x: 0, y: m.podiumH / 2, z: 0, rotY: 0, rgba: [0.77, 0.60, 0.42, 1] });
   const coreX = s.core === "side" ? -m.towerW * 0.32 : 0;
-  boxes.push({ name: "RC_Core_Spine", w: Math.max(8, m.towerW * 0.28), h: m.crownH, d: Math.max(7, m.towerD * 0.34), x: coreX, y: m.crownH / 2, z: 0, rotY: 0, rgba: [0.48, 0.05, 0.12, 1] });
+  boxes.push({ name: "RC_Core_Spine", w: Math.max(8, m.towerW * 0.28), h: m.crownH, d: Math.max(7, m.towerD * 0.34), x: coreX, y: m.crownH / 2, z: 0, rotY: 0, rgba: [0.09, 0.31, 0.28, 1] });
 
   const remH = Math.max(12, m.crownH - m.podiumH);
   const segCount = s.form === "twisted" ? 8 : (s.form === "tapered" ? 5 : 4);
@@ -1904,12 +1936,12 @@ function collectMassingBoxesMeters(s = state, m = computeMetrics(s)) {
       if (s.form === "tapered") { const f = 1 - frac * 0.28; sw *= f; sd *= f; }
       if (s.form === "twisted") { rotY = frac * 0.52; }
       if (s.form === "cantilever" && i >= 1) { tx += m.towerW * 0.14; }
-      const rgba = frac < offFrac ? [0.56, 0.09, 0.16, 1] : (frac < offFrac + resFrac ? [0.71, 0.48, 0.38, 1] : [0.36, 0.04, 0.09, 1]);
+      const rgba = frac < offFrac ? [0.29, 0.49, 0.51, 1] : (frac < offFrac + resFrac ? [0.72, 0.55, 0.41, 1] : [0.55, 0.42, 0.26, 1]);
       boxes.push({ name: `Tower_T${tIdx + 1}_Seg${i + 1}`, w: sw, h: segH * 0.96, d: sd, x: tx, y: m.podiumH + i * segH + segH / 2, z: 0, rotY, rgba });
     }
   });
   if (s.form === "twin") {
-    boxes.push({ name: "Sky_Bridge", w: m.towerW * 0.65, h: 4.2, d: m.towerD * 0.55, x: 0, y: m.podiumH + remH * 0.55, z: 0, rotY: 0, rgba: [0.78, 0.14, 0.24, 1] });
+    boxes.push({ name: "Sky_Bridge", w: m.towerW * 0.65, h: 4.2, d: m.towerD * 0.55, x: 0, y: m.podiumH + remH * 0.55, z: 0, rotY: 0, rgba: [0.12, 0.44, 0.39, 1] });
   }
   return boxes;
 }
@@ -2074,8 +2106,8 @@ function buildPlanDxfText(s = state, m = computeMetrics(s)) {
   p(0, "ENDTAB"); p(0, "ENDSEC");
 
   p(0, "SECTION"); p(2, "ENTITIES");
-  const podW = Math.min(s.plotL - 14, Math.sqrt(m.podiumPlate * 1.25));
-  const podD = Math.min(s.plotW - 14, m.podiumPlate / Math.max(10, podW));
+  const podW = m.podW;
+  const podD = m.podD;
   const coreW = Math.max(8, m.towerW * 0.28), coreD = Math.max(7, m.towerD * 0.34);
   const coreX = s.core === "side" ? -m.towerW * 0.32 : 0;
 
@@ -2111,35 +2143,35 @@ function buildPlanSvgText(s = state, m = computeMetrics(s)) {
   const cx = W / 2, cy = 225;
   const pW = s.plotL * sc, pH = s.plotW * sc;
   const fW = Math.max(20, (s.plotL - 12) * sc), fH = Math.max(20, (s.plotW - 12) * sc);
-  const podW = Math.min(s.plotL - 14, Math.sqrt(m.podiumPlate * 1.25)) * sc;
-  const podH = Math.min(s.plotW - 14, m.podiumPlate / Math.max(10, podW / sc)) * sc;
+  const podW = m.podW * sc;
+  const podH = m.podD * sc;
   const twW = m.towerW * sc, twH = m.towerD * sc;
   const crW = Math.max(8, m.towerW * 0.28) * sc, crH = Math.max(7, m.towerD * 0.34) * sc;
   const crX = cx + (s.core === "side" ? -twW * 0.32 : 0);
   const barPx = Math.max(30, 20 * sc);
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">
-  <rect x="8" y="8" width="${W - 16}" height="${H - 16}" fill="#FAF7F6" stroke="#1A1113" stroke-width="1.8"/>
-  <rect x="${(cx - pW/2).toFixed(1)}" y="${(cy - pH/2).toFixed(1)}" width="${pW.toFixed(1)}" height="${pH.toFixed(1)}" fill="#F6F2F1" stroke="#5F4D50" stroke-width="0.9" stroke-dasharray="6 4"/>
-  <rect x="${(cx - fW/2).toFixed(1)}" y="${(cy - fH/2).toFixed(1)}" width="${fW.toFixed(1)}" height="${fH.toFixed(1)}" fill="none" stroke="#B91C1C" stroke-width="1.0" stroke-dasharray="4 3"/>
-  <rect x="${(cx - podW/2).toFixed(1)}" y="${(cy - podH/2).toFixed(1)}" width="${podW.toFixed(1)}" height="${podH.toFixed(1)}" fill="rgba(194,149,99,0.22)" stroke="#A67C52" stroke-width="1.1"/>
-  <rect x="${(cx - twW/2).toFixed(1)}" y="${(cy - twH/2).toFixed(1)}" width="${twW.toFixed(1)}" height="${twH.toFixed(1)}" fill="rgba(122,14,30,0.12)" stroke="#1A1113" stroke-width="2.0"/>
-  <rect x="${(crX - crW/2).toFixed(1)}" y="${(cy - crH/2).toFixed(1)}" width="${crW.toFixed(1)}" height="${crH.toFixed(1)}" fill="rgba(122,14,30,0.28)" stroke="#7A0E1E" stroke-width="2.0"/>
-  <line x1="${(cx - pW/2).toFixed(1)}" y1="${(cy + pH/2 + 16).toFixed(1)}" x2="${(cx + pW/2).toFixed(1)}" y2="${(cy + pH/2 + 16).toFixed(1)}" stroke="#5F4D50" stroke-width="0.7"/>
-  <text x="${cx}" y="${(cy + pH/2 + 30).toFixed(1)}" text-anchor="middle" font-family="Fira Code,monospace" font-size="10" fill="#1A1113">PLOT ${s.plotL} m × ${s.plotW} m (${Math.round(m.plotArea).toLocaleString()} m²) · TOWER ${m.towerW.toFixed(1)} × ${m.towerD.toFixed(1)} m · LEASE SPAN ${m.leaseSpanM} m</text>
+  <rect x="8" y="8" width="${W - 16}" height="${H - 16}" fill="#F7F8F7" stroke="#141918" stroke-width="1.6"/>
+  <rect x="${(cx - pW/2).toFixed(1)}" y="${(cy - pH/2).toFixed(1)}" width="${pW.toFixed(1)}" height="${pH.toFixed(1)}" fill="#FFFFFF" stroke="#4E5A58" stroke-width="0.9" stroke-dasharray="6 4"/>
+  <rect x="${(cx - fW/2).toFixed(1)}" y="${(cy - fH/2).toFixed(1)}" width="${fW.toFixed(1)}" height="${fH.toFixed(1)}" fill="none" stroke="${m.fireLoopOk ? "#0F5C54" : "#B42318"}" stroke-width="1.0" stroke-dasharray="4 3"/>
+  <rect x="${(cx - podW/2).toFixed(1)}" y="${(cy - podH/2).toFixed(1)}" width="${podW.toFixed(1)}" height="${podH.toFixed(1)}" fill="rgba(196,154,108,0.22)" stroke="#9A6B2F" stroke-width="1.1"/>
+  <rect x="${(cx - twW/2).toFixed(1)}" y="${(cy - twH/2).toFixed(1)}" width="${twW.toFixed(1)}" height="${twH.toFixed(1)}" fill="rgba(74,124,130,0.16)" stroke="#141918" stroke-width="1.8"/>
+  <rect x="${(crX - crW/2).toFixed(1)}" y="${(cy - crH/2).toFixed(1)}" width="${crW.toFixed(1)}" height="${crH.toFixed(1)}" fill="rgba(15,92,84,0.28)" stroke="#0F5C54" stroke-width="1.8"/>
+  <line x1="${(cx - pW/2).toFixed(1)}" y1="${(cy + pH/2 + 16).toFixed(1)}" x2="${(cx + pW/2).toFixed(1)}" y2="${(cy + pH/2 + 16).toFixed(1)}" stroke="#4E5A58" stroke-width="0.7"/>
+  <text x="${cx}" y="${(cy + pH/2 + 30).toFixed(1)}" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#141918">PLOT ${s.plotL} m × ${s.plotW} m (${Math.round(m.plotArea).toLocaleString()} m²) · TOWER ${m.towerW.toFixed(1)} × ${m.towerD.toFixed(1)} m · LEASE SPAN ${m.leaseSpanM} m</text>
   <g transform="translate(${W - 58}, 42)">
-    <circle cx="0" cy="0" r="14" fill="none" stroke="#1A1113" stroke-width="1"/>
-    <polygon points="0,-12 4,2 0,-1 -4,2" fill="#7A0E1E"/>
-    <text x="0" y="25" text-anchor="middle" font-family="Fira Code,monospace" font-size="9" font-weight="700" fill="#1A1113">N</text>
+    <circle cx="0" cy="0" r="14" fill="none" stroke="#141918" stroke-width="1"/>
+    <polygon points="0,-12 4,2 0,-1 -4,2" fill="#0F5C54"/>
+    <text x="0" y="25" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" font-weight="700" fill="#141918">N</text>
   </g>
   <g transform="translate(24, ${H - 64})">
-    <rect x="0" y="0" width="${barPx.toFixed(1)}" height="5" fill="#1A1113"/>
-    <text x="0" y="17" font-family="Fira Code,monospace" font-size="9" fill="#5F4D50">0</text>
-    <text x="${barPx.toFixed(1)}" y="17" text-anchor="end" font-family="Fira Code,monospace" font-size="9" fill="#5F4D50">20 m</text>
+    <rect x="0" y="0" width="${barPx.toFixed(1)}" height="5" fill="#141918"/>
+    <text x="0" y="17" font-family="JetBrains Mono,monospace" font-size="9" fill="#4E5A58">0</text>
+    <text x="${barPx.toFixed(1)}" y="17" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="9" fill="#4E5A58">20 m</text>
   </g>
-  <rect x="200" y="${H - 82}" width="${W - 216}" height="66" fill="#FFFFFF" stroke="#1A1113" stroke-width="1.2"/>
-  <text x="212" y="${H - 62}" font-family="Outfit,sans-serif" font-size="13" font-weight="700" fill="#1A1113">${escHtml(s.name)} — Typical Site &amp; Tower Plan (1:1 m Concept)</text>
-  <text x="212" y="${H - 45}" font-family="Fira Code,monospace" font-size="9.5" fill="#5F4D50">${escHtml(id)} · ${escHtml(m.c.name)} (${escHtml(m.c.dcr)}) · ${s.floors}F (+${m.crownH.toFixed(1)} m) · FAR ${m.far.toFixed(2)}</text>
-  <text x="212" y="${H - 27}" font-family="Fira Code,monospace" font-size="9" font-weight="700" fill="#7A0E1E">STATUS: S0 WIP · REV: P01 · PRELIMINARY DIAGRAM — NOT FOR CONSTRUCTION</text>
+  <rect x="200" y="${H - 82}" width="${W - 216}" height="66" fill="#FFFFFF" stroke="#141918" stroke-width="1.2"/>
+  <text x="212" y="${H - 62}" font-family="Space Grotesk,sans-serif" font-size="13" font-weight="700" fill="#141918">${escHtml(s.name)} — Typical Site &amp; Tower Plan (1:1 m Concept)</text>
+  <text x="212" y="${H - 45}" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#4E5A58">${escHtml(id)} · ${escHtml(m.c.name)} (${escHtml(m.c.dcr)}) · ${s.floors}F (+${m.crownH.toFixed(1)} m) · FAR ${m.far.toFixed(2)}</text>
+  <text x="212" y="${H - 27}" font-family="JetBrains Mono,monospace" font-size="9" font-weight="700" fill="#0F5C54">STATUS: S0 WIP · REV: P01 · PRELIMINARY DIAGRAM — NOT FOR CONSTRUCTION</text>
 </svg>`;
 }
 
@@ -2153,7 +2185,7 @@ function populatePrintDossier(m = computeMetrics(state)) {
     <div class="pd-header">
       <div>
         <div class="pd-title">${escHtml(state.name)} — Feasibility Dossier</div>
-        <div style="font-size:9.5pt;color:#5F4D50;margin-top:2px;">${escHtml(m.c.name)} (${escHtml(m.c.dcr)}) · ${state.floors} Floors (+${m.crownH.toFixed(1)} m Crown) · ${state.basements} Basements (-${m.cutDepth.toFixed(1)} m)</div>
+        <div style="font-size:9.5pt;color:#4E5A58;margin-top:2px;">${escHtml(m.c.name)} (${escHtml(m.c.dcr)}) · ${state.floors} Floors (+${m.crownH.toFixed(1)} m Crown) · ${state.basements} Basements (-${m.cutDepth.toFixed(1)} m)</div>
       </div>
       <div class="pd-stamp">NOT FOR CONSTRUCTION<br>ISO 19650 · S0 / P01</div>
     </div>
@@ -2202,7 +2234,7 @@ function buildSectionSvgText(s = state, m = computeMetrics(s)) {
   const scX = Math.min(4.2, 520 / Math.max(40, s.plotL));
   const cx = W / 2;
   const baseW = s.plotL * 0.86 * scX, baseH = Math.min(58, m.cutDepth * scY * 1.4);
-  const podW = Math.min(s.plotL - 14, Math.sqrt(m.podiumPlate * 1.25)) * scX;
+  const podW = m.podW * scX;
   const podH = Math.max(22, m.podiumH * scY);
   const twW = m.towerW * scX, twH = Math.max(36, (m.crownH - m.podiumH) * scY);
   const crW = Math.max(18, twW * 0.28);
@@ -2210,23 +2242,23 @@ function buildSectionSvgText(s = state, m = computeMetrics(s)) {
   const hasSky = m.towerF >= 14;
   const skyY = glY - podH - twH * 0.48;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="100%" height="100%" role="img" aria-label="Live architectural vertical section">
-  <rect x="8" y="8" width="${W - 16}" height="${H - 16}" fill="#FAF7F6" stroke="#1A1113" stroke-width="1.5"/>
-  <line x1="28" y1="${glY}" x2="${W - 28}" y2="${glY}" stroke="#7A0E1E" stroke-width="1.6" stroke-dasharray="6 4"/>
-  ${s.basements > 0 ? `<rect x="${(cx - baseW/2).toFixed(1)}" y="${glY}" width="${baseW.toFixed(1)}" height="${baseH.toFixed(1)}" fill="rgba(82,68,71,0.18)" stroke="#5F4D50" stroke-width="1.2"/>
-  <text x="${cx}" y="${(glY + baseH/2 + 4).toFixed(1)}" text-anchor="middle" font-family="Fira Code,monospace" font-size="9.5" fill="#1A1113">${s.basements}B (-${m.cutDepth.toFixed(1)} m) · ${m.compartments} Fire Zones</text>` : ""}
-  <rect x="${(cx - podW/2).toFixed(1)}" y="${(glY - podH).toFixed(1)}" width="${podW.toFixed(1)}" height="${podH.toFixed(1)}" fill="rgba(194,149,99,0.28)" stroke="#A67C52" stroke-width="1.3"/>
-  <rect x="${(cx - twW/2).toFixed(1)}" y="${(glY - podH - twH).toFixed(1)}" width="${twW.toFixed(1)}" height="${twH.toFixed(1)}" fill="rgba(122,14,30,0.14)" stroke="#1A1113" stroke-width="1.8"/>
-  <rect x="${(crX - crW/2).toFixed(1)}" y="${(glY - podH - twH).toFixed(1)}" width="${crW.toFixed(1)}" height="${(podH + twH + (s.basements > 0 ? baseH : 0)).toFixed(1)}" fill="rgba(122,14,30,0.32)" stroke="#7A0E1E" stroke-width="1.4"/>
-  ${hasSky ? `<rect x="${(cx - twW/2).toFixed(1)}" y="${(skyY - 5).toFixed(1)}" width="${twW.toFixed(1)}" height="10" fill="rgba(22,101,52,0.28)" stroke="#166534" stroke-width="1.1"/>
-  <line x1="${(cx + twW/2 + 6).toFixed(1)}" y1="${skyY.toFixed(1)}" x2="${W - 155}" y2="${skyY.toFixed(1)}" stroke="#166534" stroke-width="0.9"/>
-  <text x="${W - 150}" y="${(skyY + 3).toFixed(1)}" font-family="Fira Code,monospace" font-size="9" fill="#166534">SKY-LOBBY &amp; OUTRIGGER</text>` : ""}
-  <line x1="${(cx + twW/2 + 6).toFixed(1)}" y1="${(glY - podH - twH).toFixed(1)}" x2="${W - 155}" y2="${(glY - podH - twH).toFixed(1)}" stroke="#7A0E1E" stroke-width="0.9"/>
-  <text x="${W - 150}" y="${(glY - podH - twH + 3).toFixed(1)}" font-family="Fira Code,monospace" font-size="9.5" font-weight="700" fill="#7A0E1E">+${m.crownH.toFixed(1)} m (${s.floors}F)</text>
-  <line x1="${(cx + podW/2 + 6).toFixed(1)}" y1="${(glY - podH).toFixed(1)}" x2="${W - 155}" y2="${(glY - podH).toFixed(1)}" stroke="#A67C52" stroke-width="0.9"/>
-  <text x="${W - 150}" y="${(glY - podH + 4).toFixed(1)}" font-family="Fira Code,monospace" font-size="9" fill="#5F4D50">+${m.podiumH.toFixed(1)} m PODIUM (${m.podiumF}F)</text>
-  <text x="34" y="${glY - 6}" font-family="Fira Code,monospace" font-size="9" fill="#7A0E1E">GL 0.0 m · 6.0 m FIRE LOOP</text>
-  <text x="34" y="32" font-family="Outfit,sans-serif" font-size="13" font-weight="700" fill="#1A1113">${escHtml(s.name)} — Live Vertical Section</text>
-  <text x="34" y="48" font-family="Fira Code,monospace" font-size="9.5" fill="#5F4D50">${escHtml(m.c.name)} (${escHtml(m.c.dcr)}) · H/B ${m.slenderness} · IS 16700 H/500 = ${Math.round(m.crownH * 2)} mm · Est. ₹${m.estCostCr} Cr</text>
+  <rect x="8" y="8" width="${W - 16}" height="${H - 16}" fill="#F7F8F7" stroke="#141918" stroke-width="1.5"/>
+  <line x1="28" y1="${glY}" x2="${W - 28}" y2="${glY}" stroke="#0F5C54" stroke-width="1.6" stroke-dasharray="6 4"/>
+  ${s.basements > 0 ? `<rect x="${(cx - baseW/2).toFixed(1)}" y="${glY}" width="${baseW.toFixed(1)}" height="${baseH.toFixed(1)}" fill="rgba(91,103,106,0.18)" stroke="#4E5A58" stroke-width="1.2"/>
+  <text x="${cx}" y="${(glY + baseH/2 + 4).toFixed(1)}" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#141918">${s.basements}B (-${m.cutDepth.toFixed(1)} m) · ${m.compartments} Zones · ${m.ecsProvided}/${m.ecsDemand} ECS</text>` : ""}
+  <rect x="${(cx - podW/2).toFixed(1)}" y="${(glY - podH).toFixed(1)}" width="${podW.toFixed(1)}" height="${podH.toFixed(1)}" fill="rgba(196,154,108,0.28)" stroke="#9A6B2F" stroke-width="1.3"/>
+  <rect x="${(cx - twW/2).toFixed(1)}" y="${(glY - podH - twH).toFixed(1)}" width="${twW.toFixed(1)}" height="${twH.toFixed(1)}" fill="rgba(74,124,130,0.16)" stroke="#141918" stroke-width="1.8"/>
+  <rect x="${(crX - crW/2).toFixed(1)}" y="${(glY - podH - twH).toFixed(1)}" width="${crW.toFixed(1)}" height="${(podH + twH + (s.basements > 0 ? baseH : 0)).toFixed(1)}" fill="rgba(15,92,84,0.30)" stroke="#0F5C54" stroke-width="1.4"/>
+  ${hasSky ? `<rect x="${(cx - twW/2).toFixed(1)}" y="${(skyY - 5).toFixed(1)}" width="${twW.toFixed(1)}" height="10" fill="rgba(21,105,63,0.26)" stroke="#15693F" stroke-width="1.1"/>
+  <line x1="${(cx + twW/2 + 6).toFixed(1)}" y1="${skyY.toFixed(1)}" x2="${W - 155}" y2="${skyY.toFixed(1)}" stroke="#15693F" stroke-width="0.9"/>
+  <text x="${W - 150}" y="${(skyY + 3).toFixed(1)}" font-family="JetBrains Mono,monospace" font-size="9" fill="#15693F">SKY-LOBBY &amp; OUTRIGGER</text>` : ""}
+  <line x1="${(cx + twW/2 + 6).toFixed(1)}" y1="${(glY - podH - twH).toFixed(1)}" x2="${W - 155}" y2="${(glY - podH - twH).toFixed(1)}" stroke="#0F5C54" stroke-width="0.9"/>
+  <text x="${W - 150}" y="${(glY - podH - twH + 3).toFixed(1)}" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="700" fill="#0F5C54">+${m.crownH.toFixed(1)} m (${s.floors}F)</text>
+  <line x1="${(cx + podW/2 + 6).toFixed(1)}" y1="${(glY - podH).toFixed(1)}" x2="${W - 155}" y2="${(glY - podH).toFixed(1)}" stroke="#9A6B2F" stroke-width="0.9"/>
+  <text x="${W - 150}" y="${(glY - podH + 4).toFixed(1)}" font-family="JetBrains Mono,monospace" font-size="9" fill="#4E5A58">+${m.podiumH.toFixed(1)} m PODIUM (${m.podiumF}F)</text>
+  <text x="34" y="${glY - 6}" font-family="JetBrains Mono,monospace" font-size="9" fill="#0F5C54">GL 0.0 m · 6.0 m FIRE LOOP</text>
+  <text x="34" y="32" font-family="Space Grotesk,sans-serif" font-size="13" font-weight="700" fill="#141918">${escHtml(s.name)} — Live Vertical Section</text>
+  <text x="34" y="48" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#4E5A58">${escHtml(m.c.name)} (${escHtml(m.c.dcr)}) · H/B ${m.slenderness} · IS 16700 H/500 = ${m.driftLimitMm} mm · Est. ₹${m.estCostCr} Cr</text>
 </svg>`;
 }
 
@@ -2264,20 +2296,26 @@ function buildIfc4Text(s = state, m = computeMetrics(s)) {
   const storeyIds = [];
   for (let b = s.basements; b >= 1; b--) {
     const elev = -(b * 3.9);
-    lines.push(`#${eid}=IFCBUILDINGSTOREY('0STRATABSMT000000000${b}',#5,'Basement B${b}',$,$,$,$,$,.ELEMENT.,${elev.toFixed(2)});`);
+    const gid = `0STRATABSMT${String(b).padStart(11, "0")}`;
+    lines.push(`#${eid}=IFCBUILDINGSTOREY('${gid}',#5,'Basement B${b}',$,$,$,$,$,.ELEMENT.,${elev.toFixed(2)});`);
     storeyIds.push(`#${eid}`); eid++;
   }
   for (let p = 1; p <= m.podiumF; p++) {
     const elev = (p - 1) * 4.8;
-    lines.push(`#${eid}=IFCBUILDINGSTOREY('0STRATAPODM000000000${p}',#5,'Podium L${String(p).padStart(2, "0")}',$,$,$,$,$,.ELEMENT.,${elev.toFixed(2)});`);
+    const gid = `0STRATAPODM${String(p).padStart(11, "0")}`;
+    lines.push(`#${eid}=IFCBUILDINGSTOREY('${gid}',#5,'Podium L${String(p).padStart(2, "0")}',$,$,$,$,$,.ELEMENT.,${elev.toFixed(2)});`);
     storeyIds.push(`#${eid}`); eid++;
   }
+  let curElev = m.podiumH;
+  const skyIdx = m.hasSkyLobby ? Math.max(2, Math.round(m.towerF * 0.5)) : -1;
   for (let t = 1; t <= m.towerF; t++) {
     const lvlNum = m.podiumF + t;
-    const elev = m.podiumH + (t === 1 ? 0 : 5.0 + (t - 2) * 4.0);
     const gid = `0STRATATWR${String(lvlNum).padStart(12, "0")}`;
-    lines.push(`#${eid}=IFCBUILDINGSTOREY('${gid}',#5,'Tower L${String(lvlNum).padStart(2, "0")}',$,$,$,$,$,.ELEMENT.,${elev.toFixed(2)});`);
+    lines.push(`#${eid}=IFCBUILDINGSTOREY('${gid}',#5,'Tower L${String(lvlNum).padStart(2, "0")}',$,$,$,$,$,.ELEMENT.,${curElev.toFixed(2)});`);
     storeyIds.push(`#${eid}`); eid++;
+    const baseF2F = m.retailTowerF > 0 ? 4.2 : (t <= m.officeF ? 4.0 : (t <= m.officeF + m.resF ? 3.25 : 3.55));
+    const stepH = (t === 1 && m.hasTransfer ? Math.max(5.0, baseF2F) : baseF2F) + (t === skyIdx ? 1.8 : 0);
+    curElev += stepH;
   }
   lines.push(`#${eid}=IFCRELAGGREGATES('0STRATAREL000000000003',#5,$,$,#22,(${storeyIds.join(",")}));`);
   eid++;
@@ -2303,7 +2341,7 @@ function buildBoqCsvText(s = state, m = computeMetrics(s)) {
     ["Project", s.name, "City / DCR", `${m.c.name} (${m.c.dcr})`, "Floors / Height", `${s.floors}F (+${m.crownH.toFixed(1)} m)`],
     ["Plot Area (m2)", Math.round(m.plotArea), "Achieved FAR", m.far.toFixed(2), "Permissible FAR", m.farCap === null ? "Unlimited" : m.farCap.toFixed(2)],
     ["Total GFA (m2)", Math.round(m.gfa), "Est. RERA Carpet (m2)", m.reraCarpet, "Total BUA incl. Basements (m2)", Math.round(m.bua)],
-    ["Parking ECS Required", m.ecsTotal, "RPwD Accessible Bays (>=2%)", m.rpwdBays, "Indicative Cost (INR Cr)", m.estCostCr],
+    ["Parking ECS Demand / Provided", `${m.ecsDemand} / ${m.ecsProvided}`, "RPwD Accessible Bays (>=2%)", m.rpwdBays, "Indicative Cost (INR Cr)", m.estCostCr],
     ["Upfront Carbon A1-A5 (kgCO2e/m2)", m.a1a5, "Slenderness (H/B)", m.slenderness, "Refuge Floors", m.refugeCount],
     [],
     ["Level", "Zone", "Elevation (m)", "Gross Plate (m2)", "NTG Efficiency (%)", "Est. RERA Carpet (m2)"]
@@ -2315,14 +2353,17 @@ function buildBoqCsvText(s = state, m = computeMetrics(s)) {
     const crp = Math.round(m.podiumPlate * 0.78 * 0.90);
     rows.push([`L${String(p).padStart(2, "0")}`, "Retail / Public Podium", ((p - 1) * 4.8).toFixed(1), Math.round(m.podiumPlate), 78, crp]);
   }
-  const totalMix = Math.max(1, s.mix[1] + s.mix[2] + s.mix[3]);
-  const offEnd = Math.round(m.towerF * (s.mix[1] / totalMix));
-  const resEnd = offEnd + Math.round(m.towerF * (s.mix[2] / totalMix));
+  let csvElev = m.podiumH;
+  const csvSkyIdx = m.hasSkyLobby ? Math.max(2, Math.round(m.towerF * 0.5)) : -1;
   for (let t = 1; t <= m.towerF; t++) {
     const lvl = m.podiumF + t;
-    const elev = m.podiumH + (t === 1 ? 0 : 5.0 + (t - 2) * 4.0);
-    const zone = t <= offEnd ? "Grade-A Office" : (t <= resEnd ? "Residential / Suites" : "Hotel / Amenity");
-    rows.push([`L${String(lvl).padStart(2, "0")}`, zone, elev.toFixed(1), Math.round(s.plate), m.ntg, Math.round(s.plate * (m.ntg / 100) * 0.90)]);
+    const isRet = m.retailTowerF > 0;
+    const zone = isRet ? "Commercial Retail" : (t <= m.officeF ? "Grade-A Office" : (t <= m.officeF + m.resF ? "Residential / Suites" : "Hotel / Amenity"));
+    const carpetFactor = isRet ? 0.90 : (t <= m.officeF ? 0.92 : (t <= m.officeF + m.resF ? 0.84 : 0.85));
+    const ntgRow = isRet ? 78 : m.ntg;
+    rows.push([`L${String(lvl).padStart(2, "0")}`, zone, csvElev.toFixed(1), Math.round(s.plate), ntgRow, Math.round(s.plate * (ntgRow / 100) * carpetFactor)]);
+    const baseF2F = isRet ? 4.2 : (t <= m.officeF ? 4.0 : (t <= m.officeF + m.resF ? 3.25 : 3.55));
+    csvElev += (t === 1 && m.hasTransfer ? Math.max(5.0, baseF2F) : baseF2F) + (t === csvSkyIdx ? 1.8 : 0);
   }
   return rows.map(r => r.map(q).join(",")).join("\n") + "\n";
 }
@@ -2540,8 +2581,8 @@ async function bootThree() {
 
   scene = new THREE.Scene();
   camera = new THREE.PerspectiveCamera(36, w0 / h0, 0.1, 200);
-  scene.add(new THREE.AmbientLight(0xfff5f5, 0.88));
-  keyLight = new THREE.DirectionalLight(0xfff5eb, 1.38);
+  scene.add(new THREE.AmbientLight(0xF6F8F8, 0.90));
+  keyLight = new THREE.DirectionalLight(0xFFFDF7, 1.32);
   keyLight.position.set(16, 26, 18);
   keyLight.castShadow = true;
   keyLight.shadow.mapSize.width = 1024;
@@ -2553,7 +2594,7 @@ async function bootThree() {
   keyLight.shadow.camera.top = 24;
   keyLight.shadow.camera.bottom = -16;
   scene.add(keyLight);
-  const rim = new THREE.DirectionalLight(0xe89ca6, 0.65); rim.position.set(-18, 12, -14); scene.add(rim);
+  const rim = new THREE.DirectionalLight(0xCCE0E4, 0.62); rim.position.set(-18, 12, -14); scene.add(rim);
 
   siteGroup = new THREE.Group();
   paramGroup = new THREE.Group();
