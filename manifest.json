@@ -1,0 +1,16 @@
+{
+  "name": "Strata India — Mixed-Use High-Rise Studio",
+  "short_name": "Strata India",
+  "description": "Parametric Indian high-rise studio, 11-city feasibility calculator, 8-chapter guided course, and 18 interactive engineering labs.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0C0708",
+  "theme_color": "#7A0E1E",
+  "icons": [
+    {
+      "src": "assets/og-card.png",
+      "sizes": "1200x630",
+      "type": "image/png"
+    }
+  ]
+}

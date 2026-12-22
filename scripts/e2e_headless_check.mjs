@@ -142,12 +142,36 @@ async function run() {
       const glbLen = api.buildGlbBinary().byteLength;
       const dxf = api.buildPlanDxfText();
       const svg = api.buildPlanSvgText();
+      const secSvg = api.buildSectionSvgText();
+      const ifc = api.buildIfc4Text();
+      const csv = api.buildBoqCsvText();
       const isoId = api.buildIso19650Id();
       const saved = JSON.parse(localStorage.getItem("strata-project") || "null");
+
+      // Test 2D Plan / Section / 3D toggle
+      document.querySelector('[data-stage-mode="plan"]').click();
+      const planRendered = document.getElementById("stage2dView").style.display !== "none" && document.getElementById("stage2dView").innerHTML.includes("<svg");
+      document.querySelector('[data-stage-mode="section"]').click();
+      const secRendered = document.getElementById("stage2dView").innerHTML.includes("Live Vertical Section");
+      document.querySelector('[data-stage-mode="3d"]').click();
+      const backTo3d = document.getElementById("stage2dView").style.display === "none";
+
+      // Test Option A vs B comparison
+      document.getElementById("btnPinOptionA").click();
+      fl.value = "26";
+      fl.dispatchEvent(new Event("input", { bubbles: true }));
+      const compareOk = document.getElementById("comparePanel").classList.contains("visible") && document.querySelectorAll("#compareTable tbody tr").length === 6;
+      document.getElementById("btnRestoreOptionA").click();
+      document.getElementById("btnClearOptionA").click();
+
+      const ifcRoundTrip = ifc.startsWith("ISO-10303-21;") && ifc.includes("IFCBUILDINGSTOREY") && ifc.includes("Pset_StrataFeasibility");
+      const csvOk = csv.includes("RERA Carpet") && csv.includes("INR Cr") && csv.trim().split("\\n").length >= 20;
+      const secOk = secSvg.includes("<svg") && secSvg.includes("Live Vertical Section");
+
       const hasMain = !!document.querySelector("main#mainContent");
       const hasAriaLive = !!document.querySelector('#verdictStrip[aria-live="polite"]');
       const tabsWithAria = document.querySelectorAll('#studioTabBar [role="tab"][aria-selected]').length;
-      return { h2Count, rtCount, objLen, glbLen, dxfLen: dxf.length, dxfSample: dxf, svgOk: svg.includes("<svg") && svg.includes("NOT FOR CONSTRUCTION"), isoId, savedCity: saved && saved.city, hasMain, hasAriaLive, tabsWithAria };
+      return { h2Count, rtCount, objLen, glbLen, dxfLen: dxf.length, dxfSample: dxf, svgOk: svg.includes("<svg") && svg.includes("NOT FOR CONSTRUCTION"), secOk, ifcRoundTrip, csvOk, planRendered, secRendered, backTo3d, compareOk, isoId, savedCity: saved && saved.city, hasMain, hasAriaLive, tabsWithAria };
     })()`);
     results.studioChecks = {
       h2Count: studioRes.h2Count,
@@ -156,6 +180,13 @@ async function run() {
       glbLen: studioRes.glbLen,
       dxfLen: studioRes.dxfLen,
       svgOk: studioRes.svgOk,
+      secOk: studioRes.secOk,
+      ifcRoundTrip: studioRes.ifcRoundTrip,
+      csvOk: studioRes.csvOk,
+      planRendered: studioRes.planRendered,
+      secRendered: studioRes.secRendered,
+      backTo3d: studioRes.backTo3d,
+      compareOk: studioRes.compareOk,
       isoId: studioRes.isoId,
       savedCity: studioRes.savedCity
     };
@@ -173,11 +204,13 @@ async function run() {
       citiesCount: document.querySelectorAll("#cityGrid .city-pill").length
     })`);
 
-    // 3. Module check
-    await visit("module.html?c=4&s=1", 700);
+    // 3. Module check (Ch 5 static water pressure personal insight)
+    await visit("module.html?c=5&s=0", 700);
     results.hydrationChecks.module = await cdp.evalExpr(`({
       barVisible: getComputedStyle(document.getElementById("activeProjectBar")).display !== "none",
       barText: document.getElementById("activeProjectBar").textContent.slice(0, 80),
+      yourTowerVisible: getComputedStyle(document.getElementById("stepYourTower")).display !== "none",
+      yourTowerHasBar: document.getElementById("stepYourTower").textContent.includes("bar"),
       svgHasMarker: document.getElementById("stepVisual").innerHTML.includes("agArr")
     })`);
 
@@ -210,10 +243,19 @@ async function run() {
       results.studioChecks.glbLen > 200 &&
       results.studioChecks.dxfLen > 200 &&
       results.studioChecks.svgOk &&
+      results.studioChecks.secOk &&
+      results.studioChecks.ifcRoundTrip &&
+      results.studioChecks.csvOk &&
+      results.studioChecks.planRendered &&
+      results.studioChecks.secRendered &&
+      results.studioChecks.backTo3d &&
+      results.studioChecks.compareOk &&
       results.studioChecks.savedCity === "bengaluru" &&
       results.hydrationChecks.calculator.floors === "22" &&
       results.hydrationChecks.calculator.citiesCount === 11 &&
       results.hydrationChecks.module.barVisible &&
+      results.hydrationChecks.module.yourTowerVisible &&
+      results.hydrationChecks.module.yourTowerHasBar &&
       results.hydrationChecks.track06.stripPresent;
     if (!ok) process.exit(1);
   } finally {

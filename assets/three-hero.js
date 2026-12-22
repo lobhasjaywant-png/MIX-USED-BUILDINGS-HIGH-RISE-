@@ -17,7 +17,8 @@ async function initThreeHero() {
 
   let THREE;
   try {
-    THREE = await import(THREE_URL);
+    try { THREE = await import("./vendor/three.module.js"); }
+    catch (_) { THREE = await import(THREE_URL); }
   } catch (_) {
     return; // Offline / CDN unreachable -> keep 6-face CSS 3D fallback seamlessly
   }

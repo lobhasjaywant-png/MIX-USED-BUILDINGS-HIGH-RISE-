@@ -10,6 +10,8 @@
   <meta property="og:type" content="website" />
   <meta property="og:image" content="assets/og-card.png" />
   <meta name="twitter:card" content="summary_large_image" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#7A0E1E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -629,6 +631,28 @@
       color: var(--ag-accent-ink);
     }
 
+    .tower-apply-box {
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: rgba(122, 14, 30, 0.08);
+      border: 1px solid rgba(122, 14, 30, 0.25);
+      font-size: 13px;
+      line-height: 1.5;
+      font-variant-numeric: tabular-nums;
+    }
+    .tower-apply-box strong { color: var(--accent); }
+    .course-print-summary { display: none; }
+    @media print {
+      body { background: #FFFFFF !important; color: #1A1113 !important; }
+      .app-wrap, .ag-backdrop, .ag-skip-link { display: none !important; }
+      .course-print-summary { display: block !important; padding: 12px; color: #1A1113; font-size: 10pt; }
+      .cps-head { border-bottom: 2px solid #7A0E1E; padding-bottom: 8px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: baseline; }
+      .cps-head h1 { font-family: 'Outfit', sans-serif; font-size: 18pt; }
+      .cps-table { width: 100%; border-collapse: collapse; margin: 10px 0 16px; font-size: 9pt; }
+      .cps-table th, .cps-table td { border-bottom: 1px solid #D6C9CB; padding: 5px 7px; text-align: left; }
+      .cps-table th { font-family: 'Fira Code', monospace; font-size: 8pt; color: #5F4D50; text-transform: uppercase; }
+      .cps-foot { font-family: 'Fira Code', monospace; font-size: 8pt; color: #5F4D50; margin-top: 16px; border-top: 1px solid #D6C9CB; padding-top: 8px; }
+    }
     @media (max-width: 860px) {
       .layout-seg { display: none; }
       .mobile-tabs { display: flex; }
@@ -667,6 +691,7 @@
           <button type="button" class="seg-btn active" data-layout="split">Split</button>
           <button type="button" class="seg-btn" data-layout="sim">Full Sim</button>
         </div>
+        <button type="button" class="theme-btn" id="btnPrintCourse" title="Print course progress &amp; tower summary">Summary PDF</button>
         <button type="button" class="theme-btn" id="themeToggleBtn" aria-label="Toggle theme">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/></svg>
           <span id="themeLbl">Dark</span>
@@ -695,6 +720,7 @@
           <h3 id="whyHeading">1 · Understand the Concept</h3>
           <p id="stepWhy"></p>
           <div class="look-at-box" id="stepLookAt" style="margin-top:8px;"></div>
+          <div class="tower-apply-box" id="stepYourTower" style="display:none;margin-top:8px;"></div>
         </div>
 
         <div class="tut-card">
@@ -756,6 +782,7 @@
     </main>
   </div>
 
+  <section class="course-print-summary" id="coursePrintSummary" aria-label="Printable Course Summary"></section>
   <script>
     (function () {
       const SVG_COMMON = 'viewBox="0 0 320 144" fill="none" xmlns="http://www.w3.org/2000/svg" role="img"';
@@ -1865,6 +1892,7 @@
           quizAcc.style.display = "none";
         }
         renderActiveProjectBar();
+        renderStepTowerInsight(mod.id);
 
         // Smooth interruptible direction-aware WAAPI transition on step switch
         if (hasRenderedOnce) {
@@ -2017,12 +2045,68 @@
           `<a href="studio.html" style="font-weight:700;color:var(--accent);text-decoration:underline;white-space:nowrap;">Edit in Studio &rarr;</a>`;
       }
 
+      function renderStepTowerInsight(modId, projOverride) {
+        const box = document.getElementById("stepYourTower");
+        if (!box) return;
+        let p = projOverride;
+        if (!p) {
+          try { p = JSON.parse(localStorage.getItem("strata-project") || "null"); } catch (_) {}
+        }
+        if (!p || !p.computed || modId === "1") { box.style.display = "none"; return; }
+        const c = p.computed;
+        const crownH = Number(c.crownH) || 140;
+        const floors = Number(p.floors) || 32;
+        const podium = Number(p.podium) || 4;
+        const towerF = Math.max(1, floors - podium);
+        const plotArea = Number(c.plotArea) || 10450;
+        const baseLvls = Number.isFinite(Number(p.basements)) ? Number(p.basements) : 2;
+        const cutDepth = baseLvls > 0 ? (baseLvls * 3.9 + 1.4).toFixed(1) : "0.0";
+        const staticBar = (crownH * 0.0981).toFixed(1);
+        const smokeM3s = ((plotArea * 0.78 * 3.7 * 12) / 3600).toFixed(1);
+        const eia = (Number(c.bua) || 0) >= 150000 ? "Cat 8(b) >150k m²" : ((Number(c.bua) || 0) >= 20000 ? "Cat 8(a) >20k m²" : "Below EIA");
+        const lines = {
+          "2": `In <strong>${esc(c.cityName)}</strong> (${esc(c.dcr || "")}), your <strong>${floors}F</strong> tower achieves <strong>FAR ${esc(c.far)}</strong> vs cap <strong>${c.farCap === null ? "Unlimited" : esc(c.farCap)}</strong> (${c.farPass ? "COMPLIANT" : "OVER CAP"}) · ${eia}.`,
+          "3": `Your <strong>${esc(p.plate || 1550)} m²</strong> plate achieves <strong>${esc(c.ntg || 84)}% NTG</strong> (${esc(c.leaseSpanM || 11.2)} m lease span). ${towerF >= 14 ? `With ${towerF} tower floors, split lifts around <strong>L${Math.round(floors * 0.55)}</strong> to reclaim core space.` : `With ${towerF} tower floors, a single lift bank works without a sky-lobby.`}`,
+          "4": `At <strong>+${crownH.toFixed(1)} m</strong>, IS 16700 caps roof sway at <strong>${Math.round(crownH * 2)} mm</strong> (H/500). Slenderness <strong>H/B = ${esc(c.slenderness || "—")}</strong>${crownH > 100 || Number(c.slenderness) > 5 ? " (wind-tunnel test triggered)" : ""}. Excavation depth: <strong>-${cutDepth} m</strong>.`,
+          "5": `Unbroken risers in your <strong>+${crownH.toFixed(1)} m</strong> tower create <strong>${staticBar} bar</strong> static water pressure (${Number(staticBar) > 12 ? "mid-height PHE break required to stay under 16 bar PN16" : "within PN16 valve limit"}). ${esc(c.refugeCount || 0)} refuge floor(s) · ${baseLvls > 0 ? `<strong>${smokeM3s} m³/s</strong> basement smoke extract @ 12 ACH.` : "No basement smoke extract required."}`,
+          "6": `Your tower uses <strong>${esc(p.facade || "fins")}</strong> in <strong>${esc(c.cityName)}</strong>. Screen non-North (and &lt;15°N North) glazing to <strong>ECBC SHGC_eq ≤ 0.25</strong> and WWR ≤ 40%.`,
+          "7": `Your current mix scores <strong>${esc(c.a1a5)} kgCO₂e/m²</strong> upfront (A1–A5) vs the <strong>LETI 2030 ≤ 350</strong> target (${Number(c.a1a5) <= 350 ? "PASS" : "switch to LC³/GGBS + EAF"}). Concrete: <strong>${esc(p.concrete || "ggbs50").toUpperCase()}</strong>.`,
+          "8": `At <strong>+${crownH.toFixed(1)} m</strong>, your tower is ${crownH >= 122 ? `<strong>+${(crownH - 122).toFixed(0)} m</strong> taller than GIFT One (122 m)` : `<strong>${(122 - crownH).toFixed(0)} m</strong> shorter than GIFT One (122 m)`}, and <strong>${Math.abs(203 - crownH).toFixed(0)} m</strong> ${crownH > 203 ? "taller" : "shorter"} than Kohinoor Square (203 m).`
+        };
+        const msg = lines[modId];
+        if (!msg) { box.style.display = "none"; return; }
+        box.style.display = "block";
+        box.innerHTML = `<strong>For Your Tower (${esc(p.name || "Custom")}):</strong> ${msg}`;
+      }
+
+      document.getElementById("btnPrintCourse").addEventListener("click", () => {
+        const el = document.getElementById("coursePrintSummary");
+        if (!el) return;
+        let p = null;
+        try { p = JSON.parse(localStorage.getItem("strata-project") || "null"); } catch (_) {}
+        const rows = CURRICULUM.map(ch => {
+          const done = ch.steps.filter(s => getStepDoneArr(s.key, "plain").length >= 1 || getStepDoneArr(s.key, "eng").length >= 1).length;
+          return `<tr><td>Ch ${esc(ch.id)}</td><td>${esc(ch.title)}</td><td>${done} / ${ch.steps.length} steps</td><td>${quizMap[ch.id] ? "Passed" : "—"}</td></tr>`;
+        }).join("");
+        const towerSummary = (p && p.computed)
+          ? `<p style="margin:8px 0 14px;"><strong>Active Tower:</strong> ${esc(p.name)} · ${esc(p.computed.cityName)} (${esc(p.computed.dcr)}) · ${esc(p.floors)}F (+${esc(p.computed.crownH)} m) · FAR ${esc(p.computed.far)} (${p.computed.farPass ? "COMPLIANT" : "OVER CAP"}) · A1–A5 ${esc(p.computed.a1a5)} kgCO₂e/m²</p>`
+          : `<p style="margin:8px 0 14px;">No custom tower saved yet. Open Creation Studio to configure your project.</p>`;
+        el.innerHTML = `
+          <div class="cps-head"><h1>Strata India — Course &amp; Tower Summary</h1><span style="font-family:'Fira Code',monospace;font-size:8.5pt;color:#7A0E1E;">PRELIMINARY LEARNING RECORD</span></div>
+          ${towerSummary}
+          <table class="cps-table"><thead><tr><th>Chapter</th><th>Topic</th><th>Progress</th><th>Quiz</th></tr></thead><tbody>${rows}</tbody></table>
+          <div class="cps-foot">Generated locally by Strata India Workbench · ${new Date().toISOString().slice(0, 10)} · NBC 2016 · IS 16700 · ECBC 2017 · EN 15978</div>
+        `;
+        window.print();
+      });
+
       window.addEventListener("message", (e) => {
         if (!e || !e.data || typeof e.data !== "object") return;
         const okOrigin = !e.origin || e.origin === "null" || e.origin === window.location.origin;
         if (!okOrigin || (simFrameEl && e.source !== simFrameEl.contentWindow)) return;
         if (e.data.type === "strata-project-updated" && e.data.project) {
           renderActiveProjectBar(e.data.project);
+          renderStepTowerInsight(CURRICULUM[activeModIdx].id, e.data.project);
         } else if (e.data.type === "strata-next-chapter") {
           if (activeModIdx < CURRICULUM.length - 1) { activeModIdx++; activeStepIdx = 0; renderAll(); }
         }

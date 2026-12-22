@@ -747,5 +747,12 @@
     } catch (_) {}
     setTimeout(() => { try { hydrateSimulatorFromProject(); } catch (_) {} }, 150);
     setTimeout(initGsapMotion, 40);
+    try {
+      const isRootLevel = !/\/0[1-7]_/i.test(window.location.pathname || "");
+      const isSecureOrLocal = window.location.protocol === "https:" || window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
+      if (!isEmbedded && isRootLevel && isSecureOrLocal && "serviceWorker" in navigator) {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      }
+    } catch (_) {}
   });
 })();

@@ -10,6 +10,8 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="assets/og-card.png">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#7A0E1E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -213,8 +215,38 @@
   .stage-card { padding: 14px; border-radius: 18px; display: flex; flex-direction: column; gap: 10px; }
   .stage-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
   .stage-title { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; }
-  .stage-tools { display: flex; flex-wrap: wrap; gap: 6px; }
+  .stage-tools { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
   .mini-btn { min-height: 32px; padding: 4px 11px; border-radius: 999px; font-size: 0.76rem; font-weight: 600; color: var(--text); cursor: pointer; }
+  .stage-mode-seg {
+    display: inline-flex; gap: 3px; padding: 3px; border-radius: 999px;
+    background: var(--surface-2); border: 1px solid var(--border);
+  }
+  .stage-mode-btn {
+    min-height: 28px; padding: 2px 10px; border-radius: 999px; border: none; background: transparent;
+    color: var(--muted); font-family: inherit; font-size: 0.74rem; font-weight: 700; cursor: pointer;
+  }
+  .stage-mode-btn.active { background: var(--accent) !important; color: #FFF9FA !important; }
+  .sun-strip {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    padding: 8px 12px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border);
+    font-size: 0.75rem;
+  }
+  .sun-strip label { font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700; color: var(--accent); text-transform: uppercase; }
+  .sun-grp { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .compare-panel {
+    padding: 11px 13px; border-radius: 13px; background: var(--surface-2); border: 1px solid var(--border-strong);
+    display: none; flex-direction: column; gap: 8px;
+  }
+  .compare-panel.visible { display: flex; }
+  .compare-table { width: 100%; border-collapse: collapse; font-size: 0.76rem; font-variant-numeric: tabular-nums; }
+  .compare-table th, .compare-table td { padding: 5px 7px; border-bottom: 1px solid var(--border); text-align: left; }
+  .compare-table th { font-family: var(--font-mono); font-size: 0.68rem; text-transform: uppercase; color: var(--muted); }
+  .delta-good { color: var(--pass); font-weight: 700; }
+  .delta-bad { color: var(--fail); font-weight: 700; }
+  .slice-box {
+    width: 100%; padding: 8px 10px; border-radius: 10px; background: var(--surface-solid);
+    border: 1px solid var(--border); display: flex; flex-direction: column; gap: 5px;
+  }
 
   .viewport-box {
     position: relative; width: 100%; height: 430px; min-height: 380px; border-radius: 14px;
@@ -464,6 +496,10 @@
 
           <div class="upload-status" id="uploadStatus" role="status" aria-live="polite"></div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;" id="uploadActions" hidden>
+            <div class="slice-box" id="sliceBox" hidden>
+              <div class="ctrl-head" style="font-size:0.75rem;"><label for="inSliceElev">3D Horizontal Section Slicer</label><span class="vp-chip" id="sliceReadout">Full Height</span></div>
+              <input type="range" id="inSliceElev" min="5" max="100" step="1" value="100" aria-label="Uploaded model horizontal slice elevation percentage">
+            </div>
             <button type="button" class="mini-btn" id="btnSyncUpload" style="background:var(--accent);color:#FFF9FA;border-color:var(--accent);">Sync Dimensions to Project</button>
             <button type="button" class="mini-btn" id="btnClearUpload">Clear Uploaded Geometry</button>
           </div>
@@ -568,7 +604,14 @@
             <div style="font-size:0.76rem;color:var(--muted);">Left-drag: Orbit · Right/Shift-drag: Pan · Scroll: Zoom · Legal setback box shown in wireframe</div>
           </div>
           <div class="stage-tools">
+            <div class="stage-mode-seg" role="tablist" aria-label="Viewport Display Mode">
+              <button type="button" class="stage-mode-btn active" role="tab" aria-selected="true" data-stage-mode="3d">3D</button>
+              <button type="button" class="stage-mode-btn" role="tab" aria-selected="false" data-stage-mode="plan">2D Plan</button>
+              <button type="button" class="stage-mode-btn" role="tab" aria-selected="false" data-stage-mode="section">2D Section</button>
+            </div>
             <button type="button" class="mini-btn" id="btnQuickOptimize">Auto-Optimize</button>
+            <button type="button" class="mini-btn" id="btnPinOptionA">Pin Option A</button>
+            <button type="button" class="mini-btn" id="btnCopyShare">Share Link</button>
             <button type="button" class="mini-btn" id="btnEnvToggle">Legal Box: ON</button>
             <button type="button" class="mini-btn" id="btnExplode3d">Explode</button>
             <button type="button" class="mini-btn" id="btnResetCam">Reset View</button>
@@ -589,6 +632,34 @@
             <span><i class="leg-dot" style="background:#4A7C59"></i>Sky Gardens</span>
           </div>
           <div id="fallbackSvg" style="width:100%;height:100%;display:grid;place-items:center;"></div>
+          <div id="stage2dView" style="display:none;position:absolute;inset:0;z-index:8;padding:10px;background:var(--surface-solid);overflow:auto;place-items:center;"></div>
+        </div>
+
+        <div class="sun-strip" id="sunStrip">
+          <div class="sun-grp">
+            <label for="inSunHour">Solar Study</label>
+            <input type="range" id="inSunHour" min="8" max="17" step="0.5" value="14.5" style="width:120px;" aria-label="Solar hour of day">
+            <span class="vp-chip" id="sunReadout">14:30 · Alt 52°</span>
+          </div>
+          <div class="sun-grp">
+            <select class="plain-sel" id="inSunSeason" style="min-height:28px;padding:2px 8px;font-size:0.74rem;width:auto;" aria-label="Solar season">
+              <option value="23.4">Summer Solstice (Jun 21)</option>
+              <option value="0" selected>Equinox (Mar / Sep)</option>
+              <option value="-23.4">Winter Solstice (Dec 21)</option>
+            </select>
+            <button type="button" class="mini-btn" id="btnShadowToggle" style="min-height:28px;padding:2px 10px;">Shadows: ON</button>
+          </div>
+        </div>
+
+        <div class="compare-panel" id="comparePanel" aria-label="Option A versus Option B Comparison">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <strong style="font-family:var(--font-mono);font-size:0.72rem;text-transform:uppercase;color:var(--accent);">Option A (Pinned) vs. Current Design (B)</strong>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="mini-btn" id="btnRestoreOptionA" style="min-height:26px;padding:2px 9px;">Restore Option A</button>
+              <button type="button" class="mini-btn" id="btnClearOptionA" style="min-height:26px;padding:2px 9px;">Clear</button>
+            </div>
+          </div>
+          <table class="compare-table" id="compareTable"></table>
         </div>
 
         <div class="score-grid">
@@ -633,10 +704,12 @@
         <div class="export-bar">
           <span class="export-label" id="isoContainerTag">ISO 19650 (S0 / P01) Exports · 1:1 Meters</span>
           <div class="export-btns">
+            <button type="button" class="mini-btn" id="btnExpIfc">Export .IFC (BIM)</button>
             <button type="button" class="mini-btn" id="btnExpGlb">Export .GLB</button>
             <button type="button" class="mini-btn" id="btnExpObj">Export .OBJ</button>
             <button type="button" class="mini-btn" id="btnExpDxf">2D Plan .DXF</button>
             <button type="button" class="mini-btn" id="btnExpSvg">Plan Sheet .SVG</button>
+            <button type="button" class="mini-btn" id="btnExpCsv">RERA / Cost .CSV</button>
             <button type="button" class="mini-btn" id="btnExpJson">Save .strata.json</button>
             <button type="button" class="mini-btn" id="btnPrintDossier" style="background:var(--accent);color:#FFF9FA;border-color:var(--accent);">Print / PDF Dossier</button>
           </div>
@@ -650,18 +723,18 @@
 
 <script type="module">
 const CITIES = {
-  mumbai:    { name: "Mumbai",    dcr: "DCPR 2034",       far: 6.0,   wind: 44, z: 0.16, seismic: "Zone III", climate: "Warm-Humid", setback: 12.0 },
-  delhi:     { name: "Delhi NCR", dcr: "MPD 2041",        far: 4.0,   wind: 47, z: 0.24, seismic: "Zone IV",  climate: "Composite",  setback: 15.0 },
-  bengaluru: { name: "Bengaluru", dcr: "RMP 2015",        far: 3.25,  wind: 33, z: 0.10, seismic: "Zone II",  climate: "Temperate",  setback: 14.0 },
-  hyderabad: { name: "Hyderabad", dcr: "GO 168",          far: null,  wind: 44, z: 0.10, seismic: "Zone II",  climate: "Composite",  setback: 20.0 },
-  ahmedabad: { name: "Ahmedabad", dcr: "CGDCR / GIFT",    far: 5.4,   wind: 39, z: 0.16, seismic: "Zone III", climate: "Hot-Dry",    setback: 12.0 },
-  pune:      { name: "Pune",      dcr: "UDCPR",           far: 4.0,   wind: 39, z: 0.16, seismic: "Zone III", climate: "Warm-Humid", setback: 12.0 },
-  chennai:   { name: "Chennai",   dcr: "TNCDBR 2019",     far: 4.875, wind: 50, z: 0.16, seismic: "Zone III", climate: "Warm-Humid", setback: 14.0 },
-  kolkata:   { name: "Kolkata",   dcr: "KMC Rules",       far: 3.5,   wind: 50, z: 0.16, seismic: "Zone III", climate: "Warm-Humid", setback: 15.0 },
-  gurugram:  { name: "Gurugram",  dcr: "HBC TOD",         far: 3.5,   wind: 47, z: 0.24, seismic: "Zone IV",  climate: "Composite",  setback: 15.0 },
-  chandigarh:{ name: "Chandigarh / Mohali", dcr: "CBR 2017 · GMADA", far: 3.5, wind: 47, z: 0.24, seismic: "Zone IV", climate: "Composite", setback: 15.0 },
-  kochi:     { name: "Kochi",     dcr: "KMBR 2019",       far: 4.0,   wind: 39, z: 0.16, seismic: "Zone III", climate: "Warm-Humid", setback: 12.0 },
-  custom:    { name: "Custom",    dcr: "User Rules",      far: 4.5,   wind: 44, z: 0.16, seismic: "Zone III", climate: "Composite",  setback: 12.0 }
+  mumbai:    { name: "Mumbai",    dcr: "DCPR 2034",       far: 6.0,   wind: 44, z: 0.16, seismic: "Zone III", climate: "Warm-Humid", setback: 12.0, lat: 19.08, cost: 72000 },
+  delhi:     { name: "Delhi NCR", dcr: "MPD 2041",        far: 4.0,   wind: 47, z: 0.24, seismic: "Zone IV",  climate: "Composite",  setback: 15.0, lat: 28.61, cost: 64000 },
+  bengaluru: { name: "Bengaluru", dcr: "RMP 2015",        far: 3.25,  wind: 33, z: 0.10, seismic: "Zone II",  climate: "Temperate",  setback: 14.0, lat: 12.97, cost: 58000 },
+  hyderabad: { name: "Hyderabad", dcr: "GO 168",          far: null,  wind: 44, z: 0.10, seismic: "Zone II",  climate: "Composite",  setback: 20.0, lat: 17.39, cost: 58000 },
+  ahmedabad: { name: "Ahmedabad", dcr: "CGDCR / GIFT",    far: 5.4,   wind: 39, z: 0.16, seismic: "Zone III", climate: "Hot-Dry",    setback: 12.0, lat: 23.02, cost: 54000 },
+  pune:      { name: "Pune",      dcr: "UDCPR",           far: 4.0,   wind: 39, z: 0.16, seismic: "Zone III", climate: "Warm-Humid", setback: 12.0, lat: 18.52, cost: 58000 },
+  chennai:   { name: "Chennai",   dcr: "TNCDBR 2019",     far: 4.875, wind: 50, z: 0.16, seismic: "Zone III", climate: "Warm-Humid", setback: 14.0, lat: 13.08, cost: 58000 },
+  kolkata:   { name: "Kolkata",   dcr: "KMC Rules",       far: 3.5,   wind: 50, z: 0.16, seismic: "Zone III", climate: "Warm-Humid", setback: 15.0, lat: 22.57, cost: 54000 },
+  gurugram:  { name: "Gurugram",  dcr: "HBC TOD",         far: 3.5,   wind: 47, z: 0.24, seismic: "Zone IV",  climate: "Composite",  setback: 15.0, lat: 28.46, cost: 64000 },
+  chandigarh:{ name: "Chandigarh / Mohali", dcr: "CBR 2017 · GMADA", far: 3.5, wind: 47, z: 0.24, seismic: "Zone IV", climate: "Composite", setback: 15.0, lat: 30.73, cost: 54000 },
+  kochi:     { name: "Kochi",     dcr: "KMBR 2019",       far: 4.0,   wind: 39, z: 0.16, seismic: "Zone III", climate: "Warm-Humid", setback: 12.0, lat: 9.93,  cost: 54000 },
+  custom:    { name: "Custom",    dcr: "User Rules",      far: 4.5,   wind: 44, z: 0.16, seismic: "Zone III", climate: "Composite",  setback: 12.0, lat: 21.00, cost: 60000 }
 };
 
 const PRESETS = {
@@ -677,11 +750,23 @@ try {
   const saved = JSON.parse(localStorage.getItem("strata-project") || "null");
   if (saved && saved.city) state = { ...state, ...saved, uploaded: null };
 } catch (_) {}
+try {
+  const sharedParam = new URLSearchParams(window.location.search).get("p");
+  if (sharedParam) {
+    const b64 = sharedParam.replace(/-/g, "+").replace(/_/g, "/");
+    const decoded = JSON.parse(decodeURIComponent(escape(atob(b64))));
+    if (decoded && decoded.city && CITIES[decoded.city]) {
+      state = { ...state, ...decoded, uploaded: null };
+    }
+  }
+} catch (_) {}
 
 // Three.js Scene Handles
-let THREE = null, scene = null, camera = null, renderer = null;
+let THREE = null, scene = null, camera = null, renderer = null, keyLight = null;
 let siteGroup = null, paramGroup = null, uploadGroup = null, legalWire = null;
-let showLegalBox = true, exploded = false, explodeCur = 0;
+let showLegalBox = true, exploded = false, explodeCur = 0, shadowsOn = true, stageMode = "3d";
+let sunHour = 14.5, sunDecl = 0;
+let uploadClipPlane = null, pinnedOptionA = null;
 let yaw = -0.68, pitch = 0.44, dist = 28, targetYaw = -0.68, targetPitch = 0.44, targetDist = 28;
 let targetCenter = { x: 0, y: 6, z: 0 };
 let dragging = false, dragPan = false, lastX = 0, lastY = 0;
@@ -862,11 +947,15 @@ function computeMetrics(s = state) {
   const facDelta = s.facade === "bipv" ? -18 : (s.facade === "biophilic" ? -8 : 0);
   const a1a5 = Math.max(240, Math.round(concBase + steelDelta + facDelta + s.basements * 14));
   const ntg = s.core === "central" ? 84 : (s.core === "side" ? 81 : 82);
+  const reraCarpet = Math.round(gfa * (ntg / 100) * 0.90);
+  const facMult = s.facade === "dsf" ? 1.07 : (s.facade === "diagrid" ? 1.06 : (s.facade === "bipv" ? 1.05 : 1.0));
+  const estCostCr = +(((gfa * (c.cost || 60000) + baseAreaLvl * s.basements * 44000) * facMult) / 1e7).toFixed(1);
 
   return {
     c, plotArea, podiumF, towerF, podiumPlate, gfa, bua, far, farCap, farPass, crownH, podiumH, cutDepth,
     hydSetback, maxFootL, maxFootW, towerW, towerD, fireLoopOk, aesScore, a1a5, ntg,
-    slenderness, windTunnelReq, slendernessOk, leaseSpanM, leaseSpanOk, refugeCount, compartments, ecsTotal, rpwdBays, ecbcFacadeOk
+    slenderness, windTunnelReq, slendernessOk, leaseSpanM, leaseSpanOk, refugeCount, compartments, ecsTotal, rpwdBays, ecbcFacadeOk,
+    reraCarpet, estCostCr
   };
 }
 
@@ -916,9 +1005,10 @@ function rebuild3D(m) {
   // Ground Plot Slab
   const ground = new THREE.Mesh(
     new THREE.PlaneGeometry(pL, pW),
-    new THREE.MeshBasicMaterial({ color: isDark ? 0x3a2429 : 0x7a6468, transparent: true, opacity: isDark ? 0.25 : 0.11, side: THREE.DoubleSide })
+    new THREE.MeshStandardMaterial({ color: isDark ? 0x2c1b20 : 0xeae2e0, roughness: 0.92, metalness: 0.0, transparent: true, opacity: isDark ? 0.65 : 0.72, side: THREE.DoubleSide })
   );
   ground.rotation.x = -Math.PI / 2;
+  ground.receiveShadow = true;
   siteGroup.add(ground);
 
   // 6.0 m Fire Tender Perimeter Loop
@@ -962,6 +1052,8 @@ function rebuild3D(m) {
       new THREE.BoxGeometry(w, h, d),
       new THREE.MeshPhysicalMaterial({ color, transparent: true, opacity: op, roughness: 0.22, metalness: 0.08, depthWrite: false })
     );
+    mesh.castShadow = y >= 0;
+    mesh.receiveShadow = y >= 0;
     grp.add(mesh);
     grp.add(new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry), new THREE.LineBasicMaterial({ color: edgeCol, transparent: true, opacity: 0.34 })));
     paramGroup.add(grp);
@@ -986,6 +1078,7 @@ function rebuild3D(m) {
   const coreMat = new THREE.MeshPhysicalMaterial({ color: 0x7a0e1e, roughness: 0.35, transparent: true, opacity: 0.88 });
   const coreMesh = new THREE.Mesh(new THREE.BoxGeometry(Math.max(0.8, m.towerW * S * 0.28), totalH, Math.max(0.7, m.towerD * S * 0.34)), coreMat);
   coreMesh.position.set(coreX, totalH / 2, 0);
+  coreMesh.castShadow = true;
   paramGroup.add(coreMesh);
 
   // Tower segments (Program + Form + Aesthetics)
@@ -1158,6 +1251,9 @@ function updateUI() {
   }
 
   rebuild3D(m);
+  updateSunLight(m);
+  renderStage2D(m);
+  renderComparePanel(m);
   saveProjectState(m);
 }
 
@@ -1195,10 +1291,25 @@ function showUploadMsg(html, cls) {
 function attachImportedObject(obj3d, fileName, fmt, dimsMeters) {
   if (!THREE || !uploadGroup) return;
   disposeGroup(uploadGroup);
+  if (!uploadClipPlane) uploadClipPlane = new THREE.Plane(new THREE.Vector3(0, -1, 0), 100);
+  uploadClipPlane.constant = Math.max(2, (dimsMeters && dimsMeters.h ? dimsMeters.h * 0.1 + 0.5 : 30));
+  obj3d.traverse((ch) => {
+    if (ch.isMesh && ch.material) {
+      const mats = Array.isArray(ch.material) ? ch.material : [ch.material];
+      mats.forEach(mt => { mt.clippingPlanes = [uploadClipPlane]; mt.clipShadows = true; });
+    }
+  });
   uploadedThreeObj = obj3d;
   uploadGroup.add(obj3d);
   state.uploaded = { fileName, format: fmt, dims: dimsMeters };
   document.getElementById("uploadActions").hidden = false;
+  const sb = document.getElementById("sliceBox");
+  const sl = document.getElementById("inSliceElev");
+  if (sb && sl) {
+    sb.hidden = false;
+    sl.value = "100";
+    document.getElementById("sliceReadout").textContent = `Full (${(dimsMeters.h || 100).toFixed(0)} m)`;
+  }
   updateUI();
 }
 
@@ -1608,6 +1719,8 @@ document.getElementById("btnClearUpload").addEventListener("click", () => {
   state.uploaded = null;
   disposeGroup(uploadGroup);
   document.getElementById("uploadActions").hidden = true;
+  const sb = document.getElementById("sliceBox");
+  if (sb) sb.hidden = true;
   document.getElementById("uploadStatus").className = "upload-status";
   updateUI();
 });
@@ -1726,377 +1839,7 @@ function runHarness2Optimize() {
         ledger.push({ city: state.city, label: chosen.label, floors: state.floors, far: +chosen.m.far.toFixed(2), a1a5: chosen.m.a1a5 });
         localStorage.setItem(H2_LEDGER_KEY, JSON.stringify(ledger.slice(-20)));
       } catch (_) {}
-      // --- ISO 19650 Container Naming & Client-Side CAD/BIM/3D/PDF Exporters ---
-function buildIso19650Id(s = state, spatial = "ZZ", form = "M", seq = "0001") {
-  const cityCode = String(s.city || "MUM").replace(/[^a-z0-9]/gi, "").slice(0, 3).toUpperCase().padEnd(3, "X");
-  return `STR${cityCode}-STR-ZZ-${spatial}-${form}-A-${seq}`;
-}
-
-function downloadBlob(blob, filename) {
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = filename;
-  document.body.appendChild(a);
-  a.click();
-  setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 250);
-}
-
-function collectMassingBoxesMeters(s = state, m = computeMetrics(s)) {
-  const boxes = [];
-  if (s.basements > 0) {
-    boxes.push({ name: "Basement_Substructure", w: s.plotL * 0.86, h: m.cutDepth, d: s.plotW * 0.84, x: 0, y: -m.cutDepth / 2, z: 0, rotY: 0, rgba: [0.32, 0.27, 0.28, 1] });
-  }
-  const podW = Math.min(s.plotL - 14, Math.sqrt(m.podiumPlate * 1.25));
-  const podD = Math.min(s.plotW - 14, m.podiumPlate / Math.max(10, podW));
-  boxes.push({ name: "Retail_Podium", w: podW, h: m.podiumH, d: podD, x: 0, y: m.podiumH / 2, z: 0, rotY: 0, rgba: [0.76, 0.58, 0.39, 1] });
-  const coreX = s.core === "side" ? -m.towerW * 0.32 : 0;
-  boxes.push({ name: "RC_Core_Spine", w: Math.max(8, m.towerW * 0.28), h: m.crownH, d: Math.max(7, m.towerD * 0.34), x: coreX, y: m.crownH / 2, z: 0, rotY: 0, rgba: [0.48, 0.05, 0.12, 1] });
-
-  const remH = Math.max(12, m.crownH - m.podiumH);
-  const segCount = s.form === "twisted" ? 8 : (s.form === "tapered" ? 5 : 4);
-  const segH = remH / segCount;
-  const totalMix = Math.max(1, s.mix[1] + s.mix[2] + s.mix[3]);
-  const offFrac = s.mix[1] / totalMix;
-  const resFrac = s.mix[2] / totalMix;
-  const towers = s.form === "twin" ? [-m.towerW * 0.36, m.towerW * 0.36] : [0];
-  const wScale = s.form === "twin" ? 0.56 : 1.0;
-
-  towers.forEach((txBase, tIdx) => {
-    for (let i = 0; i < segCount; i++) {
-      const frac = i / segCount;
-      let sw = m.towerW * wScale, sd = m.towerD, tx = txBase, rotY = 0;
-      if (s.form === "stepped" && i >= Math.floor(segCount / 2)) { sw *= 0.84; tx += m.towerW * 0.06; }
-      if (s.form === "tapered") { const f = 1 - frac * 0.28; sw *= f; sd *= f; }
-      if (s.form === "twisted") { rotY = frac * 0.52; }
-      if (s.form === "cantilever" && i >= 1) { tx += m.towerW * 0.14; }
-      const rgba = frac < offFrac ? [0.56, 0.09, 0.16, 1] : (frac < offFrac + resFrac ? [0.71, 0.48, 0.38, 1] : [0.36, 0.04, 0.09, 1]);
-      boxes.push({ name: `Tower_T${tIdx + 1}_Seg${i + 1}`, w: sw, h: segH * 0.96, d: sd, x: tx, y: m.podiumH + i * segH + segH / 2, z: 0, rotY, rgba });
-    }
-  });
-  if (s.form === "twin") {
-    boxes.push({ name: "Sky_Bridge", w: m.towerW * 0.65, h: 4.2, d: m.towerD * 0.55, x: 0, y: m.podiumH + remH * 0.55, z: 0, rotY: 0, rgba: [0.78, 0.14, 0.24, 1] });
-  }
-  return boxes;
-}
-
-function buildObjText(s = state, m = computeMetrics(s)) {
-  const id = buildIso19650Id(s, "ZZ", "M");
-  const lines = [
-    `# Strata India Massing Export (${id})`,
-    `# Units: meters (m) | Coordinate system: Y-up | Scale: 1.0 = 1 m`,
-    `# Metadata: Status S0 (WIP Preliminary) | Revision P01 | NOT FOR CONSTRUCTION`,
-    `# Project: ${s.name} | City: ${m.c.name} (${m.c.dcr}) | Floors: ${s.floors} | Height: ${m.crownH.toFixed(1)} m`
-  ];
-  let vOffset = 1;
-  const localVerts = [
-    [-0.5, -0.5, 0.5], [0.5, -0.5, 0.5], [0.5, 0.5, 0.5], [-0.5, 0.5, 0.5],
-    [-0.5, -0.5, -0.5], [0.5, -0.5, -0.5], [0.5, 0.5, -0.5], [-0.5, 0.5, -0.5]
-  ];
-  const faces = [
-    [0, 1, 2], [0, 2, 3], [5, 4, 7], [5, 7, 6],
-    [4, 0, 3], [4, 3, 7], [1, 5, 6], [1, 6, 2],
-    [3, 2, 6], [3, 6, 7], [4, 5, 1], [4, 1, 0]
-  ];
-  collectMassingBoxesMeters(s, m).forEach((b) => {
-    lines.push(`o ${b.name}`);
-    const c = Math.cos(b.rotY), sn = Math.sin(b.rotY);
-    localVerts.forEach(([lx, ly, lz]) => {
-      const sx = lx * b.w, sy = ly * b.h, sz = lz * b.d;
-      const rx = sx * c + sz * sn + b.x;
-      const ry = sy + b.y;
-      const rz = -sx * sn + sz * c + b.z;
-      lines.push(`v ${rx.toFixed(4)} ${ry.toFixed(4)} ${rz.toFixed(4)}`);
-    });
-    faces.forEach(([a, bb, cc]) => lines.push(`f ${vOffset + a} ${vOffset + bb} ${vOffset + cc}`));
-    vOffset += 8;
-  });
-  return lines.join("\n") + "\n";
-}
-
-function buildGlbBinary(s = state, m = computeMetrics(s)) {
-  const boxes = collectMassingBoxesMeters(s, m);
-  const faceDefs = [
-    { n: [0, 0, 1],  v: [[-0.5,-0.5,0.5],[0.5,-0.5,0.5],[0.5,0.5,0.5],[-0.5,0.5,0.5]] },
-    { n: [0, 0, -1], v: [[0.5,-0.5,-0.5],[-0.5,-0.5,-0.5],[-0.5,0.5,-0.5],[0.5,0.5,-0.5]] },
-    { n: [1, 0, 0],  v: [[0.5,-0.5,0.5],[0.5,-0.5,-0.5],[0.5,0.5,-0.5],[0.5,0.5,0.5]] },
-    { n: [-1, 0, 0], v: [[-0.5,-0.5,-0.5],[-0.5,-0.5,0.5],[-0.5,0.5,0.5],[-0.5,0.5,-0.5]] },
-    { n: [0, 1, 0],  v: [[-0.5,0.5,0.5],[0.5,0.5,0.5],[0.5,0.5,-0.5],[-0.5,0.5,-0.5]] },
-    { n: [0, -1, 0], v: [[-0.5,-0.5,-0.5],[0.5,-0.5,-0.5],[0.5,-0.5,0.5],[-0.5,-0.5,0.5]] }
-  ];
-  const binChunks = [];
-  let byteOffset = 0;
-  const bufferViews = [], accessors = [], materials = [], meshes = [], nodes = [];
-  const pushTyped = (arr, target) => {
-    const raw = new Uint8Array(arr.buffer, arr.byteOffset, arr.byteLength);
-    const pad = (4 - (raw.byteLength % 4)) % 4;
-    const viewIdx = bufferViews.length;
-    bufferViews.push({ buffer: 0, byteOffset, byteLength: raw.byteLength, target });
-    binChunks.push(raw);
-    if (pad) binChunks.push(new Uint8Array(pad));
-    byteOffset += raw.byteLength + pad;
-    return viewIdx;
-  };
-  boxes.forEach((b, idx) => {
-    const pos = new Float32Array(24 * 3);
-    const norm = new Float32Array(24 * 3);
-    const ind = new Uint16Array(36);
-    const c = Math.cos(b.rotY), sn = Math.sin(b.rotY);
-    const min = [Infinity, Infinity, Infinity], max = [-Infinity, -Infinity, -Infinity];
-    let vi = 0, ii = 0;
-    faceDefs.forEach(fd => {
-      const baseV = vi;
-      const nx = fd.n[0] * c + fd.n[2] * sn, ny = fd.n[1], nz = -fd.n[0] * sn + fd.n[2] * c;
-      fd.v.forEach(([lx, ly, lz]) => {
-        const sx = lx * b.w, sy = ly * b.h, sz = lz * b.d;
-        const px = sx * c + sz * sn + b.x, py = sy + b.y, pz = -sx * sn + sz * c + b.z;
-        pos[vi * 3] = px; pos[vi * 3 + 1] = py; pos[vi * 3 + 2] = pz;
-        norm[vi * 3] = nx; norm[vi * 3 + 1] = ny; norm[vi * 3 + 2] = nz;
-        if (px < min[0]) min[0] = px; if (px > max[0]) max[0] = px;
-        if (py < min[1]) min[1] = py; if (py > max[1]) max[1] = py;
-        if (pz < min[2]) min[2] = pz; if (pz > max[2]) max[2] = pz;
-        vi++;
-      });
-      ind[ii++] = baseV; ind[ii++] = baseV + 1; ind[ii++] = baseV + 2;
-      ind[ii++] = baseV; ind[ii++] = baseV + 2; ind[ii++] = baseV + 3;
-    });
-    const posView = pushTyped(pos, 34962);
-    const normView = pushTyped(norm, 34962);
-    const indView = pushTyped(ind, 34963);
-    const posAcc = accessors.length;
-    accessors.push({ bufferView: posView, componentType: 5126, count: 24, type: "VEC3", min, max });
-    const normAcc = accessors.length;
-    accessors.push({ bufferView: normView, componentType: 5126, count: 24, type: "VEC3" });
-    const indAcc = accessors.length;
-    accessors.push({ bufferView: indView, componentType: 5123, count: 36, type: "SCALAR" });
-    materials.push({ name: `Mat_${b.name}`, pbrMetallicRoughness: { baseColorFactor: b.rgba, metallicFactor: 0.08, roughnessFactor: 0.45 } });
-    meshes.push({ name: b.name, primitives: [{ attributes: { POSITION: posAcc, NORMAL: normAcc }, indices: indAcc, material: idx }] });
-    nodes.push({ name: b.name, mesh: idx });
-  });
-  const gltf = {
-    asset: { version: "2.0", generator: "Strata India Studio (1:1 Meters, Y-Up, S0 WIP)" },
-    scene: 0,
-    scenes: [{ name: s.name, nodes: nodes.map((_, i) => i) }],
-    nodes, meshes, materials, accessors, bufferViews,
-    buffers: [{ byteLength: byteOffset }]
-  };
-  const jsonBytes = new TextEncoder().encode(JSON.stringify(gltf));
-  const jsonPad = (4 - (jsonBytes.byteLength % 4)) % 4;
-  const jsonChunkLen = jsonBytes.byteLength + jsonPad;
-  const totalLen = 12 + 8 + jsonChunkLen + 8 + byteOffset;
-  const out = new ArrayBuffer(totalLen);
-  const dv = new DataView(out);
-  const u8 = new Uint8Array(out);
-  dv.setUint32(0, 0x46546C67, true);
-  dv.setUint32(4, 2, true);
-  dv.setUint32(8, totalLen, true);
-  dv.setUint32(12, jsonChunkLen, true);
-  dv.setUint32(16, 0x4E4F534A, true);
-  u8.set(jsonBytes, 20);
-  for (let i = 0; i < jsonPad; i++) u8[20 + jsonBytes.byteLength + i] = 0x20;
-  const binStart = 20 + jsonChunkLen;
-  dv.setUint32(binStart, byteOffset, true);
-  dv.setUint32(binStart + 4, 0x004E4942, true);
-  let ptr = binStart + 8;
-  binChunks.forEach(ch => { u8.set(ch, ptr); ptr += ch.byteLength; });
-  return out;
-}
-
-function buildPlanDxfText(s = state, m = computeMetrics(s)) {
-  const id = buildIso19650Id(s, "L05", "DR");
-  const out = [];
-  const p = (c, v) => { out.push(String(c), String(v)); };
-  const addLine = (layer, x1, y1, x2, y2) => {
-    p(0, "LINE"); p(8, layer);
-    p(10, x1.toFixed(3)); p(20, y1.toFixed(3)); p(30, "0.0");
-    p(11, x2.toFixed(3)); p(21, y2.toFixed(3)); p(31, "0.0");
-  };
-  const addRect = (layer, cx, cy, w, d) => {
-    const x0 = cx - w / 2, x1 = cx + w / 2, y0 = cy - d / 2, y1 = cy + d / 2;
-    addLine(layer, x0, y0, x1, y0); addLine(layer, x1, y0, x1, y1);
-    addLine(layer, x1, y1, x0, y1); addLine(layer, x0, y1, x0, y0);
-  };
-  const addText = (layer, x, y, h, txt) => {
-    p(0, "TEXT"); p(8, layer);
-    p(10, x.toFixed(3)); p(20, y.toFixed(3)); p(30, "0.0");
-    p(40, h.toFixed(2)); p(1, String(txt).replace(/[\r\n]+/g, " "));
-  };
-
-  p(0, "SECTION"); p(2, "HEADER");
-  p(9, "$ACADVER"); p(1, "AC1009");
-  p(9, "$INSUNITS"); p(70, 6); // Meters
-  p(0, "ENDSEC");
-
-  const layers = [
-    ["A-SITE-PLOT", 7], ["A-SITE-FIRELOOP", 1], ["A-BLDG-PODIUM", 30],
-    ["A-WALL-EXT", 7], ["A-CORE-WALL", 1], ["A-STAIR-EGR", 3],
-    ["A-GRID", 8], ["A-ANNO-DIMS", 8], ["A-ANNO-TTLB", 7]
-  ];
-  p(0, "SECTION"); p(2, "TABLES");
-  p(0, "TABLE"); p(2, "LAYER"); p(70, layers.length);
-  layers.forEach(([nm, col]) => {
-    p(0, "LAYER"); p(2, nm); p(70, 0); p(62, col); p(6, "CONTINUOUS");
-  });
-  p(0, "ENDTAB"); p(0, "ENDSEC");
-
-  p(0, "SECTION"); p(2, "ENTITIES");
-  const podW = Math.min(s.plotL - 14, Math.sqrt(m.podiumPlate * 1.25));
-  const podD = Math.min(s.plotW - 14, m.podiumPlate / Math.max(10, podW));
-  const coreW = Math.max(8, m.towerW * 0.28), coreD = Math.max(7, m.towerD * 0.34);
-  const coreX = s.core === "side" ? -m.towerW * 0.32 : 0;
-
-  addRect("A-SITE-PLOT", 0, 0, s.plotL, s.plotW);
-  addRect("A-SITE-FIRELOOP", 0, 0, Math.max(10, s.plotL - 12), Math.max(10, s.plotW - 12));
-  addRect("A-BLDG-PODIUM", 0, 0, podW, podD);
-  addRect("A-WALL-EXT", 0, 0, m.towerW, m.towerD);
-  addRect("A-CORE-WALL", coreX, 0, coreW, coreD);
-  addRect("A-STAIR-EGR", coreX - coreW * 0.34, coreD * 0.25, 3.2, 5.4);
-  addRect("A-STAIR-EGR", coreX + coreW * 0.34, -coreD * 0.25, 3.2, 5.4);
-
-  // 8.4 m Structural Grid
-  const gxN = Math.max(2, Math.floor(m.towerW / 8.4));
-  for (let i = 0; i <= gxN; i++) {
-    const gx = -m.towerW / 2 + (i * m.towerW) / gxN;
-    addLine("A-GRID", gx, -s.plotW / 2 - 4, gx, s.plotW / 2 + 4);
-  }
-  const gyN = Math.max(2, Math.floor(m.towerD / 8.4));
-  for (let j = 0; j <= gyN; j++) {
-    const gy = -m.towerD / 2 + (j * m.towerD) / gyN;
-    addLine("A-GRID", -s.plotL / 2 - 4, gy, s.plotL / 2 + 4, gy);
-  }
-  addText("A-ANNO-DIMS", -s.plotL / 2, -s.plotW / 2 - 8, 2.2, `PLOT ${s.plotL}m x ${s.plotW}m | 6.0m FIRE LOOP | TOWER ${m.towerW.toFixed(1)}m x ${m.towerD.toFixed(1)}m`);
-  addText("A-ANNO-TTLB", -s.plotL / 2, -s.plotW / 2 - 13, 2.4, `${id} | ${s.name} (${m.c.name}, ${s.floors}F, FAR ${m.far.toFixed(2)}) | STATUS: S0 P01 - NOT FOR CONSTRUCTION`);
-  p(0, "ENDSEC"); p(0, "EOF");
-  return out.join("\n") + "\n";
-}
-
-function buildPlanSvgText(s = state, m = computeMetrics(s)) {
-  const id = buildIso19650Id(s, "L05", "DR");
-  const W = 760, H = 520, pad = 68;
-  const sc = Math.min((W - 2 * pad) / Math.max(30, s.plotL), (H - 135) / Math.max(30, s.plotW));
-  const cx = W / 2, cy = 225;
-  const pW = s.plotL * sc, pH = s.plotW * sc;
-  const fW = Math.max(20, (s.plotL - 12) * sc), fH = Math.max(20, (s.plotW - 12) * sc);
-  const podW = Math.min(s.plotL - 14, Math.sqrt(m.podiumPlate * 1.25)) * sc;
-  const podH = Math.min(s.plotW - 14, m.podiumPlate / Math.max(10, podW / sc)) * sc;
-  const twW = m.towerW * sc, twH = m.towerD * sc;
-  const crW = Math.max(8, m.towerW * 0.28) * sc, crH = Math.max(7, m.towerD * 0.34) * sc;
-  const crX = cx + (s.core === "side" ? -twW * 0.32 : 0);
-  const barPx = Math.max(30, 20 * sc);
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">
-  <rect x="8" y="8" width="${W - 16}" height="${H - 16}" fill="#FAF7F6" stroke="#1A1113" stroke-width="1.8"/>
-  <rect x="${(cx - pW/2).toFixed(1)}" y="${(cy - pH/2).toFixed(1)}" width="${pW.toFixed(1)}" height="${pH.toFixed(1)}" fill="#F6F2F1" stroke="#5F4D50" stroke-width="0.9" stroke-dasharray="6 4"/>
-  <rect x="${(cx - fW/2).toFixed(1)}" y="${(cy - fH/2).toFixed(1)}" width="${fW.toFixed(1)}" height="${fH.toFixed(1)}" fill="none" stroke="#B91C1C" stroke-width="1.0" stroke-dasharray="4 3"/>
-  <rect x="${(cx - podW/2).toFixed(1)}" y="${(cy - podH/2).toFixed(1)}" width="${podW.toFixed(1)}" height="${podH.toFixed(1)}" fill="rgba(194,149,99,0.22)" stroke="#A67C52" stroke-width="1.1"/>
-  <rect x="${(cx - twW/2).toFixed(1)}" y="${(cy - twH/2).toFixed(1)}" width="${twW.toFixed(1)}" height="${twH.toFixed(1)}" fill="rgba(122,14,30,0.12)" stroke="#1A1113" stroke-width="2.0"/>
-  <rect x="${(crX - crW/2).toFixed(1)}" y="${(cy - crH/2).toFixed(1)}" width="${crW.toFixed(1)}" height="${crH.toFixed(1)}" fill="rgba(122,14,30,0.28)" stroke="#7A0E1E" stroke-width="2.0"/>
-  <line x1="${(cx - pW/2).toFixed(1)}" y1="${(cy + pH/2 + 16).toFixed(1)}" x2="${(cx + pW/2).toFixed(1)}" y2="${(cy + pH/2 + 16).toFixed(1)}" stroke="#5F4D50" stroke-width="0.7"/>
-  <text x="${cx}" y="${(cy + pH/2 + 30).toFixed(1)}" text-anchor="middle" font-family="Fira Code,monospace" font-size="10" fill="#1A1113">PLOT ${s.plotL} m × ${s.plotW} m (${Math.round(m.plotArea).toLocaleString()} m²) · TOWER ${m.towerW.toFixed(1)} × ${m.towerD.toFixed(1)} m · LEASE SPAN ${m.leaseSpanM} m</text>
-  <g transform="translate(${W - 58}, 42)">
-    <circle cx="0" cy="0" r="14" fill="none" stroke="#1A1113" stroke-width="1"/>
-    <polygon points="0,-12 4,2 0,-1 -4,2" fill="#7A0E1E"/>
-    <text x="0" y="25" text-anchor="middle" font-family="Fira Code,monospace" font-size="9" font-weight="700" fill="#1A1113">N</text>
-  </g>
-  <g transform="translate(24, ${H - 64})">
-    <rect x="0" y="0" width="${barPx.toFixed(1)}" height="5" fill="#1A1113"/>
-    <text x="0" y="17" font-family="Fira Code,monospace" font-size="9" fill="#5F4D50">0</text>
-    <text x="${barPx.toFixed(1)}" y="17" text-anchor="end" font-family="Fira Code,monospace" font-size="9" fill="#5F4D50">20 m</text>
-  </g>
-  <rect x="200" y="${H - 82}" width="${W - 216}" height="66" fill="#FFFFFF" stroke="#1A1113" stroke-width="1.2"/>
-  <text x="212" y="${H - 62}" font-family="Outfit,sans-serif" font-size="13" font-weight="700" fill="#1A1113">${escHtml(s.name)} — Typical Site &amp; Tower Plan (1:1 m Concept)</text>
-  <text x="212" y="${H - 45}" font-family="Fira Code,monospace" font-size="9.5" fill="#5F4D50">${escHtml(id)} · ${escHtml(m.c.name)} (${escHtml(m.c.dcr)}) · ${s.floors}F (+${m.crownH.toFixed(1)} m) · FAR ${m.far.toFixed(2)}</text>
-  <text x="212" y="${H - 27}" font-family="Fira Code,monospace" font-size="9" font-weight="700" fill="#7A0E1E">STATUS: S0 WIP · REV: P01 · PRELIMINARY DIAGRAM — NOT FOR CONSTRUCTION</text>
-</svg>`;
-}
-
-function populatePrintDossier(m = computeMetrics(state)) {
-  const el = document.getElementById("printDossier");
-  if (!el) return;
-  const idM = buildIso19650Id(state, "ZZ", "M");
-  const idDR = buildIso19650Id(state, "L05", "DR");
-  const idRP = buildIso19650Id(state, "ZZ", "RP");
-  el.innerHTML = `
-    <div class="pd-header">
-      <div>
-        <div class="pd-title">${escHtml(state.name)} — Feasibility Dossier</div>
-        <div style="font-size:9.5pt;color:#5F4D50;margin-top:2px;">${escHtml(m.c.name)} (${escHtml(m.c.dcr)}) · ${state.floors} Floors (+${m.crownH.toFixed(1)} m Crown) · ${state.basements} Basements (-${m.cutDepth.toFixed(1)} m)</div>
-      </div>
-      <div class="pd-stamp">NOT FOR CONSTRUCTION<br>ISO 19650 · S0 / P01</div>
-    </div>
-    <div class="pd-grid">
-      <div class="pd-box">
-        <h3>1 · Site, Area &amp; Statutory Summary</h3>
-        <table class="pd-table">
-          <tr><th>Plot Dimensions</th><td>${state.plotL} × ${state.plotW} m (${Math.round(m.plotArea).toLocaleString()} m²)</td></tr>
-          <tr><th>Abutting Road</th><td>${state.road} m</td></tr>
-          <tr><th>Achieved FAR / Cap</th><td><strong>${m.far.toFixed(2)}</strong> / ${m.farCap === null ? "Unlimited" : m.farCap.toFixed(2)} (${m.farPass ? "COMPLIANT" : "EXCEEDS CAP"})</td></tr>
-          <tr><th>GFA / Total BUA</th><td>${Math.round(m.gfa).toLocaleString()} m² / ${Math.round(m.bua).toLocaleString()} m²</td></tr>
-          <tr><th>Wind &amp; Seismic</th><td>${m.c.wind} m/s · ${m.c.seismic} (Z=${m.c.z.toFixed(2)}) · ${m.c.climate}</td></tr>
-        </table>
-      </div>
-      <div class="pd-box">
-        <h3>2 · NBC 2016 · IS 16700 · RPwD · Carbon</h3>
-        <table class="pd-table">
-          <tr><th>6.0 m Fire Tender Loop</th><td>${m.fireLoopOk ? "PASS (Clear)" : "FAIL (Encroaches)"}</td></tr>
-          <tr><th>IS 16700 Slenderness</th><td>H/B = ${m.slenderness} ${m.windTunnelReq ? "(Wind-tunnel study req.)" : "(Within RC range)"}</td></tr>
-          <tr><th>Core-to-Glass Lease Span</th><td>${m.leaseSpanM} m (${m.leaseSpanOk ? "Daylight OK" : "Deep plate"}) · ${m.ntg}% NTG</td></tr>
-          <tr><th>Refuge &amp; Basement Zones</th><td>${m.refugeCount} Refuge floor(s) · ${m.compartments} B1/B2 zone(s) · ${m.rpwdBays} RPwD bays</td></tr>
-          <tr><th>Upfront Carbon (A1–A5)</th><td>${m.a1a5} kgCO₂e/m² (${m.a1a5 <= 350 ? "Passes LETI 2030 ≤350" : "Above LETI 2030"})</td></tr>
-        </table>
-      </div>
-    </div>
-    <div class="pd-svg-wrap">${buildPlanSvgText(state, m)}</div>
-    <div class="pd-box">
-      <h3>3 · ISO 19650-2 (UK NA 2021) Container Register</h3>
-      <table class="pd-table">
-        <thead><tr><th>Container ID</th><th>Deliverable</th><th>Units / Coord</th><th>Status</th><th>Rev</th></tr></thead>
-        <tbody>
-          <tr><td>${escHtml(idM)}</td><td>3D Massing (.glb / .obj)</td><td>1:1 Meters, Y-Up</td><td>S0 (WIP)</td><td>P01</td></tr>
-          <tr><td>${escHtml(idDR)}</td><td>Typical Site &amp; Tower Plan (.dxf / .svg)</td><td>1:1 Meters ($INSUNITS=6)</td><td>S0 (WIP)</td><td>P01</td></tr>
-          <tr><td>${escHtml(idRP)}</td><td>Feasibility Dossier (Print / PDF)</td><td>SI Metric</td><td>S0 (WIP)</td><td>P01</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="pd-foot">Generated locally by Strata India Workbench · Preliminary architectural feasibility concept only — verify statutory submissions with licensed structural, MEP, and fire engineers and local municipal DCRs.</div>
-  `;
-}
-
-window.__strataExportApi = { buildObjText, buildGlbBinary, buildPlanDxfText, buildPlanSvgText, buildIso19650Id };
-
-document.getElementById("btnExpGlb").addEventListener("click", () => {
-  const m = computeMetrics(state);
-  downloadBlob(new Blob([buildGlbBinary(state, m)], { type: "model/gltf-binary" }), `${buildIso19650Id(state, "ZZ", "M")}.glb`);
-  document.getElementById("saveStatus").textContent = `Exported 1:1 meter 3D massing (${buildIso19650Id(state, "ZZ", "M")}.glb).`;
-});
-document.getElementById("btnExpObj").addEventListener("click", () => {
-  const m = computeMetrics(state);
-  downloadBlob(new Blob([buildObjText(state, m)], { type: "text/plain;charset=utf-8" }), `${buildIso19650Id(state, "ZZ", "M")}.obj`);
-  document.getElementById("saveStatus").textContent = `Exported 1:1 meter Wavefront OBJ (${buildIso19650Id(state, "ZZ", "M")}.obj).`;
-});
-document.getElementById("btnExpDxf").addEventListener("click", () => {
-  const m = computeMetrics(state);
-  downloadBlob(new Blob([buildPlanDxfText(state, m)], { type: "application/dxf" }), `${buildIso19650Id(state, "L05", "DR")}.dxf`);
-  document.getElementById("saveStatus").textContent = `Exported layered CAD plan (${buildIso19650Id(state, "L05", "DR")}.dxf).`;
-});
-document.getElementById("btnExpSvg").addEventListener("click", () => {
-  const m = computeMetrics(state);
-  downloadBlob(new Blob([buildPlanSvgText(state, m)], { type: "image/svg+xml;charset=utf-8" }), `${buildIso19650Id(state, "L05", "DR")}.svg`);
-  document.getElementById("saveStatus").textContent = `Exported vector architectural sheet (${buildIso19650Id(state, "L05", "DR")}.svg).`;
-});
-document.getElementById("btnExpJson").addEventListener("click", () => {
-  const m = computeMetrics(state);
-  let ledger = [];
-  try { ledger = JSON.parse(localStorage.getItem(H2_LEDGER_KEY) || "[]") || []; } catch (_) {}
-  const bundle = { schema: "strata-project.v1", containerId: buildIso19650Id(state, "ZZ", "SP"), status: "S0", revision: "P01", state, computed: m, harnessLedger: ledger };
-  downloadBlob(new Blob([JSON.stringify(bundle, null, 2)], { type: "application/json" }), `${buildIso19650Id(state, "ZZ", "SP")}.strata.json`);
-  document.getElementById("saveStatus").textContent = `Saved project brief (${buildIso19650Id(state, "ZZ", "SP")}.strata.json). Drop in Tab 2 anytime to reload.`;
-});
-document.getElementById("btnPrintDossier").addEventListener("click", () => {
-  populatePrintDossier(computeMetrics(state));
-  window.print();
-});
-
-renderHarness2Ledger();
+      renderHarness2Ledger();
       document.getElementById("saveStatus").textContent = `Applied "${chosen.label}" via Harness² Propose–Probe–Compose.`;
     });
   });
@@ -2452,7 +2195,270 @@ function populatePrintDossier(m = computeMetrics(state)) {
   `;
 }
 
-window.__strataExportApi = { buildObjText, buildGlbBinary, buildPlanDxfText, buildPlanSvgText, buildIso19650Id };
+function buildSectionSvgText(s = state, m = computeMetrics(s)) {
+  const W = 760, H = 400, glY = 305;
+  const maxH = Math.max(60, m.crownH + 15);
+  const scY = 250 / maxH;
+  const scX = Math.min(4.2, 520 / Math.max(40, s.plotL));
+  const cx = W / 2;
+  const baseW = s.plotL * 0.86 * scX, baseH = Math.min(58, m.cutDepth * scY * 1.4);
+  const podW = Math.min(s.plotL - 14, Math.sqrt(m.podiumPlate * 1.25)) * scX;
+  const podH = Math.max(22, m.podiumH * scY);
+  const twW = m.towerW * scX, twH = Math.max(36, (m.crownH - m.podiumH) * scY);
+  const crW = Math.max(18, twW * 0.28);
+  const crX = cx + (s.core === "side" ? -twW * 0.32 : 0);
+  const hasSky = m.towerF >= 14;
+  const skyY = glY - podH - twH * 0.48;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="100%" height="100%" role="img" aria-label="Live architectural vertical section">
+  <rect x="8" y="8" width="${W - 16}" height="${H - 16}" fill="#FAF7F6" stroke="#1A1113" stroke-width="1.5"/>
+  <line x1="28" y1="${glY}" x2="${W - 28}" y2="${glY}" stroke="#7A0E1E" stroke-width="1.6" stroke-dasharray="6 4"/>
+  ${s.basements > 0 ? `<rect x="${(cx - baseW/2).toFixed(1)}" y="${glY}" width="${baseW.toFixed(1)}" height="${baseH.toFixed(1)}" fill="rgba(82,68,71,0.18)" stroke="#5F4D50" stroke-width="1.2"/>
+  <text x="${cx}" y="${(glY + baseH/2 + 4).toFixed(1)}" text-anchor="middle" font-family="Fira Code,monospace" font-size="9.5" fill="#1A1113">${s.basements}B (-${m.cutDepth.toFixed(1)} m) · ${m.compartments} Fire Zones</text>` : ""}
+  <rect x="${(cx - podW/2).toFixed(1)}" y="${(glY - podH).toFixed(1)}" width="${podW.toFixed(1)}" height="${podH.toFixed(1)}" fill="rgba(194,149,99,0.28)" stroke="#A67C52" stroke-width="1.3"/>
+  <rect x="${(cx - twW/2).toFixed(1)}" y="${(glY - podH - twH).toFixed(1)}" width="${twW.toFixed(1)}" height="${twH.toFixed(1)}" fill="rgba(122,14,30,0.14)" stroke="#1A1113" stroke-width="1.8"/>
+  <rect x="${(crX - crW/2).toFixed(1)}" y="${(glY - podH - twH).toFixed(1)}" width="${crW.toFixed(1)}" height="${(podH + twH + (s.basements > 0 ? baseH : 0)).toFixed(1)}" fill="rgba(122,14,30,0.32)" stroke="#7A0E1E" stroke-width="1.4"/>
+  ${hasSky ? `<rect x="${(cx - twW/2).toFixed(1)}" y="${(skyY - 5).toFixed(1)}" width="${twW.toFixed(1)}" height="10" fill="rgba(22,101,52,0.28)" stroke="#166534" stroke-width="1.1"/>
+  <line x1="${(cx + twW/2 + 6).toFixed(1)}" y1="${skyY.toFixed(1)}" x2="${W - 155}" y2="${skyY.toFixed(1)}" stroke="#166534" stroke-width="0.9"/>
+  <text x="${W - 150}" y="${(skyY + 3).toFixed(1)}" font-family="Fira Code,monospace" font-size="9" fill="#166534">SKY-LOBBY &amp; OUTRIGGER</text>` : ""}
+  <line x1="${(cx + twW/2 + 6).toFixed(1)}" y1="${(glY - podH - twH).toFixed(1)}" x2="${W - 155}" y2="${(glY - podH - twH).toFixed(1)}" stroke="#7A0E1E" stroke-width="0.9"/>
+  <text x="${W - 150}" y="${(glY - podH - twH + 3).toFixed(1)}" font-family="Fira Code,monospace" font-size="9.5" font-weight="700" fill="#7A0E1E">+${m.crownH.toFixed(1)} m (${s.floors}F)</text>
+  <text x="${W - 150}" y="${(glY - podH + 4).toFixed(1)}" font-family="Fira Code,monospace" font-size="9" fill="#5F4D50">+${m.podiumH.toFixed(1)} m PODIUM (${m.podiumF}F)</text>
+  <text x="34" y="${glY - 6}" font-family="Fira Code,monospace" font-size="9" fill="#7A0E1E">GL 0.0 m · 6.0 m FIRE LOOP</text>
+  <text x="34" y="32" font-family="Outfit,sans-serif" font-size="13" font-weight="700" fill="#1A1113">${escHtml(s.name)} — Live Vertical Section</text>
+  <text x="34" y="48" font-family="Fira Code,monospace" font-size="9.5" fill="#5F4D50">${escHtml(m.c.name)} (${escHtml(m.c.dcr)}) · H/B ${m.slenderness} · IS 16700 H/500 = ${Math.round(m.crownH * 2)} mm · Est. ₹${m.estCostCr} Cr</text>
+</svg>`;
+}
+
+function buildIfc4Text(s = state, m = computeMetrics(s)) {
+  const id = buildIso19650Id(s, "ZZ", "M");
+  const clean = (t) => String(t || "").replace(/'/g, "");
+  const isoTs = new Date().toISOString().slice(0, 19);
+  const lines = [
+    "ISO-10303-21;",
+    "HEADER;",
+    `FILE_DESCRIPTION(('ViewDefinition [CoordinationView_V2.0]','Strata India S0 WIP Concept - NOT FOR CONSTRUCTION'),'2;1');`,
+    `FILE_NAME('${id}.ifc','${isoTs}',('Strata India'),('Strata India Workbench'),'Strata India IFC4 Writer','Strata India Studio','Preliminary Concept');`,
+    "FILE_SCHEMA(('IFC4'));",
+    "ENDSEC;",
+    "DATA;",
+    "#1=IFCPERSON($,'Architect','Strata',$,$,$,$,$);",
+    "#2=IFCORGANIZATION($,'Strata India Workbench',$,$,$);",
+    "#3=IFCPERSONANDORGANIZATION(#1,#2,$);",
+    "#4=IFCAPPLICATION(#2,'1.0','Strata India Studio','STRATA');",
+    "#5=IFCOWNERHISTORY(#3,#4,$,.NOCHANGE.,$,$,$,0);",
+    "#6=IFCSIUNIT(*,.LENGTHUNIT.,$,.METRE.);",
+    "#7=IFCSIUNIT(*,.AREAUNIT.,$,.SQUARE_METRE.);",
+    "#8=IFCSIUNIT(*,.VOLUMEUNIT.,$,.CUBIC_METRE.);",
+    "#9=IFCUNITASSIGNMENT((#6,#7,#8));",
+    "#10=IFCCARTESIANPOINT((0.,0.,0.));",
+    "#11=IFCAXIS2PLACEMENT3D(#10,$,$);",
+    "#12=IFCGEOMETRICREPRESENTATIONCONTEXT($,'Model',3,1.E-05,#11,$);",
+    `#20=IFCPROJECT('0STRATAPROJ00000000001',#5,'${clean(s.name)}','${clean(m.c.name)} ${clean(m.c.dcr)} Mixed-Use Concept',$,$,$,(#12),#9);`,
+    `#21=IFCSITE('0STRATASITE00000000002',#5,'Site ${s.plotL}x${s.plotW}m',$,$,$,$,$,.ELEMENT.,$,$,$,$,$);`,
+    `#22=IFCBUILDING('0STRATABLDG00000000003',#5,'${clean(s.name)}',$,$,$,$,$,.ELEMENT.,0.,0.,$);`,
+    "#23=IFCRELAGGREGATES('0STRATAREL000000000001',#5,$,$,#20,(#21));",
+    "#24=IFCRELAGGREGATES('0STRATAREL000000000002',#5,$,$,#21,(#22));"
+  ];
+  let eid = 100;
+  const storeyIds = [];
+  for (let b = s.basements; b >= 1; b--) {
+    const elev = -(b * 3.9);
+    lines.push(`#${eid}=IFCBUILDINGSTOREY('0STRATABSMT000000000${b}',#5,'Basement B${b}',$,$,$,$,$,.ELEMENT.,${elev.toFixed(2)});`);
+    storeyIds.push(`#${eid}`); eid++;
+  }
+  for (let p = 1; p <= m.podiumF; p++) {
+    const elev = (p - 1) * 4.8;
+    lines.push(`#${eid}=IFCBUILDINGSTOREY('0STRATAPODM000000000${p}',#5,'Podium L${String(p).padStart(2, "0")}',$,$,$,$,$,.ELEMENT.,${elev.toFixed(2)});`);
+    storeyIds.push(`#${eid}`); eid++;
+  }
+  for (let t = 1; t <= m.towerF; t++) {
+    const lvlNum = m.podiumF + t;
+    const elev = m.podiumH + (t === 1 ? 0 : 5.0 + (t - 2) * 4.0);
+    const gid = `0STRATATWR${String(lvlNum).padStart(12, "0")}`;
+    lines.push(`#${eid}=IFCBUILDINGSTOREY('${gid}',#5,'Tower L${String(lvlNum).padStart(2, "0")}',$,$,$,$,$,.ELEMENT.,${elev.toFixed(2)});`);
+    storeyIds.push(`#${eid}`); eid++;
+  }
+  lines.push(`#${eid}=IFCRELAGGREGATES('0STRATAREL000000000003',#5,$,$,#22,(${storeyIds.join(",")}));`);
+  eid++;
+  const pStart = eid;
+  lines.push(`#${eid++}=IFCPROPERTYSINGLEVALUE('CityDCR',$,IFCTEXT('${clean(m.c.name)} (${clean(m.c.dcr)})'),$);`);
+  lines.push(`#${eid++}=IFCPROPERTYSINGLEVALUE('AchievedFAR',$,IFCREAL(${m.far.toFixed(2)}),$);`);
+  lines.push(`#${eid++}=IFCPROPERTYSINGLEVALUE('GrossFloorArea_m2',$,IFCAREAMEASURE(${Math.round(m.gfa)}.),$);`);
+  lines.push(`#${eid++}=IFCPROPERTYSINGLEVALUE('UpfrontCarbon_A1A5_kgCO2e_m2',$,IFCREAL(${m.a1a5}.),$);`);
+  lines.push(`#${eid++}=IFCPROPERTYSINGLEVALUE('ISO19650_Status',$,IFCTEXT('S0 WIP P01 - NOT FOR CONSTRUCTION'),$);`);
+  lines.push(`#${eid}=IFCPROPERTYSET('0STRATAPSET00000000001',#5,'Pset_StrataFeasibility',$,(#${pStart},#${pStart + 1},#${pStart + 2},#${pStart + 3},#${pStart + 4}));`);
+  const psetId = eid++;
+  lines.push(`#${eid}=IFCRELDEFINESBYPROPERTIES('0STRATARELPSET00000001',#5,$,$,(#22),#${psetId});`);
+  lines.push("ENDSEC;", "END-ISO-10303-21;");
+  return lines.join("\n") + "\n";
+}
+
+function buildBoqCsvText(s = state, m = computeMetrics(s)) {
+  const id = buildIso19650Id(s, "ZZ", "SH");
+  const q = (v) => `"${String(v == null ? "" : v).replace(/"/g, '""')}"`;
+  const rows = [
+    ["STRATA INDIA — RERA AREA, PARKING & PRELIMINARY COST SCHEDULE", "", "", "", "", ""],
+    ["Container ID", id, "Status / Rev", "S0 WIP / P01 (NOT FOR CONSTRUCTION)", "Units", "SI Metric & INR Crore"],
+    ["Project", s.name, "City / DCR", `${m.c.name} (${m.c.dcr})`, "Floors / Height", `${s.floors}F (+${m.crownH.toFixed(1)} m)`],
+    ["Plot Area (m2)", Math.round(m.plotArea), "Achieved FAR", m.far.toFixed(2), "Permissible FAR", m.farCap === null ? "Unlimited" : m.farCap.toFixed(2)],
+    ["Total GFA (m2)", Math.round(m.gfa), "Est. RERA Carpet (m2)", m.reraCarpet, "Total BUA incl. Basements (m2)", Math.round(m.bua)],
+    ["Parking ECS Required", m.ecsTotal, "RPwD Accessible Bays (>=2%)", m.rpwdBays, "Indicative Cost (INR Cr)", m.estCostCr],
+    ["Upfront Carbon A1-A5 (kgCO2e/m2)", m.a1a5, "Slenderness (H/B)", m.slenderness, "Refuge Floors", m.refugeCount],
+    [],
+    ["Level", "Zone", "Elevation (m)", "Gross Plate (m2)", "NTG Efficiency (%)", "Est. RERA Carpet (m2)"]
+  ];
+  for (let b = s.basements; b >= 1; b--) {
+    rows.push([`B${b}`, "Basement Parking / MEP", (-b * 3.9).toFixed(1), Math.round(m.plotArea * 0.78), 0, 0]);
+  }
+  for (let p = 1; p <= m.podiumF; p++) {
+    const crp = Math.round(m.podiumPlate * 0.78 * 0.90);
+    rows.push([`L${String(p).padStart(2, "0")}`, "Retail / Public Podium", ((p - 1) * 4.8).toFixed(1), Math.round(m.podiumPlate), 78, crp]);
+  }
+  const totalMix = Math.max(1, s.mix[1] + s.mix[2] + s.mix[3]);
+  const offEnd = Math.round(m.towerF * (s.mix[1] / totalMix));
+  const resEnd = offEnd + Math.round(m.towerF * (s.mix[2] / totalMix));
+  for (let t = 1; t <= m.towerF; t++) {
+    const lvl = m.podiumF + t;
+    const elev = m.podiumH + (t === 1 ? 0 : 5.0 + (t - 2) * 4.0);
+    const zone = t <= offEnd ? "Grade-A Office" : (t <= resEnd ? "Residential / Suites" : "Hotel / Amenity");
+    rows.push([`L${String(lvl).padStart(2, "0")}`, zone, elev.toFixed(1), Math.round(s.plate), m.ntg, Math.round(s.plate * (m.ntg / 100) * 0.90)]);
+  }
+  return rows.map(r => r.map(q).join(",")).join("\n") + "\n";
+}
+
+function updateSunLight(m = computeMetrics(state)) {
+  const latRad = ((m.c.lat || 19.08) * Math.PI) / 180;
+  const decRad = (sunDecl * Math.PI) / 180;
+  const hAngle = ((sunHour - 12) * 15 * Math.PI) / 180;
+  const sinAlt = Math.sin(latRad) * Math.sin(decRad) + Math.cos(latRad) * Math.cos(decRad) * Math.cos(hAngle);
+  const alt = Math.max(0.14, Math.asin(Math.max(-1, Math.min(1, sinAlt))));
+  const cosAz = (Math.sin(decRad) - Math.sin(alt) * Math.sin(latRad)) / Math.max(0.001, Math.cos(alt) * Math.cos(latRad));
+  let az = Math.acos(Math.max(-1, Math.min(1, cosAz)));
+  if (sunHour > 12) az = 2 * Math.PI - az;
+  const hh = String(Math.floor(sunHour)).padStart(2, "0");
+  const mm = sunHour % 1 ? "30" : "00";
+  const sr = document.getElementById("sunReadout");
+  if (sr) sr.textContent = `${hh}:${mm} · Alt ${Math.round((alt * 180) / Math.PI)}°`;
+  if (keyLight && THREE) {
+    const R = 36;
+    keyLight.position.set(R * Math.cos(alt) * Math.sin(az), Math.max(6, R * Math.sin(alt)), R * Math.cos(alt) * Math.cos(az));
+    keyLight.castShadow = shadowsOn;
+  }
+  if (renderer) renderer.shadowMap.enabled = shadowsOn;
+}
+
+function renderStage2D(m = computeMetrics(state)) {
+  const box = document.getElementById("stage2dView");
+  const sunStrip = document.getElementById("sunStrip");
+  if (!box) return;
+  if (stageMode === "3d") {
+    box.style.display = "none";
+    if (sunStrip) sunStrip.style.display = "flex";
+    return;
+  }
+  if (sunStrip) sunStrip.style.display = "none";
+  box.style.display = "grid";
+  box.innerHTML = stageMode === "plan" ? buildPlanSvgText(state, m) : buildSectionSvgText(state, m);
+  const svgEl = box.querySelector("svg");
+  if (svgEl) { svgEl.style.maxWidth = "100%"; svgEl.style.maxHeight = "100%"; svgEl.style.height = "auto"; }
+}
+
+function renderComparePanel(curM = computeMetrics(state)) {
+  const panel = document.getElementById("comparePanel");
+  const tbl = document.getElementById("compareTable");
+  if (!panel || !tbl) return;
+  if (!pinnedOptionA) { panel.classList.remove("visible"); return; }
+  panel.classList.add("visible");
+  const aM = computeMetrics(pinnedOptionA);
+  const fmtDelta = (d, unit, lowerBetter = false) => {
+    if (Math.abs(d) < 0.01) return `<span>0${unit}</span>`;
+    const good = lowerBetter ? d < 0 : d > 0;
+    const sign = d > 0 ? "+" : "";
+    return `<span class="${good ? "delta-good" : "delta-bad"}">${sign}${typeof d === "number" && !Number.isInteger(d) ? d.toFixed(2) : d}${unit}</span>`;
+  };
+  tbl.innerHTML = `
+    <thead><tr><th>Metric</th><th>Option A (${escHtml(aM.c.name)} ${pinnedOptionA.floors}F)</th><th>Current B (${escHtml(curM.c.name)} ${state.floors}F)</th><th>Delta (B − A)</th></tr></thead>
+    <tbody>
+      <tr><td>Achieved FAR</td><td>${aM.far.toFixed(2)}</td><td>${curM.far.toFixed(2)}</td><td>${fmtDelta(+(curM.far - aM.far).toFixed(2), "")}</td></tr>
+      <tr><td>Gross Floor Area</td><td>${Math.round(aM.gfa).toLocaleString()} m²</td><td>${Math.round(curM.gfa).toLocaleString()} m²</td><td>${fmtDelta(Math.round(curM.gfa - aM.gfa), " m²")}</td></tr>
+      <tr><td>Est. RERA Carpet</td><td>${aM.reraCarpet.toLocaleString()} m²</td><td>${curM.reraCarpet.toLocaleString()} m²</td><td>${fmtDelta(curM.reraCarpet - aM.reraCarpet, " m²")}</td></tr>
+      <tr><td>Upfront Carbon A1–A5</td><td>${aM.a1a5} kg/m²</td><td>${curM.a1a5} kg/m²</td><td>${fmtDelta(curM.a1a5 - aM.a1a5, " kg", true)}</td></tr>
+      <tr><td>Slenderness (H/B)</td><td>${aM.slenderness}</td><td>${curM.slenderness}</td><td>${fmtDelta(+(curM.slenderness - aM.slenderness).toFixed(2), "", true)}</td></tr>
+      <tr><td>Indicative Cost</td><td>₹${aM.estCostCr} Cr</td><td>₹${curM.estCostCr} Cr</td><td>${fmtDelta(+(curM.estCostCr - aM.estCostCr).toFixed(1), " Cr", true)}</td></tr>
+    </tbody>
+  `;
+}
+
+window.__strataExportApi = { buildObjText, buildGlbBinary, buildPlanDxfText, buildPlanSvgText, buildSectionSvgText, buildIfc4Text, buildBoqCsvText, buildIso19650Id };
+
+document.querySelectorAll("[data-stage-mode]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    stageMode = btn.dataset.stageMode;
+    document.querySelectorAll("[data-stage-mode]").forEach(b => {
+      const on = b === btn;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-selected", String(on));
+    });
+    renderStage2D(computeMetrics(state));
+  });
+});
+
+document.getElementById("inSunHour").addEventListener("input", e => { sunHour = parseFloat(e.target.value) || 14.5; updateSunLight(); });
+document.getElementById("inSunSeason").addEventListener("change", e => { sunDecl = parseFloat(e.target.value) || 0; updateSunLight(); });
+document.getElementById("btnShadowToggle").addEventListener("click", e => {
+  shadowsOn = !shadowsOn;
+  e.target.textContent = shadowsOn ? "Shadows: ON" : "Shadows: OFF";
+  updateSunLight();
+});
+
+document.getElementById("btnPinOptionA").addEventListener("click", () => {
+  pinnedOptionA = { ...state, mix: [...state.mix] };
+  renderComparePanel(computeMetrics(state));
+  document.getElementById("saveStatus").textContent = `Pinned "${state.name}" (${state.floors}F) as Option A for side-by-side comparison.`;
+});
+document.getElementById("btnRestoreOptionA").addEventListener("click", () => {
+  if (!pinnedOptionA) return;
+  state = { ...pinnedOptionA, mix: [...pinnedOptionA.mix], uploaded: null };
+  hydrateInputsFromState();
+  updateUI();
+  document.getElementById("saveStatus").textContent = "Restored pinned Option A design.";
+});
+document.getElementById("btnClearOptionA").addEventListener("click", () => {
+  pinnedOptionA = null;
+  renderComparePanel(computeMetrics(state));
+});
+
+document.getElementById("btnCopyShare").addEventListener("click", async () => {
+  const { uploaded, ...cleanState } = state;
+  const b64 = btoa(unescape(encodeURIComponent(JSON.stringify(cleanState)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  const url = `${window.location.origin}${window.location.pathname}?p=${b64}`;
+  try { window.history.replaceState({}, "", `?p=${b64}`); } catch (_) {}
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) await navigator.clipboard.writeText(url);
+    document.getElementById("saveStatus").textContent = "Shareable tower URL copied & synced to address bar.";
+  } catch (_) {
+    document.getElementById("saveStatus").textContent = "Shareable URL synced to address bar — copy directly from browser.";
+  }
+});
+
+document.getElementById("inSliceElev").addEventListener("input", e => {
+  const pct = Number(e.target.value) || 100;
+  const maxH = (state.uploaded && state.uploaded.dims && state.uploaded.dims.h) ? state.uploaded.dims.h : 100;
+  const cutM = (pct / 100) * maxH;
+  if (uploadClipPlane) uploadClipPlane.constant = Math.max(0.4, cutM * 0.1 + (pct >= 100 ? 0.5 : 0));
+  document.getElementById("sliceReadout").textContent = pct >= 100 ? `Full (${maxH.toFixed(0)} m)` : `Cut @ +${cutM.toFixed(1)} m (~L${Math.max(1, Math.round(cutM / 4))})`;
+});
+
+document.getElementById("btnExpIfc").addEventListener("click", () => {
+  const m = computeMetrics(state);
+  downloadBlob(new Blob([buildIfc4Text(state, m)], { type: "application/x-step" }), `${buildIso19650Id(state, "ZZ", "M")}.ifc`);
+  document.getElementById("saveStatus").textContent = `Exported IFC4 BIM levels & metadata (${buildIso19650Id(state, "ZZ", "M")}.ifc).`;
+});
+document.getElementById("btnExpCsv").addEventListener("click", () => {
+  const m = computeMetrics(state);
+  downloadBlob(new Blob([buildBoqCsvText(state, m)], { type: "text/csv;charset=utf-8" }), `${buildIso19650Id(state, "ZZ", "SH")}.csv`);
+  document.getElementById("saveStatus").textContent = `Exported RERA Area, Parking & Cost Schedule (${buildIso19650Id(state, "ZZ", "SH")}.csv).`;
+});
 
 document.getElementById("btnExpGlb").addEventListener("click", () => {
   const m = computeMetrics(state);
@@ -2513,7 +2519,8 @@ if (themeBtn) {
 async function bootThree() {
   const vp = document.getElementById("studioViewport");
   try {
-    THREE = await import("https://unpkg.com/three@0.160.0/build/three.module.js");
+    try { THREE = await import("./assets/vendor/three.module.js"); }
+    catch (_) { THREE = await import("https://unpkg.com/three@0.160.0/build/three.module.js"); }
     renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
   } catch (_) {
     updateUI();
@@ -2523,15 +2530,29 @@ async function bootThree() {
   const h0 = Math.max(360, vp.clientHeight || 430);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.setSize(w0, h0, false);
+  renderer.shadowMap.enabled = shadowsOn;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.localClippingEnabled = true;
   renderer.domElement.style.cssText = "position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none;";
   document.getElementById("fallbackSvg").style.display = "none";
   vp.appendChild(renderer.domElement);
 
   scene = new THREE.Scene();
   camera = new THREE.PerspectiveCamera(36, w0 / h0, 0.1, 200);
-  scene.add(new THREE.AmbientLight(0xfff5f5, 0.9));
-  const key = new THREE.DirectionalLight(0xfff5eb, 1.35); key.position.set(16, 26, 18); scene.add(key);
-  const rim = new THREE.DirectionalLight(0xe89ca6, 0.72); rim.position.set(-18, 12, -14); scene.add(rim);
+  scene.add(new THREE.AmbientLight(0xfff5f5, 0.88));
+  keyLight = new THREE.DirectionalLight(0xfff5eb, 1.38);
+  keyLight.position.set(16, 26, 18);
+  keyLight.castShadow = true;
+  keyLight.shadow.mapSize.width = 1024;
+  keyLight.shadow.mapSize.height = 1024;
+  keyLight.shadow.camera.near = 2;
+  keyLight.shadow.camera.far = 90;
+  keyLight.shadow.camera.left = -22;
+  keyLight.shadow.camera.right = 22;
+  keyLight.shadow.camera.top = 24;
+  keyLight.shadow.camera.bottom = -16;
+  scene.add(keyLight);
+  const rim = new THREE.DirectionalLight(0xe89ca6, 0.65); rim.position.set(-18, 12, -14); scene.add(rim);
 
   siteGroup = new THREE.Group();
   paramGroup = new THREE.Group();
