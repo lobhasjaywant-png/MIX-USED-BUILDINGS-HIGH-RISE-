@@ -2222,6 +2222,7 @@ function buildSectionSvgText(s = state, m = computeMetrics(s)) {
   <text x="${W - 150}" y="${(skyY + 3).toFixed(1)}" font-family="Fira Code,monospace" font-size="9" fill="#166534">SKY-LOBBY &amp; OUTRIGGER</text>` : ""}
   <line x1="${(cx + twW/2 + 6).toFixed(1)}" y1="${(glY - podH - twH).toFixed(1)}" x2="${W - 155}" y2="${(glY - podH - twH).toFixed(1)}" stroke="#7A0E1E" stroke-width="0.9"/>
   <text x="${W - 150}" y="${(glY - podH - twH + 3).toFixed(1)}" font-family="Fira Code,monospace" font-size="9.5" font-weight="700" fill="#7A0E1E">+${m.crownH.toFixed(1)} m (${s.floors}F)</text>
+  <line x1="${(cx + podW/2 + 6).toFixed(1)}" y1="${(glY - podH).toFixed(1)}" x2="${W - 155}" y2="${(glY - podH).toFixed(1)}" stroke="#A67C52" stroke-width="0.9"/>
   <text x="${W - 150}" y="${(glY - podH + 4).toFixed(1)}" font-family="Fira Code,monospace" font-size="9" fill="#5F4D50">+${m.podiumH.toFixed(1)} m PODIUM (${m.podiumF}F)</text>
   <text x="34" y="${glY - 6}" font-family="Fira Code,monospace" font-size="9" fill="#7A0E1E">GL 0.0 m · 6.0 m FIRE LOOP</text>
   <text x="34" y="32" font-family="Outfit,sans-serif" font-size="13" font-weight="700" fill="#1A1113">${escHtml(s.name)} — Live Vertical Section</text>
