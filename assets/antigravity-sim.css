@@ -26,10 +26,10 @@
   --ag-border: var(--lg-border);
   --ag-border-hi: var(--lg-border-hi);
   --ag-shadow: var(--lg-shadow);
-  --ag-accent: #D9384F;
+  --ag-accent: #F06477;
   --ag-accent-ink: #FFF8F9;
-  --ag-accent-soft: rgba(217, 56, 79, 0.18);
-  --ag-cerulean: #D9384F;
+  --ag-accent-soft: rgba(240, 100, 119, 0.18);
+  --ag-cerulean: #F06477;
   --ag-terra: #9E1428;
 }
 
@@ -785,4 +785,53 @@ html.ag-embedded .topbar {
   color: var(--ag-accent);
   text-decoration: underline;
   white-space: nowrap;
+}
+.ag-sync-pill {
+  display: inline-block;
+  font-family: 'Fira Code', monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--ag-accent-soft);
+  color: var(--ag-accent);
+  margin-left: 6px;
+}
+
+/* WCAG 2.2 AA Focus Rings, Skip Link & Branded Selection */
+::selection {
+  background: rgba(122, 14, 30, 0.24);
+  color: inherit;
+}
+:focus-visible {
+  outline: 2.5px solid var(--ag-accent) !important;
+  outline-offset: 2px !important;
+}
+input[type="range"]:focus-visible {
+  outline: none !important;
+}
+input[type="range"]:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 3px var(--ag-accent-soft), 0 0 0 5px var(--ag-accent);
+}
+input[type="range"]:focus-visible::-moz-range-thumb {
+  box-shadow: 0 0 0 3px var(--ag-accent-soft), 0 0 0 5px var(--ag-accent);
+}
+.ag-skip-link {
+  position: fixed;
+  top: -64px;
+  left: 14px;
+  z-index: 9999;
+  padding: 9px 15px;
+  border-radius: 999px;
+  background: #7A0E1E;
+  color: #FFF9FA;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  transition: top 140ms var(--ease-out);
+}
+.ag-skip-link:focus {
+  top: 14px;
 }

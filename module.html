@@ -3,7 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MHR-140 Guided Module — Macro-to-Micro Tutorial &amp; Live Visualiser</title>
+  <title>Strata India — 8-Chapter Guided Course &amp; Live 3D Labs</title>
+  <meta name="description" content="8-chapter interactive Indian high-rise architecture course pairing plain-English steps, editorial diagrams, and live 3D engineering visualisers." />
+  <meta property="og:title" content="Strata India — 8-Chapter Guided High-Rise Course" />
+  <meta property="og:description" content="Learn Indian high-rise site rules, core geometry, outriggers, MEP, facades, and carbon hands-on." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/og-card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -16,16 +22,18 @@
       --muted: #52525b;
       --accent: #7A0E1E;
       --cobalt: #9E1428;
-      --sage: #15803d;
+      --sage: #166534;
+      --brass: #A67C52;
       --border: rgba(42, 14, 19, 0.10);
     }
     html[data-theme="dark"] {
       --bg: #0C0708;
       --ink: #f4f4f5;
       --muted: #a1a1aa;
-      --accent: #D9384F;
-      --cobalt: #E05A6E;
+      --accent: #F06477;
+      --cobalt: #F06477;
       --sage: #4ade80;
+      --brass: #D4A874;
       --border: rgba(255, 255, 255, 0.14);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -677,7 +685,7 @@
       <section class="tut-pane panel" aria-label="Step-by-Step Illustrated Tutorial">
         <div class="tut-meta-row">
           <span class="tut-scale" id="stepScale">Chapter 1 · Step 1 of 2</span>
-          <span class="prog-pill" id="stepProgPill">0 / 3 Done</span>
+          <span class="prog-pill" id="stepProgPill" role="status" aria-live="polite">0 / 3 Done</span>
         </div>
         <div id="activeProjectBar" style="display:none;padding:8px 11px;border-radius:10px;background:var(--lg-surface-2);border:1px solid var(--ag-border-hi);font-size:12px;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;"></div>
         <h2 class="tut-heading" id="stepTitle">Step Title</h2>
@@ -750,151 +758,154 @@
 
   <script>
     (function () {
-      const SVG_COMMON = 'viewBox="0 0 320 140" fill="none" xmlns="http://www.w3.org/2000/svg"';
+      const SVG_COMMON = 'viewBox="0 0 320 144" fill="none" xmlns="http://www.w3.org/2000/svg" role="img"';
+      const SVG_ARROW = '<defs><marker id="agArr" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1.2 L6.8 4 L1 6.8" fill="none" stroke="var(--accent)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="agArrSage" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1.2 L6.8 4 L1 6.8" fill="none" stroke="var(--sage)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>';
       const VISUALS = {
-        stacking: `<svg ${SVG_COMMON}>
-          <rect x="40" y="106" width="240" height="22" rx="2" stroke="currentColor" stroke-width="1.3" fill="rgba(122, 14, 30,0.08)"/>
-          <rect x="75" y="78" width="170" height="28" rx="2" stroke="currentColor" stroke-width="1.3" fill="rgba(24,24,27,0.06)"/>
-          <rect x="102" y="42" width="116" height="36" rx="2" stroke="currentColor" stroke-width="1.3" fill="rgba(122, 14, 30,0.10)"/>
-          <rect x="118" y="14" width="96" height="28" rx="2" stroke="currentColor" stroke-width="1.3" fill="rgba(122, 14, 30,0.14)"/>
-          <rect x="148" y="14" width="24" height="114" stroke="#7A0E1E" stroke-width="1.6" fill="rgba(122, 14, 30,0.16)"/>
-          <rect x="164" y="14" width="8" height="28" fill="rgba(21,128,61,0.38)" stroke="#15803d" stroke-width="1"/>
-          <line x1="25" y1="106" x2="295" y2="106" stroke="#7A0E1E" stroke-dasharray="4 3" stroke-width="1.1"/>
-          <text x="48" y="121" font-family="Fira Code,monospace" font-size="9" fill="currentColor">B1/B2 3x2,822m²</text>
-          <text x="178" y="29" font-family="Fira Code,monospace" font-size="9" fill="#15803d">+42.1m² Reclaim</text>
-          <text x="232" y="101" font-family="Fira Code,monospace" font-size="9" fill="#7A0E1E">G (0.0m)</text>
+        stacking: `<svg ${SVG_COMMON}>${SVG_ARROW}
+          <line x1="20" y1="106" x2="300" y2="106" stroke="var(--accent)" stroke-dasharray="4 3" stroke-width="1.1"/>
+          <rect x="42" y="106" width="236" height="24" rx="3" stroke="var(--muted)" stroke-width="1.2" fill="var(--ag-accent-soft)"/>
+          <rect x="74" y="78" width="172" height="28" rx="3" stroke="var(--brass)" stroke-width="1.3" fill="rgba(182,139,92,0.16)"/>
+          <rect x="102" y="42" width="116" height="36" rx="3" stroke="var(--ink)" stroke-width="1.3" fill="var(--ag-accent-soft)"/>
+          <rect x="118" y="14" width="96" height="28" rx="3" stroke="var(--ink)" stroke-width="1.3" fill="var(--ag-accent-soft)"/>
+          <rect x="148" y="14" width="24" height="116" stroke="var(--accent)" stroke-width="1.6" fill="var(--ag-accent-soft)"/>
+          <rect x="164" y="14" width="8" height="28" fill="rgba(22,101,52,0.34)" stroke="var(--sage)" stroke-width="1.2"/>
+          <text x="50" y="121" font-family="Fira Code,monospace" font-size="8.5" fill="var(--ink)">B1/B2 · 3 Fire Zones</text>
+          <text x="178" y="29" font-family="Fira Code,monospace" font-size="8.5" font-weight="600" fill="var(--sage)">+42.1 m² Reclaim</text>
+          <rect x="234" y="94" width="60" height="13" rx="2" fill="var(--bg)"/><text x="238" y="103" font-family="Fira Code,monospace" font-size="8.5" fill="var(--accent)">GL 0.0 m</text>
         </svg>`,
-        core: `<svg ${SVG_COMMON}>
-          <rect x="52" y="22" width="216" height="96" rx="3" stroke="currentColor" stroke-width="1.4" fill="rgba(122, 14, 30,0.06)"/>
-          <rect x="116" y="46" width="88" height="48" rx="2" stroke="#7A0E1E" stroke-width="1.6" fill="rgba(122, 14, 30,0.14)"/>
-          <line x1="116" y1="46" x2="204" y2="94" stroke="#15803d" stroke-dasharray="4 3" stroke-width="1.4"/>
-          <line x1="52" y1="22" x2="268" y2="118" stroke="currentColor" stroke-dasharray="2 3" stroke-opacity="0.45"/>
-          <circle cx="116" cy="46" r="4" fill="#15803d"/><circle cx="204" cy="94" r="4" fill="#15803d"/>
-          <text x="60" y="36" font-family="Fira Code,monospace" font-size="9" fill="currentColor">50.4 x 33.6 m Plate (84% NTG)</text>
-          <text x="122" y="73" font-family="Fira Code,monospace" font-size="9" fill="#7A0E1E">22.4x12m Core</text>
-          <text x="150" y="110" font-family="Fira Code,monospace" font-size="9" fill="#15803d">Stair Diag >= 1/3</text>
+        core: `<svg ${SVG_COMMON}>${SVG_ARROW}
+          <rect x="48" y="20" width="224" height="100" rx="4" stroke="var(--ink)" stroke-width="1.4" fill="var(--ag-accent-soft)"/>
+          <rect x="114" y="45" width="92" height="50" rx="3" stroke="var(--accent)" stroke-width="1.6" fill="var(--bg)"/>
+          <line x1="114" y1="45" x2="206" y2="95" stroke="var(--sage)" stroke-dasharray="4 3" stroke-width="1.4"/>
+          <line x1="48" y1="20" x2="272" y2="120" stroke="var(--muted)" stroke-dasharray="2 3" stroke-opacity="0.5"/>
+          <circle cx="114" cy="45" r="4" fill="var(--sage)"/><circle cx="206" cy="95" r="4" fill="var(--sage)"/>
+          <rect x="122" y="61" width="76" height="16" rx="3" fill="var(--bg)"/><text x="160" y="72" text-anchor="middle" font-family="Fira Code,monospace" font-size="8.5" font-weight="600" fill="var(--accent)">RC Core Spine</text>
+          <text x="56" y="34" font-family="Fira Code,monospace" font-size="8.5" fill="var(--ink)">84% NTG · Daylit Perimeter</text>
+          <text x="160" y="114" text-anchor="middle" font-family="Fira Code,monospace" font-size="8.5" fill="var(--sage)">Stair Separation ≥ 1/3 Diagonal</text>
         </svg>`,
-        loadpath: `<svg ${SVG_COMMON}>
-          <line x1="48" y1="118" x2="272" y2="118" stroke="currentColor" stroke-width="1.6"/>
-          <path d="M130 18 L130 118 M190 18 L190 118" stroke="#9E1428" stroke-width="2"/>
-          <path d="M90 88 L230 88 L230 118 M90 88 L90 118" stroke="currentColor" stroke-width="1.4"/>
-          <rect x="90" y="76" width="140" height="12" fill="rgba(122, 14, 30,0.22)" stroke="#7A0E1E" stroke-width="1.3"/>
-          <rect x="115" y="42" width="90" height="10" fill="rgba(21,128,61,0.22)" stroke="#15803d" stroke-width="1.3"/>
-          <path d="M40 35 L78 35 M40 55 L78 55" stroke="#7A0E1E" stroke-width="1.4"/>
-          <text x="220" y="49" font-family="Fira Code,monospace" font-size="9" fill="#15803d">L17 Outrigger</text>
-          <text x="236" y="85" font-family="Fira Code,monospace" font-size="9" fill="#7A0E1E">L04 Transfer</text>
+        loadpath: `<svg ${SVG_COMMON}>${SVG_ARROW}
+          <line x1="44" y1="120" x2="276" y2="120" stroke="var(--ink)" stroke-width="1.6"/>
+          <path d="M130 16 L130 116 M190 16 L190 116" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#agArr)"/>
+          <path d="M88 86 L232 86 L232 120 M88 86 L88 120" stroke="var(--ink)" stroke-width="1.4"/>
+          <rect x="88" y="74" width="144" height="13" rx="2" fill="rgba(182,139,92,0.28)" stroke="var(--brass)" stroke-width="1.3"/>
+          <rect x="114" y="40" width="92" height="11" rx="2" fill="rgba(22,101,52,0.24)" stroke="var(--sage)" stroke-width="1.3"/>
+          <path d="M34 34 L76 34 M34 54 L76 54" stroke="var(--accent)" stroke-width="1.4" marker-end="url(#agArr)"/>
+          <text x="34" y="27" font-family="Fira Code,monospace" font-size="8" fill="var(--accent)">Wind</text>
+          <text x="214" y="48" font-family="Fira Code,monospace" font-size="8.5" font-weight="600" fill="var(--sage)">L17 Outrigger</text>
+          <text x="238" y="84" font-family="Fira Code,monospace" font-size="8.5" font-weight="600" fill="var(--brass)">L04 Transfer</text>
         </svg>`,
-        struct3d: `<svg ${SVG_COMMON}>
-          <path d="M150 16 Q165 55 156 104" stroke="#7A0E1E" stroke-dasharray="4 3" stroke-width="1.6"/>
-          <path d="M150 16 C140 42 162 68 150 104" stroke="#15803d" stroke-width="2.2"/>
-          <rect x="112" y="48" width="76" height="8" stroke="#15803d" fill="rgba(21,128,61,0.22)"/>
-          <line x1="80" y1="104" x2="240" y2="104" stroke="currentColor" stroke-width="1.4"/>
-          <line x1="100" y1="104" x2="100" y2="130" stroke="#9E1428" stroke-width="2"/>
-          <line x1="220" y1="104" x2="220" y2="130" stroke="#9E1428" stroke-width="2"/>
-          <text x="195" y="54" font-family="Fira Code,monospace" font-size="9" fill="#15803d">Drift <= H/500</text>
-          <text x="106" y="126" font-family="Fira Code,monospace" font-size="9" fill="#9E1428">IS 2911 Uplift Piles</text>
+        struct3d: `<svg ${SVG_COMMON}>${SVG_ARROW}
+          <path d="M148 16 Q168 56 154 106" stroke="var(--accent)" stroke-dasharray="4 3" stroke-width="1.6"/>
+          <path d="M148 16 C138 44 158 70 148 106" stroke="var(--sage)" stroke-width="2.2"/>
+          <rect x="110" y="48" width="76" height="9" rx="2" stroke="var(--sage)" fill="rgba(22,101,52,0.24)"/>
+          <line x1="76" y1="106" x2="244" y2="106" stroke="var(--ink)" stroke-width="1.4"/>
+          <line x1="98" y1="106" x2="98" y2="132" stroke="var(--accent)" stroke-width="2"/>
+          <line x1="222" y1="106" x2="222" y2="132" stroke="var(--accent)" stroke-width="2"/>
+          <text x="194" y="55" font-family="Fira Code,monospace" font-size="8.5" font-weight="600" fill="var(--sage)">Drift ≤ H/500</text>
+          <text x="160" y="128" text-anchor="middle" font-family="Fira Code,monospace" font-size="8.5" fill="var(--accent)">IS 2911 Tension Piles</text>
         </svg>`,
-        mepvt: `<svg ${SVG_COMMON}>
-          <rect x="70" y="96" width="180" height="28" stroke="currentColor" fill="rgba(122, 14, 30,0.08)"/>
-          <line x1="115" y1="16" x2="115" y2="96" stroke="#9E1428" stroke-width="2.2"/>
-          <line x1="160" y1="16" x2="160" y2="96" stroke="#7A0E1E" stroke-width="2.2"/>
-          <line x1="205" y1="16" x2="205" y2="96" stroke="#15803d" stroke-width="2.2"/>
-          <rect x="96" y="52" width="128" height="12" fill="rgba(255,255,255,0.85)" stroke="#7A0E1E" stroke-width="1.4"/>
-          <text x="104" y="61" font-family="Fira Code,monospace" font-size="8.5" fill="#7A0E1E">L17 Titanium PHE (< 16 bar)</text>
-          <text x="76" y="114" font-family="Fira Code,monospace" font-size="9" fill="currentColor">B1 Plantroom + 12 ACH Extract</text>
+        mepvt: `<svg ${SVG_COMMON}>${SVG_ARROW}
+          <rect x="64" y="98" width="192" height="30" rx="3" stroke="var(--ink)" fill="var(--ag-accent-soft)"/>
+          <line x1="112" y1="16" x2="112" y2="98" stroke="var(--brass)" stroke-width="2.2"/>
+          <line x1="160" y1="16" x2="160" y2="98" stroke="var(--accent)" stroke-width="2.2"/>
+          <line x1="208" y1="16" x2="208" y2="98" stroke="var(--sage)" stroke-width="2.2"/>
+          <rect x="86" y="48" width="148" height="18" rx="3" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.4"/>
+          <text x="160" y="60" text-anchor="middle" font-family="Fira Code,monospace" font-size="8.5" font-weight="600" fill="var(--accent)">L17 PHE Break (&lt; 16 bar)</text>
+          <text x="160" y="116" text-anchor="middle" font-family="Fira Code,monospace" font-size="8.5" fill="var(--ink)">B1 Plantroom · 12 ACH Extract</text>
         </svg>`,
-        voidsmoke: `<svg ${SVG_COMMON}>
-          <rect x="36" y="20" width="248" height="16" fill="rgba(24,24,27,0.12)" stroke="currentColor"/>
-          <rect x="36" y="36" width="248" height="44" fill="rgba(122, 14, 30,0.07)" stroke="#9E1428" stroke-dasharray="3 3"/>
-          <rect x="64" y="42" width="76" height="26" fill="rgba(122, 14, 30,0.18)" stroke="#7A0E1E"/>
-          <circle cx="185" cy="56" r="11" fill="rgba(21,128,61,0.18)" stroke="#15803d"/>
-          <line x1="36" y1="80" x2="284" y2="80" stroke="currentColor" stroke-width="1.6"/>
-          <text x="70" y="58" font-family="Fira Code,monospace" font-size="8.5" fill="#7A0E1E">Supply Duct</text>
-          <text x="168" y="60" font-family="Fira Code,monospace" font-size="8.5" fill="#15803d">CHW</text>
-          <text x="42" y="102" font-family="Fira Code,monospace" font-size="9" fill="currentColor">900 mm Coordinated MEP Void + Smoke Layer</text>
+        voidsmoke: `<svg ${SVG_COMMON}>${SVG_ARROW}
+          <rect x="34" y="18" width="252" height="16" rx="2" fill="var(--ag-accent-soft)" stroke="var(--ink)"/>
+          <rect x="34" y="34" width="252" height="48" fill="none" stroke="var(--muted)" stroke-dasharray="3 3"/>
+          <rect x="58" y="42" width="84" height="28" rx="3" fill="var(--ag-accent-soft)" stroke="var(--accent)" stroke-width="1.3"/>
+          <circle cx="192" cy="56" r="13" fill="rgba(22,101,52,0.20)" stroke="var(--sage)" stroke-width="1.3"/>
+          <line x1="34" y1="82" x2="286" y2="82" stroke="var(--ink)" stroke-width="1.6"/>
+          <text x="100" y="59" text-anchor="middle" font-family="Fira Code,monospace" font-size="8.5" fill="var(--accent)">Supply Duct</text>
+          <text x="192" y="59" text-anchor="middle" font-family="Fira Code,monospace" font-size="8.5" fill="var(--sage)">CHW</text>
+          <text x="160" y="106" text-anchor="middle" font-family="Fira Code,monospace" font-size="8.5" fill="var(--ink)">900 mm MEP Void · 3.15 m Clear Ceiling</text>
         </svg>`,
-        solar: `<svg ${SVG_COMMON}>
-          <line x1="205" y1="22" x2="205" y2="122" stroke="currentColor" stroke-width="2"/>
-          <line x1="145" y1="42" x2="205" y2="42" stroke="#7A0E1E" stroke-width="3"/>
-          <line x1="70" y1="16" x2="205" y2="92" stroke="#d97706" stroke-width="1.6" stroke-dasharray="4 3"/>
-          <rect x="202" y="42" width="6" height="50" fill="rgba(122, 14, 30,0.35)"/>
-          <circle cx="62" cy="18" r="8" fill="#d97706"/>
-          <text x="92" y="36" font-family="Fira Code,monospace" font-size="9" fill="#7A0E1E">Overhang PF</text>
-          <text x="216" y="70" font-family="Fira Code,monospace" font-size="9" fill="#9E1428">Shaded Vision</text>
+        solar: `<svg ${SVG_COMMON}>${SVG_ARROW}
+          <line x1="208" y1="20" x2="208" y2="124" stroke="var(--ink)" stroke-width="2"/>
+          <line x1="142" y1="42" x2="208" y2="42" stroke="var(--accent)" stroke-width="3"/>
+          <line x1="68" y1="20" x2="196" y2="88" stroke="var(--brass)" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#agArr)"/>
+          <rect x="204" y="42" width="7" height="52" fill="var(--ag-accent-soft)" stroke="var(--accent)"/>
+          <circle cx="58" cy="20" r="8" fill="var(--brass)"/>
+          <text x="142" y="34" font-family="Fira Code,monospace" font-size="8.5" font-weight="600" fill="var(--accent)">Overhang PF</text>
+          <text x="218" y="70" font-family="Fira Code,monospace" font-size="8.5" fill="var(--ink)">Shaded Glass</text>
         </svg>`,
-        dsf: `<svg ${SVG_COMMON}>
-          <line x1="78" y1="20" x2="78" y2="118" stroke="#9E1428" stroke-width="2"/>
-          <line x1="112" y1="20" x2="112" y2="118" stroke="currentColor" stroke-width="2"/>
-          <rect x="78" y="20" width="34" height="98" fill="rgba(122, 14, 30,0.08)"/>
-          <path d="M95 112 C90 80 100 50 95 22" stroke="#7A0E1E" stroke-width="1.8" stroke-dasharray="4 3"/>
-          <polygon points="112,96 270,96 270,118 112,118" fill="rgba(21,128,61,0.16)" stroke="currentColor"/>
-          <text x="116" y="110" font-family="Fira Code,monospace" font-size="8.5" fill="#15803d">12.6 m Daylight Plate (DF%)</text>
-          <text x="32" y="68" font-family="Fira Code,monospace" font-size="8.5" fill="#7A0E1E">Stack</text>
+        dsf: `<svg ${SVG_COMMON}>${SVG_ARROW}
+          <line x1="76" y1="18" x2="76" y2="120" stroke="var(--accent)" stroke-width="2"/>
+          <line x1="112" y1="18" x2="112" y2="120" stroke="var(--ink)" stroke-width="2"/>
+          <rect x="76" y="18" width="36" height="102" fill="var(--ag-accent-soft)"/>
+          <path d="M94 112 C89 80 99 52 94 24" stroke="var(--accent)" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#agArr)"/>
+          <rect x="112" y="96" width="164" height="24" rx="2" fill="rgba(22,101,52,0.18)" stroke="var(--sage)"/>
+          <text x="194" y="111" text-anchor="middle" font-family="Fira Code,monospace" font-size="8.5" fill="var(--sage)">12.6 m Daylit Plate (≥2% DF)</text>
+          <text x="36" y="72" font-family="Fira Code,monospace" font-size="8.5" fill="var(--accent)">Stack</text>
         </svg>`,
-        glaser: `<svg ${SVG_COMMON}>
-          <rect x="110" y="22" width="16" height="92" fill="rgba(122, 14, 30,0.18)" stroke="#9E1428"/>
-          <rect x="126" y="22" width="54" height="92" fill="rgba(21,128,61,0.12)" stroke="#15803d"/>
-          <rect x="180" y="22" width="8" height="92" fill="#7A0E1E"/>
-          <path d="M52 38 L110 46 L180 86 L256 92" stroke="#7A0E1E" stroke-width="2"/>
-          <path d="M52 58 L110 62 L180 78 L256 80" stroke="#9E1428" stroke-width="2" stroke-dasharray="4 2"/>
-          <text x="38" y="32" font-family="Fira Code,monospace" font-size="8.5" fill="#7A0E1E">Outdoor Vapor (Monsoon)</text>
-          <text x="196" y="70" font-family="Fira Code,monospace" font-size="8.5" fill="currentColor">VCL Warm/Ext Side</text>
+        glaser: `<svg ${SVG_COMMON}>${SVG_ARROW}
+          <rect x="108" y="22" width="16" height="92" fill="var(--ag-accent-soft)" stroke="var(--accent)"/>
+          <rect x="124" y="22" width="56" height="92" fill="rgba(22,101,52,0.14)" stroke="var(--sage)"/>
+          <rect x="180" y="22" width="8" height="92" fill="var(--accent)"/>
+          <path d="M46 38 L108 46 L180 86 L260 92" stroke="var(--accent)" stroke-width="2"/>
+          <path d="M46 58 L108 62 L180 78 L260 80" stroke="var(--brass)" stroke-width="2" stroke-dasharray="4 2"/>
+          <text x="34" y="30" font-family="Fira Code,monospace" font-size="8.5" fill="var(--accent)">Monsoon Vapor →</text>
+          <text x="196" y="66" font-family="Fira Code,monospace" font-size="8.5" fill="var(--ink)">VCL Warm Side</text>
         </svg>`,
-        cwdetail: `<svg ${SVG_COMMON}>
-          <rect x="165" y="48" width="98" height="32" fill="rgba(24,24,27,0.14)" stroke="currentColor" stroke-width="1.4"/>
-          <rect x="115" y="48" width="50" height="32" fill="rgba(122, 14, 30,0.28)" stroke="#7A0E1E" stroke-width="1.4"/>
-          <rect x="98" y="18" width="16" height="106" fill="rgba(122, 14, 30,0.24)" stroke="#9E1428" stroke-width="1.4"/>
-          <line x1="88" y1="64" x2="122" y2="64" stroke="#7A0E1E" stroke-width="1.5"/>
-          <text x="174" y="68" font-family="Fira Code,monospace" font-size="8.5" fill="currentColor">200mm RC Slab</text>
-          <text x="114" y="40" font-family="Fira Code,monospace" font-size="8.5" fill="#7A0E1E">3-Hr Safing</text>
-          <text x="34" y="96" font-family="Fira Code,monospace" font-size="8.5" fill="#9E1428">+-22mm Drift</text>
+        cwdetail: `<svg ${SVG_COMMON}>${SVG_ARROW}
+          <rect x="166" y="48" width="102" height="32" rx="2" fill="var(--ag-accent-soft)" stroke="var(--ink)" stroke-width="1.4"/>
+          <rect x="114" y="48" width="52" height="32" fill="rgba(182,139,92,0.32)" stroke="var(--brass)" stroke-width="1.4"/>
+          <rect x="96" y="18" width="16" height="108" rx="2" fill="var(--ag-accent-soft)" stroke="var(--accent)" stroke-width="1.4"/>
+          <line x1="84" y1="64" x2="120" y2="64" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#agArr)"/>
+          <text x="217" y="68" text-anchor="middle" font-family="Fira Code,monospace" font-size="8.5" fill="var(--ink)">200 mm Slab</text>
+          <text x="140" y="38" text-anchor="middle" font-family="Fira Code,monospace" font-size="8.5" fill="var(--brass)">3-Hr Safing</text>
+          <text x="30" y="100" font-family="Fira Code,monospace" font-size="8.5" fill="var(--accent)">±22 mm Drift</text>
         </svg>`,
-        sankey: `<svg ${SVG_COMMON}>
-          <rect x="34" y="24" width="42" height="92" rx="3" fill="rgba(122, 14, 30,0.22)" stroke="#7A0E1E"/>
-          <path d="M76 42 C135 42 145 34 210 34" stroke="#7A0E1E" stroke-width="8" stroke-opacity="0.45"/>
-          <path d="M76 74 C135 74 145 78 210 78" stroke="#9E1428" stroke-width="6" stroke-opacity="0.45"/>
-          <path d="M76 102 C135 102 145 108 210 108" stroke="#15803d" stroke-width="5" stroke-opacity="0.45"/>
-          <text x="218" y="38" font-family="Fira Code,monospace" font-size="8.5" fill="#7A0E1E">Cooling + Fans</text>
-          <text x="218" y="82" font-family="Fira Code,monospace" font-size="8.5" fill="#9E1428">Lighting + Plugs</text>
-          <text x="218" y="112" font-family="Fira Code,monospace" font-size="8.5" fill="#15803d">BIPV Offset</text>
+        sankey: `<svg ${SVG_COMMON}>${SVG_ARROW}
+          <rect x="30" y="22" width="42" height="96" rx="3" fill="var(--ag-accent-soft)" stroke="var(--accent)" stroke-width="1.4"/>
+          <path d="M72 40 C134 40 144 32 208 32" stroke="var(--accent)" stroke-width="7" stroke-opacity="0.45"/>
+          <path d="M72 72 C134 72 144 76 208 76" stroke="var(--brass)" stroke-width="5.5" stroke-opacity="0.55"/>
+          <path d="M72 102 C134 102 144 108 208 108" stroke="var(--sage)" stroke-width="5" stroke-opacity="0.55"/>
+          <text x="214" y="36" font-family="Fira Code,monospace" font-size="8.5" fill="var(--accent)">Cooling + Fans</text>
+          <text x="214" y="80" font-family="Fira Code,monospace" font-size="8.5" fill="var(--brass)">Lighting + Plugs</text>
+          <text x="214" y="112" font-family="Fira Code,monospace" font-size="8.5" fill="var(--sage)">BIPV Offset</text>
         </svg>`,
-        zldloop: `<svg ${SVG_COMMON}>
-          <circle cx="96" cy="70" r="34" stroke="#7A0E1E" stroke-width="2" fill="rgba(122, 14, 30,0.08)"/>
-          <circle cx="224" cy="70" r="34" stroke="#9E1428" stroke-width="2" fill="rgba(122, 14, 30,0.08)"/>
-          <path d="M130 56 C155 44 165 44 190 56" stroke="#15803d" stroke-width="2" marker-end=""/>
-          <path d="M190 84 C165 96 155 96 130 84" stroke="#9E1428" stroke-width="2"/>
-          <text x="72" y="73" font-family="Fira Code,monospace" font-size="8.5" fill="#7A0E1E">PV + HVAC</text>
-          <text x="200" y="73" font-family="Fira Code,monospace" font-size="8.5" fill="#9E1428">MBR + ZLD</text>
+        zldloop: `<svg ${SVG_COMMON}>${SVG_ARROW}
+          <circle cx="94" cy="70" r="34" stroke="var(--accent)" stroke-width="1.8" fill="var(--ag-accent-soft)"/>
+          <circle cx="226" cy="70" r="34" stroke="var(--sage)" stroke-width="1.8" fill="rgba(22,101,52,0.12)"/>
+          <path d="M130 56 C155 44 165 44 188 56" stroke="var(--sage)" stroke-width="1.8" marker-end="url(#agArrSage)"/>
+          <path d="M190 84 C165 96 155 96 132 84" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#agArr)"/>
+          <text x="94" y="73" text-anchor="middle" font-family="Fira Code,monospace" font-size="8.5" font-weight="600" fill="var(--accent)">PV + HVAC</text>
+          <text x="226" y="73" text-anchor="middle" font-family="Fira Code,monospace" font-size="8.5" font-weight="600" fill="var(--sage)">MBR + ZLD</text>
         </svg>`,
-        wlc: `<svg ${SVG_COMMON}>
-          <rect x="48" y="48" width="44" height="66" fill="rgba(122, 14, 30,0.28)" stroke="#7A0E1E"/>
-          <rect x="108" y="28" width="44" height="86" fill="rgba(122, 14, 30,0.24)" stroke="#9E1428"/>
-          <rect x="168" y="90" width="44" height="24" fill="rgba(24,24,27,0.14)" stroke="currentColor"/>
-          <rect x="228" y="78" width="44" height="36" fill="rgba(21,128,61,0.24)" stroke="#15803d"/>
-          <text x="50" y="128" font-family="Fira Code,monospace" font-size="8.5" fill="currentColor">A1-A5</text>
-          <text x="116" y="128" font-family="Fira Code,monospace" font-size="8.5" fill="currentColor">B6</text>
-          <text x="172" y="128" font-family="Fira Code,monospace" font-size="8.5" fill="currentColor">C1-C4</text>
-          <text x="234" y="128" font-family="Fira Code,monospace" font-size="8.5" fill="#15803d">Mod D</text>
+        wlc: `<svg ${SVG_COMMON}>${SVG_ARROW}
+          <rect x="44" y="46" width="44" height="68" rx="3" fill="var(--ag-accent-soft)" stroke="var(--accent)" stroke-width="1.4"/>
+          <rect x="106" y="26" width="44" height="88" rx="3" fill="rgba(182,139,92,0.22)" stroke="var(--brass)" stroke-width="1.4"/>
+          <rect x="168" y="88" width="44" height="26" rx="3" fill="var(--ag-accent-soft)" stroke="var(--muted)" stroke-width="1.2"/>
+          <rect x="230" y="76" width="44" height="38" rx="3" fill="rgba(22,101,52,0.22)" stroke="var(--sage)" stroke-width="1.4"/>
+          <text x="66" y="129" text-anchor="middle" font-family="Fira Code,monospace" font-size="8.5" fill="var(--ink)">A1–A5</text>
+          <text x="128" y="129" text-anchor="middle" font-family="Fira Code,monospace" font-size="8.5" fill="var(--ink)">B6 Ops</text>
+          <text x="190" y="129" text-anchor="middle" font-family="Fira Code,monospace" font-size="8.5" fill="var(--ink)">C1–C4</text>
+          <text x="252" y="129" text-anchor="middle" font-family="Fira Code,monospace" font-size="8.5" fill="var(--sage)">Mod D</text>
         </svg>`,
-        codes: `<svg ${SVG_COMMON}>
-          <rect x="46" y="24" width="228" height="92" stroke="currentColor" stroke-dasharray="4 3" fill="none"/>
-          <rect x="64" y="38" width="192" height="64" stroke="#7A0E1E" stroke-width="1.6" fill="rgba(122, 14, 30,0.06)"/>
-          <rect x="92" y="52" width="136" height="36" stroke="#9E1428" stroke-width="1.6" fill="rgba(122, 14, 30,0.12)"/>
-          <text x="72" y="34" font-family="Fira Code,monospace" font-size="8.5" fill="#7A0E1E">6.0 m Fire Tender Loop (R=9m)</text>
-          <text x="114" y="73" font-family="Fira Code,monospace" font-size="8.5" fill="#9E1428">FAR Envelope</text>
+        codes: `<svg ${SVG_COMMON}>${SVG_ARROW}
+          <rect x="44" y="22" width="232" height="96" rx="3" stroke="var(--muted)" stroke-dasharray="4 3" fill="none"/>
+          <rect x="62" y="36" width="196" height="68" rx="3" stroke="var(--accent)" stroke-width="1.6" fill="var(--ag-accent-soft)"/>
+          <rect x="92" y="52" width="136" height="36" rx="3" stroke="var(--brass)" stroke-width="1.6" fill="var(--bg)"/>
+          <rect x="74" y="25" width="172" height="13" rx="2" fill="var(--bg)"/><text x="160" y="34" text-anchor="middle" font-family="Fira Code,monospace" font-size="8.5" fill="var(--accent)">6.0 m Fire Tender Loop (R=9 m)</text>
+          <text x="160" y="73" text-anchor="middle" font-family="Fira Code,monospace" font-size="8.5" font-weight="600" fill="var(--ink)">Legal FAR Envelope</text>
         </svg>`,
-        skyline: `<svg ${SVG_COMMON}>
-          <rect x="42" y="58" width="28" height="62" fill="rgba(122, 14, 30,0.18)" stroke="#9E1428"/>
-          <rect x="88" y="32" width="32" height="88" fill="rgba(122, 14, 30,0.22)" stroke="#7A0E1E"/>
-          <rect x="142" y="18" width="30" height="102" fill="rgba(24,24,27,0.12)" stroke="currentColor"/>
-          <rect x="194" y="42" width="34" height="78" fill="rgba(21,128,61,0.18)" stroke="#15803d"/>
-          <rect x="248" y="24" width="30" height="96" fill="rgba(122, 14, 30,0.18)" stroke="#9E1428"/>
-          <text x="86" y="132" font-family="Fira Code,monospace" font-size="8.5" fill="#7A0E1E">MHR-140 (+140m)</text>
+        skyline: `<svg ${SVG_COMMON}>${SVG_ARROW}
+          <line x1="28" y1="120" x2="292" y2="120" stroke="var(--muted)" stroke-width="1"/>
+          <rect x="42" y="58" width="28" height="62" rx="2" fill="var(--ag-accent-soft)" stroke="var(--muted)"/>
+          <rect x="88" y="32" width="32" height="88" rx="2" fill="var(--ag-accent-soft)" stroke="var(--accent)" stroke-width="1.8"/>
+          <rect x="142" y="18" width="30" height="102" rx="2" fill="rgba(182,139,92,0.18)" stroke="var(--brass)"/>
+          <rect x="194" y="42" width="34" height="78" rx="2" fill="rgba(22,101,52,0.18)" stroke="var(--sage)"/>
+          <rect x="248" y="24" width="30" height="96" rx="2" fill="var(--ag-accent-soft)" stroke="var(--muted)"/>
+          <text x="104" y="135" text-anchor="middle" font-family="Fira Code,monospace" font-size="8.5" font-weight="600" fill="var(--accent)">1:1 Skyline Benchmark</text>
         </svg>`,
-        radar: `<svg ${SVG_COMMON}>
-          <polygon points="160,18 228,58 202,118 118,118 92,58" stroke="currentColor" stroke-opacity="0.3" fill="none"/>
-          <polygon points="160,36 206,64 190,104 130,104 114,64" stroke="#7A0E1E" stroke-width="1.8" fill="rgba(122, 14, 30,0.18)"/>
-          <text x="136" y="14" font-family="Fira Code,monospace" font-size="8.5" fill="currentColor">0-100 Normalized Radar</text>
+        radar: `<svg ${SVG_COMMON}>${SVG_ARROW}
+          <polygon points="160,20 228,60 202,120 118,120 92,60" stroke="var(--muted)" stroke-opacity="0.45" fill="none"/>
+          <polygon points="160,38 206,66 190,106 130,106 114,66" stroke="var(--accent)" stroke-width="1.8" fill="var(--ag-accent-soft)"/>
+          <text x="160" y="14" text-anchor="middle" font-family="Fira Code,monospace" font-size="8.5" fill="var(--ink)">0–100 Multi-Criteria Radar</text>
         </svg>`
       };
 
@@ -1674,8 +1685,11 @@
       simFrameEl.addEventListener("load", () => {
         if (simLoadingEl) simLoadingEl.classList.remove("visible");
         const pTab = simFrameEl.dataset.pendingTab;
-        if (pTab && simFrameEl.contentWindow) {
-          try { simFrameEl.contentWindow.postMessage({ type: "strata-tab", tab: pTab }, POST_ORIGIN); } catch (_) {}
+        if (simFrameEl.contentWindow) {
+          if (pTab) {
+            try { simFrameEl.contentWindow.postMessage({ type: "strata-tab", tab: pTab }, POST_ORIGIN); } catch (_) {}
+          }
+          try { simFrameEl.contentWindow.postMessage({ type: "strata-hydrate-project" }, POST_ORIGIN); } catch (_) {}
         }
         syncTheme();
       });
@@ -1827,7 +1841,7 @@
           quizAcc.style.display = "block";
           quizAcc.open = false;
           const passedPreviously = !!quizMap[mod.id];
-          quizCard.innerHTML = `<p style="font-weight:600;margin-bottom:6px;">${esc(mod.quiz.q)}</p><div class="quiz-opts">${mod.quiz.options.map((opt, idx) => `<button type="button" class="quiz-opt${passedPreviously && idx === mod.quiz.answer ? ' correct' : ''}" data-qidx="${idx}">${esc(opt)}</button>`).join("")}</div><div class="quiz-feedback${passedPreviously ? ' correct' : ''}" id="quizFeedback" style="display:${passedPreviously ? 'block' : 'none'};">${passedPreviously ? esc(mod.quiz.explain) : ''}</div>`;
+          quizCard.innerHTML = `<p style="font-weight:600;margin-bottom:6px;">${esc(mod.quiz.q)}</p><div class="quiz-opts">${mod.quiz.options.map((opt, idx) => `<button type="button" class="quiz-opt${passedPreviously && idx === mod.quiz.answer ? ' correct' : ''}" data-qidx="${idx}">${esc(opt)}</button>`).join("")}</div><div class="quiz-feedback${passedPreviously ? ' correct' : ''}" id="quizFeedback" role="status" aria-live="polite" style="display:${passedPreviously ? 'block' : 'none'};">${passedPreviously ? esc(mod.quiz.explain) : ''}</div>`;
           quizCard.querySelectorAll(".quiz-opt").forEach(btn => {
             btn.addEventListener("click", () => {
               const chosen = parseInt(btn.dataset.qidx, 10);
@@ -1986,10 +2000,20 @@
         }
         if (!p || !p.computed) { bar.style.display = "none"; return; }
         const c = p.computed;
-        const badgeCol = c.farPass ? "#15803d" : "#dc2626";
+        const badgeCol = c.farPass ? "#166534" : "#B91C1C";
+        const chId = CURRICULUM[activeModIdx] ? CURRICULUM[activeModIdx].id : "1";
+        const chContext = {
+          "2": `Cap ${c.farCap === null ? "Unlimited" : c.farCap} · ${c.dcr || ""}`,
+          "3": `${c.ntg || 84}% NTG · ${c.leaseSpanM || 11.2} m lease span`,
+          "4": `IS 16700 H/500 = ${Math.round((Number(c.crownH) || 140) * 2)} mm · H/B ${c.slenderness || "—"}`,
+          "5": `${c.refugeCount || 2} refuge flr(s) · ${c.compartments || 3} B1/B2 zones`,
+          "6": `Facade: ${p.facade || "fins"} · Form: ${p.form || "stepped"}`,
+          "7": `A1–A5 ${c.a1a5} kg/m² (${c.a1a5 <= 350 ? "LETI OK" : "Trim CO₂"})`,
+          "8": `Compare +${c.crownH} m vs precedents`
+        }[chId] || "";
         bar.style.display = "flex";
         bar.innerHTML =
-          `<div><strong style="color:var(--accent);">Your Tower:</strong> ${esc(p.name || "Custom Tower")} · ${esc(c.cityName)} · ${p.floors}F (+${c.crownH} m) · <span style="font-weight:700;color:${badgeCol};">FAR ${c.far}</span>${activeModIdx > 0 ? ' <span style="color:var(--muted);">· Reference lab on right</span>' : ''}</div>` +
+          `<div><strong style="color:var(--accent);">Your Tower:</strong> ${esc(p.name || "Custom Tower")} · ${esc(c.cityName)} · ${p.floors}F (+${c.crownH} m) · <span style="font-weight:700;color:${badgeCol};">FAR ${c.far}</span>${chContext ? ` <span style="color:var(--muted);">· ${esc(chContext)}</span>` : ''}</div>` +
           `<a href="studio.html" style="font-weight:700;color:var(--accent);text-decoration:underline;white-space:nowrap;">Edit in Studio &rarr;</a>`;
       }
 

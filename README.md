@@ -1,34 +1,48 @@
-# India High-Rise & Mixed-Use Engineering Workbench
+![Strata India — Mixed-Use High-Rise Studio](assets/og-card.png)
 
-A browser-based technical reference and parametric feasibility tool for **mixed-use high-rise buildings with multi-level underground parking across 10 major Indian metropolitan & commercial hubs**.
+# Strata India — Mixed-Use High-Rise Studio & Engineering Workbench
 
-Built for **architects, structural/MEP/facade engineers, urban planners, and architecture/engineering students** to quickly cross-check Indian codes, climate envelopes, wind/seismic zones, basement excavation systems, and whole-life carbon trade-offs in one zero-dependency web app.
+An interactive, zero-backend browser workbench for **mixed-use high-rise architecture, Indian city code feasibility, CAD/BIM interoperability, facade climate physics, and whole-life carbon** across **11 major Indian metropolitan hubs** (plus custom rules).
+
+Built for **architects, structural/MEP/facade engineers, urban planners, and learners** to design or import a tower, test NBC 2016 / IS 16700 / ECBC 2017 / RPwD 2021 rules, optimize carbon with Harness², and export 1:1 SI meter deliverables directly in the browser.
 
 ---
 
-## 10 Covered Indian Cities & Jurisdictions
+## Core Modules
+
+| Surface | Entry File | What You Can Do |
+|---|---|---|
+| **Home Hub** | `index.html` | Interactive 3D stratum massing preview synced to your active tower, 8-chapter learning path, and progress tracking. |
+| **Tower Creation Studio** | `studio.html` | Design manually or drop **`.DXF`**, **`.IFC`**, **`.3DM`**, **`.OBJ`**, **`.GLB`**, or **`.strata.json`** files. Includes live **NBC 2016 / IS 16700 / ECBC / RPwD Red-Team checks**, **Harness² Propose–Probe–Compose Optimizer** + Experience Ledger, and **ISO 19650 (S0 / P01)** 1:1 meter exports (`.GLB`, `.OBJ`, `.DXF` plan, `.SVG` sheet, `.strata.json`, and **Print / PDF Feasibility Dossier**). |
+| **8-Chapter Guided Course** | `module.html` | Action-first split-screen tutorial pairing Plain-English & Engineer modes, theme-adaptive editorial diagrams, interactive checklists, and live 3D labs. |
+| **11-City Feasibility Calculator** | `calculator.html` | Compare road-width FAR caps, IS 875 crown wind suction, ECBC 2017 SHGC/SEF shading, and EN 15978 A1–A5 carbon across 11 Indian cities. |
+| **18 Interactive Labs** | `simulators.html` | Direct access to all 3D/2D simulators (core stacking, L17 outriggers, L04 transfer trusses, deep excavation, MEP pressure breaks, 12 ACH basement smoke, DSF daylight, Glaser monsoon condensation, unitized firestop drift, BIPV/ZLD, and 1:1 precedent skyline), auto-synced to your active tower. |
+| **Governing Codes Reference** | `codes.html` | Searchable reference for NBC 2016, IS 875/1893/16700, ECBC 2017, RPwD 2021, EN 15978, ISO 19650, and municipal DCRs. |
+
+---
+
+## 11 Covered Indian Cities & Jurisdictions
 
 | City / Region | Governing DCR / Authority | ECBC Climate | IS 1893 Seismic | IS 875 Wind ($V_b$) | Typical Subsurface / 2B Retaining Driver |
 |---|---|---|---|---|---|
 | **Mumbai** | DCPR 2034 (MCGM) | Warm-Humid | Zone III (`0.16`) | `44 m/s` | High GWT, marine clay / basalt — D-wall + tension piles |
-| **Delhi NCR** | MPD / DDA · Haryana BC · Noida | Composite | **Zone IV (`0.24`)** | `47 m/s` | Yamuna alluvium / Aravalli rock — ductile detailing & shoring |
+| **Delhi NCR** | MPD 2041 · DDA | Composite | **Zone IV (`0.24`)** | `47 m/s` | Yamuna alluvium / Aravalli rock — ductile detailing & shoring |
 | **Ahmedabad / GIFT** | CGDCR 2017 (AUDA/AMC) · GIFT | Hot-Dry | Zone III (`0.16`) | `39 m/s` | Sabarmati alluvium — secant/D-wall + strict SHGC shading |
 | **Hyderabad** | GO 168 (GHMC / HMDA) | Composite | Zone II (`0.10`) | `44 m/s` | Deccan granite — rock-anchored cut; unlimited FAR (setback-capped) |
-| **Bengaluru** | RMP 2015 (BBMP / BDA) | Temperate | Zone II (`0.10`) | `33 m/s` | Red laterite / gneiss — AAI funnels, Nala buffers, passive cooling |
-| **Pune** | UDCPR 2020 (PMC / PMRDA) | Moderate/Comp. | Zone III (`0.16`) | `39 m/s` | Deccan basalt — contiguous piles / rock cut + TOD FAR |
+| **Bengaluru** | RMP 2015 (BBMP / BDA) | Temperate | Zone II (`0.10`) | `33 m/s` | Red laterite / gneiss — AAI funnels, lake buffers, passive cooling |
+| **Pune** | UDCPR 2020 (PMC / PMRDA) | Warm-Humid | Zone III (`0.16`) | `39 m/s` | Deccan basalt — contiguous piles / rock cut + TOD FAR |
 | **Chennai** | TNCDBR 2019 (CMDA) | Warm-Humid | Zone III (`0.16`) | **`50 m/s`** | Coastal marine clay/sand — cyclonic wind + D-wall + uplift |
 | **Kolkata** | KMC Rules / NKDA (New Town) | Warm-Humid | Zone III (`0.16`) | **`50 m/s`** | Soft Gangetic alluvial clay — deep friction piles + D-wall |
-| **Chandigarh / Mohali** | UT Rules (Heritage) · GMADA | Composite | **Zone IV (`0.24`)** | `47 m/s` | Shivalik alluvium — UT height caps vs Mohali high-rise corridors |
+| **Gurugram** | HBC 2017 · GMDA TOD | Composite | **Zone IV (`0.24`)** | `47 m/s` | Aravalli quartzite / sandy silt — secant piles + tiebacks |
+| **Chandigarh / Mohali** | CBR 2017 · GMADA | Composite | **Zone IV (`0.24`)** | `47 m/s` | Shivalik alluvium — UT height caps vs Mohali high-rise corridors |
 | **Kochi** | KMBR 2019 (Kerala) | Warm-Humid | Zone III (`0.16`) | `39 m/s` | Soft marine clay / laterite — deep piling & monsoon uplift |
 
 ---
 
-## What's Inside `index.html`
+## Verification & Quality Gates
 
-- **10-City Technical Switcher:** Compare local DCR ceilings, climate zones, seismic zones (II/III/IV), basic wind speeds (`33–50 m/s`), geotechnical profiles, and statutory triggers (`EIA 8(a)/8(b)`, `AAI NOCAS`, `CRZ`, `HRC/STC`).
-- **Parametric Code, Wind & Basement Calculator:** Adjust plot area, road width, storeys, podium footprint, and basement depth to compute live FAR utilization, total BUA, `IS 875 Pt 3` crown wind suction, `NBC 2016 Part 4 Cl. 4.5.2` `≤ 3,000 m²` basement fire compartmentation, and `12 ACH` fire smoke extraction.
-- **Interactive SVG Section & Fire-Tender Site Diagram:** Scale-reactive elevation showing podium, transfer/refuge zones, sky-lobby/outrigger, and 2-level basement excavation with hydrostatic uplift advisory.
-- **Envelope (ECBC 2017) & Embodied Carbon (EN 15978 / LETI 2030) Quick-Lab:** Live WWR/SHGC/overhang screening and concrete/steel mix carbon benchmarking (`OPC` vs `GGBS/LC³` + `Green EAF`).
+- `node scripts/verify_workbench.mjs . --public` — checks JS syntax, broken links, zero blue hex leaks, zero `transition: all`, WCAG landmarks, `rel="noopener"`, and public mirror sanitization.
+- `node scripts/e2e_headless_check.mjs .` — headless Chromium CDP smoke test verifying zero runtime errors, Studio Harness² & CAD/BIM exports (`.glb`, `.obj`, `.dxf`, `.svg`, `.strata.json`), and cross-page `localStorage` project hydration.
 
 ---
 
@@ -37,7 +51,7 @@ Built for **architects, structural/MEP/facade engineers, urban planners, and arc
 - **NBC 2016 (`SP 7:2016`)** — Parts 3, 4 (Fire & Life Safety), 8 (Building Services)
 - **ECBC 2017 (BEE)** — Prescriptive Envelope, SHGC/SEF, HVAC COP/IPLV
 - **IS Structural Codes** — `IS 456:2000`, `IS 800:2007`, `IS 875 (Pt 3):2015`, `IS 1893:2016`, `IS 13920:2016`, `IS 16700:2017`, `IS 2911`
-- **Accessibility** — RPwD Act 2016 & MoHUA Harmonised Guidelines 2021
+- **Accessibility & BIM** — RPwD Act 2016, MoHUA 2021, ISO 19650-2 (UK NA 2021)
 - **Carbon & Sustainability** — EN 15978, LETI 2030, IGBC, GRIHA, LEED v4.1
 
 ---
@@ -46,6 +60,4 @@ Built for **architects, structural/MEP/facade engineers, urban planners, and arc
 
 All rights reserved. See [LICENSE](LICENSE) for full terms.
 
-This repository and its interactive visualizers are provided for **personal viewing and educational review only**. Copying, modifying, redistributing, re-hosting, or selling any portion of the code, diagrams, or documentation without prior written permission from the copyright holder is strictly prohibited.
-
-> **Disclaimer:** This tool is a preliminary engineering & architectural design aid. Always verify final statutory submissions with local municipal authorities, licensed structural/MEP engineers, and the latest state DCR amendments.
+> **Disclaimer:** This tool is a preliminary engineering & architectural design aid (`S0 / P01 — NOT FOR CONSTRUCTION`). Always verify final statutory submissions with local municipal authorities, licensed structural/MEP/fire engineers, and the latest state DCR amendments.

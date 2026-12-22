@@ -4,6 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Strata India — Design Your Mixed-Use High-Rise</title>
+<meta name="description" content="Build a mixed-use high-rise for 11 Indian cities from scratch or upload CAD/IFC/3DM models, test NBC 2016 &amp; ECBC compliance, and export GLB, DXF, and PDF dossiers.">
+<meta property="og:title" content="Strata India — Mixed-Use High-Rise Feasibility &amp; Tectonics Studio">
+<meta property="og:description" content="Parametric Indian high-rise studio, 11-city feasibility calculator, 8-chapter guided course, and 18 interactive 3D/2D labs.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -34,12 +40,12 @@
     --surface-2: rgba(34, 16, 22, 0.86);
     --text: #F6ECEE;
     --muted: #B89EA4;
-    --accent: #D9384F;
+    --accent: #F06477;
     --accent-deep: #8C1124;
-    --accent-soft: rgba(217, 56, 79, 0.18);
+    --accent-soft: rgba(240, 100, 119, 0.18);
     --brass: #D4A874;
     --border: rgba(246, 210, 216, 0.11);
-    --border-strong: rgba(217, 56, 79, 0.36);
+    --border-strong: rgba(240, 100, 119, 0.36);
     --glass-rim: rgba(255, 210, 218, 0.14);
     --glass-shadow: 0 24px 56px rgba(0, 0, 0, 0.56), inset 0 1px 0 var(--glass-rim);
   }
@@ -311,7 +317,7 @@
       </div>
       <div class="hero-stats">
         <div class="hero-stat"><div class="stat-v">Your Tower</div><div class="stat-k">Manual or CAD/IFC/3DM</div></div>
-        <div class="hero-stat"><div class="stat-v">10 Cities</div><div class="stat-k">+ Custom City Rules</div></div>
+        <div class="hero-stat"><div class="stat-v">11 Cities</div><div class="stat-k">+ Custom City Rules</div></div>
         <div class="hero-stat"><div class="stat-v">5 Forms</div><div class="stat-k">Aesthetics + Climate</div></div>
         <div class="hero-stat"><div class="stat-v">19 Labs</div><div class="stat-k">Plain English &amp; Pro</div></div>
       </div>
@@ -352,12 +358,12 @@
       </div>
 
       <div class="layer-rail" id="layerRail" role="tablist" aria-label="Select Tower Layer">
-        <button type="button" class="layer-chip" data-layer="0" onclick="selectStratum(0)">B2–B1</button>
-        <button type="button" class="layer-chip" data-layer="1" onclick="selectStratum(1)">Podium</button>
-        <button type="button" class="layer-chip" data-layer="2" onclick="selectStratum(2)">L04 Deck</button>
-        <button type="button" class="layer-chip" data-layer="3" onclick="selectStratum(3)">L05–16</button>
-        <button type="button" class="layer-chip active" data-layer="4" onclick="selectStratum(4)">L17 Sky</button>
-        <button type="button" class="layer-chip" data-layer="5" onclick="selectStratum(5)">L18–32</button>
+        <button type="button" class="layer-chip" role="tab" aria-selected="false" tabindex="-1" data-layer="0" onclick="selectStratum(0)">B2–B1</button>
+        <button type="button" class="layer-chip" role="tab" aria-selected="false" tabindex="-1" data-layer="1" onclick="selectStratum(1)">Podium</button>
+        <button type="button" class="layer-chip" role="tab" aria-selected="false" tabindex="-1" data-layer="2" onclick="selectStratum(2)">L04 Deck</button>
+        <button type="button" class="layer-chip" role="tab" aria-selected="false" tabindex="-1" data-layer="3" onclick="selectStratum(3)">L05–16</button>
+        <button type="button" class="layer-chip active" role="tab" aria-selected="true" tabindex="0" data-layer="4" onclick="selectStratum(4)">L17 Sky</button>
+        <button type="button" class="layer-chip" role="tab" aria-selected="false" tabindex="-1" data-layer="5" onclick="selectStratum(5)">L18–32</button>
       </div>
 
       <div class="iso-readout">
@@ -441,10 +447,22 @@ function selectStratum(idx) {
   document.getElementById("isoSub").textContent = s.sub;
   document.getElementById("isoJumpBtn").href = s.href;
   document.querySelectorAll(".iso-prism").forEach(el => el.classList.toggle("selected", Number(el.dataset.idx) === idx));
-  document.querySelectorAll(".layer-chip").forEach(el => el.classList.toggle("active", Number(el.dataset.layer) === idx));
+  document.querySelectorAll(".layer-chip").forEach(el => {
+    const on = Number(el.dataset.layer) === idx;
+    el.classList.toggle("active", on);
+    el.setAttribute("aria-selected", String(on));
+    el.tabIndex = on ? 0 : -1;
+  });
   if (typeof window.highlightThreeStratum === "function") window.highlightThreeStratum(idx);
 }
 window.selectStratum = selectStratum;
+const layerChips = Array.from(document.querySelectorAll("#layerRail .layer-chip"));
+layerChips.forEach((chip, i) => {
+  chip.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") { e.preventDefault(); const n = (i + 1) % layerChips.length; selectStratum(n); layerChips[n].focus(); }
+    else if (e.key === "ArrowLeft") { e.preventDefault(); const n = (i - 1 + layerChips.length) % layerChips.length; selectStratum(n); layerChips[n].focus(); }
+  });
+});
 
 function toggleExplode() {
   isExploded = !isExploded;

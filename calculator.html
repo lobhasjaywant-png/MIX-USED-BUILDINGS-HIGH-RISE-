@@ -3,7 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Strata India — 10-City Tower Feasibility Calculator</title>
+<title>Strata India — 11-City Tower Feasibility Calculator</title>
+<meta name="description" content="Compare FAR, road-width limits, IS 875 wind suction, ECBC 2017 shading, and EN 15978 carbon across 11 Indian cities live in 3D.">
+<meta property="og:title" content="Strata India — 11-City Tower Feasibility Calculator">
+<meta property="og:description" content="Interactive Indian high-rise FAR, wind, ECBC SHGC, and whole-life carbon feasibility calculator.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -23,11 +29,11 @@
     --border-strong: rgba(42, 14, 19, 0.18);
     --glass-rim: rgba(255, 255, 255, 0.85);
     --glass-shadow: 0 18px 42px rgba(42, 8, 14, 0.10), inset 0 1px 0 var(--glass-rim);
-    --pass: #15803d;
-    --pass-bg: rgba(21, 128, 61, 0.11);
-    --warn: #b45309;
-    --warn-bg: rgba(180, 83, 9, 0.11);
-    --fail: #b91c1c;
+    --pass: #166534;
+    --pass-bg: rgba(22, 101, 52, 0.11);
+    --warn: #92400E;
+    --warn-bg: rgba(146, 64, 14, 0.11);
+    --fail: #B91C1C;
     --fail-bg: rgba(185, 28, 28, 0.11);
     --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
     --font-display: 'Outfit', system-ui, sans-serif;
@@ -40,8 +46,8 @@
     --surface-solid: #1B0F12;
     --text: #F6ECEE;
     --muted: #B89EA4;
-    --accent: #D9384F;
-    --accent-soft: rgba(217, 56, 79, 0.16);
+    --accent: #F06477;
+    --accent-soft: rgba(240, 100, 119, 0.16);
     --border: rgba(255, 255, 255, 0.11);
     --border-strong: rgba(255, 255, 255, 0.22);
     --glass-rim: rgba(255, 255, 255, 0.16);
@@ -204,11 +210,11 @@
   </header>
 </div>
 
-<main>
+<main id="mainContent">
   <section class="glass-panel">
     <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
       <div>
-        <h1>10-City Tower Feasibility Calculator</h1>
+        <h1>11-City Tower Feasibility Calculator</h1>
         <p style="color:var(--muted);font-size:0.94rem;margin-top:4px;">Pick an Indian city and adjust plot size, floors, and basements to test FAR, height, and parking rules live in 3D.</p>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
@@ -219,7 +225,7 @@
 
     <div class="city-strip" id="cityGrid"></div>
 
-    <div class="verdict-banner pass" id="verdictBanner">Checking city rules...</div>
+    <div class="verdict-banner pass" id="verdictBanner" role="status" aria-live="polite">Checking city rules...</div>
 
     <div class="metric-strip">
       <div class="metric-item"><div class="metric-v" id="heroGfa">56,420 m²</div><div class="metric-k">Total Floor Area (GFA)</div></div>
@@ -231,22 +237,22 @@
     <div class="calc-grid">
       <div class="controls">
         <div class="ctrl">
-          <div class="ctrl-head"><span>Plot Area (Site Size)</span><span class="ctrl-val" id="vPlot">10,450 m²</span></div>
+          <div class="ctrl-head"><label for="sPlot">Plot Area (Site Size)</label><span class="ctrl-val" id="vPlot">10,450 m²</span></div>
           <div class="ctrl-sub">Total land area available before setbacks</div>
           <input type="range" id="sPlot" min="3000" max="25000" step="250" value="10450">
         </div>
         <div class="ctrl">
-          <div class="ctrl-head"><span>Floors Above Ground</span><span class="ctrl-val" id="vFloors">32 F (137.4 m)</span></div>
+          <div class="ctrl-head"><label for="sFloors">Floors Above Ground</label><span class="ctrl-val" id="vFloors">32 F (137.4 m)</span></div>
           <div class="ctrl-sub">Includes lower retail podium + office tower above</div>
           <input type="range" id="sFloors" min="10" max="55" step="1" value="32">
         </div>
         <div class="ctrl">
-          <div class="ctrl-head"><span>Underground Parking Levels</span><span class="ctrl-val" id="vBase">2 Levels (-9.2 m)</span></div>
+          <div class="ctrl-head"><label for="sBase">Underground Parking Levels</label><span class="ctrl-val" id="vBase">2 Levels (-9.2 m)</span></div>
           <div class="ctrl-sub">More levels add excavation cost &amp; groundwater uplift</div>
           <input type="range" id="sBase" min="1" max="4" step="1" value="2">
         </div>
         <div class="ctrl">
-          <div class="ctrl-head"><span>Abutting Road Width</span><span class="ctrl-val" id="vRoad">30 m</span></div>
+          <div class="ctrl-head"><label for="sRoad">Abutting Road Width</label><span class="ctrl-val" id="vRoad">30 m</span></div>
           <div class="ctrl-sub">Wider roads unlock higher Floor Area Ratio (FAR) in Indian cities</div>
           <input type="range" id="sRoad" min="15" max="60" step="3" value="30">
         </div>
@@ -295,47 +301,47 @@
       <summary>Show Advanced Engineer Controls (Plate Size, Solar Shading, Carbon Mix &amp; 10-City Table)</summary>
       <div class="adv-grid">
         <div class="ctrl">
-          <div class="ctrl-head"><span>Typical Tower Plate (m²)</span><span class="ctrl-val" id="vPlate">1,550 m²</span></div>
+          <div class="ctrl-head"><label for="sPlate">Typical Tower Plate (m²)</label><span class="ctrl-val" id="vPlate">1,550 m²</span></div>
           <input type="range" id="sPlate" min="800" max="3200" step="50" value="1550">
         </div>
         <div class="ctrl">
-          <div class="ctrl-head"><span>Basement Plot Coverage</span><span class="ctrl-val" id="vBCov">80%</span></div>
+          <div class="ctrl-head"><label for="sBCov">Basement Plot Coverage</label><span class="ctrl-val" id="vBCov">80%</span></div>
           <input type="range" id="sBCov" min="50" max="85" step="5" value="80">
         </div>
         <div class="ctrl">
-          <div class="ctrl-head"><span>Window-to-Wall Ratio (WWR)</span><span class="ctrl-val" id="vWwr">35%</span></div>
+          <div class="ctrl-head"><label for="sWwr">Window-to-Wall Ratio (WWR)</label><span class="ctrl-val" id="vWwr">35%</span></div>
           <input type="range" id="sWwr" min="20" max="60" step="1" value="35">
         </div>
         <div class="ctrl">
-          <div class="ctrl-head"><span>Glazing SHGC</span><span class="ctrl-val" id="vShgc">0.28</span></div>
+          <div class="ctrl-head"><label for="sShgc">Glazing SHGC</label><span class="ctrl-val" id="vShgc">0.28</span></div>
           <input type="range" id="sShgc" min="0.18" max="0.55" step="0.01" value="0.28">
         </div>
         <div class="ctrl">
-          <div class="ctrl-head"><span>Shading Projection Factor</span><span class="ctrl-val" id="vPf">0.55</span></div>
+          <div class="ctrl-head"><label for="sPf">Shading Projection Factor</label><span class="ctrl-val" id="vPf">0.55</span></div>
           <input type="range" id="sPf" min="0.0" max="1.00" step="0.05" value="0.55">
         </div>
         <div class="ctrl">
-          <div class="ctrl-head"><span>Facade Orientation</span><span class="ctrl-val" id="vOri">West</span></div>
+          <div class="ctrl-head"><label for="sOri">Facade Orientation</label><span class="ctrl-val" id="vOri">West</span></div>
           <select id="sOri"><option value="West" selected>West</option><option value="South">South</option><option value="East">East</option><option value="North">North</option></select>
         </div>
         <div class="ctrl">
-          <div class="ctrl-head"><span>Shading Geometry</span><span class="ctrl-val" id="vShadeType">Overhang + Fins</span></div>
+          <div class="ctrl-head"><label for="sShadeType">Shading Geometry</label><span class="ctrl-val" id="vShadeType">Overhang + Fins</span></div>
           <select id="sShadeType"><option value="OH+Fin" selected>Overhang + Fins</option><option value="OH">Overhang Only</option><option value="Fin">Side Fins Only</option></select>
         </div>
         <div class="ctrl">
-          <div class="ctrl-head"><span>Substructure Concrete</span></div>
+          <div class="ctrl-head"><label for="sSubMix">Substructure Concrete</label></div>
           <select id="sSubMix"><option value="ggbs50" selected>50% GGBS Blended</option><option value="ggbs70">70% GGBS Low-Carbon</option><option value="opc">100% OPC Baseline</option></select>
         </div>
         <div class="ctrl">
-          <div class="ctrl-head"><span>Superstructure Concrete</span></div>
+          <div class="ctrl-head"><label for="sSupMix">Superstructure Concrete</label></div>
           <select id="sSupMix"><option value="ggbs50" selected>50% GGBS / LC3</option><option value="opc">100% OPC Baseline</option></select>
         </div>
         <div class="ctrl">
-          <div class="ctrl-head"><span>Structural Steel &amp; Rebar</span></div>
+          <div class="ctrl-head"><label for="sSteel">Structural Steel &amp; Rebar</label></div>
           <select id="sSteel"><option value="eaf" selected>Green Scrap EAF</option><option value="bof">Virgin BOF Steel</option></select>
         </div>
         <div class="ctrl">
-          <div class="ctrl-head"><span>BIPV Spandrel Coverage</span><span class="ctrl-val" id="vBipv">60% S/E/W</span></div>
+          <div class="ctrl-head"><label for="sBipv">BIPV Spandrel Coverage</label><span class="ctrl-val" id="vBipv">60% S/E/W</span></div>
           <input type="range" id="sBipv" min="0" max="80" step="10" value="60">
         </div>
       </div>
@@ -368,6 +374,7 @@ const CITIES = [
   { id: "pune", name: "Pune", dcr: "UDCPR 2020 (PMC)", farMax: 4.00, farNote: "TOD cap 3.0–4.0 (+ancillary)", climate: "Warm-Humid", lat: 18.52, seismic: "Zone III", z: 0.16, wind: 39, k4: 1.00, geotech: "Weathered to hard Deccan basalt", retaining: "Rock-Anchored Cut / Piles", trigger: "Warm-Humid · Lohegaon AAI Funnel", shgcMax: 0.27, epiTarget: 84 },
   { id: "chennai", name: "Chennai", dcr: "TNCDBR 2019 (CMDA)", farMax: 4.875, farNote: "3.25 + 50% Rule 49 Premium", climate: "Warm-Humid", lat: 13.08, seismic: "Zone III", z: 0.16, wind: 50, k4: 1.00, geotech: "Coastal marine clay & high GWT", retaining: "800 mm D-Wall + Uplift Piles", trigger: "50 m/s Cyclone · <15°N North SHGC", shgcMax: 0.27, epiTarget: 94 },
   { id: "kolkata", name: "Kolkata", dcr: "KMC / NKDA", farMax: 3.50, farNote: "KMC 2.75–3.00 · NKDA up to 4.0", climate: "Warm-Humid", lat: 22.57, seismic: "Zone III", z: 0.16, wind: 50, k4: 1.00, geotech: "Soft Gangetic alluvial clay", retaining: "Deep D-Wall + Friction Piles", trigger: "50 m/s Cyclone · Deep Settlement", shgcMax: 0.27, epiTarget: 93 },
+  { id: "gurugram", name: "Gurugram", dcr: "HBC 2017 · TOD", farMax: 3.50, farNote: "Base 1.75 · TOD Comm. up to 3.50", climate: "Composite", lat: 28.46, seismic: "Zone IV", z: 0.24, wind: 47, k4: 1.00, geotech: "Aravalli quartzite / sandy silt", retaining: "Secant Pile Wall + Tiebacks", trigger: "Seismic Zone IV · GMDA / AAI", shgcMax: 0.27, epiTarget: 94 },
   { id: "chandigarh", name: "Chandigarh / Mohali", dcr: "CBR 2017 · GMADA", farMax: 3.50, farNote: "UT ≤2.0 · Mohali 3.0–3.5+", climate: "Composite", lat: 30.73, seismic: "Zone IV", z: 0.24, wind: 47, k4: 1.00, geotech: "Shivalik sandy-clay alluvium", retaining: "Secant Pile Wall + Tiebacks", trigger: "UT Heritage vs Mohali High-Rise", shgcMax: 0.27, epiTarget: 88 },
   { id: "kochi", name: "Kochi", dcr: "KMBR 2019 (Kerala)", farMax: 4.00, farNote: "Base 3.00 · Max 4.00 w/ Fee", climate: "Warm-Humid", lat: 9.93, seismic: "Zone III", z: 0.16, wind: 39, k4: 1.00, geotech: "Soft marine clay / backwater", retaining: "Deep Piles + D-Wall + Anchors", trigger: "CRZ Backwater · <15°N North SHGC", shgcMax: 0.27, epiTarget: 91 }
 ];
@@ -659,6 +666,15 @@ try {
     setVal("sFloors", sp.floors);
     setVal("sPlate", sp.plate);
     setVal("sBase", sp.basements);
+    if (sp.concrete) {
+      const sub = document.getElementById("sSubMix"), sup = document.getElementById("sSupMix");
+      if (sub) sub.value = sp.concrete === "opc" ? "opc" : (sp.concrete === "lc3" ? "ggbs70" : "ggbs50");
+      if (sup) sup.value = sp.concrete === "opc" ? "opc" : "ggbs50";
+    }
+    if (sp.steelZld) {
+      const st = document.getElementById("sSteel");
+      if (st) st.value = sp.steelZld === "eaf" ? "eaf" : "bof";
+    }
   }
 } catch (_) {}
 

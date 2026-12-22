@@ -4,6 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Strata India — Step 1: Create or Import Your Mixed-Use Tower</title>
+<meta name="description" content="Design a mixed-use high-rise for 11 Indian cities, upload CAD/IFC/3DM models, run NBC 2016 &amp; LETI 2030 checks, and export GLB, OBJ, DXF, SVG, and PDF dossiers.">
+<meta property="og:title" content="Strata India — Mixed-Use High-Rise Creation Studio">
+<meta property="og:description" content="Parametric Indian high-rise feasibility, Harness² optimization, CAD/BIM import &amp; GLB/DXF/PDF export.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -25,9 +31,9 @@
     --border-strong: rgba(122, 14, 30, 0.30);
     --glass-rim: rgba(255, 255, 255, 0.92);
     --glass-shadow: 0 18px 44px rgba(42, 8, 14, 0.08), inset 0 1px 0 var(--glass-rim);
-    --pass: #15803D; --pass-bg: rgba(21, 128, 61, 0.11);
-    --warn: #B45309; --warn-bg: rgba(180, 83, 9, 0.11);
-    --fail: #DC2626; --fail-bg: rgba(220, 38, 38, 0.11);
+    --pass: #166534; --pass-bg: rgba(22, 101, 52, 0.11);
+    --warn: #92400E; --warn-bg: rgba(146, 64, 14, 0.11);
+    --fail: #B91C1C; --fail-bg: rgba(185, 28, 28, 0.11);
     --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
     --font-display: 'Outfit', system-ui, sans-serif;
     --font-mono: 'Fira Code', monospace;
@@ -39,12 +45,12 @@
     --surface-solid: #1B0F12;
     --text: #F6ECEE;
     --muted: #B89EA4;
-    --accent: #D9384F;
+    --accent: #F06477;
     --accent-deep: #8C1124;
-    --accent-soft: rgba(217, 56, 79, 0.18);
+    --accent-soft: rgba(240, 100, 119, 0.18);
     --brass: #D4A874;
     --border: rgba(246, 210, 216, 0.12);
-    --border-strong: rgba(217, 56, 79, 0.38);
+    --border-strong: rgba(240, 100, 119, 0.38);
     --glass-rim: rgba(255, 210, 218, 0.14);
     --glass-shadow: 0 22px 54px rgba(0, 0, 0, 0.56), inset 0 1px 0 var(--glass-rim);
     --pass: #4ADE80; --pass-bg: rgba(74, 222, 128, 0.14);
@@ -242,11 +248,53 @@
   .score-d { font-size: 0.74rem; color: var(--muted); margin-top: 2px; line-height: 1.35; }
 
   .save-footer {
-    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    display: flex; flex-direction: column; gap: 10px;
     padding: 13px 16px; border-radius: 16px; background: var(--surface); border: 1px solid var(--border-strong);
   }
+  .save-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
   .save-note { font-size: 0.82rem; color: var(--muted); }
   .save-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .export-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    padding-top: 10px; border-top: 1px dashed var(--border);
+  }
+  .export-label { font-family: var(--font-mono); font-size: 0.69rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); }
+  .export-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+  .redteam-drawer { padding: 11px 14px; border-radius: 14px; }
+  .redteam-drawer > summary {
+    cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    font-family: var(--font-mono); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--accent);
+  }
+  .redteam-drawer > summary::-webkit-details-marker { display: none; }
+  .rt-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; margin-top: 10px; }
+  .rt-item { padding: 9px 10px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border); font-size: 0.77rem; line-height: 1.4; }
+  .rt-item.pass { border-color: rgba(22, 101, 52, 0.35); }
+  .rt-item.warn { border-color: rgba(146, 64, 14, 0.42); }
+  .rt-item.fail { border-color: rgba(185, 28, 28, 0.45); }
+  .rt-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-weight: 700; margin-bottom: 3px; }
+  .rt-pill { font-family: var(--font-mono); font-size: 0.66rem; padding: 1px 7px; border-radius: 999px; }
+  .rt-item.pass .rt-pill { background: var(--pass-bg); color: var(--pass); }
+  .rt-item.warn .rt-pill { background: var(--warn-bg); color: var(--warn); }
+  .rt-item.fail .rt-pill { background: var(--fail-bg); color: var(--fail); }
+
+  /* Print / PDF Feasibility Dossier */
+  .print-dossier { display: none; }
+  @media print {
+    body { background: #FFFFFF !important; color: #1A1113 !important; font-size: 10.5pt; }
+    .ag-backdrop, .nav-shell, .studio-wrap, .lg-back-bar, .lg-guide-bar, .ag-skip-link { display: none !important; }
+    .print-dossier { display: block !important; max-width: 100%; padding: 0; color: #1A1113; }
+    .pd-header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #7A0E1E; padding-bottom: 10px; margin-bottom: 14px; }
+    .pd-title { font-family: 'Outfit', sans-serif; font-size: 18pt; font-weight: 800; color: #1A1113; }
+    .pd-stamp { font-family: 'Fira Code', monospace; font-size: 8.5pt; font-weight: 700; color: #7A0E1E; border: 1.5px solid #7A0E1E; padding: 4px 8px; border-radius: 4px; text-transform: uppercase; }
+    .pd-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+    .pd-box { border: 1px solid #D6C9CB; border-radius: 6px; padding: 10px; break-inside: avoid; }
+    .pd-box h3 { font-family: 'Fira Code', monospace; font-size: 8.5pt; text-transform: uppercase; color: #7A0E1E; margin-bottom: 6px; }
+    .pd-table { width: 100%; border-collapse: collapse; font-size: 9pt; }
+    .pd-table th, .pd-table td { text-align: left; padding: 4px 6px; border-bottom: 1px solid #E5DCDE; }
+    .pd-table th { font-family: 'Fira Code', monospace; font-size: 8pt; color: #5F4D50; }
+    .pd-svg-wrap { border: 1px solid #D6C9CB; border-radius: 6px; padding: 8px; margin-bottom: 12px; text-align: center; break-inside: avoid; }
+    .pd-foot { font-family: 'Fira Code', monospace; font-size: 7.5pt; color: #5F4D50; border-top: 1px solid #D6C9CB; padding-top: 8px; margin-top: 10px; }
+  }
 
   @media (max-width: 980px) {
     .studio-grid { grid-template-columns: 1fr; }
@@ -282,19 +330,19 @@
   </header>
 </div>
 
-<div class="studio-wrap">
+<main class="studio-wrap" id="mainContent">
   <div class="tab-bar" id="studioTabBar" role="tablist" aria-label="Studio Workflow" style="--tab-idx: 0;">
     <span class="tab-indicator" aria-hidden="true"></span>
-    <button type="button" class="tab-btn active" data-tab="design">1 · Location &amp; Specs</button>
-    <button type="button" class="tab-btn" data-tab="upload">2 · Upload CAD / IFC / 3DM</button>
-    <button type="button" class="tab-btn" data-tab="aesthetics">3 · Form, Facade &amp; Carbon</button>
+    <button type="button" class="tab-btn active" id="tab-design" role="tab" aria-selected="true" aria-controls="pane-design" data-tab="design">1 · Location &amp; Specs</button>
+    <button type="button" class="tab-btn" id="tab-upload" role="tab" aria-selected="false" aria-controls="pane-upload" data-tab="upload">2 · Upload CAD / IFC / 3DM</button>
+    <button type="button" class="tab-btn" id="tab-aesthetics" role="tab" aria-selected="false" aria-controls="pane-aesthetics" data-tab="aesthetics">3 · Form, Facade &amp; Carbon</button>
   </div>
 
   <div class="studio-grid">
     <!-- LEFT CONTROLS -->
     <div class="panel-box left-panel">
       <!-- TAB 1: DESIGN MANUALLY -->
-      <div class="tab-pane" data-pane="design">
+      <div class="tab-pane" id="pane-design" role="tabpanel" aria-labelledby="tab-design" data-pane="design">
         <div class="field-card">
           <span class="sec-lbl">Project Identity &amp; Starters</span>
           <input type="text" class="text-in" id="inName" value="My Mumbai Mixed-Use Tower" aria-label="Project Name">
@@ -319,52 +367,53 @@
             <option value="chennai">Chennai — TNCDBR (FAR 4.875 · Wind 50 m/s · Zone III)</option>
             <option value="kolkata">Kolkata — KMC (FAR 3.5 · Wind 50 m/s · Zone III)</option>
             <option value="gurugram">Gurugram — HBC TOD (FAR 3.5 · Wind 47 m/s · Zone IV)</option>
+            <option value="chandigarh">Chandigarh / Mohali — CBR / GMADA (FAR 3.5 · Wind 47 m/s · Zone IV)</option>
             <option value="kochi">Kochi — KMBR (FAR 4.0 · Wind 39 m/s · Zone III)</option>
             <option value="custom">Custom Location — Enter Your Own Rules</option>
           </select>
           <div id="customCityBox" class="row-2" style="display:none;margin-top:4px;">
-            <div><label class="ctrl-sub">Max FAR Cap</label><input type="number" class="text-in" id="inCustFar" value="4.5" step="0.25" min="1" max="15"></div>
-            <div><label class="ctrl-sub">Wind Speed (m/s)</label><input type="number" class="text-in" id="inCustWind" value="44" step="1" min="25" max="65"></div>
+            <div><label class="ctrl-sub" for="inCustFar">Max FAR Cap</label><input type="number" class="text-in" id="inCustFar" value="4.5" step="0.25" min="1" max="15"></div>
+            <div><label class="ctrl-sub" for="inCustWind">Wind Speed (m/s)</label><input type="number" class="text-in" id="inCustWind" value="44" step="1" min="25" max="65"></div>
           </div>
         </div>
 
         <div class="field-card" style="margin-top:10px;">
           <span class="sec-lbl">Site Plot &amp; Tower Dimensions (Slider or Type)</span>
           <div class="row-2">
-            <div><label class="ctrl-sub">Plot Length (m)</label><input type="number" class="text-in" id="inPlotL" value="110" min="30" max="260" step="2"></div>
-            <div><label class="ctrl-sub">Plot Width (m)</label><input type="number" class="text-in" id="inPlotW" value="95" min="30" max="240" step="2"></div>
+            <div><label class="ctrl-sub" for="inPlotL">Plot Length (m)</label><input type="number" class="text-in" id="inPlotL" value="110" min="30" max="260" step="2"></div>
+            <div><label class="ctrl-sub" for="inPlotW">Plot Width (m)</label><input type="number" class="text-in" id="inPlotW" value="95" min="30" max="240" step="2"></div>
           </div>
           <div class="ctrl-row">
-            <div class="ctrl-head"><span>Abutting Road Width</span><input type="number" class="num-in" id="inRoadNum" value="30" min="12" max="60"></div>
-            <input type="range" id="inRoad" min="12" max="60" step="3" value="30">
+            <div class="ctrl-head"><label for="inRoad">Abutting Road Width (m)</label><input type="number" class="num-in" id="inRoadNum" value="30" min="12" max="60" aria-label="Abutting Road Width in meters"></div>
+            <input type="range" id="inRoad" min="12" max="60" step="3" value="30" aria-label="Abutting Road Width slider">
           </div>
           <div class="ctrl-row">
-            <div class="ctrl-head"><span>Total Floors Above Ground</span><input type="number" class="num-in" id="inFloorsNum" value="32" min="6" max="60"></div>
-            <input type="range" id="inFloors" min="6" max="60" step="1" value="32">
+            <div class="ctrl-head"><label for="inFloors">Total Floors Above Ground</label><input type="number" class="num-in" id="inFloorsNum" value="32" min="6" max="60" aria-label="Total Floors Above Ground"></div>
+            <input type="range" id="inFloors" min="6" max="60" step="1" value="32" aria-label="Total Floors Above Ground slider">
           </div>
           <div class="ctrl-row">
-            <div class="ctrl-head"><span>Retail / Public Podium Floors</span><input type="number" class="num-in" id="inPodiumNum" value="4" min="1" max="6"></div>
-            <input type="range" id="inPodium" min="1" max="6" step="1" value="4">
+            <div class="ctrl-head"><label for="inPodium">Retail / Public Podium Floors</label><input type="number" class="num-in" id="inPodiumNum" value="4" min="1" max="6" aria-label="Retail Podium Floors"></div>
+            <input type="range" id="inPodium" min="1" max="6" step="1" value="4" aria-label="Retail Podium Floors slider">
           </div>
           <div class="ctrl-row">
-            <div class="ctrl-head"><span>Typical Tower Floor Plate (m²)</span><input type="number" class="num-in" id="inPlateNum" value="1550" min="500" max="3500" step="50"></div>
-            <input type="range" id="inPlate" min="500" max="3500" step="50" value="1550">
+            <div class="ctrl-head"><label for="inPlate">Typical Tower Floor Plate (m²)</label><input type="number" class="num-in" id="inPlateNum" value="1550" min="500" max="3500" step="50" aria-label="Typical Tower Floor Plate in square meters"></div>
+            <input type="range" id="inPlate" min="500" max="3500" step="50" value="1550" aria-label="Typical Tower Floor Plate slider">
           </div>
           <div class="ctrl-row">
-            <div class="ctrl-head"><span>Underground Basements</span><input type="number" class="num-in" id="inBaseNum" value="2" min="0" max="4"></div>
-            <input type="range" id="inBase" min="0" max="4" step="1" value="2">
+            <div class="ctrl-head"><label for="inBase">Underground Basements</label><input type="number" class="num-in" id="inBaseNum" value="2" min="0" max="4" aria-label="Underground Basements"></div>
+            <input type="range" id="inBase" min="0" max="4" step="1" value="2" aria-label="Underground Basements slider">
           </div>
         </div>
 
         <div class="field-card" style="margin-top:10px;">
           <span class="sec-lbl">Mixed-Use Program Split</span>
           <div class="row-2">
-            <div><label class="ctrl-sub">Retail / Dining %</label><input type="number" class="text-in" id="inMixRetail" value="20" min="0" max="60" step="5"></div>
-            <div><label class="ctrl-sub">Grade-A Office %</label><input type="number" class="text-in" id="inMixOffice" value="55" min="0" max="90" step="5"></div>
+            <div><label class="ctrl-sub" for="inMixRetail">Retail / Dining %</label><input type="number" class="text-in" id="inMixRetail" value="20" min="0" max="60" step="5"></div>
+            <div><label class="ctrl-sub" for="inMixOffice">Grade-A Office %</label><input type="number" class="text-in" id="inMixOffice" value="55" min="0" max="90" step="5"></div>
           </div>
           <div class="row-2">
-            <div><label class="ctrl-sub">Residential / Suites %</label><input type="number" class="text-in" id="inMixRes" value="15" min="0" max="80" step="5"></div>
-            <div><label class="ctrl-sub">Hotel / Amenity %</label><input type="number" class="text-in" id="inMixHotel" value="10" min="0" max="60" step="5"></div>
+            <div><label class="ctrl-sub" for="inMixRes">Residential / Suites %</label><input type="number" class="text-in" id="inMixRes" value="15" min="0" max="80" step="5"></div>
+            <div><label class="ctrl-sub" for="inMixHotel">Hotel / Amenity %</label><input type="number" class="text-in" id="inMixHotel" value="10" min="0" max="60" step="5"></div>
           </div>
           <div class="mix-bar" id="mixBar" aria-label="Mixed-use program distribution"></div>
           <div class="ctrl-sub" id="mixSummary">Retail 20% · Office 55% · Residential 15% · Hotel 10%</div>
@@ -376,26 +425,27 @@
       </div>
 
       <!-- TAB 2: UPLOAD CAD / BIM / 3DM -->
-      <div class="tab-pane" data-pane="upload" style="display:none;">
+      <div class="tab-pane" id="pane-upload" role="tabpanel" aria-labelledby="tab-upload" data-pane="upload" style="display:none;">
         <div class="field-card">
           <span class="sec-lbl">Bring Your Own Drawing or 3D Massing</span>
-          <div class="drop-zone" id="dropZone" tabindex="0" role="button" aria-label="Upload CAD, BIM, or 3D Geometry">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <div class="drop-zone" id="dropZone" tabindex="0" role="button" aria-label="Upload CAD, BIM, 3D Geometry, or Strata JSON">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
             <h3>Drop Your File Here or Click to Browse</h3>
-            <p>Analyzed 100% locally in your browser (nothing leaves your computer). Auto-measures footprint, height, storeys, and city FAR compliance.</p>
+            <p>Analyzed 100% locally in your browser (nothing leaves your computer). Auto-measures footprint, slenderness, lease span, and city FAR compliance.</p>
             <div class="fmt-pills">
               <span class="fmt-pill">.DXF (CAD)</span>
               <span class="fmt-pill">.IFC (Revit BIM)</span>
               <span class="fmt-pill">.3DM (Rhino)</span>
               <span class="fmt-pill">.OBJ</span>
               <span class="fmt-pill">.GLB / .GLTF</span>
+              <span class="fmt-pill">.STRATA.JSON</span>
             </div>
-            <input type="file" id="fileInput" accept=".dxf,.ifc,.3dm,.obj,.glb,.gltf,.rvt,.dwg" style="display:none;">
+            <input type="file" id="fileInput" accept=".dxf,.ifc,.3dm,.obj,.glb,.gltf,.json,.rvt,.dwg" style="display:none;" aria-label="Upload CAD, BIM, 3D, or Strata JSON file">
           </div>
 
           <div class="row-2" style="margin-top:4px;">
             <div>
-              <label class="ctrl-sub">Drawing Units</label>
+              <label class="ctrl-sub" for="inImportUnit">Drawing Units</label>
               <select class="plain-sel" id="inImportUnit">
                 <option value="auto">Auto-Detect (m / mm)</option>
                 <option value="m">Meters (m)</option>
@@ -404,7 +454,7 @@
               </select>
             </div>
             <div>
-              <label class="ctrl-sub">Try Instant Demo Import</label>
+              <span class="ctrl-sub">Try Instant Demo Import</span>
               <div style="display:flex;gap:5px;">
                 <button type="button" class="mini-btn" id="btnSampleDxf" style="flex:1;">Demo .DXF</button>
                 <button type="button" class="mini-btn" id="btnSampleIfc" style="flex:1;">Demo .IFC</button>
@@ -412,7 +462,7 @@
             </div>
           </div>
 
-          <div class="upload-status" id="uploadStatus"></div>
+          <div class="upload-status" id="uploadStatus" role="status" aria-live="polite"></div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;" id="uploadActions" hidden>
             <button type="button" class="mini-btn" id="btnSyncUpload" style="background:var(--accent);color:#FFF9FA;border-color:var(--accent);">Sync Dimensions to Project</button>
             <button type="button" class="mini-btn" id="btnClearUpload">Clear Uploaded Geometry</button>
@@ -437,7 +487,7 @@
       </div>
 
       <!-- TAB 3: AESTHETICS, FORM & CARBON -->
-      <div class="tab-pane" data-pane="aesthetics" style="display:none;">
+      <div class="tab-pane" id="pane-aesthetics" role="tabpanel" aria-labelledby="tab-aesthetics" data-pane="aesthetics" style="display:none;">
         <div class="field-card">
           <span class="sec-lbl">Architectural Massing Silhouette</span>
           <div class="choice-grid" id="formGrid">
@@ -463,7 +513,7 @@
         <div class="field-card" style="margin-top:10px;">
           <span class="sec-lbl">Core Strategy &amp; Carbon-Saving Mix</span>
           <div class="ctrl-row">
-            <label class="ctrl-sub">Elevator &amp; Stair Core Layout</label>
+            <label class="ctrl-sub" for="inCore">Elevator &amp; Stair Core Layout</label>
             <select class="plain-sel" id="inCore">
               <option value="central">Central Core (84% usable efficiency · symmetric stiffness)</option>
               <option value="side">Side / Edge Core (Unbroken panoramic views · blocks West sun)</option>
@@ -471,7 +521,7 @@
             </select>
           </div>
           <div class="ctrl-row">
-            <label class="ctrl-sub">Low-Carbon Concrete Mix</label>
+            <label class="ctrl-sub" for="inConcrete">Low-Carbon Concrete Mix</label>
             <select class="plain-sel" id="inConcrete">
               <option value="opc">Standard OPC Cement (High upfront CO₂)</option>
               <option value="ggbs50" selected>50% GGBS Slag Concrete (-38% CO₂)</option>
@@ -479,7 +529,7 @@
             </select>
           </div>
           <div class="ctrl-row">
-            <label class="ctrl-sub">Structural Steel &amp; Water Loop</label>
+            <label class="ctrl-sub" for="inSteelZld">Structural Steel &amp; Water Loop</label>
             <select class="plain-sel" id="inSteelZld">
               <option value="base">Standard BOF Steel + Municipal Sewer</option>
               <option value="eaf" selected>Recycled EAF Steel (-70% Steel CO₂) + ZLD Water Reuse</option>
@@ -506,7 +556,7 @@
 
     <!-- RIGHT 3D VIEWPORT & SCORECARD -->
     <div class="right-col">
-      <div class="verdict-strip pass" id="verdictStrip">
+      <div class="verdict-strip pass" id="verdictStrip" role="status" aria-live="polite">
         <span id="verdictText">Legal in Mumbai: Achieved FAR 5.27 is within the 6.00 limit.</span>
         <span style="font-family:var(--font-mono);font-size:0.78rem;" id="verdictTag">CAT 8(a) EIA · 6.0 m FIRE LOOP OK</span>
       </div>
@@ -563,18 +613,40 @@
             <div class="score-d" id="scCarbSub">LETI 2030 ≤ 350 · ZLD</div>
           </div>
         </div>
+        <details class="panel-box redteam-drawer" id="redTeamDrawer">
+          <summary>
+            <span>NBC 2016 · IS 16700 · ECBC · RPwD Red-Team Checks</span>
+            <span id="redTeamSummary" style="color:var(--muted);">6 CHECKS</span>
+          </summary>
+          <div class="rt-grid" id="redTeamGrid"></div>
+        </details>
       </div>
 
       <div class="save-footer">
-        <div class="save-note" id="saveStatus">Auto-saved to your browser workspace. Every chapter &amp; calculator adapts to this building.</div>
-        <div class="save-actions">
-          <a class="mini-btn" href="calculator.html" target="_top" style="text-decoration:none;display:inline-flex;align-items:center;">Deep 10-City Check &rarr;</a>
-          <button type="button" class="btn primary" id="btnContinueCourse" style="min-height:40px;padding:0 18px;font-size:0.84rem;">Save &amp; Continue to City Rules &rarr;</button>
+        <div class="save-row">
+          <div class="save-note" id="saveStatus" role="status" aria-live="polite">Auto-saved to your browser workspace. Every chapter &amp; calculator adapts to this building.</div>
+          <div class="save-actions">
+            <a class="mini-btn" href="calculator.html" target="_top" style="text-decoration:none;display:inline-flex;align-items:center;">Deep 11-City Check &rarr;</a>
+            <button type="button" class="btn primary" id="btnContinueCourse" style="min-height:40px;padding:0 18px;font-size:0.84rem;">Save &amp; Continue to City Rules &rarr;</button>
+          </div>
+        </div>
+        <div class="export-bar">
+          <span class="export-label" id="isoContainerTag">ISO 19650 (S0 / P01) Exports · 1:1 Meters</span>
+          <div class="export-btns">
+            <button type="button" class="mini-btn" id="btnExpGlb">Export .GLB</button>
+            <button type="button" class="mini-btn" id="btnExpObj">Export .OBJ</button>
+            <button type="button" class="mini-btn" id="btnExpDxf">2D Plan .DXF</button>
+            <button type="button" class="mini-btn" id="btnExpSvg">Plan Sheet .SVG</button>
+            <button type="button" class="mini-btn" id="btnExpJson">Save .strata.json</button>
+            <button type="button" class="mini-btn" id="btnPrintDossier" style="background:var(--accent);color:#FFF9FA;border-color:var(--accent);">Print / PDF Dossier</button>
+          </div>
         </div>
       </div>
     </div>
   </div>
-</div>
+</main>
+
+<section class="print-dossier" id="printDossier" aria-label="Printable Feasibility Dossier"></section>
 
 <script type="module">
 const CITIES = {
@@ -587,6 +659,7 @@ const CITIES = {
   chennai:   { name: "Chennai",   dcr: "TNCDBR 2019",     far: 4.875, wind: 50, z: 0.16, seismic: "Zone III", climate: "Warm-Humid", setback: 14.0 },
   kolkata:   { name: "Kolkata",   dcr: "KMC Rules",       far: 3.5,   wind: 50, z: 0.16, seismic: "Zone III", climate: "Warm-Humid", setback: 15.0 },
   gurugram:  { name: "Gurugram",  dcr: "HBC TOD",         far: 3.5,   wind: 47, z: 0.24, seismic: "Zone IV",  climate: "Composite",  setback: 15.0 },
+  chandigarh:{ name: "Chandigarh / Mohali", dcr: "CBR 2017 · GMADA", far: 3.5, wind: 47, z: 0.24, seismic: "Zone IV", climate: "Composite", setback: 15.0 },
   kochi:     { name: "Kochi",     dcr: "KMBR 2019",       far: 4.0,   wind: 39, z: 0.16, seismic: "Zone III", climate: "Warm-Humid", setback: 12.0 },
   custom:    { name: "Custom",    dcr: "User Rules",      far: 4.5,   wind: 44, z: 0.16, seismic: "Zone III", climate: "Composite",  setback: 12.0 }
 };
@@ -729,6 +802,17 @@ function getActiveCity(s = state) {
   return c;
 }
 
+function getEffectiveFar(cityId, baseFar, road) {
+  if (baseFar === null) return null;
+  if (cityId === "mumbai") return road >= 27 ? 6.00 : (road >= 18 ? 4.80 : 3.60);
+  if (cityId === "ahmedabad") return road >= 30 ? 5.40 : (road >= 18 ? 2.70 : 2.25);
+  if (cityId === "bengaluru") return road > 30 ? 3.25 : (road >= 24 ? 3.00 : (road >= 18 ? 2.50 : 2.25));
+  if (cityId === "chennai") return road >= 18 ? 4.875 : 3.50;
+  if (road < 18) return Math.min(baseFar, 2.5);
+  if (road < 24) return Math.min(baseFar, 3.5);
+  return baseFar;
+}
+
 function computeMetrics(s = state) {
   const c = getActiveCity(s);
   const plotArea = s.plotL * s.plotW;
@@ -744,9 +828,7 @@ function computeMetrics(s = state) {
   const crownH = podiumH + 5.0 + (towerF - 1) * 4.0 + (hasSky ? 1.8 : 0) + 2.4;
   const cutDepth = s.basements > 0 ? s.basements * 3.9 + 1.4 : 0;
 
-  let farCap = c.far;
-  if (farCap !== null && s.road < 18) farCap = Math.min(farCap, 2.5);
-  else if (farCap !== null && s.road < 24) farCap = Math.min(farCap, 3.5);
+  const farCap = getEffectiveFar(s.city, c.far, s.road);
   const farPass = farCap === null ? true : far <= farCap + 0.01;
 
   const hydSetback = s.city === "hyderabad" && crownH > 55 ? 16 + Math.ceil((crownH - 55) / 5) * 0.5 : c.setback;
@@ -756,10 +838,21 @@ function computeMetrics(s = state) {
   const towerD = s.plate / towerW;
   const fireLoopOk = (s.plotL - towerW >= 12) && (s.plotW - towerD >= 12);
 
+  // Architectural & Regulatory Red-Team Metrics (IS 16700, NBC 2016 Pt 4, ECBC, RPwD 2021)
+  const slenderness = +(crownH / Math.max(10, Math.min(towerW, towerD))).toFixed(2);
+  const windTunnelReq = crownH > 100 || slenderness > 5.0;
+  const slendernessOk = slenderness <= 8.0;
+  const leaseSpanM = s.core === "side" ? +(towerD * 0.72).toFixed(1) : +((towerD * 0.66) / 2).toFixed(1);
+  const leaseSpanOk = leaseSpanM <= 13.5;
+  const refugeCount = crownH > 24 ? 1 + Math.max(0, Math.floor((crownH - 24) / 28)) : 0;
+  const compartments = s.basements > 0 ? Math.ceil(baseAreaLvl / 3000) : 0;
+  const ecsTotal = Math.round(gfa / 70);
+  const rpwdBays = Math.max(2, Math.ceil(ecsTotal * 0.02));
+  const ecbcFacadeOk = s.facade === "fins" || s.facade === "dsf" || s.facade === "biophilic" || s.facade === "bipv";
+
   // Aesthetics & Climate composite (0-100)
   const formBonus = { stepped: 8, tapered: 11, twin: 9, twisted: 12, cantilever: 7 }[s.form] || 8;
   const facBonus = { fins: 12, dsf: 14, diagrid: 13, biophilic: 15, bipv: 13 }[s.facade] || 10;
-  const slenderness = crownH / Math.max(12, Math.min(towerW, towerD));
   const propScore = slenderness >= 2.2 && slenderness <= 7.5 ? 14 : 8;
   const aesScore = Math.min(98, 60 + formBonus + facBonus + propScore);
 
@@ -770,7 +863,11 @@ function computeMetrics(s = state) {
   const a1a5 = Math.max(240, Math.round(concBase + steelDelta + facDelta + s.basements * 14));
   const ntg = s.core === "central" ? 84 : (s.core === "side" ? 81 : 82);
 
-  return { c, plotArea, podiumF, towerF, podiumPlate, gfa, bua, far, farCap, farPass, crownH, podiumH, cutDepth, hydSetback, maxFootL, maxFootW, towerW, towerD, fireLoopOk, aesScore, a1a5, ntg };
+  return {
+    c, plotArea, podiumF, towerF, podiumPlate, gfa, bua, far, farCap, farPass, crownH, podiumH, cutDepth,
+    hydSetback, maxFootL, maxFootW, towerW, towerD, fireLoopOk, aesScore, a1a5, ntg,
+    slenderness, windTunnelReq, slendernessOk, leaseSpanM, leaseSpanOk, refugeCount, compartments, ecsTotal, rpwdBays, ecbcFacadeOk
+  };
 }
 
 function saveProjectState(m) {
@@ -780,7 +877,9 @@ function saveProjectState(m) {
     computed: {
       cityName: m.c.name, dcr: m.c.dcr, plotArea: Math.round(m.plotArea), gfa: Math.round(m.gfa),
       bua: Math.round(m.bua), far: +m.far.toFixed(2), farCap: m.farCap, farPass: m.farPass,
-      crownH: +m.crownH.toFixed(1), a1a5: m.a1a5, aesScore: m.aesScore, ntg: m.ntg
+      crownH: +m.crownH.toFixed(1), a1a5: m.a1a5, aesScore: m.aesScore, ntg: m.ntg,
+      slenderness: m.slenderness, leaseSpanM: m.leaseSpanM, refugeCount: m.refugeCount,
+      compartments: m.compartments, rpwdBays: m.rpwdBays
     }
   };
   try { localStorage.setItem("strata-project", JSON.stringify(payload)); } catch (_) {}
@@ -1002,6 +1101,62 @@ function updateUI() {
   document.getElementById("scCarb").style.color = m.a1a5 <= 350 ? "var(--pass)" : "var(--warn)";
   document.getElementById("scCarbSub").textContent = m.a1a5 <= 350 ? "Passes LETI 2030 (≤350)" : "Switch to LC³/GGBS + EAF";
 
+  // Red-Team NBC / IS 16700 / ECBC / RPwD Diagnostics
+  const checks = [
+    {
+      title: "DCR FAR & Road Width",
+      status: m.farPass ? "pass" : "fail",
+      pill: m.farPass ? "PASS" : "OVER CAP",
+      detail: `FAR ${m.far.toFixed(2)} vs ${m.farCap === null ? "Unlimited" : m.farCap.toFixed(2)} (${m.c.dcr}, ${state.road} m rd).`
+    },
+    {
+      title: "NBC Pt 4 Fire Loop",
+      status: m.fireLoopOk ? "pass" : "fail",
+      pill: m.fireLoopOk ? "6.0 m OK" : "BLOCKED",
+      detail: `Min 6.0 m perimeter apron & 9.0 m outer turning radius around ${m.towerW.toFixed(1)}×${m.towerD.toFixed(1)} m tower.`
+    },
+    {
+      title: "IS 16700 Slenderness",
+      status: !m.slendernessOk ? "fail" : (m.windTunnelReq ? "warn" : "pass"),
+      pill: `H/B ${m.slenderness}`,
+      detail: !m.slendernessOk ? `Exceeds 8.0 RC core limit; add outriggers or widen base.` : (m.windTunnelReq ? `Wind-tunnel test triggered (H>${100}m or H/B>5).` : `Within RC core-wall stiffness envelope.`)
+    },
+    {
+      title: "Lease-Span & Daylight",
+      status: m.leaseSpanOk ? "pass" : "warn",
+      pill: `${m.leaseSpanM} m`,
+      detail: m.leaseSpanOk ? `Core-to-glass ≤ 13.5 m supports ≥ 2% DF & NBC 45 m egress.` : `Deep > 13.5 m lease span; consider split core or twin bars.`
+    },
+    {
+      title: "NBC Refuge & Basements",
+      status: "pass",
+      pill: `${m.refugeCount} REFUGE · ${m.compartments} ZONES`,
+      detail: `${m.refugeCount} refuge floor(s) (>24 m, 7F interval); ${m.compartments} B1/B2 fire zone(s) ≤ 3,000 m²; DG/Tx in B1 only.`
+    },
+    {
+      title: "RPwD 2021 & ECBC Skin",
+      status: m.ecbcFacadeOk ? "pass" : "warn",
+      pill: `${m.rpwdBays} BAYS · ${m.ecbcFacadeOk ? "SHADED" : "CHECK SHGC"}`,
+      detail: `≥ ${m.rpwdBays} accessible B1 bays (3.6×5.0 m, ≥2% of ${m.ecsTotal} ECS); ${m.c.climate} SHGC_eq ≤ 0.25.`
+    }
+  ];
+  const rtGrid = document.getElementById("redTeamGrid");
+  if (rtGrid) {
+    rtGrid.innerHTML = checks.map(ch =>
+      `<div class="rt-item ${ch.status}"><div class="rt-head"><span>${escHtml(ch.title)}</span><span class="rt-pill">${escHtml(ch.pill)}</span></div><div>${escHtml(ch.detail)}</div></div>`
+    ).join("");
+  }
+  const rtSum = document.getElementById("redTeamSummary");
+  if (rtSum) {
+    const fails = checks.filter(x => x.status === "fail").length;
+    const warns = checks.filter(x => x.status === "warn").length;
+    rtSum.textContent = fails ? `${fails} FAIL · ${warns} ADVISORY` : (warns ? `${checks.length - warns}/${checks.length} PASS · ${warns} ADVISORY` : `ALL ${checks.length} PASS`);
+  }
+  const isoTag = document.getElementById("isoContainerTag");
+  if (isoTag) {
+    isoTag.textContent = `ISO 19650 (S0 / P01): ${buildIso19650Id(state, "ZZ", "M")} · 1:1 Meters`;
+  }
+
   rebuild3D(m);
   saveProjectState(m);
 }
@@ -1047,12 +1202,53 @@ function attachImportedObject(obj3d, fileName, fmt, dimsMeters) {
   updateUI();
 }
 
+function formatUploadDiagnostics(wM, dM, hM) {
+  const slend = (hM / Math.max(8, Math.min(wM, dM))).toFixed(2);
+  const estSpan = ((Math.min(wM, dM) * 0.66) / 2).toFixed(1);
+  const loopFit = (state.plotL - wM >= 12) && (state.plotW - dM >= 12);
+  return `<br><span style="font-family:var(--font-mono);font-size:0.74rem;">Diagnostics: H/B ${slend} ${Number(slend) > 8 ? "(Slender >8)" : "(OK)"} · Est. lease span ${estSpan} m · 6.0 m Fire Loop: ${loopFit ? "Fits plot" : "Enlarge plot"}</span>`;
+}
+
 async function handleImportedFile(file) {
   if (!file) return;
   const ext = (file.name.split(".").pop() || "").toLowerCase();
   const safeName = escHtml(file.name);
   const safeExt = escHtml(ext);
   const unitPref = document.getElementById("inImportUnit").value;
+
+  if (ext === "json") {
+    try {
+      const parsed = JSON.parse(await file.text());
+      const src = parsed && parsed.state ? parsed.state : parsed;
+      if (!src || typeof src !== "object" || !src.city) throw new Error("Missing Strata project fields");
+      uploadedThreeObj = null;
+      state = {
+        ...state,
+        name: String(src.name || state.name),
+        city: CITIES[src.city] ? src.city : "mumbai",
+        plotL: clampNum(src.plotL, 30, 260, state.plotL),
+        plotW: clampNum(src.plotW, 30, 240, state.plotW),
+        road: clampNum(src.road, 12, 60, state.road),
+        floors: clampNum(src.floors, 6, 60, state.floors),
+        podium: clampNum(src.podium, 1, 6, state.podium),
+        plate: clampNum(src.plate, 500, 3500, state.plate),
+        basements: clampNum(src.basements, 0, 4, state.basements),
+        mix: Array.isArray(src.mix) && src.mix.length === 4 ? src.mix.map(v => clampNum(v, 0, 100, 25)) : state.mix,
+        form: src.form || state.form,
+        facade: src.facade || state.facade,
+        core: src.core || state.core,
+        concrete: src.concrete || state.concrete,
+        steelZld: src.steelZld || state.steelZld,
+        uploaded: null
+      };
+      hydrateInputsFromState();
+      updateUI();
+      showUploadMsg(`<strong>Loaded Strata Project: ${safeName}</strong><br>Restored <strong>${escHtml(state.name)}</strong> (${state.floors}F in ${escHtml(getActiveCity().name)}).`, "ok");
+    } catch (e) {
+      showUploadMsg(`Could not read <strong>${safeName}</strong> as a .strata.json project (${escHtml(e && e.message ? e.message : e)}).`, "warn");
+    }
+    return;
+  }
 
   if (ext === "rvt" || ext === "dwg") {
     showUploadMsg(
@@ -1091,7 +1287,8 @@ async function handleImportedFile(file) {
     }
     showUploadMsg(
       `<strong>Imported CAD .DXF: ${safeName}</strong> (${parsed.pts.length} vertices · ${u.label})<br>` +
-      `Measured footprint: <strong>${wM.toFixed(1)} × ${dM.toFixed(1)} m</strong> (~${Math.round(wM * dM)} m²) · Extruded height: <strong>${hM.toFixed(1)} m</strong> (~${estFloors} floors).`,
+      `Measured footprint: <strong>${wM.toFixed(1)} × ${dM.toFixed(1)} m</strong> (~${Math.round(wM * dM)} m²) · Extruded height: <strong>${hM.toFixed(1)} m</strong> (~${estFloors} floors).` +
+      formatUploadDiagnostics(wM, dM, hM),
       "ok"
     );
     return;
@@ -1152,7 +1349,8 @@ async function handleImportedFile(file) {
     attachImportedObject(grp, file.name, "OBJ", { w: wM, d: dM, h: hM, floors: estFloors, plate: Math.round(wM * dM * 0.78) });
     showUploadMsg(
       `<strong>Imported 3D .OBJ: ${safeName}</strong> (${verts.length} vertices, ${faces.length} triangles · ${u.label})<br>` +
-      `Bounding box: <strong>${wM.toFixed(1)} × ${dM.toFixed(1)} m</strong> · Height: <strong>${hM.toFixed(1)} m</strong> (~${estFloors} floors).`,
+      `Bounding box: <strong>${wM.toFixed(1)} × ${dM.toFixed(1)} m</strong> · Height: <strong>${hM.toFixed(1)} m</strong> (~${estFloors} floors).` +
+      formatUploadDiagnostics(wM, dM, hM),
       "ok"
     );
     return;
@@ -1269,31 +1467,46 @@ async function handleImportedFile(file) {
 // --- Wire Up UI Events ---
 let curTabIdx = 0, paneAnim = null;
 const tabOrder = { design: 0, upload: 1, aesthetics: 2 };
-document.querySelectorAll(".tab-btn").forEach(btn => {
-  btn.addEventListener("click", () => {
-    const t = btn.dataset.tab;
-    const nextIdx = tabOrder[t] ?? 0;
-    const dir = nextIdx >= curTabIdx ? 1 : -1;
-    curTabIdx = nextIdx;
-    const bar = document.getElementById("studioTabBar");
-    if (bar) bar.style.setProperty("--tab-idx", String(nextIdx));
-    document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b === btn));
-    let activePane = null;
-    document.querySelectorAll(".tab-pane").forEach(p => {
-      const match = p.dataset.pane === t;
-      p.style.display = match ? "block" : "none";
-      if (match) activePane = p;
-    });
-    if (activePane && activePane.animate) {
-      if (paneAnim) paneAnim.cancel();
-      const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      paneAnim = activePane.animate(
-        reduce
-          ? [{ opacity: 0 }, { opacity: 1 }]
-          : [{ opacity: 0, transform: `translateX(${dir * 12}px)` }, { opacity: 1, transform: "translateX(0)" }],
-        { duration: reduce ? 140 : 190, easing: "cubic-bezier(0.23, 1, 0.32, 1)" }
-      );
-    }
+const tabBtns = Array.from(document.querySelectorAll(".tab-btn"));
+function activateTabBtn(btn, focusBtn = false) {
+  const t = btn.dataset.tab;
+  const nextIdx = tabOrder[t] ?? 0;
+  const dir = nextIdx >= curTabIdx ? 1 : -1;
+  curTabIdx = nextIdx;
+  const bar = document.getElementById("studioTabBar");
+  if (bar) bar.style.setProperty("--tab-idx", String(nextIdx));
+  tabBtns.forEach(b => {
+    const on = b === btn;
+    b.classList.toggle("active", on);
+    b.setAttribute("aria-selected", String(on));
+    b.tabIndex = on ? 0 : -1;
+  });
+  if (focusBtn) btn.focus();
+  let activePane = null;
+  document.querySelectorAll(".tab-pane").forEach(p => {
+    const match = p.dataset.pane === t;
+    p.style.display = match ? "block" : "none";
+    if (match) activePane = p;
+  });
+  if (activePane && activePane.animate) {
+    if (paneAnim) paneAnim.cancel();
+    const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    paneAnim = activePane.animate(
+      reduce
+        ? [{ opacity: 0 }, { opacity: 1 }]
+        : [{ opacity: 0, transform: `translateX(${dir * 12}px)` }, { opacity: 1, transform: "translateX(0)" }],
+      { duration: reduce ? 140 : 190, easing: "cubic-bezier(0.23, 1, 0.32, 1)" }
+    );
+  }
+}
+tabBtns.forEach((btn, idx) => {
+  btn.tabIndex = idx === 0 ? 0 : -1;
+  btn.addEventListener("click", () => activateTabBtn(btn, false));
+  btn.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") { e.preventDefault(); activateTabBtn(tabBtns[(idx + 1) % tabBtns.length], true); }
+    else if (e.key === "ArrowLeft") { e.preventDefault(); activateTabBtn(tabBtns[(idx - 1 + tabBtns.length) % tabBtns.length], true); }
+    else if (e.key === "Home") { e.preventDefault(); activateTabBtn(tabBtns[0], true); }
+    else if (e.key === "End") { e.preventDefault(); activateTabBtn(tabBtns[tabBtns.length - 1], true); }
   });
 });
 
@@ -1513,7 +1726,377 @@ function runHarness2Optimize() {
         ledger.push({ city: state.city, label: chosen.label, floors: state.floors, far: +chosen.m.far.toFixed(2), a1a5: chosen.m.a1a5 });
         localStorage.setItem(H2_LEDGER_KEY, JSON.stringify(ledger.slice(-20)));
       } catch (_) {}
-      renderHarness2Ledger();
+      // --- ISO 19650 Container Naming & Client-Side CAD/BIM/3D/PDF Exporters ---
+function buildIso19650Id(s = state, spatial = "ZZ", form = "M", seq = "0001") {
+  const cityCode = String(s.city || "MUM").replace(/[^a-z0-9]/gi, "").slice(0, 3).toUpperCase().padEnd(3, "X");
+  return `STR${cityCode}-STR-ZZ-${spatial}-${form}-A-${seq}`;
+}
+
+function downloadBlob(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 250);
+}
+
+function collectMassingBoxesMeters(s = state, m = computeMetrics(s)) {
+  const boxes = [];
+  if (s.basements > 0) {
+    boxes.push({ name: "Basement_Substructure", w: s.plotL * 0.86, h: m.cutDepth, d: s.plotW * 0.84, x: 0, y: -m.cutDepth / 2, z: 0, rotY: 0, rgba: [0.32, 0.27, 0.28, 1] });
+  }
+  const podW = Math.min(s.plotL - 14, Math.sqrt(m.podiumPlate * 1.25));
+  const podD = Math.min(s.plotW - 14, m.podiumPlate / Math.max(10, podW));
+  boxes.push({ name: "Retail_Podium", w: podW, h: m.podiumH, d: podD, x: 0, y: m.podiumH / 2, z: 0, rotY: 0, rgba: [0.76, 0.58, 0.39, 1] });
+  const coreX = s.core === "side" ? -m.towerW * 0.32 : 0;
+  boxes.push({ name: "RC_Core_Spine", w: Math.max(8, m.towerW * 0.28), h: m.crownH, d: Math.max(7, m.towerD * 0.34), x: coreX, y: m.crownH / 2, z: 0, rotY: 0, rgba: [0.48, 0.05, 0.12, 1] });
+
+  const remH = Math.max(12, m.crownH - m.podiumH);
+  const segCount = s.form === "twisted" ? 8 : (s.form === "tapered" ? 5 : 4);
+  const segH = remH / segCount;
+  const totalMix = Math.max(1, s.mix[1] + s.mix[2] + s.mix[3]);
+  const offFrac = s.mix[1] / totalMix;
+  const resFrac = s.mix[2] / totalMix;
+  const towers = s.form === "twin" ? [-m.towerW * 0.36, m.towerW * 0.36] : [0];
+  const wScale = s.form === "twin" ? 0.56 : 1.0;
+
+  towers.forEach((txBase, tIdx) => {
+    for (let i = 0; i < segCount; i++) {
+      const frac = i / segCount;
+      let sw = m.towerW * wScale, sd = m.towerD, tx = txBase, rotY = 0;
+      if (s.form === "stepped" && i >= Math.floor(segCount / 2)) { sw *= 0.84; tx += m.towerW * 0.06; }
+      if (s.form === "tapered") { const f = 1 - frac * 0.28; sw *= f; sd *= f; }
+      if (s.form === "twisted") { rotY = frac * 0.52; }
+      if (s.form === "cantilever" && i >= 1) { tx += m.towerW * 0.14; }
+      const rgba = frac < offFrac ? [0.56, 0.09, 0.16, 1] : (frac < offFrac + resFrac ? [0.71, 0.48, 0.38, 1] : [0.36, 0.04, 0.09, 1]);
+      boxes.push({ name: `Tower_T${tIdx + 1}_Seg${i + 1}`, w: sw, h: segH * 0.96, d: sd, x: tx, y: m.podiumH + i * segH + segH / 2, z: 0, rotY, rgba });
+    }
+  });
+  if (s.form === "twin") {
+    boxes.push({ name: "Sky_Bridge", w: m.towerW * 0.65, h: 4.2, d: m.towerD * 0.55, x: 0, y: m.podiumH + remH * 0.55, z: 0, rotY: 0, rgba: [0.78, 0.14, 0.24, 1] });
+  }
+  return boxes;
+}
+
+function buildObjText(s = state, m = computeMetrics(s)) {
+  const id = buildIso19650Id(s, "ZZ", "M");
+  const lines = [
+    `# Strata India Massing Export (${id})`,
+    `# Units: meters (m) | Coordinate system: Y-up | Scale: 1.0 = 1 m`,
+    `# Metadata: Status S0 (WIP Preliminary) | Revision P01 | NOT FOR CONSTRUCTION`,
+    `# Project: ${s.name} | City: ${m.c.name} (${m.c.dcr}) | Floors: ${s.floors} | Height: ${m.crownH.toFixed(1)} m`
+  ];
+  let vOffset = 1;
+  const localVerts = [
+    [-0.5, -0.5, 0.5], [0.5, -0.5, 0.5], [0.5, 0.5, 0.5], [-0.5, 0.5, 0.5],
+    [-0.5, -0.5, -0.5], [0.5, -0.5, -0.5], [0.5, 0.5, -0.5], [-0.5, 0.5, -0.5]
+  ];
+  const faces = [
+    [0, 1, 2], [0, 2, 3], [5, 4, 7], [5, 7, 6],
+    [4, 0, 3], [4, 3, 7], [1, 5, 6], [1, 6, 2],
+    [3, 2, 6], [3, 6, 7], [4, 5, 1], [4, 1, 0]
+  ];
+  collectMassingBoxesMeters(s, m).forEach((b) => {
+    lines.push(`o ${b.name}`);
+    const c = Math.cos(b.rotY), sn = Math.sin(b.rotY);
+    localVerts.forEach(([lx, ly, lz]) => {
+      const sx = lx * b.w, sy = ly * b.h, sz = lz * b.d;
+      const rx = sx * c + sz * sn + b.x;
+      const ry = sy + b.y;
+      const rz = -sx * sn + sz * c + b.z;
+      lines.push(`v ${rx.toFixed(4)} ${ry.toFixed(4)} ${rz.toFixed(4)}`);
+    });
+    faces.forEach(([a, bb, cc]) => lines.push(`f ${vOffset + a} ${vOffset + bb} ${vOffset + cc}`));
+    vOffset += 8;
+  });
+  return lines.join("\n") + "\n";
+}
+
+function buildGlbBinary(s = state, m = computeMetrics(s)) {
+  const boxes = collectMassingBoxesMeters(s, m);
+  const faceDefs = [
+    { n: [0, 0, 1],  v: [[-0.5,-0.5,0.5],[0.5,-0.5,0.5],[0.5,0.5,0.5],[-0.5,0.5,0.5]] },
+    { n: [0, 0, -1], v: [[0.5,-0.5,-0.5],[-0.5,-0.5,-0.5],[-0.5,0.5,-0.5],[0.5,0.5,-0.5]] },
+    { n: [1, 0, 0],  v: [[0.5,-0.5,0.5],[0.5,-0.5,-0.5],[0.5,0.5,-0.5],[0.5,0.5,0.5]] },
+    { n: [-1, 0, 0], v: [[-0.5,-0.5,-0.5],[-0.5,-0.5,0.5],[-0.5,0.5,0.5],[-0.5,0.5,-0.5]] },
+    { n: [0, 1, 0],  v: [[-0.5,0.5,0.5],[0.5,0.5,0.5],[0.5,0.5,-0.5],[-0.5,0.5,-0.5]] },
+    { n: [0, -1, 0], v: [[-0.5,-0.5,-0.5],[0.5,-0.5,-0.5],[0.5,-0.5,0.5],[-0.5,-0.5,0.5]] }
+  ];
+  const binChunks = [];
+  let byteOffset = 0;
+  const bufferViews = [], accessors = [], materials = [], meshes = [], nodes = [];
+  const pushTyped = (arr, target) => {
+    const raw = new Uint8Array(arr.buffer, arr.byteOffset, arr.byteLength);
+    const pad = (4 - (raw.byteLength % 4)) % 4;
+    const viewIdx = bufferViews.length;
+    bufferViews.push({ buffer: 0, byteOffset, byteLength: raw.byteLength, target });
+    binChunks.push(raw);
+    if (pad) binChunks.push(new Uint8Array(pad));
+    byteOffset += raw.byteLength + pad;
+    return viewIdx;
+  };
+  boxes.forEach((b, idx) => {
+    const pos = new Float32Array(24 * 3);
+    const norm = new Float32Array(24 * 3);
+    const ind = new Uint16Array(36);
+    const c = Math.cos(b.rotY), sn = Math.sin(b.rotY);
+    const min = [Infinity, Infinity, Infinity], max = [-Infinity, -Infinity, -Infinity];
+    let vi = 0, ii = 0;
+    faceDefs.forEach(fd => {
+      const baseV = vi;
+      const nx = fd.n[0] * c + fd.n[2] * sn, ny = fd.n[1], nz = -fd.n[0] * sn + fd.n[2] * c;
+      fd.v.forEach(([lx, ly, lz]) => {
+        const sx = lx * b.w, sy = ly * b.h, sz = lz * b.d;
+        const px = sx * c + sz * sn + b.x, py = sy + b.y, pz = -sx * sn + sz * c + b.z;
+        pos[vi * 3] = px; pos[vi * 3 + 1] = py; pos[vi * 3 + 2] = pz;
+        norm[vi * 3] = nx; norm[vi * 3 + 1] = ny; norm[vi * 3 + 2] = nz;
+        if (px < min[0]) min[0] = px; if (px > max[0]) max[0] = px;
+        if (py < min[1]) min[1] = py; if (py > max[1]) max[1] = py;
+        if (pz < min[2]) min[2] = pz; if (pz > max[2]) max[2] = pz;
+        vi++;
+      });
+      ind[ii++] = baseV; ind[ii++] = baseV + 1; ind[ii++] = baseV + 2;
+      ind[ii++] = baseV; ind[ii++] = baseV + 2; ind[ii++] = baseV + 3;
+    });
+    const posView = pushTyped(pos, 34962);
+    const normView = pushTyped(norm, 34962);
+    const indView = pushTyped(ind, 34963);
+    const posAcc = accessors.length;
+    accessors.push({ bufferView: posView, componentType: 5126, count: 24, type: "VEC3", min, max });
+    const normAcc = accessors.length;
+    accessors.push({ bufferView: normView, componentType: 5126, count: 24, type: "VEC3" });
+    const indAcc = accessors.length;
+    accessors.push({ bufferView: indView, componentType: 5123, count: 36, type: "SCALAR" });
+    materials.push({ name: `Mat_${b.name}`, pbrMetallicRoughness: { baseColorFactor: b.rgba, metallicFactor: 0.08, roughnessFactor: 0.45 } });
+    meshes.push({ name: b.name, primitives: [{ attributes: { POSITION: posAcc, NORMAL: normAcc }, indices: indAcc, material: idx }] });
+    nodes.push({ name: b.name, mesh: idx });
+  });
+  const gltf = {
+    asset: { version: "2.0", generator: "Strata India Studio (1:1 Meters, Y-Up, S0 WIP)" },
+    scene: 0,
+    scenes: [{ name: s.name, nodes: nodes.map((_, i) => i) }],
+    nodes, meshes, materials, accessors, bufferViews,
+    buffers: [{ byteLength: byteOffset }]
+  };
+  const jsonBytes = new TextEncoder().encode(JSON.stringify(gltf));
+  const jsonPad = (4 - (jsonBytes.byteLength % 4)) % 4;
+  const jsonChunkLen = jsonBytes.byteLength + jsonPad;
+  const totalLen = 12 + 8 + jsonChunkLen + 8 + byteOffset;
+  const out = new ArrayBuffer(totalLen);
+  const dv = new DataView(out);
+  const u8 = new Uint8Array(out);
+  dv.setUint32(0, 0x46546C67, true);
+  dv.setUint32(4, 2, true);
+  dv.setUint32(8, totalLen, true);
+  dv.setUint32(12, jsonChunkLen, true);
+  dv.setUint32(16, 0x4E4F534A, true);
+  u8.set(jsonBytes, 20);
+  for (let i = 0; i < jsonPad; i++) u8[20 + jsonBytes.byteLength + i] = 0x20;
+  const binStart = 20 + jsonChunkLen;
+  dv.setUint32(binStart, byteOffset, true);
+  dv.setUint32(binStart + 4, 0x004E4942, true);
+  let ptr = binStart + 8;
+  binChunks.forEach(ch => { u8.set(ch, ptr); ptr += ch.byteLength; });
+  return out;
+}
+
+function buildPlanDxfText(s = state, m = computeMetrics(s)) {
+  const id = buildIso19650Id(s, "L05", "DR");
+  const out = [];
+  const p = (c, v) => { out.push(String(c), String(v)); };
+  const addLine = (layer, x1, y1, x2, y2) => {
+    p(0, "LINE"); p(8, layer);
+    p(10, x1.toFixed(3)); p(20, y1.toFixed(3)); p(30, "0.0");
+    p(11, x2.toFixed(3)); p(21, y2.toFixed(3)); p(31, "0.0");
+  };
+  const addRect = (layer, cx, cy, w, d) => {
+    const x0 = cx - w / 2, x1 = cx + w / 2, y0 = cy - d / 2, y1 = cy + d / 2;
+    addLine(layer, x0, y0, x1, y0); addLine(layer, x1, y0, x1, y1);
+    addLine(layer, x1, y1, x0, y1); addLine(layer, x0, y1, x0, y0);
+  };
+  const addText = (layer, x, y, h, txt) => {
+    p(0, "TEXT"); p(8, layer);
+    p(10, x.toFixed(3)); p(20, y.toFixed(3)); p(30, "0.0");
+    p(40, h.toFixed(2)); p(1, String(txt).replace(/[\r\n]+/g, " "));
+  };
+
+  p(0, "SECTION"); p(2, "HEADER");
+  p(9, "$ACADVER"); p(1, "AC1009");
+  p(9, "$INSUNITS"); p(70, 6); // Meters
+  p(0, "ENDSEC");
+
+  const layers = [
+    ["A-SITE-PLOT", 7], ["A-SITE-FIRELOOP", 1], ["A-BLDG-PODIUM", 30],
+    ["A-WALL-EXT", 7], ["A-CORE-WALL", 1], ["A-STAIR-EGR", 3],
+    ["A-GRID", 8], ["A-ANNO-DIMS", 8], ["A-ANNO-TTLB", 7]
+  ];
+  p(0, "SECTION"); p(2, "TABLES");
+  p(0, "TABLE"); p(2, "LAYER"); p(70, layers.length);
+  layers.forEach(([nm, col]) => {
+    p(0, "LAYER"); p(2, nm); p(70, 0); p(62, col); p(6, "CONTINUOUS");
+  });
+  p(0, "ENDTAB"); p(0, "ENDSEC");
+
+  p(0, "SECTION"); p(2, "ENTITIES");
+  const podW = Math.min(s.plotL - 14, Math.sqrt(m.podiumPlate * 1.25));
+  const podD = Math.min(s.plotW - 14, m.podiumPlate / Math.max(10, podW));
+  const coreW = Math.max(8, m.towerW * 0.28), coreD = Math.max(7, m.towerD * 0.34);
+  const coreX = s.core === "side" ? -m.towerW * 0.32 : 0;
+
+  addRect("A-SITE-PLOT", 0, 0, s.plotL, s.plotW);
+  addRect("A-SITE-FIRELOOP", 0, 0, Math.max(10, s.plotL - 12), Math.max(10, s.plotW - 12));
+  addRect("A-BLDG-PODIUM", 0, 0, podW, podD);
+  addRect("A-WALL-EXT", 0, 0, m.towerW, m.towerD);
+  addRect("A-CORE-WALL", coreX, 0, coreW, coreD);
+  addRect("A-STAIR-EGR", coreX - coreW * 0.34, coreD * 0.25, 3.2, 5.4);
+  addRect("A-STAIR-EGR", coreX + coreW * 0.34, -coreD * 0.25, 3.2, 5.4);
+
+  // 8.4 m Structural Grid
+  const gxN = Math.max(2, Math.floor(m.towerW / 8.4));
+  for (let i = 0; i <= gxN; i++) {
+    const gx = -m.towerW / 2 + (i * m.towerW) / gxN;
+    addLine("A-GRID", gx, -s.plotW / 2 - 4, gx, s.plotW / 2 + 4);
+  }
+  const gyN = Math.max(2, Math.floor(m.towerD / 8.4));
+  for (let j = 0; j <= gyN; j++) {
+    const gy = -m.towerD / 2 + (j * m.towerD) / gyN;
+    addLine("A-GRID", -s.plotL / 2 - 4, gy, s.plotL / 2 + 4, gy);
+  }
+  addText("A-ANNO-DIMS", -s.plotL / 2, -s.plotW / 2 - 8, 2.2, `PLOT ${s.plotL}m x ${s.plotW}m | 6.0m FIRE LOOP | TOWER ${m.towerW.toFixed(1)}m x ${m.towerD.toFixed(1)}m`);
+  addText("A-ANNO-TTLB", -s.plotL / 2, -s.plotW / 2 - 13, 2.4, `${id} | ${s.name} (${m.c.name}, ${s.floors}F, FAR ${m.far.toFixed(2)}) | STATUS: S0 P01 - NOT FOR CONSTRUCTION`);
+  p(0, "ENDSEC"); p(0, "EOF");
+  return out.join("\n") + "\n";
+}
+
+function buildPlanSvgText(s = state, m = computeMetrics(s)) {
+  const id = buildIso19650Id(s, "L05", "DR");
+  const W = 760, H = 520, pad = 68;
+  const sc = Math.min((W - 2 * pad) / Math.max(30, s.plotL), (H - 135) / Math.max(30, s.plotW));
+  const cx = W / 2, cy = 225;
+  const pW = s.plotL * sc, pH = s.plotW * sc;
+  const fW = Math.max(20, (s.plotL - 12) * sc), fH = Math.max(20, (s.plotW - 12) * sc);
+  const podW = Math.min(s.plotL - 14, Math.sqrt(m.podiumPlate * 1.25)) * sc;
+  const podH = Math.min(s.plotW - 14, m.podiumPlate / Math.max(10, podW / sc)) * sc;
+  const twW = m.towerW * sc, twH = m.towerD * sc;
+  const crW = Math.max(8, m.towerW * 0.28) * sc, crH = Math.max(7, m.towerD * 0.34) * sc;
+  const crX = cx + (s.core === "side" ? -twW * 0.32 : 0);
+  const barPx = Math.max(30, 20 * sc);
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">
+  <rect x="8" y="8" width="${W - 16}" height="${H - 16}" fill="#FAF7F6" stroke="#1A1113" stroke-width="1.8"/>
+  <rect x="${(cx - pW/2).toFixed(1)}" y="${(cy - pH/2).toFixed(1)}" width="${pW.toFixed(1)}" height="${pH.toFixed(1)}" fill="#F6F2F1" stroke="#5F4D50" stroke-width="0.9" stroke-dasharray="6 4"/>
+  <rect x="${(cx - fW/2).toFixed(1)}" y="${(cy - fH/2).toFixed(1)}" width="${fW.toFixed(1)}" height="${fH.toFixed(1)}" fill="none" stroke="#B91C1C" stroke-width="1.0" stroke-dasharray="4 3"/>
+  <rect x="${(cx - podW/2).toFixed(1)}" y="${(cy - podH/2).toFixed(1)}" width="${podW.toFixed(1)}" height="${podH.toFixed(1)}" fill="rgba(194,149,99,0.22)" stroke="#A67C52" stroke-width="1.1"/>
+  <rect x="${(cx - twW/2).toFixed(1)}" y="${(cy - twH/2).toFixed(1)}" width="${twW.toFixed(1)}" height="${twH.toFixed(1)}" fill="rgba(122,14,30,0.12)" stroke="#1A1113" stroke-width="2.0"/>
+  <rect x="${(crX - crW/2).toFixed(1)}" y="${(cy - crH/2).toFixed(1)}" width="${crW.toFixed(1)}" height="${crH.toFixed(1)}" fill="rgba(122,14,30,0.28)" stroke="#7A0E1E" stroke-width="2.0"/>
+  <line x1="${(cx - pW/2).toFixed(1)}" y1="${(cy + pH/2 + 16).toFixed(1)}" x2="${(cx + pW/2).toFixed(1)}" y2="${(cy + pH/2 + 16).toFixed(1)}" stroke="#5F4D50" stroke-width="0.7"/>
+  <text x="${cx}" y="${(cy + pH/2 + 30).toFixed(1)}" text-anchor="middle" font-family="Fira Code,monospace" font-size="10" fill="#1A1113">PLOT ${s.plotL} m × ${s.plotW} m (${Math.round(m.plotArea).toLocaleString()} m²) · TOWER ${m.towerW.toFixed(1)} × ${m.towerD.toFixed(1)} m · LEASE SPAN ${m.leaseSpanM} m</text>
+  <g transform="translate(${W - 58}, 42)">
+    <circle cx="0" cy="0" r="14" fill="none" stroke="#1A1113" stroke-width="1"/>
+    <polygon points="0,-12 4,2 0,-1 -4,2" fill="#7A0E1E"/>
+    <text x="0" y="25" text-anchor="middle" font-family="Fira Code,monospace" font-size="9" font-weight="700" fill="#1A1113">N</text>
+  </g>
+  <g transform="translate(24, ${H - 64})">
+    <rect x="0" y="0" width="${barPx.toFixed(1)}" height="5" fill="#1A1113"/>
+    <text x="0" y="17" font-family="Fira Code,monospace" font-size="9" fill="#5F4D50">0</text>
+    <text x="${barPx.toFixed(1)}" y="17" text-anchor="end" font-family="Fira Code,monospace" font-size="9" fill="#5F4D50">20 m</text>
+  </g>
+  <rect x="200" y="${H - 82}" width="${W - 216}" height="66" fill="#FFFFFF" stroke="#1A1113" stroke-width="1.2"/>
+  <text x="212" y="${H - 62}" font-family="Outfit,sans-serif" font-size="13" font-weight="700" fill="#1A1113">${escHtml(s.name)} — Typical Site &amp; Tower Plan (1:1 m Concept)</text>
+  <text x="212" y="${H - 45}" font-family="Fira Code,monospace" font-size="9.5" fill="#5F4D50">${escHtml(id)} · ${escHtml(m.c.name)} (${escHtml(m.c.dcr)}) · ${s.floors}F (+${m.crownH.toFixed(1)} m) · FAR ${m.far.toFixed(2)}</text>
+  <text x="212" y="${H - 27}" font-family="Fira Code,monospace" font-size="9" font-weight="700" fill="#7A0E1E">STATUS: S0 WIP · REV: P01 · PRELIMINARY DIAGRAM — NOT FOR CONSTRUCTION</text>
+</svg>`;
+}
+
+function populatePrintDossier(m = computeMetrics(state)) {
+  const el = document.getElementById("printDossier");
+  if (!el) return;
+  const idM = buildIso19650Id(state, "ZZ", "M");
+  const idDR = buildIso19650Id(state, "L05", "DR");
+  const idRP = buildIso19650Id(state, "ZZ", "RP");
+  el.innerHTML = `
+    <div class="pd-header">
+      <div>
+        <div class="pd-title">${escHtml(state.name)} — Feasibility Dossier</div>
+        <div style="font-size:9.5pt;color:#5F4D50;margin-top:2px;">${escHtml(m.c.name)} (${escHtml(m.c.dcr)}) · ${state.floors} Floors (+${m.crownH.toFixed(1)} m Crown) · ${state.basements} Basements (-${m.cutDepth.toFixed(1)} m)</div>
+      </div>
+      <div class="pd-stamp">NOT FOR CONSTRUCTION<br>ISO 19650 · S0 / P01</div>
+    </div>
+    <div class="pd-grid">
+      <div class="pd-box">
+        <h3>1 · Site, Area &amp; Statutory Summary</h3>
+        <table class="pd-table">
+          <tr><th>Plot Dimensions</th><td>${state.plotL} × ${state.plotW} m (${Math.round(m.plotArea).toLocaleString()} m²)</td></tr>
+          <tr><th>Abutting Road</th><td>${state.road} m</td></tr>
+          <tr><th>Achieved FAR / Cap</th><td><strong>${m.far.toFixed(2)}</strong> / ${m.farCap === null ? "Unlimited" : m.farCap.toFixed(2)} (${m.farPass ? "COMPLIANT" : "EXCEEDS CAP"})</td></tr>
+          <tr><th>GFA / Total BUA</th><td>${Math.round(m.gfa).toLocaleString()} m² / ${Math.round(m.bua).toLocaleString()} m²</td></tr>
+          <tr><th>Wind &amp; Seismic</th><td>${m.c.wind} m/s · ${m.c.seismic} (Z=${m.c.z.toFixed(2)}) · ${m.c.climate}</td></tr>
+        </table>
+      </div>
+      <div class="pd-box">
+        <h3>2 · NBC 2016 · IS 16700 · RPwD · Carbon</h3>
+        <table class="pd-table">
+          <tr><th>6.0 m Fire Tender Loop</th><td>${m.fireLoopOk ? "PASS (Clear)" : "FAIL (Encroaches)"}</td></tr>
+          <tr><th>IS 16700 Slenderness</th><td>H/B = ${m.slenderness} ${m.windTunnelReq ? "(Wind-tunnel study req.)" : "(Within RC range)"}</td></tr>
+          <tr><th>Core-to-Glass Lease Span</th><td>${m.leaseSpanM} m (${m.leaseSpanOk ? "Daylight OK" : "Deep plate"}) · ${m.ntg}% NTG</td></tr>
+          <tr><th>Refuge &amp; Basement Zones</th><td>${m.refugeCount} Refuge floor(s) · ${m.compartments} B1/B2 zone(s) · ${m.rpwdBays} RPwD bays</td></tr>
+          <tr><th>Upfront Carbon (A1–A5)</th><td>${m.a1a5} kgCO₂e/m² (${m.a1a5 <= 350 ? "Passes LETI 2030 ≤350" : "Above LETI 2030"})</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="pd-svg-wrap">${buildPlanSvgText(state, m)}</div>
+    <div class="pd-box">
+      <h3>3 · ISO 19650-2 (UK NA 2021) Container Register</h3>
+      <table class="pd-table">
+        <thead><tr><th>Container ID</th><th>Deliverable</th><th>Units / Coord</th><th>Status</th><th>Rev</th></tr></thead>
+        <tbody>
+          <tr><td>${escHtml(idM)}</td><td>3D Massing (.glb / .obj)</td><td>1:1 Meters, Y-Up</td><td>S0 (WIP)</td><td>P01</td></tr>
+          <tr><td>${escHtml(idDR)}</td><td>Typical Site &amp; Tower Plan (.dxf / .svg)</td><td>1:1 Meters ($INSUNITS=6)</td><td>S0 (WIP)</td><td>P01</td></tr>
+          <tr><td>${escHtml(idRP)}</td><td>Feasibility Dossier (Print / PDF)</td><td>SI Metric</td><td>S0 (WIP)</td><td>P01</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="pd-foot">Generated locally by Strata India Workbench · Preliminary architectural feasibility concept only — verify statutory submissions with licensed structural, MEP, and fire engineers and local municipal DCRs.</div>
+  `;
+}
+
+window.__strataExportApi = { buildObjText, buildGlbBinary, buildPlanDxfText, buildPlanSvgText, buildIso19650Id };
+
+document.getElementById("btnExpGlb").addEventListener("click", () => {
+  const m = computeMetrics(state);
+  downloadBlob(new Blob([buildGlbBinary(state, m)], { type: "model/gltf-binary" }), `${buildIso19650Id(state, "ZZ", "M")}.glb`);
+  document.getElementById("saveStatus").textContent = `Exported 1:1 meter 3D massing (${buildIso19650Id(state, "ZZ", "M")}.glb).`;
+});
+document.getElementById("btnExpObj").addEventListener("click", () => {
+  const m = computeMetrics(state);
+  downloadBlob(new Blob([buildObjText(state, m)], { type: "text/plain;charset=utf-8" }), `${buildIso19650Id(state, "ZZ", "M")}.obj`);
+  document.getElementById("saveStatus").textContent = `Exported 1:1 meter Wavefront OBJ (${buildIso19650Id(state, "ZZ", "M")}.obj).`;
+});
+document.getElementById("btnExpDxf").addEventListener("click", () => {
+  const m = computeMetrics(state);
+  downloadBlob(new Blob([buildPlanDxfText(state, m)], { type: "application/dxf" }), `${buildIso19650Id(state, "L05", "DR")}.dxf`);
+  document.getElementById("saveStatus").textContent = `Exported layered CAD plan (${buildIso19650Id(state, "L05", "DR")}.dxf).`;
+});
+document.getElementById("btnExpSvg").addEventListener("click", () => {
+  const m = computeMetrics(state);
+  downloadBlob(new Blob([buildPlanSvgText(state, m)], { type: "image/svg+xml;charset=utf-8" }), `${buildIso19650Id(state, "L05", "DR")}.svg`);
+  document.getElementById("saveStatus").textContent = `Exported vector architectural sheet (${buildIso19650Id(state, "L05", "DR")}.svg).`;
+});
+document.getElementById("btnExpJson").addEventListener("click", () => {
+  const m = computeMetrics(state);
+  let ledger = [];
+  try { ledger = JSON.parse(localStorage.getItem(H2_LEDGER_KEY) || "[]") || []; } catch (_) {}
+  const bundle = { schema: "strata-project.v1", containerId: buildIso19650Id(state, "ZZ", "SP"), status: "S0", revision: "P01", state, computed: m, harnessLedger: ledger };
+  downloadBlob(new Blob([JSON.stringify(bundle, null, 2)], { type: "application/json" }), `${buildIso19650Id(state, "ZZ", "SP")}.strata.json`);
+  document.getElementById("saveStatus").textContent = `Saved project brief (${buildIso19650Id(state, "ZZ", "SP")}.strata.json). Drop in Tab 2 anytime to reload.`;
+});
+document.getElementById("btnPrintDossier").addEventListener("click", () => {
+  populatePrintDossier(computeMetrics(state));
+  window.print();
+});
+
+renderHarness2Ledger();
       document.getElementById("saveStatus").textContent = `Applied "${chosen.label}" via Harness² Propose–Probe–Compose.`;
     });
   });
@@ -1534,6 +2117,376 @@ document.getElementById("btnQuickOptimize").addEventListener("click", () => {
   if (tab3) tab3.click();
   runHarness2Optimize();
 });
+// --- ISO 19650 Container Naming & Client-Side CAD/BIM/3D/PDF Exporters ---
+function buildIso19650Id(s = state, spatial = "ZZ", form = "M", seq = "0001") {
+  const cityCode = String(s.city || "MUM").replace(/[^a-z0-9]/gi, "").slice(0, 3).toUpperCase().padEnd(3, "X");
+  return `STR${cityCode}-STR-ZZ-${spatial}-${form}-A-${seq}`;
+}
+
+function downloadBlob(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 250);
+}
+
+function collectMassingBoxesMeters(s = state, m = computeMetrics(s)) {
+  const boxes = [];
+  if (s.basements > 0) {
+    boxes.push({ name: "Basement_Substructure", w: s.plotL * 0.86, h: m.cutDepth, d: s.plotW * 0.84, x: 0, y: -m.cutDepth / 2, z: 0, rotY: 0, rgba: [0.32, 0.27, 0.28, 1] });
+  }
+  const podW = Math.min(s.plotL - 14, Math.sqrt(m.podiumPlate * 1.25));
+  const podD = Math.min(s.plotW - 14, m.podiumPlate / Math.max(10, podW));
+  boxes.push({ name: "Retail_Podium", w: podW, h: m.podiumH, d: podD, x: 0, y: m.podiumH / 2, z: 0, rotY: 0, rgba: [0.76, 0.58, 0.39, 1] });
+  const coreX = s.core === "side" ? -m.towerW * 0.32 : 0;
+  boxes.push({ name: "RC_Core_Spine", w: Math.max(8, m.towerW * 0.28), h: m.crownH, d: Math.max(7, m.towerD * 0.34), x: coreX, y: m.crownH / 2, z: 0, rotY: 0, rgba: [0.48, 0.05, 0.12, 1] });
+
+  const remH = Math.max(12, m.crownH - m.podiumH);
+  const segCount = s.form === "twisted" ? 8 : (s.form === "tapered" ? 5 : 4);
+  const segH = remH / segCount;
+  const totalMix = Math.max(1, s.mix[1] + s.mix[2] + s.mix[3]);
+  const offFrac = s.mix[1] / totalMix;
+  const resFrac = s.mix[2] / totalMix;
+  const towers = s.form === "twin" ? [-m.towerW * 0.36, m.towerW * 0.36] : [0];
+  const wScale = s.form === "twin" ? 0.56 : 1.0;
+
+  towers.forEach((txBase, tIdx) => {
+    for (let i = 0; i < segCount; i++) {
+      const frac = i / segCount;
+      let sw = m.towerW * wScale, sd = m.towerD, tx = txBase, rotY = 0;
+      if (s.form === "stepped" && i >= Math.floor(segCount / 2)) { sw *= 0.84; tx += m.towerW * 0.06; }
+      if (s.form === "tapered") { const f = 1 - frac * 0.28; sw *= f; sd *= f; }
+      if (s.form === "twisted") { rotY = frac * 0.52; }
+      if (s.form === "cantilever" && i >= 1) { tx += m.towerW * 0.14; }
+      const rgba = frac < offFrac ? [0.56, 0.09, 0.16, 1] : (frac < offFrac + resFrac ? [0.71, 0.48, 0.38, 1] : [0.36, 0.04, 0.09, 1]);
+      boxes.push({ name: `Tower_T${tIdx + 1}_Seg${i + 1}`, w: sw, h: segH * 0.96, d: sd, x: tx, y: m.podiumH + i * segH + segH / 2, z: 0, rotY, rgba });
+    }
+  });
+  if (s.form === "twin") {
+    boxes.push({ name: "Sky_Bridge", w: m.towerW * 0.65, h: 4.2, d: m.towerD * 0.55, x: 0, y: m.podiumH + remH * 0.55, z: 0, rotY: 0, rgba: [0.78, 0.14, 0.24, 1] });
+  }
+  return boxes;
+}
+
+function buildObjText(s = state, m = computeMetrics(s)) {
+  const id = buildIso19650Id(s, "ZZ", "M");
+  const lines = [
+    `# Strata India Massing Export (${id})`,
+    `# Units: meters (m) | Coordinate system: Y-up | Scale: 1.0 = 1 m`,
+    `# Metadata: Status S0 (WIP Preliminary) | Revision P01 | NOT FOR CONSTRUCTION`,
+    `# Project: ${s.name} | City: ${m.c.name} (${m.c.dcr}) | Floors: ${s.floors} | Height: ${m.crownH.toFixed(1)} m`
+  ];
+  let vOffset = 1;
+  const localVerts = [
+    [-0.5, -0.5, 0.5], [0.5, -0.5, 0.5], [0.5, 0.5, 0.5], [-0.5, 0.5, 0.5],
+    [-0.5, -0.5, -0.5], [0.5, -0.5, -0.5], [0.5, 0.5, -0.5], [-0.5, 0.5, -0.5]
+  ];
+  const faces = [
+    [0, 1, 2], [0, 2, 3], [5, 4, 7], [5, 7, 6],
+    [4, 0, 3], [4, 3, 7], [1, 5, 6], [1, 6, 2],
+    [3, 2, 6], [3, 6, 7], [4, 5, 1], [4, 1, 0]
+  ];
+  collectMassingBoxesMeters(s, m).forEach((b) => {
+    lines.push(`o ${b.name}`);
+    const c = Math.cos(b.rotY), sn = Math.sin(b.rotY);
+    localVerts.forEach(([lx, ly, lz]) => {
+      const sx = lx * b.w, sy = ly * b.h, sz = lz * b.d;
+      const rx = sx * c + sz * sn + b.x;
+      const ry = sy + b.y;
+      const rz = -sx * sn + sz * c + b.z;
+      lines.push(`v ${rx.toFixed(4)} ${ry.toFixed(4)} ${rz.toFixed(4)}`);
+    });
+    faces.forEach(([a, bb, cc]) => lines.push(`f ${vOffset + a} ${vOffset + bb} ${vOffset + cc}`));
+    vOffset += 8;
+  });
+  return lines.join("\n") + "\n";
+}
+
+function buildGlbBinary(s = state, m = computeMetrics(s)) {
+  const boxes = collectMassingBoxesMeters(s, m);
+  const faceDefs = [
+    { n: [0, 0, 1],  v: [[-0.5,-0.5,0.5],[0.5,-0.5,0.5],[0.5,0.5,0.5],[-0.5,0.5,0.5]] },
+    { n: [0, 0, -1], v: [[0.5,-0.5,-0.5],[-0.5,-0.5,-0.5],[-0.5,0.5,-0.5],[0.5,0.5,-0.5]] },
+    { n: [1, 0, 0],  v: [[0.5,-0.5,0.5],[0.5,-0.5,-0.5],[0.5,0.5,-0.5],[0.5,0.5,0.5]] },
+    { n: [-1, 0, 0], v: [[-0.5,-0.5,-0.5],[-0.5,-0.5,0.5],[-0.5,0.5,0.5],[-0.5,0.5,-0.5]] },
+    { n: [0, 1, 0],  v: [[-0.5,0.5,0.5],[0.5,0.5,0.5],[0.5,0.5,-0.5],[-0.5,0.5,-0.5]] },
+    { n: [0, -1, 0], v: [[-0.5,-0.5,-0.5],[0.5,-0.5,-0.5],[0.5,-0.5,0.5],[-0.5,-0.5,0.5]] }
+  ];
+  const binChunks = [];
+  let byteOffset = 0;
+  const bufferViews = [], accessors = [], materials = [], meshes = [], nodes = [];
+  const pushTyped = (arr, target) => {
+    const raw = new Uint8Array(arr.buffer, arr.byteOffset, arr.byteLength);
+    const pad = (4 - (raw.byteLength % 4)) % 4;
+    const viewIdx = bufferViews.length;
+    bufferViews.push({ buffer: 0, byteOffset, byteLength: raw.byteLength, target });
+    binChunks.push(raw);
+    if (pad) binChunks.push(new Uint8Array(pad));
+    byteOffset += raw.byteLength + pad;
+    return viewIdx;
+  };
+  boxes.forEach((b, idx) => {
+    const pos = new Float32Array(24 * 3);
+    const norm = new Float32Array(24 * 3);
+    const ind = new Uint16Array(36);
+    const c = Math.cos(b.rotY), sn = Math.sin(b.rotY);
+    const min = [Infinity, Infinity, Infinity], max = [-Infinity, -Infinity, -Infinity];
+    let vi = 0, ii = 0;
+    faceDefs.forEach(fd => {
+      const baseV = vi;
+      const nx = fd.n[0] * c + fd.n[2] * sn, ny = fd.n[1], nz = -fd.n[0] * sn + fd.n[2] * c;
+      fd.v.forEach(([lx, ly, lz]) => {
+        const sx = lx * b.w, sy = ly * b.h, sz = lz * b.d;
+        const px = sx * c + sz * sn + b.x, py = sy + b.y, pz = -sx * sn + sz * c + b.z;
+        pos[vi * 3] = px; pos[vi * 3 + 1] = py; pos[vi * 3 + 2] = pz;
+        norm[vi * 3] = nx; norm[vi * 3 + 1] = ny; norm[vi * 3 + 2] = nz;
+        if (px < min[0]) min[0] = px; if (px > max[0]) max[0] = px;
+        if (py < min[1]) min[1] = py; if (py > max[1]) max[1] = py;
+        if (pz < min[2]) min[2] = pz; if (pz > max[2]) max[2] = pz;
+        vi++;
+      });
+      ind[ii++] = baseV; ind[ii++] = baseV + 1; ind[ii++] = baseV + 2;
+      ind[ii++] = baseV; ind[ii++] = baseV + 2; ind[ii++] = baseV + 3;
+    });
+    const posView = pushTyped(pos, 34962);
+    const normView = pushTyped(norm, 34962);
+    const indView = pushTyped(ind, 34963);
+    const posAcc = accessors.length;
+    accessors.push({ bufferView: posView, componentType: 5126, count: 24, type: "VEC3", min, max });
+    const normAcc = accessors.length;
+    accessors.push({ bufferView: normView, componentType: 5126, count: 24, type: "VEC3" });
+    const indAcc = accessors.length;
+    accessors.push({ bufferView: indView, componentType: 5123, count: 36, type: "SCALAR" });
+    materials.push({ name: `Mat_${b.name}`, pbrMetallicRoughness: { baseColorFactor: b.rgba, metallicFactor: 0.08, roughnessFactor: 0.45 } });
+    meshes.push({ name: b.name, primitives: [{ attributes: { POSITION: posAcc, NORMAL: normAcc }, indices: indAcc, material: idx }] });
+    nodes.push({ name: b.name, mesh: idx });
+  });
+  const gltf = {
+    asset: { version: "2.0", generator: "Strata India Studio (1:1 Meters, Y-Up, S0 WIP)" },
+    scene: 0,
+    scenes: [{ name: s.name, nodes: nodes.map((_, i) => i) }],
+    nodes, meshes, materials, accessors, bufferViews,
+    buffers: [{ byteLength: byteOffset }]
+  };
+  const jsonBytes = new TextEncoder().encode(JSON.stringify(gltf));
+  const jsonPad = (4 - (jsonBytes.byteLength % 4)) % 4;
+  const jsonChunkLen = jsonBytes.byteLength + jsonPad;
+  const totalLen = 12 + 8 + jsonChunkLen + 8 + byteOffset;
+  const out = new ArrayBuffer(totalLen);
+  const dv = new DataView(out);
+  const u8 = new Uint8Array(out);
+  dv.setUint32(0, 0x46546C67, true);
+  dv.setUint32(4, 2, true);
+  dv.setUint32(8, totalLen, true);
+  dv.setUint32(12, jsonChunkLen, true);
+  dv.setUint32(16, 0x4E4F534A, true);
+  u8.set(jsonBytes, 20);
+  for (let i = 0; i < jsonPad; i++) u8[20 + jsonBytes.byteLength + i] = 0x20;
+  const binStart = 20 + jsonChunkLen;
+  dv.setUint32(binStart, byteOffset, true);
+  dv.setUint32(binStart + 4, 0x004E4942, true);
+  let ptr = binStart + 8;
+  binChunks.forEach(ch => { u8.set(ch, ptr); ptr += ch.byteLength; });
+  return out;
+}
+
+function buildPlanDxfText(s = state, m = computeMetrics(s)) {
+  const id = buildIso19650Id(s, "L05", "DR");
+  const out = [];
+  const p = (c, v) => { out.push(String(c), String(v)); };
+  const addLine = (layer, x1, y1, x2, y2) => {
+    p(0, "LINE"); p(8, layer);
+    p(10, x1.toFixed(3)); p(20, y1.toFixed(3)); p(30, "0.0");
+    p(11, x2.toFixed(3)); p(21, y2.toFixed(3)); p(31, "0.0");
+  };
+  const addRect = (layer, cx, cy, w, d) => {
+    const x0 = cx - w / 2, x1 = cx + w / 2, y0 = cy - d / 2, y1 = cy + d / 2;
+    addLine(layer, x0, y0, x1, y0); addLine(layer, x1, y0, x1, y1);
+    addLine(layer, x1, y1, x0, y1); addLine(layer, x0, y1, x0, y0);
+  };
+  const addText = (layer, x, y, h, txt) => {
+    p(0, "TEXT"); p(8, layer);
+    p(10, x.toFixed(3)); p(20, y.toFixed(3)); p(30, "0.0");
+    p(40, h.toFixed(2)); p(1, String(txt).replace(/[\r\n]+/g, " "));
+  };
+
+  p(0, "SECTION"); p(2, "HEADER");
+  p(9, "$ACADVER"); p(1, "AC1009");
+  p(9, "$INSUNITS"); p(70, 6); // Meters
+  p(0, "ENDSEC");
+
+  const layers = [
+    ["A-SITE-PLOT", 7], ["A-SITE-FIRELOOP", 1], ["A-BLDG-PODIUM", 30],
+    ["A-WALL-EXT", 7], ["A-CORE-WALL", 1], ["A-STAIR-EGR", 3],
+    ["A-GRID", 8], ["A-ANNO-DIMS", 8], ["A-ANNO-TTLB", 7]
+  ];
+  p(0, "SECTION"); p(2, "TABLES");
+  p(0, "TABLE"); p(2, "LAYER"); p(70, layers.length);
+  layers.forEach(([nm, col]) => {
+    p(0, "LAYER"); p(2, nm); p(70, 0); p(62, col); p(6, "CONTINUOUS");
+  });
+  p(0, "ENDTAB"); p(0, "ENDSEC");
+
+  p(0, "SECTION"); p(2, "ENTITIES");
+  const podW = Math.min(s.plotL - 14, Math.sqrt(m.podiumPlate * 1.25));
+  const podD = Math.min(s.plotW - 14, m.podiumPlate / Math.max(10, podW));
+  const coreW = Math.max(8, m.towerW * 0.28), coreD = Math.max(7, m.towerD * 0.34);
+  const coreX = s.core === "side" ? -m.towerW * 0.32 : 0;
+
+  addRect("A-SITE-PLOT", 0, 0, s.plotL, s.plotW);
+  addRect("A-SITE-FIRELOOP", 0, 0, Math.max(10, s.plotL - 12), Math.max(10, s.plotW - 12));
+  addRect("A-BLDG-PODIUM", 0, 0, podW, podD);
+  addRect("A-WALL-EXT", 0, 0, m.towerW, m.towerD);
+  addRect("A-CORE-WALL", coreX, 0, coreW, coreD);
+  addRect("A-STAIR-EGR", coreX - coreW * 0.34, coreD * 0.25, 3.2, 5.4);
+  addRect("A-STAIR-EGR", coreX + coreW * 0.34, -coreD * 0.25, 3.2, 5.4);
+
+  // 8.4 m Structural Grid
+  const gxN = Math.max(2, Math.floor(m.towerW / 8.4));
+  for (let i = 0; i <= gxN; i++) {
+    const gx = -m.towerW / 2 + (i * m.towerW) / gxN;
+    addLine("A-GRID", gx, -s.plotW / 2 - 4, gx, s.plotW / 2 + 4);
+  }
+  const gyN = Math.max(2, Math.floor(m.towerD / 8.4));
+  for (let j = 0; j <= gyN; j++) {
+    const gy = -m.towerD / 2 + (j * m.towerD) / gyN;
+    addLine("A-GRID", -s.plotL / 2 - 4, gy, s.plotL / 2 + 4, gy);
+  }
+  addText("A-ANNO-DIMS", -s.plotL / 2, -s.plotW / 2 - 8, 2.2, `PLOT ${s.plotL}m x ${s.plotW}m | 6.0m FIRE LOOP | TOWER ${m.towerW.toFixed(1)}m x ${m.towerD.toFixed(1)}m`);
+  addText("A-ANNO-TTLB", -s.plotL / 2, -s.plotW / 2 - 13, 2.4, `${id} | ${s.name} (${m.c.name}, ${s.floors}F, FAR ${m.far.toFixed(2)}) | STATUS: S0 P01 - NOT FOR CONSTRUCTION`);
+  p(0, "ENDSEC"); p(0, "EOF");
+  return out.join("\n") + "\n";
+}
+
+function buildPlanSvgText(s = state, m = computeMetrics(s)) {
+  const id = buildIso19650Id(s, "L05", "DR");
+  const W = 760, H = 520, pad = 68;
+  const sc = Math.min((W - 2 * pad) / Math.max(30, s.plotL), (H - 135) / Math.max(30, s.plotW));
+  const cx = W / 2, cy = 225;
+  const pW = s.plotL * sc, pH = s.plotW * sc;
+  const fW = Math.max(20, (s.plotL - 12) * sc), fH = Math.max(20, (s.plotW - 12) * sc);
+  const podW = Math.min(s.plotL - 14, Math.sqrt(m.podiumPlate * 1.25)) * sc;
+  const podH = Math.min(s.plotW - 14, m.podiumPlate / Math.max(10, podW / sc)) * sc;
+  const twW = m.towerW * sc, twH = m.towerD * sc;
+  const crW = Math.max(8, m.towerW * 0.28) * sc, crH = Math.max(7, m.towerD * 0.34) * sc;
+  const crX = cx + (s.core === "side" ? -twW * 0.32 : 0);
+  const barPx = Math.max(30, 20 * sc);
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">
+  <rect x="8" y="8" width="${W - 16}" height="${H - 16}" fill="#FAF7F6" stroke="#1A1113" stroke-width="1.8"/>
+  <rect x="${(cx - pW/2).toFixed(1)}" y="${(cy - pH/2).toFixed(1)}" width="${pW.toFixed(1)}" height="${pH.toFixed(1)}" fill="#F6F2F1" stroke="#5F4D50" stroke-width="0.9" stroke-dasharray="6 4"/>
+  <rect x="${(cx - fW/2).toFixed(1)}" y="${(cy - fH/2).toFixed(1)}" width="${fW.toFixed(1)}" height="${fH.toFixed(1)}" fill="none" stroke="#B91C1C" stroke-width="1.0" stroke-dasharray="4 3"/>
+  <rect x="${(cx - podW/2).toFixed(1)}" y="${(cy - podH/2).toFixed(1)}" width="${podW.toFixed(1)}" height="${podH.toFixed(1)}" fill="rgba(194,149,99,0.22)" stroke="#A67C52" stroke-width="1.1"/>
+  <rect x="${(cx - twW/2).toFixed(1)}" y="${(cy - twH/2).toFixed(1)}" width="${twW.toFixed(1)}" height="${twH.toFixed(1)}" fill="rgba(122,14,30,0.12)" stroke="#1A1113" stroke-width="2.0"/>
+  <rect x="${(crX - crW/2).toFixed(1)}" y="${(cy - crH/2).toFixed(1)}" width="${crW.toFixed(1)}" height="${crH.toFixed(1)}" fill="rgba(122,14,30,0.28)" stroke="#7A0E1E" stroke-width="2.0"/>
+  <line x1="${(cx - pW/2).toFixed(1)}" y1="${(cy + pH/2 + 16).toFixed(1)}" x2="${(cx + pW/2).toFixed(1)}" y2="${(cy + pH/2 + 16).toFixed(1)}" stroke="#5F4D50" stroke-width="0.7"/>
+  <text x="${cx}" y="${(cy + pH/2 + 30).toFixed(1)}" text-anchor="middle" font-family="Fira Code,monospace" font-size="10" fill="#1A1113">PLOT ${s.plotL} m × ${s.plotW} m (${Math.round(m.plotArea).toLocaleString()} m²) · TOWER ${m.towerW.toFixed(1)} × ${m.towerD.toFixed(1)} m · LEASE SPAN ${m.leaseSpanM} m</text>
+  <g transform="translate(${W - 58}, 42)">
+    <circle cx="0" cy="0" r="14" fill="none" stroke="#1A1113" stroke-width="1"/>
+    <polygon points="0,-12 4,2 0,-1 -4,2" fill="#7A0E1E"/>
+    <text x="0" y="25" text-anchor="middle" font-family="Fira Code,monospace" font-size="9" font-weight="700" fill="#1A1113">N</text>
+  </g>
+  <g transform="translate(24, ${H - 64})">
+    <rect x="0" y="0" width="${barPx.toFixed(1)}" height="5" fill="#1A1113"/>
+    <text x="0" y="17" font-family="Fira Code,monospace" font-size="9" fill="#5F4D50">0</text>
+    <text x="${barPx.toFixed(1)}" y="17" text-anchor="end" font-family="Fira Code,monospace" font-size="9" fill="#5F4D50">20 m</text>
+  </g>
+  <rect x="200" y="${H - 82}" width="${W - 216}" height="66" fill="#FFFFFF" stroke="#1A1113" stroke-width="1.2"/>
+  <text x="212" y="${H - 62}" font-family="Outfit,sans-serif" font-size="13" font-weight="700" fill="#1A1113">${escHtml(s.name)} — Typical Site &amp; Tower Plan (1:1 m Concept)</text>
+  <text x="212" y="${H - 45}" font-family="Fira Code,monospace" font-size="9.5" fill="#5F4D50">${escHtml(id)} · ${escHtml(m.c.name)} (${escHtml(m.c.dcr)}) · ${s.floors}F (+${m.crownH.toFixed(1)} m) · FAR ${m.far.toFixed(2)}</text>
+  <text x="212" y="${H - 27}" font-family="Fira Code,monospace" font-size="9" font-weight="700" fill="#7A0E1E">STATUS: S0 WIP · REV: P01 · PRELIMINARY DIAGRAM — NOT FOR CONSTRUCTION</text>
+</svg>`;
+}
+
+function populatePrintDossier(m = computeMetrics(state)) {
+  const el = document.getElementById("printDossier");
+  if (!el) return;
+  const idM = buildIso19650Id(state, "ZZ", "M");
+  const idDR = buildIso19650Id(state, "L05", "DR");
+  const idRP = buildIso19650Id(state, "ZZ", "RP");
+  el.innerHTML = `
+    <div class="pd-header">
+      <div>
+        <div class="pd-title">${escHtml(state.name)} — Feasibility Dossier</div>
+        <div style="font-size:9.5pt;color:#5F4D50;margin-top:2px;">${escHtml(m.c.name)} (${escHtml(m.c.dcr)}) · ${state.floors} Floors (+${m.crownH.toFixed(1)} m Crown) · ${state.basements} Basements (-${m.cutDepth.toFixed(1)} m)</div>
+      </div>
+      <div class="pd-stamp">NOT FOR CONSTRUCTION<br>ISO 19650 · S0 / P01</div>
+    </div>
+    <div class="pd-grid">
+      <div class="pd-box">
+        <h3>1 · Site, Area &amp; Statutory Summary</h3>
+        <table class="pd-table">
+          <tr><th>Plot Dimensions</th><td>${state.plotL} × ${state.plotW} m (${Math.round(m.plotArea).toLocaleString()} m²)</td></tr>
+          <tr><th>Abutting Road</th><td>${state.road} m</td></tr>
+          <tr><th>Achieved FAR / Cap</th><td><strong>${m.far.toFixed(2)}</strong> / ${m.farCap === null ? "Unlimited" : m.farCap.toFixed(2)} (${m.farPass ? "COMPLIANT" : "EXCEEDS CAP"})</td></tr>
+          <tr><th>GFA / Total BUA</th><td>${Math.round(m.gfa).toLocaleString()} m² / ${Math.round(m.bua).toLocaleString()} m²</td></tr>
+          <tr><th>Wind &amp; Seismic</th><td>${m.c.wind} m/s · ${m.c.seismic} (Z=${m.c.z.toFixed(2)}) · ${m.c.climate}</td></tr>
+        </table>
+      </div>
+      <div class="pd-box">
+        <h3>2 · NBC 2016 · IS 16700 · RPwD · Carbon</h3>
+        <table class="pd-table">
+          <tr><th>6.0 m Fire Tender Loop</th><td>${m.fireLoopOk ? "PASS (Clear)" : "FAIL (Encroaches)"}</td></tr>
+          <tr><th>IS 16700 Slenderness</th><td>H/B = ${m.slenderness} ${m.windTunnelReq ? "(Wind-tunnel study req.)" : "(Within RC range)"}</td></tr>
+          <tr><th>Core-to-Glass Lease Span</th><td>${m.leaseSpanM} m (${m.leaseSpanOk ? "Daylight OK" : "Deep plate"}) · ${m.ntg}% NTG</td></tr>
+          <tr><th>Refuge &amp; Basement Zones</th><td>${m.refugeCount} Refuge floor(s) · ${m.compartments} B1/B2 zone(s) · ${m.rpwdBays} RPwD bays</td></tr>
+          <tr><th>Upfront Carbon (A1–A5)</th><td>${m.a1a5} kgCO₂e/m² (${m.a1a5 <= 350 ? "Passes LETI 2030 ≤350" : "Above LETI 2030"})</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="pd-svg-wrap">${buildPlanSvgText(state, m)}</div>
+    <div class="pd-box">
+      <h3>3 · ISO 19650-2 (UK NA 2021) Container Register</h3>
+      <table class="pd-table">
+        <thead><tr><th>Container ID</th><th>Deliverable</th><th>Units / Coord</th><th>Status</th><th>Rev</th></tr></thead>
+        <tbody>
+          <tr><td>${escHtml(idM)}</td><td>3D Massing (.glb / .obj)</td><td>1:1 Meters, Y-Up</td><td>S0 (WIP)</td><td>P01</td></tr>
+          <tr><td>${escHtml(idDR)}</td><td>Typical Site &amp; Tower Plan (.dxf / .svg)</td><td>1:1 Meters ($INSUNITS=6)</td><td>S0 (WIP)</td><td>P01</td></tr>
+          <tr><td>${escHtml(idRP)}</td><td>Feasibility Dossier (Print / PDF)</td><td>SI Metric</td><td>S0 (WIP)</td><td>P01</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="pd-foot">Generated locally by Strata India Workbench · Preliminary architectural feasibility concept only — verify statutory submissions with licensed structural, MEP, and fire engineers and local municipal DCRs.</div>
+  `;
+}
+
+window.__strataExportApi = { buildObjText, buildGlbBinary, buildPlanDxfText, buildPlanSvgText, buildIso19650Id };
+
+document.getElementById("btnExpGlb").addEventListener("click", () => {
+  const m = computeMetrics(state);
+  downloadBlob(new Blob([buildGlbBinary(state, m)], { type: "model/gltf-binary" }), `${buildIso19650Id(state, "ZZ", "M")}.glb`);
+  document.getElementById("saveStatus").textContent = `Exported 1:1 meter 3D massing (${buildIso19650Id(state, "ZZ", "M")}.glb).`;
+});
+document.getElementById("btnExpObj").addEventListener("click", () => {
+  const m = computeMetrics(state);
+  downloadBlob(new Blob([buildObjText(state, m)], { type: "text/plain;charset=utf-8" }), `${buildIso19650Id(state, "ZZ", "M")}.obj`);
+  document.getElementById("saveStatus").textContent = `Exported 1:1 meter Wavefront OBJ (${buildIso19650Id(state, "ZZ", "M")}.obj).`;
+});
+document.getElementById("btnExpDxf").addEventListener("click", () => {
+  const m = computeMetrics(state);
+  downloadBlob(new Blob([buildPlanDxfText(state, m)], { type: "application/dxf" }), `${buildIso19650Id(state, "L05", "DR")}.dxf`);
+  document.getElementById("saveStatus").textContent = `Exported layered CAD plan (${buildIso19650Id(state, "L05", "DR")}.dxf).`;
+});
+document.getElementById("btnExpSvg").addEventListener("click", () => {
+  const m = computeMetrics(state);
+  downloadBlob(new Blob([buildPlanSvgText(state, m)], { type: "image/svg+xml;charset=utf-8" }), `${buildIso19650Id(state, "L05", "DR")}.svg`);
+  document.getElementById("saveStatus").textContent = `Exported vector architectural sheet (${buildIso19650Id(state, "L05", "DR")}.svg).`;
+});
+document.getElementById("btnExpJson").addEventListener("click", () => {
+  const m = computeMetrics(state);
+  let ledger = [];
+  try { ledger = JSON.parse(localStorage.getItem(H2_LEDGER_KEY) || "[]") || []; } catch (_) {}
+  const bundle = { schema: "strata-project.v1", containerId: buildIso19650Id(state, "ZZ", "SP"), status: "S0", revision: "P01", state, computed: m, harnessLedger: ledger };
+  downloadBlob(new Blob([JSON.stringify(bundle, null, 2)], { type: "application/json" }), `${buildIso19650Id(state, "ZZ", "SP")}.strata.json`);
+  document.getElementById("saveStatus").textContent = `Saved project brief (${buildIso19650Id(state, "ZZ", "SP")}.strata.json). Drop in Tab 2 anytime to reload.`;
+});
+document.getElementById("btnPrintDossier").addEventListener("click", () => {
+  populatePrintDossier(computeMetrics(state));
+  window.print();
+});
+
 renderHarness2Ledger();
 document.getElementById("btnContinueCourse").addEventListener("click", () => {
   updateUI();
@@ -1604,9 +2557,23 @@ async function bootThree() {
   });
   dom.addEventListener("wheel", e => { e.preventDefault(); targetDist = Math.max(12, Math.min(54, targetDist + e.deltaY * 0.02)); }, { passive: false });
 
-  window.addEventListener("resize", () => {
+  const onStudioResize = () => {
     const rw = Math.max(300, vp.clientWidth || 640), rh = Math.max(320, vp.clientHeight || 430);
     camera.aspect = rw / rh; camera.updateProjectionMatrix(); renderer.setSize(rw, rh, false);
+  };
+  window.addEventListener("resize", onStudioResize);
+  if (typeof ResizeObserver === "function") {
+    new ResizeObserver(onStudioResize).observe(vp);
+  }
+  dom.addEventListener("webglcontextlost", (e) => {
+    e.preventDefault();
+    const fb = document.getElementById("fallbackSvg");
+    if (fb) { fb.style.display = "grid"; renderFallbackSvg(computeMetrics(state)); }
+  });
+  dom.addEventListener("webglcontextrestored", () => {
+    const fb = document.getElementById("fallbackSvg");
+    if (fb) fb.style.display = "none";
+    updateUI();
   });
 
   new MutationObserver(() => { syncT(); updateUI(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
@@ -1614,9 +2581,11 @@ async function bootThree() {
   hydrateInputsFromState();
   updateUI();
 
+  const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   function loop() {
     requestAnimationFrame(loop);
-    if (!dragging) targetYaw += 0.0016;
+    if (document.hidden) return;
+    if (!dragging && !reducedMotion) targetYaw += 0.0016;
     yaw += (targetYaw - yaw) * 0.12;
     pitch += (targetPitch - pitch) * 0.12;
     dist += (targetDist - dist) * 0.12;

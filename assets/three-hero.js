@@ -316,9 +316,21 @@ async function initThreeHero() {
     renderer.setSize(rw, rh, false);
   }
   window.addEventListener("resize", onResize);
+  if (typeof ResizeObserver === "function") {
+    new ResizeObserver(onResize).observe(stage);
+  }
+  dom.addEventListener("webglcontextlost", (e) => {
+    e.preventDefault();
+    cssStack.style.display = "";
+  });
+  dom.addEventListener("webglcontextrestored", () => {
+    cssStack.style.display = "none";
+    onResize();
+  });
 
   function tick() {
     requestAnimationFrame(tick);
+    if (document.hidden) return;
     if (!reduced && !dragging && hoveredIdx < 0) {
       targetYaw += 0.0018;
     }

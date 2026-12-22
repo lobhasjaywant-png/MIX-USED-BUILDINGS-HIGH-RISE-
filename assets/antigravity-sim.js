@@ -63,6 +63,8 @@
       activateSimTab(e.data.tab);
     } else if (e.data.type === "strata-run") {
       runSimSpotlight(e.data);
+    } else if (e.data.type === "strata-hydrate-project") {
+      hydrateSimulatorFromProject();
     }
   });
 
@@ -126,22 +128,40 @@
 
         const syncActive = () => {
           grp.querySelectorAll(".ag-pill-opt").forEach((b, j) => {
-            b.classList.toggle("active", j === sel.selectedIndex);
+            const on = j === sel.selectedIndex;
+            b.classList.toggle("active", on);
+            b.setAttribute("aria-checked", String(on));
+            b.tabIndex = on ? 0 : -1;
           });
         };
 
         opts.forEach((o, idx) => {
           const btn = document.createElement("button");
           btn.type = "button";
+          btn.setAttribute("role", "radio");
+          btn.setAttribute("aria-checked", String(!!o.selected));
+          btn.tabIndex = o.selected ? 0 : -1;
           btn.className = "ag-pill-opt" + (o.selected ? " active" : "");
           const shortLabel = o.text.replace(/\s*\([^)]{22,}\)/g, "");
           btn.textContent = shortLabel;
           btn.title = o.text;
-          btn.addEventListener("click", () => {
-            sel.selectedIndex = idx;
+          const selectIdx = (targetIdx, focusIt) => {
+            sel.selectedIndex = targetIdx;
             sel.dispatchEvent(new Event("change", { bubbles: true }));
             sel.dispatchEvent(new Event("input", { bubbles: true }));
             syncActive();
+            if (focusIt) {
+              const b = grp.querySelectorAll(".ag-pill-opt")[targetIdx];
+              if (b) b.focus();
+            }
+          };
+          btn.addEventListener("click", () => selectIdx(idx, false));
+          btn.addEventListener("keydown", (ev) => {
+            if (ev.key === "ArrowRight" || ev.key === "ArrowDown") {
+              ev.preventDefault(); selectIdx((idx + 1) % opts.length, true);
+            } else if (ev.key === "ArrowLeft" || ev.key === "ArrowUp") {
+              ev.preventDefault(); selectIdx((idx - 1 + opts.length) % opts.length, true);
+            }
           });
           grp.appendChild(btn);
         });
@@ -531,10 +551,143 @@
     });
   }
 
+  function initSkipLink() {
+    if (isEmbedded || document.querySelector(".ag-skip-link")) return;
+    const mainEl = document.querySelector("main");
+    if (!mainEl) return;
+    if (!mainEl.id) mainEl.id = "mainContent";
+    const a = document.createElement("a");
+    a.className = "ag-skip-link";
+    a.href = "#" + mainEl.id;
+    a.textContent = "Skip to main content";
+    document.body.prepend(a);
+  }
+
+  function hydrateSimulatorFromProject() {
+    if (!/\/(0[1-7]_)[^/]+\//i.test(window.location.pathname || "")) return 0;
+    try {
+      if (new URLSearchParams(window.location.search).get("ref") === "1") return 0;
+    } catch (_) {}
+    let proj = null;
+    try { proj = JSON.parse(localStorage.getItem("strata-project") || "null"); } catch (_) {}
+    if (!proj || !proj.computed) return 0;
+    const c = proj.computed;
+    let hydratedCount = 0;
+
+    const setRange = (id, rawVal) => {
+      const el = document.getElementById(id);
+      if (!el || !Number.isFinite(Number(rawVal))) return;
+      const min = el.min !== "" ? parseFloat(el.min) : -Infinity;
+      const max = el.max !== "" ? parseFloat(el.max) : Infinity;
+      const step = el.step && el.step !== "any" ? parseFloat(el.step) : 0;
+      let v = Math.max(min, Math.min(max, Number(rawVal)));
+      if (step > 0 && Number.isFinite(min)) v = min + Math.round((v - min) / step) * step;
+      v = Math.max(min, Math.min(max, Number(v.toFixed(4))));
+      if (String(el.value) !== String(v)) {
+        el.value = String(v);
+        el.dispatchEvent(new Event("input", { bubbles: true }));
+        el.dispatchEvent(new Event("change", { bubbles: true }));
+      }
+      hydratedCount++;
+    };
+
+    const setCitySelect = (id, cityId) => {
+      const sel = document.getElementById(id);
+      if (!sel || sel.tagName !== "SELECT" || !sel.options.length) return;
+      const opts = Array.from(sel.options);
+      const fallbackMap = {
+        mumbai: ["mumbai"],
+        delhi: ["delhi", "hyderabad", "ahmedabad"],
+        gurugram: ["delhi", "hyderabad", "ahmedabad"],
+        chandigarh: ["delhi", "hyderabad", "ahmedabad"],
+        ahmedabad: ["ahmedabad", "delhi", "hyderabad"],
+        hyderabad: ["hyderabad", "bengaluru"],
+        bengaluru: ["bengaluru", "hyderabad"],
+        pune: ["mumbai", "hyderabad"],
+        chennai: ["mumbai", "hyderabad"],
+        kolkata: ["mumbai", "ahmedabad"],
+        kochi: ["mumbai", "bengaluru"]
+      };
+      const prefs = fallbackMap[String(cityId || "mumbai").toLowerCase()] || ["mumbai"];
+      let matched = null;
+      for (const want of prefs) {
+        matched = opts.find(o => o.value.toLowerCase() === want || o.textContent.toLowerCase().includes(want));
+        if (matched) break;
+      }
+      if (matched && sel.value !== matched.value) {
+        sel.value = matched.value;
+        sel.dispatchEvent(new Event("change", { bubbles: true }));
+        sel.dispatchEvent(new Event("input", { bubbles: true }));
+      }
+      if (matched) hydratedCount++;
+    };
+
+    const setExactSelect = (id, val) => {
+      const sel = document.getElementById(id);
+      if (!sel || sel.tagName !== "SELECT") return;
+      const found = Array.from(sel.options).find(o => o.value === String(val));
+      if (found) {
+        if (sel.value !== found.value) {
+          sel.value = found.value;
+          sel.dispatchEvent(new Event("change", { bubbles: true }));
+          sel.dispatchEvent(new Event("input", { bubbles: true }));
+        }
+        hydratedCount++;
+      }
+    };
+
+    const plate = Number(proj.plate) || 1550;
+    const plateW = Math.sqrt(plate * 1.5);
+    const plateD = plate / Math.max(10, plateW);
+
+    // Track 01
+    setRange("cInPlot", c.plotArea);
+    setRange("cInFar", c.far);
+    setRange("inPlateW", plateW);
+    setRange("inPlateD", plateD);
+    // Track 03
+    setCitySelect("hvacCity", proj.city);
+    setRange("fFlr", proj.floors);
+    // Track 04 & 05
+    setCitySelect("citySelect", proj.city);
+    setCitySelect("hCity", proj.city);
+    setCitySelect("wCity", proj.city);
+    setRange("wZSlider", c.crownH);
+    setRange("wHeight", c.crownH);
+    // Track 05 WLC
+    setRange("in-super-gia", c.gfa);
+    setRange("in-base-gia", Math.max(10000, (c.bua || 0) - (c.gfa || 0)));
+    if (proj.concrete) {
+      setExactSelect("in-sub-mix", proj.concrete === "opc" ? "OPC_100" : (proj.concrete === "lc3" ? "GGBS_70" : "GGBS_50"));
+      setExactSelect("in-sup-mix", proj.concrete === "opc" ? "OPC_100" : (proj.concrete === "lc3" ? "LC3" : "GGBS_50"));
+    }
+    if (proj.steelZld) {
+      setExactSelect("in-steel", proj.steelZld === "eaf" ? "Scrap_Green_EAF" : "BOF_Virgin");
+    }
+    // Track 06
+    setRange("inPlotArea", c.plotArea);
+    setRange("inTowerFloors", Math.max(8, (Number(proj.floors) || 32) - (Number(proj.podium) || 4)));
+    const roadSel = document.getElementById("inRoad");
+    if (roadSel && roadSel.tagName === "SELECT" && Number.isFinite(Number(proj.road))) {
+      const roadOpts = Array.from(roadSel.options).map(o => parseFloat(o.value)).filter(Number.isFinite);
+      if (roadOpts.length) {
+        const nearest = roadOpts.reduce((best, cur) => Math.abs(cur - proj.road) < Math.abs(best - proj.road) ? cur : best, roadOpts[0]);
+        setExactSelect("inRoad", nearest);
+      }
+    }
+    // Track 07
+    setCitySelect("grid-city", proj.city);
+    setCitySelect("sol-city", proj.city);
+
+    if (hydratedCount > 0 && window.agSyncControls) window.agSyncControls();
+    return hydratedCount;
+  }
+
   function initActiveProjectStrip() {
     if (!/\/(0[1-7]_)[^/]+\//i.test(window.location.pathname || "")) return;
     const escTxt = (v) => String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
     let strip = null;
+    const isRefMode = (() => { try { return new URLSearchParams(window.location.search).get("ref") === "1"; } catch (_) { return false; } })();
     function renderStrip() {
       let proj = null;
       try { proj = JSON.parse(localStorage.getItem("strata-project") || "null"); } catch (_) {}
@@ -543,7 +696,7 @@
         return;
       }
       const c = proj.computed;
-      const col = c.farPass ? "#15803d" : "#dc2626";
+      const col = c.farPass ? "#166534" : "#B91C1C";
       if (!strip) {
         strip = document.createElement("div");
         strip.className = "ag-project-strip";
@@ -551,18 +704,32 @@
         if (firstMain && firstMain.parentNode === document.body) document.body.insertBefore(strip, firstMain);
         else document.body.prepend(strip);
       }
+      const toggleUrl = (() => {
+        try {
+          const u = new URL(window.location.href);
+          if (isRefMode) u.searchParams.delete("ref");
+          else u.searchParams.set("ref", "1");
+          return u.pathname + u.search;
+        } catch (_) { return isRefMode ? "?" : "?ref=1"; }
+      })();
       strip.innerHTML =
-        `<div><strong style="color:var(--ag-accent);">Your Active Tower:</strong> ${escTxt(proj.name || "Custom Tower")} &middot; ${escTxt(c.cityName)} &middot; ${escTxt(proj.floors)}F (+${escTxt(c.crownH)} m) &middot; <strong style="color:${col};">FAR ${escTxt(c.far)}</strong> &middot; ${escTxt(c.a1a5)} kgCO₂e/m²</div>` +
-        `<a href="../studio.html">Edit in Studio &rarr;</a>`;
+        `<div><strong style="color:var(--ag-accent);">Your Active Tower:</strong> ${escTxt(proj.name || "Custom Tower")} &middot; ${escTxt(c.cityName)} &middot; ${escTxt(proj.floors)}F (+${escTxt(c.crownH)} m) &middot; <strong style="color:${col};">FAR ${escTxt(c.far)}</strong> &middot; ${escTxt(c.a1a5)} kgCO₂e/m²<span class="ag-sync-pill">${isRefMode ? "140 m Ref Mode" : "Synced to Your Tower"}</span></div>` +
+        `<div style="display:flex;gap:12px;align-items:center;"><a href="${escTxt(toggleUrl)}">${isRefMode ? "Sync My Tower" : "140 m Ref"}</a><a href="../studio.html">Edit in Studio &rarr;</a></div>`;
     }
     renderStrip();
-    window.addEventListener("storage", (e) => { if (!e.key || e.key === "strata-project") renderStrip(); });
+    window.addEventListener("storage", (e) => {
+      if (!e.key || e.key === "strata-project") {
+        renderStrip();
+        hydrateSimulatorFromProject();
+      }
+    });
   }
 
   window.addEventListener("DOMContentLoaded", () => {
     initThemeSync();
     initBackdrop();
     initTabRedrawFix();
+    initSkipLink();
     if (!isEmbedded) {
       ensureBackButton();
       initLearnDrawer();
@@ -578,6 +745,7 @@
         requestAnimationFrame(() => setTimeout(() => activateSimTab(qTab), 80));
       }
     } catch (_) {}
+    setTimeout(() => { try { hydrateSimulatorFromProject(); } catch (_) {} }, 150);
     setTimeout(initGsapMotion, 40);
   });
 })();

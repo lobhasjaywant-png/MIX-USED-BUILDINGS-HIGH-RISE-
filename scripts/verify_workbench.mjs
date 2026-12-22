@@ -23,6 +23,7 @@ export function probeDirectory(baseDir, { isPublic = false } = {}) {
     transitionAll: [],
     sanitizeHits: [],
     targetBlankNoRel: [],
+    wcagIssues: [],
     subSimsWithProjectSync: 0,
     subSimsTotal: 0
   };
@@ -70,6 +71,14 @@ export function probeDirectory(baseDir, { isPublic = false } = {}) {
       if (!/rel="[^"]*noopener/i.test(m[0])) res.targetBlankNoRel.push(rel);
     }
 
+    if (/^(index|studio|module|calculator|simulators|codes|learn)\.html$/i.test(rel)) {
+      if (!/<html[^>]*\blang="en"/i.test(html)) res.wcagIssues.push({ rel, issue: "missing lang=en" });
+      if (!/<main\b/i.test(html)) res.wcagIssues.push({ rel, issue: "missing <main> landmark" });
+      if ((rel === "studio.html" || rel === "calculator.html") && !/aria-live="polite"/i.test(html)) {
+        res.wcagIssues.push({ rel, issue: "missing aria-live=polite on verdict" });
+      }
+    }
+
     if (/^\d{2}_/.test(rel)) {
       res.subSimsTotal++;
       if (html.includes("strata-project") || (sharedHasProjectSync && html.includes("antigravity-sim.js"))) {
@@ -91,5 +100,6 @@ const failed =
   report.blueHexLeaks.length ||
   report.transitionAll.length ||
   report.sanitizeHits.length ||
-  report.targetBlankNoRel.length;
+  report.targetBlankNoRel.length ||
+  report.wcagIssues.length;
 if (failed) process.exit(1);
