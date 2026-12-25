@@ -10,8 +10,9 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="assets/og-card.png">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0F5C54">
+<meta name="theme-color" content="#111314">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -20,28 +21,38 @@
 <script src="assets/antigravity-sim.js" defer></script>
 <style>
   :root {
-    --bg: #F5F4F0;
+    --bg: #F4F3EE;
     --surface: #FFFFFF;
-    --surface-2: #ECEAE3;
+    --surface-2: #EAE8E0;
     --surface-solid: #FFFFFF;
-    --border: #DCD8CE;
-    --border-strong: #BEB8AA;
-    --text: #141716;
-    --muted: #525956;
+    --border: #DCD9CE;
+    --border-strong: #B8B3A4;
+    --text: #111314;
+    --muted: #575C5A;
+    --ink-btn: #111314;
+    --ink-btn-hover: #262A2D;
+    --ink-btn-text: #F7F6F2;
     --accent: #0F5C54;
     --accent-hover: #0B4640;
     --accent-ink: #FFFFFF;
-    --accent-soft: #E3F0ED;
-    --brass: #96662A;
+    --accent-soft: #E2EFEA;
+    --brass: #9A6628;
     --brass-soft: #F3EADC;
+    --exec-bg: #111314;
+    --exec-border: #282D32;
+    --exec-text: #F7F6F2;
+    --exec-muted: #9BA3A0;
+    --exec-pass: #34D399;
+    --exec-warn: #FBBF24;
+    --exec-fail: #F87171;
+    --exec-accent: #2FA697;
     --radius-ctrl: 4px;
-    --radius-panel: 6px;
-    --shadow-card: none;
-    --shadow-popover: 0 1px 2px rgba(20, 23, 22, 0.06);
+    --radius-panel: 4px;
+    --shadow-popover: 0 2px 8px rgba(17, 19, 20, 0.08);
     --pass: #15693F;
     --pass-bg: #E7F3EC;
     --pass-border: #B8DCC7;
-    --warn: #8A530B;
+    --warn: #9A5608;
     --warn-bg: #F7EFE2;
     --warn-border: #DEC7A4;
     --fail: #B42318;
@@ -51,24 +62,36 @@
     --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, monospace;
     --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --lg-btn-active: #111314;
+    --lg-btn-active-ink: #F7F6F2;
   }
   html[data-theme="dark"] {
-    --bg: #111314;
-    --surface: #181B1D;
-    --surface-2: #212528;
-    --surface-solid: #181B1D;
-    --border: #2B3034;
-    --border-strong: #3E454B;
-    --text: #F0EFEA;
-    --muted: #9BA29F;
+    --bg: #0C0E10;
+    --surface: #14171A;
+    --surface-2: #1C2024;
+    --surface-solid: #14171A;
+    --border: #262B30;
+    --border-strong: #3A4149;
+    --text: #F2F1EC;
+    --muted: #949C99;
+    --ink-btn: #F2F1EC;
+    --ink-btn-hover: #DCD9CE;
+    --ink-btn-text: #0C0E10;
     --accent: #2FA697;
     --accent-hover: #258A7E;
-    --accent-ink: #0E1212;
-    --accent-soft: #173330;
+    --accent-ink: #0C0E10;
+    --accent-soft: #132C2A;
     --brass: #D4A15A;
-    --brass-soft: #2A2319;
-    --shadow-card: none;
-    --shadow-popover: 0 2px 6px rgba(0, 0, 0, 0.38);
+    --brass-soft: #262016;
+    --exec-bg: #181C20;
+    --exec-border: #2B3138;
+    --exec-text: #F2F1EC;
+    --exec-muted: #949C99;
+    --exec-pass: #34D399;
+    --exec-warn: #FBBF24;
+    --exec-fail: #F87171;
+    --exec-accent: #2FA697;
+    --shadow-popover: 0 4px 12px rgba(0, 0, 0, 0.42);
     --pass: #34D399;
     --pass-bg: #122A22;
     --pass-border: #1F4E3C;
@@ -78,152 +101,443 @@
     --fail: #F87171;
     --fail-bg: #2E1618;
     --fail-border: #5C282B;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { overflow-x: clip; }
-  body { font-family: var(--font-sans); background: var(--bg); color: var(--text); line-height: 1.52; min-height: 100vh; }
-  button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible {
-    outline: 2px solid var(--accent); outline-offset: 2px;
+    --lg-btn-active: #F2F1EC;
+    --lg-btn-active-ink: #0C0E10;
   }
 
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { overflow-x: clip; background: var(--bg); }
+  body {
+    font-family: var(--font-sans);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.52;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+  .ag-backdrop { background: var(--bg) !important; background-image: none !important; }
+  .ag-backdrop-grid { display: none !important; background-image: none !important; }
+
+  button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* Slim 52px Editorial Topbar */
   .nav-shell {
-    position: sticky; top: 0; z-index: 90;
-    background: var(--bg); border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 90;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
   }
   .nav-wrap {
-    max-width: 1380px; margin: 0 auto; padding: 10px 24px;
-    display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+    max-width: 1380px;
+    margin: 0 auto;
+    min-height: 52px;
+    padding: 8px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
   }
   .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; }
-  .brand-mark { width: 28px; height: 28px; border-radius: var(--radius-ctrl); background: var(--accent); display: grid; place-items: center; flex-shrink: 0; }
+  .brand-mark {
+    width: 28px;
+    height: 28px;
+    border-radius: var(--radius-ctrl);
+    background: #111314;
+    border: 1px solid #2A2F34;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
   .brand-text { display: flex; flex-direction: column; }
-  .brand-name { font-family: var(--font-display); font-weight: 700; font-size: 1rem; letter-spacing: -0.02em; line-height: 1.1; }
-  .brand-tag { font-size: 0.72rem; color: var(--muted); }
-  .nav-links { display: flex; gap: 4px; flex-wrap: wrap; }
+  .brand-name { font-family: var(--font-display); font-weight: 700; font-size: 0.98rem; letter-spacing: -0.03em; line-height: 1.1; }
+  .brand-tag { font-size: 0.71rem; color: var(--muted); }
+  .nav-links { display: flex; gap: 2px; flex-wrap: wrap; }
   .nav-link {
-    padding: 5px 11px; border-radius: var(--radius-ctrl); font-size: 0.85rem; font-weight: 500;
-    color: var(--muted); text-decoration: none;
+    padding: 6px 11px;
+    border-radius: var(--radius-ctrl);
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: var(--muted);
+    text-decoration: none;
     transition: background-color 120ms var(--ease-out), color 120ms var(--ease-out);
   }
-  .nav-link.active { color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+  .nav-link.active {
+    color: var(--text);
+    background: var(--surface-2);
+    font-weight: 600;
+  }
   .btn {
-    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-    min-height: 34px; padding: 0 13px; border-radius: var(--radius-ctrl); border: 1px solid var(--border-strong);
-    background: var(--surface); color: var(--text); font-family: var(--font-sans); font-size: 0.83rem; font-weight: 600;
-    cursor: pointer; text-decoration: none; white-space: nowrap;
-    transition: background-color 120ms var(--ease-out), border-color 120ms var(--ease-out), color 120ms var(--ease-out);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 34px;
+    padding: 0 13px;
+    border-radius: var(--radius-ctrl);
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    white-space: nowrap;
+    touch-action: manipulation;
+    transition: background-color 120ms var(--ease-out), border-color 120ms var(--ease-out), color 120ms var(--ease-out), transform 90ms var(--ease-out);
   }
   .btn:active, .city-pill:active, .vtab:active { transform: translateY(1px); transition-duration: 0ms; }
-  .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
-
-  main { max-width: 1380px; margin: 0 auto; padding: 24px 24px 64px; display: flex; flex-direction: column; gap: 20px; }
-  .glass-panel {
-    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-panel);
-    box-shadow: var(--shadow-card); padding: 26px;
+  .btn.primary {
+    background: var(--ink-btn) !important;
+    color: var(--ink-btn-text) !important;
+    border-color: var(--ink-btn) !important;
   }
+
+  /* Open Architectural Canvas Layout — No Outer Card Wrapper */
+  main {
+    max-width: 1380px;
+    margin: 0 auto;
+    padding: 30px 28px 72px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
   h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.04em; color: var(--text); }
-  h1 { font-size: clamp(1.6rem, 2.7vw, 2.2rem); line-height: 1.1; font-weight: 700; }
+  h1 { font-size: clamp(1.9rem, 3.1vw, 2.65rem); line-height: 1.04; font-weight: 700; }
+  h2 { font-size: 1.18rem; line-height: 1.2; font-weight: 700; letter-spacing: -0.03em; }
 
-  /* Hairline Swiss Spec Strip (no nested rounded box) */
-  .what-strip {
-    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0;
-    border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
-    padding: 12px 0; margin-bottom: 16px; background: transparent;
+  .sheet-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 6px;
   }
-  .what-strip > div { padding: 0 16px; border-left: 1px solid var(--border); }
-  .what-strip > div:first-child { padding-left: 0; border-left: none; }
-  .what-item-t { font-size: 0.8rem; font-weight: 700; color: var(--text); letter-spacing: -0.01em; }
-  .what-item-d { font-size: 0.8rem; color: var(--muted); line-height: 1.44; margin-top: 3px; }
+  .calc-head-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border-strong);
+  }
+  .calc-head-copy { flex: 1 1 380px; min-width: 0; max-width: 720px; }
+  .calc-head-sub { color: var(--muted); font-size: 0.94rem; margin-top: 8px; max-width: 66ch; }
+  .calc-head-actions { display: flex; gap: 8px; flex-wrap: wrap; min-width: 0; max-width: 100%; }
 
-  .verdict-row {
-    display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(290px, 0.95fr);
-    gap: 12px; align-items: stretch; margin-bottom: 16px;
+  /* High-Contrast Dark Obsidian Executive Telemetry Banner */
+  .exec-banner {
+    background: var(--exec-bg);
+    color: var(--exec-text);
+    border: 1px solid var(--exec-border);
+    border-radius: var(--radius-panel);
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    overflow: hidden;
   }
-  .verdict-banner {
-    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
-    padding: 12px 15px; border-radius: var(--radius-panel); border: 1px solid var(--border);
-    font-size: 0.9rem; font-weight: 600; margin-bottom: 0;
+  .exec-cell {
+    padding: 16px 18px;
+    border-left: 1px solid var(--exec-border);
+    min-width: 0;
   }
-  .verdict-banner.pass { background: var(--pass-bg); color: var(--pass); border-color: var(--pass-border); }
-  .verdict-banner.warn { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-border); }
-  .verdict-banner.fail { background: var(--fail-bg); color: var(--fail); border-color: var(--fail-border); }
+  .exec-cell:first-child { border-left: none; }
+  .exec-k {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--exec-muted);
+  }
+  .exec-v {
+    font-family: var(--font-mono);
+    font-size: 1.32rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--exec-text);
+    margin-top: 5px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .exec-sub {
+    font-size: 0.74rem;
+    color: var(--exec-muted);
+    margin-top: 3px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
 
-  .takeaway-card {
-    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;
-    padding: 10px 14px; border-radius: var(--radius-panel);
-    background: var(--surface-2); border: 1px solid var(--border);
-    align-items: center;
+  /* Secondary Architectural Spec Strip (Direct on Stone Canvas) */
+  .metric-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 0;
   }
-  .tk-item { min-width: 0; }
-  .tk-k { font-size: 0.7rem; font-weight: 600; color: var(--muted); }
-  .tk-v { font-family: var(--font-mono); font-size: 0.96rem; font-weight: 700; color: var(--text); margin-top: 2px; font-variant-numeric: tabular-nums; }
-  .tk-sub { font-size: 0.7rem; color: var(--muted); margin-top: 1px; }
+  .metric-item { padding: 2px 16px; border-left: 1px solid var(--border); min-width: 0; }
+  .metric-item:first-child { border-left: none; padding-left: 0; }
+  .metric-v { font-family: var(--font-mono); font-size: 1.04rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--text); }
+  .metric-k { font-size: 0.74rem; color: var(--muted); margin-top: 2px; }
 
-  .city-strip { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  /* Borderless 11-City Strip with Obsidian Active Tab */
+  .city-bar-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .city-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
   .city-pill {
-    display: inline-flex; align-items: center; gap: 6px;
-    min-height: 32px; padding: 4px 10px; border-radius: var(--radius-ctrl); border: 1px solid var(--border-strong);
-    background: var(--surface); color: var(--text); font-family: var(--font-sans); font-size: 0.8rem; font-weight: 600; cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 32px;
+    padding: 4px 11px;
+    border-radius: var(--radius-ctrl);
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--muted);
+    font-family: var(--font-sans);
+    font-size: 0.81rem;
+    font-weight: 600;
+    cursor: pointer;
+    touch-action: manipulation;
     transition: background-color 120ms var(--ease-out), border-color 120ms var(--ease-out), color 120ms var(--ease-out);
   }
   .city-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; background: var(--muted); }
   .city-dot.pass { background: var(--pass); }
   .city-dot.warn { background: var(--warn); }
   .city-dot.fail { background: var(--fail); }
-  .city-pill.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
-  .city-pill.active .city-dot { outline: 1.5px solid var(--accent-ink); outline-offset: 0; }
+  .city-pill.active {
+    background: var(--ink-btn) !important;
+    color: var(--ink-btn-text) !important;
+    border-color: var(--ink-btn) !important;
+  }
+  .city-pill.active .city-dot.pass { background: var(--exec-pass); }
+  .city-pill.active .city-dot.warn { background: var(--exec-warn); }
+  .city-pill.active .city-dot.fail { background: var(--exec-fail); }
 
-  .calc-grid { display: grid; grid-template-columns: minmax(300px, 0.9fr) minmax(0, 1.1fr); gap: 22px; align-items: start; }
-  .controls { display: grid; grid-template-columns: 1fr; gap: 0; border-top: 1px solid var(--border); }
+  /* Razor-Sharp Full-Width Verdict Banner */
+  .verdict-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px 16px;
+    border-radius: var(--radius-ctrl);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    font-size: 0.89rem;
+    font-weight: 600;
+  }
+  .verdict-banner.pass { background: var(--pass-bg); color: var(--pass); border-color: var(--pass-border); border-left-color: var(--pass); }
+  .verdict-banner.warn { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-border); border-left-color: var(--warn); }
+  .verdict-banner.fail { background: var(--fail-bg); color: var(--fail); border-color: var(--fail-border); border-left-color: var(--fail); }
+
+  /* 2-Column Parameter Rail + Spacious Maquette Stage */
+  .calc-grid {
+    display: grid;
+    grid-template-columns: minmax(310px, 0.86fr) minmax(0, 1.14fr);
+    gap: 28px;
+    align-items: start;
+  }
+  .param-rail {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--border-strong);
+  }
   .ctrl {
-    padding: 13px 0; border-radius: 0; background: transparent;
-    border: none; border-bottom: 1px solid var(--border);
+    padding: 15px 0;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--border);
   }
-  .adv-grid .ctrl {
-    padding: 11px 12px; border-radius: var(--radius-ctrl);
-    background: var(--surface-2); border: 1px solid var(--border);
+  .ctrl-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 3px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--text);
   }
-  .ctrl-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 3px; font-size: 0.86rem; font-weight: 600; }
-  .ctrl-sub { font-size: 0.77rem; color: var(--muted); margin-bottom: 7px; }
-  .ctrl-val { font-family: var(--font-mono); font-size: 0.82rem; color: var(--accent); font-weight: 600; font-variant-numeric: tabular-nums; }
-  input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+  .ctrl-sub { font-size: 0.77rem; color: var(--muted); margin-bottom: 10px; line-height: 1.4; }
+  .ctrl-val {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--accent);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    padding: 2px 6px;
+    border-radius: 3px;
+    background: var(--accent-soft);
+    white-space: nowrap;
+  }
+
+  /* Precision 2px Hairline Architectural Sliders + Crisp Rectangular Ink Thumbs */
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 18px;
+    background: transparent;
+    cursor: pointer;
+    display: block;
+  }
+  input[type="range"]::-webkit-slider-runnable-track {
+    width: 100%;
+    height: 2px;
+    background: var(--border-strong);
+    border-radius: 0;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 10px;
+    height: 15px;
+    border-radius: 2px;
+    background: var(--ink-btn);
+    border: 1px solid var(--bg);
+    margin-top: -6.5px;
+    cursor: ew-resize;
+    transition: background-color 110ms var(--ease-out), transform 110ms var(--ease-out);
+  }
+  input[type="range"]::-moz-range-track {
+    width: 100%;
+    height: 2px;
+    background: var(--border-strong);
+    border-radius: 0;
+  }
+  input[type="range"]::-moz-range-thumb {
+    width: 10px;
+    height: 15px;
+    border-radius: 2px;
+    background: var(--ink-btn);
+    border: 1px solid var(--bg);
+    cursor: ew-resize;
+  }
+
   select {
-    width: 100%; min-height: 34px; padding: 5px 9px; border-radius: var(--radius-ctrl);
-    border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); font-family: var(--font-sans);
+    width: 100%;
+    min-height: 34px;
+    padding: 5px 9px;
+    border-radius: var(--radius-ctrl);
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 0.83rem;
   }
 
-  .metric-strip {
-    display: grid; grid-template-columns: repeat(5, 1fr); gap: 0;
-    border-top: 1px solid var(--border-strong); border-bottom: 1px solid var(--border);
-    padding: 14px 0; margin-bottom: 18px;
+  .what-strip {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 16px 0 4px;
   }
-  .metric-item { padding: 2px 14px; border-left: 1px solid var(--border); }
-  .metric-item:first-child { border-left: none; padding-left: 0; }
-  .metric-v { font-family: var(--font-mono); font-size: 1.08rem; font-weight: 700; font-variant-numeric: tabular-nums; }
-  .metric-k { font-size: 0.74rem; color: var(--muted); margin-top: 2px; }
+  .what-item {
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr);
+    gap: 8px;
+    align-items: baseline;
+  }
+  .what-num {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--brass);
+  }
+  .what-item-t { font-size: 0.81rem; font-weight: 700; color: var(--text); }
+  .what-item-d { font-size: 0.77rem; color: var(--muted); line-height: 1.44; margin-top: 2px; }
 
-  .view-toggle { display: inline-flex; gap: 2px; padding: 2px; border-radius: var(--radius-ctrl); background: var(--surface-2); border: 1px solid var(--border); }
+  /* Spacious Right 3D/2D Maquette Stage */
+  .stage-col { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .stage-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .view-toggle {
+    display: inline-flex;
+    gap: 2px;
+    padding: 2px;
+    border-radius: var(--radius-ctrl);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+  }
   .vtab {
-    min-height: 28px; padding: 3px 11px; border-radius: 3px; border: none; background: transparent;
-    color: var(--muted); font-family: var(--font-sans); font-size: 0.8rem; font-weight: 600; cursor: pointer;
+    min-height: 28px;
+    padding: 3px 12px;
+    border-radius: 3px;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
     transition: background-color 120ms var(--ease-out), color 120ms var(--ease-out);
   }
-  .vtab.active { background: var(--accent); color: var(--accent-ink); }
+  .vtab.active {
+    background: var(--ink-btn) !important;
+    color: var(--ink-btn-text) !important;
+  }
 
   .iso-stage {
-    position: relative; height: 340px; display: grid; place-items: center; perspective: 1100px;
-    overflow: hidden; cursor: grab; user-select: none; border-radius: var(--radius-panel);
-    background: var(--surface-2); border: 1px solid var(--border);
+    position: relative;
+    height: 390px;
+    display: grid;
+    place-items: center;
+    perspective: 1100px;
+    overflow: hidden;
+    cursor: grab;
+    user-select: none;
+    border-radius: var(--radius-panel);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
   }
   .iso-stack { position: relative; width: 200px; height: 200px; transform-style: preserve-3d; transform: translateY(24px) rotateX(62deg) rotateZ(-42deg); transition: transform 280ms var(--ease-out); }
   .iso-stack.flat { transform: translateY(0px) rotateX(0deg) rotateZ(0deg) scale(1.06); }
   .iso-prism { position: absolute; left: 50%; top: 50%; transform-style: preserve-3d; transition: transform 280ms var(--ease-out); }
   .iso-face { position: absolute; inset: 0; border: 1px solid var(--accent); background: var(--accent-soft); }
   .iso-hover-tip {
-    position: absolute; left: 12px; right: 12px; bottom: 12px; z-index: 8; padding: 9px 12px;
-    border-radius: var(--radius-ctrl); background: var(--surface); border: 1px solid var(--border-strong); box-shadow: var(--shadow-popover);
-    transform-origin: bottom center; transform: translateY(4px);
-    opacity: 0; pointer-events: none;
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    z-index: 8;
+    padding: 9px 12px;
+    border-radius: var(--radius-ctrl);
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    box-shadow: var(--shadow-popover);
+    transform-origin: bottom center;
+    transform: translateY(4px);
+    opacity: 0;
+    pointer-events: none;
     transition: opacity 150ms var(--ease-out), transform 150ms var(--ease-out);
   }
   .iso-hover-tip.visible { opacity: 1; transform: translateY(0); }
@@ -233,68 +547,206 @@
   }
   .iso-hover-title { font-weight: 600; font-size: 0.84rem; }
   .iso-hover-sub { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+  .stage-caption { font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); text-align: center; }
 
   .svg-box {
-    width: 100%; min-height: 295px; display: flex; align-items: center; justify-content: center;
-    border-radius: var(--radius-panel); background: var(--surface-2); border: 1px solid var(--border); padding: 8px;
+    width: 100%;
+    min-height: 390px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-panel);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 16px;
   }
 
-  details.adv-box { margin-top: 22px; border-top: 1px solid var(--border-strong); padding-top: 14px; }
-  details.adv-box > summary {
-    cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 10px;
-    font-weight: 700; font-size: 0.9rem; color: var(--accent); padding: 6px 0;
+  /* Hairline Architectural Specification Ledgers (Zero Boxy Card Piles) */
+  .spec-ledger {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+    border-top: 1px solid var(--border-strong);
+    border-bottom: 1px solid var(--border);
   }
-  details.adv-box > summary::-webkit-details-marker { display: none; }
+  .spec-cell {
+    padding: 14px 16px;
+    border-left: 1px solid var(--border);
+    min-width: 0;
+  }
+  .spec-cell:first-child { border-left: none; padding-left: 0; }
+  .spec-k { font-family: var(--font-mono); font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; color: var(--muted); }
+  .spec-v { font-family: var(--font-mono); font-size: 0.98rem; font-weight: 700; color: var(--text); margin-top: 4px; font-variant-numeric: tabular-nums; }
+  .spec-d { font-size: 0.76rem; color: var(--muted); margin-top: 4px; line-height: 1.42; }
 
-  .adv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin-top: 14px; }
-  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-top: 16px; }
-  .kpi { padding: 12px 14px; border-radius: var(--radius-panel); background: var(--surface-2); border: 1px solid var(--border); }
-  .kpi-k { font-size: 0.75rem; color: var(--muted); font-weight: 600; }
-  .kpi-v { font-family: var(--font-mono); font-size: 1.02rem; font-weight: 700; margin-top: 3px; font-variant-numeric: tabular-nums; }
-  .kpi-d { font-size: 0.75rem; color: var(--muted); margin-top: 3px; }
-
-  .flag-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
-  .badge { padding: 3px 8px; border-radius: var(--radius-ctrl); font-family: var(--font-mono); font-size: 0.7rem; font-weight: 600; border: 1px solid transparent; }
+  .flag-list { display: flex; flex-wrap: wrap; gap: 6px; }
+  .badge {
+    display: inline-block;
+    white-space: nowrap;
+    padding: 3px 8px;
+    border-radius: var(--radius-ctrl);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    border: 1px solid transparent;
+  }
   .badge.pass { background: var(--pass-bg); color: var(--pass); border-color: var(--pass-border); }
   .badge.warn { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-border); }
   .badge.fail { background: var(--fail-bg); color: var(--fail); border-color: var(--fail-border); }
   .badge.neutral { background: var(--surface-2); border-color: var(--border); color: var(--muted); }
 
-  .matrix-wrap { overflow-x: auto; max-width: 100%; margin-top: 16px; border: 1px solid var(--border); border-radius: var(--radius-panel); }
-  table { width: 100%; border-collapse: collapse; font-size: 0.82rem; font-variant-numeric: tabular-nums; }
-  th, td { padding: 9px 11px; text-align: left; border-bottom: 1px solid var(--border); }
-  th { font-size: 0.72rem; font-weight: 700; color: var(--muted); background: var(--surface-2); }
+  /* Collapsible Advanced Engineering Drawer */
+  details.adv-box {
+    border-top: 1px solid var(--border-strong);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 0;
+  }
+  details.adv-box > summary {
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.96rem;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    padding: 4px 0;
+  }
+  details.adv-box > summary::-webkit-details-marker { display: none; }
+  .adv-pill {
+    font-family: var(--font-mono);
+    font-size: 0.71rem;
+    font-weight: 600;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 3px 8px;
+    border-radius: var(--radius-ctrl);
+  }
+  .adv-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 12px 20px;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+  .adv-grid .ctrl {
+    padding: 10px 0 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .adv-ledger {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .adv-kpi {
+    padding: 12px 14px;
+    border-radius: var(--radius-ctrl);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    min-width: 0;
+  }
+  .adv-kpi .spec-v { font-size: 0.96rem; }
+
+  /* Clean Hairline-Ruled 11-City Matrix Table Section */
+  .matrix-section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-top: 8px;
+  }
+  .matrix-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .matrix-sub { font-family: var(--font-mono); font-size: 0.74rem; color: var(--muted); }
+  .matrix-wrap {
+    overflow-x: auto;
+    max-width: 100%;
+    border-top: 2px solid var(--text);
+    border-bottom: 1px solid var(--border-strong);
+    background: var(--surface);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+    font-variant-numeric: tabular-nums;
+  }
+  th, td {
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  th {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--muted);
+    background: var(--surface-2);
+    white-space: nowrap;
+  }
+  tbody tr.active-row { background: var(--accent-soft); }
   .mono { font-family: var(--font-mono); }
 
-  .calc-head-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; margin-bottom: 16px; }
-  .calc-head-copy { flex: 1 1 340px; min-width: 0; max-width: 720px; }
-  .calc-head-actions { display: flex; gap: 8px; flex-wrap: wrap; min-width: 0; max-width: 100%; }
+  .basis-note {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--muted);
+    line-height: 1.55;
+    padding-top: 8px;
+  }
 
   @media (hover: hover) and (pointer: fine) {
     .nav-link:not(.active):hover { color: var(--text); background: var(--surface-2); }
-    .btn:not(.primary):hover { background: var(--surface-2); border-color: var(--accent); color: var(--accent); }
-    .btn.primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
-    .city-pill:not(.active):hover { background: var(--surface-2); border-color: var(--accent); }
+    .btn:not(.primary):hover { background: var(--surface-2); border-color: var(--text); color: var(--text); }
+    .btn.primary:hover { background: var(--ink-btn-hover) !important; border-color: var(--ink-btn-hover) !important; }
+    .city-pill:not(.active):hover { background: var(--surface-2); color: var(--text); border-color: var(--border); }
     .vtab:not(.active):hover { color: var(--text); }
+    tbody tr:not(.active-row):hover { background: var(--surface-2); }
   }
 
-  @media (max-width: 960px) {
+  @media (max-width: 1040px) {
+    .exec-banner { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .exec-cell:nth-child(4) { border-left: none; border-top: 1px solid var(--exec-border); }
+    .exec-cell:nth-child(5) { border-top: 1px solid var(--exec-border); }
     .calc-grid { grid-template-columns: 1fr; }
-    .verdict-row { grid-template-columns: 1fr; }
-    .what-strip { grid-template-columns: 1fr; gap: 10px; }
-    .what-strip > div { padding: 0; border-left: none; }
-    .metric-strip { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    .metric-item { border-left: none; padding-left: 0; }
+    .spec-ledger { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .spec-cell:nth-child(3) { border-left: none; padding-left: 0; border-top: 1px solid var(--border); }
+    .spec-cell:nth-child(4) { border-top: 1px solid var(--border); }
+    .metric-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 0; }
+    .metric-item:nth-child(3) { border-left: none; padding-left: 0; }
   }
   @media (max-width: 768px) {
     .nav-shell { position: relative; }
-    main { padding: 14px 12px 48px; }
-    .glass-panel { padding: 16px; min-width: 0; max-width: 100%; overflow-x: clip; }
+    .nav-wrap { padding: 10px 14px; }
+    main { padding: 18px 14px 56px; gap: 18px; }
     .calc-head-copy { flex-basis: 100%; }
     .calc-head-actions { width: 100%; }
     .calc-head-actions .btn { flex: 1 1 auto; min-width: 0; white-space: normal; text-align: center; padding: 6px 10px; }
-    .takeaway-card { grid-template-columns: 1fr; gap: 8px; }
-    .metric-item, .ctrl, .kpi, .verdict-banner, .takeaway-card, .what-strip { min-width: 0; }
+    .exec-banner { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .exec-cell { padding: 12px 13px; border-left: none; border-top: 1px solid var(--exec-border); }
+    .exec-cell:nth-child(even) { border-left: 1px solid var(--exec-border); }
+    .exec-cell:nth-child(1), .exec-cell:nth-child(2) { border-top: none; }
+    .exec-cell:nth-child(5) { grid-column: 1 / -1; }
+    .exec-v { font-size: 1.08rem; }
+    .spec-ledger { grid-template-columns: 1fr; }
+    .spec-cell { border-left: none; padding: 12px 0; border-top: 1px solid var(--border); }
+    .spec-cell:first-child { border-top: none; }
+    .iso-stage { height: 310px; }
+    .svg-box { min-height: 295px; }
+    .metric-item, .ctrl, .verdict-banner, .spec-cell, .exec-cell { min-width: 0; }
   }
 </style>
 </head>
@@ -304,7 +756,7 @@
 <div class="nav-shell">
   <header class="nav-wrap">
     <a class="brand" href="index.html">
-      <div class="brand-mark" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><rect x="4" y="17" width="16" height="3" rx="0.8" fill="#FFFFFF" fill-opacity="0.95"/><rect x="6" y="12.2" width="12" height="3" rx="0.8" fill="#FFFFFF" fill-opacity="0.78"/><rect x="8" y="7.4" width="8.5" height="3" rx="0.8" fill="#D4A15A"/><rect x="9.5" y="2.8" width="6" height="3" rx="0.8" fill="#FFFFFF"/></svg></div>
+      <div class="brand-mark" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><rect x="4" y="17" width="16" height="2.8" rx="0.6" fill="#F7F6F2"/><rect x="6" y="12.2" width="12" height="2.8" rx="0.6" fill="#F7F6F2" fill-opacity="0.78"/><rect x="8" y="7.4" width="8.5" height="2.8" rx="0.6" fill="#2FA697"/><rect x="9.5" y="2.8" width="6" height="2.8" rx="0.6" fill="#F7F6F2"/></svg></div>
       <div class="brand-text"><span class="brand-name">Strata India</span><span class="brand-tag">High-Rise Feasibility &amp; Tectonics</span></div>
     </a>
     <nav class="nav-links" aria-label="Primary">
@@ -320,193 +772,217 @@
 </div>
 
 <main id="mainContent">
-  <section class="glass-panel">
-    <div class="calc-head-row">
-      <div class="calc-head-copy">
-        <h1>11-City Tower Feasibility Matrix</h1>
-        <p style="color:var(--muted);font-size:0.91rem;margin-top:3px;">Slide your plot and floors once to see if your tower is legal, how much it costs, and how many cities pass — before drawing a CAD sheet.</p>
-      </div>
-      <div class="calc-head-actions">
-        <button class="btn primary" type="button" id="btnSyncToStudio" onclick="syncCalcToStudio()">Apply to Active Project</button>
-        <a class="btn" href="studio.html">Open in Studio</a>
-        <button class="btn" type="button" onclick="resetMhr140()">Reset Defaults</button>
-      </div>
+  <section class="calc-head-row">
+    <div class="calc-head-copy">
+      <div class="sheet-eyebrow">Executive Feasibility Sheet · 11 Indian Metros · IS 16700:2023 · ECSBC 2024</div>
+      <h1>11-City Tower Feasibility Matrix</h1>
+      <p class="calc-head-sub">Slide your plot and floors once to see whether your tower is legal, how much it costs, and how many Indian cities pass — before drawing a single CAD sheet.</p>
     </div>
-
-    <div class="what-strip" aria-label="What this tool answers">
-      <div>
-        <div class="what-item-t">1 · Legal Fit Across India</div>
-        <div class="what-item-d">Spot instantly why the same tower passes in Mumbai or Hyderabad but breaks Bengaluru's floor-area cap.</div>
-      </div>
-      <div>
-        <div class="what-item-t">2 · Money &amp; Sellable Area</div>
-        <div class="what-item-d">Estimate construction cost (₹ Cr), sellable RERA carpet area (m²), and required car parking before committing land.</div>
-      </div>
-      <div>
-        <div class="what-item-t">3 · Wind, Sun &amp; Carbon</div>
-        <div class="what-item-d">Check cyclone gusts, facade solar heat, and upfront construction CO₂ (A1–A5) live for every city.</div>
-      </div>
+    <div class="calc-head-actions">
+      <button class="btn primary" type="button" id="btnSyncToStudio" onclick="syncCalcToStudio()">Apply to Active Project</button>
+      <a class="btn" href="studio.html">Open in Studio</a>
+      <button class="btn" type="button" onclick="resetMhr140()">Reset Defaults</button>
     </div>
+  </section>
 
+  <!-- High-Contrast Dark Obsidian Executive Telemetry Banner -->
+  <section class="exec-banner" aria-label="Executive tower telemetry">
+    <div class="exec-cell">
+      <div class="exec-k">Achieved FAR</div>
+      <div class="exec-v" id="heroFar">FAR 5.37</div>
+      <div class="exec-sub" id="heroFarLbl">Mumbai cap 6.00</div>
+    </div>
+    <div class="exec-cell">
+      <div class="exec-k">Est. Construction Cost</div>
+      <div class="exec-v" id="tkCost">₹ — Cr</div>
+      <div class="exec-sub" id="tkCostSub">2025–26 warm-shell</div>
+    </div>
+    <div class="exec-cell">
+      <div class="exec-k">Sellable RERA Carpet</div>
+      <div class="exec-v" id="tkCarpet">— m²</div>
+      <div class="exec-sub">Net usable carpet area</div>
+    </div>
+    <div class="exec-cell">
+      <div class="exec-k">Cities Passing</div>
+      <div class="exec-v" id="tkCitiesPass">— / 11</div>
+      <div class="exec-sub" id="tkCitiesSub">FAR &amp; fire loop</div>
+    </div>
+    <div class="exec-cell">
+      <div class="exec-k">Wind vs. Seismic</div>
+      <div class="exec-v" id="tkLateral">—</div>
+      <div class="exec-sub" id="tkLateralSub">IS 875 Amd 2 · IS 1893</div>
+    </div>
+  </section>
+
+  <!-- Borderless 11-City Selector + Live Statutory Verdict -->
+  <section class="city-bar-wrap" aria-label="City rules selector and verdict">
     <div class="city-strip" id="cityGrid"></div>
+    <div class="verdict-banner pass" id="verdictBanner" role="status" aria-live="polite">Checking city rules...</div>
+  </section>
 
-    <div class="verdict-row">
-      <div class="verdict-banner pass" id="verdictBanner" role="status" aria-live="polite">Checking city rules...</div>
-      <div class="takeaway-card" id="takeawayCard" aria-label="Key feasibility takeaway">
-        <div class="tk-item">
-          <div class="tk-k">Est. Cost</div>
-          <div class="tk-v" id="tkCost">₹ — Cr</div>
-          <div class="tk-sub" id="tkCostSub">2025–26 warm-shell</div>
+  <!-- Secondary Area & Parking Ledger -->
+  <section class="metric-strip" aria-label="Gross area and parking breakdown">
+    <div class="metric-item"><div class="metric-v" id="heroGfa">56,110 m²</div><div class="metric-k">GFA — Above-Ground Area</div></div>
+    <div class="metric-item"><div class="metric-v" id="heroBua">72,412 m²</div><div class="metric-k">BUA — Total Built-Up Area</div></div>
+    <div class="metric-item"><div class="metric-v" id="heroCrown">+137.4 m</div><div class="metric-k" id="heroCrownLbl">32 Floors · 3 Basements</div></div>
+    <div class="metric-item"><div class="metric-v" id="heroEcs">460 / 820 ECS</div><div class="metric-k" id="heroEcsLbl">ECS — Required Car Parking</div></div>
+  </section>
+
+  <!-- Primary Parameter Rail + 3D/2D Maquette Stage -->
+  <section class="calc-grid">
+    <div class="param-rail">
+      <div class="ctrl">
+        <div class="ctrl-head"><label for="sPlot">Plot Area (Total Site Size)</label><span class="ctrl-val" id="vPlot">10,450 m²</span></div>
+        <div class="ctrl-sub">Your land area before mandatory open setbacks around the building</div>
+        <input type="range" id="sPlot" min="3000" max="25000" step="50" value="10450">
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-head"><label for="sFloors">Floors Above Ground</label><span class="ctrl-val" id="vFloors">32 F (+137.4 m)</span></div>
+        <div class="ctrl-sub">Retail podium floors plus upper office/residential tower</div>
+        <input type="range" id="sFloors" min="6" max="60" step="1" value="32">
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-head"><label for="sBase">Underground Parking Levels</label><span class="ctrl-val" id="vBase">3 Levels (-13.1 m)</span></div>
+        <div class="ctrl-sub">Sized against ECS — Required Car Parking (~32 m²/car incl. ramps &amp; plantrooms)</div>
+        <input type="range" id="sBase" min="0" max="4" step="1" value="3">
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-head"><label for="sRoad">Abutting Road Width</label><span class="ctrl-val" id="vRoad">30 m</span></div>
+        <div class="ctrl-sub">Wider main roads unlock a higher allowed FAR (built area ratio)</div>
+        <input type="range" id="sRoad" min="12" max="60" step="3" value="30">
+      </div>
+
+      <div class="what-strip" aria-label="What this sheet checks">
+        <div class="what-item">
+          <span class="what-num">01</span>
+          <div><div class="what-item-t">Legal Fit Across 11 Metros</div><div class="what-item-d">Spot instantly why the same tower passes in Mumbai or Hyderabad but breaks Bengaluru's floor-area cap.</div></div>
         </div>
-        <div class="tk-item">
-          <div class="tk-k">Sellable Carpet</div>
-          <div class="tk-v" id="tkCarpet">— m²</div>
-          <div class="tk-sub">RERA net usable</div>
+        <div class="what-item">
+          <span class="what-num">02</span>
+          <div><div class="what-item-t">Capex &amp; RERA Carpet Yield</div><div class="what-item-d">Estimate 2025–26 warm-shell cost (₹ Cr), net sellable carpet area (m²), and required ECS car bays.</div></div>
         </div>
-        <div class="tk-item">
-          <div class="tk-k">Cities Passing</div>
-          <div class="tk-v" id="tkCitiesPass">— / 11</div>
-          <div class="tk-sub" id="tkCitiesSub">FAR &amp; fire loop</div>
+        <div class="what-item">
+          <span class="what-num">03</span>
+          <div><div class="what-item-t">Wind, Sun &amp; Upfront Carbon</div><div class="what-item-d">Track cyclone gusts, ECSBC 2024 shading compliance, and A1–A5 construction CO₂ live for every city.</div></div>
         </div>
       </div>
     </div>
 
-    <div class="metric-strip">
-      <div class="metric-item"><div class="metric-v" id="heroGfa">56,110 m²</div><div class="metric-k">GFA — Above-Ground Area</div></div>
-      <div class="metric-item"><div class="metric-v" id="heroBua">72,412 m²</div><div class="metric-k">BUA — Total Built-Up Area</div></div>
-      <div class="metric-item"><div class="metric-v" id="heroCrown">+137.4 m</div><div class="metric-k" id="heroCrownLbl">32 Floors · 3 Basements</div></div>
-      <div class="metric-item"><div class="metric-v" id="heroFar">FAR 5.37</div><div class="metric-k" id="heroFarLbl">Allowed Built Area Ratio</div></div>
-      <div class="metric-item"><div class="metric-v" id="heroEcs">460 / 820 ECS</div><div class="metric-k" id="heroEcsLbl">ECS — Required Car Parking</div></div>
-    </div>
-
-    <div class="calc-grid">
-      <div class="controls">
-        <div class="ctrl">
-          <div class="ctrl-head"><label for="sPlot">Plot Area (Total Site Size)</label><span class="ctrl-val" id="vPlot">10,450 m²</span></div>
-          <div class="ctrl-sub">Your land area before mandatory open setbacks around the building</div>
-          <input type="range" id="sPlot" min="3000" max="25000" step="50" value="10450">
+    <div class="stage-col">
+      <div class="stage-bar">
+        <div class="view-toggle">
+          <button type="button" class="vtab active" id="vBtn3d" onclick="switchPreview('3d')">3D Massing</button>
+          <button type="button" class="vtab" id="vBtn2d" onclick="switchPreview('2d')">2D Section Diagram</button>
         </div>
-        <div class="ctrl">
-          <div class="ctrl-head"><label for="sFloors">Floors Above Ground</label><span class="ctrl-val" id="vFloors">32 F (+137.4 m)</span></div>
-          <div class="ctrl-sub">Retail podium floors plus upper office/residential tower</div>
-          <input type="range" id="sFloors" min="6" max="60" step="1" value="32">
-        </div>
-        <div class="ctrl">
-          <div class="ctrl-head"><label for="sBase">Underground Parking Levels</label><span class="ctrl-val" id="vBase">3 Levels (-13.1 m)</span></div>
-          <div class="ctrl-sub">Sized against ECS — Required Car Parking (~32 m²/car incl. ramps &amp; plantrooms)</div>
-          <input type="range" id="sBase" min="0" max="4" step="1" value="3">
-        </div>
-        <div class="ctrl">
-          <div class="ctrl-head"><label for="sRoad">Abutting Road Width</label><span class="ctrl-val" id="vRoad">30 m</span></div>
-          <div class="ctrl-sub">Wider main roads unlock a higher allowed FAR (built area ratio)</div>
-          <input type="range" id="sRoad" min="12" max="60" step="3" value="30">
+        <div id="hero3dBtns" style="display:flex;gap:6px;">
+          <button class="btn" id="explodeBtn" type="button" onclick="toggleExplode()" style="min-height:30px;padding:0 11px;font-size:0.78rem;">Explode</button>
+          <button class="btn" id="flatBtn" type="button" onclick="toggleFlat()" style="min-height:30px;padding:0 11px;font-size:0.78rem;">Plan</button>
         </div>
       </div>
 
-      <div>
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
-          <div class="view-toggle">
-            <button type="button" class="vtab active" id="vBtn3d" onclick="switchPreview('3d')">3D Massing</button>
-            <button type="button" class="vtab" id="vBtn2d" onclick="switchPreview('2d')">2D Section Diagram</button>
+      <div id="preview3dWrap">
+        <div class="iso-stage" id="isoStageBox" title="Drag to orbit 360° in 3D">
+          <div class="iso-stack" id="isoStack">
+            <div class="iso-prism" data-idx="0" data-z="-14" data-ez="-46" style="width:136px;height:136px;margin:-68px 0 0 -68px;transform:translateZ(-14px)"><div class="iso-face"></div></div>
+            <div class="iso-prism" data-idx="1" data-z="14" data-ez="0" style="width:116px;height:106px;margin:-53px 0 0 -58px;transform:translateZ(14px)"><div class="iso-face"></div></div>
+            <div class="iso-prism" data-idx="2" data-z="34" data-ez="32" style="width:94px;height:82px;margin:-41px 0 0 -47px;transform:translateZ(34px)"><div class="iso-face"></div></div>
+            <div class="iso-prism" data-idx="3" data-z="48" data-ez="58" style="width:86px;height:74px;margin:-37px 0 0 -43px;transform:translateZ(48px)"><div class="iso-face"></div></div>
+            <div class="iso-prism" data-idx="4" data-z="78" data-ez="100" style="width:84px;height:72px;margin:-36px 0 0 -42px;transform:translateZ(78px)"><div class="iso-face"></div></div>
+            <div class="iso-prism" data-idx="5" data-z="92" data-ez="126" style="width:70px;height:72px;margin:-36px 0 0 -35px;transform:translateZ(92px)"><div class="iso-face"></div></div>
           </div>
-          <div id="hero3dBtns" style="display:flex;gap:6px;">
-            <button class="btn" id="explodeBtn" type="button" onclick="toggleExplode()" style="min-height:30px;padding:0 11px;font-size:0.78rem;">Explode</button>
-            <button class="btn" id="flatBtn" type="button" onclick="toggleFlat()" style="min-height:30px;padding:0 11px;font-size:0.78rem;">Plan</button>
+          <div class="iso-hover-tip" id="isoHoverTip" role="status" aria-live="polite">
+            <div class="iso-hover-title" id="isoHoverTitle"></div>
+            <div class="iso-hover-sub" id="isoHoverSub"></div>
           </div>
         </div>
+        <div class="stage-caption" style="margin-top:6px;">Drag to rotate · Right-drag to pan · Scroll to zoom · Hover any tier</div>
+      </div>
 
-        <div id="preview3dWrap">
-          <div class="iso-stage" id="isoStageBox" title="Drag to orbit 360° in 3D">
-            <div class="iso-stack" id="isoStack">
-              <div class="iso-prism" data-idx="0" data-z="-14" data-ez="-46" style="width:136px;height:136px;margin:-68px 0 0 -68px;transform:translateZ(-14px)"><div class="iso-face"></div></div>
-              <div class="iso-prism" data-idx="1" data-z="14" data-ez="0" style="width:116px;height:106px;margin:-53px 0 0 -58px;transform:translateZ(14px)"><div class="iso-face"></div></div>
-              <div class="iso-prism" data-idx="2" data-z="34" data-ez="32" style="width:94px;height:82px;margin:-41px 0 0 -47px;transform:translateZ(34px)"><div class="iso-face"></div></div>
-              <div class="iso-prism" data-idx="3" data-z="48" data-ez="58" style="width:86px;height:74px;margin:-37px 0 0 -43px;transform:translateZ(48px)"><div class="iso-face"></div></div>
-              <div class="iso-prism" data-idx="4" data-z="78" data-ez="100" style="width:84px;height:72px;margin:-36px 0 0 -42px;transform:translateZ(78px)"><div class="iso-face"></div></div>
-              <div class="iso-prism" data-idx="5" data-z="92" data-ez="126" style="width:70px;height:72px;margin:-36px 0 0 -35px;transform:translateZ(92px)"><div class="iso-face"></div></div>
-            </div>
-            <div class="iso-hover-tip" id="isoHoverTip" role="status" aria-live="polite">
-              <div class="iso-hover-title" id="isoHoverTitle"></div>
-              <div class="iso-hover-sub" id="isoHoverSub"></div>
-            </div>
-          </div>
-          <div style="font-size:0.76rem;color:var(--muted);text-align:center;margin-top:5px;">Drag to rotate · Right-drag to pan · Scroll to zoom · Hover any tier</div>
-        </div>
-
-        <div id="preview2dWrap" style="display:none;">
-          <div class="svg-box" id="sectionSvgWrap"></div>
-        </div>
+      <div id="preview2dWrap" style="display:none;">
+        <div class="svg-box" id="sectionSvgWrap"></div>
       </div>
     </div>
+  </section>
 
-    <div class="kpi-grid" id="cityKpis"></div>
-    <div class="flag-list" id="solverFlags"></div>
+  <!-- Selected City Regulatory & Engineering Ledger -->
+  <section class="spec-ledger" id="cityKpis" aria-label="Selected city engineering basis"></section>
+  <div class="flag-list" id="solverFlags"></div>
 
-    <details class="adv-box">
-      <summary>Show Advanced Engineer Controls (Plate Size, Solar Shading, Carbon Mix &amp; 11-City Regulatory Matrix)</summary>
-      <div class="adv-grid">
-        <div class="ctrl">
-          <div class="ctrl-head"><label for="sPlate">Typical Tower Plate (m²)</label><span class="ctrl-val" id="vPlate">1,550 m²</span></div>
-          <input type="range" id="sPlate" min="500" max="3500" step="50" value="1550">
-        </div>
-        <div class="ctrl">
-          <div class="ctrl-head"><label for="sBCov">Basement Plot Coverage</label><span class="ctrl-val" id="vBCov">78%</span></div>
-          <input type="range" id="sBCov" min="50" max="85" step="1" value="78">
-        </div>
-        <div class="ctrl">
-          <div class="ctrl-head"><label for="sWwr">Window-to-Wall Ratio (WWR)</label><span class="ctrl-val" id="vWwr">36%</span></div>
-          <input type="range" id="sWwr" min="20" max="60" step="1" value="36">
-        </div>
-        <div class="ctrl">
-          <div class="ctrl-head"><label for="sShgc">Glazing SHGC</label><span class="ctrl-val" id="vShgc">0.28</span></div>
-          <input type="range" id="sShgc" min="0.18" max="0.55" step="0.01" value="0.28">
-        </div>
-        <div class="ctrl">
-          <div class="ctrl-head"><label for="sPf">Shading Projection Factor</label><span class="ctrl-val" id="vPf">0.55</span></div>
-          <input type="range" id="sPf" min="0.0" max="1.00" step="0.05" value="0.55">
-        </div>
-        <div class="ctrl">
-          <div class="ctrl-head"><label for="sOri">Facade Orientation</label><span class="ctrl-val" id="vOri">West</span></div>
-          <select id="sOri"><option value="West" selected>West</option><option value="South">South</option><option value="East">East</option><option value="North">North</option></select>
-        </div>
-        <div class="ctrl">
-          <div class="ctrl-head"><label for="sShadeType">Shading Geometry</label><span class="ctrl-val" id="vShadeType">Overhang + Fins</span></div>
-          <select id="sShadeType"><option value="OH+Fin" selected>Overhang + Fins</option><option value="OH">Overhang Only</option><option value="Fin">Side Fins Only</option></select>
-        </div>
-        <div class="ctrl">
-          <div class="ctrl-head"><label for="sSubMix">Substructure Concrete</label></div>
-          <select id="sSubMix"><option value="ggbs50" selected>50% GGBS Blended</option><option value="ggbs70">70% GGBS Low-Carbon</option><option value="opc">100% OPC Baseline</option></select>
-        </div>
-        <div class="ctrl">
-          <div class="ctrl-head"><label for="sSupMix">Superstructure Concrete</label></div>
-          <select id="sSupMix"><option value="ggbs50" selected>50% GGBS Blended</option><option value="lc3">70% GGBS / LC³ Clay</option><option value="opc">100% OPC Baseline</option></select>
-        </div>
-        <div class="ctrl">
-          <div class="ctrl-head"><label for="sSteel">Structural Steel &amp; Rebar</label></div>
-          <select id="sSteel"><option value="eaf" selected>Green Scrap EAF</option><option value="bof">Virgin BOF Steel</option></select>
-        </div>
-        <div class="ctrl">
-          <div class="ctrl-head"><label for="sBipv">BIPV Spandrel Coverage</label><span class="ctrl-val" id="vBipv">60% S/E/W</span></div>
-          <input type="range" id="sBipv" min="0" max="80" step="10" value="60">
-        </div>
+  <!-- Collapsible Advanced Engineering Parameters -->
+  <details class="adv-box">
+    <summary>
+      <span>Advanced Engineer Controls — Plate Size, Solar Shading, Carbon Mix &amp; Full Telemetry</span>
+      <span class="adv-pill">11 PARAMETERS</span>
+    </summary>
+    <div class="adv-grid">
+      <div class="ctrl">
+        <div class="ctrl-head"><label for="sPlate">Typical Tower Plate (m²)</label><span class="ctrl-val" id="vPlate">1,550 m²</span></div>
+        <input type="range" id="sPlate" min="500" max="3500" step="50" value="1550">
       </div>
-
-      <div class="kpi-grid" id="solverKpis"></div>
-      <div class="kpi-grid" id="ecbcKpis"></div>
-      <div class="kpi-grid" id="carbonKpis"></div>
-
-      <div class="matrix-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>City / Hub</th><th>Your Tower</th><th>Est. Cost</th><th>Authority / DCR</th><th>Max FAR</th><th>Climate</th><th>Seismic</th><th>Wind Vb</th><th>Retaining Strategy</th><th>Key Trigger</th>
-            </tr>
-          </thead>
-          <tbody id="matrixBody"></tbody>
-        </table>
+      <div class="ctrl">
+        <div class="ctrl-head"><label for="sBCov">Basement Plot Coverage</label><span class="ctrl-val" id="vBCov">78%</span></div>
+        <input type="range" id="sBCov" min="50" max="85" step="1" value="78">
       </div>
-      <div id="standardsBasisNote" style="margin-top:12px;font-family:var(--font-mono);font-size:0.72rem;color:var(--muted);line-height:1.5;"></div>
-    </details>
+      <div class="ctrl">
+        <div class="ctrl-head"><label for="sWwr">Window-to-Wall Ratio (WWR)</label><span class="ctrl-val" id="vWwr">36%</span></div>
+        <input type="range" id="sWwr" min="20" max="60" step="1" value="36">
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-head"><label for="sShgc">Glazing SHGC</label><span class="ctrl-val" id="vShgc">0.28</span></div>
+        <input type="range" id="sShgc" min="0.18" max="0.55" step="0.01" value="0.28">
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-head"><label for="sPf">Shading Projection Factor</label><span class="ctrl-val" id="vPf">0.55</span></div>
+        <input type="range" id="sPf" min="0.0" max="1.00" step="0.05" value="0.55">
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-head"><label for="sOri">Facade Orientation</label><span class="ctrl-val" id="vOri">West</span></div>
+        <select id="sOri"><option value="West" selected>West</option><option value="South">South</option><option value="East">East</option><option value="North">North</option></select>
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-head"><label for="sShadeType">Shading Geometry</label><span class="ctrl-val" id="vShadeType">Overhang + Fins</span></div>
+        <select id="sShadeType"><option value="OH+Fin" selected>Overhang + Fins</option><option value="OH">Overhang Only</option><option value="Fin">Side Fins Only</option></select>
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-head"><label for="sSubMix">Substructure Concrete</label></div>
+        <select id="sSubMix"><option value="ggbs50" selected>50% GGBS Blended</option><option value="ggbs70">70% GGBS Low-Carbon</option><option value="opc">100% OPC Baseline</option></select>
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-head"><label for="sSupMix">Superstructure Concrete</label></div>
+        <select id="sSupMix"><option value="ggbs50" selected>50% GGBS Blended</option><option value="lc3">70% GGBS / LC³ Clay</option><option value="opc">100% OPC Baseline</option></select>
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-head"><label for="sSteel">Structural Steel &amp; Rebar</label></div>
+        <select id="sSteel"><option value="eaf" selected>Green Scrap EAF</option><option value="bof">Virgin BOF Steel</option></select>
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-head"><label for="sBipv">BIPV Spandrel Coverage</label><span class="ctrl-val" id="vBipv">60% S/E/W</span></div>
+        <input type="range" id="sBipv" min="0" max="80" step="10" value="60">
+      </div>
+    </div>
+
+    <div class="adv-ledger" id="solverKpis"></div>
+    <div class="adv-ledger" id="ecbcKpis"></div>
+    <div class="adv-ledger" id="carbonKpis"></div>
+  </details>
+
+  <!-- Hairline-Ruled 11-City Comparison Matrix -->
+  <section class="matrix-section" aria-label="11-City regulatory comparison matrix">
+    <div class="matrix-head">
+      <h2>11-City Regulatory &amp; Structural Comparison</h2>
+      <span class="matrix-sub">Live recalculation against your current plot, floors &amp; road width</span>
+    </div>
+    <div class="matrix-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>City / Hub</th><th>Your Tower</th><th>Est. Cost</th><th>Authority / DCR</th><th>Max FAR</th><th>Climate</th><th>Seismic</th><th>Wind Vb</th><th>Retaining Strategy</th><th>Key Trigger</th>
+          </tr>
+        </thead>
+        <tbody id="matrixBody"></tbody>
+      </table>
+    </div>
+    <div id="standardsBasisNote" class="basis-note"></div>
   </section>
 </main>
 
@@ -550,10 +1026,10 @@ function renderCitySelector() {
   ).join("");
   const c = getCity();
   document.getElementById("cityKpis").innerHTML = `
-    <div class="kpi"><div class="kpi-k">Local Authority</div><div class="kpi-v" style="font-size:0.92rem;">${c.dcr}</div><div class="kpi-d">${c.farNote}</div></div>
-    <div class="kpi"><div class="kpi-k">Wind (Amd 2) &amp; Seismic</div><div class="kpi-v">${c.seismic} · ${c.wind} m/s</div><div class="kpi-d">Z = ${c.z.toFixed(2)} · Soil Type ${c.soilType === 1 ? "I (Rock)" : "II (Medium)"}</div></div>
-    <div class="kpi"><div class="kpi-k">ECSBC 2024 Climate</div><div class="kpi-v">${c.climate}</div><div class="kpi-d">${c.lat.toFixed(2)}°N · EPI ~${c.epiTarget} kWh/m²a · BIPV ${c.bipvYield} kWh/kWp</div></div>
-    <div class="kpi"><div class="kpi-k">Retaining Strategy</div><div class="kpi-v" style="font-size:0.86rem;">${c.retaining}</div><div class="kpi-d">${c.geotech}</div></div>
+    <div class="spec-cell"><div class="spec-k">Local Authority</div><div class="spec-v" style="font-size:0.9rem;">${c.dcr}</div><div class="spec-d">${c.farNote}</div></div>
+    <div class="spec-cell"><div class="spec-k">Wind (Amd 2) &amp; Seismic</div><div class="spec-v">${c.seismic} · ${c.wind} m/s</div><div class="spec-d">Z = ${c.z.toFixed(2)} · Soil Type ${c.soilType === 1 ? "I (Rock)" : "II (Medium)"}</div></div>
+    <div class="spec-cell"><div class="spec-k">ECSBC 2024 Climate</div><div class="spec-v">${c.climate}</div><div class="spec-d">${c.lat.toFixed(2)}°N · EPI ~${c.epiTarget} kWh/m²a · BIPV ${c.bipvYield} kWh/kWp</div></div>
+    <div class="spec-cell"><div class="spec-k">Retaining Strategy</div><div class="spec-v" style="font-size:0.86rem;">${c.retaining}</div><div class="spec-d">${c.geotech}</div></div>
   `;
 }
 
@@ -572,7 +1048,7 @@ function renderMatrix(inpOverride) {
     const dot = document.querySelector(`[data-city-pill="${c.id}"] .city-dot`);
     if (dot) dot.className = `city-dot ${statusCls}`;
     return `
-      <tr>
+      <tr class="${c.id === activeCityId ? 'active-row' : ''}" onclick="selectCity('${c.id}')" style="cursor:pointer;">
         <td><strong>${c.name}</strong></td>
         <td><span class="badge ${statusCls}">${statusLbl}</span></td>
         <td class="mono">₹ ${cm.estCostCr.toFixed(0)} Cr</td>
@@ -587,7 +1063,7 @@ function renderMatrix(inpOverride) {
   const tkSubEl = document.getElementById("tkCitiesSub");
   if (tkPassEl) {
     tkPassEl.textContent = `${passCount} / ${CITIES.length}`;
-    tkPassEl.style.color = passCount >= 7 ? "var(--pass)" : (passCount >= 3 ? "var(--warn)" : "var(--fail)");
+    tkPassEl.style.color = passCount >= 7 ? "var(--exec-pass)" : (passCount >= 3 ? "var(--exec-warn)" : "var(--exec-fail)");
   }
   if (tkSubEl) tkSubEl.textContent = `${fullPassCount} clear w/ parking`;
 }
@@ -653,8 +1129,8 @@ function updateAll() {
   document.getElementById("heroCrown").textContent = `+${m.crownH.toFixed(1)} m`;
   document.getElementById("heroCrownLbl").textContent = `${m.floors}F · ${m.basements}B · ${m.ntg}% usable floor`;
   document.getElementById("heroFar").textContent = `FAR ${m.far.toFixed(2)}`;
-  document.getElementById("heroFar").style.color = m.farPass ? "var(--pass)" : "var(--fail)";
-  document.getElementById("heroFarLbl").textContent = `FAR — Allowed Ratio (${c.name} cap ${fmtFar(m.farCap)})`;
+  document.getElementById("heroFar").style.color = m.farPass ? "var(--exec-pass)" : "var(--exec-fail)";
+  document.getElementById("heroFarLbl").textContent = `${c.name} cap ${fmtFar(m.farCap)} (${inp.road} m rd)`;
   document.getElementById("heroEcs").textContent = `${m.ecsProvided} / ${m.ecsDemand}`;
   document.getElementById("heroEcs").style.color = m.parkingOk ? "var(--pass)" : "var(--warn)";
   document.getElementById("heroEcsLbl").textContent = `ECS — Car Parking (${m.parkingCoveragePct}% met)`;
@@ -662,9 +1138,19 @@ function updateAll() {
   const tkCost = document.getElementById("tkCost");
   const tkCostSub = document.getElementById("tkCostSub");
   const tkCarpet = document.getElementById("tkCarpet");
+  const tkLat = document.getElementById("tkLateral");
+  const tkLatSub = document.getElementById("tkLateralSub");
   if (tkCost) tkCost.textContent = `₹ ${m.estCostCr.toFixed(1)} Cr`;
   if (tkCostSub) tkCostSub.title = m.costBasis;
   if (tkCarpet) tkCarpet.textContent = `${Math.round(m.reraCarpet).toLocaleString()} m²`;
+  if (tkLat) {
+    const govKn = m.lateralDriver === "Wind" ? m.vWindKn : m.vSeismicKn;
+    tkLat.textContent = `${m.lateralDriver} · ${govKn.toLocaleString()} kN`;
+    tkLat.style.color = "var(--exec-accent)";
+  }
+  if (tkLatSub) {
+    tkLatSub.textContent = `W ${m.vWindKn.toLocaleString()} vs S ${m.vSeismicKn.toLocaleString()} kN`;
+  }
   renderMatrix(inp);
 
   const vb = document.getElementById("verdictBanner");
@@ -691,11 +1177,11 @@ function updateAll() {
   if (typeof window.updateThreeHero === "function") window.updateThreeHero(heroPayload);
 
   document.getElementById("solverKpis").innerHTML = `
-    <div class="kpi"><div class="kpi-k">Achieved FAR &amp; Coverage</div><div class="kpi-v" style="color:${m.farPass ? 'var(--pass)' : 'var(--fail)'}">${m.far.toFixed(2)} · ${Math.round(m.groundCov * 100)}% cov</div><div class="kpi-d">Cap (${inp.road} m rd): ${fmtFar(m.farCap)} · Max cov ${Math.round(m.maxCovCap * 100)}%</div></div>
-    <div class="kpi"><div class="kpi-k">Governing Lateral (${m.lateralDriver})</div><div class="kpi-v">${m.vWindKn.toLocaleString()} vs ${m.vSeismicKn.toLocaleString()} kN</div><div class="kpi-d">V_wind (G=${m.gustFactor}) vs V_seis (Ah=${m.ah}, Ta=${m.taSec} s) · H/B ${m.slenderness}/${m.slendernessMax}</div></div>
-    <div class="kpi"><div class="kpi-k">Crown Wind Suction</div><div class="kpi-v">${m.cornerSuction.toFixed(2)} kPa</div><div class="kpi-d">IS 875:2015+Amd 2 k₂=${m.k2.toFixed(2)} · Vz=${m.vz.toFixed(1)} m/s</div></div>
-    <div class="kpi"><div class="kpi-k">Basements, Smoke &amp; RPwD</div><div class="kpi-v">${m.basements > 0 ? `${m.compartments} × ${m.compArea} m²` : "No Basement"}</div><div class="kpi-d">${m.basements > 0 ? `${m.smokeExtractM3s} m³/s @ 12 ACH · ${m.rpwdBays} RPwD bays (T-3.1)` : `${m.ecsDemand} ECS · ${m.rpwdBays} RPwD bays`}</div></div>
-    <div class="kpi"><div class="kpi-k">Environmental Trigger</div><div class="kpi-v" style="font-size:0.86rem;">${m.eiaLong}</div><div class="kpi-d">${c.trigger}</div></div>
+    <div class="adv-kpi"><div class="spec-k">Achieved FAR &amp; Coverage</div><div class="spec-v" style="color:${m.farPass ? 'var(--pass)' : 'var(--fail)'}">${m.far.toFixed(2)} · ${Math.round(m.groundCov * 100)}% cov</div><div class="spec-d">Cap (${inp.road} m rd): ${fmtFar(m.farCap)} · Max cov ${Math.round(m.maxCovCap * 100)}%</div></div>
+    <div class="adv-kpi"><div class="spec-k">Governing Lateral (${m.lateralDriver})</div><div class="spec-v">${m.vWindKn.toLocaleString()} vs ${m.vSeismicKn.toLocaleString()} kN</div><div class="spec-d">V_wind (G=${m.gustFactor}) vs V_seis (Ah=${m.ah}, Ta=${m.taSec} s) · H/B ${m.slenderness}/${m.slendernessMax}</div></div>
+    <div class="adv-kpi"><div class="spec-k">Crown Wind Suction</div><div class="spec-v">${m.cornerSuction.toFixed(2)} kPa</div><div class="spec-d">IS 875:2015+Amd 2 k₂=${m.k2.toFixed(2)} · Vz=${m.vz.toFixed(1)} m/s</div></div>
+    <div class="adv-kpi"><div class="spec-k">Basements, Smoke &amp; RPwD</div><div class="spec-v">${m.basements > 0 ? `${m.compartments} × ${m.compArea} m²` : "No Basement"}</div><div class="spec-d">${m.basements > 0 ? `${m.smokeExtractM3s} m³/s @ 12 ACH · ${m.rpwdBays} RPwD bays (T-3.1)` : `${m.ecsDemand} ECS · ${m.rpwdBays} RPwD bays`}</div></div>
+    <div class="adv-kpi"><div class="spec-k">Environmental Trigger</div><div class="spec-v" style="font-size:0.86rem;">${m.eiaLong}</div><div class="spec-d">${c.trigger}</div></div>
   `;
 
   const flags = [];
@@ -745,16 +1231,16 @@ function updateAll() {
   document.getElementById("vShadeType").textContent = shadeLabels[m.shadeType] || m.shadeType;
 
   document.getElementById("ecbcKpis").innerHTML = `
-    <div class="kpi"><div class="kpi-k">Effective Solar Gain (SHGC_eq)</div><div class="kpi-v" style="color:${m.shgcEq <= m.shgcLimit ? 'var(--pass)' : 'var(--fail)'}">${m.shgcEq.toFixed(3)}</div><div class="kpi-d">Target ≤ ${m.shgcLimit.toFixed(2)} · SEF ${m.sef.toFixed(2)}× (${c.lat.toFixed(1)}°N)</div></div>
-    <div class="kpi"><div class="kpi-k">ECSBC 2024 / ECBC Check</div><div class="kpi-v" style="color:${m.ecbcFacadeOk ? 'var(--pass)' : 'var(--fail)'}">${m.ecbcFacadeOk ? 'PASS' : 'REVISE'}</div><div class="kpi-d">WWR ${m.wwr}% (≤ 40% cap) · ${m.ori} facade</div></div>
-    <div class="kpi"><div class="kpi-k">Peak Cooling Load (HVAC)</div><div class="kpi-v">${m.hvacTr.toLocaleString()} TR</div><div class="kpi-d">${c.climate} envelope + solar load · CT make-up ${m.ctMakeupKld} KLD</div></div>
-    <div class="kpi"><div class="kpi-k">NBC Pt 9 Water &amp; STP / ZLD</div><div class="kpi-v">${m.waterKld} / ${m.stpKld} KLD</div><div class="kpi-d">Dom+Flush ${m.waterKld} KLD · Total incl. CT ${m.waterTotalKld} KLD</div></div>
+    <div class="adv-kpi"><div class="spec-k">Effective Solar Gain (SHGC_eq)</div><div class="spec-v" style="color:${m.shgcEq <= m.shgcLimit ? 'var(--pass)' : 'var(--fail)'}">${m.shgcEq.toFixed(3)}</div><div class="spec-d">Target ≤ ${m.shgcLimit.toFixed(2)} · SEF ${m.sef.toFixed(2)}× (${c.lat.toFixed(1)}°N)</div></div>
+    <div class="adv-kpi"><div class="spec-k">ECSBC 2024 / ECBC Check</div><div class="spec-v" style="color:${m.ecbcFacadeOk ? 'var(--pass)' : 'var(--fail)'}">${m.ecbcFacadeOk ? 'PASS' : 'REVISE'}</div><div class="spec-d">WWR ${m.wwr}% (≤ 40% cap) · ${m.ori} facade</div></div>
+    <div class="adv-kpi"><div class="spec-k">Peak Cooling Load (HVAC)</div><div class="spec-v">${m.hvacTr.toLocaleString()} TR</div><div class="spec-d">${c.climate} envelope + solar load · CT make-up ${m.ctMakeupKld} KLD</div></div>
+    <div class="adv-kpi"><div class="spec-k">NBC Pt 9 Water &amp; STP / ZLD</div><div class="spec-v">${m.waterKld} / ${m.stpKld} KLD</div><div class="spec-d">Dom+Flush ${m.waterKld} KLD · Total incl. CT ${m.waterTotalKld} KLD</div></div>
   `;
 
   document.getElementById("vBipv").textContent = `${m.bipvPct}% S/E/W`;
   document.getElementById("carbonKpis").innerHTML = `
-    <div class="kpi"><div class="kpi-k">A1–A5 — Construction Carbon</div><div class="kpi-v" style="color:${m.letiPass ? 'var(--pass)' : 'var(--warn)'}">${m.a1a5} kgCO₂e/m²</div><div class="kpi-d">RICS WLCA 2023 vs LETI 2030 ≤ 350 · MoS Steel: ${m.greenSteelTier}</div></div>
-    <div class="kpi"><div class="kpi-k">Facade BIPV (Vertical POA)</div><div class="kpi-v">${m.bipvKwp} kWp · ${m.bipvMwhYr} MWh/yr</div><div class="kpi-d">${m.bipvYield} kWh/kWp·yr · ${m.bipvCo2OffsetT} tCO₂/yr @ CEA v21.0 (${m.gridEfTco2Mwh.toFixed(3)})</div></div>
+    <div class="adv-kpi"><div class="spec-k">A1–A5 — Construction Carbon</div><div class="spec-v" style="color:${m.letiPass ? 'var(--pass)' : 'var(--warn)'}">${m.a1a5} kgCO₂e/m²</div><div class="spec-d">RICS WLCA 2023 vs LETI 2030 ≤ 350 · MoS Steel: ${m.greenSteelTier}</div></div>
+    <div class="adv-kpi"><div class="spec-k">Facade BIPV (Vertical POA)</div><div class="spec-v">${m.bipvKwp} kWp · ${m.bipvMwhYr} MWh/yr</div><div class="spec-d">${m.bipvYield} kWh/kWp·yr · ${m.bipvCo2OffsetT} tCO₂/yr @ CEA v21.0 (${m.gridEfTco2Mwh.toFixed(3)})</div></div>
   `;
   const basisEl = document.getElementById("standardsBasisNote");
   if (basisEl && ENG.STANDARDS_META) {

@@ -4,14 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Benchmark Mixed-Use Towers · Engineering Capability Radar</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
-      --color-paper:   #f5f5f5;
-      --color-paper-2: #ececec;
-      --color-ink:     #2d3142;
-      --color-muted:   #4f5d75;
+      --color-paper:   #F4F3EE;
+      --color-paper-2: #EAE8E0;
+      --color-ink:     #111314;
+      --color-muted:   #575C5A;
       --color-soft:    #5a6580;
       --color-rule:    rgba(45,49,66,0.12);
       --color-accent:  #0F5C54;
@@ -127,7 +128,7 @@ svg { max-width: 100%; height: auto; }
   color: inherit;
 }
 .arch-tut-box {
-  border: 1px solid rgba(128,128,128,0.32); border-radius: 8px;
+  border: 1px solid rgba(128,128,128,0.32); border-radius: 4px;
   padding: 18px 20px; background: var(--surface, #FFFFFF);
 }
 .arch-tut-head {
@@ -137,7 +138,7 @@ svg { max-width: 100%; height: auto; }
 }
 .arch-tut-eyebrow {
   font-family: 'Fira Code', ui-monospace, monospace; font-size: 11px;
-  font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #2FA697;
+  font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ag-accent, #0F5C54);
 }
 .arch-tut-title { font-size: 16px; font-weight: 700; margin: 2px 0 0; }
 .arch-tut-code {
@@ -148,7 +149,7 @@ svg { max-width: 100%; height: auto; }
 }
 .arch-tut-fig {
   border: 1px solid rgba(128,128,128,0.28); border-radius: 6px; padding: 10px;
-  background: var(--surface-2, #ECEAE3); margin: 0;
+  background: var(--ag-surface-2, #EAE8E0); margin: 0;
 }
 .arch-tut-fig svg { display: block; width: 100%; height: auto; }
 .arch-tut-figcap {
@@ -164,7 +165,7 @@ svg { max-width: 100%; height: auto; }
 }
 .arch-tut-step-n {
   font-family: 'Fira Code', ui-monospace, monospace; font-size: 11px;
-  font-weight: 700; color: #2FA697; display: block; margin-bottom: 3px;
+  font-weight: 700; color: var(--ag-accent, #0F5C54); display: block; margin-bottom: 3px;
 }
 
 @media (max-width: 860px) {
@@ -188,7 +189,7 @@ svg { max-width: 100%; height: auto; }
     flex: 0 0 auto !important; white-space: nowrap !important; min-height: 44px !important;
   }
   button, .btn, select { min-height: 44px; }
-  input[type="range"] { min-height: 36px; }
+  input[type="range"] { min-height: 2px; }
   select, input[type="number"], input[type="text"] { font-size: 16px !important; }
   table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }
   .arch-tut-footer { padding: 14px; }
@@ -207,12 +208,30 @@ svg { max-width: 100%; height: auto; }
 <!-- ANTIGRAVITY_SIM_HEAD_END -->
 
 <style>
-html[data-theme="light"] body { background: #F7F8F7 !important; color: #18181b !important; }
+html[data-theme="light"] body { background: #F4F3EE !important; color: #111314 !important; }
 html[data-theme="light"] .card, html[data-theme="light"] .panel, html[data-theme="light"] .wrap, html[data-theme="light"] .stage, html[data-theme="light"] .arch-tut-footer {
-  background: #FFFFFF !important; color: #141716 !important; border-color: #DCD8CE !important;
+  background: #FFFFFF !important; color: #111314 !important; border-color: #DCD9CE !important; box-shadow: none !important;
 }
-html[data-theme="light"] h1, html[data-theme="light"] h2, html[data-theme="light"] h3, html[data-theme="light"] .title { color: #18181b !important; }
-html[data-theme="light"] p, html[data-theme="light"] .sub, html[data-theme="light"] .subtitle, html[data-theme="light"] .meta { color: #52525b !important; }
+html[data-theme="light"] h1, html[data-theme="light"] h2, html[data-theme="light"] h3, html[data-theme="light"] .title { color: #111314 !important; }
+html[data-theme="light"] p, html[data-theme="light"] .sub, html[data-theme="light"] .subtitle, html[data-theme="light"] .meta { color: #575C5A !important; }
+html[data-theme="dark"] {
+  --color-paper: #0C0E10;
+  --color-paper-2: #1C2024;
+  --color-ink: #F2F1EC;
+  --color-muted: #949C99;
+  --color-soft: #949C99;
+  --color-rule: #262B30;
+  --color-accent: #2FA697;
+}
+html[data-theme="dark"] body { background: #0C0E10 !important; color: #F2F1EC !important; }
+html[data-theme="dark"] .card, html[data-theme="dark"] .panel, html[data-theme="dark"] .wrap, html[data-theme="dark"] .stage, html[data-theme="dark"] .arch-tut-footer {
+  background: #14171A !important; color: #F2F1EC !important; border-color: #262B30 !important; box-shadow: none !important;
+}
+html[data-theme="dark"] .diagram-container {
+  background: #F4F3EE; border: 1px solid #262B30; border-radius: 6px; padding: 14px;
+}
+html[data-theme="dark"] h1, html[data-theme="dark"] h2, html[data-theme="dark"] h3, html[data-theme="dark"] .title { color: #F2F1EC !important; }
+html[data-theme="dark"] p, html[data-theme="dark"] .sub, html[data-theme="dark"] .subtitle, html[data-theme="dark"] .meta { color: #949C99 !important; }
 </style>
 </head>
 <body>

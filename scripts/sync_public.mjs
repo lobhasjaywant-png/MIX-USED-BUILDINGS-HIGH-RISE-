@@ -20,6 +20,7 @@ const directFiles = [
   "assets/antigravity-sim.js",
   "assets/strata-engine.js",
   "assets/three-hero.js",
+  "assets/favicon.svg",
   "assets/og-card.png",
   "assets/vendor/three.module.js",
   "scripts/verify_workbench.mjs",

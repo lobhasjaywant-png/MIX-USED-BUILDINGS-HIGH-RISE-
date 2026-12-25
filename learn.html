@@ -10,8 +10,9 @@
   <meta property="og:type" content="website" />
   <meta property="og:image" content="assets/og-card.png" />
   <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#0F5C54" />
+  <meta name="theme-color" content="#111314" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -19,56 +20,73 @@
   <script src="assets/antigravity-sim.js" defer></script>
   <style>
     :root {
-      --bg: #F5F4F0;
+      --bg: #F4F3EE;
       --surface: #FFFFFF;
-      --surface-2: #ECEAE3;
-      --border: #DCD8CE;
-      --border-strong: #BEB8AA;
-      --text: #141716;
-      --ink: #141716;
-      --muted: #525956;
+      --surface-2: #EAE8E0;
+      --border: #DCD9CE;
+      --border-strong: #B8B3A4;
+      --text: #111314;
+      --ink: #111314;
+      --muted: #575C5A;
+      --ink-btn: #111314;
+      --ink-btn-hover: #262A2D;
+      --ink-btn-text: #F7F6F2;
       --accent: #0F5C54;
       --accent-hover: #0B4640;
       --accent-ink: #FFFFFF;
-      --accent-soft: #E3F0ED;
-      --brass: #96662A;
+      --accent-soft: #E2EFEA;
+      --brass: #9A6628;
       --radius-ctrl: 4px;
-      --radius-panel: 6px;
+      --radius-panel: 4px;
       --font-display: 'Space Grotesk', system-ui, sans-serif;
       --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
       --font-mono: 'JetBrains Mono', ui-monospace, monospace;
       --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --lg-btn-active: #111314;
+      --lg-btn-active-ink: #F7F6F2;
     }
     html[data-theme="dark"] {
-      --bg: #111314;
-      --surface: #181B1D;
-      --surface-2: #212528;
-      --border: #2B3034;
-      --border-strong: #3E454B;
-      --text: #F0EFEA;
-      --ink: #F0EFEA;
-      --muted: #9BA29F;
+      --bg: #0C0E10;
+      --surface: #14171A;
+      --surface-2: #1C2024;
+      --border: #262B30;
+      --border-strong: #3A4149;
+      --text: #F2F1EC;
+      --ink: #F2F1EC;
+      --muted: #949C99;
+      --ink-btn: #F2F1EC;
+      --ink-btn-hover: #DCD9CE;
+      --ink-btn-text: #0C0E10;
       --accent: #2FA697;
       --accent-hover: #258A7E;
-      --accent-ink: #0E1212;
-      --accent-soft: #173330;
+      --accent-ink: #0C0E10;
+      --accent-soft: #132C2A;
       --brass: #D4A15A;
+      --lg-btn-active: #F2F1EC;
+      --lg-btn-active-ink: #0C0E10;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { overflow-x: clip; scroll-behavior: smooth; }
+    html { overflow-x: clip; scroll-behavior: smooth; background: var(--bg); }
     body {
       font-family: var(--font-sans);
-      font-size: 15.5px;
-      line-height: 1.7;
+      font-size: 16px;
+      line-height: 1.72;
       color: var(--text);
       background: var(--bg);
       min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
     }
+    .ag-backdrop { background: var(--bg) !important; background-image: none !important; }
+    .ag-backdrop-grid { display: none !important; background-image: none !important; }
+    button:focus-visible, a:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-    /* Crisp Solid Reading Progress Bar */
+    /* Crisp 2px Reading Progress Hairline */
     .progress-track {
       position: fixed;
-      top: 0; left: 0; right: 0;
+      top: 0;
+      left: 0;
+      right: 0;
       height: 2px;
       z-index: 200;
       background: transparent;
@@ -83,7 +101,7 @@
       transition: transform 80ms linear;
     }
 
-    /* Solid Matte Full-Width Topbar (No Floating Pill) */
+    /* Slim 52px Editorial Monograph Topbar */
     .guide-header {
       position: sticky;
       top: 0;
@@ -97,7 +115,8 @@
     .header-inner {
       max-width: 1280px;
       margin: 0 auto;
-      padding: 12px 24px;
+      min-height: 52px;
+      padding: 8px 28px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -107,22 +126,39 @@
     .header-left {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 32px;
+      padding: 4px 11px;
+      border-radius: var(--radius-ctrl);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: none;
     }
     .track-pill {
       font-family: var(--font-mono);
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 600;
-      padding: 4px 9px;
-      border-radius: var(--radius-ctrl);
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 3px;
+      background: var(--accent-soft);
+      color: var(--accent);
     }
     .read-time {
       font-family: var(--font-mono);
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       color: var(--muted);
       font-variant-numeric: tabular-nums;
     }
@@ -134,55 +170,66 @@
     .icon-btn {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
-      min-height: 36px;
+      min-height: 34px;
       padding: 0 13px;
       border-radius: var(--radius-ctrl);
       border: 1px solid var(--border-strong);
       background: var(--surface);
       color: var(--text);
       font-family: var(--font-sans);
-      font-size: 0.83rem;
+      font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
+      text-decoration: none;
       touch-action: manipulation;
+      transition: background-color 120ms var(--ease-out), border-color 120ms var(--ease-out), color 120ms var(--ease-out);
     }
 
-    /* Main Editorial Reader Grid */
+    /* Editorial Monograph Grid — Sticky Left Rail on Pure Matte Canvas + 72ch Reading Column */
     .guide-grid {
       max-width: 1280px;
-      margin: 28px auto 72px;
-      padding: 0 24px;
+      margin: 0 auto;
+      padding: 36px 28px 88px;
       display: grid;
-      grid-template-columns: 280px minmax(0, 1fr);
-      gap: 28px;
+      grid-template-columns: 272px minmax(0, 1fr);
+      gap: 48px;
       align-items: start;
     }
 
-    /* Sticky Sidebar TOC + Curriculum Selector */
-    .toc-panel {
+    /* Borderless Sticky Left TOC Rail (Zero Nested Card Box) */
+    .toc-rail {
       position: sticky;
       top: 76px;
-      padding: 18px;
-      border-radius: var(--radius-panel);
-      background: var(--surface);
-      border: 1px solid var(--border);
+      padding: 0 22px 24px 0;
+      border-right: 1px solid var(--border);
       max-height: calc(100vh - 96px);
       overflow-y: auto;
+      scrollbar-width: thin;
     }
     .toc-label {
       font-family: var(--font-mono);
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
       color: var(--muted);
       margin-bottom: 8px;
     }
     .doc-select {
       width: 100%;
-      margin-bottom: 18px;
+      min-height: 36px;
+      padding: 6px 10px;
+      margin-bottom: 24px;
+      border-radius: var(--radius-ctrl);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
       font-family: var(--font-sans);
       font-size: 0.84rem;
+      font-weight: 600;
       color: var(--text);
+      cursor: pointer;
     }
     .toc-list {
       list-style: none;
@@ -193,60 +240,62 @@
     }
     .toc-list a {
       display: block;
-      padding: 5px 10px 5px 12px;
+      padding: 5px 8px 5px 12px;
       margin-left: -1px;
       border-left: 2px solid transparent;
       font-size: 0.82rem;
-      line-height: 1.4;
+      line-height: 1.42;
       color: var(--muted);
       text-decoration: none;
-      transition: background-color 130ms var(--ease-out), color 130ms var(--ease-out), border-color 130ms var(--ease-out);
+      transition: background-color 120ms var(--ease-out), color 120ms var(--ease-out), border-color 120ms var(--ease-out);
     }
     .toc-list a.sub {
       padding-left: 22px;
-      font-size: 0.79rem;
+      font-size: 0.78rem;
     }
     .toc-list a.active {
       color: var(--text);
-      background: var(--surface-2);
       border-left-color: var(--accent);
       font-weight: 600;
     }
 
-    /* Main Article Column */
+    /* Main Monograph Column (max-width: 72ch reading measure) */
     .article-wrap {
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 28px;
       min-width: 0;
+      max-width: 76ch;
     }
 
-    /* Interactive Visualiser Callout Strip */
-    .sim-banner {
-      padding: 16px 20px;
-      border-radius: var(--radius-panel);
-      background: var(--surface);
-      border: 1px solid var(--border);
+    /* Crisp Hairline Quick-Launch Strip with Obsidian Primary CTA */
+    .sim-strip {
+      padding: 16px 0;
+      border-top: 2px solid var(--ink-btn);
+      border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
       flex-wrap: wrap;
     }
-    .sim-banner-eyebrow {
+    .sim-strip-eyebrow {
       font-family: var(--font-mono);
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
       color: var(--brass);
       margin-bottom: 2px;
     }
-    .sim-banner-title {
+    .sim-strip-title {
       font-family: var(--font-display);
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       font-weight: 700;
       letter-spacing: -0.025em;
+      color: var(--text);
     }
-    .sim-banner-actions {
+    .sim-strip-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
@@ -256,58 +305,57 @@
       align-items: center;
       justify-content: center;
       min-height: 36px;
-      padding: 0 14px;
+      padding: 0 15px;
       border-radius: var(--radius-ctrl);
-      background: var(--accent);
-      color: var(--accent-ink);
-      border: 1px solid var(--accent);
-      font-size: 0.83rem;
+      background: var(--ink-btn) !important;
+      color: var(--ink-btn-text) !important;
+      border: 1px solid var(--ink-btn) !important;
+      font-size: 0.82rem;
       font-weight: 600;
       text-decoration: none;
       touch-action: manipulation;
-      transition: background-color 130ms var(--ease-out), border-color 130ms var(--ease-out), transform 110ms var(--ease-out);
+      transition: background-color 120ms var(--ease-out), border-color 120ms var(--ease-out), transform 90ms var(--ease-out);
     }
     .sim-launch-btn.secondary {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border-strong);
+      background: var(--surface) !important;
+      color: var(--text) !important;
+      border: 1px solid var(--border-strong) !important;
     }
     .sim-launch-btn:active { transform: translateY(1px); transition-duration: 0ms; }
 
-    /* Rendered Markdown Paper Sheet */
-    .doc-card {
-      padding: 36px 42px;
-      border-radius: var(--radius-panel);
-      background: var(--surface);
-      border: 1px solid var(--border);
+    /* Magazine-Quality Reading Sheet Directly on Matte Canvas */
+    .doc-sheet {
       min-width: 0;
       overflow-x: hidden;
     }
+    .md-body {
+      max-width: 72ch;
+    }
     .md-body h1 {
       font-family: var(--font-display);
-      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      font-size: clamp(1.95rem, 3.3vw, 2.7rem);
       font-weight: 700;
-      line-height: 1.12;
-      margin-bottom: 18px;
-      letter-spacing: -0.04em;
+      line-height: 1.08;
+      margin-bottom: 20px;
+      letter-spacing: -0.045em;
     }
     .md-body h2 {
       font-family: var(--font-display);
-      font-size: 1.4rem;
+      font-size: 1.46rem;
       font-weight: 700;
-      letter-spacing: -0.03em;
+      letter-spacing: -0.035em;
       line-height: 1.2;
-      margin-top: 34px;
-      margin-bottom: 12px;
-      padding-top: 20px;
-      border-top: 1px solid var(--border);
+      margin-top: 40px;
+      margin-bottom: 14px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border-strong);
     }
     .md-body h3 {
       font-family: var(--font-display);
-      font-size: 1.12rem;
-      font-weight: 600;
+      font-size: 1.15rem;
+      font-weight: 700;
       letter-spacing: -0.02em;
-      margin-top: 24px;
+      margin-top: 26px;
       margin-bottom: 8px;
       color: var(--accent);
     }
@@ -315,36 +363,36 @@
       font-family: var(--font-sans);
       font-size: 0.98rem;
       font-weight: 700;
-      margin-top: 16px;
+      margin-top: 18px;
       margin-bottom: 6px;
     }
     .md-body p {
-      margin-bottom: 14px;
-      max-width: 68ch;
+      margin-bottom: 16px;
+      color: var(--text);
     }
     .md-body ul, .md-body ol {
-      margin: 0 0 16px 22px;
-      max-width: 66ch;
+      margin: 0 0 18px 22px;
     }
-    .md-body li { margin-bottom: 6px; }
+    .md-body li { margin-bottom: 7px; }
     .md-body code {
       font-family: var(--font-mono);
-      font-size: 0.84em;
+      font-size: 0.83em;
       padding: 2px 6px;
-      border-radius: var(--radius-ctrl);
+      border-radius: 3px;
       background: var(--surface-2);
       border: 1px solid var(--border);
     }
     .md-body pre {
-      margin: 18px 0;
-      padding: 14px 16px;
+      margin: 22px 0;
+      padding: 16px 18px;
       border-radius: var(--radius-ctrl);
       border: 1px solid var(--border);
-      background: var(--surface-2);
+      border-left: 2px solid var(--ink-btn);
+      background: var(--surface);
       overflow-x: auto;
       font-family: var(--font-mono);
       font-size: 13px;
-      line-height: 1.55;
+      line-height: 1.58;
     }
     .md-body pre code {
       background: none;
@@ -352,25 +400,25 @@
       padding: 0;
     }
     .md-body blockquote {
-      margin: 18px 0;
-      padding: 12px 16px;
-      border: 1px solid var(--border);
+      margin: 22px 0;
+      padding: 14px 18px;
+      border: none;
       border-left: 2px solid var(--accent);
-      border-radius: var(--radius-ctrl);
-      background: var(--surface-2);
-      font-size: 0.94rem;
-      max-width: 68ch;
+      background: var(--surface);
+      font-size: 0.95rem;
+      color: var(--text);
     }
     .md-table-wrap {
-      margin: 20px 0;
+      margin: 24px 0;
       overflow-x: auto;
-      border-radius: var(--radius-ctrl);
-      border: 1px solid var(--border);
+      border-top: 2px solid var(--ink-btn);
+      border-bottom: 1px solid var(--border-strong);
+      background: var(--surface);
     }
     .md-body table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.86rem;
+      font-size: 0.87rem;
       font-variant-numeric: tabular-nums;
     }
     .md-body th, .md-body td {
@@ -382,26 +430,30 @@
     .md-body tbody tr:last-child td { border-bottom: none; }
     .md-body th {
       font-family: var(--font-mono);
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
       color: var(--muted);
       background: var(--surface-2);
     }
     .md-body a {
       color: var(--accent);
       text-decoration: underline;
-      text-underline-offset: 2px;
+      text-underline-offset: 3px;
     }
 
-    /* Chapter Footer Navigation */
+    /* Hairline Chapter Pagination */
     .chapter-nav {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 14px;
+      gap: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-strong);
     }
     .chap-btn {
-      padding: 14px 18px;
-      border-radius: var(--radius-panel);
+      padding: 14px 16px;
+      border-radius: var(--radius-ctrl);
       background: var(--surface);
       border: 1px solid var(--border);
       text-decoration: none;
@@ -409,34 +461,37 @@
       display: flex;
       flex-direction: column;
       gap: 3px;
-      transition: border-color 130ms var(--ease-out);
+      transition: border-color 120ms var(--ease-out);
     }
     .chap-btn.next { text-align: right; }
     .chap-k {
       font-family: var(--font-mono);
-      font-size: 0.72rem;
+      font-size: 0.71rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
       color: var(--muted);
     }
     .chap-v {
       font-family: var(--font-display);
       font-size: 0.98rem;
-      font-weight: 600;
+      font-weight: 700;
       letter-spacing: -0.02em;
     }
 
     @media (hover: hover) and (pointer: fine) {
-      .toc-list a:hover { color: var(--text); background: var(--surface-2); border-left-color: var(--border-strong); }
-      .chap-btn:hover { border-color: var(--border-strong); }
-      .sim-launch-btn.secondary:hover { border-color: var(--text); }
+      .toc-list a:hover { color: var(--text); border-left-color: var(--border-strong); }
+      .chap-btn:hover { border-color: var(--text); }
+      .icon-btn:hover, .back-link:hover { border-color: var(--text); background: var(--surface-2); }
+      .sim-launch-btn:not(.secondary):hover { background: var(--ink-btn-hover) !important; border-color: var(--ink-btn-hover) !important; }
+      .sim-launch-btn.secondary:hover { border-color: var(--text) !important; background: var(--surface-2) !important; }
     }
 
     @media (max-width: 960px) {
-      .guide-grid { grid-template-columns: 1fr; padding: 0 16px; gap: 18px; }
-      .header-inner { padding: 12px 16px; }
-      .toc-panel { position: static; max-height: none; }
-      .doc-card { padding: 22px 18px; }
+      .guide-grid { grid-template-columns: 1fr; padding: 24px 16px 68px; gap: 24px; }
+      .header-inner { padding: 10px 14px; }
+      .toc-rail { position: static; max-height: none; border-right: none; border-bottom: 1px solid var(--border); padding: 0 0 18px; }
       .chapter-nav { grid-template-columns: 1fr; }
-      .icon-btn, .sim-launch-btn { min-height: 44px; }
+      .icon-btn, .sim-launch-btn, .back-link { min-height: 40px; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -458,7 +513,8 @@
         <span class="read-time" id="readTimeBadge">Loading...</span>
       </div>
       <div class="header-right">
-        <a class="icon-btn" href="simulators.html" style="text-decoration:none;">Labs</a>
+        <a class="icon-btn" href="studio.html">Studio</a>
+        <a class="icon-btn" href="simulators.html">Labs</a>
         <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="Toggle Light or Dark Theme">
           <span id="themeLabel">Dark Mode</span>
         </button>
@@ -467,7 +523,7 @@
   </header>
 
   <main class="guide-grid">
-    <aside class="toc-panel panel" aria-label="Tutorial Navigation">
+    <aside class="toc-rail" aria-label="Tutorial Navigation">
       <div class="toc-label">Curriculum chapter</div>
       <select id="chapterSelect" class="doc-select" aria-label="Select tutorial chapter"></select>
       <div class="toc-label">On this page</div>
@@ -475,26 +531,26 @@
     </aside>
 
     <div class="article-wrap">
-      <section class="sim-banner panel" id="topSimBanner" aria-label="Paired Interactive Visualiser">
+      <section class="sim-strip" id="topSimBanner" aria-label="Paired Interactive Visualiser">
         <div>
-          <div class="sim-banner-eyebrow" id="simBannerEyebrow">Paired visualiser</div>
-          <div class="sim-banner-title" id="simBannerTitle">Interactive 3D lab</div>
+          <div class="sim-strip-eyebrow" id="simBannerEyebrow">Paired visualiser</div>
+          <div class="sim-strip-title" id="simBannerTitle">Interactive 3D lab</div>
         </div>
-        <div class="sim-banner-actions" id="topSimActions"></div>
+        <div class="sim-strip-actions" id="topSimActions"></div>
       </section>
 
-      <article class="doc-card panel">
+      <article class="doc-sheet">
         <div class="md-body" id="mdContent">
           <p>Loading tutorial document...</p>
         </div>
       </article>
 
-      <section class="sim-banner panel" id="botSimBanner" aria-label="Test What You Learned">
+      <section class="sim-strip" id="botSimBanner" aria-label="Test What You Learned">
         <div>
-          <div class="sim-banner-eyebrow">Apply and experiment</div>
-          <div class="sim-banner-title" id="botSimTitle">Verify these equations in 3D</div>
+          <div class="sim-strip-eyebrow">Apply and experiment</div>
+          <div class="sim-strip-title" id="botSimTitle">Verify these equations in 3D</div>
         </div>
-        <div class="sim-banner-actions" id="botSimActions"></div>
+        <div class="sim-strip-actions" id="botSimActions"></div>
       </section>
 
       <nav class="chapter-nav" id="chapterNav" aria-label="Chapter pagination"></nav>
@@ -923,8 +979,8 @@
         const prev = entryIdx > 0 ? CURRICULUM[entryIdx - 1] : null;
         const next = entryIdx < CURRICULUM.length - 1 ? CURRICULUM[entryIdx + 1] : null;
         document.getElementById("chapterNav").innerHTML =
-          (prev ? `<a class="chap-btn panel" href="learn.html?doc=${encodeURIComponent(prev.doc)}"><span class="chap-k">Previous chapter</span><span class="chap-v">${esc(prev.title)}</span></a>` : `<div></div>`) +
-          (next ? `<a class="chap-btn next panel" href="learn.html?doc=${encodeURIComponent(next.doc)}"><span class="chap-k">Next chapter</span><span class="chap-v">${esc(next.title)}</span></a>` : `<div></div>`);
+          (prev ? `<a class="chap-btn" href="learn.html?doc=${encodeURIComponent(prev.doc)}"><span class="chap-k">Previous chapter</span><span class="chap-v">${esc(prev.title)}</span></a>` : `<div></div>`) +
+          (next ? `<a class="chap-btn next" href="learn.html?doc=${encodeURIComponent(next.doc)}"><span class="chap-k">Next chapter</span><span class="chap-v">${esc(next.title)}</span></a>` : `<div></div>`);
       } else {
         document.getElementById("chapterNav").innerHTML = "";
       }
@@ -987,6 +1043,9 @@
       });
       syncThemeBtn();
       window.addEventListener("DOMContentLoaded", syncThemeBtn);
+      if (typeof MutationObserver === "function") {
+        new MutationObserver(syncThemeBtn).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+      }
     })();
   </script>
 </body>

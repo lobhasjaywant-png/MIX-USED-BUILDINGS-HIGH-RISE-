@@ -5,6 +5,28 @@
   const isEmbedded = (window.self !== window.top) || /[?&]embed=1\b/.test(window.location.search || "");
   if (isEmbedded) document.documentElement.classList.add("ag-embedded");
 
+  let themeSwitchTimer = 0;
+  function beginThemeSwitch() {
+    const root = document.documentElement;
+    root.setAttribute("data-theme-switching", "");
+    if (themeSwitchTimer) cancelAnimationFrame(themeSwitchTimer);
+    themeSwitchTimer = requestAnimationFrame(() => {
+      themeSwitchTimer = requestAnimationFrame(() => {
+        root.removeAttribute("data-theme-switching");
+        themeSwitchTimer = 0;
+      });
+    });
+  }
+
+  function applyThemeSmooth(theme) {
+    if (theme !== "light" && theme !== "dark") return;
+    beginThemeSwitch();
+    document.documentElement.setAttribute("data-theme", theme);
+    try { localStorage.setItem(THEME_KEY, theme); } catch (_) {}
+  }
+
+  window.agApplyThemeSmooth = applyThemeSmooth;
+
   function activateSimTab(tabName) {
     if (!tabName) return false;
     const safe = String(tabName).replace(/"/g, "");
@@ -56,8 +78,7 @@
     if (!okOrigin) return;
     if (window.parent && window.parent !== window && e.source !== window.parent) return;
     if (e.data.type === "mhr140-theme" && (e.data.theme === "light" || e.data.theme === "dark")) {
-      document.documentElement.setAttribute("data-theme", e.data.theme);
-      try { localStorage.setItem(THEME_KEY, e.data.theme); } catch (_) {}
+      applyThemeSmooth(e.data.theme);
       window.dispatchEvent(new Event("resize"));
     } else if (e.data.type === "strata-tab" && e.data.tab) {
       activateSimTab(e.data.tab);
@@ -68,7 +89,7 @@
     }
   });
 
-  // Sync saved theme across same-tab navigation
+  // Sync saved theme across same-tab navigation without initial transition smear
   try {
     const saved = localStorage.getItem(THEME_KEY);
     if (saved === "light" || saved === "dark") {
@@ -81,6 +102,13 @@
   function initThemeSync() {
     const root = document.documentElement;
     if (!root.getAttribute("data-theme")) root.setAttribute("data-theme", "light");
+    // Wrap local theme button clicks in capture phase so data-theme-switching prevents smear
+    document.addEventListener("click", (e) => {
+      const btn = e.target && e.target.closest
+        ? e.target.closest("#themeToggleBtn, #btnThemeToggle, #btn-theme, #themeToggle, #theme-toggle, #themeBtn, .theme-btn")
+        : null;
+      if (btn) beginThemeSwitch();
+    }, true);
     try {
       const saved = localStorage.getItem(THEME_KEY);
       if (saved === "light" || saved === "dark") {
@@ -89,7 +117,9 @@
       const obs = new MutationObserver(() => {
         const cur = root.getAttribute("data-theme");
         if (cur === "light" || cur === "dark") {
+          beginThemeSwitch();
           try { localStorage.setItem(THEME_KEY, cur); } catch (_) {}
+          if (window.agSyncControls) window.agSyncControls();
         }
       });
       obs.observe(root, { attributes: true, attributeFilter: ["data-theme"] });
@@ -108,10 +138,10 @@
   function ensureBackButton() {
     const isSubpage = /\/0[1-7]_/i.test(window.location.pathname || "");
     if (!isSubpage) return;
-    if (document.querySelector('a[href="../index.html"], a.back-link, a.lg-back-pill')) return;
+    if (document.querySelector('a[href="../index.html"], a.back-link, a.lg-back-pill, a.ag-back-pill')) return;
     const bar = document.createElement("div");
     bar.className = "lg-back-bar";
-    bar.innerHTML = '<a class="lg-back-pill" href="../index.html" aria-label="Back to Overview"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg><span>Overview</span></a>';
+    bar.innerHTML = '<a class="lg-back-pill ag-back-pill" href="../index.html" aria-label="Back to Overview"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg><span>Overview</span></a>';
     document.body.classList.add("has-lg-back");
     document.body.appendChild(bar);
   }
@@ -191,7 +221,7 @@
     const val = parseFloat(inp.value || "0");
     const rawPct = max > min ? ((val - min) / (max - min)) * 100 : 0;
     const pct = Math.max(0, Math.min(100, rawPct));
-    inp.style.background = `linear-gradient(to right, var(--ag-accent) 0%, var(--ag-accent) ${pct}%, rgba(128,128,128,0.22) ${pct}%, rgba(128,128,128,0.22) 100%)`;
+    inp.style.background = `linear-gradient(to right, var(--ag-accent) 0%, var(--ag-accent) ${pct}%, var(--ag-border-strong) ${pct}%, var(--ag-border-strong) 100%)`;
   }
 
   function enhanceRanges() {
@@ -218,7 +248,7 @@
     const panels = document.querySelectorAll(".panel, .card");
     if (panels.length) {
       gsap.from(panels, {
-        y: 8, opacity: 0, duration: 0.22, stagger: 0.03, ease: "power3.out",
+        y: 6, opacity: 0, duration: 0.2, stagger: 0.025, ease: "power3.out",
         clearProps: "transform,opacity"
       });
     }
@@ -226,7 +256,7 @@
     const kpis = document.querySelectorAll(".kpi, .kpi-card");
     if (kpis.length) {
       gsap.from(kpis, {
-        y: 6, opacity: 0, duration: 0.20, stagger: 0.025, delay: 0.04, ease: "power3.out",
+        y: 5, opacity: 0, duration: 0.18, stagger: 0.02, delay: 0.03, ease: "power3.out",
         clearProps: "transform,opacity"
       });
     }
@@ -235,15 +265,8 @@
       const tut = document.querySelector(".arch-tut-footer");
       if (tut) {
         gsap.from(tut, {
-          y: 18, opacity: 0, duration: 0.45, ease: "power2.out", clearProps: "transform,opacity",
+          y: 14, opacity: 0, duration: 0.36, ease: "power2.out", clearProps: "transform,opacity",
           scrollTrigger: { trigger: tut, start: "top 92%", once: true }
-        });
-      }
-      const grid = document.getElementById("agParallaxGrid");
-      if (grid) {
-        gsap.to(grid, {
-          yPercent: -8, ease: "none",
-          scrollTrigger: { trigger: document.body, scrub: true }
         });
       }
     }
@@ -385,7 +408,7 @@
     ["Smoke Extract (ACH)", "Air Changes per Hour: how many times per hour giant fans replace smoky air in a basement during a fire (12 ACH)."],
     ["SHGC", "Solar Heat Gain Coefficient (0 to 1): fraction of sun heat that passes through glass. Lower = cooler indoors."],
     ["WWR", "Window-to-Wall Ratio: percentage of a building's outer wall that is glass instead of solid spandrel."],
-    ["SEF", "Shading Equivalent Factor: multiplier from ECBC 2017 showing how much external overhangs/fins block solar heat."],
+    ["SEF", "Shading Equivalent Factor: multiplier from ECSBC / ECBC showing how much external overhangs/fins block solar heat."],
     ["Double-Skin Facade (DSF)", "Two layers of glass with an air cavity between them; hot air rises out the top while blinds bounce daylight inside."],
     ["Glaser Dew-Point", "A physics check showing if humid air will condense into hidden water droplets inside a wall."],
     ["OITC", "Outdoor-Indoor Transmission Class: rating of how well a facade blocks traffic and city noise."],
@@ -395,7 +418,7 @@
     ["EAF Steel", "Recycled steel melted in an Electric Arc Furnace using cleaner power, cuts steel carbon by ~70%."],
     ["Zero Liquid Discharge (ZLD)", "Treating 100% of wastewater on-site for reuse in cooling and flushing so zero sewage leaves the plot."],
     ["LETI 2030", "An international low-carbon benchmark targeting <= 350 kgCO2e/m² upfront embodied carbon."],
-    ["NBC / IS / ECBC Codes", "India's National Building Code (fire/life safety), Indian Standards (wind/seismic), and Energy Conservation Building Code."]
+    ["NBC / IS / ECSBC Codes", "India's National Building Code (fire/life safety), Indian Standards (wind/seismic), and Energy Conservation & Sustainable Building Code."]
   ];
 
   function initLearnDrawer() {
@@ -406,13 +429,13 @@
 
     const btnWrap = document.createElement("div");
     btnWrap.className = "lg-guide-bar";
-    btnWrap.innerHTML = '<button type="button" class="lg-guide-pill" id="lgGuideOpenBtn" aria-label="Open Plain-English Help and Glossary"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg><span>Help &amp; Glossary</span></button>';
+    btnWrap.innerHTML = '<button type="button" class="lg-guide-pill ag-help-fab" id="lgGuideOpenBtn" aria-label="Open Plain-English Help and Glossary"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg><span>Help &amp; Glossary</span></button>';
     document.body.appendChild(btnWrap);
 
     const bd = document.createElement("div");
     bd.className = "lg-drawer-backdrop";
     const drawer = document.createElement("aside");
-    drawer.className = "lg-drawer";
+    drawer.className = "lg-drawer ag-help-drawer";
     drawer.setAttribute("aria-label", "Interactive Help and Glossary");
     drawer.innerHTML =
       `<div class="lg-drawer-head">` +
@@ -449,7 +472,7 @@
       const filtered = GLOSSARY_TERMS.filter(([k, v]) => !term || k.toLowerCase().includes(term) || v.toLowerCase().includes(term));
       glossList.innerHTML = filtered.length
         ? filtered.map(([k, v]) => `<div class="lg-gloss-item"><strong>${k}</strong><span>${v}</span></div>`).join("")
-        : `<p style="font-size:13px;opacity:0.7;">No matching terms found.</p>`;
+        : `<p style="font-size:13px;color:var(--ag-muted);">No matching terms found.</p>`;
     }
     renderGloss("");
     glossSearch.addEventListener("input", () => renderGloss(glossSearch.value));
@@ -488,7 +511,7 @@
     [/\bSHGC\b/i, "SHGC (Solar Heat Gain Coefficient, 0–1): fraction of sun heat passing through glass. Lower = cooler indoors."],
     [/\bVLT\b/i, "VLT (Visible Light Transmittance): percentage of natural daylight passing through the glass."],
     [/\bWWR\b/i, "WWR (Window-to-Wall Ratio): percentage of the outer wall that is glass."],
-    [/\bSEF\b/i, "SEF (Shading Equivalent Factor): ECBC multiplier showing how much external sunshades cut heat gain."],
+    [/\bSEF\b/i, "SEF (Shading Equivalent Factor): ECSBC / ECBC multiplier showing how much external sunshades cut heat gain."],
     [/\bOITC\b/i, "OITC: rating (in dB) of how well the facade blocks outdoor city and traffic noise."],
     [/\bVCL\b/i, "VCL (Vapor Control Layer): moisture barrier stopping humid monsoon air from condensing inside insulation."],
     [/\bDSF\b/i, "DSF (Double-Skin Facade): two glass skins with a ventilated cavity that exhausts trapped solar heat."],
@@ -531,9 +554,9 @@
     const bar = document.createElement("div");
     bar.className = "ag-quickstart-bar";
     bar.innerHTML =
-      `<div style="min-width:0;flex:1;"><strong>In Plain English:</strong> ${g.plainSummary} <span style="opacity:0.75;">(Hover any acronym for its meaning.)</span></div>` +
+      `<div style="min-width:0;flex:1;"><strong>In Plain English:</strong> ${g.plainSummary} <span class="ag-qs-hint">(Hover any acronym for its meaning.)</span></div>` +
       `<div class="ag-qs-actions">` +
-      `<button type="button" class="ag-qs-btn" id="agQsHelpBtn">Steps &amp; Glossary</button>` +
+      `<button type="button" class="ag-qs-btn ag-qs-btn-primary" id="agQsHelpBtn">Steps &amp; Glossary</button>` +
       `<button type="button" class="ag-qs-btn" id="agQsCloseBtn" aria-label="Dismiss tip">Got it &times;</button>` +
       `</div>`;
     const firstMain = document.body.querySelector(".app-shell, .shell, .wrap, .container, main, header, .topbar");

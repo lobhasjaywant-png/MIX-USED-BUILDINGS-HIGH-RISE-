@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MHR-140 vs. Precedents · Tectonic &amp; Engineering Benchmark Explorer</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -11,15 +12,15 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root, [data-theme="light"] {
-      --bg: #F5F4F0;
+      --bg: #F4F3EE;
       --surface: #FFFFFF;
       --surface-solid: #FFFFFF;
-      --surface-2: #ECEAE3;
-      --ink: #18181B;
-      --muted: #52525B;
+      --surface-2: #EAE8E0;
+      --ink: #111314;
+      --muted: #575C5A;
       --soft: #71717A;
-      --border: #DCD8CE;
-      --border-strong: #BEB8AA;
+      --border: #DCD9CE;
+      --border-strong: #B8B3A4;
       --accent: #0F5C54;
       --accent-tint: rgba(15, 92, 84, 0.10);
       --accent-border: rgba(15, 92, 84, 0.44);
@@ -41,20 +42,20 @@
     }
 
     [data-theme="dark"] {
-      --bg: #111314;
-      --surface: #181B1D;
-      --surface-solid: #181B1D;
-      --surface-2: #212528;
-      --ink: #fafafa;
-      --muted: #b4b4bd;
+      --bg: #0C0E10;
+      --surface: #14171A;
+      --surface-solid: #14171A;
+      --surface-2: #1C2024;
+      --ink: #F2F1EC;
+      --muted: #949C99;
       --soft: #9a9aa6;
-      --border: #2B3034;
-      --border-strong: #3E454B;
+      --border: #262B30;
+      --border-strong: #3A4149;
       --accent: #2FA697;
       --accent-tint: rgba(47, 166, 151, 0.14);
       --accent-border: rgba(47, 166, 151, 0.48);
-      --steel: #6897d6;
-      --steel-tint: rgba(104, 151, 214, 0.14);
+      --steel: #2FA697;
+      --steel-tint: rgba(47, 166, 151, 0.14);
       --sage: #6fa37b;
       --sage-tint: rgba(111, 163, 123, 0.14);
       --ochre: #d19a47;
@@ -160,7 +161,7 @@
       min-height: 44px;
       padding: 0.45rem 0.9rem;
       border: 1px solid var(--border-strong);
-      border-radius: 8px;
+      border-radius: 4px;
       background: var(--surface);
       color: var(--ink);
       font-family: var(--font-mono);
@@ -191,7 +192,7 @@
       gap: 1px;
       background: var(--border);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 4px;
       overflow: hidden;
       margin-bottom: 1.35rem;
     }
@@ -234,7 +235,7 @@
       min-height: 44px;
       padding: 0.55rem 1.05rem;
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 4px;
       background: var(--surface);
       color: var(--muted);
       font-family: var(--font-mono);
@@ -288,7 +289,7 @@
     .panel {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 4px;
       padding: 1.35rem;
     }
     .panel-header {
@@ -329,7 +330,7 @@
     .prec-btn {
       min-height: 44px;
       padding: 0.45rem 0.85rem;
-      border-radius: 7px;
+      border-radius: 4px;
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--ink);
@@ -375,7 +376,7 @@
       min-height: 44px;
       padding: 0.4rem 0.78rem;
       border: 1px solid var(--border);
-      border-radius: 7px;
+      border-radius: 4px;
       background: var(--surface-2);
       color: var(--muted);
       font-family: var(--font-mono);
@@ -490,7 +491,7 @@
       gap: 0.4rem;
       min-height: 44px;
       padding: 0.45rem 0.85rem;
-      border-radius: 7px;
+      border-radius: 4px;
       border: 1px solid var(--border-strong);
       background: var(--surface-2);
       color: var(--ink);
@@ -515,7 +516,7 @@
     .ov-btn, .zone-pill {
       min-height: 44px;
       padding: 0.45rem 0.85rem;
-      border-radius: 7px;
+      border-radius: 4px;
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--muted);
@@ -543,7 +544,7 @@
       position: relative;
       background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 4px;
       overflow: hidden;
     }
     #skyline-3d-canvas {
@@ -599,8 +600,8 @@
       z-index: 20;
       background: var(--lg-surface, var(--surface));
       border: 1px solid var(--accent-border);
-      border-radius: 12px;
-      box-shadow: var(--lg-shadow, 0 12px 32px rgba(20, 25, 24, 0.14));
+      border-radius: 4px;
+      box-shadow: none;
       padding: 0.62rem 0.82rem;
       font-size: 0.76rem;
       color: var(--ink);
@@ -638,7 +639,7 @@
     .kpi-card {
       background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 4px;
       padding: 0.75rem 0.9rem;
     }
     .kpi-label {
@@ -713,7 +714,7 @@
       font-size: 0.86rem;
       padding: 0.45rem 0.65rem;
       border: 1px solid var(--border-strong);
-      border-radius: 7px;
+      border-radius: 4px;
       background: var(--surface-2);
       color: var(--ink);
       cursor: pointer;
@@ -762,7 +763,7 @@
       min-height: 44px;
       padding: 0.4rem 0.78rem;
       border: 1px solid var(--border);
-      border-radius: 7px;
+      border-radius: 4px;
       background: var(--surface-2);
       font-family: var(--font-mono);
       font-size: 0.785rem;
@@ -814,7 +815,7 @@ svg { max-width: 100%; height: auto; }
   color: inherit;
 }
 .arch-tut-box {
-  border: 1px solid rgba(128,128,128,0.32); border-radius: 8px;
+  border: 1px solid rgba(128,128,128,0.32); border-radius: 4px;
   padding: 18px 20px; background: var(--surface, #FFFFFF);
 }
 .arch-tut-head {
@@ -824,7 +825,7 @@ svg { max-width: 100%; height: auto; }
 }
 .arch-tut-eyebrow {
   font-family: 'Fira Code', ui-monospace, monospace; font-size: 11px;
-  font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #2FA697;
+  font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ag-accent, #0F5C54);
 }
 .arch-tut-title { font-size: 16px; font-weight: 700; margin: 2px 0 0; }
 .arch-tut-code {
@@ -835,7 +836,7 @@ svg { max-width: 100%; height: auto; }
 }
 .arch-tut-fig {
   border: 1px solid rgba(128,128,128,0.28); border-radius: 6px; padding: 10px;
-  background: var(--surface-2, #ECEAE3); margin: 0;
+  background: var(--ag-surface-2, #EAE8E0); margin: 0;
 }
 .arch-tut-fig svg { display: block; width: 100%; height: auto; }
 .arch-tut-figcap {
@@ -851,7 +852,7 @@ svg { max-width: 100%; height: auto; }
 }
 .arch-tut-step-n {
   font-family: 'Fira Code', ui-monospace, monospace; font-size: 11px;
-  font-weight: 700; color: #2FA697; display: block; margin-bottom: 3px;
+  font-weight: 700; color: var(--ag-accent, #0F5C54); display: block; margin-bottom: 3px;
 }
 
 @media (max-width: 860px) {
@@ -875,7 +876,7 @@ svg { max-width: 100%; height: auto; }
     flex: 0 0 auto !important; white-space: nowrap !important; min-height: 44px !important;
   }
   button, .btn, select { min-height: 44px; }
-  input[type="range"] { min-height: 36px; }
+  input[type="range"] { min-height: 2px; }
   select, input[type="number"], input[type="text"] { font-size: 16px !important; }
   table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }
   .arch-tut-footer { padding: 14px; }

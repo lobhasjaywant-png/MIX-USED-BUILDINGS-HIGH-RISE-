@@ -4,6 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>MHR-140 Double-Skin Facade Thermal Stack &amp; Daylight Simulator</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -16,15 +17,15 @@
     --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     --font-mono: "Fira Code", ui-monospace, SFMono-Regular, Consolas, monospace;
 
-    --bg: #F5F4F0;
+    --bg: #F4F3EE;
     --surface: #FFFFFF;
-    --surface-2: #ECEAE3;
+    --surface-2: #EAE8E0;
     --surface-3: #E2DFD7;
-    --ink: #18181B;
+    --ink: #111314;
     --ink-2: #27272A;
-    --muted: #52525B;
-    --border: #DCD8CE;
-    --border-strong: #BEB8AA;
+    --muted: #575C5A;
+    --border: #DCD9CE;
+    --border-strong: #B8B3A4;
 
     --accent: #0F5C54;
     --ag-accent: #0F5C54;
@@ -40,28 +41,28 @@
     --fail-bg: rgba(185, 28, 28, 0.10);
     --teal: #0F766E;
 
-    --canvas-bg: #FCFBF8;
+    --canvas-bg: #F4F3EE;
     --svg-bg: #FFFFFF;
     --svg-grid: rgba(24, 24, 27, 0.08);
-    --shadow-card: 0 1px 2px rgba(24, 24, 27, 0.04);
+    --shadow-card: none;
     --shadow-float: 0 1px 2px rgba(20, 23, 22, 0.06);
   }
 
   [data-theme="dark"] {
-    --bg: #111314;
-    --surface: #181B1D;
-    --surface-2: #212528;
+    --bg: #0C0E10;
+    --surface: #14171A;
+    --surface-2: #1C2024;
     --surface-3: #282D31;
-    --ink: #F4F4F5;
+    --ink: #F2F1EC;
     --ink-2: #E4E4E7;
-    --muted: #A1A1AA;
-    --border: #2B3034;
-    --border-strong: #3E454B;
+    --muted: #949C99;
+    --border: #262B30;
+    --border-strong: #3A4149;
 
     --accent: #2FA697;
     --ag-accent: #2FA697;
     --accent-ink: #111216;
-    --accent-soft: rgba(224, 109, 68, 0.14);
+    --accent-soft: rgba(47, 166, 151, 0.14);
     --cobalt: #2FA697;
     --cobalt-soft: rgba(47, 166, 151, 0.12);
     --pass: #4ADE80;
@@ -72,10 +73,10 @@
     --fail-bg: rgba(248, 113, 113, 0.12);
     --teal: #2DD4BF;
 
-    --canvas-bg: #14161B;
-    --svg-bg: #181A20;
+    --canvas-bg: #14171A;
+    --svg-bg: #14171A;
     --svg-grid: rgba(255, 255, 255, 0.08);
-    --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.24);
+    --shadow-card: none;
     --shadow-float: 0 2px 6px rgba(0, 0, 0, 0.38);
   }
 
@@ -103,7 +104,7 @@
     background: var(--surface) !important;
     border: 1px solid var(--border) !important;
     box-shadow: var(--shadow-card) !important;
-    border-radius: 10px !important;
+    border-radius: 4px !important;
   }
 
   /* Sticky Header */
@@ -139,7 +140,7 @@
     gap: 6px;
     padding: 6px 11px;
     min-height: 36px;
-    border-radius: 7px;
+    border-radius: 4px;
     border: 1px solid var(--border);
     background: var(--surface-2);
     color: var(--ink);
@@ -189,7 +190,7 @@
     min-height: 36px;
     padding: 6px 11px;
     border: 1px solid var(--border);
-    border-radius: 7px;
+    border-radius: 4px;
     background: var(--surface-2);
     color: var(--ink-2);
     font-family: var(--font-sans);
@@ -217,7 +218,7 @@
     min-width: 36px;
     padding: 6px 10px;
     border: 1px solid var(--border);
-    border-radius: 7px;
+    border-radius: 4px;
     background: var(--surface-2);
     color: var(--ink);
     font-family: var(--font-sans);
@@ -304,7 +305,7 @@
   select.ctrl-select {
     width: 100%;
     padding: 9px 11px;
-    border-radius: 8px;
+    border-radius: 4px;
     border: 1px solid var(--border);
     background: var(--surface-2);
     color: var(--ink);
@@ -329,7 +330,7 @@
   /* Advanced Parameters Drawer */
   details.adv-drawer {
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: 4px;
     background: var(--surface-2);
     padding: 8px 11px;
   }
@@ -366,7 +367,7 @@
 
   .climate-note {
     padding: 10px 12px;
-    border-radius: 8px;
+    border-radius: 4px;
     background: var(--surface-2);
     border-left: 3px solid var(--cobalt);
     font-size: 12px;
@@ -425,7 +426,7 @@
     align-self: flex-start;
     margin-top: 2px;
     padding: 2px 8px;
-    border-radius: 999px;
+    border-radius: 4px;
     font-family: var(--font-mono);
     font-size: 10.5px;
     font-weight: 600;
@@ -455,7 +456,7 @@
     display: inline-flex;
     gap: 4px;
     padding: 4px;
-    border-radius: 8px;
+    border-radius: 4px;
     background: var(--surface-2);
     border: 1px solid var(--border);
   }
@@ -475,7 +476,7 @@
   .view-tab.active {
     background: var(--surface);
     color: var(--ink);
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+    box-shadow: none;
   }
 
   .canvas-tools {
@@ -491,7 +492,7 @@
     gap: 6px;
     min-height: 36px;
     padding: 6px 11px;
-    border-radius: 7px;
+    border-radius: 4px;
     border: 1px solid var(--border);
     background: var(--surface-2);
     color: var(--ink-2);
@@ -578,7 +579,7 @@
     pointer-events: none;
     max-width: 280px;
     padding: 10px 12px;
-    border-radius: 9px;
+    border-radius: 4px;
     background: var(--surface);
     border: 1px solid var(--border-strong);
     box-shadow: var(--shadow-float);
@@ -661,7 +662,7 @@
 
   ol.arch-tut-steps li {
     padding: 11px 13px;
-    border-radius: 8px;
+    border-radius: 4px;
     background: var(--surface-2);
     border: 1px solid var(--border);
     font-size: 12.5px;

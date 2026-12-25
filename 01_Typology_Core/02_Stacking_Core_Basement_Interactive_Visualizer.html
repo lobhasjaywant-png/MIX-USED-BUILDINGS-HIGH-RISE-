@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Track 01 · MHR-140 3D Stacking, Core Efficiency &amp; 2-Level Basement Visualizer</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -18,17 +19,17 @@
 <style>
   :root,
   [data-theme="light"] {
-    --bg: #F5F4F0;
+    --bg: #F4F3EE;
     --surface: #FFFFFF;
-    --surface-2: #ECEAE3;
+    --surface-2: #EAE8E0;
     --surface-3: #E2DFD7;
     --surface-solid: #FFFFFF;
-    --ink: #18181b;
+    --ink: #111314;
     --ink-2: #27272a;
-    --muted: #52525b;
+    --muted: #575C5A;
     --soft: #646873;
-    --border: #DCD8CE;
-    --border-strong: #BEB8AA;
+    --border: #DCD9CE;
+    --border-strong: #B8B3A4;
     --accent: #0F5C54;
     --ag-accent: #0F5C54;
     --accent-soft: rgba(15, 92, 84, 0.11);
@@ -40,7 +41,7 @@
     --amber-soft: rgba(180, 83, 9, 0.11);
     --red: #b91c1c;
     --red-soft: rgba(185, 28, 28, 0.10);
-    --canvas-bg: #F5F4F0;
+    --canvas-bg: #F4F3EE;
     --grid-line: rgba(24, 24, 27, 0.075);
     --soil-fill: rgba(120, 113, 108, 0.085);
     --glass-shadow: none;
@@ -50,20 +51,20 @@
   }
 
   [data-theme="dark"] {
-    --bg: #111314;
-    --surface: #181B1D;
-    --surface-2: #212528;
+    --bg: #0C0E10;
+    --surface: #14171A;
+    --surface-2: #1C2024;
     --surface-3: #282D31;
-    --surface-solid: #181B1D;
-    --ink: #EEF2F1;
+    --surface-solid: #14171A;
+    --ink: #F2F1EC;
     --ink-2: #B6C2BF;
-    --muted: #a1a1aa;
+    --muted: #949C99;
     --soft: #858b9a;
-    --border: #2B3034;
-    --border-strong: #3E454B;
+    --border: #262B30;
+    --border-strong: #3A4149;
     --accent: #2FA697;
     --ag-accent: #2FA697;
-    --accent-soft: rgba(224, 109, 68, 0.15);
+    --accent-soft: rgba(47, 166, 151, 0.14);
     --blue: #2FA697;
     --blue-soft: rgba(47, 166, 151, 0.14);
     --green: #34d399;
@@ -72,7 +73,7 @@
     --amber-soft: rgba(245, 158, 11, 0.15);
     --red: #f87171;
     --red-soft: rgba(248, 113, 113, 0.16);
-    --canvas-bg: #0b0c11;
+    --canvas-bg: #0C0E10;
     --grid-line: rgba(248, 250, 252, 0.065);
     --soil-fill: rgba(148, 163, 184, 0.075);
     --glass-shadow: none;
@@ -120,7 +121,7 @@
     margin-bottom: 18px;
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 16px;
+    border-radius: 6px;
     box-shadow: var(--glass-shadow);
   }
 
@@ -134,7 +135,7 @@
   .brand-mark {
     width: 44px;
     height: 44px;
-    border-radius: 11px;
+    border-radius: 4px;
     border: 1px solid var(--border-strong);
     background: var(--accent-soft);
     display: grid;
@@ -180,14 +181,14 @@
     gap: 6px;
     background: var(--surface-2);
     padding: 5px;
-    border-radius: 12px;
+    border-radius: 4px;
     border: 1px solid var(--border);
   }
 
   .city-btn {
     min-height: 44px;
     border: 1px solid transparent;
-    border-radius: 9px;
+    border-radius: 4px;
     background: transparent;
     color: var(--muted);
     font-family: var(--font-sans);
@@ -218,7 +219,7 @@
 
   .theme-btn {
     min-height: 44px;
-    border-radius: 11px;
+    border-radius: 4px;
     border: 1px solid var(--border-strong);
     background: var(--surface-2);
     color: var(--ink);
@@ -246,7 +247,7 @@
   .strip-item {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 12px;
+    border-radius: 4px;
     padding: 14px 16px;
     box-shadow: var(--glass-shadow);
     display: flex;
@@ -281,12 +282,12 @@
     padding: 6px;
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 14px;
+    border-radius: 6px;
   }
 
   .tab-btn {
     min-height: 44px;
-    border-radius: 10px;
+    border-radius: 4px;
     border: 1px solid transparent;
     background: transparent;
     color: var(--muted);
@@ -304,9 +305,7 @@
   .tab-btn:hover { border-color: var(--border-strong); color: var(--ink); background: var(--surface-2); }
 
   .tab-btn.active {
-    background: var(--accent);
-    color: #ffffff;
-    border-color: var(--accent);
+    background: var(--ag-ink-btn, #111314); color: var(--ag-ink-btn-text, #F7F6F2); border-color: var(--ag-ink-btn, #111314);
   }
 
   .tab-num {
@@ -336,7 +335,7 @@
   .panel {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 14px;
+    border-radius: 6px;
     padding: 20px 22px;
     box-shadow: var(--glass-shadow);
     min-width: 0;
@@ -378,7 +377,7 @@
   /* Controls */
   .ctrl-section {
     padding: 14px;
-    border-radius: 11px;
+    border-radius: 4px;
     border: 1px solid var(--border);
     background: var(--surface-2);
     margin-bottom: 14px;
@@ -446,7 +445,7 @@
 
   .seg-btn {
     min-height: 44px;
-    border-radius: 9px;
+    border-radius: 4px;
     border: 1px solid var(--border);
     background: var(--surface);
     color: var(--muted);
@@ -480,7 +479,7 @@
     min-height: 44px !important;
     font-size: 12.5px !important;
     padding: 9px 12px !important;
-    border-radius: 9px !important;
+    border-radius: 4px !important;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -500,7 +499,7 @@
     align-items: center;
     gap: 10px;
     padding: 8px 11px;
-    border-radius: 9px;
+    border-radius: 4px;
     border: 1px solid var(--border);
     background: var(--surface);
     cursor: pointer;
@@ -528,13 +527,13 @@
     padding: 12px 14px;
     background: var(--surface-2);
     border: 1px solid var(--border);
-    border-radius: 12px;
+    border-radius: 4px;
     margin-bottom: 14px;
   }
 
   .play-btn {
     min-height: 44px;
-    border-radius: 9px;
+    border-radius: 4px;
     border: 1px solid var(--accent);
     background: var(--accent);
     color: #ffffff;
@@ -591,7 +590,7 @@
   .canvas-card {
     display: flex;
     flex-direction: column;
-    border-radius: 12px;
+    border-radius: 4px;
     border: 1px solid var(--border-strong);
     background: var(--canvas-bg);
     overflow: hidden;
@@ -621,7 +620,7 @@
 
   .canvas-wrap.bordered {
     border: 1px solid var(--border-strong);
-    border-radius: 12px;
+    border-radius: 4px;
     overflow: hidden;
   }
 
@@ -694,7 +693,7 @@
     font-size: 11px;
     font-weight: 500;
     padding: 5px 10px;
-    border-radius: 8px;
+    border-radius: 4px;
     background: var(--surface);
     border: 1px solid var(--border-strong);
     color: var(--ink-2);
@@ -705,7 +704,7 @@
     pointer-events: none;
     z-index: 14;
     padding: 9px 13px;
-    border-radius: 11px;
+    border-radius: 4px;
     background: var(--surface);
     border: 1px solid var(--border-strong);
     border-left: 3px solid var(--accent);
@@ -742,7 +741,7 @@
   .cam-btn {
     min-height: 44px;
     flex: 1 1 82px;
-    border-radius: 8px;
+    border-radius: 4px;
     border: 1px solid var(--border);
     background: var(--surface);
     color: var(--muted);
@@ -767,7 +766,7 @@
   .kpi-card {
     background: var(--surface-2);
     border: 1px solid var(--border);
-    border-radius: 12px;
+    border-radius: 4px;
     padding: 14px 16px;
     min-width: 0;
     overflow-wrap: anywhere;
@@ -800,7 +799,7 @@
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    border-radius: 7px;
+    border-radius: 4px;
     font-family: var(--font-mono);
     font-size: 11px;
     font-weight: 700;
@@ -819,7 +818,7 @@
   .note-box {
     margin-top: 14px;
     padding: 14px 16px;
-    border-radius: 11px;
+    border-radius: 4px;
     border: 1px solid var(--border);
     border-left: 4px solid var(--accent);
     background: var(--accent-soft);
@@ -838,7 +837,7 @@
   .inspector-box {
     margin-top: 14px;
     padding: 15px 16px;
-    border-radius: 12px;
+    border-radius: 4px;
     border: 1px solid var(--border-strong);
     background: var(--surface-2);
     font-size: 13px;
@@ -886,7 +885,7 @@
   .shaft-cell {
     background: var(--surface-2);
     border: 1px solid var(--border);
-    border-radius: 9px;
+    border-radius: 4px;
     padding: 9px 12px;
     font-family: var(--font-mono);
     font-size: 12px;
@@ -904,7 +903,7 @@
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
     margin-top: 16px;
-    border-radius: 12px;
+    border-radius: 4px;
     border: 1px solid var(--border);
   }
 
@@ -947,7 +946,7 @@
     margin-top: 22px;
     padding: 14px 18px;
     border: 1px solid var(--border);
-    border-radius: 12px;
+    border-radius: 4px;
     background: var(--surface);
     display: flex;
     justify-content: space-between;
@@ -971,7 +970,7 @@
 
   .arch-tut-box {
     border: 1px solid var(--border);
-    border-radius: 16px;
+    border-radius: 6px;
     padding: 24px 26px;
     background: var(--surface);
     box-shadow: var(--glass-shadow);
@@ -1019,7 +1018,7 @@
 
   .arch-tut-fig {
     border: 1px solid var(--border);
-    border-radius: 12px;
+    border-radius: 4px;
     padding: 14px;
     background: var(--surface-2);
     margin: 0;
@@ -1046,7 +1045,7 @@
 
   .arch-tut-steps li {
     border: 1px solid var(--border);
-    border-radius: 11px;
+    border-radius: 4px;
     padding: 14px 16px;
     background: var(--surface-2);
     font-size: 13.5px;
@@ -1076,7 +1075,7 @@
 
   .arch-eq-card {
     border: 1px solid var(--border);
-    border-radius: 11px;
+    border-radius: 4px;
     padding: 13px 15px;
     background: var(--surface-2);
   }
@@ -1095,7 +1094,7 @@
     color: var(--ink);
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 7px;
+    border-radius: 4px;
     padding: 8px 10px;
     margin-bottom: 6px;
     overflow-wrap: anywhere;

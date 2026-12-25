@@ -4,20 +4,21 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>MHR-140 · 4-City Indian High-Rise Code &amp; 3D Envelope Feasibility Engine</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <style>
   :root {
-    --bg: #111314;
-    --surface: #181B1D;
-    --card: #181B1D;
-    --card-solid: #181B1D;
-    --input: #212528;
-    --border: #2B3034;
-    --border-strong: #3E454B;
-    --text: #EEF2F1;
-    --text-muted: #a1a1aa;
+    --bg: #0C0E10;
+    --surface: #14171A;
+    --card: #14171A;
+    --card-solid: #14171A;
+    --input: #1C2024;
+    --border: #262B30;
+    --border-strong: #3A4149;
+    --text: #F2F1EC;
+    --text-muted: #949C99;
     --text-dim: #8b94a5;
     --accent: #2FA697;
     --accent-soft: rgba(47, 166, 151, 0.14);
@@ -39,15 +40,15 @@
   }
 
   html[data-theme="light"] {
-    --bg: #F5F4F0;
+    --bg: #F4F3EE;
     --surface: #FFFFFF;
     --card: #FFFFFF;
     --card-solid: #FFFFFF;
-    --input: #ECEAE3;
-    --border: #DCD8CE;
-    --border-strong: #BEB8AA;
-    --text: #18181B;
-    --text-muted: #52525B;
+    --input: #EAE8E0;
+    --border: #DCD9CE;
+    --border-strong: #B8B3A4;
+    --text: #111314;
+    --text-muted: #575C5A;
     --text-dim: #71717A;
     --accent: #0F5C54;
     --accent-soft: rgba(15, 92, 84, 0.11);
@@ -137,7 +138,7 @@
     font-size: 12.5px;
     letter-spacing: 0.05em;
     padding: 9px 11px;
-    border-radius: 8px;
+    border-radius: 4px;
     line-height: 1;
     flex-shrink: 0;
   }
@@ -176,7 +177,7 @@
     background: var(--card);
     color: var(--text);
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: 4px;
     cursor: pointer;
     transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease, transform 160ms ease;
   }
@@ -193,9 +194,7 @@
   }
 
   .btn.primary {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #ffffff;
+    background: var(--ag-ink-btn, #111314); border-color: var(--ag-ink-btn, #111314); color: var(--ag-ink-btn-text, #F7F6F2);
   }
 
   .btn.primary:hover {
@@ -239,7 +238,7 @@
     border: 1px solid var(--border);
     background: var(--card);
     box-shadow: var(--glass-shadow);
-    border-radius: 10px;
+    border-radius: 4px;
     padding: 14px;
     margin-bottom: 14px;
   }
@@ -299,7 +298,7 @@
     background: var(--input);
     color: var(--text);
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: 4px;
   }
 
   .check-grid {
@@ -318,7 +317,7 @@
     color: var(--text-muted);
     background: var(--input);
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: 4px;
     padding: 6px 9px;
     transition: border-color 150ms ease;
   }
@@ -350,7 +349,7 @@
     border: 1px solid var(--border);
     background: var(--input);
     color: var(--text-muted);
-    border-radius: 7px;
+    border-radius: 4px;
     cursor: pointer;
     transition: border-color 150ms ease, color 150ms ease;
   }
@@ -384,7 +383,7 @@
     background: var(--card);
     box-shadow: var(--glass-shadow);
     border: 1px solid var(--border);
-    border-radius: 10px;
+    border-radius: 4px;
     padding: 12px 14px;
   }
 
@@ -417,7 +416,7 @@
     flex-wrap: wrap;
     border: 1px solid var(--border);
     background: var(--surface);
-    border-radius: 10px;
+    border-radius: 4px;
     margin-bottom: 18px;
     padding: 6px;
   }
@@ -434,7 +433,7 @@
     background: transparent;
     color: var(--text-muted);
     border: 1px solid transparent;
-    border-radius: 7px;
+    border-radius: 4px;
     cursor: pointer;
     transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease;
   }
@@ -493,7 +492,7 @@
     background: var(--card);
     box-shadow: var(--glass-shadow);
     border: 1px solid var(--border);
-    border-radius: 12px;
+    border-radius: 4px;
     padding: 16px;
   }
 
@@ -632,20 +631,20 @@
     padding: 10px;
     background: var(--input);
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: 4px;
   }
 
   .bar-track {
     height: 8px;
     background: var(--border);
-    border-radius: 999px;
+    border-radius: 4px;
     margin-top: 6px;
     overflow: hidden;
   }
 
   .bar-fill {
     height: 100%;
-    border-radius: 999px;
+    border-radius: 4px;
     transition: width 220ms ease;
   }
 
@@ -660,7 +659,7 @@
   .table-wrap {
     overflow-x: auto;
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: 4px;
   }
 
   table {
@@ -697,12 +696,9 @@
   /* 3D Canvas & SVG Box */
   .canvas-box {
     background: var(--input);
-    background-image:
-      linear-gradient(var(--grid-line) 1px, transparent 1px),
-      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-    background-size: 22px 22px;
+    background-image: none;
     border: 1px solid var(--border);
-    border-radius: 10px;
+    border-radius: 4px;
     padding: 10px;
     position: relative;
   }
@@ -710,8 +706,8 @@
   .viewport-3d-wrap {
     position: relative;
     border: 1px solid var(--border);
-    border-radius: 10px;
-    background: radial-gradient(circle at 50% 35%, rgba(47, 166, 151, 0.08), transparent 65%), var(--input);
+    border-radius: 4px;
+    background: var(--input);
     overflow: hidden;
   }
 
@@ -775,7 +771,7 @@
     min-width: 190px;
     max-width: 280px;
     padding: 10px 12px;
-    border-radius: 12px;
+    border-radius: 4px;
     background: var(--lg-surface, var(--surface));
     border: 1px solid var(--border-strong);
     box-shadow: var(--glass-shadow);
@@ -867,7 +863,7 @@
     padding: 11px 14px;
     border: 1px solid var(--border);
     border-left: 4px solid var(--accent);
-    border-radius: 8px;
+    border-radius: 4px;
     background: var(--input);
     font-size: 13px;
     display: flex;
@@ -898,7 +894,7 @@
   .flag-box {
     background: var(--input);
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: 4px;
     padding: 12px 14px;
     font-size: 12.5px;
     color: var(--text-muted);
@@ -1046,7 +1042,7 @@
 
   .arch-tut-box {
     border: 1px solid var(--border);
-    border-radius: 12px;
+    border-radius: 4px;
     padding: 20px 22px;
     background: var(--card);
     box-shadow: var(--glass-shadow);
@@ -1100,7 +1096,7 @@
 
   .arch-tut-fig {
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: 4px;
     padding: 12px;
     background: var(--input);
     margin: 0;
@@ -1137,7 +1133,7 @@
 
   .arch-tut-steps li {
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: 4px;
     padding: 12px 14px;
     background: var(--input);
     font-size: 13px;
@@ -1157,7 +1153,7 @@
     margin-top: 14px;
     padding: 12px 14px;
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: 4px;
     background: var(--input);
     font-family: var(--font-mono);
     font-size: 12.5px;

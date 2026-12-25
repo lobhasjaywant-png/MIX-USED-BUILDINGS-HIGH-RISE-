@@ -4,6 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>MHR-140 · Unitized Curtain Wall, 3-Hr Perimeter Firestop &amp; Drift Lab</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -22,17 +23,17 @@
     --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     --font-mono: "Fira Code", ui-monospace, SFMono-Regular, Consolas, monospace;
 
-    --bg: #F5F4F0;
+    --bg: #F4F3EE;
     --surface: #FFFFFF;
     --surface-solid: #FFFFFF;
-    --surface-2: #ECEAE3;
+    --surface-2: #EAE8E0;
     --surface-3: #E2DFD7;
-    --ink: #18181B;
+    --ink: #111314;
     --ink-2: #27272A;
-    --muted: #52525B;
+    --muted: #575C5A;
     --dim: #71717A;
-    --border: #DCD8CE;
-    --border-strong: #BEB8AA;
+    --border: #DCD9CE;
+    --border-strong: #B8B3A4;
 
     --accent: #0F5C54;
     --accent-soft: rgba(15, 92, 84, 0.10);
@@ -51,13 +52,13 @@
 
     --ag-accent: #0F5C54;
     --ag-accent-soft: rgba(15, 92, 84, 0.10);
-    --ag-border: #E4E4E7;
-    --ag-border-hi: #D4D4D8;
+    --ag-border: #DCD9CE;
+    --ag-border-hi: #B8B3A4;
     --ag-glass: #FFFFFF;
-    --ag-glass-2: #F3F2EE;
-    --ag-shadow: 0 1px 3px rgba(24, 24, 27, 0.05);
+    --ag-glass-2: #EAE8E0;
+    --ag-shadow: none;
 
-    --canvas-bg: #FCFBF9;
+    --canvas-bg: #F4F3EE;
     --cad-bg: #FFFFFF;
     --cad-ext: #F3F6FA;
     --cad-int: #FAF9F6;
@@ -81,23 +82,23 @@
     --cad-pa66: #3F3F46;
     --cad-frp: #FDE68A;
     --cad-frp-stroke: #B45309;
-    --cad-bipv: #5C0A17;
+    --cad-bipv: #0F5C54;
     --cad-bipv-stroke: #0B4741;
     --cad-fire: #0F5C54;
   }
 
   [data-theme="dark"] {
-    --bg: #111314;
-    --surface: #181B1D;
-    --surface-solid: #181B1D;
-    --surface-2: #212528;
+    --bg: #0C0E10;
+    --surface: #14171A;
+    --surface-solid: #14171A;
+    --surface-2: #1C2024;
     --surface-3: #282D31;
-    --ink: #F4F4F5;
+    --ink: #F2F1EC;
     --ink-2: #E4E4E7;
-    --muted: #A1A1AA;
+    --muted: #949C99;
     --dim: #71717A;
-    --border: #2B3034;
-    --border-strong: #3E454B;
+    --border: #262B30;
+    --border-strong: #3A4149;
 
     --accent: #2FA697;
     --accent-soft: rgba(47, 166, 151, 0.16);
@@ -116,13 +117,13 @@
 
     --ag-accent: #2FA697;
     --ag-accent-soft: rgba(47, 166, 151, 0.16);
-    --ag-border: #2A2D37;
-    --ag-border-hi: #3B3F4C;
-    --ag-glass: #181A20;
-    --ag-glass-2: #20232B;
-    --ag-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+    --ag-border: #262B30;
+    --ag-border-hi: #3A4149;
+    --ag-glass: #14171A;
+    --ag-glass-2: #1C2024;
+    --ag-shadow: none;
 
-    --canvas-bg: #14161B;
+    --canvas-bg: #14171A;
     --cad-bg: #14161B;
     --cad-ext: #161B24;
     --cad-int: #15171D;
@@ -173,7 +174,7 @@
     background: var(--surface);
     border: 1px solid var(--border);
     box-shadow: var(--ag-shadow);
-    border-radius: 10px;
+    border-radius: 4px;
   }
 
   button, input, select {
@@ -233,7 +234,7 @@
     gap: 6px;
     min-height: 44px;
     padding: 0 12px;
-    border-radius: 8px;
+    border-radius: 4px;
     border: 1px solid var(--border);
     background: var(--surface-2);
     color: var(--ink);
@@ -285,7 +286,7 @@
   .preset-btn {
     min-height: 44px;
     padding: 0 12px;
-    border-radius: 8px;
+    border-radius: 4px;
     border: 1px solid var(--border);
     background: var(--surface-2);
     color: var(--ink-2);
@@ -314,7 +315,7 @@
     min-height: 44px;
     min-width: 44px;
     padding: 0 13px;
-    border-radius: 8px;
+    border-radius: 4px;
     border: 1px solid var(--border-strong);
     background: var(--surface);
     color: var(--ink);
@@ -346,7 +347,7 @@
   .control-sidebar {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 10px;
+    border-radius: 4px;
     padding: 18px;
     display: flex;
     flex-direction: column;
@@ -390,7 +391,7 @@
   .seg-btn {
     min-height: 44px;
     padding: 8px 10px;
-    border-radius: 8px;
+    border-radius: 4px;
     border: 1px solid var(--border);
     background: var(--surface-2);
     color: var(--muted);
@@ -420,7 +421,7 @@
   .city-btn {
     min-height: 44px;
     padding: 7px 10px;
-    border-radius: 8px;
+    border-radius: 4px;
     border: 1px solid var(--border);
     background: var(--surface-2);
     color: var(--ink-2);
@@ -453,7 +454,7 @@
   input[type="range"] {
     width: 100%;
     height: 6px;
-    border-radius: 999px;
+    border-radius: 4px;
     margin: 6px 0;
   }
 
@@ -467,7 +468,7 @@
     flex: 1;
     min-height: 44px;
     padding: 0 12px;
-    border-radius: 8px;
+    border-radius: 4px;
     border: 1px solid var(--border-strong);
     background: var(--surface-2);
     color: var(--ink);
@@ -536,7 +537,7 @@
     width: 100%;
     min-height: 44px;
     padding: 8px 12px;
-    border-radius: 8px;
+    border-radius: 4px;
     border: 1px solid var(--border-strong);
     background: var(--surface-2);
     color: var(--ink);
@@ -568,7 +569,7 @@
   .kpi-card {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 10px;
+    border-radius: 4px;
     padding: 14px 16px;
     box-shadow: var(--ag-shadow);
     display: flex;
@@ -594,7 +595,7 @@
     font-size: 11px;
     font-weight: 700;
     padding: 3px 8px;
-    border-radius: 999px;
+    border-radius: 4px;
     letter-spacing: 0.03em;
     white-space: nowrap;
   }
@@ -633,7 +634,7 @@
   .stage-card {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 10px;
+    border-radius: 4px;
     box-shadow: var(--ag-shadow);
     overflow: hidden;
   }
@@ -653,7 +654,7 @@
     display: inline-flex;
     background: var(--surface-2);
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: 4px;
     padding: 4px;
     gap: 4px;
   }
@@ -677,7 +678,7 @@
   .view-tab.active {
     background: var(--surface);
     color: var(--ink);
-    box-shadow: 0 1px 2px rgba(24, 24, 27, 0.08);
+    box-shadow: none;
   }
 
   .stage-tools {
@@ -690,7 +691,7 @@
   .tool-toggle {
     min-height: 44px;
     padding: 0 12px;
-    border-radius: 8px;
+    border-radius: 4px;
     border: 1px solid var(--border);
     background: var(--surface-2);
     color: var(--ink-2);
@@ -753,7 +754,7 @@
     display: inline-flex;
     background: var(--surface-2);
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: 4px;
     padding: 3px;
     gap: 3px;
   }
@@ -778,7 +779,7 @@
   .ortho-btn.active {
     background: var(--surface);
     color: var(--ink);
-    box-shadow: 0 1px 2px rgba(24, 24, 27, 0.08);
+    box-shadow: none;
   }
 
   .cam-controls {
@@ -794,7 +795,7 @@
     min-height: 44px;
     min-width: 44px;
     padding: 0 12px;
-    border-radius: 8px;
+    border-radius: 4px;
     border: 1px solid var(--border-strong);
     background: var(--surface);
     color: var(--ink);
@@ -852,7 +853,7 @@
     background: var(--surface);
     border: 1px solid var(--border-strong);
     border-left: 3px solid var(--accent);
-    border-radius: 8px;
+    border-radius: 4px;
     padding: 11px 13px;
     box-shadow: 0 8px 24px rgba(24, 24, 27, 0.12);
   }
@@ -962,7 +963,7 @@
   .arch-tut-steps li {
     background: var(--surface-2);
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: 4px;
     padding: 12px 14px;
     font-size: 13.5px;
     color: var(--ink-2);

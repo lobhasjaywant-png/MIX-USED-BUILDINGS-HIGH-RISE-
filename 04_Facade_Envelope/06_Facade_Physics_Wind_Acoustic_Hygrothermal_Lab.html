@@ -4,6 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>MHR-140 Facade Physics Lab — Hygrothermal, 140m Wind &amp; Acoustic OITC</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -16,16 +17,16 @@
 <style>
   :root,
   html[data-theme="light"] {
-    --bg: #F5F4F0;
+    --bg: #F4F3EE;
     --surface: #FFFFFF;
-    --surface-2: #ECEAE3;
+    --surface-2: #EAE8E0;
     --surface-solid: #FFFFFF;
-    --canvas-bg: #FAF9F6;
-    --border: #DCD8CE;
-    --border-strong: #BEB8AA;
-    --ink: #18181B;
+    --canvas-bg: #F4F3EE;
+    --border: #DCD9CE;
+    --border-strong: #B8B3A4;
+    --ink: #111314;
     --ink-2: #27272A;
-    --muted: #52525B;
+    --muted: #575C5A;
     --soft: #71717A;
     --accent: #0F5C54;
     --accent-soft: rgba(15, 92, 84, 0.10);
@@ -52,10 +53,10 @@
     --svg-glass: rgba(15, 92, 84, 0.14);
     --svg-glass-stroke: #0B4741;
     --ag-glass: #FFFFFF;
-    --ag-glass-2: #F2F0EB;
-    --ag-border: #E4E4E7;
-    --ag-border-hi: #D4D4D8;
-    --ag-shadow: 0 1px 3px rgba(24, 24, 27, 0.05), 0 4px 14px rgba(24, 24, 27, 0.03);
+    --ag-glass-2: #EAE8E0;
+    --ag-border: #DCD9CE;
+    --ag-border-hi: #B8B3A4;
+    --ag-shadow: none;
     --ag-accent: #0F5C54;
     --ag-accent-soft: rgba(15, 92, 84, 0.10);
     --font-display: "Outfit", system-ui, -apple-system, sans-serif;
@@ -64,16 +65,16 @@
   }
 
   html[data-theme="dark"] {
-    --bg: #111314;
-    --surface: #181B1D;
-    --surface-2: #212528;
-    --surface-solid: #181B1D;
-    --canvas-bg: #14151A;
-    --border: #2B3034;
-    --border-strong: #3E454B;
-    --ink: #F4F4F5;
+    --bg: #0C0E10;
+    --surface: #14171A;
+    --surface-2: #1C2024;
+    --surface-solid: #14171A;
+    --canvas-bg: #14171A;
+    --border: #262B30;
+    --border-strong: #3A4149;
+    --ink: #F2F1EC;
     --ink-2: #E4E4E7;
-    --muted: #A1A1AA;
+    --muted: #949C99;
     --soft: #71717A;
     --accent: #2FA697;
     --accent-soft: rgba(47, 166, 151, 0.15);
@@ -87,7 +88,7 @@
     --fail: #F87171;
     --fail-soft: rgba(248, 113, 113, 0.14);
     --shadow: none;
-    --svg-bg: #18191E;
+    --svg-bg: #14171A;
     --svg-grid: rgba(255, 255, 255, 0.08);
     --svg-axis: #52525B;
     --svg-hatch: #52525B;
@@ -99,11 +100,11 @@
     --svg-steel: #451A1A;
     --svg-glass: rgba(47, 166, 151, 0.20);
     --svg-glass-stroke: #2FA697;
-    --ag-glass: #18191E;
-    --ag-glass-2: #202229;
-    --ag-border: #2C2E37;
-    --ag-border-hi: #3F424E;
-    --ag-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    --ag-glass: #14171A;
+    --ag-glass-2: #1C2024;
+    --ag-border: #262B30;
+    --ag-border-hi: #3A4149;
+    --ag-shadow: none;
     --ag-accent: #2FA697;
     --ag-accent-soft: rgba(47, 166, 151, 0.15);
   }
@@ -128,7 +129,7 @@
     background: var(--surface) !important;
     border: 1px solid var(--border) !important;
     box-shadow: var(--shadow) !important;
-    border-radius: 10px;
+    border-radius: 4px;
   }
 
   button, select, input {
@@ -179,7 +180,7 @@
     gap: 6px;
     min-height: 44px;
     padding: 0 12px;
-    border-radius: 8px;
+    border-radius: 4px;
     border: 1px solid var(--border);
     background: var(--surface-2);
     color: var(--muted);
@@ -224,7 +225,7 @@
   .preset-btn {
     min-height: 44px;
     padding: 6px 12px;
-    border-radius: 8px;
+    border-radius: 4px;
     border: 1px solid var(--border);
     background: var(--surface-2);
     color: var(--ink-2);
@@ -249,7 +250,7 @@
     min-height: 44px;
     min-width: 44px;
     padding: 6px 13px;
-    border-radius: 8px;
+    border-radius: 4px;
     border: 1px solid var(--border-strong);
     background: var(--surface);
     color: var(--ink);
@@ -280,7 +281,7 @@
     gap: 6px;
     background: var(--surface);
     padding: 4px;
-    border-radius: 10px;
+    border-radius: 4px;
     border: 1px solid var(--border);
   }
   .tab-btn {
@@ -289,7 +290,7 @@
     gap: 8px;
     min-height: 44px;
     padding: 8px 16px;
-    border-radius: 7px;
+    border-radius: 4px;
     border: 1px solid transparent;
     background: transparent;
     color: var(--muted);
@@ -299,9 +300,7 @@
   .tab-btn svg { width: 16px; height: 16px; flex-shrink: 0; }
   .tab-btn:hover { color: var(--ink); background: var(--surface-2); }
   .tab-btn.active {
-    background: var(--accent);
-    color: #FFFFFF;
-    border-color: var(--accent);
+    background: var(--ag-ink-btn, #111314); color: var(--ag-ink-btn-text, #F7F6F2); border-color: var(--ag-ink-btn, #111314);
   }
   .datum-note {
     font-family: var(--font-mono);
@@ -379,7 +378,7 @@
     width: 100%;
     min-height: 44px;
     padding: 8px 12px;
-    border-radius: 8px;
+    border-radius: 4px;
     border: 1px solid var(--border-strong);
     background: var(--surface);
     color: var(--ink);
@@ -402,7 +401,7 @@
     gap: 4px;
     background: var(--surface-2);
     padding: 4px;
-    border-radius: 8px;
+    border-radius: 4px;
     border: 1px solid var(--border);
   }
   .seg-group.cols-2 { grid-template-columns: repeat(2, 1fr); }
@@ -423,14 +422,14 @@
     background: var(--surface);
     color: var(--accent);
     border-color: var(--accent-border);
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    box-shadow: none;
   }
 
   /* Progressive Disclosure Drawer */
   .adv-drawer {
     margin-top: 14px;
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: 4px;
     background: var(--surface-2);
     padding: 0 12px;
   }
@@ -461,7 +460,7 @@
   .note {
     margin-top: 14px;
     padding: 12px 14px;
-    border-radius: 8px;
+    border-radius: 4px;
     font-size: 13.5px;
     line-height: 1.5;
     border: 1px solid var(--border);
@@ -530,7 +529,7 @@
   .canvas-frame {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 10px;
+    border-radius: 4px;
     box-shadow: var(--shadow);
     overflow: hidden;
   }
@@ -566,7 +565,7 @@
     padding: 0 10px;
     min-height: 44px;
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: 4px;
     background: var(--surface-2);
     font-size: 12.5px;
     font-weight: 600;
@@ -584,7 +583,7 @@
     min-height: 44px;
     min-width: 44px;
     padding: 6px 12px;
-    border-radius: 8px;
+    border-radius: 4px;
     border: 1px solid var(--border);
     background: var(--surface-2);
     color: var(--ink-2);
@@ -734,7 +733,7 @@
   }
   .svg-box {
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: 4px;
     background: var(--svg-bg);
     overflow: hidden;
   }
@@ -751,7 +750,7 @@
   }
   .ucw-cell {
     padding: 9px 12px;
-    border-radius: 7px;
+    border-radius: 4px;
     border: 1px solid var(--border);
     background: var(--surface-2);
     font-family: var(--font-mono);
@@ -772,7 +771,7 @@
     gap: 8px 20px;
     margin-top: 12px;
     padding: 10px 14px;
-    border-radius: 8px;
+    border-radius: 4px;
     background: var(--surface-2);
     border: 1px solid var(--border);
     font-family: var(--font-mono);
@@ -785,7 +784,7 @@
     margin-top: 14px;
     overflow-x: auto;
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: 4px;
   }
   table {
     width: 100%;
@@ -819,7 +818,7 @@
     pointer-events: none;
     max-width: 310px;
     padding: 10px 13px;
-    border-radius: 8px;
+    border-radius: 4px;
     background: var(--surface);
     border: 1px solid var(--border-strong);
     box-shadow: 0 10px 28px rgba(24, 24, 27, 0.14);
@@ -908,7 +907,7 @@
   }
   .arch-tut-steps li {
     padding: 12px 14px;
-    border-radius: 8px;
+    border-radius: 4px;
     border: 1px solid var(--border);
     background: var(--surface-2);
     font-size: 13.5px;

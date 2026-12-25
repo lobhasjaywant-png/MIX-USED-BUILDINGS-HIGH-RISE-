@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MHR-140 · Integrated Net-Zero Energy, Passive &amp; ZLD Systems Simulator</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -11,13 +12,13 @@
   <script src="../assets/antigravity-sim.js" defer></script>
   <style>
     :root {
-      --bg-canvas: #F8F7F4;
+      --bg-canvas: #F4F3EE;
       --bg-surface: #FFFFFF;
-      --bg-subtle: #F1F0EC;
-      --border: #DCD8CE;
-      --border-strong: #BEB8AA;
-      --ink: #18181B;
-      --muted: #52525B;
+      --bg-subtle: #EAE8E0;
+      --border: #DCD9CE;
+      --border-strong: #B8B3A4;
+      --ink: #111314;
+      --muted: #575C5A;
       --accent: #0F5C54;
       --accent-soft: rgba(15, 92, 84, 0.10);
       --cobalt: #0B4741;
@@ -28,29 +29,29 @@
       --warn-soft: rgba(180, 83, 9, 0.10);
       --fail: #B91C1C;
       --fail-soft: rgba(185, 28, 28, 0.10);
-      --canvas-bg: #F4F3EF;
+      --canvas-bg: #F4F3EE;
       --canvas-grid: rgba(24, 24, 27, 0.055);
       --font-head: 'Outfit', system-ui, sans-serif;
       --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
       --font-mono: 'Fira Code', ui-monospace, monospace;
       --ag-accent: #0F5C54;
       --ag-accent-soft: rgba(15, 92, 84, 0.10);
-      --ag-border: #E4E4E7;
-      --ag-border-hi: #D4D4D8;
+      --ag-border: #DCD9CE;
+      --ag-border-hi: #B8B3A4;
       --ag-glass: #FFFFFF;
-      --ag-glass-2: #F1F0EC;
+      --ag-glass-2: #EAE8E0;
     }
 
     html[data-theme="dark"] {
-      --bg-canvas: #111215;
-      --bg-surface: #18191D;
-      --bg-subtle: #202228;
-      --border: #2B3034;
-      --border-strong: #3E454B;
-      --ink: #F4F4F5;
-      --muted: #A1A1AA;
-      --accent: #E07048;
-      --accent-soft: rgba(224, 112, 72, 0.14);
+      --bg-canvas: #0C0E10;
+      --bg-surface: #14171A;
+      --bg-subtle: #1C2024;
+      --border: #262B30;
+      --border-strong: #3A4149;
+      --ink: #F2F1EC;
+      --muted: #949C99;
+      --accent: #2FA697;
+      --accent-soft: rgba(47, 166, 151, 0.14);
       --cobalt: #2FA697;
       --cobalt-soft: rgba(47, 166, 151, 0.14);
       --sage: #4ADE80;
@@ -59,14 +60,14 @@
       --warn-soft: rgba(251, 191, 36, 0.14);
       --fail: #F87171;
       --fail-soft: rgba(248, 113, 113, 0.14);
-      --canvas-bg: #141519;
+      --canvas-bg: #14171A;
       --canvas-grid: rgba(244, 244, 245, 0.055);
-      --ag-accent: #E07048;
-      --ag-accent-soft: rgba(224, 112, 72, 0.14);
-      --ag-border: #27272A;
-      --ag-border-hi: #3F3F46;
-      --ag-glass: #18191D;
-      --ag-glass-2: #202228;
+      --ag-accent: #2FA697;
+      --ag-accent-soft: rgba(47, 166, 151, 0.14);
+      --ag-border: #262B30;
+      --ag-border-hi: #3A4149;
+      --ag-glass: #14171A;
+      --ag-glass-2: #1C2024;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -85,8 +86,8 @@
     .panel, .card, .kpi, .arch-tut-box {
       background: var(--bg-surface) !important;
       border: 1px solid var(--border) !important;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03) !important;
-      border-radius: 8px !important;
+      box-shadow: none !important;
+      border-radius: 4px !important;
     }
 
     /* Sticky Header */
@@ -127,7 +128,7 @@
     }
     .preset-group {
       display: flex; align-items: center; gap: 4px;
-      padding: 3px; border-radius: 8px;
+      padding: 3px; border-radius: 4px;
       background: var(--bg-subtle); border: 1px solid var(--border);
     }
     .preset-btn {
@@ -140,12 +141,12 @@
     .preset-btn.active {
       background: var(--bg-surface); color: var(--ink);
       border-color: var(--border-strong);
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+      box-shadow: none;
     }
     .theme-btn {
       display: inline-flex; align-items: center; gap: 6px;
       padding: 6px 11px; min-height: 38px;
-      border: 1px solid var(--border); border-radius: 7px;
+      border: 1px solid var(--border); border-radius: 4px;
       background: var(--bg-surface); color: var(--ink);
       font-family: var(--font-body); font-size: 12px; font-weight: 600;
       cursor: pointer; white-space: nowrap;
@@ -204,7 +205,7 @@
 
     /* Advanced Parameters Drawer */
     .adv-drawer {
-      border: 1px solid var(--border); border-radius: 7px;
+      border: 1px solid var(--border); border-radius: 4px;
       background: var(--bg-subtle); padding: 0;
     }
     .adv-drawer summary {
@@ -272,7 +273,7 @@
     }
     .loop-filters {
       display: flex; align-items: center; gap: 4px;
-      padding: 3px; border-radius: 7px;
+      padding: 3px; border-radius: 4px;
       background: var(--bg-subtle); border: 1px solid var(--border);
     }
     .loop-btn {
@@ -298,12 +299,9 @@
 
     .canvas-wrap {
       position: relative; width: 100%; height: 470px;
-      border-radius: 7px; border: 1px solid var(--border);
+      border-radius: 4px; border: 1px solid var(--border);
       background-color: var(--canvas-bg);
-      background-image:
-        linear-gradient(to right, var(--canvas-grid) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--canvas-grid) 1px, transparent 1px);
-      background-size: 28px 28px;
+      background-image: none;
       overflow: hidden;
       touch-action: none;
     }
@@ -325,7 +323,7 @@
       position: absolute; z-index: 20; pointer-events: none;
       width: 278px; padding: 11px 12px;
       background: var(--bg-surface); border: 1px solid var(--border-strong);
-      border-radius: 8px;
+      border-radius: 4px;
       box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
       display: none;
     }
