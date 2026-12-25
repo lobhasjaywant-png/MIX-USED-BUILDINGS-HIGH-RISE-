@@ -162,11 +162,11 @@ async function initThreeHero() {
     baseWall: new THREE.MeshStandardMaterial({ color: 0x5A6669, roughness: 0.85, metalness: 0.05 }),
     baseSlab: new THREE.MeshStandardMaterial({ color: 0x808C8F, roughness: 0.78, metalness: 0.05 }),
     core: new THREE.MeshStandardMaterial({ color: 0x154C46, roughness: 0.62, metalness: 0.10 }),
-    plinth: new THREE.MeshStandardMaterial({ color: 0xD9DFDC, roughness: 0.86, metalness: 0.02, transparent: true, opacity: 0.55, depthWrite: false }),
-    plinthBorder: new THREE.LineBasicMaterial({ color: 0x5E6C69, transparent: true, opacity: 0.65 }),
-    road: new THREE.MeshStandardMaterial({ color: 0x4A5355, roughness: 0.90, metalness: 0.02 }),
-    roadDash: new THREE.MeshBasicMaterial({ color: 0xF1F4F3 }),
-    sidewalk: new THREE.MeshStandardMaterial({ color: 0xC8CFCB, roughness: 0.88, metalness: 0.02 }),
+    plinth: new THREE.MeshStandardMaterial({ color: 0xDCD8CE, roughness: 0.90, metalness: 0.0, transparent: true, opacity: 0.56, depthWrite: false }),
+    plinthBorder: new THREE.LineBasicMaterial({ color: 0x6E6A60, transparent: true, opacity: 0.65 }),
+    road: new THREE.MeshStandardMaterial({ color: 0x454A4C, roughness: 0.92, metalness: 0.0 }),
+    roadDash: new THREE.MeshBasicMaterial({ color: 0xF5F4F0 }),
+    sidewalk: new THREE.MeshStandardMaterial({ color: 0xCFCBC0, roughness: 0.90, metalness: 0.0 }),
     fireLoop: new THREE.MeshStandardMaterial({ color: 0x0F5C54, roughness: 0.65, metalness: 0.06, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 }),
     fireTruckBody: new THREE.MeshStandardMaterial({ color: 0xB42318, roughness: 0.35, metalness: 0.25 }),
     fireTruckCab: new THREE.MeshStandardMaterial({ color: 0xF4F6F5, roughness: 0.30, metalness: 0.15 }),
@@ -693,18 +693,18 @@ async function initThreeHero() {
 
   function syncThemeMaterials() {
     isDarkTheme = document.documentElement.getAttribute("data-theme") === "dark";
-    mats.plinth.color.setHex(isDarkTheme ? 0x242D30 : 0xD9DFDC);
-    mats.plinth.opacity = isDarkTheme ? 0.52 : 0.56;
-    mats.plinthBorder.color.setHex(isDarkTheme ? 0x7A8B88 : 0x5E6C69);
-    mats.road.color.setHex(isDarkTheme ? 0x1A2022 : 0x4A5355);
-    mats.sidewalk.color.setHex(isDarkTheme ? 0x2F383B : 0xC8CFCB);
-    mats.context.color.setHex(isDarkTheme ? 0x4C595D : 0xB8C2BF);
+    mats.plinth.color.setHex(isDarkTheme ? 0x262A2D : 0xDCD8CE);
+    mats.plinth.opacity = isDarkTheme ? 0.54 : 0.58;
+    mats.plinthBorder.color.setHex(isDarkTheme ? 0x6D7578 : 0x6E6A60);
+    mats.road.color.setHex(isDarkTheme ? 0x16191B : 0x454A4C);
+    mats.sidewalk.color.setHex(isDarkTheme ? 0x2E3336 : 0xCFCBC0);
+    mats.context.color.setHex(isDarkTheme ? 0x484F54 : 0xB9B4A8);
     mats.context.opacity = isDarkTheme ? 0.28 : 0.30;
     mats.fireLoop.color.setHex(!lastRuleOk ? 0xB42318 : (isDarkTheme ? 0x2FA697 : 0x0F5C54));
     mats.core.color.setHex(isDarkTheme ? 0x236E65 : 0x154C46);
     tiers.forEach((t) => {
       if (t.edgeMat) {
-        t.edgeMat.color.setHex(isDarkTheme ? 0x9BB0AC : 0x52615E);
+        t.edgeMat.color.setHex(isDarkTheme ? 0x8EA39F : 0x5A6A67);
       }
     });
   }

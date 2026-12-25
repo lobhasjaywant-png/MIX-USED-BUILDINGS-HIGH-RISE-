@@ -10,13 +10,13 @@
 <style>
   :root,
   html[data-theme="dark"] {
-    --bg: #08090d;
-    --surface: rgba(16, 18, 24, 0.80);
-    --surface-2: rgba(24, 27, 36, 0.88);
-    --surface-solid: #11131a;
+    --bg: #111314;
+    --surface: #181B1D;
+    --surface-2: #212528;
+    --surface-solid: #181B1D;
     --canvas-bg: #0F1314;
-    --border: rgba(255, 255, 255, 0.11);
-    --border-strong: rgba(255, 255, 255, 0.24);
+    --border: #2B3034;
+    --border-strong: #3E454B;
     --text: #EEF2F1;
     --muted: #B6C2BF;
     --soft: #8A9996;
@@ -32,20 +32,20 @@
     --warn-dim: rgba(245, 158, 11, 0.16);
     --fail: #ef4444;
     --fail-dim: rgba(239, 68, 68, 0.16);
-    --shadow: 0 20px 44px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    --shadow: none;
     --font-display: 'Outfit', system-ui, -apple-system, sans-serif;
     --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     --font-mono: 'Fira Code', ui-monospace, SFMono-Regular, monospace;
   }
 
   html[data-theme="light"] {
-    --bg: #F7F8F7;
-    --surface: rgba(255, 255, 255, 0.72);
-    --surface-2: rgba(255, 255, 255, 0.56);
-    --surface-solid: #ffffff;
+    --bg: #F5F4F0;
+    --surface: #FFFFFF;
+    --surface-2: #ECEAE3;
+    --surface-solid: #FFFFFF;
     --canvas-bg: #f8f9fc;
-    --border: rgba(24, 24, 27, 0.12);
-    --border-strong: rgba(24, 24, 27, 0.24);
+    --border: #DCD8CE;
+    --border-strong: #BEB8AA;
     --text: #18181b;
     --muted: #52525b;
     --soft: #52525b;
@@ -61,7 +61,7 @@
     --warn-dim: rgba(180, 83, 9, 0.11);
     --fail: #dc2626;
     --fail-dim: rgba(220, 38, 38, 0.11);
-    --shadow: 0 12px 32px rgba(20, 25, 24, 0.06), 0 2px 6px rgba(20, 25, 24, 0.04), inset 0 1.5px 1px rgba(255, 255, 255, 0.96);
+    --shadow: none;
   }
 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -94,8 +94,6 @@
   /* Header */
   header {
     background: var(--surface);
-    backdrop-filter: blur(18px) saturate(140%);
-    -webkit-backdrop-filter: blur(18px) saturate(140%);
     border-bottom: 1px solid var(--border);
     padding: 16px 26px;
     display: flex;
@@ -469,8 +467,6 @@
     padding: 11px 13px;
     border-radius: 12px;
     background: var(--surface);
-    backdrop-filter: blur(22px) saturate(185%);
-    -webkit-backdrop-filter: blur(22px) saturate(185%);
     border: 1px solid var(--border-strong);
     box-shadow: var(--shadow);
     color: var(--text);

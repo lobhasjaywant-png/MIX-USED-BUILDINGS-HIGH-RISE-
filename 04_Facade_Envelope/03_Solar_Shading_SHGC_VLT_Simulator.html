@@ -16,16 +16,16 @@
     --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     --font-mono: "Fira Code", ui-monospace, SFMono-Regular, Consolas, monospace;
 
-    --bg: #F8F7F4;
+    --bg: #F5F4F0;
     --surface: #FFFFFF;
     --surface-solid: #FFFFFF;
-    --surface-2: #F4F3EF;
-    --surface-3: #EAE8E1;
+    --surface-2: #ECEAE3;
+    --surface-3: #E2DFD7;
     --ink: #18181B;
     --ink-2: #27272A;
     --muted: #52525B;
-    --border: #E4E4E7;
-    --border-strong: #D4D4D8;
+    --border: #DCD8CE;
+    --border-strong: #BEB8AA;
 
     --accent: #0F5C54;
     --ag-accent: #0F5C54;
@@ -45,20 +45,20 @@
     --svg-bg: #FFFFFF;
     --svg-grid: rgba(24, 24, 27, 0.09);
     --shadow-card: 0 1px 2px rgba(24, 24, 27, 0.04);
-    --shadow-float: 0 8px 24px rgba(24, 24, 27, 0.12);
+    --shadow-float: 0 1px 2px rgba(20, 23, 22, 0.06);
   }
 
   [data-theme="dark"] {
-    --bg: #111216;
-    --surface: #181A20;
-    --surface-solid: #181A20;
-    --surface-2: #20232B;
-    --surface-3: #2A2E38;
+    --bg: #111314;
+    --surface: #181B1D;
+    --surface-solid: #181B1D;
+    --surface-2: #212528;
+    --surface-3: #282D31;
     --ink: #F4F4F5;
     --ink-2: #E4E4E7;
     --muted: #A1A1AA;
-    --border: #27272A;
-    --border-strong: #3F3F46;
+    --border: #2B3034;
+    --border-strong: #3E454B;
 
     --accent: #E06B42;
     --ag-accent: #E06B42;
@@ -78,14 +78,12 @@
     --svg-bg: #181A20;
     --svg-grid: rgba(244, 244, 245, 0.09);
     --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.28);
-    --shadow-float: 0 10px 28px rgba(0, 0, 0, 0.45);
+    --shadow-float: 0 2px 6px rgba(0, 0, 0, 0.38);
   }
 
   /* Override heavy glassmorphism / backdrop glows for crisp Architectural Monograph aesthetic */
   .ag-backdrop { display: none !important; }
   .panel, .card, .kpi, .arch-tut-box {
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
     box-shadow: var(--shadow-card) !important;
     background: var(--surface) !important;
     border: 1px solid var(--border) !important;

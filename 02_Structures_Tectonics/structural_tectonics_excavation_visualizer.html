@@ -18,17 +18,17 @@
     --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     --font-mono: "Fira Code", ui-monospace, SFMono-Regular, Consolas, monospace;
 
-    --bg: #F7F8F7;
-    --surface: rgba(255, 255, 255, 0.70);
-    --surface-solid: #ffffff;
-    --surface-2: rgba(255, 255, 255, 0.58);
-    --surface-3: rgba(241, 245, 249, 0.78);
+    --bg: #F5F4F0;
+    --surface: #FFFFFF;
+    --surface-solid: #FFFFFF;
+    --surface-2: #ECEAE3;
+    --surface-3: #E2DFD7;
     --ink: #18181B;
     --ink-2: #27272A;
     --muted: #52525B;
     --soft: #647472;
-    --border: rgba(20, 25, 24, 0.11);
-    --border-strong: rgba(20, 25, 24, 0.22);
+    --border: #DCD8CE;
+    --border-strong: #BEB8AA;
 
     --accent: #0F5C54;
     --ag-accent: #0F5C54;
@@ -44,8 +44,8 @@
     --cyan: #0F5C54;
     --cyan-soft: rgba(15, 92, 84, 0.10);
 
-    --canvas-bg: rgba(255, 255, 255, 0.56);
-    --svg-bg: rgba(255, 255, 255, 0.62);
+    --canvas-bg: #FFFFFF;
+    --svg-bg: #FFFFFF;
     --svg-grid: rgba(24, 24, 27, 0.09);
     --svg-ink: #18181B;
     --svg-muted: #52525B;
@@ -55,21 +55,21 @@
     --svg-fill-soil: #e8e2d8;
     --svg-fill-concrete: #d4d4d8;
     --svg-fill-slab: #CBD5D2;
-    --shadow-float: 0 12px 32px rgba(20, 25, 24, 0.14);
+    --shadow-float: 0 1px 2px rgba(20, 23, 22, 0.06);
   }
 
   [data-theme="dark"] {
-    --bg: #0F1314;
-    --surface: rgba(22, 24, 32, 0.72);
-    --surface-solid: #101117;
-    --surface-2: rgba(30, 33, 44, 0.78);
-    --surface-3: rgba(38, 42, 56, 0.84);
+    --bg: #111314;
+    --surface: #181B1D;
+    --surface-solid: #181B1D;
+    --surface-2: #212528;
+    --surface-3: #282D31;
     --ink: #EEF2F1;
     --ink-2: #B6C2BF;
     --muted: #a1a1aa;
     --soft: #8c92a0;
-    --border: rgba(255, 255, 255, 0.14);
-    --border-strong: rgba(255, 255, 255, 0.28);
+    --border: #2B3034;
+    --border-strong: #3E454B;
 
     --accent: #2FA697;
     --ag-accent: #2FA697;
@@ -96,7 +96,7 @@
     --svg-fill-soil: #171513;
     --svg-fill-concrete: #262934;
     --svg-fill-slab: #353a48;
-    --shadow-float: 0 16px 40px rgba(0, 0, 0, 0.45);
+    --shadow-float: 0 2px 6px rgba(0, 0, 0, 0.38);
   }
 
   *, *::before, *::after {
@@ -150,8 +150,6 @@
   /* Header & Navigation */
   header.topbar {
     background: var(--surface);
-    backdrop-filter: blur(18px) saturate(140%);
-    -webkit-backdrop-filter: blur(18px) saturate(140%);
     border-bottom: 1px solid var(--border);
     position: sticky;
     top: 0;
@@ -507,8 +505,6 @@
     align-items: center;
     gap: 6px;
     background: var(--surface);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
     border: 1px solid var(--border-strong);
     border-radius: 8px;
     padding: 6px 10px;
@@ -534,8 +530,6 @@
     border-radius: 8px;
     border: 1px solid var(--border-strong);
     background: var(--surface);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
     color: var(--ink);
     font-family: var(--font-mono);
     font-size: 12.5px;
@@ -572,8 +566,6 @@
     border-radius: 8px;
     border: 1px solid var(--border-strong);
     background: var(--surface);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
     color: var(--ink-2);
     font-family: var(--font-mono);
     font-size: 12.5px;
@@ -1263,8 +1255,6 @@
   .playback-bar,
   .h2h-card {
     background: var(--lg-surface, var(--surface));
-    backdrop-filter: var(--lg-blur, blur(22px) saturate(185%));
-    -webkit-backdrop-filter: var(--lg-blur, blur(22px) saturate(185%));
     box-shadow: var(--lg-shadow, none);
   }
 
@@ -1277,8 +1267,6 @@
     padding: 12px 14px;
     border-radius: 12px;
     background: var(--lg-surface, var(--surface));
-    backdrop-filter: var(--lg-blur, blur(22px) saturate(185%));
-    -webkit-backdrop-filter: var(--lg-blur, blur(22px) saturate(185%));
     border: 1px solid var(--border-strong);
     box-shadow: var(--shadow-float);
     color: var(--ink);

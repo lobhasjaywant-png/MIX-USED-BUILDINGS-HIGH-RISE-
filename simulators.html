@@ -19,59 +19,356 @@
 <script src="assets/antigravity-sim.js" defer></script>
 <style>
   :root {
-    --bg: #F7F8F7; --surface: #FFFFFF; --surface-2: #F1F3F2;
-    --text: #141918; --muted: #4E5A58; --accent: #0F5C54; --accent-soft: rgba(15, 92, 84, 0.09);
-    --border: #DCE1DF; --border-strong: #BAC4C1;
-    --shadow: 0 1px 2px rgba(15, 23, 22, 0.04), 0 8px 24px rgba(15, 23, 22, 0.04);
-    --font-sans: 'IBM Plex Sans', system-ui, sans-serif; --font-display: 'Space Grotesk', system-ui, sans-serif;
+    --bg: #F5F4F0;
+    --surface: #FFFFFF;
+    --surface-2: #ECEAE3;
+    --border: #DCD8CE;
+    --border-strong: #BEB8AA;
+    --text: #141716;
+    --muted: #525956;
+    --accent: #0F5C54;
+    --accent-hover: #0B4640;
+    --accent-ink: #FFFFFF;
+    --accent-soft: #E3F0ED;
+    --brass: #96662A;
+    --radius-ctrl: 4px;
+    --radius-panel: 6px;
+    --shadow-popover: 0 1px 2px rgba(20, 23, 22, 0.06);
+    --font-display: 'Space Grotesk', system-ui, sans-serif;
+    --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   }
   html[data-theme="dark"] {
-    --bg: #0F1314; --surface: #161B1D; --surface-2: #1E2528;
-    --text: #EEF2F1; --muted: #97A5A2; --accent: #2FA697; --accent-soft: rgba(47, 166, 151, 0.14);
-    --border: rgba(226, 234, 232, 0.10); --border-strong: rgba(226, 234, 232, 0.22);
-    --shadow: 0 1px 2px rgba(0, 0, 0, 0.30), 0 12px 30px rgba(0, 0, 0, 0.26);
+    --bg: #111314;
+    --surface: #181B1D;
+    --surface-2: #212528;
+    --border: #2B3034;
+    --border-strong: #3E454B;
+    --text: #F0EFEA;
+    --muted: #9BA29F;
+    --accent: #2FA697;
+    --accent-hover: #258A7E;
+    --accent-ink: #0E1212;
+    --accent-soft: #173330;
+    --brass: #D4A15A;
+    --shadow-popover: 0 2px 6px rgba(0, 0, 0, 0.38);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: var(--font-sans); background: var(--bg); color: var(--text); line-height: 1.58; min-height: 100vh; }
-  .nav-shell { position: sticky; top: 0; z-index: 90; background: rgba(247, 248, 247, 0.88); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
-  html[data-theme="dark"] .nav-shell { background: rgba(15, 19, 20, 0.88); }
-  .nav-wrap { max-width: 1240px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
-  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; }
-  .brand-mark { width: 30px; height: 30px; border-radius: 7px; background: #0F5C54; display: grid; place-items: center; flex-shrink: 0; }
-  .brand-text { display: flex; flex-direction: column; }
-  .brand-name { font-family: var(--font-display); font-weight: 700; font-size: 1.04rem; line-height: 1.1; }
-  .brand-tag { font-size: 0.72rem; color: var(--muted); }
-  .nav-links { display: flex; gap: 4px; flex-wrap: wrap; }
-  .nav-link { padding: 6px 12px; border-radius: 6px; font-size: 0.86rem; font-weight: 500; color: var(--muted); text-decoration: none; }
-  .nav-link:hover { color: var(--text); background: var(--surface-2); }
-  .nav-link.active { color: var(--accent); background: var(--accent-soft); font-weight: 600; }
-  .btn {
-    display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: 0 14px;
-    border-radius: 7px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text);
-    font-family: inherit; font-size: 0.84rem; font-weight: 600; cursor: pointer; text-decoration: none; white-space: nowrap;
+  html { overflow-x: clip; }
+  body {
+    font-family: var(--font-sans);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.55;
+    min-height: 100vh;
   }
-  .btn.primary { background: #0F5C54; color: #FFFFFF; border-color: #0F5C54; }
-  html[data-theme="dark"] .btn.primary { background: #14756B; border-color: #14756B; color: #F5FBFA; }
 
-  main { max-width: 1240px; margin: 0 auto; padding: 30px 24px 72px; display: flex; flex-direction: column; gap: 24px; }
-  h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.025em; }
-  h1 { font-size: clamp(1.55rem, 2.6vw, 2.15rem); }
-  .group-panel {
-    background: var(--surface); border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--shadow); padding: 22px;
+  /* Solid Matte Full-Width Topbar */
+  .nav-shell {
+    position: sticky;
+    top: 0;
+    z-index: 90;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
   }
-  .sim-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; margin-top: 14px; }
+  .nav-wrap {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: inherit;
+  }
+  .brand-mark {
+    width: 30px;
+    height: 30px;
+    border-radius: var(--radius-ctrl);
+    background: #0F5C54;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+  .brand-text { display: flex; flex-direction: column; }
+  .brand-name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+  .brand-tag { font-size: 0.72rem; color: var(--muted); }
+  .nav-links { display: flex; gap: 2px; flex-wrap: wrap; }
+  .nav-link {
+    padding: 6px 11px;
+    border-radius: var(--radius-ctrl);
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 130ms var(--ease-out), background-color 130ms var(--ease-out);
+  }
+  .nav-link.active {
+    color: var(--text);
+    background: var(--surface-2);
+    font-weight: 600;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    padding: 0 13px;
+    border-radius: var(--radius-ctrl);
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 0.83rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    white-space: nowrap;
+    touch-action: manipulation;
+    transition: background-color 130ms var(--ease-out), border-color 130ms var(--ease-out), color 130ms var(--ease-out), transform 110ms var(--ease-out);
+  }
+  .btn.primary {
+    background: var(--accent);
+    color: var(--accent-ink);
+    border-color: var(--accent);
+  }
+  .btn:active { transform: translateY(1px); transition-duration: 0ms; }
+
+  /* Editorial Workspace Layout */
+  main {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+  .page-head {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border-strong);
+  }
+  .head-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .head-copy { max-width: 66ch; }
+  h1 {
+    font-family: var(--font-display);
+    font-size: clamp(1.85rem, 3.2vw, 2.65rem);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1.08;
+  }
+  .head-sub {
+    color: var(--muted);
+    font-size: 0.96rem;
+    margin-top: 10px;
+    line-height: 1.55;
+  }
+  .telemetry-strip {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .telemetry-stat {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: var(--radius-ctrl);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+  }
+  .telemetry-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+
+  /* Filter Track */
+  .filter-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .filter-chip {
+    min-height: 34px;
+    padding: 5px 12px;
+    border-radius: var(--radius-ctrl);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    font-family: var(--font-sans);
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: background-color 130ms var(--ease-out), border-color 130ms var(--ease-out), color 130ms var(--ease-out);
+  }
+  .filter-chip.active {
+    background: var(--text);
+    color: var(--bg);
+    border-color: var(--text);
+  }
+
+  /* Hairline-Ruled Architectural Discipline Bands (No Nested Card Piles) */
+  .discipline-band {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 24px 32px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    align-items: start;
+  }
+  .discipline-band:first-of-type {
+    padding-top: 0;
+    border-top: none;
+  }
+  .band-meta {
+    position: sticky;
+    top: 76px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .band-count {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--brass);
+    font-variant-numeric: tabular-nums;
+  }
+  .band-meta h2 {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+  }
+  .band-meta p {
+    font-size: 0.84rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .sim-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
   .sim-card {
-    display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
-    padding: 16px; border-radius: 8px; background: var(--surface-2); border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 20px;
+    border-radius: var(--radius-panel);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: none;
+    transition: border-color 140ms var(--ease-out);
   }
-  .sim-card h3 { font-size: 1rem; }
-  .sim-card p { font-size: 0.86rem; color: var(--muted); margin-top: 4px; }
-  .sim-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 10px; border-top: 1px solid var(--border); }
-  .guide-link { font-size: 0.82rem; font-weight: 600; color: var(--muted); text-decoration: none; }
-  .guide-link:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+  .sim-top {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .sim-meta-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .sim-tag {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 2px 7px;
+    border-radius: var(--radius-ctrl);
+  }
+  html[data-theme="dark"] .sim-tag {
+    color: var(--text);
+    border: 1px solid var(--border-strong);
+  }
+  .sim-card h3 {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.25;
+  }
+  .sim-card p {
+    font-size: 0.86rem;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+  .sim-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+  .guide-link {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--muted);
+    text-decoration: none;
+    padding: 4px 0;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .nav-link:hover { color: var(--text); background: var(--surface-2); }
+    .btn:hover { border-color: var(--text); background: var(--surface-2); }
+    .btn.primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+    .filter-chip:not(.active):hover { border-color: var(--border-strong); color: var(--text); background: var(--surface-2); }
+    .sim-card:hover { border-color: var(--border-strong); }
+    .guide-link:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+  }
+
+  @media (max-width: 960px) {
+    .discipline-band { grid-template-columns: 1fr; gap: 16px; }
+    .band-meta { position: static; }
+  }
   @media (max-width: 768px) {
     .nav-shell { position: relative; }
+    .nav-wrap { padding: 12px 16px; }
+    main { padding: 26px 16px 64px; gap: 28px; }
     .sim-grid { grid-template-columns: 1fr; }
+    .btn, .filter-chip { min-height: 44px; }
   }
 </style>
 </head>
@@ -81,7 +378,7 @@
 <div class="nav-shell">
   <header class="nav-wrap">
     <a class="brand" href="index.html">
-      <div class="brand-mark" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><rect x="4" y="17" width="16" height="3" rx="0.8" fill="#FFFFFF" fill-opacity="0.95"/><rect x="6" y="12.2" width="12" height="3" rx="0.8" fill="#FFFFFF" fill-opacity="0.78"/><rect x="8" y="7.4" width="8.5" height="3" rx="0.8" fill="#D4A15A"/><rect x="9.5" y="2.8" width="6" height="3" rx="0.8" fill="#FFFFFF"/></svg></div>
+      <div class="brand-mark" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><rect x="4" y="17" width="16" height="3" rx="0.6" fill="#FFFFFF"/><rect x="6" y="12.2" width="12" height="3" rx="0.6" fill="#FFFFFF" fill-opacity="0.82"/><rect x="8" y="7.4" width="8.5" height="3" rx="0.6" fill="#D4A15A"/><rect x="9.5" y="2.8" width="6" height="3" rx="0.6" fill="#FFFFFF"/></svg></div>
       <div class="brand-text"><span class="brand-name">Strata India</span><span class="brand-tag">High-Rise Feasibility &amp; Tectonics</span></div>
     </a>
     <nav class="nav-links" aria-label="Primary">
@@ -97,93 +394,185 @@
 </div>
 
 <main>
-  <div>
-    <h1>Interactive Engineering Labs</h1>
-    <p style="color:var(--muted);font-size:0.95rem;margin-top:6px;">Launch any lab directly (auto-synced to your active Studio tower), or choose <strong>Open with Guide</strong> for step-by-step explanations.</p>
-  </div>
+  <section class="page-head">
+    <div class="head-top">
+      <div class="head-copy">
+        <h1>Interactive engineering labs</h1>
+        <p class="head-sub">Launch any 3D or 2D workbench directly—every lab auto-syncs to your active Studio tower—or open it inside the guided course with step-by-step explanations.</p>
+      </div>
+      <div class="telemetry-strip">
+        <span class="telemetry-stat"><span class="telemetry-dot" aria-hidden="true"></span><span id="labCountLabel">14 interactive labs</span></span>
+        <span class="telemetry-stat">Synced to Studio tower</span>
+      </div>
+    </div>
+    <div class="filter-bar" role="group" aria-label="Filter labs by discipline">
+      <button class="filter-chip active" type="button" data-filter="all" aria-pressed="true">All labs</button>
+      <button class="filter-chip" type="button" data-filter="massing" aria-pressed="false">Massing &amp; codes</button>
+      <button class="filter-chip" type="button" data-filter="structure" aria-pressed="false">Structure &amp; excavation</button>
+      <button class="filter-chip" type="button" data-filter="mep" aria-pressed="false">MEP &amp; fire</button>
+      <button class="filter-chip" type="button" data-filter="facade" aria-pressed="false">Facades &amp; sun</button>
+      <button class="filter-chip" type="button" data-filter="carbon" aria-pressed="false">Carbon &amp; water</button>
+    </div>
+  </section>
 
-  <section class="group-panel">
-    <h2>Massing, Floor Plans &amp; City Rules</h2>
+  <section class="discipline-band" data-cat="massing">
+    <div class="band-meta">
+      <span class="band-count">4 labs</span>
+      <h2>Massing, floor plans &amp; city rules</h2>
+      <p>Configure site setbacks, core efficiency, mixed-use stacking, and precedent skyline scale.</p>
+    </div>
     <div class="sim-grid">
       <article class="sim-card">
-        <div><h3>Tower Design &amp; CAD / BIM Studio</h3><p>Configure your city, plot, and mixed-use program, or drop .dxf, .ifc, .3dm, .obj, or .glb geometry.</p></div>
-        <div class="sim-actions"><a class="guide-link" href="module.html?c=1&s=0">Open with Guide</a><a class="btn primary" href="studio.html">Open Tool</a></div>
+        <div class="sim-top">
+          <div class="sim-meta-row"><span class="sim-tag">3D · Studio</span></div>
+          <h3>Tower Design &amp; CAD / BIM Studio</h3>
+          <p>Configure your city, plot, and mixed-use program, or drop .dxf, .ifc, .3dm, .obj, or .glb geometry.</p>
+        </div>
+        <div class="sim-actions"><a class="guide-link" href="module.html?c=1&s=0">Open with guide</a><a class="btn primary" href="studio.html">Open tool</a></div>
       </article>
       <article class="sim-card">
-        <div><h3>Stacking, Core &amp; Basement</h3><p>Orbit the 32-storey reference tower, test Floor 17 elevator splits (+42 m² reclaim), and check basement ramp clearance.</p></div>
-        <div class="sim-actions"><a class="guide-link" href="module.html?c=3&s=0">Open with Guide</a><a class="btn primary" href="01_Typology_Core/02_Stacking_Core_Basement_Interactive_Visualizer.html">Open Tool</a></div>
+        <div class="sim-top">
+          <div class="sim-meta-row"><span class="sim-tag">3D · Core &amp; Ramps</span></div>
+          <h3>Stacking, Core &amp; Basement</h3>
+          <p>Orbit the 32-storey reference tower, test Floor 17 elevator splits (+42 m² reclaim), and check ramp clearance.</p>
+        </div>
+        <div class="sim-actions"><a class="guide-link" href="module.html?c=3&s=0">Open with guide</a><a class="btn primary" href="01_Typology_Core/02_Stacking_Core_Basement_Interactive_Visualizer.html">Open tool</a></div>
       </article>
       <article class="sim-card">
-        <div><h3>4-City Code &amp; Setback Solver</h3><p>See how your tower fits Mumbai, Ahmedabad, Hyderabad, or Bengaluru FAR and fire-truck loop rules in 3D.</p></div>
-        <div class="sim-actions"><a class="guide-link" href="module.html?c=2&s=0">Open with Guide</a><a class="btn primary" href="06_Building_Codes_Compliance/03_4City_Compliance_Feasibility_Visualizer.html?tab=tab-site">Open Tool</a></div>
+        <div class="sim-top">
+          <div class="sim-meta-row"><span class="sim-tag">3D · 4-City DCR</span></div>
+          <h3>4-City Code &amp; Setback Solver</h3>
+          <p>See how your tower fits Mumbai, Ahmedabad, Hyderabad, or Bengaluru FAR and fire-truck loop rules in 3D.</p>
+        </div>
+        <div class="sim-actions"><a class="guide-link" href="module.html?c=2&s=0">Open with guide</a><a class="btn primary" href="06_Building_Codes_Compliance/03_4City_Compliance_Feasibility_Visualizer.html?tab=tab-site">Open tool</a></div>
       </article>
       <article class="sim-card">
-        <div><h3>Precedent Skyline &amp; Radar</h3><p>Compare your active tower side-by-side at 1:1 scale against Indian and global mixed-use benchmarks.</p></div>
-        <div class="sim-actions"><a class="guide-link" href="module.html?c=8&s=0">Open with Guide</a><a class="btn primary" href="07_Precedents_Case_Studies/precedent_tectonic_explorer.html">Open Tool</a></div>
+        <div class="sim-top">
+          <div class="sim-meta-row"><span class="sim-tag">3D · 1:1 Skyline</span></div>
+          <h3>Precedent Skyline &amp; Radar</h3>
+          <p>Compare your active tower side-by-side at 1:1 scale against Indian and global mixed-use benchmarks.</p>
+        </div>
+        <div class="sim-actions"><a class="guide-link" href="module.html?c=8&s=0">Open with guide</a><a class="btn primary" href="07_Precedents_Case_Studies/precedent_tectonic_explorer.html">Open tool</a></div>
       </article>
     </div>
   </section>
 
-  <section class="group-panel">
-    <h2>Structure, Wind Sway &amp; Deep Basements</h2>
+  <section class="discipline-band" data-cat="structure">
+    <div class="band-meta">
+      <span class="band-count">2 labs</span>
+      <h2>Structure, wind sway &amp; deep basements</h2>
+      <p>Lateral resistance systems, podium transfer trusses, and diaphragm wall uplift mechanics.</p>
+    </div>
     <div class="sim-grid">
       <article class="sim-card">
-        <div><h3>Structures, Outriggers &amp; Excavation</h3><p>Test 8 lateral wind systems, 6 transfer trusses at podium level, and deep retaining walls against groundwater uplift.</p></div>
-        <div class="sim-actions"><a class="guide-link" href="module.html?c=4&s=1">Open with Guide</a><a class="btn primary" href="02_Structures_Tectonics/structural_tectonics_excavation_visualizer.html">Open Tool</a></div>
+        <div class="sim-top">
+          <div class="sim-meta-row"><span class="sim-tag">3D · IS 16700</span></div>
+          <h3>Structures, Outriggers &amp; Excavation</h3>
+          <p>Test 8 lateral wind systems, 6 transfer trusses at podium level, and deep retaining walls against groundwater uplift.</p>
+        </div>
+        <div class="sim-actions"><a class="guide-link" href="module.html?c=4&s=1">Open with guide</a><a class="btn primary" href="02_Structures_Tectonics/structural_tectonics_excavation_visualizer.html">Open tool</a></div>
       </article>
       <article class="sim-card">
-        <div><h3>Structural Load-Path Diagram</h3><p>Trace how gravity loads and lateral wind forces travel from the roof down to the foundation piles.</p></div>
-        <div class="sim-actions"><a class="guide-link" href="module.html?c=4&s=0">Open with Guide</a><a class="btn primary" href="02_Structures_Tectonics/structural_load_path_diagram.html">Open Tool</a></div>
+        <div class="sim-top">
+          <div class="sim-meta-row"><span class="sim-tag">2D · Load Path</span></div>
+          <h3>Structural Load-Path Diagram</h3>
+          <p>Trace how gravity loads and lateral wind forces travel from the roof down to the foundation piles.</p>
+        </div>
+        <div class="sim-actions"><a class="guide-link" href="module.html?c=4&s=0">Open with guide</a><a class="btn primary" href="02_Structures_Tectonics/structural_load_path_diagram.html">Open tool</a></div>
       </article>
     </div>
   </section>
 
-  <section class="group-panel">
-    <h2>Elevators, Water Pressure &amp; Fire Safety</h2>
+  <section class="discipline-band" data-cat="mep">
+    <div class="band-meta">
+      <span class="band-count">2 labs</span>
+      <h2>Elevators, water pressure &amp; fire safety</h2>
+      <p>Vertical transportation handling capacity, mid-height pressure breaks, and 12 ACH smoke control.</p>
+    </div>
     <div class="sim-grid">
       <article class="sim-card">
-        <div><h3>MEP, Elevators &amp; Basement Smoke</h3><p>Simulate double-deck lift traffic, mid-height water pressure breaks (&lt;16 bar), and 12 ACH basement smoke extraction.</p></div>
-        <div class="sim-actions"><a class="guide-link" href="module.html?c=5&s=0">Open with Guide</a><a class="btn primary" href="03_MEP_Fire_Safety/04_MEP_FIRE_VT_INTERACTIVE_SIMULATOR.html">Open Tool</a></div>
+        <div class="sim-top">
+          <div class="sim-meta-row"><span class="sim-tag">3D · NBC Part 4</span></div>
+          <h3>MEP, Elevators &amp; Basement Smoke</h3>
+          <p>Simulate double-deck lift traffic, mid-height water pressure breaks (&lt;16 bar), and 12 ACH basement smoke extraction.</p>
+        </div>
+        <div class="sim-actions"><a class="guide-link" href="module.html?c=5&s=0">Open with guide</a><a class="btn primary" href="03_MEP_Fire_Safety/04_MEP_FIRE_VT_INTERACTIVE_SIMULATOR.html">Open tool</a></div>
       </article>
       <article class="sim-card">
-        <div><h3>Ceiling Void &amp; Atrium Smoke</h3><p>Inspect how beams, AC ducts, and sprinklers coordinate inside a 900 mm ceiling zone and size atrium smoke fans.</p></div>
-        <div class="sim-actions"><a class="guide-link" href="module.html?c=5&s=1">Open with Guide</a><a class="btn primary" href="03_MEP_Fire_Safety/06_CEILING_VOID_AND_ATRIUM_SMOKE_EXPLORER.html">Open Tool</a></div>
+        <div class="sim-top">
+          <div class="sim-meta-row"><span class="sim-tag">2D · Coordination</span></div>
+          <h3>Ceiling Void &amp; Atrium Smoke</h3>
+          <p>Inspect how beams, AC ducts, and sprinklers coordinate inside a 900 mm ceiling zone and size atrium smoke fans.</p>
+        </div>
+        <div class="sim-actions"><a class="guide-link" href="module.html?c=5&s=1">Open with guide</a><a class="btn primary" href="03_MEP_Fire_Safety/06_CEILING_VOID_AND_ATRIUM_SMOKE_EXPLORER.html">Open tool</a></div>
       </article>
     </div>
   </section>
 
-  <section class="group-panel">
-    <h2>Glass Facades, Sun Heat &amp; Daylight</h2>
+  <section class="discipline-band" data-cat="facade">
+    <div class="band-meta">
+      <span class="band-count">4 labs</span>
+      <h2>Glass facades, sun heat &amp; daylight</h2>
+      <p>ECBC 2017 shading compliance, ventilated cavities, monsoon vapour physics, and curtain-wall firestops.</p>
+    </div>
     <div class="sim-grid">
       <article class="sim-card">
-        <div><h3>Solar Shading &amp; ECBC Check</h3><p>Test overhangs and vertical fins on East/West/South/North glass to cut solar heat gain per ECBC 2017.</p></div>
-        <div class="sim-actions"><a class="guide-link" href="module.html?c=6&s=0">Open with Guide</a><a class="btn primary" href="04_Facade_Envelope/03_Solar_Shading_SHGC_VLT_Simulator.html">Open Tool</a></div>
+        <div class="sim-top">
+          <div class="sim-meta-row"><span class="sim-tag">3D · ECBC 2017</span></div>
+          <h3>Solar Shading &amp; ECBC Check</h3>
+          <p>Test overhangs and vertical fins on East/West/South/North glass to cut solar heat gain per ECBC 2017.</p>
+        </div>
+        <div class="sim-actions"><a class="guide-link" href="module.html?c=6&s=0">Open with guide</a><a class="btn primary" href="04_Facade_Envelope/03_Solar_Shading_SHGC_VLT_Simulator.html">Open tool</a></div>
       </article>
       <article class="sim-card">
-        <div><h3>Double-Skin Facade &amp; Daylight</h3><p>See how a ventilated glass cavity exhausts solar heat while angled blinds bounce daylight deep indoors.</p></div>
-        <div class="sim-actions"><a class="guide-link" href="module.html?c=6&s=1">Open with Guide</a><a class="btn primary" href="04_Facade_Envelope/07_DSF_Thermal_Stack_and_Daylight_Simulator.html">Open Tool</a></div>
+        <div class="sim-top">
+          <div class="sim-meta-row"><span class="sim-tag">3D · Cavity Stack</span></div>
+          <h3>Double-Skin Facade &amp; Daylight</h3>
+          <p>See how a ventilated glass cavity exhausts solar heat while angled blinds bounce daylight deep indoors.</p>
+        </div>
+        <div class="sim-actions"><a class="guide-link" href="module.html?c=6&s=1">Open with guide</a><a class="btn primary" href="04_Facade_Envelope/07_DSF_Thermal_Stack_and_Daylight_Simulator.html">Open tool</a></div>
       </article>
       <article class="sim-card">
-        <div><h3>Glaser Monsoon, Wind &amp; Noise Lab</h3><p>Prevent hidden monsoon condensation in wall layers, size mullions for wind, and check traffic-noise blocking.</p></div>
-        <div class="sim-actions"><a class="guide-link" href="module.html?c=6&s=2">Open with Guide</a><a class="btn primary" href="04_Facade_Envelope/06_Facade_Physics_Wind_Acoustic_Hygrothermal_Lab.html">Open Tool</a></div>
+        <div class="sim-top">
+          <div class="sim-meta-row"><span class="sim-tag">2D · Hygrothermal</span></div>
+          <h3>Glaser Monsoon, Wind &amp; Noise Lab</h3>
+          <p>Prevent hidden monsoon condensation in wall layers, size mullions for wind, and check traffic-noise blocking.</p>
+        </div>
+        <div class="sim-actions"><a class="guide-link" href="module.html?c=6&s=2">Open with guide</a><a class="btn primary" href="04_Facade_Envelope/06_Facade_Physics_Wind_Acoustic_Hygrothermal_Lab.html">Open tool</a></div>
       </article>
       <article class="sim-card">
-        <div><h3>Unitized Curtain-Wall &amp; Firestop</h3><p>Explode a 3D facade corner joint to inspect seismic drift movement (±22 mm) and 3-hour perimeter firestopping.</p></div>
-        <div class="sim-actions"><a class="guide-link" href="module.html?c=6&s=3">Open with Guide</a><a class="btn primary" href="04_Facade_Envelope/04_Unitized_CurtainWall_Firestop_Section.html">Open Tool</a></div>
+        <div class="sim-top">
+          <div class="sim-meta-row"><span class="sim-tag">3D · Detailing</span></div>
+          <h3>Unitized Curtain-Wall &amp; Firestop</h3>
+          <p>Explode a 3D facade corner joint to inspect seismic drift movement (±22 mm) and 3-hour perimeter firestopping.</p>
+        </div>
+        <div class="sim-actions"><a class="guide-link" href="module.html?c=6&s=3">Open with guide</a><a class="btn primary" href="04_Facade_Envelope/04_Unitized_CurtainWall_Firestop_Section.html">Open tool</a></div>
       </article>
     </div>
   </section>
 
-  <section class="group-panel">
-    <h2>Energy, Water Recycling &amp; Carbon</h2>
+  <section class="discipline-band" data-cat="carbon">
+    <div class="band-meta">
+      <span class="band-count">2 labs</span>
+      <h2>Energy, water recycling &amp; carbon</h2>
+      <p>Low-carbon cement mixes, facade BIPV generation, and zero-liquid-discharge mechanical loops.</p>
+    </div>
     <div class="sim-grid">
       <article class="sim-card">
-        <div><h3>Whole-Life Carbon &amp; Solar Glass</h3><p>Swap ordinary cement for GGBS/LC³ concrete, add BIPV spandrels, and track EN 15978 A1–A5 vs B6 operational savings.</p></div>
-        <div class="sim-actions"><a class="guide-link" href="module.html?c=7&s=1">Open with Guide</a><a class="btn primary" href="05_Sustainability_Carbon/03_Whole_Life_Carbon_and_BIPV_Dashboard.html">Open Tool</a></div>
+        <div class="sim-top">
+          <div class="sim-meta-row"><span class="sim-tag">EN 15978 · LETI</span></div>
+          <h3>Whole-Life Carbon &amp; Solar Glass</h3>
+          <p>Swap ordinary cement for GGBS/LC³ concrete, add BIPV spandrels, and track A1–A5 vs B6 operational savings.</p>
+        </div>
+        <div class="sim-actions"><a class="guide-link" href="module.html?c=7&s=1">Open with guide</a><a class="btn primary" href="05_Sustainability_Carbon/03_Whole_Life_Carbon_and_BIPV_Dashboard.html">Open tool</a></div>
       </article>
       <article class="sim-card">
-        <div><h3>Closed-Loop Energy &amp; Water (ZLD)</h3><p>Trace how treated wastewater and heat recovery eliminate municipal sewer discharge and cut cooling loads.</p></div>
-        <div class="sim-actions"><a class="guide-link" href="module.html?c=7&s=0">Open with Guide</a><a class="btn primary" href="05_Sustainability_Carbon/06_Integrated_Sustainability_System_Architecture.html">Open Tool</a></div>
+        <div class="sim-top">
+          <div class="sim-meta-row"><span class="sim-tag">2D · ZLD Loop</span></div>
+          <h3>Closed-Loop Energy &amp; Water (ZLD)</h3>
+          <p>Trace how treated wastewater and heat recovery eliminate municipal sewer discharge and cut cooling loads.</p>
+        </div>
+        <div class="sim-actions"><a class="guide-link" href="module.html?c=7&s=0">Open with guide</a><a class="btn primary" href="05_Sustainability_Carbon/06_Integrated_Sustainability_System_Architecture.html">Open tool</a></div>
       </article>
     </div>
   </section>
@@ -196,6 +585,7 @@ try {
     document.documentElement.dataset.theme = savedTheme;
   }
 } catch (_) {}
+
 const simThemeBtn = document.getElementById("themeBtn");
 function syncSimThemeBtn() {
   simThemeBtn.textContent = document.documentElement.dataset.theme === "dark" ? "Light Mode" : "Dark Mode";
@@ -203,12 +593,36 @@ function syncSimThemeBtn() {
 simThemeBtn.addEventListener("click", () => {
   const html = document.documentElement;
   const next = html.dataset.theme === "dark" ? "light" : "dark";
+  html.setAttribute("data-theme-switching", "");
   html.dataset.theme = next;
+  void document.body.offsetHeight;
+  requestAnimationFrame(() => html.removeAttribute("data-theme-switching"));
   try { localStorage.setItem("mhr140-theme", next); } catch (_) {}
   syncSimThemeBtn();
 });
 syncSimThemeBtn();
 window.addEventListener("DOMContentLoaded", syncSimThemeBtn);
+
+const filterChips = document.querySelectorAll(".filter-chip");
+const bands = document.querySelectorAll(".discipline-band");
+const countLabel = document.getElementById("labCountLabel");
+filterChips.forEach(chip => {
+  chip.addEventListener("click", () => {
+    const target = chip.dataset.filter;
+    filterChips.forEach(c => {
+      const on = c === chip;
+      c.classList.toggle("active", on);
+      c.setAttribute("aria-pressed", String(on));
+    });
+    let visibleCards = 0;
+    bands.forEach(band => {
+      const show = target === "all" || band.dataset.cat === target;
+      band.style.display = show ? "" : "none";
+      if (show) visibleCards += band.querySelectorAll(".sim-card").length;
+    });
+    countLabel.textContent = visibleCards === 1 ? "1 interactive lab" : `${visibleCards} interactive labs`;
+  });
+});
 </script>
 </body>
 </html>

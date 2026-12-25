@@ -18,17 +18,17 @@
 <style>
   :root,
   [data-theme="light"] {
-    --bg: #F7F8F7;
-    --surface: rgba(255, 255, 255, 0.72);
-    --surface-2: rgba(248, 247, 244, 0.80);
-    --surface-3: rgba(238, 241, 246, 0.90);
-    --surface-solid: #ffffff;
+    --bg: #F5F4F0;
+    --surface: #FFFFFF;
+    --surface-2: #ECEAE3;
+    --surface-3: #E2DFD7;
+    --surface-solid: #FFFFFF;
     --ink: #18181b;
     --ink-2: #27272a;
     --muted: #52525b;
     --soft: #646873;
-    --border: rgba(24, 24, 27, 0.10);
-    --border-strong: rgba(24, 24, 27, 0.22);
+    --border: #DCD8CE;
+    --border-strong: #BEB8AA;
     --accent: #0F5C54;
     --ag-accent: #0F5C54;
     --accent-soft: rgba(15, 92, 84, 0.11);
@@ -40,28 +40,27 @@
     --amber-soft: rgba(180, 83, 9, 0.11);
     --red: #b91c1c;
     --red-soft: rgba(185, 28, 28, 0.10);
-    --canvas-bg: rgba(248, 247, 244, 0.86);
+    --canvas-bg: #F5F4F0;
     --grid-line: rgba(24, 24, 27, 0.075);
     --soil-fill: rgba(120, 113, 108, 0.085);
-    --glass-shadow: 0 12px 32px rgba(20, 25, 24, 0.06), 0 2px 6px rgba(20, 25, 24, 0.04), inset 0 1.5px 1px rgba(255, 255, 255, 0.96);
-    --lg-blur: blur(22px) saturate(185%);
+    --glass-shadow: none;
     --font-display: 'Outfit', system-ui, -apple-system, sans-serif;
     --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     --font-mono: 'Fira Code', ui-monospace, 'Cascadia Mono', monospace;
   }
 
   [data-theme="dark"] {
-    --bg: #07080c;
-    --surface: rgba(22, 24, 32, 0.72);
-    --surface-2: rgba(30, 33, 44, 0.78);
-    --surface-3: rgba(36, 39, 52, 0.88);
-    --surface-solid: #111219;
+    --bg: #111314;
+    --surface: #181B1D;
+    --surface-2: #212528;
+    --surface-3: #282D31;
+    --surface-solid: #181B1D;
     --ink: #EEF2F1;
     --ink-2: #B6C2BF;
     --muted: #a1a1aa;
     --soft: #858b9a;
-    --border: rgba(255, 255, 255, 0.12);
-    --border-strong: rgba(255, 255, 255, 0.24);
+    --border: #2B3034;
+    --border-strong: #3E454B;
     --accent: #2FA697;
     --ag-accent: #2FA697;
     --accent-soft: rgba(224, 109, 68, 0.15);
@@ -76,8 +75,7 @@
     --canvas-bg: #0b0c11;
     --grid-line: rgba(248, 250, 252, 0.065);
     --soil-fill: rgba(148, 163, 184, 0.075);
-    --glass-shadow: 0 16px 40px rgba(0, 0, 0, 0.42), 0 2px 8px rgba(0, 0, 0, 0.24), inset 0 1px 1px rgba(255, 255, 255, 0.14);
-    --lg-blur: blur(22px) saturate(185%);
+    --glass-shadow: none;
   }
 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -123,8 +121,6 @@
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 16px;
-    backdrop-filter: blur(14px) saturate(135%);
-    -webkit-backdrop-filter: blur(14px) saturate(135%);
     box-shadow: var(--glass-shadow);
   }
 
@@ -252,8 +248,6 @@
     border: 1px solid var(--border);
     border-radius: 12px;
     padding: 14px 16px;
-    backdrop-filter: blur(12px) saturate(130%);
-    -webkit-backdrop-filter: blur(12px) saturate(130%);
     box-shadow: var(--glass-shadow);
     display: flex;
     flex-direction: column;
@@ -288,8 +282,6 @@
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 14px;
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
   }
 
   .tab-btn {
@@ -346,8 +338,6 @@
     border: 1px solid var(--border);
     border-radius: 14px;
     padding: 20px 22px;
-    backdrop-filter: blur(12px) saturate(135%);
-    -webkit-backdrop-filter: blur(12px) saturate(135%);
     box-shadow: var(--glass-shadow);
     min-width: 0;
   }
@@ -707,8 +697,6 @@
     border-radius: 8px;
     background: var(--surface);
     border: 1px solid var(--border-strong);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
     color: var(--ink-2);
   }
 
@@ -719,8 +707,6 @@
     padding: 9px 13px;
     border-radius: 11px;
     background: var(--surface);
-    backdrop-filter: blur(22px) saturate(185%);
-    -webkit-backdrop-filter: blur(22px) saturate(185%);
     border: 1px solid var(--border-strong);
     border-left: 3px solid var(--accent);
     font-family: var(--font-mono);
@@ -988,8 +974,6 @@
     border-radius: 16px;
     padding: 24px 26px;
     background: var(--surface);
-    backdrop-filter: blur(14px) saturate(135%);
-    -webkit-backdrop-filter: blur(14px) saturate(135%);
     box-shadow: var(--glass-shadow);
   }
 

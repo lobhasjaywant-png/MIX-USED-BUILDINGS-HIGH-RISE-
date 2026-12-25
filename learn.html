@@ -19,39 +19,57 @@
   <script src="assets/antigravity-sim.js" defer></script>
   <style>
     :root {
-      --bg: #F7F8F7;
-      --ink: #141918;
-      --muted: #4E5A58;
+      --bg: #F5F4F0;
+      --surface: #FFFFFF;
+      --surface-2: #ECEAE3;
+      --border: #DCD8CE;
+      --border-strong: #BEB8AA;
+      --text: #141716;
+      --ink: #141716;
+      --muted: #525956;
       --accent: #0F5C54;
-      --cobalt: #0B4741;
-      --sage: #15693F;
-      --border: #DCE1DF;
+      --accent-hover: #0B4640;
+      --accent-ink: #FFFFFF;
+      --accent-soft: #E3F0ED;
+      --brass: #96662A;
+      --radius-ctrl: 4px;
+      --radius-panel: 6px;
+      --font-display: 'Space Grotesk', system-ui, sans-serif;
+      --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     }
     html[data-theme="dark"] {
-      --bg: #0F1314;
-      --ink: #EEF2F1;
-      --muted: #97A5A2;
+      --bg: #111314;
+      --surface: #181B1D;
+      --surface-2: #212528;
+      --border: #2B3034;
+      --border-strong: #3E454B;
+      --text: #F0EFEA;
+      --ink: #F0EFEA;
+      --muted: #9BA29F;
       --accent: #2FA697;
-      --cobalt: #2FA697;
-      --sage: #34D399;
-      --border: rgba(226, 234, 232, 0.12);
+      --accent-hover: #258A7E;
+      --accent-ink: #0E1212;
+      --accent-soft: #173330;
+      --brass: #D4A15A;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { overflow-x: clip; scroll-behavior: smooth; }
     body {
-      font-family: 'IBM Plex Sans', system-ui, sans-serif;
+      font-family: var(--font-sans);
       font-size: 15.5px;
-      line-height: 1.72;
-      color: var(--ink);
+      line-height: 1.7;
+      color: var(--text);
       background: var(--bg);
       min-height: 100vh;
     }
 
-    /* Reading Progress Line */
+    /* Crisp Solid Reading Progress Bar */
     .progress-track {
       position: fixed;
       top: 0; left: 0; right: 0;
-      height: 3px;
+      height: 2px;
       z-index: 200;
       background: transparent;
       pointer-events: none;
@@ -61,20 +79,25 @@
       width: 100%;
       transform-origin: left center;
       transform: scaleX(0);
-      background: linear-gradient(90deg, var(--accent), var(--cobalt));
+      background: var(--accent);
       transition: transform 80ms linear;
     }
 
-    /* Sticky Top Header */
+    /* Solid Matte Full-Width Topbar (No Floating Pill) */
     .guide-header {
       position: sticky;
-      top: 12px;
+      top: 0;
       z-index: 90;
-      max-width: 1320px;
-      margin: 12px auto 0;
-      padding: 10px 18px;
-      border-radius: 16px;
-      border: 1px solid var(--lg-border);
+      width: 100%;
+      background: var(--bg) !important;
+      border: none;
+      border-bottom: 1px solid var(--border);
+      border-radius: 0;
+    }
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 12px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -88,105 +111,109 @@
       flex-wrap: wrap;
     }
     .track-pill {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11.5px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
       font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 5px;
-      background: var(--ag-accent-soft);
-      color: var(--accent);
-      border: 1px solid var(--ag-border-hi);
+      padding: 4px 9px;
+      border-radius: var(--radius-ctrl);
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
     }
     .read-time {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
       color: var(--muted);
+      font-variant-numeric: tabular-nums;
     }
     .header-right {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
     .icon-btn {
       display: inline-flex;
       align-items: center;
       gap: 6px;
       min-height: 36px;
-      padding: 6px 13px;
-      border-radius: 7px;
-      border: 1px solid var(--ag-border-hi);
-      background: var(--lg-surface-2);
-      color: var(--ink);
-      font-family: 'IBM Plex Sans', sans-serif;
-      font-size: 13px;
+      padding: 0 13px;
+      border-radius: var(--radius-ctrl);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 0.83rem;
       font-weight: 600;
       cursor: pointer;
+      touch-action: manipulation;
     }
 
-    /* Main Grid */
+    /* Main Editorial Reader Grid */
     .guide-grid {
-      max-width: 1320px;
-      margin: 22px auto 48px;
-      padding: 0 18px;
+      max-width: 1280px;
+      margin: 28px auto 72px;
+      padding: 0 24px;
       display: grid;
-      grid-template-columns: 290px minmax(0, 1fr);
-      gap: 24px;
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: 28px;
       align-items: start;
     }
 
     /* Sticky Sidebar TOC + Curriculum Selector */
     .toc-panel {
       position: sticky;
-      top: 84px;
+      top: 76px;
       padding: 18px;
-      border-radius: 16px;
-      border: 1px solid var(--lg-border);
-      max-height: calc(100vh - 104px);
+      border-radius: var(--radius-panel);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      max-height: calc(100vh - 96px);
       overflow-y: auto;
     }
     .toc-label {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
       font-weight: 600;
-      letter-spacing: 0.04em;
       color: var(--muted);
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
     .doc-select {
       width: 100%;
-      margin-bottom: 16px;
-      font-family: 'IBM Plex Sans', sans-serif;
-      font-size: 13px;
-      color: var(--ink);
+      margin-bottom: 18px;
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      color: var(--text);
     }
     .toc-list {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 2px;
+      border-left: 1px solid var(--border);
     }
     .toc-list a {
       display: block;
-      padding: 6px 10px;
-      border-radius: 8px;
-      font-size: 13px;
+      padding: 5px 10px 5px 12px;
+      margin-left: -1px;
+      border-left: 2px solid transparent;
+      font-size: 0.82rem;
       line-height: 1.4;
       color: var(--muted);
       text-decoration: none;
-      transition: background-color 140ms ease, color 140ms ease;
+      transition: background-color 130ms var(--ease-out), color 130ms var(--ease-out), border-color 130ms var(--ease-out);
     }
     .toc-list a.sub {
-      padding-left: 20px;
-      font-size: 12.5px;
+      padding-left: 22px;
+      font-size: 0.79rem;
     }
-    .toc-list a:hover,
     .toc-list a.active {
-      color: var(--ink);
-      background: var(--ag-accent-soft);
+      color: var(--text);
+      background: var(--surface-2);
+      border-left-color: var(--accent);
       font-weight: 600;
     }
 
-    /* Main Article Surface */
+    /* Main Article Column */
     .article-wrap {
       display: flex;
       flex-direction: column;
@@ -196,9 +223,10 @@
 
     /* Interactive Visualiser Callout Strip */
     .sim-banner {
-      padding: 18px 22px;
-      border-radius: 16px;
-      border: 1px solid var(--lg-border);
+      padding: 16px 20px;
+      border-radius: var(--radius-panel);
+      background: var(--surface);
+      border: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -206,17 +234,17 @@
       flex-wrap: wrap;
     }
     .sim-banner-eyebrow {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
       font-weight: 600;
-      letter-spacing: 0.04em;
-      color: var(--accent);
-      margin-bottom: 3px;
+      color: var(--brass);
+      margin-bottom: 2px;
     }
     .sim-banner-title {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 19px;
+      font-family: var(--font-display);
+      font-size: 1.15rem;
       font-weight: 700;
+      letter-spacing: -0.025em;
     }
     .sim-banner-actions {
       display: flex;
@@ -226,115 +254,124 @@
     .sim-launch-btn {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      min-height: 38px;
-      padding: 8px 14px;
-      border-radius: 7px;
-      background: var(--lg-btn-active);
-      color: var(--lg-btn-active-ink);
-      font-size: 13px;
+      justify-content: center;
+      min-height: 36px;
+      padding: 0 14px;
+      border-radius: var(--radius-ctrl);
+      background: var(--accent);
+      color: var(--accent-ink);
+      border: 1px solid var(--accent);
+      font-size: 0.83rem;
       font-weight: 600;
       text-decoration: none;
-      transition: opacity 150ms ease;
+      touch-action: manipulation;
+      transition: background-color 130ms var(--ease-out), border-color 130ms var(--ease-out), transform 110ms var(--ease-out);
     }
     .sim-launch-btn.secondary {
-      background: var(--lg-surface-2);
-      color: var(--ink);
-      border: 1px solid var(--ag-border-hi);
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
     }
-    .sim-launch-btn:hover { transform: translateY(-1px); }
+    .sim-launch-btn:active { transform: translateY(1px); transition-duration: 0ms; }
 
-    /* Rendered Markdown Content */
+    /* Rendered Markdown Paper Sheet */
     .doc-card {
-      padding: 32px 38px;
-      border-radius: 18px;
-      border: 1px solid var(--lg-border);
+      padding: 36px 42px;
+      border-radius: var(--radius-panel);
+      background: var(--surface);
+      border: 1px solid var(--border);
       min-width: 0;
       overflow-x: hidden;
     }
     .md-body h1 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(1.75rem, 3vw, 2.25rem);
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
       font-weight: 700;
-      line-height: 1.2;
-      margin-bottom: 16px;
-      letter-spacing: -0.025em;
+      line-height: 1.12;
+      margin-bottom: 18px;
+      letter-spacing: -0.04em;
     }
     .md-body h2 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.42rem;
-      font-weight: 600;
-      margin-top: 30px;
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      margin-top: 34px;
       margin-bottom: 12px;
-      padding-top: 18px;
+      padding-top: 20px;
       border-top: 1px solid var(--border);
     }
     .md-body h3 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.15rem;
+      font-family: var(--font-display);
+      font-size: 1.12rem;
       font-weight: 600;
-      margin-top: 22px;
+      letter-spacing: -0.02em;
+      margin-top: 24px;
       margin-bottom: 8px;
       color: var(--accent);
     }
     .md-body h4 {
-      font-family: 'IBM Plex Sans', sans-serif;
-      font-size: 1rem;
+      font-family: var(--font-sans);
+      font-size: 0.98rem;
       font-weight: 700;
       margin-top: 16px;
       margin-bottom: 6px;
     }
     .md-body p {
       margin-bottom: 14px;
-      max-width: 72ch;
+      max-width: 68ch;
     }
     .md-body ul, .md-body ol {
       margin: 0 0 16px 22px;
-      max-width: 70ch;
+      max-width: 66ch;
     }
-    .md-body li {
-      margin-bottom: 6px;
-    }
+    .md-body li { margin-bottom: 6px; }
     .md-body code {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.85em;
+      font-family: var(--font-mono);
+      font-size: 0.84em;
       padding: 2px 6px;
-      border-radius: 4px;
-      background: var(--ag-accent-soft);
+      border-radius: var(--radius-ctrl);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
     }
     .md-body pre {
-      margin: 16px 0;
+      margin: 18px 0;
       padding: 14px 16px;
-      border-radius: 8px;
+      border-radius: var(--radius-ctrl);
       border: 1px solid var(--border);
-      background: var(--lg-surface-2);
+      background: var(--surface-2);
       overflow-x: auto;
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--font-mono);
       font-size: 13px;
       line-height: 1.55;
     }
     .md-body pre code {
       background: none;
+      border: none;
       padding: 0;
     }
     .md-body blockquote {
-      margin: 16px 0;
+      margin: 18px 0;
       padding: 12px 16px;
-      border: 1px solid var(--ag-border-hi);
-      border-radius: 8px;
-      background: var(--ag-accent-soft);
-      font-size: 14.5px;
+      border: 1px solid var(--border);
+      border-left: 2px solid var(--accent);
+      border-radius: var(--radius-ctrl);
+      background: var(--surface-2);
+      font-size: 0.94rem;
+      max-width: 68ch;
     }
     .md-table-wrap {
-      margin: 18px 0;
+      margin: 20px 0;
       overflow-x: auto;
-      border-radius: 12px;
+      border-radius: var(--radius-ctrl);
       border: 1px solid var(--border);
     }
     .md-body table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 13.5px;
+      font-size: 0.86rem;
+      font-variant-numeric: tabular-nums;
     }
     .md-body th, .md-body td {
       padding: 10px 13px;
@@ -342,13 +379,13 @@
       border-bottom: 1px solid var(--border);
       vertical-align: top;
     }
+    .md-body tbody tr:last-child td { border-bottom: none; }
     .md-body th {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11.5px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
       color: var(--muted);
-      background: var(--lg-surface-2);
+      background: var(--surface-2);
     }
     .md-body a {
       color: var(--accent);
@@ -364,30 +401,40 @@
     }
     .chap-btn {
       padding: 14px 18px;
-      border-radius: 10px;
-      border: 1px solid var(--lg-border);
+      border-radius: var(--radius-panel);
+      background: var(--surface);
+      border: 1px solid var(--border);
       text-decoration: none;
-      color: var(--ink);
+      color: var(--text);
       display: flex;
       flex-direction: column;
       gap: 3px;
+      transition: border-color 130ms var(--ease-out);
     }
     .chap-btn.next { text-align: right; }
     .chap-k {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
       color: var(--muted);
     }
     .chap-v {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 15.5px;
+      font-family: var(--font-display);
+      font-size: 0.98rem;
       font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .toc-list a:hover { color: var(--text); background: var(--surface-2); border-left-color: var(--border-strong); }
+      .chap-btn:hover { border-color: var(--border-strong); }
+      .sim-launch-btn.secondary:hover { border-color: var(--text); }
     }
 
     @media (max-width: 960px) {
-      .guide-grid { grid-template-columns: 1fr; }
+      .guide-grid { grid-template-columns: 1fr; padding: 0 16px; gap: 18px; }
+      .header-inner { padding: 12px 16px; }
       .toc-panel { position: static; max-height: none; }
-      .doc-card { padding: 20px 18px; }
+      .doc-card { padding: 22px 18px; }
       .chapter-nav { grid-template-columns: 1fr; }
       .icon-btn, .sim-launch-btn { min-height: 44px; }
     }
@@ -400,36 +447,38 @@
 <body>
   <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="readProgress"></div></div>
 
-  <header class="guide-header panel">
-    <div class="header-left">
-      <a class="back-link" href="index.html">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
-        <span>Overview</span>
-      </a>
-      <span class="track-pill" id="trackBadge">TUTORIAL GUIDE</span>
-      <span class="read-time" id="readTimeBadge">Loading...</span>
-    </div>
-    <div class="header-right">
-      <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="Toggle Light or Dark Theme">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
-        <span id="themeLabel">Dark Mode</span>
-      </button>
+  <header class="guide-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <a class="back-link" href="index.html">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+          <span>Overview</span>
+        </a>
+        <span class="track-pill" id="trackBadge">Technical guide</span>
+        <span class="read-time" id="readTimeBadge">Loading...</span>
+      </div>
+      <div class="header-right">
+        <a class="icon-btn" href="simulators.html" style="text-decoration:none;">Labs</a>
+        <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="Toggle Light or Dark Theme">
+          <span id="themeLabel">Dark Mode</span>
+        </button>
+      </div>
     </div>
   </header>
 
   <main class="guide-grid">
     <aside class="toc-panel panel" aria-label="Tutorial Navigation">
-      <div class="toc-label">Curriculum Chapter</div>
+      <div class="toc-label">Curriculum chapter</div>
       <select id="chapterSelect" class="doc-select" aria-label="Select tutorial chapter"></select>
-      <div class="toc-label">On This Page</div>
+      <div class="toc-label">On this page</div>
       <ul class="toc-list" id="tocList"></ul>
     </aside>
 
     <div class="article-wrap">
       <section class="sim-banner panel" id="topSimBanner" aria-label="Paired Interactive Visualiser">
         <div>
-          <div class="sim-banner-eyebrow" id="simBannerEyebrow">PAIRED VISUALISER</div>
-          <div class="sim-banner-title" id="simBannerTitle">Interactive 3D Lab</div>
+          <div class="sim-banner-eyebrow" id="simBannerEyebrow">Paired visualiser</div>
+          <div class="sim-banner-title" id="simBannerTitle">Interactive 3D lab</div>
         </div>
         <div class="sim-banner-actions" id="topSimActions"></div>
       </section>
@@ -442,8 +491,8 @@
 
       <section class="sim-banner panel" id="botSimBanner" aria-label="Test What You Learned">
         <div>
-          <div class="sim-banner-eyebrow">APPLY &amp; EXPERIMENT</div>
-          <div class="sim-banner-title" id="botSimTitle">Verify These Equations in 3D</div>
+          <div class="sim-banner-eyebrow">Apply and experiment</div>
+          <div class="sim-banner-title" id="botSimTitle">Verify these equations in 3D</div>
         </div>
         <div class="sim-banner-actions" id="botSimActions"></div>
       </section>
@@ -457,7 +506,7 @@
       const CURRICULUM = [
         {
           doc: "REFERENCE_PARAMETERS.md",
-          track: "REFERENCE",
+          track: "Reference",
           title: "00 · Locked Prototype Parameters",
           sims: [
             { label: "Stacking & Core 3D Sim", href: "01_Typology_Core/02_Stacking_Core_Basement_Interactive_Visualizer.html" },
@@ -466,90 +515,90 @@
         },
         {
           doc: "06_Building_Codes_Compliance/01_India_4City_MixedUse_HighRise_Code_Matrix.md",
-          track: "CHAPTER 2 · CITY RULES DECIDE THE SIZE",
+          track: "Chapter 2 · City rules",
           title: "Ch 2A · 4-City Regulatory Code Matrix",
           sims: [
-            { label: "Launch 4-City Feasibility Sim", href: "06_Building_Codes_Compliance/03_4City_Compliance_Feasibility_Visualizer.html" }
+            { label: "Open 4-City Feasibility Sim", href: "06_Building_Codes_Compliance/03_4City_Compliance_Feasibility_Visualizer.html" }
           ]
         },
         {
           doc: "06_Building_Codes_Compliance/02_PreDesign_Statutory_Compliance_Checklist.md",
-          track: "CHAPTER 2 · CITY RULES DECIDE THE SIZE",
+          track: "Chapter 2 · City rules",
           title: "Ch 2B · Statutory Approvals Checklist",
           sims: [
-            { label: "Launch 4-City Feasibility Sim", href: "06_Building_Codes_Compliance/03_4City_Compliance_Feasibility_Visualizer.html" }
+            { label: "Open 4-City Feasibility Sim", href: "06_Building_Codes_Compliance/03_4City_Compliance_Feasibility_Visualizer.html" }
           ]
         },
         {
           doc: "06_Building_Codes_Compliance/04_Unified_Prototype_4City_Audit.md",
-          track: "CHAPTER 2 · CITY RULES DECIDE THE SIZE",
+          track: "Chapter 2 · City rules",
           title: "Ch 2C · Unified Prototype 4-City Audit",
           sims: [
-            { label: "Launch 4-City Feasibility Sim", href: "06_Building_Codes_Compliance/03_4City_Compliance_Feasibility_Visualizer.html" }
+            { label: "Open 4-City Feasibility Sim", href: "06_Building_Codes_Compliance/03_4City_Compliance_Feasibility_Visualizer.html" }
           ]
         },
         {
           doc: "01_Typology_Core/01_Mixed_Use_Core_and_Basement_Technical_Guide.md",
-          track: "CHAPTER 3 · FLOORS, LIFTS & PARKING",
+          track: "Chapter 3 · Floors, lifts & parking",
           title: "Ch 3A · Core, Stacking & Basement Guide",
           sims: [
-            { label: "Launch 3D Core & Stacking Sim", href: "01_Typology_Core/02_Stacking_Core_Basement_Interactive_Visualizer.html" },
+            { label: "Open 3D Core & Stacking Sim", href: "01_Typology_Core/02_Stacking_Core_Basement_Interactive_Visualizer.html" },
             { label: "Core Interface Diagram", href: "01_Typology_Core/03_Typology_Core_Interface_Diagram.html" }
           ]
         },
         {
           doc: "01_Typology_Core/04_Core_Dimensioning_and_CrossTrack_Reconciliation.md",
-          track: "CHAPTER 3 · FLOORS, LIFTS & PARKING",
+          track: "Chapter 3 · Floors, lifts & parking",
           title: "Ch 3B · Core Dimensioning & NTG",
           sims: [
-            { label: "Launch 3D Core & Stacking Sim", href: "01_Typology_Core/02_Stacking_Core_Basement_Interactive_Visualizer.html" }
+            { label: "Open 3D Core & Stacking Sim", href: "01_Typology_Core/02_Stacking_Core_Basement_Interactive_Visualizer.html" }
           ]
         },
         {
           doc: "02_Structures_Tectonics/High_Rise_Structures_Tectonics_and_Deep_Excavation_Guide.md",
-          track: "CHAPTER 4 · STANDING UP & DIGGING DOWN",
+          track: "Chapter 4 · Structure & excavation",
           title: "Ch 4 · Structures, Outrigger & Excavation",
           sims: [
-            { label: "Launch 3D Structural Lab", href: "02_Structures_Tectonics/structural_tectonics_excavation_visualizer.html" },
+            { label: "Open 3D Structural Lab", href: "02_Structures_Tectonics/structural_tectonics_excavation_visualizer.html" },
             { label: "Load Path Diagram", href: "02_Structures_Tectonics/structural_load_path_diagram.html" }
           ]
         },
         {
           doc: "03_MEP_Fire_Safety/01_HIGH_RISE_MEP_ZONING_AND_SHAFTS.md",
-          track: "CHAPTER 5 · LIFTS, WATER & FIRE SAFETY",
+          track: "Chapter 5 · MEP & fire safety",
           title: "Ch 5A · MEP Zoning & Pressure Breaks",
           sims: [
-            { label: "Launch 3D MEP, Fire & VT Sim", href: "03_MEP_Fire_Safety/04_MEP_FIRE_VT_INTERACTIVE_SIMULATOR.html" }
+            { label: "Open 3D MEP, Fire & VT Sim", href: "03_MEP_Fire_Safety/04_MEP_FIRE_VT_INTERACTIVE_SIMULATOR.html" }
           ]
         },
         {
           doc: "03_MEP_Fire_Safety/02_BASEMENT_MEP_AND_FIRE_LIFE_SAFETY.md",
-          track: "CHAPTER 5 · LIFTS, WATER & FIRE SAFETY",
+          track: "Chapter 5 · MEP & fire safety",
           title: "Ch 5B · Basement Fire & 12 ACH Extract",
           sims: [
-            { label: "Launch 3D MEP, Fire & VT Sim", href: "03_MEP_Fire_Safety/04_MEP_FIRE_VT_INTERACTIVE_SIMULATOR.html" },
+            { label: "Open 3D MEP, Fire & VT Sim", href: "03_MEP_Fire_Safety/04_MEP_FIRE_VT_INTERACTIVE_SIMULATOR.html" },
             { label: "Ceiling Void & Atrium Explorer", href: "03_MEP_Fire_Safety/06_CEILING_VOID_AND_ATRIUM_SMOKE_EXPLORER.html" }
           ]
         },
         {
           doc: "03_MEP_Fire_Safety/03_VERTICAL_TRANSPORTATION_TUTORIAL.md",
-          track: "CHAPTER 5 · LIFTS, WATER & FIRE SAFETY",
+          track: "Chapter 5 · MEP & fire safety",
           title: "Ch 5C · Vertical Transportation Tutorial",
           sims: [
-            { label: "Launch 3D VT Handling Sim", href: "03_MEP_Fire_Safety/04_MEP_FIRE_VT_INTERACTIVE_SIMULATOR.html" }
+            { label: "Open 3D VT Handling Sim", href: "03_MEP_Fire_Safety/04_MEP_FIRE_VT_INTERACTIVE_SIMULATOR.html" }
           ]
         },
         {
           doc: "03_MEP_Fire_Safety/05_MEP_COORDINATION_FIRESTOPPING_AND_ZLD_DETAILING.md",
-          track: "CHAPTER 5 · LIFTS, WATER & FIRE SAFETY",
+          track: "Chapter 5 · MEP & fire safety",
           title: "Ch 5D · Firestopping & MEP Detailing",
           sims: [
-            { label: "Launch 3D MEP & Fire Sim", href: "03_MEP_Fire_Safety/04_MEP_FIRE_VT_INTERACTIVE_SIMULATOR.html" }
+            { label: "Open 3D MEP & Fire Sim", href: "03_MEP_Fire_Safety/04_MEP_FIRE_VT_INTERACTIVE_SIMULATOR.html" }
           ]
         },
         {
           doc: "04_Facade_Envelope/01_Facade_Engineering_Technical_Guide.md",
-          track: "CHAPTER 6 · THE SKIN: SUN, DAYLIGHT & WEATHER",
+          track: "Chapter 6 · Facades & daylight",
           title: "Ch 6A · Facade Physics & ECBC Guide",
           sims: [
             { label: "Solar Shading & SHGC Sim", href: "04_Facade_Envelope/03_Solar_Shading_SHGC_VLT_Simulator.html" },
@@ -559,15 +608,15 @@
         },
         {
           doc: "04_Facade_Envelope/02_Facade_Section_Detailing_Tutorial.md",
-          track: "CHAPTER 6 · THE SKIN: SUN, DAYLIGHT & WEATHER",
+          track: "Chapter 6 · Facades & daylight",
           title: "Ch 6B · Unitized Curtain-Wall Detailing",
           sims: [
-            { label: "Launch 3D CW & Firestop Sim", href: "04_Facade_Envelope/04_Unitized_CurtainWall_Firestop_Section.html" }
+            { label: "Open 3D CW & Firestop Sim", href: "04_Facade_Envelope/04_Unitized_CurtainWall_Firestop_Section.html" }
           ]
         },
         {
           doc: "04_Facade_Envelope/05_Facade_Schedule_Podium_Tower_BMU_Package.md",
-          track: "CHAPTER 6 · THE SKIN: SUN, DAYLIGHT & WEATHER",
+          track: "Chapter 6 · Facades & daylight",
           title: "Ch 6C · Facade Schedule & BMU Package",
           sims: [
             { label: "Solar Shading & SHGC Sim", href: "04_Facade_Envelope/03_Solar_Shading_SHGC_VLT_Simulator.html" },
@@ -576,15 +625,15 @@
         },
         {
           doc: "05_Sustainability_Carbon/01_Whole_Life_Carbon_and_Materials_Guide.md",
-          track: "CHAPTER 7 · ENERGY, WATER & CARBON",
+          track: "Chapter 7 · Energy, water & carbon",
           title: "Ch 7A · Whole-Life Carbon (EN 15978)",
           sims: [
-            { label: "Launch Carbon & BIPV Dashboard", href: "05_Sustainability_Carbon/03_Whole_Life_Carbon_and_BIPV_Dashboard.html" }
+            { label: "Open Carbon & BIPV Dashboard", href: "05_Sustainability_Carbon/03_Whole_Life_Carbon_and_BIPV_Dashboard.html" }
           ]
         },
         {
           doc: "05_Sustainability_Carbon/02_Renewables_HeatRecovery_Water_ZLD_and_Frameworks.md",
-          track: "CHAPTER 7 · ENERGY, WATER & CARBON",
+          track: "Chapter 7 · Energy, water & carbon",
           title: "Ch 7B · BIPV, Heat Recovery & ZLD",
           sims: [
             { label: "Closed-Loop Sustainability Sim", href: "05_Sustainability_Carbon/06_Integrated_Sustainability_System_Architecture.html" },
@@ -593,18 +642,18 @@
         },
         {
           doc: "05_Sustainability_Carbon/05_Converged_140m_Detail_Tutorial_and_BIPV_Specs.md",
-          track: "CHAPTER 7 · ENERGY, WATER & CARBON",
+          track: "Chapter 7 · Energy, water & carbon",
           title: "Ch 7C · Converged 140 m BIPV Specs",
           sims: [
-            { label: "Launch Carbon & BIPV Dashboard", href: "05_Sustainability_Carbon/03_Whole_Life_Carbon_and_BIPV_Dashboard.html" }
+            { label: "Open Carbon & BIPV Dashboard", href: "05_Sustainability_Carbon/03_Whole_Life_Carbon_and_BIPV_Dashboard.html" }
           ]
         },
         {
           doc: "07_Precedents_Case_Studies/00_PRECEDENT_TEARDOWN_AND_COMPARATIVE_MATRIX.md",
-          track: "CHAPTER 8 · COMPARE WITH REAL SKYSCRAPERS",
+          track: "Chapter 8 · Real skyscrapers",
           title: "Ch 8 · Precedent Benchmarks & Matrix",
           sims: [
-            { label: "Launch 3D Skyline Explorer", href: "07_Precedents_Case_Studies/precedent_tectonic_explorer.html" },
+            { label: "Open 3D Skyline Explorer", href: "07_Precedents_Case_Studies/precedent_tectonic_explorer.html" },
             { label: "Exploded Massing Diagram", href: "07_Precedents_Case_Studies/podium_tower_tectonic_exploded.html" }
           ]
         }
@@ -705,7 +754,6 @@
             continue;
           }
 
-          // Table
           if (line.includes("|") && i + 1 < lines.length && /^\s*\|?[\s:-]+\|/.test(lines[i + 1])) {
             const parseRow = (r) => r.trim().replace(/^\||\|$/g, "").split("|").map(c => c.trim());
             const headers = parseRow(line);
@@ -724,7 +772,6 @@
             continue;
           }
 
-          // Blockquote
           if (/^>\s?/.test(line)) {
             const bq = [];
             while (i < lines.length && /^>\s?/.test(lines[i])) {
@@ -735,7 +782,6 @@
             continue;
           }
 
-          // Lists
           if (/^\s*[-*]\s+/.test(line)) {
             const items = [];
             while (i < lines.length && /^\s*[-*]\s+/.test(lines[i])) {
@@ -756,10 +802,8 @@
             continue;
           }
 
-          // Horizontal rule
           if (/^[-*_]{3,}\s*$/.test(line)) { i++; continue; }
 
-          // Paragraph
           const para = [];
           while (i < lines.length && lines[i].trim() && !/^(#{1,4}\s|```|>|\s*[-*]\s|\s*\d+\.\s|[-*_]{3,}\s*$)/.test(lines[i])) {
             if (lines[i].includes("|") && i + 1 < lines.length && /^\s*\|?[\s:-]+\|/.test(lines[i + 1])) break;
@@ -775,7 +819,7 @@
       const PRIMARY_GUIDE_DOC = "HOW_IT_WORKS.md";
       const GUIDE_META = new Map([
         ["HOW_IT_WORKS" + ".md", {
-          track: "PLATFORM GUIDE",
+          track: "Platform guide",
           title: "Platform Guide · How Strata India Works",
           sims: [
             { label: "Open Design Studio", href: "studio.html" },
@@ -783,7 +827,7 @@
           ]
         }],
         ["APP_ARCHITECTURE_AND_GUIDE.md", {
-          track: "PLATFORM GUIDE",
+          track: "Platform guide",
           title: "Platform Guide · App Architecture & Guide",
           sims: [
             { label: "Open Design Studio", href: "studio.html" },
@@ -791,7 +835,7 @@
           ]
         }],
         ["README.md", {
-          track: "PLATFORM GUIDE",
+          track: "Platform guide",
           title: "Platform Guide · Workbench Overview",
           sims: [
             { label: "Open Design Studio", href: "studio.html" }
@@ -813,7 +857,7 @@
       const guideMeta = GUIDE_META.get(requestedDoc) || null;
       const entry = isCurriculumDoc
         ? CURRICULUM[entryIdx]
-        : (guideMeta || { track: "PLATFORM GUIDE", title: humanDocTitle(requestedDoc), sims: [] });
+        : (guideMeta || { track: "Platform guide", title: humanDocTitle(requestedDoc), sims: [] });
 
       const sel = document.getElementById("chapterSelect");
       const grpGuide = document.createElement("optgroup");
@@ -864,29 +908,27 @@
         if (topBanner) topBanner.style.display = "";
         if (botBanner) botBanner.style.display = "";
         const btns = entry.sims.map((s, idx) =>
-          `<a class="sim-launch-btn ${idx > 0 ? "secondary" : ""}" href="${s.href}">${esc(s.label)} &rarr;</a>`
+          `<a class="sim-launch-btn ${idx > 0 ? "secondary" : ""}" href="${s.href}">${esc(s.label)}</a>`
         ).join("");
         document.getElementById("simBannerEyebrow").textContent = isCurriculumDoc
-          ? `${entry.track} · PAIRED INTERACTIVE LAB`
-          : `${entry.track} · QUICK LAUNCH`;
+          ? `${entry.track} · Paired interactive lab`
+          : `${entry.track} · Quick launch`;
         document.getElementById("simBannerTitle").textContent = entry.title.replace(/^[^·]+·\s*/, "");
         document.getElementById("topSimActions").innerHTML = btns;
         document.getElementById("botSimActions").innerHTML = btns;
       }
       renderSimBanners();
 
-      // Chapter Prev / Next
       if (isCurriculumDoc) {
         const prev = entryIdx > 0 ? CURRICULUM[entryIdx - 1] : null;
         const next = entryIdx < CURRICULUM.length - 1 ? CURRICULUM[entryIdx + 1] : null;
         document.getElementById("chapterNav").innerHTML =
-          (prev ? `<a class="chap-btn panel" href="learn.html?doc=${encodeURIComponent(prev.doc)}"><span class="chap-k">&larr; Previous Chapter</span><span class="chap-v">${esc(prev.title)}</span></a>` : `<div></div>`) +
-          (next ? `<a class="chap-btn next panel" href="learn.html?doc=${encodeURIComponent(next.doc)}"><span class="chap-k">Next Chapter &rarr;</span><span class="chap-v">${esc(next.title)}</span></a>` : `<div></div>`);
+          (prev ? `<a class="chap-btn panel" href="learn.html?doc=${encodeURIComponent(prev.doc)}"><span class="chap-k">Previous chapter</span><span class="chap-v">${esc(prev.title)}</span></a>` : `<div></div>`) +
+          (next ? `<a class="chap-btn next panel" href="learn.html?doc=${encodeURIComponent(next.doc)}"><span class="chap-k">Next chapter</span><span class="chap-v">${esc(next.title)}</span></a>` : `<div></div>`);
       } else {
         document.getElementById("chapterNav").innerHTML = "";
       }
 
-      // Fetch and render Markdown
       fetch(requestedDoc)
         .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); })
         .then(md => {
@@ -896,33 +938,31 @@
           const mdEl = document.getElementById("mdContent");
           mdEl.innerHTML = renderMarkdown(md);
 
-          // Build TOC
           const toc = document.getElementById("tocList");
           const headings = mdEl.querySelectorAll("h2, h3");
           toc.innerHTML = "";
-          headings.forEach(h => {
+          headings.forEach((h, idx) => {
             const li = document.createElement("li");
             const a = document.createElement("a");
             a.href = "#" + h.id;
             a.textContent = h.textContent;
             if (h.tagName === "H3") a.className = "sub";
+            if (idx === 0) a.classList.add("active");
             li.appendChild(a);
             toc.appendChild(li);
           });
         })
         .catch(() => {
-          document.getElementById("readTimeBadge").textContent = "Offline Preview";
+          document.getElementById("readTimeBadge").textContent = "Offline preview";
           document.getElementById("mdContent").innerHTML = `<h1>${esc(entry.title)}</h1><p>Serve this folder over HTTP (for example <code>python -m http.server</code>) to load <code>${esc(requestedDoc)}</code> inline, or launch the paired 3D visualisers above directly.</p>`;
         });
 
-      // Reading progress
       window.addEventListener("scroll", () => {
         const max = document.documentElement.scrollHeight - window.innerHeight;
         const pct = max > 0 ? Math.min(1, window.scrollY / max) : 0;
         document.getElementById("readProgress").style.transform = `scaleX(${pct.toFixed(4)})`;
       }, { passive: true });
 
-      // Theme toggle
       try {
         const savedTheme = localStorage.getItem("mhr140-theme");
         if (savedTheme === "light" || savedTheme === "dark") {
@@ -936,8 +976,12 @@
         tLbl.textContent = cur === "dark" ? "Light Mode" : "Dark Mode";
       }
       tBtn.addEventListener("click", () => {
-        const cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-        document.documentElement.setAttribute("data-theme", cur);
+        const html = document.documentElement;
+        const cur = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        html.setAttribute("data-theme-switching", "");
+        html.setAttribute("data-theme", cur);
+        void document.body.offsetHeight;
+        requestAnimationFrame(() => html.removeAttribute("data-theme-switching"));
         try { localStorage.setItem("mhr140-theme", cur); } catch (_) {}
         syncThemeBtn();
       });

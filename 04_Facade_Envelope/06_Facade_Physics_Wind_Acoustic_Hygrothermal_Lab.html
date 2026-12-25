@@ -16,13 +16,13 @@
 <style>
   :root,
   html[data-theme="light"] {
-    --bg: #F8F7F4;
+    --bg: #F5F4F0;
     --surface: #FFFFFF;
-    --surface-2: #F2F0EB;
+    --surface-2: #ECEAE3;
     --surface-solid: #FFFFFF;
     --canvas-bg: #FAF9F6;
-    --border: #E4E4E7;
-    --border-strong: #D4D4D8;
+    --border: #DCD8CE;
+    --border-strong: #BEB8AA;
     --ink: #18181B;
     --ink-2: #27272A;
     --muted: #52525B;
@@ -38,7 +38,7 @@
     --warn-soft: rgba(180, 83, 9, 0.10);
     --fail: #B91C1C;
     --fail-soft: rgba(185, 28, 28, 0.10);
-    --shadow: 0 1px 3px rgba(24, 24, 27, 0.05), 0 4px 14px rgba(24, 24, 27, 0.03);
+    --shadow: none;
     --svg-bg: #FFFFFF;
     --svg-grid: rgba(24, 24, 27, 0.08);
     --svg-axis: #A1A1AA;
@@ -64,13 +64,13 @@
   }
 
   html[data-theme="dark"] {
-    --bg: #111215;
-    --surface: #18191E;
-    --surface-2: #202229;
-    --surface-solid: #18191E;
+    --bg: #111314;
+    --surface: #181B1D;
+    --surface-2: #212528;
+    --surface-solid: #181B1D;
     --canvas-bg: #14151A;
-    --border: #2C2E37;
-    --border-strong: #3F424E;
+    --border: #2B3034;
+    --border-strong: #3E454B;
     --ink: #F4F4F5;
     --ink-2: #E4E4E7;
     --muted: #A1A1AA;
@@ -86,7 +86,7 @@
     --warn-soft: rgba(251, 191, 36, 0.14);
     --fail: #F87171;
     --fail-soft: rgba(248, 113, 113, 0.14);
-    --shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    --shadow: none;
     --svg-bg: #18191E;
     --svg-grid: rgba(255, 255, 255, 0.08);
     --svg-axis: #52525B;
@@ -125,8 +125,6 @@
 
   .ag-backdrop { display: none !important; }
   .panel, .card, .kpi, .arch-tut-box {
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
     background: var(--surface) !important;
     border: 1px solid var(--border) !important;
     box-shadow: var(--shadow) !important;

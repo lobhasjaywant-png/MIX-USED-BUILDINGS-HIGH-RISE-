@@ -11,15 +11,15 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root, [data-theme="light"] {
-      --bg: #F7F8F7;
-      --surface: rgba(255, 255, 255, 0.72);
-      --surface-solid: #ffffff;
-      --surface-2: rgba(255, 255, 255, 0.56);
+      --bg: #F5F4F0;
+      --surface: #FFFFFF;
+      --surface-solid: #FFFFFF;
+      --surface-2: #ECEAE3;
       --ink: #18181B;
       --muted: #52525B;
       --soft: #71717A;
-      --border: rgba(20, 25, 24, 0.10);
-      --border-strong: rgba(20, 25, 24, 0.22);
+      --border: #DCD8CE;
+      --border-strong: #BEB8AA;
       --accent: #0F5C54;
       --accent-tint: rgba(15, 92, 84, 0.10);
       --accent-border: rgba(15, 92, 84, 0.44);
@@ -41,15 +41,15 @@
     }
 
     [data-theme="dark"] {
-      --bg: #0F1314;
-      --surface: rgba(22, 24, 32, 0.72);
-      --surface-solid: #111114;
-      --surface-2: rgba(30, 33, 44, 0.78);
+      --bg: #111314;
+      --surface: #181B1D;
+      --surface-solid: #181B1D;
+      --surface-2: #212528;
       --ink: #fafafa;
       --muted: #b4b4bd;
       --soft: #9a9aa6;
-      --border: rgba(255, 255, 255, 0.14);
-      --border-strong: rgba(255, 255, 255, 0.28);
+      --border: #2B3034;
+      --border-strong: #3E454B;
       --accent: #2FA697;
       --accent-tint: rgba(47, 166, 151, 0.14);
       --accent-border: rgba(47, 166, 151, 0.48);
@@ -144,8 +144,6 @@
       border: 1px solid var(--border);
       color: var(--muted);
       white-space: nowrap;
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
     }
     .badge.focal {
       background: var(--accent-tint);
@@ -164,8 +162,6 @@
       border: 1px solid var(--border-strong);
       border-radius: 8px;
       background: var(--surface);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
       color: var(--ink);
       font-family: var(--font-mono);
       font-size: 0.79rem;
@@ -198,8 +194,6 @@
       border-radius: 10px;
       overflow: hidden;
       margin-bottom: 1.35rem;
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
     }
     .mhr-cell {
       background: var(--surface);
@@ -242,8 +236,6 @@
       border: 1px solid var(--border);
       border-radius: 8px;
       background: var(--surface);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
       color: var(--muted);
       font-family: var(--font-mono);
       font-size: 0.81rem;
@@ -295,8 +287,6 @@
 
     .panel {
       background: var(--surface);
-      backdrop-filter: blur(12px) saturate(135%);
-      -webkit-backdrop-filter: blur(12px) saturate(135%);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 1.35rem;
@@ -608,8 +598,6 @@
       pointer-events: none;
       z-index: 20;
       background: var(--lg-surface, var(--surface));
-      backdrop-filter: var(--lg-blur, blur(22px) saturate(185%));
-      -webkit-backdrop-filter: var(--lg-blur, blur(22px) saturate(185%));
       border: 1px solid var(--accent-border);
       border-radius: 12px;
       box-shadow: var(--lg-shadow, 0 12px 32px rgba(20, 25, 24, 0.14));
@@ -827,7 +815,7 @@ svg { max-width: 100%; height: auto; }
 }
 .arch-tut-box {
   border: 1px solid rgba(128,128,128,0.32); border-radius: 8px;
-  padding: 18px 20px; background: rgba(128,128,128,0.05);
+  padding: 18px 20px; background: var(--surface, #FFFFFF);
 }
 .arch-tut-head {
   display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
@@ -847,7 +835,7 @@ svg { max-width: 100%; height: auto; }
 }
 .arch-tut-fig {
   border: 1px solid rgba(128,128,128,0.28); border-radius: 6px; padding: 10px;
-  background: rgba(128,128,128,0.04); margin: 0;
+  background: var(--surface-2, #ECEAE3); margin: 0;
 }
 .arch-tut-fig svg { display: block; width: 100%; height: auto; }
 .arch-tut-figcap {
