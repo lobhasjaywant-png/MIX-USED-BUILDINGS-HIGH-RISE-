@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Strata India — Interactive Engineering Labs</title>
+<title>Plinth — Interactive Engineering Labs</title>
 <meta name="description" content="Launch 14 interactive 3D and 2D Indian high-rise engineering labs covering core stacking, outriggers, MEP, solar facades, and carbon.">
-<meta property="og:title" content="Strata India — Interactive Engineering Labs">
+<meta property="og:title" content="Plinth — Interactive Engineering Labs">
 <meta property="og:description" content="Direct access to 14 interactive high-rise architecture and engineering labs synced to your active tower.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="assets/og-card.png">
@@ -15,53 +15,53 @@
 <meta name="theme-color" content="#111314">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/antigravity-sim.css">
 <script src="assets/antigravity-sim.js" defer></script>
 <style>
   :root {
-    --bg: #F4F3EE;
-    --surface: #FFFFFF;
-    --surface-2: #EAE8E0;
-    --border: #DCD9CE;
-    --border-strong: #B8B3A4;
-    --text: #111314;
-    --muted: #575C5A;
-    --ink-btn: #111314;
+    --bg: #E5E6E2;
+    --surface: #F3F3F0;
+    --surface-2: #D8DAD4;
+    --border: #C4C7BF;
+    --border-strong: #8F948B;
+    --text: #111214;
+    --muted: #4C504B;
+    --ink-btn: #111214;
     --ink-btn-hover: #262A2D;
-    --ink-btn-text: #F7F6F2;
-    --accent: #0F5C54;
-    --accent-hover: #0B4640;
+    --ink-btn-text: #F3F3F0;
+    --accent: #C4311D;
+    --accent-hover: #9E2414;
     --accent-ink: #FFFFFF;
-    --accent-soft: #E2EFEA;
-    --brass: #9A6628;
+    --accent-soft: #F6DFDB;
+    --brass: #A65E1E;
     --radius-ctrl: 4px;
     --radius-panel: 4px;
-    --font-display: 'Space Grotesk', system-ui, sans-serif;
+    --font-display: 'Barlow Condensed', system-ui, sans-serif;
     --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
-    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
     --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-    --lg-btn-active: #111314;
-    --lg-btn-active-ink: #F7F6F2;
+    --lg-btn-active: #111214;
+    --lg-btn-active-ink: #F3F3F0;
   }
   html[data-theme="dark"] {
-    --bg: #0C0E10;
-    --surface: #14171A;
-    --surface-2: #1C2024;
-    --border: #262B30;
-    --border-strong: #3A4149;
-    --text: #F2F1EC;
-    --muted: #949C99;
-    --ink-btn: #F2F1EC;
-    --ink-btn-hover: #DCD9CE;
-    --ink-btn-text: #0C0E10;
-    --accent: #2FA697;
+    --bg: #0B1218;
+    --surface: #111B24;
+    --surface-2: #182532;
+    --border: #233344;
+    --border-strong: #374E66;
+    --text: #EDF1F4;
+    --muted: #8FA2B2;
+    --ink-btn: #EDF1F4;
+    --ink-btn-hover: #C4C7BF;
+    --ink-btn-text: #0B1218;
+    --accent: #E85A47;
     --accent-hover: #258A7E;
-    --accent-ink: #0C0E10;
-    --accent-soft: #132C2A;
-    --brass: #D4A15A;
-    --lg-btn-active: #F2F1EC;
-    --lg-btn-active-ink: #0C0E10;
+    --accent-ink: #0B1218;
+    --accent-soft: #2D191A;
+    --brass: #E2A24B;
+    --lg-btn-active: #EDF1F4;
+    --lg-btn-active-ink: #0B1218;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -103,7 +103,7 @@
     width: 28px;
     height: 28px;
     border-radius: var(--radius-ctrl);
-    background: #111314;
+    background: #111214;
     border: 1px solid #2A2F34;
     display: grid;
     place-items: center;
@@ -190,7 +190,7 @@
     font-family: var(--font-display);
     font-size: clamp(2.15rem, 3.8vw, 3.15rem);
     font-weight: 700;
-    letter-spacing: -0.045em;
+    letter-spacing: -0.015em; text-transform: uppercase;
     line-height: 1.02;
   }
   .head-sub {
@@ -395,7 +395,7 @@
   <header class="nav-wrap">
     <a class="brand" href="index.html">
       <div class="brand-mark" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><rect x="4" y="17" width="16" height="2.8" rx="0.6" fill="#F7F6F2"/><rect x="6" y="12.2" width="12" height="2.8" rx="0.6" fill="#F7F6F2" fill-opacity="0.78"/><rect x="8" y="7.4" width="8.5" height="2.8" rx="0.6" fill="#2FA697"/><rect x="9.5" y="2.8" width="6" height="2.8" rx="0.6" fill="#F7F6F2"/></svg></div>
-      <div class="brand-text"><span class="brand-name">Strata India</span><span class="brand-tag">High-Rise Feasibility &amp; Tectonics</span></div>
+      <div class="brand-text"><span class="brand-name">PLINTH</span><span class="brand-tag">High-Rise Feasibility &amp; Tectonics</span></div>
     </a>
     <nav class="nav-links" aria-label="Primary">
       <a class="nav-link" href="index.html">Overview</a>

@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Strata India — Spatial Design Studio &amp; 3D Massing Workbench</title>
+<title>Plinth — Spatial Design Studio &amp; 3D Massing Workbench</title>
 <meta name="description" content="Design a mixed-use high-rise for 11 Indian cities, upload CAD/IFC/3DM models, run NBC 2016, IS 16700:2023 &amp; ECSBC 2024 checks, and export IFC, GLB, OBJ, DXF, SVG, CSV, and PDF dossiers.">
-<meta property="og:title" content="Strata India — Mixed-Use High-Rise Creation Studio">
+<meta property="og:title" content="Plinth — Mixed-Use High-Rise Creation Studio">
 <meta property="og:description" content="Parametric Indian high-rise feasibility, Harness² optimization, CAD/BIM import &amp; IFC/GLB/DXF/PDF export.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="assets/og-card.png">
@@ -15,7 +15,7 @@
 <meta name="theme-color" content="#0F5C54">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/antigravity-sim.css">
 <script src="assets/strata-engine.js"></script>
 <script src="assets/antigravity-sim.js" defer></script>
@@ -27,24 +27,24 @@
      ===================================================================== */
   :root,
   html[data-theme="light"] {
-    --bg: #F4F3EE;
-    --surface: #FFFFFF;
-    --surface-2: #EAE8E0;
+    --bg: #E5E6E2;
+    --surface: #F3F3F0;
+    --surface-2: #D8DAD4;
     --surface-solid: #FFFFFF;
     --canvas-bg: #E8E5DC;
     --canvas-radial: #F4F2EC;
-    --border: #DCD9CE;
-    --border-strong: #B8B3A4;
-    --text: #111314;
-    --muted: #575C5A;
-    --ink-btn: #111314;
+    --border: #C4C7BF;
+    --border-strong: #8F948B;
+    --text: #111214;
+    --muted: #4C504B;
+    --ink-btn: #111214;
     --ink-btn-hover: #25292B;
-    --ink-btn-text: #F7F6F2;
-    --accent: #0F5C54;
-    --accent-hover: #0B4640;
+    --ink-btn-text: #F3F3F0;
+    --accent: #C4311D;
+    --accent-hover: #9E2414;
     --accent-ink: #FFFFFF;
-    --accent-soft: #E2EFEA;
-    --brass: #9A6628;
+    --accent-soft: #F6DFDB;
+    --brass: #A65E1E;
     --brass-soft: #F3EADC;
     --pass: #15693F; --pass-bg: #E6F4EC; --pass-border: #B3DBC4;
     --warn: #9A5608; --warn-bg: #FAF1DF; --warn-border: #E5CAA0;
@@ -52,49 +52,49 @@
     --radius-ctrl: 4px;
     --radius-panel: 6px;
     --shadow-popover: 0 2px 8px rgba(17, 19, 20, 0.10);
-    --font-display: 'Space Grotesk', system-ui, sans-serif;
+    --font-display: 'Barlow Condensed', system-ui, sans-serif;
     --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
-    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
     --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 
     /* Align shared antigravity-sim.css button/active tokens to obsidian ink */
     --lg-btn-bg: #FFFFFF;
-    --lg-btn-active: #111314;
-    --lg-btn-active-ink: #F7F6F2;
-    --lg-border: #DCD9CE;
-    --lg-border-hi: #B8B3A4;
+    --lg-btn-active: #111214;
+    --lg-btn-active-ink: #F3F3F0;
+    --lg-border: #C4C7BF;
+    --lg-border-hi: #8F948B;
   }
 
   html[data-theme="dark"] {
-    --bg: #0C0E10;
-    --surface: #14171A;
-    --surface-2: #1C2024;
-    --surface-solid: #14171A;
+    --bg: #0B1218;
+    --surface: #111B24;
+    --surface-2: #182532;
+    --surface-solid: #111B24;
     --canvas-bg: #0D1013;
     --canvas-radial: #1B2127;
-    --border: #262B30;
-    --border-strong: #3A4149;
-    --text: #F2F1EC;
-    --muted: #949C99;
-    --ink-btn: #F2F1EC;
+    --border: #233344;
+    --border-strong: #374E66;
+    --text: #EDF1F4;
+    --muted: #8FA2B2;
+    --ink-btn: #EDF1F4;
     --ink-btn-hover: #DCDAD2;
-    --ink-btn-text: #0C0E10;
-    --accent: #2FA697;
+    --ink-btn-text: #0B1218;
+    --accent: #E85A47;
     --accent-hover: #258A7E;
-    --accent-ink: #0C0E10;
-    --accent-soft: #132C2A;
-    --brass: #D4A15A;
+    --accent-ink: #0B1218;
+    --accent-soft: #2D191A;
+    --brass: #E2A24B;
     --brass-soft: #2A2319;
     --pass: #34D399; --pass-bg: #11261E; --pass-border: #1F4A39;
     --warn: #FBBF24; --warn-bg: #292011; --warn-border: #4D3D1C;
     --fail: #F87171; --fail-bg: #2C1618; --fail-border: #59262A;
     --shadow-popover: 0 4px 14px rgba(0, 0, 0, 0.48);
 
-    --lg-btn-bg: #1C2024;
-    --lg-btn-active: #F2F1EC;
-    --lg-btn-active-ink: #0C0E10;
-    --lg-border: #262B30;
-    --lg-border-hi: #3A4149;
+    --lg-btn-bg: #182532;
+    --lg-btn-active: #EDF1F4;
+    --lg-btn-active-ink: #0B1218;
+    --lg-border: #233344;
+    --lg-border-hi: #374E66;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -1035,20 +1035,20 @@
      ===================================================================== */
   .print-dossier { display: none; }
   @media print {
-    body { background: #FFFFFF !important; color: #111314 !important; font-size: 10.5pt; }
+    body { background: #FFFFFF !important; color: #111214 !important; font-size: 10.5pt; }
     .ag-backdrop, .cad-topbar, .cad-workspace, .lg-back-bar, .lg-guide-bar, .ag-skip-link { display: none !important; }
-    .print-dossier { display: block !important; max-width: 100%; padding: 0; color: #111314; }
-    .pd-header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #111314; padding-bottom: 10px; margin-bottom: 14px; }
-    .pd-title { font-family: 'Space Grotesk', sans-serif; font-size: 18pt; font-weight: 700; color: #111314; }
-    .pd-stamp { font-family: 'JetBrains Mono', monospace; font-size: 8.5pt; font-weight: 600; color: #0F5C54; border: 1.5px solid #0F5C54; padding: 4px 8px; border-radius: 4px; text-transform: uppercase; }
+    .print-dossier { display: block !important; max-width: 100%; padding: 0; color: #111214; }
+    .pd-header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #111214; padding-bottom: 10px; margin-bottom: 14px; }
+    .pd-title { font-family: 'Barlow Condensed', sans-serif; font-size: 18pt; font-weight: 700; color: #111214; }
+    .pd-stamp { font-family: 'IBM Plex Mono', monospace; font-size: 8.5pt; font-weight: 600; color: #C4311D; border: 1.5px solid #C4311D; padding: 4px 8px; border-radius: 4px; text-transform: uppercase; }
     .pd-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
-    .pd-box { border: 1px solid #DCD9CE; border-radius: 4px; padding: 10px; break-inside: avoid; }
-    .pd-box h3 { font-family: 'JetBrains Mono', monospace; font-size: 8.5pt; text-transform: uppercase; color: #0F5C54; margin-bottom: 6px; }
+    .pd-box { border: 1px solid #C4C7BF; border-radius: 4px; padding: 10px; break-inside: avoid; }
+    .pd-box h3 { font-family: 'IBM Plex Mono', monospace; font-size: 8.5pt; text-transform: uppercase; color: #C4311D; margin-bottom: 6px; }
     .pd-table { width: 100%; border-collapse: collapse; font-size: 9pt; }
-    .pd-table th, .pd-table td { text-align: left; padding: 4px 6px; border-bottom: 1px solid #EAE8E0; }
-    .pd-table th { font-family: 'JetBrains Mono', monospace; font-size: 8pt; color: #575C5A; }
-    .pd-svg-wrap { border: 1px solid #DCD9CE; border-radius: 4px; padding: 8px; margin-bottom: 12px; text-align: center; break-inside: avoid; }
-    .pd-foot { font-family: 'JetBrains Mono', monospace; font-size: 7.5pt; color: #575C5A; border-top: 1px solid #DCD9CE; padding-top: 8px; margin-top: 10px; }
+    .pd-table th, .pd-table td { text-align: left; padding: 4px 6px; border-bottom: 1px solid #D8DAD4; }
+    .pd-table th { font-family: 'IBM Plex Mono', monospace; font-size: 8pt; color: #4C504B; }
+    .pd-svg-wrap { border: 1px solid #C4C7BF; border-radius: 4px; padding: 8px; margin-bottom: 12px; text-align: center; break-inside: avoid; }
+    .pd-foot { font-family: 'IBM Plex Mono', monospace; font-size: 7.5pt; color: #4C504B; border-top: 1px solid #C4C7BF; padding-top: 8px; margin-top: 10px; }
   }
 </style>
 </head>
@@ -1068,7 +1068,7 @@
         </svg>
       </div>
       <div>
-        <span class="brand-name">Strata India</span>
+        <span class="brand-name">PLINTH</span>
         <span class="brand-sub">SPATIAL CAD WORKBENCH</span>
       </div>
     </a>
@@ -1442,6 +1442,12 @@
       </aside>
 
       <!-- Minimal Legend & Hover Pill (above bottom dock) -->
+      <div class="vp-elev-gates" id="vpElevGates" aria-hidden="true" style="position:absolute;left:12px;bottom:102px;z-index:5;display:flex;flex-direction:column;gap:4px;pointer-events:none;font-family:var(--font-mono);font-size:0.62rem;color:var(--muted);border-left:1.5px solid var(--border-strong);padding-left:7px;">
+        <span data-gate="150">+150 m IS 16700 WIND TUNNEL</span>
+        <span data-gate="70">+70 m HRC / OUTRIGGER GATE</span>
+        <span data-gate="24">+24 m NBC REFUGE START</span>
+        <span style="color:var(--accent);font-weight:700;">0.0 m PLINTH DATUM</span>
+      </div>
       <div class="vp-legend" id="vpLegend">
         <span><i class="leg-dot" style="background:#0F5C54"></i>Core / 6 m Loop</span>
         <span><i class="leg-dot" style="background:#C49A6C"></i>Podium</span>
@@ -2277,7 +2283,7 @@ function makeNorthCompass(isDark) {
     cv.width = 64; cv.height = 64;
     const ctx = cv.getContext("2d");
     ctx.fillStyle = isDark ? "#F2F1EC" : "#111314";
-    ctx.font = "700 44px 'JetBrains Mono', monospace";
+    ctx.font = "700 44px 'IBM Plex Mono', monospace";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     ctx.fillText("N", 32, 34);
@@ -2374,10 +2380,19 @@ function rebuild3D(m) {
   const tex = getArchitecturalTextures(isDark);
 
   // Studio Infinity Fog & Ground Sweep Plane
-  const fogHex = isDark ? 0x0E1114 : 0xE8E5DC;
+  const fogHex = isDark ? 0x0B1218 : 0xD8DAD4;
   scene.fog = new THREE.Fog(fogHex, 62, 185);
   if (studioSweep) {
     studioSweep.material.color.setHex(fogHex);
+  }
+  const gateBox = document.getElementById("vpElevGates");
+  if (gateBox) {
+    gateBox.querySelectorAll("[data-gate]").forEach(el => {
+      const lim = Number(el.dataset.gate);
+      const crossed = m.crownH > lim;
+      el.style.color = crossed ? "var(--accent)" : "var(--muted)";
+      el.style.fontWeight = crossed ? "700" : "500";
+    });
   }
 
   // Crisp Architectural Crease Outline Material (Rhino Technical / Forma feel)
@@ -4378,7 +4393,7 @@ function populatePrintDossier(m = computeMetrics(state)) {
         </tbody>
       </table>
     </div>
-    <div class="pd-foot">Generated locally by Strata India Workbench · Preliminary architectural feasibility concept only — verify statutory submissions with licensed structural, MEP, and fire engineers and local municipal DCRs.</div>
+    <div class="pd-foot">Generated locally by Plinth Workbench · Preliminary architectural feasibility concept only — verify statutory submissions with licensed structural, MEP, and fire engineers and local municipal DCRs.</div>
   `;
 }
 

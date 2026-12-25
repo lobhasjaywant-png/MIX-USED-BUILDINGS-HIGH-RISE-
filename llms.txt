@@ -1,4 +1,4 @@
-# Strata India — Mixed-Use High-Rise Feasibility Workbench
+# Plinth — Indian Mixed-Use High-Rise Feasibility & Sanction Workbench
 
 > Zero-backend, browser-based architectural and engineering workbench for testing mixed-use high-rise feasibility across 11 Indian cities before drawing CAD sheets.
 

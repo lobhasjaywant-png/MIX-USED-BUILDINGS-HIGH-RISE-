@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Strata India — Check If Your High-Rise Legally Fits Before You Draw</title>
+<title>Plinth — Check If Your High-Rise Legally Fits Before You Draw</title>
 <meta name="description" content="Test if your mixed-use high-rise legally fits an Indian city plot — floors, fire access, parking, sellable area, cost, and carbon — before drawing a single CAD sheet.">
-<meta property="og:title" content="Strata India — High-Rise Feasibility Made Plain &amp; Visual">
+<meta property="og:title" content="Plinth — High-Rise Feasibility Made Plain &amp; Visual">
 <meta property="og:description" content="Pick an Indian city, plot size, and floors to get instant legal pass/fail checks, sellable area, estimated cost in ₹ Cr, and downloadable DXF, IFC, GLB, and PDF dossiers.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="assets/og-card.png">
@@ -15,7 +15,7 @@
 {
   "@context": "https://schema.org",
   "@type": "WebApplication",
-  "name": "Strata India",
+  "name": "Plinth",
   "description": "Zero-backend mixed-use high-rise feasibility and Indian building code workbench covering 11 cities (NBC 2016, IS 16700:2023, IS 875 Amd 2, IS 1893:2016, ECSBC 2024, CEA v21.0, EN 15978).",
   "url": "https://lobhasjaywant-png.github.io/MIX-USED-BUILDINGS-HIGH-RISE-/",
   "applicationCategory": "DesignApplication",
@@ -28,56 +28,56 @@
 <meta name="theme-color" content="#111314">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/antigravity-sim.css">
 <script src="assets/strata-engine.js"></script>
 <script src="assets/antigravity-sim.js" defer></script>
 <style>
   :root {
-    --bg: #F4F3EE;
-    --surface: #FFFFFF;
-    --surface-2: #EAE8E0;
-    --border: #DCD9CE;
-    --border-strong: #B8B3A4;
-    --text: #111314;
-    --muted: #575C5A;
-    --ink-btn: #111314;
+    --bg: #E5E6E2;
+    --surface: #F3F3F0;
+    --surface-2: #D8DAD4;
+    --border: #C4C7BF;
+    --border-strong: #8F948B;
+    --text: #111214;
+    --muted: #4C504B;
+    --ink-btn: #111214;
     --ink-btn-hover: #262A2C;
-    --ink-btn-text: #F7F6F2;
-    --accent: #0F5C54;
-    --accent-soft: #E2EFEA;
-    --brass: #9A6628;
+    --ink-btn-text: #F3F3F0;
+    --accent: #C4311D;
+    --accent-soft: #F6DFDB;
+    --brass: #A65E1E;
 
-    --lg-btn-active: #111314;
-    --lg-btn-active-ink: #F7F6F2;
-    --ag-bg: #F4F3EE;
+    --lg-btn-active: #111214;
+    --lg-btn-active-ink: #F3F3F0;
+    --ag-bg: #E5E6E2;
 
     --radius-ctrl: 3px;
     --radius-panel: 4px;
     --shadow-popover: 0 2px 10px rgba(17, 19, 20, 0.08);
-    --font-display: 'Space Grotesk', system-ui, sans-serif;
+    --font-display: 'Barlow Condensed', system-ui, sans-serif;
     --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
-    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
     --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   }
   html[data-theme="dark"] {
-    --bg: #0C0E10;
-    --surface: #14171A;
-    --surface-2: #1C2024;
-    --border: #262B30;
-    --border-strong: #3A4149;
-    --text: #F2F1EC;
-    --muted: #949C99;
-    --ink-btn: #F2F1EC;
+    --bg: #0B1218;
+    --surface: #111B24;
+    --surface-2: #182532;
+    --border: #233344;
+    --border-strong: #374E66;
+    --text: #EDF1F4;
+    --muted: #8FA2B2;
+    --ink-btn: #EDF1F4;
     --ink-btn-hover: #DCDAD2;
-    --ink-btn-text: #0C0E10;
-    --accent: #2FA697;
-    --accent-soft: #132C2A;
-    --brass: #D4A15A;
+    --ink-btn-text: #0B1218;
+    --accent: #E85A47;
+    --accent-soft: #2D191A;
+    --brass: #E2A24B;
 
-    --lg-btn-active: #F2F1EC;
-    --lg-btn-active-ink: #0C0E10;
-    --ag-bg: #0C0E10;
+    --lg-btn-active: #EDF1F4;
+    --lg-btn-active-ink: #0B1218;
+    --ag-bg: #0B1218;
     --shadow-popover: 0 4px 16px rgba(0, 0, 0, 0.45);
   }
   html[data-theme-switching],
@@ -321,7 +321,7 @@
     font-size: clamp(2.6rem, 4.8vw, 4.35rem);
     font-weight: 700;
     line-height: 0.98;
-    letter-spacing: -0.045em;
+    letter-spacing: -0.015em; text-transform: uppercase;
     color: var(--text);
     max-width: 13ch;
     text-wrap: balance;
@@ -543,11 +543,50 @@
   }
   .elev-ruler .datum-gl {
     color: var(--accent);
-    font-weight: 600;
+    font-weight: 700;
   }
   .elev-ruler .datum-gl::before {
     background: var(--accent);
-    width: 7px;
+    width: 10px;
+  }
+  .stat-cutline {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    z-index: 4;
+    pointer-events: none;
+    border-top: 1px dashed rgba(196, 49, 29, 0.42);
+    display: flex;
+    justify-content: flex-end;
+  }
+  html[data-theme="dark"] .stat-cutline { border-top-color: rgba(232, 90, 71, 0.48); }
+  .stat-cutline span {
+    font-family: var(--font-mono);
+    font-size: 0.61rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--surface-2);
+    padding: 1px 5px;
+    margin-top: -8px;
+  }
+  .hero-lead, .index-desc { font-family: 'Newsreader', Georgia, serif; }
+  .sanction-stamp {
+    display: inline-flex;
+    align-self: flex-start;
+    width: fit-content;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 9px;
+    border: 1.5px solid var(--accent);
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
   }
   .stage-bottom-cue {
     position: absolute;
@@ -1047,7 +1086,7 @@
         <rect x="8.5" y="15.5" width="15" height="4" rx="0.5" fill="#F4F3EE" fill-opacity="0.88"/>
         <rect x="5.5" y="21" width="21" height="4.8" rx="0.7" fill="#F4F3EE"/>
       </svg>
-      <span class="brand-name">Strata India</span>
+      <span class="brand-name">PLINTH</span>
       <span class="brand-sep" aria-hidden="true"></span>
       <span class="brand-sub">High-Rise Workbench</span>
     </a>
@@ -1076,13 +1115,13 @@
 <main id="top">
   <section class="hero" aria-label="Overview">
     <div class="hero-copy">
-      <div class="hero-eyebrow">
+      <div class="sanction-stamp">
         <span class="status-dot" aria-hidden="true"></span>
-        <span>11 Indian Cities · Local Browser Engine · Free</span>
+        <span>Plinth Check · 11 Indian Cities · Free</span>
       </div>
       <h1>Know if your high-rise fits before you draw.</h1>
       <p class="hero-lead">Test if your mixed-use high-rise legally fits an Indian city plot — floors, fire access, parking, sellable area, cost, and carbon — before drawing a single CAD sheet.</p>
-      <p class="hero-sub">Built for architects, developers, and beginners. Start from a blank plot in 60 seconds, or drop <code>.dxf</code>, <code>.ifc</code>, <code>.3dm</code>, or <code>.glb</code> geometry to run live Indian code checks.</p>
+      <p class="hero-sub">Built for both Indian architects checking real plots and students learning how tall buildings work. Start from a blank plot in 60 seconds, or drop <code>.dxf</code>, <code>.ifc</code>, <code>.3dm</code>, or <code>.glb</code> geometry to run live municipal scrutiny.</p>
 
       <div class="hero-cta">
         <a class="btn primary" id="heroPrimaryCta" href="studio.html">Check my building</a>
@@ -1128,11 +1167,14 @@
           <button class="btn" id="flatBtn" type="button" onclick="toggleFlat()" title="Switch between isometric maquette and top-down site plan">Plan</button>
         </div>
 
+        <div class="stat-cutline" style="top:39%;left:82px;" aria-hidden="true"><span>+70 m HRC Gate</span></div>
+        <div class="stat-cutline" style="top:73%;left:96px;" aria-hidden="true"><span>0.0 m Plinth Datum</span></div>
+
         <div class="elev-ruler" aria-hidden="true">
           <span id="rulerTop">+131.0 m</span>
           <span id="rulerMid">+72.1 m</span>
           <span id="rulerLow">+19.2 m</span>
-          <span class="datum-gl">0.0 m GL</span>
+          <span class="datum-gl">0.0 m PLINTH</span>
           <span id="rulerBase">-13.1 m B3</span>
         </div>
 
@@ -1269,7 +1311,7 @@
 </main>
 
 <footer>
-  <div>Strata India · Open Mixed-Use High-Rise Feasibility Workbench · <a href="privacy.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">Privacy &amp; Data</a></div>
+  <div>Plinth · Open Mixed-Use High-Rise Feasibility Workbench · <a href="privacy.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">Privacy &amp; Data</a></div>
   <div id="footerStandards">NBC 2016 · ECSBC 2024 · IS 875 (Amd 2) / 1893:2016 / 16700:2023 · CEA v21.0 · EN 15978</div>
 </footer>
 

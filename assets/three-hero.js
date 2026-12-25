@@ -319,7 +319,7 @@ async function initThreeHero() {
 
   const fill = new THREE.DirectionalLight(0xCCE0DD, 0.60);
   fill.position.set(-18, 14, -12);
-  const rim = new THREE.DirectionalLight(0xF4F3EE, 0.42);
+  const rim = new THREE.DirectionalLight(0xE5E6E2, 0.42);
   rim.position.set(-4, 18, -22);
   scene.add(hemi, key, fill, rim);
 
@@ -349,21 +349,21 @@ async function initThreeHero() {
     colonnade: new THREE.MeshStandardMaterial({ color: 0xF2EFE8, roughness: 0.72, metalness: 0.04 }),
     transfer: new THREE.MeshStandardMaterial({ color: 0x9A6628, roughness: 0.44, metalness: 0.38 }),
     trussSteel: new THREE.MeshStandardMaterial({ color: 0x3D2912, roughness: 0.40, metalness: 0.56 }),
-    skyBand: new THREE.MeshStandardMaterial({ color: 0x0F5C54, roughness: 0.38, metalness: 0.24 }),
+    skyBand: new THREE.MeshStandardMaterial({ color: 0x1A6B42, roughness: 0.38, metalness: 0.24 }),
     skyGlass: new THREE.MeshStandardMaterial({ color: 0x132C2A, roughness: 0.22, metalness: 0.44 }),
     outrigger: new THREE.MeshStandardMaterial({ color: 0xD4A15A, roughness: 0.36, metalness: 0.56 }),
     crown: new THREE.MeshStandardMaterial({ color: 0xDAD7CE, roughness: 0.66, metalness: 0.10 }),
     solar: new THREE.MeshStandardMaterial({ color: 0x1A3433, roughness: 0.24, metalness: 0.62 }),
     baseWall: new THREE.MeshStandardMaterial({ color: 0x525A5D, roughness: 0.86, metalness: 0.05 }),
     baseSlab: new THREE.MeshStandardMaterial({ color: 0x7A8386, roughness: 0.80, metalness: 0.05 }),
-    core: new THREE.MeshStandardMaterial({ color: 0x0F5C54, roughness: 0.64, metalness: 0.10 }),
+    core: new THREE.MeshStandardMaterial({ color: 0x1A6B42, roughness: 0.64, metalness: 0.10 }),
     plinth: new THREE.MeshStandardMaterial({ color: 0xDCD9CE, roughness: 0.94, metalness: 0.0 }),
     plinthBorder: new THREE.LineBasicMaterial({ color: 0x575C5A, transparent: true, opacity: 0.68 }),
     road: new THREE.MeshStandardMaterial({ color: 0xFFFFFF, map: textures.roadLight, roughness: 0.92, metalness: 0.0 }),
     sidewalk: new THREE.MeshStandardMaterial({ color: 0xCECAC0, roughness: 0.90, metalness: 0.0 }),
-    fireLoop: new THREE.MeshStandardMaterial({ color: 0x0F5C54, roughness: 0.68, metalness: 0.05, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 }),
+    fireLoop: new THREE.MeshStandardMaterial({ color: 0x1A6B42, roughness: 0.68, metalness: 0.05, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 }),
     fireTruckBody: new THREE.MeshStandardMaterial({ color: 0xB42318, roughness: 0.36, metalness: 0.24 }),
-    fireTruckCab: new THREE.MeshStandardMaterial({ color: 0xF4F3EE, roughness: 0.32, metalness: 0.12 }),
+    fireTruckCab: new THREE.MeshStandardMaterial({ color: 0xE5E6E2, roughness: 0.32, metalness: 0.12 }),
     context: new THREE.MeshStandardMaterial({ color: 0xCECBC2, roughness: 0.94, metalness: 0.0, transparent: true, opacity: 0.46, depthWrite: false }),
     contextEdge: new THREE.LineBasicMaterial({ color: 0x6F7370, transparent: true, opacity: 0.36 })
   };
@@ -806,7 +806,7 @@ async function initThreeHero() {
     const sBandM = tierMat(mats.skyBand, t4Mats, "skyBand");
     const sGlassM = tierMat(mats.skyGlass, t4Mats, "skyGlass");
     const sOutM = tierMat(mats.outrigger, t4Mats, "outrigger");
-    const sEdgeM = new THREE.LineBasicMaterial({ color: 0x0F5C54, transparent: true, opacity: 0.56 });
+    const sEdgeM = new THREE.LineBasicMaterial({ color: 0x1A6B42, transparent: true, opacity: 0.56 });
     const skyCore = new THREE.Mesh(new THREE.BoxGeometry(twrW * 0.88, skyH - 0.12, twrD * 0.88), sGlassM);
     addEdges(skyCore, sEdgeM);
     grp4.add(skyCore);
@@ -895,7 +895,7 @@ async function initThreeHero() {
     isDarkTheme = document.documentElement.getAttribute("data-theme") === "dark";
 
     // Studio lighting & horizon fog synchronized to Obsidian Studio vs Architectural Stone
-    stageFog.color.setHex(isDarkTheme ? 0x14171A : 0xEAE8E0);
+    stageFog.color.setHex(isDarkTheme ? 0x111B24 : 0xEAE8E0);
     hemi.color.setHex(isDarkTheme ? 0x9BB8B4 : 0xFAF9F5);
     hemi.groundColor.setHex(isDarkTheme ? 0x181C20 : 0x8D9490);
     hemi.intensity = isDarkTheme ? 1.05 : 0.96;
@@ -903,7 +903,7 @@ async function initThreeHero() {
     key.intensity = isDarkTheme ? 1.48 : 1.52;
     fill.color.setHex(isDarkTheme ? 0x42B8A8 : 0xCCE0DD);
     fill.intensity = isDarkTheme ? 0.62 : 0.60;
-    rim.color.setHex(isDarkTheme ? 0x8EDCD2 : 0xF4F3EE);
+    rim.color.setHex(isDarkTheme ? 0x8EDCD2 : 0xE5E6E2);
     rim.intensity = isDarkTheme ? 0.66 : 0.42;
     shadowPlaneMat.opacity = isDarkTheme ? 0.36 : 0.16;
 
@@ -915,8 +915,8 @@ async function initThreeHero() {
     mats.context.color.setHex(isDarkTheme ? 0x252B30 : 0xCECBC2);
     mats.context.opacity = isDarkTheme ? 0.48 : 0.44;
     mats.contextEdge.color.setHex(isDarkTheme ? 0x4A545C : 0x6F7370);
-    mats.fireLoop.color.setHex(!lastRuleOk ? 0xB42318 : (isDarkTheme ? 0x2FA697 : 0x0F5C54));
-    mats.core.color.setHex(isDarkTheme ? 0x2FA697 : 0x0F5C54);
+    mats.fireLoop.color.setHex(!lastRuleOk ? 0xB42318 : (isDarkTheme ? 0x34C77B : 0x1A6B42));
+    mats.core.color.setHex(isDarkTheme ? 0x34C77B : 0x1A6B42);
     mats.slabEdge.color.setHex(isDarkTheme ? 0x8EA39F : 0x2A3230);
 
     // Swap procedural curtain-wall & travertine textures across live cloned tier materials
@@ -929,12 +929,12 @@ async function initThreeHero() {
         else if (k === "podiumWall") { m.map = isDarkTheme ? textures.podiumDark : textures.podiumLight; m.needsUpdate = true; }
         else if (k === "colonnade") { m.color.setHex(isDarkTheme ? 0x444B50 : 0xF2EFE8); }
         else if (k === "crown") { m.color.setHex(isDarkTheme ? 0x485056 : 0xDAD7CE); }
-        else if (k === "skyBand") { m.color.setHex(isDarkTheme ? 0x2FA697 : 0x0F5C54); }
+        else if (k === "skyBand") { m.color.setHex(isDarkTheme ? 0x34C77B : 0x1A6B42); }
         else if (k === "transfer") { m.color.setHex(isDarkTheme ? 0xC9954E : 0x9A6628); }
       });
       if (t.edgeMat) {
         if (t.idx === 4) {
-          t.edgeMat.color.setHex(isDarkTheme ? 0x2FA697 : 0x0F5C54);
+          t.edgeMat.color.setHex(isDarkTheme ? 0x34C77B : 0x1A6B42);
           t.edgeMat.opacity = isDarkTheme ? 0.62 : 0.56;
         } else if (t.idx === 2) {
           t.edgeMat.color.setHex(isDarkTheme ? 0xD4A15A : 0x3D2912);
@@ -1082,7 +1082,7 @@ async function initThreeHero() {
   dist = targetDist;
   target.set(currentTargetX, targetY, currentTargetZ);
 
-  const emissiveHover = new THREE.Color(0x0F5C54);
+  const emissiveHover = new THREE.Color(0x1A6B42);
   const emissiveSelect = new THREE.Color(0x9A6628);
   const emissiveNone = new THREE.Color(0x000000);
 
@@ -1101,7 +1101,7 @@ async function initThreeHero() {
     target.y += ((targetY + explodeCur * 1.25) - target.y) * 0.12;
     target.z += (currentTargetZ - target.z) * 0.12;
 
-    emissiveHover.setHex(isDarkTheme ? 0x2FA697 : 0x0F5C54);
+    emissiveHover.setHex(isDarkTheme ? 0x34C77B : 0x1A6B42);
     emissiveSelect.setHex(isDarkTheme ? 0xD4A15A : 0x9A6628);
 
     tiers.forEach((t) => {

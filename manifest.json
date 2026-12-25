@@ -1,12 +1,17 @@
 {
-  "name": "Strata India — Mixed-Use High-Rise Studio",
-  "short_name": "Strata India",
-  "description": "Parametric Indian high-rise studio, 11-city feasibility calculator, 8-chapter guided course, and interactive engineering labs.",
+  "name": "Plinth — Indian High-Rise Feasibility & Sanction Workbench",
+  "short_name": "Plinth",
+  "description": "Elevation-first mixed-use high-rise feasibility studio and architectural learning workbench across 11 Indian cities.",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#0F1314",
-  "theme_color": "#0F5C54",
+  "background_color": "#E5E6E2",
+  "theme_color": "#111214",
   "icons": [
+    {
+      "src": "assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
     {
       "src": "assets/og-card.png",
       "sizes": "1200x630",

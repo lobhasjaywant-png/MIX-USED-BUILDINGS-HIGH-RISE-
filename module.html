@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Strata India — 8-Chapter Guided Course &amp; Live 3D Labs</title>
+  <title>Plinth — 8-Chapter Guided Course &amp; Live 3D Labs</title>
   <meta name="description" content="8-chapter interactive Indian high-rise architecture course pairing plain-English steps, editorial diagrams, and live 3D engineering visualisers." />
-  <meta property="og:title" content="Strata India — 8-Chapter Guided High-Rise Course" />
+  <meta property="og:title" content="Plinth — 8-Chapter Guided High-Rise Course" />
   <meta property="og:description" content="Learn Indian high-rise site rules, core geometry, outriggers, MEP, facades, and carbon hands-on." />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="assets/og-card.png" />
@@ -20,70 +20,70 @@
   <script src="assets/antigravity-sim.js" defer></script>
   <style>
     :root {
-      --bg: #F4F3EE;
-      --surface: #FFFFFF;
-      --surface-2: #EAE8E0;
-      --border: #DCD9CE;
-      --border-strong: #B8B3A4;
-      --text: #111314;
-      --ink: #111314;
-      --muted: #575C5A;
-      --ink-btn: #111314;
+      --bg: #E5E6E2;
+      --surface: #F3F3F0;
+      --surface-2: #D8DAD4;
+      --border: #C4C7BF;
+      --border-strong: #8F948B;
+      --text: #111214;
+      --ink: #111214;
+      --muted: #4C504B;
+      --ink-btn: #111214;
       --ink-btn-hover: #262A2D;
-      --ink-btn-text: #F7F6F2;
-      --accent: #0F5C54;
-      --accent-hover: #0B4640;
+      --ink-btn-text: #F3F3F0;
+      --accent: #C4311D;
+      --accent-hover: #9E2414;
       --accent-ink: #FFFFFF;
-      --accent-soft: #E2EFEA;
-      --cobalt: #0B4640;
+      --accent-soft: #F6DFDB;
+      --cobalt: #9E2414;
       --sage: #15693F;
       --sage-soft: #E7F3EC;
       --sage-border: #B8DCC7;
       --err: #B42318;
       --err-soft: #FBECEB;
       --err-border: #E8BCB8;
-      --brass: #9A6628;
+      --brass: #A65E1E;
       --brass-soft: #F3EADC;
       --radius-ctrl: 4px;
       --radius-panel: 4px;
       --shadow-card: none;
       --shadow-popover: 0 2px 8px rgba(17, 19, 20, 0.08);
-      --font-display: 'Space Grotesk', system-ui, sans-serif;
+      --font-display: 'Barlow Condensed', system-ui, sans-serif;
       --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
-      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
       --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-      --lg-btn-active: #111314;
-      --lg-btn-active-ink: #F7F6F2;
+      --lg-btn-active: #111214;
+      --lg-btn-active-ink: #F3F3F0;
     }
     html[data-theme="dark"] {
-      --bg: #0C0E10;
-      --surface: #14171A;
-      --surface-2: #1C2024;
-      --border: #262B30;
-      --border-strong: #3A4149;
-      --text: #F2F1EC;
-      --ink: #F2F1EC;
-      --muted: #949C99;
-      --ink-btn: #F2F1EC;
-      --ink-btn-hover: #DCD9CE;
-      --ink-btn-text: #0C0E10;
-      --accent: #2FA697;
+      --bg: #0B1218;
+      --surface: #111B24;
+      --surface-2: #182532;
+      --border: #233344;
+      --border-strong: #374E66;
+      --text: #EDF1F4;
+      --ink: #EDF1F4;
+      --muted: #8FA2B2;
+      --ink-btn: #EDF1F4;
+      --ink-btn-hover: #C4C7BF;
+      --ink-btn-text: #0B1218;
+      --accent: #E85A47;
       --accent-hover: #258A7E;
-      --accent-ink: #0C0E10;
-      --accent-soft: #132C2A;
-      --cobalt: #2FA697;
+      --accent-ink: #0B1218;
+      --accent-soft: #2D191A;
+      --cobalt: #E85A47;
       --sage: #34D399;
       --sage-soft: #122A22;
       --sage-border: #1F4E3C;
       --err: #F87171;
       --err-soft: #2E1618;
       --err-border: #5C282B;
-      --brass: #D4A15A;
+      --brass: #E2A24B;
       --brass-soft: #262016;
       --shadow-card: none;
       --shadow-popover: 0 4px 12px rgba(0, 0, 0, 0.42);
-      --lg-btn-active: #F2F1EC;
-      --lg-btn-active-ink: #0C0E10;
+      --lg-btn-active: #EDF1F4;
+      --lg-btn-active-ink: #0B1218;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { overflow-x: clip; background: var(--bg); }
@@ -827,15 +827,15 @@
 
     .course-print-summary { display: none; }
     @media print {
-      body { background: #FFFFFF !important; color: #111314 !important; }
+      body { background: #FFFFFF !important; color: #111214 !important; }
       .app-wrap, .ag-backdrop, .ag-skip-link { display: none !important; }
-      .course-print-summary { display: block !important; padding: 12px; color: #111314; font-size: 10pt; }
-      .cps-head { border-bottom: 2px solid #111314; padding-bottom: 8px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: baseline; }
-      .cps-head h1 { font-family: 'Space Grotesk', sans-serif; font-size: 18pt; }
+      .course-print-summary { display: block !important; padding: 12px; color: #111214; font-size: 10pt; }
+      .cps-head { border-bottom: 2px solid #111214; padding-bottom: 8px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: baseline; }
+      .cps-head h1 { font-family: 'Barlow Condensed', sans-serif; font-size: 18pt; }
       .cps-table { width: 100%; border-collapse: collapse; margin: 10px 0 16px; font-size: 9pt; }
-      .cps-table th, .cps-table td { border-bottom: 1px solid #DCD9CE; padding: 5px 7px; text-align: left; }
-      .cps-table th { font-family: 'JetBrains Mono', monospace; font-size: 8pt; color: #575C5A; text-transform: uppercase; }
-      .cps-foot { font-family: 'JetBrains Mono', monospace; font-size: 8pt; color: #575C5A; margin-top: 16px; border-top: 1px solid #DCD9CE; padding-top: 8px; }
+      .cps-table th, .cps-table td { border-bottom: 1px solid #C4C7BF; padding: 5px 7px; text-align: left; }
+      .cps-table th { font-family: 'IBM Plex Mono', monospace; font-size: 8pt; color: #4C504B; text-transform: uppercase; }
+      .cps-foot { font-family: 'IBM Plex Mono', monospace; font-size: 8pt; color: #4C504B; margin-top: 16px; border-top: 1px solid #C4C7BF; padding-top: 8px; }
     }
     @media (max-width: 860px) {
       .app-wrap { height: auto; overflow: visible; padding: 0; max-width: 100%; }
@@ -932,7 +932,7 @@
         <details class="md-accordion" id="visAccordion">
           <summary>
             <span>Quick Diagram</span>
-            <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);">SHOW</span>
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted);">SHOW</span>
           </summary>
           <div class="vis-box" style="margin-top:8px;">
             <div id="stepVisual"></div>
@@ -943,7 +943,7 @@
         <details class="md-accordion" id="termsCard" style="display:none;">
           <summary>
             <span>Key Terms in Plain English</span>
-            <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);">GLOSSARY</span>
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted);">GLOSSARY</span>
           </summary>
           <div class="terms-list" id="stepTerms" style="margin-top:8px;"></div>
         </details>
@@ -951,7 +951,7 @@
         <details class="md-accordion" id="quizAccordion" style="display:none;">
           <summary>
             <span>Quick Check (1-Question Quiz)</span>
-            <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);">CHECK</span>
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted);">CHECK</span>
           </summary>
           <div id="quizCard" style="margin-top:8px;"></div>
         </details>
@@ -959,7 +959,7 @@
         <details class="md-accordion" id="mdAccordion">
           <summary>
             <span id="mdAccTitle">Read Deep Technical Guide (.md)</span>
-            <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);">EXPAND</span>
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted);">EXPAND</span>
           </summary>
           <div class="md-acc-body" id="mdAccBody">
             <p>Expand to load the full reference tutorial.</p>
@@ -2348,10 +2348,10 @@
           ? `<p style="margin:8px 0 14px;"><strong>Active Tower:</strong> ${esc(p.name)} · ${esc(p.computed.cityName)} (${esc(p.computed.dcr)}) · ${esc(p.floors)}F (+${esc(p.computed.crownH)} m) · FAR ${esc(p.computed.far)} (${p.computed.farPass ? "COMPLIANT" : "OVER CAP"}) · A1–A5 ${esc(p.computed.a1a5)} kgCO₂e/m²</p>`
           : `<p style="margin:8px 0 14px;">No custom tower saved yet. Open Creation Studio to configure your project.</p>`;
         el.innerHTML = `
-          <div class="cps-head"><h1>Strata India — Course &amp; Tower Summary</h1><span style="font-family:'JetBrains Mono',monospace;font-size:8.5pt;color:#0F5C54;">PRELIMINARY LEARNING RECORD</span></div>
+          <div class="cps-head"><h1>Strata India — Course &amp; Tower Summary</h1><span style="font-family:'IBM Plex Mono',monospace;font-size:8.5pt;color:#0F5C54;">PRELIMINARY LEARNING RECORD</span></div>
           ${towerSummary}
           <table class="cps-table"><thead><tr><th>Chapter</th><th>Topic</th><th>Progress</th><th>Quiz</th></tr></thead><tbody>${rows}</tbody></table>
-          <div class="cps-foot">Generated locally by Strata India Workbench · ${new Date().toISOString().slice(0, 10)} · NBC 2016 · IS 16700:2023 · IS 1893:2016 · ECSBC 2024 · CEA v21.0 · EN 15978</div>
+          <div class="cps-foot">Generated locally by Plinth Workbench · ${new Date().toISOString().slice(0, 10)} · NBC 2016 · IS 16700:2023 · IS 1893:2016 · ECSBC 2024 · CEA v21.0 · EN 15978</div>
         `;
         window.print();
       });

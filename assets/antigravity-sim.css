@@ -1,25 +1,27 @@
-/* Strata India — Forma × Linear × Swiss Monograph Design System
-   Pure matte architectural stone & obsidian, crisp 1px hairlines, tight 4px/6px radii,
-   zero glassmorphism, zero graph-paper clutter, obsidian/ivory primary controls. */
+/* Plinth — Raw Cast Concrete & Ammonia Blueprint Architectural Design System
+   Elevation-first municipal sanction & architectural monograph aesthetic:
+   Barlow Condensed (vertical display) + Newsreader (editorial serif) + IBM Plex Mono (tabular dimensions). */
 :root,
 html[data-theme="light"],
 body.light {
-  /* Canonical Shared Architectural Tokens — Light Mode (Architectural Stone & Obsidian Ink) */
-  --ag-bg: #F4F3EE;
-  --ag-surface: #FFFFFF;
-  --ag-surface-2: #EAE8E0;
-  --ag-border: #DCD9CE;
-  --ag-border-strong: #B8B3A4;
-  --ag-ink: #111314;
-  --ag-muted: #575C5A;
-  --ag-ink-btn: #111314;
-  --ag-ink-btn-text: #F7F6F2;
-  --ag-accent: #0F5C54;
-  --ag-accent-hover: #0B4640;
+  /* Canonical Shared Architectural Tokens — Light Mode (Raw Cast Concrete & Drafting Ink) */
+  --ag-bg: #E5E6E2;
+  --ag-surface: #F3F3F0;
+  --ag-surface-2: #D8DAD4;
+  --ag-border: #C4C7BF;
+  --ag-border-strong: #8F948B;
+  --ag-ink: #111214;
+  --ag-muted: #4C504B;
+  --ag-ink-btn: #111214;
+  --ag-ink-btn-text: #F3F3F0;
+  --ag-accent: #C4311D;
+  --ag-accent-hover: #9E2414;
   --ag-accent-ink: #FFFFFF;
-  --ag-accent-soft: #E2EFEA;
-  --ag-brass: #9A6628;
-  --ag-brass-soft: #F3EADC;
+  --ag-accent-soft: #F6DFDB;
+  --ag-pass: #1A6B42;
+  --ag-pass-soft: #DDEEE4;
+  --ag-brass: #A65E1E;
+  --ag-brass-soft: #F2E4D4;
 
   /* Core Aliases */
   --bg: var(--ag-bg);
@@ -39,15 +41,16 @@ body.light {
   --brass-soft: var(--ag-brass-soft);
 
   /* Crisp Tactile Geometry & Flat Elevation */
-  --radius-ctrl: 4px;
-  --radius-panel: 6px;
+  --radius-ctrl: 2px;
+  --radius-panel: 3px;
   --shadow-card: none;
-  --shadow-popover: 0 2px 8px rgba(17, 19, 20, 0.08);
+  --shadow-popover: 0 2px 10px rgba(17, 18, 20, 0.12);
 
   /* Typography & Motion */
-  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-display: 'Barlow Condensed', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Newsreader', Georgia, serif;
   --font-sans: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
@@ -76,22 +79,24 @@ body.light {
 }
 
 html[data-theme="dark"] {
-  /* Canonical Shared Architectural Tokens — Dark Mode (Obsidian Studio & Ivory Ink) */
-  --ag-bg: #0C0E10;
-  --ag-surface: #14171A;
-  --ag-surface-2: #1C2024;
-  --ag-border: #262B30;
-  --ag-border-strong: #3A4149;
-  --ag-ink: #F2F1EC;
-  --ag-muted: #949C99;
-  --ag-ink-btn: #F2F1EC;
-  --ag-ink-btn-text: #0C0E10;
-  --ag-accent: #2FA697;
-  --ag-accent-hover: #258A7E;
-  --ag-accent-ink: #0C0E10;
-  --ag-accent-soft: #132C2A;
-  --ag-brass: #D4A15A;
-  --ag-brass-soft: #2A2319;
+  /* Canonical Shared Architectural Tokens — Dark Mode (Ammonia Blueprint & Drafting Chalk) */
+  --ag-bg: #0B1218;
+  --ag-surface: #111B24;
+  --ag-surface-2: #182532;
+  --ag-border: #233344;
+  --ag-border-strong: #374E66;
+  --ag-ink: #EDF1F4;
+  --ag-muted: #8FA2B2;
+  --ag-ink-btn: #EDF1F4;
+  --ag-ink-btn-text: #0B1218;
+  --ag-accent: #E85A47;
+  --ag-accent-hover: #F07362;
+  --ag-accent-ink: #0B1218;
+  --ag-accent-soft: #2D191A;
+  --ag-pass: #34C77B;
+  --ag-pass-soft: #112A20;
+  --ag-brass: #E2A24B;
+  --ag-brass-soft: #2B2214;
 
   /* Core Aliases */
   --bg: var(--ag-bg);
