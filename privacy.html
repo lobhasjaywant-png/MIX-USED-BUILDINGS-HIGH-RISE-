@@ -95,7 +95,7 @@ try {
   <section>
     <h2>3. Terms of Use &amp; Engineering Disclaimer</h2>
     <ul>
-      <li><strong>Preliminary feasibility only (<code>S0 / P01 — Not for Construction</code>):</strong> Outputs from Strata India are conceptual architectural and engineering estimates based on public Indian standards (NBC 2016, IS 875/1893/16700:2023, ECSBC 2024, CEA v21.0, EN 15978).</li>
+      <li><strong>Preliminary feasibility only (<code>S0 / P01 — Not for Construction</code>):</strong> Outputs from Stackup are conceptual architectural and engineering estimates based on public Indian standards (NBC 2016, IS 875/1893/16700:2023, ECSBC 2024, CEA v21.0, EN 15978).</li>
       <li><strong>Professional sign-off required:</strong> Always verify statutory compliance, structural safety, geotechnical retention, fire life safety, and cost budgets with licensed engineers and local municipal authorities before submitting plans or starting construction.</li>
       <li><strong>No warranty:</strong> Provided as-is without express or implied warranties.</li>
     </ul>
@@ -141,21 +141,21 @@ function updateSummary() {
 updateSummary();
 
 document.getElementById("btnExportData").addEventListener("click", () => {
-  const payload = { exportedAt: new Date().toISOString(), app: "Strata India", data: {} };
+  const payload = { exportedAt: new Date().toISOString(), app: "Stackup", data: {} };
   getAppKeys().forEach((k) => {
     try { payload.data[k] = localStorage.getItem(k); } catch (_) {}
   });
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = "strata-india-local-backup.json";
+  a.download = "stackup-local-backup.json";
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1500);
-  document.getElementById("dataStatus").textContent = "Backup downloaded (strata-india-local-backup.json).";
+  document.getElementById("dataStatus").textContent = "Backup downloaded (stackup-local-backup.json).";
 });
 
 document.getElementById("btnDeleteData").addEventListener("click", async () => {
-  if (!confirm("Delete all saved Strata India projects, progress, preferences, and offline caches from this browser?")) return;
+  if (!confirm("Delete all saved Stackup projects, progress, preferences, and offline caches from this browser?")) return;
   getAppKeys().forEach((k) => { try { localStorage.removeItem(k); } catch (_) {} });
   try {
     for (let i = sessionStorage.length - 1; i >= 0; i--) {

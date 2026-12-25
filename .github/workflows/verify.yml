@@ -1,4 +1,4 @@
-name: Verify Strata India Workbench
+name: Verify Stackup Workbench
 
 on:
   push:
