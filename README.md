@@ -61,7 +61,7 @@ Built for **architects, structural/MEP/facade engineers, urban planners, and lea
 - **Unit, Regression, Static & Secret Checks (CI/CD):** `.github/workflows/verify.yml` runs on every push/PR to `main`:
   - `node scripts/verify_workbench.mjs . --public` (syntax, links, secret leak scan, palette, `transition: all`, WCAG, sanitization)
   - `node --test scripts/test_strata_engine.mjs` (unit & regression tests across all 11 cities + edge cases)
-  - `python3 06_Building_Codes_Compliance/04_India_HighRise_Code_Solver.py --json` (CLI smoke test)
+  - `python3 06_Building_Codes_Compliance/04_India_HighRise_Code_Solver.py --plot-w 110 --plot-d 95 --road-w 30 --podium-w 60.7 --podium-d 52.4 --podium-floors 4 --tower-plate 1550 --tower-floors 28 --basement-area-per-lvl 8151 --basements 3 --json` (CLI smoke test)
   - `node scripts/e2e_headless_check.mjs .` (local headless Chromium E2E smoke test)
 - **Rollback Plan:** Because GitHub Pages deploys directly from `main`, roll back a bad release with `git revert <bad-sha> && git push origin main` (never force-push `main`). Verify recovery via the GitHub Actions workflow badge.
 

@@ -19,6 +19,6 @@ jobs:
       - name: Run StrataEngine unit & regression test suite
         run: node --test scripts/test_strata_engine.mjs
       - name: Verify Python code solver CLI smoke test
-        run: python3 06_Building_Codes_Compliance/04_India_HighRise_Code_Solver.py --json > /dev/null
+        run: python3 06_Building_Codes_Compliance/04_India_HighRise_Code_Solver.py --plot-w 110 --plot-d 95 --road-w 30 --podium-w 60.7 --podium-d 52.4 --podium-floors 4 --tower-plate 1550 --tower-floors 28 --basement-area-per-lvl 8151 --basements 3 --json > /dev/null
       - name: Verify SEO / AEO & recovery files exist
         run: test -f robots.txt && test -f sitemap.xml && test -f llms.txt && test -f 404.html && test -f privacy.html && test -f assets/favicon.svg && test -f assets/og-card.png
