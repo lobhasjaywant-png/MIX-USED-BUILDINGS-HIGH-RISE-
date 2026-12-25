@@ -95,21 +95,52 @@
   h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.025em; }
   h1 { font-size: clamp(1.5rem, 2.5vw, 2.05rem); line-height: 1.18; }
 
+  .what-strip {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;
+    padding: 10px 14px; border-radius: 9px;
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    margin-bottom: 13px;
+  }
+  .what-item-t { font-size: 0.78rem; font-weight: 700; color: var(--accent); letter-spacing: 0.01em; }
+  .what-item-d { font-size: 0.79rem; color: var(--muted); line-height: 1.42; margin-top: 2px; }
+
+  .verdict-row {
+    display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.95fr);
+    gap: 12px; align-items: stretch; margin-bottom: 16px;
+  }
   .verdict-banner {
-    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
     padding: 13px 16px; border-radius: 8px; border: 1px solid var(--border);
-    font-size: 0.92rem; font-weight: 600; margin-bottom: 16px;
+    font-size: 0.91rem; font-weight: 600; margin-bottom: 0;
   }
   .verdict-banner.pass { background: var(--pass-bg); color: var(--pass); border-color: rgba(21, 105, 63, 0.28); }
   .verdict-banner.warn { background: var(--warn-bg); color: var(--warn); border-color: rgba(154, 86, 8, 0.30); }
   .verdict-banner.fail { background: var(--fail-bg); color: var(--fail); border-color: rgba(180, 35, 24, 0.30); }
 
-  .city-strip { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
-  .city-pill {
-    min-height: 34px; padding: 5px 12px; border-radius: 6px; border: 1px solid var(--border-strong);
-    background: var(--surface-2); color: var(--text); font-family: inherit; font-size: 0.82rem; font-weight: 600; cursor: pointer;
+  .takeaway-card {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;
+    padding: 10px 12px; border-radius: 8px;
+    background: var(--surface-2); border: 1px solid var(--border-strong);
+    align-items: center;
   }
+  .tk-item { min-width: 0; }
+  .tk-k { font-size: 0.69rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+  .tk-v { font-family: var(--font-mono); font-size: 0.96rem; font-weight: 700; color: var(--text); margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .tk-sub { font-size: 0.70rem; color: var(--muted); margin-top: 1px; }
+
+  .city-strip { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .city-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    min-height: 34px; padding: 5px 11px; border-radius: 6px; border: 1px solid var(--border-strong);
+    background: var(--surface-2); color: var(--text); font-family: inherit; font-size: 0.81rem; font-weight: 600; cursor: pointer;
+  }
+  .city-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; background: var(--muted); }
+  .city-dot.pass { background: var(--pass); }
+  .city-dot.warn { background: var(--warn); }
+  .city-dot.fail { background: var(--fail); }
   .city-pill.active { background: #0F5C54 !important; color: #FFFFFF !important; border-color: #0F5C54 !important; }
+  .city-pill.active .city-dot { box-shadow: 0 0 0 1.5px rgba(255,255,255,0.8); }
   html[data-theme="dark"] .city-pill.active { background: #14756B !important; border-color: #14756B !important; }
 
   .calc-grid { display: grid; grid-template-columns: minmax(300px, 0.92fr) minmax(0, 1.08fr); gap: 22px; align-items: start; }
@@ -181,19 +212,32 @@
   .badge.fail { background: var(--fail-bg); color: var(--fail); }
   .badge.neutral { background: var(--surface-2); border: 1px solid var(--border); color: var(--muted); }
 
-  .matrix-wrap { overflow-x: auto; margin-top: 16px; border: 1px solid var(--border); border-radius: 9px; }
+  .matrix-wrap { overflow-x: auto; max-width: 100%; margin-top: 16px; border: 1px solid var(--border); border-radius: 9px; }
   table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
   th, td { padding: 9px 11px; text-align: left; border-bottom: 1px solid var(--border); }
   th { font-size: 0.73rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); background: var(--surface-2); }
   .mono { font-family: var(--font-mono); }
 
+  .calc-head-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; margin-bottom: 14px; }
+  .calc-head-copy { flex: 1 1 340px; min-width: 0; max-width: 720px; }
+  .calc-head-actions { display: flex; gap: 8px; flex-wrap: wrap; min-width: 0; max-width: 100%; }
+
   @media (max-width: 960px) {
     .calc-grid { grid-template-columns: 1fr; }
+    .verdict-row { grid-template-columns: 1fr; }
+    .what-strip { grid-template-columns: 1fr; gap: 8px; }
     .metric-strip { grid-template-columns: repeat(2, 1fr); gap: 10px; }
     .metric-item { border-left: none; padding-left: 0; }
   }
   @media (max-width: 768px) {
     .nav-shell { position: relative; }
+    main { padding: 14px 12px 48px; }
+    .glass-panel { padding: 16px; min-width: 0; max-width: 100%; overflow-x: clip; }
+    .calc-head-copy { flex-basis: 100%; }
+    .calc-head-actions { width: 100%; }
+    .calc-head-actions .btn { flex: 1 1 auto; min-width: 0; white-space: normal; text-align: center; padding: 6px 10px; }
+    .takeaway-card { grid-template-columns: 1fr; gap: 6px; }
+    .metric-item, .ctrl, .kpi, .verdict-banner, .takeaway-card, .what-strip { min-width: 0; }
   }
 </style>
 </head>
@@ -220,50 +264,84 @@
 
 <main id="mainContent">
   <section class="glass-panel">
-    <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
-      <div>
+    <div class="calc-head-row">
+      <div class="calc-head-copy">
         <h1>11-City Tower Feasibility Matrix</h1>
-        <p style="color:var(--muted);font-size:0.93rem;margin-top:4px;">Unified <code>StrataEngine</code> math — compare your tower across 11 Indian cities for FAR, parking ECS, wind suction, ECBC shading, and EN 15978 carbon.</p>
+        <p style="color:var(--muted);font-size:0.91rem;margin-top:3px;">Slide your plot and floors once to see if your tower is legal, how much it costs, and how many cities pass — before drawing a CAD sheet.</p>
       </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <div class="calc-head-actions">
         <button class="btn primary" type="button" id="btnSyncToStudio" onclick="syncCalcToStudio()">Apply to Active Project</button>
         <a class="btn" href="studio.html">Open in Studio</a>
         <button class="btn" type="button" onclick="resetMhr140()">Reset Defaults</button>
       </div>
     </div>
 
+    <div class="what-strip" aria-label="What this tool answers">
+      <div>
+        <div class="what-item-t">1 · Legal Fit Across India</div>
+        <div class="what-item-d">Spot instantly why the same tower passes in Mumbai or Hyderabad but breaks Bengaluru's floor-area cap.</div>
+      </div>
+      <div>
+        <div class="what-item-t">2 · Money &amp; Sellable Area</div>
+        <div class="what-item-d">Estimate construction cost (₹ Cr), sellable RERA carpet area (m²), and required car parking before committing land.</div>
+      </div>
+      <div>
+        <div class="what-item-t">3 · Wind, Sun &amp; Carbon</div>
+        <div class="what-item-d">Check cyclone gusts, facade solar heat, and upfront construction CO₂ (A1–A5) live for every city.</div>
+      </div>
+    </div>
+
     <div class="city-strip" id="cityGrid"></div>
 
-    <div class="verdict-banner pass" id="verdictBanner" role="status" aria-live="polite">Checking city rules...</div>
+    <div class="verdict-row">
+      <div class="verdict-banner pass" id="verdictBanner" role="status" aria-live="polite">Checking city rules...</div>
+      <div class="takeaway-card" id="takeawayCard" aria-label="Key feasibility takeaway">
+        <div class="tk-item">
+          <div class="tk-k">Est. Cost</div>
+          <div class="tk-v" id="tkCost">₹ — Cr</div>
+          <div class="tk-sub">Shell + basements</div>
+        </div>
+        <div class="tk-item">
+          <div class="tk-k">Sellable Carpet</div>
+          <div class="tk-v" id="tkCarpet">— m²</div>
+          <div class="tk-sub">RERA net usable</div>
+        </div>
+        <div class="tk-item">
+          <div class="tk-k">Cities Passing</div>
+          <div class="tk-v" id="tkCitiesPass">— / 11</div>
+          <div class="tk-sub" id="tkCitiesSub">FAR &amp; fire loop</div>
+        </div>
+      </div>
+    </div>
 
     <div class="metric-strip">
-      <div class="metric-item"><div class="metric-v" id="heroGfa">56,110 m²</div><div class="metric-k">Gross Floor Area (GFA)</div></div>
-      <div class="metric-item"><div class="metric-v" id="heroBua">72,412 m²</div><div class="metric-k">Total BUA (incl. Basements)</div></div>
-      <div class="metric-item"><div class="metric-v" id="heroCrown">+137.4 m</div><div class="metric-k" id="heroCrownLbl">32 Floors · 2 Basements</div></div>
-      <div class="metric-item"><div class="metric-v" id="heroFar">FAR 5.37</div><div class="metric-k" id="heroFarLbl">Mumbai (Cap 6.00)</div></div>
-      <div class="metric-item"><div class="metric-v" id="heroEcs">460 / 820 ECS</div><div class="metric-k" id="heroEcsLbl">Basement Parking Coverage</div></div>
+      <div class="metric-item"><div class="metric-v" id="heroGfa">56,110 m²</div><div class="metric-k">GFA — Above-Ground Area</div></div>
+      <div class="metric-item"><div class="metric-v" id="heroBua">72,412 m²</div><div class="metric-k">BUA — Total Built-Up Area</div></div>
+      <div class="metric-item"><div class="metric-v" id="heroCrown">+137.4 m</div><div class="metric-k" id="heroCrownLbl">32 Floors · 3 Basements</div></div>
+      <div class="metric-item"><div class="metric-v" id="heroFar">FAR 5.37</div><div class="metric-k" id="heroFarLbl">Allowed Built Area Ratio</div></div>
+      <div class="metric-item"><div class="metric-v" id="heroEcs">460 / 820 ECS</div><div class="metric-k" id="heroEcsLbl">ECS — Required Car Parking</div></div>
     </div>
 
     <div class="calc-grid">
       <div class="controls">
         <div class="ctrl">
-          <div class="ctrl-head"><label for="sPlot">Plot Area (Site Size)</label><span class="ctrl-val" id="vPlot">10,450 m²</span></div>
-          <div class="ctrl-sub">Total site area before municipal setbacks</div>
+          <div class="ctrl-head"><label for="sPlot">Plot Area (Total Site Size)</label><span class="ctrl-val" id="vPlot">10,450 m²</span></div>
+          <div class="ctrl-sub">Your land area before mandatory open setbacks around the building</div>
           <input type="range" id="sPlot" min="3000" max="25000" step="50" value="10450">
         </div>
         <div class="ctrl">
           <div class="ctrl-head"><label for="sFloors">Floors Above Ground</label><span class="ctrl-val" id="vFloors">32 F (+137.4 m)</span></div>
-          <div class="ctrl-sub">Includes retail podium + upper mixed-use tower</div>
+          <div class="ctrl-sub">Retail podium floors plus upper office/residential tower</div>
           <input type="range" id="sFloors" min="6" max="60" step="1" value="32">
         </div>
         <div class="ctrl">
           <div class="ctrl-head"><label for="sBase">Underground Parking Levels</label><span class="ctrl-val" id="vBase">3 Levels (-13.1 m)</span></div>
-          <div class="ctrl-sub">Sized against ECS demand (~32 m²/car net of B1 plantrooms &amp; ramps)</div>
+          <div class="ctrl-sub">Sized against ECS — Required Car Parking (~32 m²/car incl. ramps &amp; plantrooms)</div>
           <input type="range" id="sBase" min="0" max="4" step="1" value="3">
         </div>
         <div class="ctrl">
           <div class="ctrl-head"><label for="sRoad">Abutting Road Width</label><span class="ctrl-val" id="vRoad">30 m</span></div>
-          <div class="ctrl-sub">Wider corridors unlock higher permissible FAR in Indian DCRs</div>
+          <div class="ctrl-sub">Wider main roads unlock a higher allowed FAR (built area ratio)</div>
           <input type="range" id="sRoad" min="12" max="60" step="3" value="30">
         </div>
       </div>
@@ -364,7 +442,7 @@
         <table>
           <thead>
             <tr>
-              <th>City / Hub</th><th>Authority / DCR</th><th>Max FAR</th><th>Climate</th><th>Seismic</th><th>Wind Vb</th><th>Retaining Strategy</th><th>Key Trigger</th>
+              <th>City / Hub</th><th>Your Tower</th><th>Est. Cost</th><th>Authority / DCR</th><th>Max FAR</th><th>Climate</th><th>Seismic</th><th>Wind Vb</th><th>Retaining Strategy</th><th>Key Trigger</th>
             </tr>
           </thead>
           <tbody id="matrixBody"></tbody>
@@ -410,7 +488,7 @@ function toggleFlat() {
 
 function renderCitySelector() {
   document.getElementById("cityGrid").innerHTML = CITIES.map(c =>
-    `<button class="city-pill ${c.id === activeCityId ? 'active' : ''}" type="button" onclick="selectCity('${c.id}')">${c.name}</button>`
+    `<button class="city-pill ${c.id === activeCityId ? 'active' : ''}" type="button" data-city-pill="${c.id}" onclick="selectCity('${c.id}')"><span class="city-dot" aria-hidden="true"></span><span>${c.name}</span></button>`
   ).join("");
   const c = getCity();
   document.getElementById("cityKpis").innerHTML = `
@@ -421,14 +499,39 @@ function renderCitySelector() {
   `;
 }
 
-function renderMatrix() {
-  document.getElementById("matrixBody").innerHTML = CITIES.map(c => `
-    <tr>
-      <td><strong>${c.name}</strong></td><td>${c.dcr}</td><td class="mono">${fmtFar(c.farMax)}</td>
-      <td>${c.climate}</td><td class="mono">${c.seismic} (${c.z.toFixed(2)})</td><td class="mono">${c.wind} m/s</td>
-      <td>${c.retaining}</td><td>${c.trigger}</td>
-    </tr>
-  `).join("");
+function renderMatrix(inpOverride) {
+  const baseInp = inpOverride || getCurrentCalcInput();
+  let passCount = 0;
+  let fullPassCount = 0;
+  const rowsHtml = CITIES.map(c => {
+    const cm = ENG.computeMetrics(Object.assign({}, baseInp, { city: c.id }));
+    const hardPass = cm.farPass && cm.fireLoopOk;
+    const fullPass = hardPass && cm.parkingOk && cm.towerSetbackOk;
+    if (hardPass) passCount++;
+    if (fullPass) fullPassCount++;
+    const statusCls = !hardPass ? "fail" : (fullPass ? "pass" : "warn");
+    const statusLbl = !cm.farPass ? "FAR Over" : (!cm.fireLoopOk ? "Loop Tight" : (fullPass ? "Pass" : "Check Setback/ECS"));
+    const dot = document.querySelector(`[data-city-pill="${c.id}"] .city-dot`);
+    if (dot) dot.className = `city-dot ${statusCls}`;
+    return `
+      <tr>
+        <td><strong>${c.name}</strong></td>
+        <td><span class="badge ${statusCls}">${statusLbl}</span></td>
+        <td class="mono">₹ ${cm.estCostCr.toFixed(0)} Cr</td>
+        <td>${c.dcr}</td><td class="mono">${fmtFar(c.farMax)}</td>
+        <td>${c.climate}</td><td class="mono">${c.seismic} (${c.z.toFixed(2)})</td><td class="mono">${c.wind} m/s</td>
+        <td>${c.retaining}</td><td>${c.trigger}</td>
+      </tr>
+    `;
+  }).join("");
+  document.getElementById("matrixBody").innerHTML = rowsHtml;
+  const tkPassEl = document.getElementById("tkCitiesPass");
+  const tkSubEl = document.getElementById("tkCitiesSub");
+  if (tkPassEl) {
+    tkPassEl.textContent = `${passCount} / ${CITIES.length}`;
+    tkPassEl.style.color = passCount >= 7 ? "var(--pass)" : (passCount >= 3 ? "var(--warn)" : "var(--fail)");
+  }
+  if (tkSubEl) tkSubEl.textContent = `${fullPassCount} clear w/ parking`;
 }
 
 function getCurrentCalcInput() {
@@ -490,13 +593,19 @@ function updateAll() {
   document.getElementById("heroGfa").textContent = `${Math.round(m.gfa).toLocaleString()} m²`;
   document.getElementById("heroBua").textContent = `${Math.round(m.bua).toLocaleString()} m²`;
   document.getElementById("heroCrown").textContent = `+${m.crownH.toFixed(1)} m`;
-  document.getElementById("heroCrownLbl").textContent = `${m.floors}F · ${m.basements}B · ${m.ntg}% NTG`;
+  document.getElementById("heroCrownLbl").textContent = `${m.floors}F · ${m.basements}B · ${m.ntg}% usable floor`;
   document.getElementById("heroFar").textContent = `FAR ${m.far.toFixed(2)}`;
   document.getElementById("heroFar").style.color = m.farPass ? "var(--pass)" : "var(--fail)";
-  document.getElementById("heroFarLbl").textContent = `${c.name} (Cap ${fmtFar(m.farCap)})`;
+  document.getElementById("heroFarLbl").textContent = `FAR — Allowed Ratio (${c.name} cap ${fmtFar(m.farCap)})`;
   document.getElementById("heroEcs").textContent = `${m.ecsProvided} / ${m.ecsDemand}`;
   document.getElementById("heroEcs").style.color = m.parkingOk ? "var(--pass)" : "var(--warn)";
-  document.getElementById("heroEcsLbl").textContent = `ECS Parking (${m.parkingCoveragePct}% met)`;
+  document.getElementById("heroEcsLbl").textContent = `ECS — Car Parking (${m.parkingCoveragePct}% met)`;
+
+  const tkCost = document.getElementById("tkCost");
+  const tkCarpet = document.getElementById("tkCarpet");
+  if (tkCost) tkCost.textContent = `₹ ${m.estCostCr.toFixed(1)} Cr`;
+  if (tkCarpet) tkCarpet.textContent = `${Math.round(m.reraCarpet).toLocaleString()} m²`;
+  renderMatrix(inp);
 
   const vb = document.getElementById("verdictBanner");
   const hardPass = m.farPass && m.fireLoopOk;
@@ -578,8 +687,8 @@ function updateAll() {
 
   document.getElementById("vBipv").textContent = `${m.bipvPct}% S/E/W`;
   document.getElementById("carbonKpis").innerHTML = `
-    <div class="kpi"><div class="kpi-k">Upfront Carbon (A1–A5)</div><div class="kpi-v" style="color:${m.letiPass ? 'var(--pass)' : 'var(--warn)'}">${m.a1a5} kgCO₂e/m²</div><div class="kpi-d">EN 15978 vs LETI 2030 ≤ 350 kgCO₂e/m²</div></div>
-    <div class="kpi"><div class="kpi-k">Facade BIPV (Operational B6)</div><div class="kpi-v">${m.bipvKwp} kWp</div><div class="kpi-d">~${m.bipvMwhYr} MWh/yr (${m.bipvCo2OffsetT} tCO₂/yr grid offset)</div></div>
+    <div class="kpi"><div class="kpi-k">A1–A5 — Construction Carbon</div><div class="kpi-v" style="color:${m.letiPass ? 'var(--pass)' : 'var(--warn)'}">${m.a1a5} kgCO₂e/m²</div><div class="kpi-d">Upfront CO₂ from cement &amp; steel vs LETI 2030 ≤ 350</div></div>
+    <div class="kpi"><div class="kpi-k">Facade BIPV (Solar Glass Power)</div><div class="kpi-v">${m.bipvKwp} kWp</div><div class="kpi-d">~${m.bipvMwhYr} MWh/yr (${m.bipvCo2OffsetT} tCO₂/yr grid offset)</div></div>
   `;
 }
 
@@ -638,6 +747,10 @@ const calcThemeBtn = document.getElementById("themeBtn");
 function syncCalcThemeBtn() {
   calcThemeBtn.textContent = document.documentElement.dataset.theme === "dark" ? "Light Mode" : "Dark Mode";
 }
+try {
+  const savedTheme = localStorage.getItem("mhr140-theme");
+  if (savedTheme === "dark" || savedTheme === "light") document.documentElement.dataset.theme = savedTheme;
+} catch (_) {}
 calcThemeBtn.addEventListener("click", () => {
   const html = document.documentElement;
   const next = html.dataset.theme === "dark" ? "light" : "dark";
@@ -646,6 +759,10 @@ calcThemeBtn.addEventListener("click", () => {
   syncCalcThemeBtn();
 });
 syncCalcThemeBtn();
+document.addEventListener("DOMContentLoaded", syncCalcThemeBtn);
+if (typeof MutationObserver === "function") {
+  new MutationObserver(syncCalcThemeBtn).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+}
 
 try {
   const sp = JSON.parse(localStorage.getItem("strata-project") || "null");
@@ -671,7 +788,6 @@ try {
 } catch (_) {}
 
 renderCitySelector();
-renderMatrix();
 updateAll();
 </script>
 <script type="module" src="assets/three-hero.js"></script>

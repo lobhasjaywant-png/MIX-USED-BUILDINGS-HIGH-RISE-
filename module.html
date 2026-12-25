@@ -48,20 +48,25 @@
       background: var(--bg);
       min-height: 100vh;
     }
+    @media (min-width: 861px) {
+      html, body { height: 100%; overflow: hidden; }
+    }
 
     .app-wrap {
-      max-width: 1560px;
+      max-width: 1600px;
       margin: 0 auto;
-      padding: 12px 16px 20px;
+      padding: 8px 14px 12px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      min-height: 100vh;
+      gap: 8px;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
     }
 
     /* Top Architectural Course Header */
     .mod-header {
-      padding: 8px 14px;
+      padding: 6px 12px;
       border-radius: 10px;
       border: 1px solid var(--lg-border);
       display: flex;
@@ -69,6 +74,8 @@
       justify-content: space-between;
       gap: 10px;
       flex-wrap: nowrap;
+      flex-shrink: 0;
+      min-height: 46px;
     }
     .h-left {
       display: flex;
@@ -210,27 +217,32 @@
 
     /* Subdivision Stepper Bar (Visible ONLY inside opened module) */
     .stepper-bar {
-      padding: 6px 10px;
+      padding: 5px 8px;
       border-radius: 10px;
       border: 1px solid var(--lg-border);
       display: flex;
       align-items: center;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
+      overflow-x: auto;
       gap: 6px;
+      flex-shrink: 0;
+      scrollbar-width: thin;
     }
     .step-chip {
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      min-height: 34px;
-      padding: 5px 11px;
-      border-radius: 9px;
+      min-height: 30px;
+      padding: 4px 10px;
+      border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--lg-surface-2);
       color: var(--ink);
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 500;
       cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
     .step-chip.active {
       background: var(--ag-accent);
@@ -273,27 +285,33 @@
     /* Side-by-Side Split Workspace */
     .split-grid {
       display: grid;
-      grid-template-columns: minmax(290px, 34%) minmax(0, 1fr);
+      grid-template-columns: minmax(340px, 368px) minmax(0, 1fr);
       gap: 12px;
-      flex: 1;
-      min-height: 680px;
+      flex: 1 1 auto;
+      min-height: 0;
       align-items: stretch;
     }
-    .split-grid.mode-sim { grid-template-columns: 1fr; }
+    .split-grid.mode-sim { grid-template-columns: minmax(0, 1fr); }
     .split-grid.mode-sim .tut-pane { display: none; }
-    .split-grid.mode-guide { grid-template-columns: 1fr; }
+    .split-grid.mode-guide { grid-template-columns: minmax(0, 1fr); }
     .split-grid.mode-guide .sim-pane { display: none; }
+
+    @media (max-width: 1180px) and (min-width: 861px) {
+      .split-grid { grid-template-columns: 332px minmax(0, 1fr); }
+    }
 
     /* Left Pane: Illustrated Guided Tutorial */
     .tut-pane {
       border-radius: 10px;
       border: 1px solid var(--lg-border);
-      padding: 18px 20px;
+      padding: 14px 16px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
-      max-height: calc(100vh - 134px);
+      gap: 11px;
+      height: 100%;
+      min-height: 0;
       overflow-y: auto;
+      scrollbar-width: thin;
     }
     .tut-meta-row {
       display: flex;
@@ -384,16 +402,16 @@
       text-align: left;
       display: flex;
       align-items: flex-start;
-      gap: 10px;
-      min-height: 38px;
-      padding: 8px 10px;
-      border-radius: 9px;
+      gap: 8px;
+      min-height: 36px;
+      padding: 7px 9px;
+      border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--lg-surface);
       color: var(--ink);
       font-family: inherit;
-      font-size: 13.5px;
-      line-height: 1.5;
+      font-size: 12.8px;
+      line-height: 1.42;
       cursor: pointer;
       transition: transform 140ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)), border-color 140ms ease, background-color 140ms ease;
     }
@@ -523,43 +541,102 @@
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      min-height: calc(100vh - 134px);
+      height: 100%;
+      min-height: 0;
+      position: relative;
     }
     .sim-toolbar {
-      padding: 8px 14px;
+      padding: 5px 10px;
       border-bottom: 1px solid var(--border);
       background: var(--lg-surface-2);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      flex-shrink: 0;
+      min-height: 36px;
+    }
+    .sim-tb-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+    .guide-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 26px;
+      padding: 2px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--ag-border-hi);
+      background: var(--lg-surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .guide-toggle-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
     }
     .sim-tb-label {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 11.5px;
+      font-size: 11px;
       color: var(--muted);
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
     }
     .sim-standalone {
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
       color: var(--cobalt);
       text-decoration: none;
       white-space: nowrap;
+      flex-shrink: 0;
     }
     .sim-frame {
-      flex: 1;
+      flex: 1 1 auto;
       width: 100%;
-      min-height: 620px;
+      height: 100%;
+      min-height: 0;
       border: none;
       background: transparent;
+      display: block;
     }
-    .sim-pane { position: relative; }
+    .benefit-callout {
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: rgba(154, 107, 47, 0.08);
+      border: 1px solid rgba(154, 107, 47, 0.28);
+      border-left: 3px solid var(--brass);
+      font-size: 13px;
+      line-height: 1.48;
+      color: var(--ink);
+    }
+    html[data-theme="dark"] .benefit-callout {
+      background: rgba(212, 161, 90, 0.11);
+      border-color: rgba(212, 161, 90, 0.30);
+      border-left-color: var(--brass);
+    }
+    .benefit-callout-lbl {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--brass);
+      margin-bottom: 3px;
+    }
     .sim-loading {
       position: absolute;
-      inset: 42px 0 0 0;
+      inset: 36px 0 0 0;
       display: none;
       align-items: center;
       justify-content: center;
@@ -646,14 +723,14 @@
     .show-me-btn {
       flex-shrink: 0;
       align-self: center;
-      min-height: 34px;
-      padding: 4px 10px;
+      min-height: 30px;
+      padding: 3px 8px;
       border-radius: 999px;
       border: 1px solid var(--ag-border-hi);
       background: var(--lg-surface-2);
       color: var(--accent);
       font-family: inherit;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
@@ -686,14 +763,28 @@
       .cps-foot { font-family: 'JetBrains Mono', monospace; font-size: 8pt; color: #4E5A58; margin-top: 16px; border-top: 1px solid #DCE1DF; padding-top: 8px; }
     }
     @media (max-width: 860px) {
+      .app-wrap { height: auto; overflow: visible; padding: 8px 10px 16px; max-width: 100%; }
+      .stepper-bar { flex-wrap: nowrap; max-width: 100%; }
       .layout-seg { display: none; }
+      .guide-toggle-btn { display: none; }
       .mobile-tabs { display: flex; }
-      .split-grid { grid-template-columns: 1fr; min-height: auto; }
-      .tut-pane { max-height: none; }
-      .sim-pane { min-height: 76vh; }
+      .split-grid { grid-template-columns: 1fr; min-height: auto; height: auto; }
+      .tut-pane { height: auto; max-height: none; overflow-y: visible; }
+      .sim-pane { height: 76vh; min-height: 520px; }
+      .sim-frame { height: 100%; min-height: 480px; }
       .split-grid.mob-show-sim .tut-pane { display: none; }
       .split-grid:not(.mob-show-sim) .sim-pane { display: none; }
       .step-chip, .nav-step-btn, .theme-btn { min-height: 44px; }
+    }
+    @media (max-width: 640px) {
+      .mod-header { padding: 8px 10px; gap: 8px; max-width: 100%; overflow-x: clip; }
+      .h-left { width: 100%; min-width: 0; max-width: 100%; flex-wrap: wrap; gap: 6px; }
+      .h-title-wrap { min-width: 0; flex: 1 1 180px; }
+      .h-right { width: 100%; min-width: 0; max-width: 100%; flex-shrink: 1; flex-wrap: wrap; gap: 6px; }
+      .mod-select { min-width: 0; max-width: 100%; flex: 1 1 150px; min-height: 40px; }
+      .theme-btn { flex: 0 0 auto; min-height: 40px; padding: 4px 10px; }
+      .sim-toolbar { flex-wrap: wrap; }
+      .sim-tb-left { width: 100%; }
     }
   </style>
 </head>
@@ -748,17 +839,18 @@
         <div id="activeProjectBar" style="display:none;padding:8px 11px;border-radius:10px;background:var(--lg-surface-2);border:1px solid var(--ag-border-hi);font-size:12px;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;"></div>
         <h2 class="tut-heading" id="stepTitle">Step Title</h2>
         <div class="chapter-intro" id="chapterIntro" style="display:none;"></div>
+        <div class="benefit-callout" id="stepBenefit" style="display:none;"></div>
 
         <div class="tut-card">
-          <h3 id="whyHeading">1 · Understand the Concept</h3>
-          <p id="stepWhy"></p>
-          <div class="look-at-box" id="stepLookAt" style="margin-top:8px;"></div>
-          <div class="tower-apply-box" id="stepYourTower" style="display:none;margin-top:8px;"></div>
+          <h3 id="actionsHeading">1 · 3 Quick Clicks to Try</h3>
+          <ul class="check-list" id="stepActions"></ul>
         </div>
 
         <div class="tut-card">
-          <h3>2 · Try It in the 3D View</h3>
-          <ul class="check-list" id="stepActions"></ul>
+          <h3 id="whyHeading">2 · Understand the Concept</h3>
+          <p id="stepWhy"></p>
+          <div class="look-at-box" id="stepLookAt" style="margin-top:8px;"></div>
+          <div class="tower-apply-box" id="stepYourTower" style="display:none;margin-top:8px;"></div>
         </div>
 
         <details class="md-accordion" id="visAccordion">
@@ -806,7 +898,10 @@
 
       <section class="sim-pane panel" aria-label="Interactive Architectural Visualiser">
         <div class="sim-toolbar">
-          <span class="sim-tb-label" id="simPathLabel">Drag to rotate · Right-drag to pan · Scroll to zoom</span>
+          <div class="sim-tb-left">
+            <button type="button" class="guide-toggle-btn" id="btnToggleGuide" aria-pressed="false" title="Collapse or expand the left guide panel for more 3D room">&larr; Hide Guide</button>
+            <span class="sim-tb-label" id="simPathLabel">Drag to rotate · Right-drag to pan · Scroll to zoom</span>
+          </div>
           <a class="sim-standalone" id="simStandaloneLink" href="#">Open Fullscreen &rarr;</a>
         </div>
         <div class="sim-loading" id="simLoading">Loading visualiser…</div>
@@ -994,11 +1089,11 @@
               lookAt: "Live Creation Studio: pick any Indian city (or Custom rules), set plot size, floors, and retail/office/residential mix, or switch to Tab 2 to drop your own CAD, Revit IFC, Rhino 3DM, or 3D massing file.",
               visual: "stacking",
               visCap: "User-Driven Parametric Brief + Client-Side .DXF / .IFC / .3DM / .OBJ / .GLB Parser",
-              why: "Every mixed-use tower starts from site constraints rather than a fixed template. Setting your location, plot dimensions, road width, and program mix (or importing your geometry) creates the live brief that every later structural, facade, and carbon check reads.",
+              why: "Start with a real plot and city instead of a blank screen. Every click updates legal floor-area limits, setbacks, fire-truck access, cost, and carbon live.",
               actions: [
-                { text: "Choose your target Indian city (or 'Custom Location') in the Location dropdown to load local FAR, wind, and seismic rules.", run: { tab: "design", selector: "#inCity", click: false } },
-                { text: "Adjust Total Floors, Plot Length/Width, or Mixed-Use Program %, watch your 3D building and legal FAR verdict update live.", run: { tab: "design", selector: "#inFloors", click: false } },
-                { text: "Open Tab 2 ('Upload CAD / Revit IFC / Rhino 3DM / 3D') to drop your own file, or click 'Demo .DXF' to test geometry import immediately.", run: { tab: "upload", selector: "#btnSampleDxf", click: false } }
+                { text: "1. Pick a city starter — load local plot, FAR, wind & fire rules in one click.", run: { tab: "design", selector: "#inCity", click: false } },
+                { text: "2. Click any floor on the 3D tower to inspect area, cost & code rules.", run: { tab: "design", selector: "#studioViewport", click: false } },
+                { text: "3. Switch to 2D Plan / Section or click Auto-Optimize for an instant legal fix.", run: { tab: "design", selector: "[data-stage-mode=\"plan\"]", click: false } }
               ],
               sim: "studio.html?tab=design",
               doc: "HOW_IT_WORKS.md"
@@ -1469,16 +1564,38 @@
         return out.join("\n");
       }
 
+      const STEP_BENEFITS = {
+        "00:0": "Catch permit-killing FAR, setback, or fire-truck mistakes in 10 seconds instead of after months of CAD work.",
+        "00:1": "Compare tower shapes, facade shading, and low-carbon concrete visually before locking expensive facade budgets.",
+        "06:0": "Avoid buying land or submitting drawings that silently break a city's FAR cap or fire-loop clearance.",
+        "01:0": "Reclaim ~42 m² of rentable floor area per upper floor — crores in extra revenue over a tower's life.",
+        "01:1": "Keep every desk within natural daylight while meeting fire-stair rules that prevent occupancy-permit delays.",
+        "01:2": "Pass basement fire approvals on the first try and stop low sedans from scraping on steep parking ramps.",
+        "02:0": "Spot column-transfer bottlenecks early so ground-floor shops stay wide open without costly redesigns.",
+        "02:1": "Cut cyclone wind sway by ~70% with outriggers instead of overbuilding thick concrete shear walls everywhere.",
+        "02:2": "Stop monsoon groundwater from floating deep basements and plan clear spans over ground-floor retail.",
+        "03:0": "Prevent burst chilled-water valves (>16 bar) and size basement smoke fans before MEP shafts eat floor space.",
+        "03:1": "Avoid expensive beam-vs-duct clashes on site and keep comfortable 3.15 m ceiling heights in offices.",
+        "04:0": "Cut Indian summer AC loads dramatically with exterior fins and overhangs instead of dark tinted glass.",
+        "04:1": "Reduce solar heat gain while keeping offices bright with usable natural daylight deep into the floor plate.",
+        "04:2": "Prevent hidden mold inside walls during humid monsoons and keep noisy highway traffic out of interiors.",
+        "04:3": "Stop curtain-wall glass from cracking during wind sway and prevent fire from leaping between floors.",
+        "05:1": "Recycle 100% of wastewater on-site so cooling towers run with zero municipal sewage discharge.",
+        "05:2": "Slash upfront construction CO₂ nearly in half with slag concrete and generate free power from solar facades.",
+        "07:1": "Benchmark your height, core efficiency, and floor yield against real Indian and global towers in seconds.",
+        "07:2": "See all design trade-offs on one scoreboard so you never sacrifice daylight just to chase one metric."
+      };
+
       const PLAIN_STEPS = {
         "00:0": {
-          title: "Build Your Own Tower (Or Upload CAD / BIM / 3DM)",
-          lookAt: "Your live Creation Studio: pick your city, type or slide your plot size, floors, and mixed-use program, or open Tab 2 to drop your own .dxf, .ifc, .3dm, .obj, or .glb file.",
-          why: "You learn high-rise design fastest by designing YOUR OWN building for a real city, not staring at someone else's fixed model. Start with your site, road width, and uses so every structural, aesthetic, and carbon tool later solves your actual project.",
-          terms: [["Mixed-Use Program", "Combining shops at street level with offices, homes, or a hotel above on one shared site"], ["CAD / IFC / 3DM Import", "Drop AutoCAD (.dxf), Revit (.ifc), Rhino (.3dm), or 3D (.obj/.glb) models to measure size and city compliance automatically"]],
+          title: "Test Your Tower Idea in 3 Clicks",
+          lookAt: "On the right is your live Design Studio: pick a city, click any floor on the 3D tower to inspect exact m², cost & rules, or flip to 2D Plan / Section.",
+          why: "You don't need CAD software or code manuals to check if a building idea works. Start with a city preset on the right and watch area, parking, cost, and legal pass/fail update instantly.",
+          terms: [["FAR / FSI", "Maximum total floor area allowed on your plot, set by each city"], ["Auto-Optimize", "One-click helper that scales floors or setbacks until city rules pass"]],
           actions: [
-            { text: "Pick your target city (or 'Custom Location') so local FAR, wind, and earthquake limits load automatically.", run: { tab: "design", selector: "#inCity", click: false } },
-            { text: "Adjust Total Floors, Plot Dimensions, or Program Mix, watch your 3D building and legal verdict update instantly.", run: { tab: "design", selector: "#inFloors", click: false } },
-            { text: "Switch to Tab 2 to upload your own CAD / Revit IFC / Rhino 3DM file, or click 'Demo .DXF' to see instant import.", run: { tab: "upload", selector: "#btnSampleDxf", click: false } }
+            { text: "1. Pick a city starter — load local plot, FAR, wind & fire rules in one click.", run: { tab: "design", selector: "#inCity", click: false } },
+            { text: "2. Click any floor on the 3D tower to inspect area, cost & code rules.", run: { tab: "design", selector: "#studioViewport", click: false } },
+            { text: "3. Switch to 2D Plan / Section or click Auto-Optimize for an instant legal fix.", run: { tab: "design", selector: "[data-stage-mode=\"plan\"]", click: false } }
           ]
         },
         "00:1": {
@@ -1815,6 +1932,12 @@
         // Left Tutorial Pane
         document.getElementById("stepScale").textContent = `Chapter ${mod.id} · Step ${activeStepIdx + 1} of ${mod.steps.length}`;
         document.getElementById("stepTitle").textContent = (isPlain && plain) ? plain.title : step.title;
+        const benEl = document.getElementById("stepBenefit");
+        const benTxt = STEP_BENEFITS[stepKey] || "";
+        if (benEl) {
+          benEl.style.display = benTxt ? "block" : "none";
+          benEl.innerHTML = benTxt ? `<span class="benefit-callout-lbl">Why This Matters</span>${esc(benTxt)}` : "";
+        }
         document.getElementById("stepVisual").innerHTML = VISUALS[step.visual] || VISUALS.stacking;
         document.getElementById("stepVisCap").textContent = isPlain ? "Summary diagram — explore the live 3D view on the right" : step.visCap;
         const visAcc = document.getElementById("visAccordion");
@@ -1825,7 +1948,9 @@
           lookEl.style.display = lookTxt ? "block" : "none";
           lookEl.innerHTML = lookTxt ? `<strong>In the 3D view:</strong> ${esc(lookTxt)}` : "";
         }
-        document.getElementById("whyHeading").textContent = isPlain ? "1 · Understand (Plain English)" : "1 · Engineering Intuition";
+        const actionsHeading = document.getElementById("actionsHeading");
+        if (actionsHeading) actionsHeading.textContent = stepKey === "00:0" ? "1 · 3 Quick Clicks to Start" : "1 · Try It in the Interactive View";
+        document.getElementById("whyHeading").textContent = isPlain ? "2 · Understand (Plain English)" : "2 · Engineering Intuition";
         document.getElementById("stepWhy").textContent = (isPlain && plain) ? plain.why : step.why;
         document.getElementById("simPathLabel").textContent = step.hint || "Interactive Visualiser";
 
@@ -1872,7 +1997,7 @@
             showBtn.type = "button";
             showBtn.className = "show-me-btn";
             showBtn.title = "Switch to the right tab and highlight this control in the visualiser";
-            showBtn.innerHTML = "Show me &rarr;";
+            showBtn.innerHTML = "Show &rarr;";
             showBtn.addEventListener("click", () => {
               if (window.innerWidth <= 860) {
                 const sg = document.getElementById("splitGrid");
@@ -2012,20 +2137,30 @@
         else { window.location.href = "index.html"; }
       });
 
-      // Desktop layout switch (Split / Full Sim)
+      // Desktop layout switch (Split / Full Sim) + Hide/Show Guide button
       const splitGrid = document.getElementById("splitGrid");
       const layoutBtns = document.querySelectorAll("[data-layout]");
+      const toggleGuideBtn = document.getElementById("btnToggleGuide");
+      function setGuideCollapsed(collapsed) {
+        splitGrid.classList.remove("mode-sim", "mode-guide");
+        if (collapsed) splitGrid.classList.add("mode-sim");
+        layoutBtns.forEach(b => b.classList.toggle("active", b.dataset.layout === (collapsed ? "sim" : "split")));
+        if (toggleGuideBtn) {
+          toggleGuideBtn.setAttribute("aria-pressed", String(collapsed));
+          toggleGuideBtn.innerHTML = collapsed ? "Show Guide &rarr;" : "&larr; Hide Guide";
+        }
+        setTimeout(() => {
+          try { document.getElementById("simFrame").contentWindow.dispatchEvent(new Event("resize")); } catch (_) {}
+        }, 60);
+      }
       layoutBtns.forEach(btn => {
-        btn.addEventListener("click", () => {
-          layoutBtns.forEach(b => b.classList.remove("active"));
-          btn.classList.add("active");
-          splitGrid.classList.remove("mode-sim", "mode-guide");
-          if (btn.dataset.layout === "sim") splitGrid.classList.add("mode-sim");
-          setTimeout(() => {
-            try { document.getElementById("simFrame").contentWindow.dispatchEvent(new Event("resize")); } catch (_) {}
-          }, 50);
-        });
+        btn.addEventListener("click", () => setGuideCollapsed(btn.dataset.layout === "sim"));
       });
+      if (toggleGuideBtn) {
+        toggleGuideBtn.addEventListener("click", () => {
+          setGuideCollapsed(!splitGrid.classList.contains("mode-sim"));
+        });
+      }
 
       // Mobile view switch
       document.querySelectorAll(".mob-tab").forEach(btn => {

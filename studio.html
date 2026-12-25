@@ -82,8 +82,32 @@
   .nav-link:hover { color: var(--text); background: var(--surface-2); }
   .nav-link.active { color: var(--accent); background: var(--accent-soft); font-weight: 600; }
 
-  .studio-wrap { max-width: 1440px; margin: 0 auto; padding: 16px 20px 44px; display: flex; flex-direction: column; gap: 14px; }
-  html.ag-embedded .studio-wrap { padding: 10px 12px 18px; }
+  .studio-wrap { max-width: 1440px; margin: 0 auto; padding: 14px 20px 44px; display: flex; flex-direction: column; gap: 12px; }
+
+  /* 3-Step Plain-English Onboarding Guide Bar */
+  .guide-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    padding: 9px 14px; border-radius: 9px; background: var(--surface);
+    border: 1px solid rgba(15, 92, 84, 0.28); box-shadow: var(--glass-shadow);
+    font-size: 0.8rem; line-height: 1.45;
+  }
+  html[data-theme="dark"] .guide-bar { border-color: rgba(47, 166, 151, 0.34); }
+  .guide-steps { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; flex: 1; min-width: 0; }
+  .guide-badge {
+    font-family: var(--font-mono); font-size: 0.67rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.05em; padding: 2px 7px; border-radius: 4px;
+    background: var(--accent-soft); color: var(--accent); flex-shrink: 0;
+  }
+  .guide-step { display: inline-flex; align-items: center; gap: 5px; color: var(--text); }
+  .guide-step strong { color: var(--accent); font-weight: 700; }
+  .guide-sep { color: var(--muted); opacity: 0.55; font-weight: 600; }
+  .guide-close {
+    min-height: 26px; padding: 2px 9px; border-radius: 5px; font-size: 0.72rem; font-weight: 600;
+    color: var(--muted); cursor: pointer; flex-shrink: 0;
+  }
+  .guide-close:hover { color: var(--text); border-color: var(--border-strong); }
+
+  .term-hint { font-size: 0.7rem; color: var(--muted); line-height: 1.35; margin-top: 1px; }
 
   .tab-bar {
     position: relative; display: grid; grid-template-columns: repeat(3, 1fr);
@@ -216,21 +240,34 @@
   .verdict-strip.warn { background: var(--warn-bg); color: var(--warn); border-color: rgba(154, 86, 8, 0.34); }
   .verdict-strip.fail { background: var(--fail-bg); color: var(--fail); border-color: rgba(180, 35, 24, 0.34); }
 
-  .stage-card { padding: 14px; border-radius: 10px; display: flex; flex-direction: column; gap: 10px; }
+  .stage-card { padding: 14px; border-radius: 10px; display: flex; flex-direction: column; gap: 9px; }
   .stage-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
   .stage-title { font-family: var(--font-display); font-size: 1.04rem; font-weight: 700; }
-  .stage-tools { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-  .mini-btn { min-height: 31px; padding: 4px 10px; border-radius: 6px; font-size: 0.76rem; font-weight: 600; color: var(--text); cursor: pointer; }
+  .stage-tools { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+  .mini-btn { min-height: 30px; padding: 4px 9px; border-radius: 6px; font-size: 0.75rem; font-weight: 600; color: var(--text); cursor: pointer; }
   .stage-mode-seg {
-    display: inline-flex; gap: 3px; padding: 3px; border-radius: 7px;
+    display: inline-flex; gap: 2px; padding: 3px; border-radius: 7px;
     background: var(--surface-2); border: 1px solid var(--border);
   }
   .stage-mode-btn {
-    min-height: 27px; padding: 2px 10px; border-radius: 5px; border: none; background: transparent;
-    color: var(--muted); font-family: inherit; font-size: 0.74rem; font-weight: 600; cursor: pointer;
+    min-height: 26px; padding: 2px 9px; border-radius: 5px; border: none; background: transparent;
+    color: var(--muted); font-family: inherit; font-size: 0.73rem; font-weight: 600; cursor: pointer;
   }
   .stage-mode-btn.active { background: #0F5C54 !important; color: #FFFFFF !important; }
   html[data-theme="dark"] .stage-mode-btn.active { background: #14756B !important; }
+  .lens-strip {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  }
+  .lens-grp { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .lens-lbl { font-family: var(--font-mono); font-size: 0.68rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .lens-btn {
+    min-height: 25px; padding: 2px 9px; border-radius: 5px; border: 1px solid transparent; background: transparent;
+    color: var(--muted); font-family: inherit; font-size: 0.72rem; font-weight: 600; cursor: pointer;
+  }
+  .lens-btn:hover { color: var(--text); }
+  .lens-btn.active { background: #0F5C54 !important; color: #FFFFFF !important; border-color: #0F5C54 !important; }
+  html[data-theme="dark"] .lens-btn.active { background: #14756B !important; border-color: #14756B !important; }
+  .lens-tip { font-size: 0.72rem; color: var(--muted); }
   .sun-strip {
     display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
     padding: 8px 12px; border-radius: 8px; background: var(--surface-2); border: 1px solid var(--border);
@@ -254,24 +291,76 @@
   }
 
   .viewport-box {
-    position: relative; width: 100%; height: 430px; min-height: 380px; border-radius: 8px;
+    position: relative; width: 100%; height: 460px; min-height: 390px; border-radius: 8px;
     overflow: hidden; border: 1px solid var(--border);
-    background: var(--surface-2);
+    background: linear-gradient(180deg, #EBF2F1 0%, #F4F6F5 52%, #E4EAE8 100%);
+  }
+  html[data-theme="dark"] .viewport-box {
+    background: linear-gradient(180deg, #121A1C 0%, #172023 55%, #0F1416 100%);
   }
   .vp-hud {
     position: absolute; left: 10px; top: 10px; z-index: 6; pointer-events: none;
-    display: flex; flex-wrap: wrap; gap: 6px;
+    display: flex; flex-wrap: wrap; gap: 6px; max-width: calc(100% - 20px);
   }
   .vp-chip {
-    font-family: var(--font-mono); font-size: 0.7rem; font-weight: 500; padding: 3px 8px;
-    border-radius: 5px; background: var(--surface); border: 1px solid var(--border-strong); color: var(--text);
+    font-family: var(--font-mono); font-size: 0.69rem; font-weight: 500; padding: 3px 8px;
+    border-radius: 5px; background: rgba(255, 255, 255, 0.90); border: 1px solid var(--border-strong); color: var(--text);
   }
+  html[data-theme="dark"] .vp-chip { background: rgba(22, 27, 29, 0.90); }
   .vp-legend {
     position: absolute; left: 10px; bottom: 10px; z-index: 6; pointer-events: none;
-    display: flex; flex-wrap: wrap; gap: 10px; padding: 5px 10px; border-radius: 6px;
-    background: var(--surface); border: 1px solid var(--border); font-family: var(--font-mono); font-size: 0.68rem;
+    display: flex; flex-wrap: wrap; gap: 8px 10px; padding: 5px 10px; border-radius: 6px;
+    background: rgba(255, 255, 255, 0.92); border: 1px solid var(--border); font-family: var(--font-mono); font-size: 0.67rem;
+    max-width: calc(100% - 20px);
   }
+  html[data-theme="dark"] .vp-legend { background: rgba(22, 27, 29, 0.92); }
   .leg-dot { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 4px; vertical-align: middle; }
+  .vp-hover-pill {
+    position: absolute; right: 10px; bottom: 10px; z-index: 7; pointer-events: none;
+    padding: 4px 10px; border-radius: 6px; font-size: 0.72rem; font-weight: 600;
+    background: rgba(15, 92, 84, 0.92); color: #FFFFFF; border: 1px solid rgba(255, 255, 255, 0.18);
+    opacity: 0; transform: translateY(4px); transition: opacity 140ms ease, transform 140ms ease;
+  }
+  .vp-hover-pill.visible { opacity: 1; transform: translateY(0); }
+
+  /* Interactive 3D Click-to-Inspect Card */
+  .vp-inspector {
+    position: absolute; top: 10px; right: 10px; z-index: 7;
+    width: min(296px, calc(100% - 20px)); max-height: calc(100% - 58px); overflow-y: auto;
+    padding: 12px 13px; border-radius: 9px;
+    background: rgba(255, 255, 255, 0.96); border: 1px solid var(--accent);
+    box-shadow: 0 12px 30px rgba(15, 23, 22, 0.16);
+    display: none; flex-direction: column; gap: 8px; font-size: 0.76rem; line-height: 1.45;
+  }
+  html[data-theme="dark"] .vp-inspector {
+    background: rgba(22, 27, 29, 0.96); box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+  }
+  .vp-inspector.visible { display: flex; }
+  .vp-insp-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+  .vp-insp-badge {
+    font-family: var(--font-mono); font-size: 0.64rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.05em; color: var(--accent); display: block;
+  }
+  .vp-insp-title { font-family: var(--font-display); font-size: 0.93rem; font-weight: 700; color: var(--text); line-height: 1.25; }
+  .vp-insp-close {
+    width: 24px; height: 24px; border-radius: 5px; border: 1px solid var(--border);
+    background: var(--surface-2); color: var(--muted); cursor: pointer; flex-shrink: 0;
+    font-size: 0.95rem; line-height: 1; display: grid; place-items: center;
+  }
+  .vp-insp-close:hover { color: var(--text); border-color: var(--border-strong); }
+  .vp-insp-desc { color: var(--muted); }
+  .vp-insp-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+  .vp-insp-stat {
+    padding: 5px 7px; border-radius: 6px; background: var(--surface-2); border: 1px solid var(--border);
+  }
+  .vp-insp-stat span { display: block; font-family: var(--font-mono); font-size: 0.62rem; color: var(--muted); text-transform: uppercase; }
+  .vp-insp-stat strong { display: block; font-family: var(--font-mono); font-size: 0.78rem; color: var(--text); margin-top: 1px; }
+  .vp-insp-why {
+    padding: 7px 9px; border-radius: 6px; background: var(--accent-soft);
+    border-left: 3px solid var(--accent); color: var(--text); font-size: 0.73rem; line-height: 1.42;
+  }
+  .vp-insp-why.warn { background: var(--warn-bg); border-left-color: var(--warn); }
+  .vp-insp-why.fail { background: var(--fail-bg); border-left-color: var(--fail); }
 
   .score-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
   .score-card {
@@ -340,35 +429,47 @@
     .nav-shell { position: relative; }
   }
 
-  /* Embedded inside module.html split pane (~760-960px iframe width): keep live 3D stage above the fold */
-  html.ag-embedded .studio-wrap { padding: 6px 8px 14px; gap: 8px; }
-  html.ag-embedded .tab-btn { min-height: 32px; padding: 4px 8px; font-size: 0.76rem; }
+  /* Embedded inside module.html split pane (~760-1000px iframe width): keep tab bar unclipped & live 3D stage above the fold */
+  html.ag-embedded body { overflow-x: clip; }
+  html.ag-embedded .studio-wrap { padding: 4px 8px 12px; gap: 6px; }
+  html.ag-embedded .guide-bar { display: none !important; }
+  html.ag-embedded .tab-bar { padding: 3px; }
+  html.ag-embedded .tab-btn { min-height: 29px; padding: 3px 6px; font-size: 0.74rem; }
   html.ag-embedded .studio-grid {
-    grid-template-columns: minmax(255px, 300px) minmax(0, 1fr);
-    gap: 10px;
+    grid-template-columns: minmax(232px, 272px) minmax(0, 1fr);
+    gap: 8px;
   }
-  html.ag-embedded .panel-box { padding: 10px; }
-  html.ag-embedded .left-panel { max-height: calc(100vh - 64px); gap: 8px; }
-  html.ag-embedded .right-col { gap: 8px; }
-  html.ag-embedded .field-card { padding: 9px; gap: 6px; }
-  html.ag-embedded .num-in { width: 68px; }
-  html.ag-embedded .verdict-strip { padding: 6px 10px; font-size: 0.77rem; gap: 4px 10px; }
-  html.ag-embedded .stage-card { padding: 9px 10px; gap: 6px; }
-  html.ag-embedded .stage-bar { gap: 6px; }
+  html.ag-embedded .panel-box { padding: 9px; }
+  html.ag-embedded .left-panel { max-height: calc(100vh - 50px); gap: 7px; }
+  html.ag-embedded .right-col { gap: 6px; }
+  html.ag-embedded .field-card { padding: 8px; gap: 6px; }
+  html.ag-embedded .num-in { width: 64px; }
+  html.ag-embedded .verdict-strip { padding: 5px 9px; font-size: 0.74rem; gap: 3px 8px; }
+  html.ag-embedded .stage-card { padding: 8px 9px; gap: 5px; }
+  html.ag-embedded .stage-bar { gap: 4px 6px; }
   html.ag-embedded .stage-bar > div:first-child > div:not(.stage-title) { display: none; }
-  html.ag-embedded .stage-title { font-size: 0.92rem; }
+  html.ag-embedded .stage-title { font-size: 0.88rem; }
   html.ag-embedded .stage-tools { gap: 4px; }
-  html.ag-embedded .mini-btn { min-height: 26px; padding: 2px 7px; font-size: 0.71rem; }
-  html.ag-embedded .stage-mode-btn { min-height: 24px; padding: 1px 7px; font-size: 0.71rem; }
-  html.ag-embedded .viewport-box { height: 360px; min-height: 300px; }
-  html.ag-embedded .score-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
-  html.ag-embedded .score-card { padding: 8px 10px; }
-  html.ag-embedded .save-footer { padding: 10px 12px; }
+  html.ag-embedded .mini-btn { min-height: 25px; padding: 2px 7px; font-size: 0.7rem; }
+  html.ag-embedded .stage-mode-btn, html.ag-embedded .lens-btn { min-height: 23px; padding: 1px 7px; font-size: 0.69rem; }
+  html.ag-embedded .lens-tip { display: none; }
+  html.ag-embedded .viewport-box { height: 350px; min-height: 290px; }
+  html.ag-embedded .vp-inspector { width: min(246px, calc(100% - 16px)); padding: 9px 10px; font-size: 0.71rem; }
+  html.ag-embedded .score-grid { grid-template-columns: repeat(2, 1fr); gap: 7px; }
+  html.ag-embedded .score-card { padding: 7px 9px; }
+  html.ag-embedded .save-footer { padding: 9px 11px; }
   @media (max-width: 720px) {
     html.ag-embedded .studio-grid { grid-template-columns: 1fr; }
     html.ag-embedded .right-col { order: -1; }
     html.ag-embedded .left-panel { max-height: none; }
     html.ag-embedded .viewport-box { height: 310px; min-height: 260px; }
+  }
+  @media (max-width: 600px) {
+    .studio-wrap { padding: 10px 10px 28px; }
+    .guide-bar { padding: 8px 10px; font-size: 0.75rem; }
+    .guide-sep { display: none; }
+    .vp-inspector { width: calc(100% - 16px); left: 8px; right: 8px; top: 8px; }
+    .vp-hover-pill { display: none; }
   }
 </style>
 </head>
@@ -399,6 +500,18 @@
 </div>
 
 <main class="studio-wrap" id="mainContent">
+  <div class="guide-bar" id="studioGuideBar" role="region" aria-label="How to use Design Studio">
+    <div class="guide-steps">
+      <span class="guide-badge">How to use this</span>
+      <span class="guide-step"><strong>1.</strong> Pick your city &amp; plot</span>
+      <span class="guide-sep" aria-hidden="true">&rarr;</span>
+      <span class="guide-step"><strong>2.</strong> Click any part of the 3D tower to inspect area, rules &amp; cost</span>
+      <span class="guide-sep" aria-hidden="true">&rarr;</span>
+      <span class="guide-step"><strong>3.</strong> Compare options or export CAD / BIM / PDF</span>
+    </div>
+    <button type="button" class="guide-close" id="btnDismissGuide" aria-label="Dismiss how-to guide">Hide &times;</button>
+  </div>
+
   <div class="tab-bar" id="studioTabBar" role="tablist" aria-label="Studio Workflow" style="--tab-idx: 0;">
     <span class="tab-indicator" aria-hidden="true"></span>
     <button type="button" class="tab-btn active" id="tab-design" role="tab" aria-selected="true" aria-controls="pane-design" data-tab="design">1 · Location &amp; Specs</button>
@@ -453,6 +566,7 @@
           </div>
           <div class="ctrl-row">
             <div class="ctrl-head"><label for="inRoad">Abutting Road Width (m)</label><input type="number" class="num-in" id="inRoadNum" value="30" min="12" max="60" aria-label="Abutting Road Width in meters"></div>
+            <div class="term-hint">Wider fronting road unlocks higher city FAR (allowed floor area)</div>
             <input type="range" id="inRoad" min="12" max="60" step="3" value="30" aria-label="Abutting Road Width slider">
           </div>
           <div class="ctrl-row">
@@ -465,10 +579,12 @@
           </div>
           <div class="ctrl-row">
             <div class="ctrl-head"><label for="inPlate">Typical Tower Floor Plate (m²)</label><input type="number" class="num-in" id="inPlateNum" value="1550" min="500" max="3500" step="50" aria-label="Typical Tower Floor Plate in square meters"></div>
+            <div class="term-hint">Sets footprint size, daylight reach &amp; usable Net-to-Gross (NTG %)</div>
             <input type="range" id="inPlate" min="500" max="3500" step="50" value="1550" aria-label="Typical Tower Floor Plate slider">
           </div>
           <div class="ctrl-row">
             <div class="ctrl-head"><label for="inBase">Underground Basements</label><input type="number" class="num-in" id="inBaseNum" value="2" min="0" max="4" aria-label="Underground Basements"></div>
+            <div class="term-hint">Supplies required car spaces (ECS — Equivalent Car Spaces) &amp; plantrooms</div>
             <input type="range" id="inBase" min="0" max="4" step="1" value="2" aria-label="Underground Basements slider">
           </div>
         </div>
@@ -586,6 +702,7 @@
           <span class="sec-lbl">Core Strategy &amp; Carbon-Saving Mix</span>
           <div class="ctrl-row">
             <label class="ctrl-sub" for="inCore">Elevator &amp; Stair Core Layout</label>
+            <div class="term-hint">Controls usable Net-to-Gross (NTG %) floor area &amp; daylight reach</div>
             <select class="plain-sel" id="inCore">
               <option value="central">Central Core (Optimal NTG · symmetric stiffness)</option>
               <option value="side">Side / Edge Core (Unbroken panoramic views · blocks West sun)</option>
@@ -594,6 +711,7 @@
           </div>
           <div class="ctrl-row">
             <label class="ctrl-sub" for="inConcrete">Low-Carbon Concrete Mix</label>
+            <div class="term-hint">Cuts upfront construction CO₂ (A1–A5) toward LETI 2030 (≤350 kg/m²)</div>
             <select class="plain-sel" id="inConcrete">
               <option value="opc">Standard OPC Cement (High upfront CO₂)</option>
               <option value="ggbs50" selected>50% GGBS Slag Concrete (-38% CO₂)</option>
@@ -602,6 +720,7 @@
           </div>
           <div class="ctrl-row">
             <label class="ctrl-sub" for="inSteelZld">Structural Steel &amp; Water Loop</label>
+            <div class="term-hint">Recycled EAF steel cuts rebar CO₂ ~70%; ZLD reuses 100% wastewater on-site</div>
             <select class="plain-sel" id="inSteelZld">
               <option value="base">Standard BOF Steel + Municipal Sewer</option>
               <option value="eaf" selected>Recycled EAF Steel (-70% Steel CO₂) + ZLD Water Reuse</option>
@@ -637,21 +756,34 @@
         <div class="stage-bar">
           <div>
             <div class="stage-title" id="stageTitle">My Mumbai Mixed-Use Tower</div>
-            <div style="font-size:0.76rem;color:var(--muted);">Left-drag: Orbit · Right/Shift-drag: Pan · Scroll: Zoom · Legal setback box shown in wireframe</div>
+            <div style="font-size:0.74rem;color:var(--muted);">Click any tower zone to inspect · Drag to orbit · Right/Shift-drag to pan · Scroll to zoom</div>
           </div>
           <div class="stage-tools">
             <div class="stage-mode-seg" role="tablist" aria-label="Viewport Display Mode">
-              <button type="button" class="stage-mode-btn active" role="tab" aria-selected="true" data-stage-mode="3d">3D</button>
-              <button type="button" class="stage-mode-btn" role="tab" aria-selected="false" data-stage-mode="plan">2D Plan</button>
-              <button type="button" class="stage-mode-btn" role="tab" aria-selected="false" data-stage-mode="section">2D Section</button>
+              <button type="button" class="stage-mode-btn active" role="tab" aria-selected="true" data-stage-mode="3d" title="Interactive 3D architectural massing model">3D</button>
+              <button type="button" class="stage-mode-btn" role="tab" aria-selected="false" data-stage-mode="plan" title="2D site &amp; floor plan with 6.0 m fire-truck loop and core">2D Plan</button>
+              <button type="button" class="stage-mode-btn" role="tab" aria-selected="false" data-stage-mode="section" title="2D vertical cut showing basements, podium, sky-lobby, and height">2D Section</button>
             </div>
-            <button type="button" class="mini-btn" id="btnQuickOptimize">Auto-Optimize</button>
-            <button type="button" class="mini-btn" id="btnPinOptionA">Pin Option A</button>
-            <button type="button" class="mini-btn" id="btnCopyShare">Share Link</button>
-            <button type="button" class="mini-btn" id="btnEnvToggle">Legal Box: ON</button>
-            <button type="button" class="mini-btn" id="btnExplode3d">Explode</button>
-            <button type="button" class="mini-btn" id="btnResetCam">Reset View</button>
+            <button type="button" class="mini-btn" id="btnQuickOptimize" title="Automatically find legal, low-carbon tower options that pass your city code">Auto-Optimize</button>
+            <button type="button" class="mini-btn" id="btnPinOptionA" title="Save your current tower as Option A to compare side-by-side against edits">Pin Option A</button>
+            <button type="button" class="mini-btn" id="btnCopyShare" title="Copy a direct link containing your exact tower settings">Share Link</button>
+            <button type="button" class="mini-btn" id="btnEnvToggle" title="Show or hide the city's legal setback &amp; max-height boundary cage">Legal Box: ON</button>
+            <button type="button" class="mini-btn" id="btnExplode3d" title="Separate tower zones vertically to inspect internal core and program stack">Explode</button>
+            <button type="button" class="mini-btn" id="btnResetCam" title="Reframe the entire tower and site cleanly inside the viewport">Reset View</button>
           </div>
+        </div>
+
+        <div class="lens-strip" id="lensStrip" aria-label="3D Analytical Lenses">
+          <div class="lens-grp">
+            <span class="lens-lbl">3D Lens</span>
+            <div class="stage-mode-seg" role="group" aria-label="3D View Lens">
+              <button type="button" class="lens-btn active" data-lens="arch" title="Realistic architectural massing with slabs, glazing, facade shading &amp; street context">Architectural</button>
+              <button type="button" class="lens-btn" data-lens="mix" title="Color-coded use zones: Retail Podium, Office, Residential, Hotel &amp; Sky-Lobby">Use Mix</button>
+              <button type="button" class="lens-btn" data-lens="fire" title="Highlights 6.0 m NBC fire-tender lane, legal setbacks &amp; refuge floors">Fire &amp; Setbacks</button>
+              <button type="button" class="lens-btn" data-lens="xray" title="Ghosts outer glass to reveal structural concrete core, outriggers &amp; basements">X-Ray Core</button>
+            </div>
+          </div>
+          <span class="lens-tip" id="lensTip">Click any part of the 3D tower to inspect area, rules &amp; cost</span>
         </div>
 
         <div class="viewport-box" id="studioViewport">
@@ -660,13 +792,26 @@
             <span class="vp-chip" id="hudPlot">110 × 95 m Plot</span>
             <span class="vp-chip" id="hudMode">Parametric Massing</span>
           </div>
-          <div class="vp-legend">
-            <span><i class="leg-dot" style="background:#164E48"></i>Core / Loop</span>
+          <aside class="vp-inspector" id="vpInspector" aria-label="3D Zone Inspector" aria-live="polite">
+            <div class="vp-insp-head">
+              <div>
+                <span class="vp-insp-badge" id="vpInspBadge">Zone</span>
+                <div class="vp-insp-title" id="vpInspTitle">Tower Element</div>
+              </div>
+              <button type="button" class="vp-insp-close" id="vpInspClose" aria-label="Close inspector">&times;</button>
+            </div>
+            <div class="vp-insp-desc" id="vpInspDesc"></div>
+            <div class="vp-insp-stats" id="vpInspStats"></div>
+            <div class="vp-insp-why" id="vpInspWhy"></div>
+          </aside>
+          <div class="vp-legend" id="vpLegend">
+            <span><i class="leg-dot" style="background:#0F5C54"></i>Core / 6 m Fire Loop</span>
             <span><i class="leg-dot" style="background:#C49A6C"></i>Retail Podium</span>
-            <span><i class="leg-dot" style="background:#4A7C82"></i>Office</span>
+            <span><i class="leg-dot" style="background:#3B6D73"></i>Office</span>
             <span><i class="leg-dot" style="background:#B88B68"></i>Residential</span>
-            <span><i class="leg-dot" style="background:#3D7A5A"></i>Sky Gardens</span>
+            <span><i class="leg-dot" style="background:#3D7A5A"></i>Sky-Lobby</span>
           </div>
+          <div class="vp-hover-pill" id="vpHoverPill" aria-hidden="true">Click to inspect</div>
           <div id="fallbackSvg" style="width:100%;height:100%;display:grid;place-items:center;"></div>
           <div id="stage2dView" style="display:none;position:absolute;inset:0;z-index:8;padding:10px;background:var(--surface-solid);overflow:auto;place-items:center;"></div>
         </div>
@@ -699,23 +844,23 @@
         </div>
 
         <div class="score-grid">
-          <div class="score-card">
-            <div class="score-k">1 · Code &amp; FAR</div>
+          <div class="score-card" title="FAR (Floor Area Ratio) = total built floor area divided by plot area. Cities cap this legally.">
+            <div class="score-k">1 · Code &amp; FAR <span style="opacity:0.75;">(Allowed Area)</span></div>
             <div class="score-v" id="scFar">FAR 5.37</div>
             <div class="score-d" id="scFarSub">Cap 6.00 · Mumbai</div>
           </div>
-          <div class="score-card">
-            <div class="score-k">2 · Space &amp; Yield</div>
+          <div class="score-card" title="GFA = total floor area; NTG = % usable after core; ECS = Equivalent Car Spaces; RERA Carpet = sellable net floor area.">
+            <div class="score-k">2 · Space, RERA &amp; ECS</div>
             <div class="score-v" id="scGfa">56,110 m²</div>
             <div class="score-d" id="scGfaSub">78% NTG · 3 Basements</div>
           </div>
-          <div class="score-card">
-            <div class="score-k">3 · Envelope &amp; ECBC</div>
+          <div class="score-card" title="SHGC (Solar Heat Gain Coefficient, lower = cooler indoors) checked against India's ECBC energy code &amp; wind pressure.">
+            <div class="score-k">3 · Sun Heat &amp; Wind</div>
             <div class="score-v" id="scAes">SHGC 0.16</div>
             <div class="score-d" id="scAesSub">ECBC Pass · 2.1 kPa wind</div>
           </div>
-          <div class="score-card">
-            <div class="score-k">4 · Carbon (A1–A5)</div>
+          <div class="score-card" title="A1–A5 = upfront construction CO₂ from cement, steel &amp; facade per m² compared to the LETI 2030 low-carbon benchmark (≤350).">
+            <div class="score-k">4 · Build Carbon (A1–A5)</div>
             <div class="score-v" id="scCarb">302 kg/m²</div>
             <div class="score-d" id="scCarbSub">Passes LETI 2030 (≤350)</div>
           </div>
@@ -786,15 +931,32 @@ try {
 } catch (_) {}
 
 // Three.js Scene Handles
-let THREE = null, scene = null, camera = null, renderer = null, keyLight = null;
+let THREE = null, scene = null, camera = null, renderer = null, keyLight = null, hemiLight = null;
 let siteGroup = null, paramGroup = null, uploadGroup = null, legalWire = null;
 let showLegalBox = true, exploded = false, explodeCur = 0, shadowsOn = true, stageMode = "3d";
+let activeLens = "arch"; // arch | mix | fire | xray
 let sunHour = 14.5, sunDecl = 0;
 let uploadClipPlane = null, pinnedOptionA = null;
-let yaw = -0.68, pitch = 0.44, dist = 28, targetYaw = -0.68, targetPitch = 0.44, targetDist = 28;
+let yaw = -0.64, pitch = 0.34, dist = 42, targetYaw = -0.64, targetPitch = 0.34, targetDist = 42;
 let targetCenter = { x: 0, y: 6, z: 0 };
-let dragging = false, dragPan = false, lastX = 0, lastY = 0;
+let userAdjustedCam = false, lastCamKey = "";
+let dragging = false, dragPan = false, lastX = 0, lastY = 0, pointerDownX = 0, pointerDownY = 0;
 let uploadedThreeObj = null;
+let pickableMeshes = [], raycaster = null, pointerNDC = null;
+let hoveredZone = null, selectedZone = null, zoneMaterials = {};
+
+const ZONE_LABELS = {
+  site: "Site Plot & City Road",
+  fireLoop: "6.0 m Fire-Tender Access Loop",
+  basements: "Underground Basements & Parking",
+  podium: "Retail / Public Podium",
+  core: "Central RC Structural & Lift Core",
+  office: "Grade-A Office Floors",
+  residential: "Residential / Suites Zone",
+  skyLobby: "Mid-Height Sky-Lobby & Outrigger",
+  crown: "Roof Crown, Hotel & Solar PV",
+  facade: "Architectural Facade Envelope"
+};
 
 function escHtml(s) {
   return String(s == null ? "" : s)
@@ -946,155 +1108,1171 @@ function renderFallbackSvg(m) {
   </svg>`;
 }
 
+function computeCameraFit(m) {
+  const S = 0.1;
+  const pL = state.plotL * S, pW = state.plotW * S;
+  const roadVisual = Math.min(3.2, Math.max(1.2, state.road * S * 0.85));
+  const totalH = uploadedThreeObj && state.uploaded && state.uploaded.dims
+    ? Math.max(3.5, state.uploaded.dims.h * S)
+    : Math.max(3.8, m.crownH * S);
+  const bH = state.basements > 0 && !uploadedThreeObj ? m.cutDepth * S : 0.35;
+  const yMin = -Math.max(0.38, bH);
+  const yMax = totalH + 0.9;
+  const centerY = (yMin + yMax) * 0.43;
+  const halfH = (yMax - yMin) * 0.5;
+  const siteR = Math.hypot((pL + 2.8) * 0.5, (pW + roadVisual + 2.4) * 0.5);
+
+  const aspect = (camera && camera.aspect) ? camera.aspect : 1.5;
+  const vFov = THREE ? THREE.MathUtils.degToRad(camera ? camera.fov : 34) : (34 * Math.PI / 180);
+  const hFov = 2 * Math.atan(Math.tan(vFov / 2) * aspect);
+  const pRef = 0.34;
+  const projHalfV = halfH * Math.cos(pRef) + siteR * Math.sin(pRef) * 0.68;
+  const projHalfH = siteR * 0.96;
+  const dV = (projHalfV / Math.tan(vFov / 2)) * 1.32;
+  const dH = (projHalfH / Math.tan(hFov / 2)) * 1.22;
+  const fitDist = Math.max(17, Math.min(86, Math.max(dV, dH)));
+  return { fitDist, centerY, siteR, totalH };
+}
+
+function applyCameraFit(m, immediate = false) {
+  const fit = computeCameraFit(m);
+  targetDist = fit.fitDist;
+  targetCenter.x = 0;
+  targetCenter.y = fit.centerY;
+  targetCenter.z = 0;
+  if (immediate) {
+    dist = targetDist;
+    yaw = targetYaw;
+    pitch = targetPitch;
+  }
+  if (keyLight && keyLight.shadow && keyLight.shadow.camera) {
+    const ext = Math.max(16, Math.ceil(Math.max(fit.siteR * 1.6, fit.totalH * 1.25)));
+    keyLight.shadow.camera.left = -ext;
+    keyLight.shadow.camera.right = ext;
+    keyLight.shadow.camera.top = ext;
+    keyLight.shadow.camera.bottom = -ext;
+    keyLight.shadow.camera.far = ext * 6;
+    keyLight.shadow.camera.updateProjectionMatrix();
+  }
+}
+
+function registerZoneMesh(mesh, zone) {
+  if (!mesh || !zone) return;
+  mesh.userData.zone = zone;
+  pickableMeshes.push(mesh);
+  if (mesh.material) {
+    const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+    if (!zoneMaterials[zone]) zoneMaterials[zone] = new Set();
+    mats.forEach(mt => {
+      if (mt && mt.emissive && mt.userData._origEmissive === undefined) {
+        mt.userData._origEmissive = mt.emissive.getHex();
+      }
+      if (mt) zoneMaterials[zone].add(mt);
+    });
+  }
+}
+
+function applyZoneHighlight() {
+  Object.keys(zoneMaterials).forEach(z => {
+    const isSel = selectedZone === z;
+    const isHov = hoveredZone === z;
+    zoneMaterials[z].forEach(mt => {
+      if (!mt || !mt.emissive) return;
+      if (isSel) mt.emissive.setHex(0x136E63);
+      else if (isHov) mt.emissive.setHex(0x0D4B44);
+      else mt.emissive.setHex(mt.userData._origEmissive || 0x000000);
+    });
+  });
+}
+
+function getZoneInspectorData(zone, m) {
+  const norm = m.mixNorm.map(v => Math.round(v * 100));
+  const farCapStr = m.farCap === null ? "Unlimited" : m.farCap.toFixed(2);
+  const fp = (ENG.FACADE_PROFILES && ENG.FACADE_PROFILES[state.facade]) || { label: state.facade };
+  const map = {
+    site: {
+      badge: `SITE & ROAD · ${m.c.name.toUpperCase()}`,
+      title: `Plot (${state.plotL} × ${state.plotW} m) & ${state.road} m Road`,
+      desc: `Your buildable land parcel governed by ${m.c.dcr}. Fronting road width directly controls how much floor area (FAR) the city allows.`,
+      stats: [
+        { k: "Plot Area", v: `${Math.round(m.plotArea).toLocaleString()} m²` },
+        { k: "FAR / Cap", v: `${m.far.toFixed(2)} / ${farCapStr}` },
+        { k: "Ground Cov", v: `${Math.round(m.groundCov * 100)}% (≤${Math.round(m.maxCovCap * 100)}%)` },
+        { k: "Est. Total Cost", v: `₹${m.estCostCr} Cr` }
+      ],
+      why: m.farPass
+        ? `Why it matters: Your ${state.road} m road unlocks FAR ${farCapStr}. Narrowing the road below 18–24 m slashes legal height immediately.`
+        : `Permit blocker: FAR ${m.far.toFixed(2)} exceeds ${m.c.name}'s ${farCapStr} cap. Reduce floors, shrink plate, or click Auto-Optimize.`,
+      tone: m.farPass ? "ok" : "fail"
+    },
+    fireLoop: {
+      badge: "NBC 2016 PART 4 · LIFE SAFETY",
+      title: "6.0 m Fire-Tender Access Loop",
+      desc: "A continuous, obstacle-free 6.0 m wide paved driveway around the entire podium so municipal fire trucks can reach every facade.",
+      stats: [
+        { k: "Clear Apron", v: `${m.minPerimeterClear.toFixed(1)} m` },
+        { k: "NBC Minimum", v: "6.0 m" },
+        { k: "Tower Setback", v: `${m.minTowerClear.toFixed(1)} / ${m.reqSetback.toFixed(1)} m` },
+        { k: "Refuge Floors", v: `${m.refugeCount} level(s)` }
+      ],
+      why: m.fireLoopOk && m.towerSetbackOk
+        ? "Why it matters: Fire NOC is impossible in India without a clear 6.0 m loop (9.0 m outer turning radius) and city setbacks."
+        : (!m.fireLoopOk
+          ? `Fire NOC fail: Podium leaves only ${m.minPerimeterClear.toFixed(1)} m (< 6.0 m). Shrink floor plate or enlarge the plot.`
+          : `Setback advisory: Upper tower clears ${m.minTowerClear.toFixed(1)} m vs ${m.c.name}'s ${m.reqSetback.toFixed(1)} m rule.`),
+      tone: !m.fireLoopOk ? "fail" : (m.towerSetbackOk ? "ok" : "warn")
+    },
+    basements: {
+      badge: `SUBSTRUCTURE · ${state.basements} LEVEL(S)`,
+      title: `Underground Parking & MEP (-${m.cutDepth.toFixed(1)} m)`,
+      desc: `Excavated reinforced concrete tub holding car parking (ECS), water tanks, and Basement 1 transformers/DG sets (${m.c.retaining}).`,
+      stats: [
+        { k: "Parking Met", v: `${m.ecsProvided} / ${m.ecsDemand} ECS` },
+        { k: "Coverage", v: `${m.parkingCoveragePct}%` },
+        { k: "Fire Zones", v: `${m.compartments} (≤3k m²)` },
+        { k: "RPwD Bays", v: `≥${m.rpwdBays} accessible` }
+      ],
+      why: m.parkingOk
+        ? `Why it matters: Each basement requires deep retaining walls (${m.c.retaining}) & 12 ACH smoke fans (${m.smokeExtractM3s} m³/s).`
+        : `Parking shortfall: Only ${m.parkingCoveragePct}% of ${m.ecsDemand} ECS met. Add a basement or mechanized stackers to avoid permit rejection.`,
+      tone: m.parkingOk ? "ok" : (state.basements === 0 ? "fail" : "warn")
+    },
+    podium: {
+      badge: `L01–L${String(m.podiumF).padStart(2, "0")} · RETAIL & PUBLIC BASE`,
+      title: `Retail / Public Podium (${m.podiumF} Floors)`,
+      desc: "Double-height street-facing shops, lobbies, drop-off colonnade, and landscaped podium roof that activate the urban street edge.",
+      stats: [
+        { k: "Podium Plate", v: `${Math.round(m.podiumPlate).toLocaleString()} m²` },
+        { k: "Height", v: `+${m.podiumH.toFixed(1)} m` },
+        { k: "Retail Share", v: `${norm[0]}% (${Math.round(m.retailGfa).toLocaleString()} m²)` },
+        { k: "Transfer Deck", v: m.hasTransfer ? "5.0 m Truss" : "Standard" }
+      ],
+      why: "Why it matters: Wide column-free retail bays below narrow office columns above need a deep transfer girder/truss at podium roof, adding cost & structural depth.",
+      tone: m.groundCovOk ? "ok" : "warn"
+    },
+    core: {
+      badge: `RC SHEAR SPINE · ${state.core.toUpperCase()} CORE`,
+      title: "Structural Concrete & Lift Core",
+      desc: "The vertical backbone housing high-speed lifts, pressurized fire stairs, water/power shafts, and wind/earthquake shear walls.",
+      stats: [
+        { k: "Core / NTG", v: `${m.corePct}% / ${m.ntg}%` },
+        { k: "Lifts + Stairs", v: `${m.passLiftCount}P + ${m.fireLiftCount}F · ${m.stairCount}S` },
+        { k: "Slenderness", v: `H/B ${m.slenderness}` },
+        { k: "Drift Cap", v: `H/500 = ${m.driftLimitMm} mm` }
+      ],
+      why: m.slendernessOk
+        ? `Why it matters: Every 1% saved in core area adds sellable RERA carpet on all ${state.floors} floors. ${m.hasMixedUpper ? "Mixed Office+Res requires separate lift lobbies." : ""}`
+        : `Structural alert: H/B ${m.slenderness} exceeds 8.0 RC core limit (IS 16700). Widen the plate or lower height.`,
+      tone: m.slendernessOk ? "ok" : "fail"
+    },
+    office: {
+      badge: `COMMERCIAL WORKSPACE · ${m.officeF} FLOORS`,
+      title: "Grade-A Office Zone",
+      desc: "Column-free 4.0 m floor-to-floor office plates designed for natural daylight reach from facade glass to the central core.",
+      stats: [
+        { k: "Office GFA", v: `${Math.round(m.officeGfa).toLocaleString()} m²` },
+        { k: "Lease Span", v: `${m.leaseSpanM} m (≤13.5 m)` },
+        { k: "Usable NTG", v: `${m.ntg}%` },
+        { k: "RERA Carpet", v: `${m.reraCarpet.toLocaleString()} m²` }
+      ],
+      why: m.leaseSpanOk
+        ? `Why it matters: A ${m.leaseSpanM} m core-to-glass span keeps desks well-lit and within NBC's 45 m sprinklered fire exit limit.`
+        : `Daylight warning: ${m.leaseSpanM} m span exceeds 13.5 m, creating dark interior zones and higher lighting/AC energy bills.`,
+      tone: m.leaseSpanOk ? "ok" : "warn"
+    },
+    residential: {
+      badge: `UPPER LIVING · ${m.resF} FLOORS`,
+      title: "Residential / Serviced Suites",
+      desc: "Quieter 3.25 m floor-to-floor residential plates stacked above offices for panoramic views, breeze, and lower street noise.",
+      stats: [
+        { k: "Res. GFA", v: `${Math.round(m.resGfa).toLocaleString()} m²` },
+        { k: "Mix Share", v: `${norm[2]}% of GFA` },
+        { k: "Water Head", v: `${m.staticWaterBar} bar` },
+        { k: "Refuge Floors", v: `${m.refugeCount} req.` }
+      ],
+      why: m.hasMixedUpper
+        ? "Why it matters: Stacking residences over offices requires fire-isolated separate elevator banks and acoustic floor separation under NBC 2016."
+        : "Why it matters: Lower 3.25 m storey height packs more sellable floors within the same city height limit.",
+      tone: "ok"
+    },
+    skyLobby: {
+      badge: "STRUCTURAL & MEP BREAK LEVEL",
+      title: "Mid-Height Sky-Lobby & Outrigger",
+      desc: "A double-height mechanical & transfer terrace tying the central concrete core to perimeter columns with steel diagonal trusses.",
+      stats: [
+        { k: "Wind Speed", v: `${m.c.wind} m/s (${m.vz.toFixed(0)} top)` },
+        { k: "Water Break", v: `${m.staticWaterBar} bar head` },
+        { k: "Wind Tunnel", v: m.windTunnelReq ? "Required" : "Optional" },
+        { k: "Drift Limit", v: `${m.driftLimitMm} mm` }
+      ],
+      why: "Why it matters: Above 70 m, steel outriggers slash wind sway by up to 50%, while a Plate Heat Exchanger breaks water pressure so lower valves don't burst.",
+      tone: "ok"
+    },
+    crown: {
+      badge: `+${m.crownH.toFixed(1)} m ROOFTOP & CROWN`,
+      title: "Hotel / Crown, MEP Penthouse & Solar",
+      desc: "The architectural top enclosing lift overruns, cooling towers, facade cleaning BMU track, and angled rooftop solar PV panels.",
+      stats: [
+        { k: "Total Height", v: `+${m.crownH.toFixed(1)} m (${state.floors}F)` },
+        { k: "Hotel Share", v: `${norm[3]}% (${Math.round(m.hotelGfa).toLocaleString()} m²)` },
+        { k: "Build Carbon", v: `${m.a1a5} kgCO₂/m²` },
+        { k: "Est. Cost", v: `₹${m.estCostCr} Cr` }
+      ],
+      why: `Why it matters: ${m.c.trigger}. Crossing 70 m / 120 m triggers peer structural review, aviation NOCAS checks, and wind-tunnel testing.`,
+      tone: m.letiPass ? "ok" : "warn"
+    },
+    facade: {
+      badge: `ECBC 2017 SKIN · ${m.c.climate.toUpperCase()}`,
+      title: `${fp.label}`,
+      desc: "Your building's climate skin — external shading, low-E glass, and spandrels that block harsh Indian sun heat while letting in daylight.",
+      stats: [
+        { k: "Effective SHGC", v: `${m.shgcEq.toFixed(2)} (≤${m.shgcLimit.toFixed(2)})` },
+        { k: "Glass WWR", v: `${m.wwr}% (≤40%)` },
+        { k: "Corner Wind", v: `${m.cornerSuction} kPa` },
+        { k: "Build Carbon", v: `${m.a1a5} kg/m²` }
+      ],
+      why: m.ecbcFacadeOk
+        ? `Why it matters: External shading cuts cooling load by ~30–40% (SEF ${m.sef.toFixed(2)}×)${m.bipvKwp > 0 ? ` and generates ${m.bipvMwhYr} MWh/yr solar power` : ""}.`
+        : "ECBC advisory: Effective SHGC or WWR exceeds ECBC 2017 limits — switch to Deep Fins or Biophilic terraces to cut sun heat.",
+      tone: m.ecbcFacadeOk ? "ok" : "warn"
+    }
+  };
+  return map[zone] || map.office;
+}
+
+function renderInspector(m = computeMetrics(state)) {
+  const card = document.getElementById("vpInspector");
+  if (!card) return;
+  if (!selectedZone || stageMode !== "3d" || uploadedThreeObj) {
+    card.classList.remove("visible");
+    return;
+  }
+  const info = getZoneInspectorData(selectedZone, m);
+  document.getElementById("vpInspBadge").textContent = info.badge;
+  document.getElementById("vpInspTitle").textContent = info.title;
+  document.getElementById("vpInspDesc").textContent = info.desc;
+  document.getElementById("vpInspStats").innerHTML = info.stats
+    .map(st => `<div class="vp-insp-stat"><span>${escHtml(st.k)}</span><strong>${escHtml(st.v)}</strong></div>`)
+    .join("");
+  const whyEl = document.getElementById("vpInspWhy");
+  whyEl.textContent = info.why;
+  whyEl.className = "vp-insp-why" + (info.tone === "fail" ? " fail" : (info.tone === "warn" ? " warn" : ""));
+  card.classList.add("visible");
+}
+
+function selectZone(zone) {
+  selectedZone = zone || null;
+  applyZoneHighlight();
+  renderInspector(computeMetrics(state));
+}
+
+function makeNorthCompass(isDark) {
+  const grp = new THREE.Group();
+  const discMat = new THREE.MeshStandardMaterial({ color: isDark ? 0x263134 : 0xFFFFFF, roughness: 0.7 });
+  const disc = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.58, 0.05, 24), discMat);
+  disc.receiveShadow = true;
+  grp.add(disc);
+  const ring = new THREE.Mesh(
+    new THREE.RingGeometry(0.46, 0.53, 24),
+    new THREE.MeshBasicMaterial({ color: isDark ? 0x2FA697 : 0x0F5C54, side: THREE.DoubleSide })
+  );
+  ring.rotation.x = -Math.PI / 2;
+  ring.position.y = 0.028;
+  grp.add(ring);
+
+  // North pointing chevron arrow (-Z)
+  const arrowShape = new THREE.Shape();
+  arrowShape.moveTo(0, 0.38);
+  arrowShape.lineTo(0.15, -0.14);
+  arrowShape.lineTo(0, -0.04);
+  arrowShape.lineTo(-0.15, -0.14);
+  arrowShape.closePath();
+  const arrowMesh = new THREE.Mesh(
+    new THREE.ShapeGeometry(arrowShape),
+    new THREE.MeshBasicMaterial({ color: isDark ? 0x2FA697 : 0x0F5C54, side: THREE.DoubleSide })
+  );
+  arrowMesh.rotation.x = -Math.PI / 2;
+  arrowMesh.position.set(0, 0.032, 0.04);
+  grp.add(arrowMesh);
+
+  // Crisp "N" canvas label
+  try {
+    const cv = document.createElement("canvas");
+    cv.width = 64; cv.height = 64;
+    const ctx = cv.getContext("2d");
+    ctx.fillStyle = isDark ? "#EEF2F1" : "#141918";
+    ctx.font = "700 44px 'JetBrains Mono', monospace";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText("N", 32, 34);
+    const tex = new THREE.CanvasTexture(cv);
+    const lbl = new THREE.Mesh(
+      new THREE.PlaneGeometry(0.36, 0.36),
+      new THREE.MeshBasicMaterial({ map: tex, transparent: true, side: THREE.DoubleSide })
+    );
+    lbl.rotation.x = -Math.PI / 2;
+    lbl.position.set(0, 0.035, -0.58);
+    grp.add(lbl);
+  } catch (_) {}
+  return grp;
+}
+
+function makeFireTruck() {
+  const grp = new THREE.Group();
+  const redMat = new THREE.MeshStandardMaterial({ color: 0xB42318, roughness: 0.38, metalness: 0.12 });
+  const cabMat = new THREE.MeshStandardMaterial({ color: 0xC92A2A, roughness: 0.34, metalness: 0.14 });
+  const darkMat = new THREE.MeshStandardMaterial({ color: 0x1E2528, roughness: 0.7 });
+  const ladderMat = new THREE.MeshStandardMaterial({ color: 0xD4A15A, roughness: 0.35, metalness: 0.55 });
+  const glassMat = new THREE.MeshStandardMaterial({ color: 0x2A474B, roughness: 0.15, metalness: 0.4 });
+
+  const body = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.16, 0.24), redMat);
+  body.position.set(-0.08, 0.12, 0);
+  body.castShadow = true;
+  grp.add(body);
+
+  const cab = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.17, 0.23), cabMat);
+  cab.position.set(0.30, 0.125, 0);
+  cab.castShadow = true;
+  grp.add(cab);
+
+  const wind = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.08, 0.19), glassMat);
+  wind.position.set(0.40, 0.15, 0);
+  grp.add(wind);
+
+  const ladder = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.045, 0.10), ladderMat);
+  ladder.position.set(-0.04, 0.225, 0);
+  grp.add(ladder);
+
+  const beacon = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.035, 0.14), new THREE.MeshBasicMaterial({ color: 0xF59E0B }));
+  beacon.position.set(0.31, 0.225, 0);
+  grp.add(beacon);
+
+  const wheelGeo = new THREE.CylinderGeometry(0.048, 0.048, 0.26, 10);
+  wheelGeo.rotateX(Math.PI / 2);
+  [-0.22, 0.04, 0.30].forEach(wx => {
+    const w = new THREE.Mesh(wheelGeo, darkMat);
+    w.position.set(wx, 0.048, 0);
+    grp.add(w);
+  });
+  return grp;
+}
+
+function updateLegendForLens(m) {
+  const leg = document.getElementById("vpLegend");
+  if (!leg) return;
+  if (activeLens === "fire") {
+    leg.innerHTML =
+      `<span><i class="leg-dot" style="background:${m.fireLoopOk ? "#0F5C54" : "#B42318"}"></i>6.0 m Fire Loop (${m.fireLoopOk ? "Clear" : "Blocked"})</span>` +
+      `<span><i class="leg-dot" style="background:#D4A15A"></i>Refuge Floors (${m.refugeCount})</span>` +
+      `<span><i class="leg-dot" style="background:${m.farPass ? "#15693F" : "#B42318"}"></i>Legal Setback Cage</span>`;
+  } else if (activeLens === "xray") {
+    leg.innerHTML =
+      `<span><i class="leg-dot" style="background:#14756B"></i>RC Structural Core (${m.corePct}%)</span>` +
+      `<span><i class="leg-dot" style="background:#9A6B2F"></i>Outrigger / Transfer</span>` +
+      `<span><i class="leg-dot" style="background:#566468"></i>${state.basements}B Substructure</span>`;
+  } else {
+    leg.innerHTML =
+      `<span><i class="leg-dot" style="background:#0F5C54"></i>6 m Fire Loop / Core</span>` +
+      `<span><i class="leg-dot" style="background:#C49A6C"></i>Retail Podium</span>` +
+      `<span><i class="leg-dot" style="background:#3B6D73"></i>Office</span>` +
+      `<span><i class="leg-dot" style="background:#B88B68"></i>Residential</span>` +
+      `<span><i class="leg-dot" style="background:#3D7A5A"></i>Sky-Lobby</span>`;
+  }
+}
+
 function rebuild3D(m) {
   if (!THREE || !scene) { renderFallbackSvg(m); return; }
   const S = 0.1; // 10 m = 1 scene unit
   disposeGroup(siteGroup);
   disposeGroup(paramGroup);
+  pickableMeshes = [];
+  zoneMaterials = {};
 
   const pL = state.plotL * S, pW = state.plotW * S;
+  const roadVisual = Math.min(3.2, Math.max(1.2, state.road * S * 0.85));
   const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+  const isXray = activeLens === "xray";
+  const isFire = activeLens === "fire";
+  const isMix = activeLens === "mix";
+  const isGhost = isXray || isFire;
 
-  // Ground Plot Slab
-  const ground = new THREE.Mesh(
-    new THREE.PlaneGeometry(pL, pW),
-    new THREE.MeshStandardMaterial({ color: isDark ? 0x1E2528 : 0xE7EAE8, roughness: 0.92, metalness: 0.0, transparent: true, opacity: isDark ? 0.72 : 0.78, side: THREE.DoubleSide })
+  // --- 1. ARCHITECTURAL BASE PLINTH, PLOT PAD & ABUTTING ROAD ---
+  const plinthW = pL + 2.6;
+  const plinthD = pW + roadVisual + 2.4;
+  const plinthZ = roadVisual * 0.46;
+  const plinthMat = new THREE.MeshStandardMaterial({
+    color: isDark ? 0x1D2528 : 0xE2E6E4,
+    roughness: 0.92,
+    metalness: 0.02
+  });
+  const plinth = new THREE.Mesh(new THREE.BoxGeometry(plinthW, 0.34, plinthD), plinthMat);
+  plinth.position.set(0, -0.17, plinthZ);
+  plinth.receiveShadow = true;
+  registerZoneMesh(plinth, "site");
+  siteGroup.add(plinth);
+  siteGroup.add(new THREE.LineSegments(
+    new THREE.EdgesGeometry(plinth.geometry),
+    new THREE.LineBasicMaterial({ color: isDark ? 0x3A4A4F : 0xB9C3C0, transparent: true, opacity: 0.65 })
+  ).translateY(-0.17).translateZ(plinthZ));
+
+  // Paved Plot Courtyard Pad
+  const plotPad = new THREE.Mesh(
+    new THREE.BoxGeometry(pL, 0.04, pW),
+    new THREE.MeshStandardMaterial({ color: isDark ? 0x263135 : 0xF1F3F2, roughness: 0.88, metalness: 0.0 })
   );
-  ground.rotation.x = -Math.PI / 2;
-  ground.receiveShadow = true;
-  siteGroup.add(ground);
+  plotPad.position.set(0, 0.02, 0);
+  plotPad.receiveShadow = true;
+  registerZoneMesh(plotPad, "site");
+  siteGroup.add(plotPad);
 
-  // 6.0 m Fire Tender Perimeter Loop
-  const loopColor = !m.farPass || !m.fireLoopOk ? 0xDC2626 : (isDark ? 0x2FA697 : 0x0F5C54);
-  const outerPts = [
-    new THREE.Vector3(-pL/2, 0.03, -pW/2), new THREE.Vector3(pL/2, 0.03, -pW/2),
-    new THREE.Vector3(pL/2, 0.03, pW/2), new THREE.Vector3(-pL/2, 0.03, pW/2)
+  // Subtle Plot Boundary Curb Line
+  const plotLinePts = [
+    new THREE.Vector3(-pL / 2, 0.052, -pW / 2), new THREE.Vector3(pL / 2, 0.052, -pW / 2),
+    new THREE.Vector3(pL / 2, 0.052, pW / 2), new THREE.Vector3(-pL / 2, 0.052, pW / 2)
   ];
-  siteGroup.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(outerPts), new THREE.LineBasicMaterial({ color: loopColor, transparent: true, opacity: 0.85 })));
+  siteGroup.add(new THREE.LineLoop(
+    new THREE.BufferGeometry().setFromPoints(plotLinePts),
+    new THREE.LineBasicMaterial({ color: isDark ? 0x7A8C89 : 0x4E5A58, transparent: true, opacity: 0.8 })
+  ));
 
-  const iL = Math.max(1, pL - 1.2), iW = Math.max(1, pW - 1.2);
-  const innerPts = [
-    new THREE.Vector3(-iL/2, 0.03, -iW/2), new THREE.Vector3(iL/2, 0.03, -iW/2),
-    new THREE.Vector3(iL/2, 0.03, iW/2), new THREE.Vector3(-iL/2, 0.03, iW/2)
+  // Abutting City Road Strip (+Z frontage, scaled to state.road)
+  const roadZ = pW / 2 + roadVisual / 2 + 0.14;
+  const sidewalk = new THREE.Mesh(
+    new THREE.BoxGeometry(plinthW - 0.12, 0.05, 0.18),
+    new THREE.MeshStandardMaterial({ color: isDark ? 0x354246 : 0xD4DAD8, roughness: 0.85 })
+  );
+  sidewalk.position.set(0, 0.025, pW / 2 + 0.09);
+  sidewalk.receiveShadow = true;
+  siteGroup.add(sidewalk);
+
+  const roadMesh = new THREE.Mesh(
+    new THREE.BoxGeometry(plinthW - 0.08, 0.032, roadVisual),
+    new THREE.MeshStandardMaterial({ color: isDark ? 0x13191B : 0x3F4A4D, roughness: 0.92 })
+  );
+  roadMesh.position.set(0, 0.016, roadZ);
+  roadMesh.receiveShadow = true;
+  registerZoneMesh(roadMesh, "site");
+  siteGroup.add(roadMesh);
+
+  // Crisp Road Lane Dashes & Entrance Zebra Crossing
+  const dashMat = new THREE.MeshBasicMaterial({ color: isDark ? 0x8EA09D : 0xEDF1F0, transparent: true, opacity: 0.82 });
+  const dashCount = Math.max(4, Math.floor((plinthW - 1.2) / 1.4));
+  for (let d = 0; d < dashCount; d++) {
+    const dx = -plinthW / 2 + 0.9 + d * ((plinthW - 1.8) / Math.max(1, dashCount - 1));
+    const dash = new THREE.Mesh(new THREE.PlaneGeometry(0.68, 0.08), dashMat);
+    dash.rotation.x = -Math.PI / 2;
+    dash.position.set(dx, 0.036, roadZ);
+    siteGroup.add(dash);
+  }
+  for (let zc = -2; zc <= 2; zc++) {
+    const stripe = new THREE.Mesh(new THREE.PlaneGeometry(0.16, Math.min(0.95, roadVisual * 0.55)), dashMat);
+    stripe.rotation.x = -Math.PI / 2;
+    stripe.position.set(zc * 0.28, 0.037, roadZ - roadVisual * 0.12);
+    siteGroup.add(stripe);
+  }
+
+  // Subtle Neighboring Urban Context Blocks (non-pickable visual grounding)
+  const ctxMat = new THREE.MeshStandardMaterial({
+    color: isDark ? 0x222D31 : 0xDCE2DF,
+    roughness: 0.9,
+    metalness: 0.02,
+    transparent: true,
+    opacity: isDark ? 0.44 : 0.48
+  });
+  const ctxEdgeMat = new THREE.LineBasicMaterial({ color: isDark ? 0x3D4E53 : 0xB0BCB8, transparent: true, opacity: 0.45 });
+  const ctxSpecs = [
+    { x: -(pL / 2 + 2.6), z: -pW * 0.16, w: 2.6, d: pW * 0.52, h: 3.4 },
+    { x: -(pL / 2 + 2.4), z: pW * 0.28,  w: 2.2, d: pW * 0.28, h: 2.1 },
+    { x: (pL / 2 + 2.6),  z: -pW * 0.12, w: 2.5, d: pW * 0.46, h: 4.4 },
+    { x: (pL / 2 + 2.3),  z: pW * 0.30,  w: 2.0, d: pW * 0.26, h: 2.4 },
+    { x: -pL * 0.22,      z: -(pW / 2 + 2.4), w: pL * 0.38, d: 2.2, h: 3.8 },
+    { x: pL * 0.24,       z: -(pW / 2 + 2.5), w: pL * 0.34, d: 2.4, h: 2.7 }
   ];
-  siteGroup.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(innerPts), new THREE.LineBasicMaterial({ color: 0xC49A6C, transparent: true, opacity: 0.70 })));
+  ctxSpecs.forEach(cs => {
+    const cm = new THREE.Mesh(new THREE.BoxGeometry(cs.w, cs.h, cs.d), ctxMat);
+    cm.position.set(cs.x, cs.h / 2 - 0.15, cs.z);
+    siteGroup.add(cm);
+    const ce = new THREE.LineSegments(new THREE.EdgesGeometry(cm.geometry), ctxEdgeMat);
+    ce.position.copy(cm.position);
+    siteGroup.add(ce);
+  });
 
-  // Legal Envelope Wireframe
-  const legalH = Math.max(4, Math.min(26, (m.farCap ? (m.farCap * m.plotArea / Math.max(500, state.plate)) * 4.0 : m.crownH * 1.15) * S));
+  // 3D North Compass Indicator (front-left plinth corner, clearly visible from default hero angle)
+  const compass = makeNorthCompass(isDark);
+  compass.scale.setScalar(1.18);
+  compass.position.set(-(pL / 2 + 0.68), 0.045, pW / 2 - 0.65);
+  compass.traverse(o => { if (o.isMesh) registerZoneMesh(o, "site"); });
+  siteGroup.add(compass);
+
+  // --- 2. PAINTED 6.0 m FIRE-TENDER ACCESS LOOP + MINIATURE FIRE TRUCK ---
+  const loopBandW = 0.60; // 6.0 m
+  const loopCol = m.fireLoopOk ? (isDark ? 0x2FA697 : 0x0F5C54) : 0xB42318;
+  const loopMat = new THREE.MeshStandardMaterial({
+    color: loopCol,
+    roughness: 0.78,
+    transparent: true,
+    opacity: isFire ? 0.90 : 0.48
+  });
+  const loopY = 0.048;
+  const innerL = Math.max(1.2, pL - loopBandW * 2);
+  const innerW = Math.max(1.2, pW - loopBandW * 2);
+  const loopStrips = [
+    { w: pL - 0.08, d: loopBandW, x: 0, z: -(pW / 2 - loopBandW / 2) },
+    { w: pL - 0.08, d: loopBandW, x: 0, z: (pW / 2 - loopBandW / 2) },
+    { w: loopBandW, d: innerW,    x: -(pL / 2 - loopBandW / 2), z: 0 },
+    { w: loopBandW, d: innerW,    x: (pL / 2 - loopBandW / 2),  z: 0 }
+  ];
+  loopStrips.forEach(ls => {
+    const msh = new THREE.Mesh(new THREE.PlaneGeometry(ls.w, ls.d), loopMat);
+    msh.rotation.x = -Math.PI / 2;
+    msh.position.set(ls.x, loopY, ls.z);
+    msh.receiveShadow = true;
+    registerZoneMesh(msh, "fireLoop");
+    siteGroup.add(msh);
+  });
+  // Inner setback line of fire lane
+  const fireInnerPts = [
+    new THREE.Vector3(-innerL / 2, loopY + 0.008, -innerW / 2),
+    new THREE.Vector3(innerL / 2,  loopY + 0.008, -innerW / 2),
+    new THREE.Vector3(innerL / 2,  loopY + 0.008, innerW / 2),
+    new THREE.Vector3(-innerL / 2, loopY + 0.008, innerW / 2)
+  ];
+  siteGroup.add(new THREE.LineLoop(
+    new THREE.BufferGeometry().setFromPoints(fireInnerPts),
+    new THREE.LineBasicMaterial({ color: m.fireLoopOk ? (isDark ? 0x5EEAD4 : 0x0F5C54) : 0xB42318, transparent: true, opacity: 0.92 })
+  ));
+
+  // Miniature Fire Tender sitting cleanly on front-right 6.0 m lane
+  const fireTruck = makeFireTruck();
+  fireTruck.position.set(Math.min(pL * 0.28, pL / 2 - 1.1), loopY, pW / 2 - loopBandW * 0.5);
+  fireTruck.traverse(o => { if (o.isMesh) registerZoneMesh(o, "fireLoop"); });
+  siteGroup.add(fireTruck);
+
+  // Legal Envelope Setback Wireframe Cage
+  const legalH = Math.max(4, Math.min(26, (m.farCap ? (m.farCap * m.plotArea / Math.max(500, state.plate)) * 4.0 : m.crownH * 1.12) * S));
   const envGeo = new THREE.EdgesGeometry(new THREE.BoxGeometry(m.maxFootL * S, legalH, m.maxFootW * S));
-  legalWire = new THREE.LineSegments(envGeo, new THREE.LineBasicMaterial({ color: m.farPass ? 0x15693F : 0xDC2626, transparent: true, opacity: 0.38 }));
+  legalWire = new THREE.LineSegments(
+    envGeo,
+    new THREE.LineBasicMaterial({
+      color: m.farPass && m.towerSetbackOk ? (isDark ? 0x34D399 : 0x15693F) : 0xB42318,
+      transparent: true,
+      opacity: isFire ? 0.78 : 0.34
+    })
+  );
   legalWire.position.y = legalH / 2;
-  legalWire.visible = showLegalBox;
+  legalWire.visible = showLegalBox || isFire;
   siteGroup.add(legalWire);
 
   paramGroup.visible = !uploadedThreeObj;
   if (uploadGroup) uploadGroup.visible = !!uploadedThreeObj;
   if (uploadedThreeObj) {
-    targetCenter.y = Math.max(2.5, (state.uploaded && state.uploaded.dims ? state.uploaded.dims.h * S * 0.45 : 5));
+    updateLegendForLens(m);
+    applyCameraFit(m, false);
     return;
   }
 
-  const edgeCol = isDark ? 0xD7E2E0 : 0x1E292B;
-  const addBox = (w, h, d, x, y, z, color, op, rotY = 0, expOff = 0) => {
-    const grp = new THREE.Group();
-    grp.position.set(x, y, z);
-    grp.rotation.y = rotY;
-    grp.userData = { baseY: y, expY: y + expOff };
-    const mesh = new THREE.Mesh(
-      new THREE.BoxGeometry(w, h, d),
-      new THREE.MeshPhysicalMaterial({ color, transparent: true, opacity: op, roughness: 0.24, metalness: 0.06, depthWrite: false })
-    );
-    mesh.castShadow = y >= 0;
-    mesh.receiveShadow = y >= 0;
-    grp.add(mesh);
-    grp.add(new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry), new THREE.LineBasicMaterial({ color: edgeCol, transparent: true, opacity: 0.30 })));
-    paramGroup.add(grp);
-    return grp;
-  };
-
-  // Basements
+  // --- 3. SUBTERRANEAN BASEMENTS ---
+  const bH = state.basements > 0 ? m.cutDepth * S : 0;
   if (state.basements > 0) {
-    const bH = m.cutDepth * S;
-    addBox(pL * 0.86, bH, pW * 0.84, 0, -bH / 2, 0, 0x5B676A, 0.46, 0, -1.6);
+    const bGrp = new THREE.Group();
+    const bW = pL * 0.84, bD = pW * 0.82;
+    bGrp.position.set(0, -bH / 2 - 0.16, 0);
+    bGrp.userData = { baseY: -bH / 2 - 0.16, expY: -bH / 2 - 1.8 };
+    const bMat = new THREE.MeshStandardMaterial({
+      color: isDark ? 0x3B4A4F : 0x5A686C,
+      roughness: 0.78,
+      transparent: true,
+      opacity: isXray ? 0.76 : 0.44
+    });
+    const bMesh = new THREE.Mesh(new THREE.BoxGeometry(bW, bH, bD), bMat);
+    registerZoneMesh(bMesh, "basements");
+    bGrp.add(bMesh);
+    bGrp.add(new THREE.LineSegments(
+      new THREE.EdgesGeometry(bMesh.geometry),
+      new THREE.LineBasicMaterial({ color: isDark ? 0x8BA0A5 : 0x344245, transparent: true, opacity: 0.72 })
+    ));
+    // Basement slab divider rings per underground level
+    for (let bi = 1; bi < state.basements; bi++) {
+      const ly = bH / 2 - (bi / state.basements) * bH;
+      const bPlate = new THREE.Mesh(
+        new THREE.BoxGeometry(bW + 0.04, 0.035, bD + 0.04),
+        new THREE.MeshBasicMaterial({ color: isDark ? 0x99AEAD : 0xDCE3E1, transparent: true, opacity: 0.65 })
+      );
+      bPlate.position.y = ly;
+      bGrp.add(bPlate);
+    }
+    paramGroup.add(bGrp);
   }
 
-  // Retail Podium
-  const podW = m.podW * S;
-  const podD = m.podD * S;
-  const podH = m.podiumH * S;
-  addBox(podW, podH, podD, 0, podH / 2, 0, 0xC49A6C, 0.56, 0, 0.2);
+  // --- 4. RETAIL PODIUM + GROUND COLONNADE + LANDSCAPED PODIUM TERRACE ---
+  const podW = m.podW * S, podD = m.podD * S, podH = m.podiumH * S;
+  const podGrp = new THREE.Group();
+  podGrp.position.set(0, podH / 2 + 0.04, 0);
+  podGrp.userData = { baseY: podH / 2 + 0.04, expY: podH / 2 + 0.25 };
 
-  // Core Spine
-  const coreX = state.core === "side" ? -m.towerW * S * 0.32 : 0;
-  const totalH = m.crownH * S;
-  const coreMat = new THREE.MeshPhysicalMaterial({ color: 0x164E48, roughness: 0.38, transparent: true, opacity: 0.88 });
-  const coreMesh = new THREE.Mesh(new THREE.BoxGeometry(Math.max(0.8, m.towerW * S * 0.28), totalH, Math.max(0.7, m.towerD * S * 0.34)), coreMat);
-  coreMesh.position.set(coreX, totalH / 2, 0);
-  coreMesh.castShadow = true;
-  paramGroup.add(coreMesh);
+  const slabMatLight = new THREE.MeshStandardMaterial({
+    color: isDark ? 0x7A8987 : 0xECEAE3,
+    roughness: 0.65,
+    metalness: 0.04
+  });
+  const podStoneMat = new THREE.MeshStandardMaterial({
+    color: isMix ? 0xC49A6C : (isDark ? 0x8C7355 : 0xD9CBB8),
+    roughness: 0.68,
+    metalness: 0.04
+  });
+  const podGlassMat = new THREE.MeshPhysicalMaterial({
+    color: isMix ? 0xC49A6C : (isDark ? 0x3D6268 : 0x456F75),
+    roughness: 0.16,
+    metalness: 0.28,
+    clearcoat: 0.55,
+    transparent: isGhost,
+    opacity: isXray ? 0.16 : (isFire ? 0.26 : 1.0),
+    depthWrite: !isGhost
+  });
+  const podCore = new THREE.Mesh(new THREE.BoxGeometry(Math.max(0.8, podW - 0.18), Math.max(0.2, podH - 0.06), Math.max(0.8, podD - 0.18)), podGlassMat);
+  podCore.castShadow = !isGhost;
+  podCore.receiveShadow = true;
+  registerZoneMesh(podCore, "podium");
+  podGrp.add(podCore);
 
-  // Tower segments (Program + Form + Facade)
+  // Podium floor slab plates for every podium floor
+  const podFloorH = podH / Math.max(1, m.podiumF);
+  for (let pf = 0; pf <= m.podiumF; pf++) {
+    const sy = -podH / 2 + pf * podFloorH;
+    const isRoof = pf === m.podiumF;
+    const plate = new THREE.Mesh(
+      new THREE.BoxGeometry(podW + (isRoof ? 0.04 : 0), isRoof ? 0.075 : 0.052, podD + (isRoof ? 0.04 : 0)),
+      podStoneMat
+    );
+    plate.position.y = sy;
+    plate.castShadow = true;
+    plate.receiveShadow = true;
+    registerZoneMesh(plate, "podium");
+    podGrp.add(plate);
+  }
+
+  // Ground-level colonnade columns along all 4 perimeter faces
+  const colGeo = new THREE.BoxGeometry(0.065, podFloorH, 0.065);
+  const colMat = new THREE.MeshStandardMaterial({ color: isDark ? 0x9C8466 : 0xC7B7A2, roughness: 0.55, metalness: 0.08 });
+  const colsX = Math.max(3, Math.min(10, Math.round(podW / 0.85)));
+  const colsZ = Math.max(3, Math.min(8, Math.round(podD / 0.85)));
+  const colY = -podH / 2 + podFloorH / 2;
+  for (let ix = 0; ix <= colsX; ix++) {
+    const cx = -podW / 2 + 0.05 + (ix / colsX) * (podW - 0.10);
+    [-podD / 2 + 0.05, podD / 2 - 0.05].forEach(cz => {
+      const col = new THREE.Mesh(colGeo, colMat);
+      col.position.set(cx, colY, cz);
+      col.castShadow = true;
+      registerZoneMesh(col, "podium");
+      podGrp.add(col);
+    });
+  }
+  for (let iz = 1; iz < colsZ; iz++) {
+    const cz = -podD / 2 + 0.05 + (iz / colsZ) * (podD - 0.10);
+    [-podW / 2 + 0.05, podW / 2 - 0.05].forEach(cx => {
+      const col = new THREE.Mesh(colGeo, colMat);
+      col.position.set(cx, colY, cz);
+      col.castShadow = true;
+      registerZoneMesh(col, "podium");
+      podGrp.add(col);
+    });
+  }
+
+  // Welcoming Entrance Canopy facing road (+Z)
+  const canopy = new THREE.Mesh(
+    new THREE.BoxGeometry(Math.min(podW * 0.42, 2.2), 0.055, 0.46),
+    new THREE.MeshStandardMaterial({ color: 0x9A6B2F, roughness: 0.36, metalness: 0.48 })
+  );
+  canopy.position.set(0, -podH / 2 + Math.min(podFloorH * 0.88, 0.46), podD / 2 + 0.22);
+  canopy.castShadow = true;
+  registerZoneMesh(canopy, "podium");
+  podGrp.add(canopy);
+
+  // Landscaped Podium Roof Terrace Planter Strips
+  const greenMat = new THREE.MeshStandardMaterial({ color: isDark ? 0x3A8762 : 0x3D7A5A, roughness: 0.86 });
+  const rimThick = 0.22;
+  [
+    { w: podW - 0.24, d: rimThick, x: 0, z: podD / 2 - 0.16 },
+    { w: podW - 0.24, d: rimThick, x: 0, z: -podD / 2 + 0.16 },
+    { w: rimThick, d: podD - 0.56, x: podW / 2 - 0.16, z: 0 },
+    { w: rimThick, d: podD - 0.56, x: -podW / 2 + 0.16, z: 0 }
+  ].forEach(gp => {
+    const hedge = new THREE.Mesh(new THREE.BoxGeometry(gp.w, 0.085, gp.d), greenMat);
+    hedge.position.set(gp.x, podH / 2 + 0.06, gp.z);
+    registerZoneMesh(hedge, "podium");
+    podGrp.add(hedge);
+  });
+  paramGroup.add(podGrp);
+
+  // --- 5. STRUCTURAL RC CORE SPINE ---
   const twW = m.towerW * S, twD = m.towerD * S;
-  const remH = Math.max(1.2, totalH - podH);
-  const segCount = state.form === "twisted" ? 8 : (state.form === "tapered" ? 5 : 4);
-  const segH = remH / segCount;
-
-  const totalMix = Math.max(1, state.mix[1] + state.mix[2] + state.mix[3]);
-  const offFrac = state.mix[1] / totalMix;
-  const resFrac = state.mix[2] / totalMix;
-
-  const towers = state.form === "twin" ? [-twW * 0.36, twW * 0.36] : [0];
-  const wScale = state.form === "twin" ? 0.56 : 1.0;
-
-  towers.forEach((txBase) => {
-    for (let i = 0; i < segCount; i++) {
-      const frac = i / segCount;
-      let sw = twW * wScale, sd = twD;
-      let tx = txBase, rotY = 0;
-      if (state.form === "stepped" && i >= Math.floor(segCount / 2)) { sw *= 0.84; tx += twW * 0.06; }
-      if (state.form === "tapered") { const f = 1 - frac * 0.28; sw *= f; sd *= f; }
-      if (state.form === "twisted") { rotY = frac * 0.52; }
-      if (state.form === "cantilever" && i >= 1) { tx += twW * 0.14; }
-
-      // Mineral Curtain-Wall Glass (Office), Warm Architectural Stone (Residential), Anodized Bronze (Hotel Crown)
-      const col = frac < offFrac ? 0x4A7C82 : (frac < offFrac + resFrac ? 0xB88B68 : 0x8C6A43);
-      const yPos = podH + i * segH + segH / 2;
-      const g = addBox(sw, segH * 0.96, sd, tx, yPos, 0, col, 0.44, rotY, (i + 1) * 0.55);
-
-      if (state.facade === "fins") {
-        const finMat = new THREE.MeshBasicMaterial({ color: 0xC8A26A, transparent: true, opacity: 0.74 });
-        for (let k = -2; k <= 2; k++) {
-          const fin = new THREE.Mesh(new THREE.BoxGeometry(0.05, segH * 0.92, sd + 0.12), finMat);
-          fin.position.x = (k / 2.6) * (sw * 0.48);
-          g.add(fin);
-        }
-      } else if (state.facade === "bipv") {
-        const bp = new THREE.Mesh(new THREE.BoxGeometry(sw + 0.06, 0.12, sd + 0.06), new THREE.MeshBasicMaterial({ color: 0xC8A26A, transparent: true, opacity: 0.86 }));
-        bp.position.y = -segH * 0.35;
-        g.add(bp);
-      } else if (state.facade === "biophilic" && i % 2 === 1) {
-        const garden = new THREE.Mesh(new THREE.BoxGeometry(sw * 1.04, 0.18, sd * 1.04), new THREE.MeshBasicMaterial({ color: 0x3D7A5A, transparent: true, opacity: 0.88 }));
-        garden.position.y = -segH * 0.46;
-        g.add(garden);
-      } else if (state.facade === "diagrid") {
-        const dPts = [
-          new THREE.Vector3(-sw/2, -segH/2, sd/2 + 0.04), new THREE.Vector3(0, segH/2, sd/2 + 0.04),
-          new THREE.Vector3(0, segH/2, sd/2 + 0.04), new THREE.Vector3(sw/2, -segH/2, sd/2 + 0.04),
-          new THREE.Vector3(-sw/2, segH/2, sd/2 + 0.04), new THREE.Vector3(0, -segH/2, sd/2 + 0.04),
-          new THREE.Vector3(0, -segH/2, sd/2 + 0.04), new THREE.Vector3(sw/2, segH/2, sd/2 + 0.04)
-        ];
-        g.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(dPts), new THREE.LineBasicMaterial({ color: 0xC8A26A, transparent: true, opacity: 0.85 })));
-      } else if (state.facade === "dsf") {
-        const veil = new THREE.Mesh(new THREE.BoxGeometry(sw + 0.18, segH * 0.96, sd + 0.18), new THREE.MeshBasicMaterial({ color: 0xDCEAE8, transparent: true, opacity: 0.14, depthWrite: false }));
-        g.add(veil);
-      }
+  const totalH = m.crownH * S;
+  const coreBaseOffset = state.basements > 0 ? bH * 0.85 : 0;
+  const coreH = totalH + 0.25 + coreBaseOffset;
+  const coreMat = new THREE.MeshStandardMaterial({
+    color: isXray ? 0x1A8478 : 0x0F5C54,
+    roughness: 0.42,
+    metalness: 0.12
+  });
+  const corePositions = state.core === "split"
+    ? [-twW * 0.24, twW * 0.24]
+    : (state.core === "side" ? [-twW * 0.30] : [0]);
+  const coreW = Math.max(0.68, twW * (state.core === "split" ? 0.16 : 0.26));
+  const coreD = Math.max(0.64, twD * 0.32);
+  corePositions.forEach(cx => {
+    const coreGrp = new THREE.Group();
+    const cy = (totalH + 0.25 - coreBaseOffset) / 2;
+    coreGrp.position.set(cx, cy, 0);
+    coreGrp.userData = { baseY: cy, expY: cy };
+    const cm = new THREE.Mesh(new THREE.BoxGeometry(coreW, coreH, coreD), coreMat);
+    cm.castShadow = true;
+    registerZoneMesh(cm, "core");
+    coreGrp.add(cm);
+    if (isXray) {
+      coreGrp.add(new THREE.LineSegments(
+        new THREE.EdgesGeometry(cm.geometry),
+        new THREE.LineBasicMaterial({ color: 0x5EEAD4, transparent: true, opacity: 0.72 })
+      ));
     }
+    paramGroup.add(coreGrp);
   });
 
+  // --- 6. TOWER FLOORS (CRISP STACKED SLABS + RECESSED GLAZING + SKY-LOBBY + FACADE + CROWN) ---
+  const towerStartY = podH + 0.04;
+  const roofH = m.heightRoof * S;
+  const towerSpanH = Math.max(1.2, roofH - podH);
+  const fCount = Math.max(2, m.towerF);
+  const fH = towerSpanH / fCount;
+  const skyIdx = m.hasSkyLobby ? Math.max(2, Math.min(fCount - 3, Math.round(fCount * 0.5) - 1)) : -1;
+
+  const towers = state.form === "twin" ? [-twW * 0.35, twW * 0.35] : [0];
+  const wScale = state.form === "twin" ? 0.54 : 1.0;
+
+  // Helper returning floor box dimensions & placement for any floor index i in 0..fCount-1
+  const getFloorTransform = (i, txBase) => {
+    const frac = i / Math.max(1, fCount - 1);
+    let sw = twW * wScale, sd = twD, tx = txBase, rotY = 0;
+    if (state.form === "stepped" && i >= Math.floor(fCount * 0.54)) {
+      sw *= 0.84;
+      sd *= 0.90;
+      tx += twW * 0.055;
+    } else if (state.form === "tapered") {
+      const f = 1 - frac * 0.26;
+      sw *= f;
+      sd *= f;
+    } else if (state.form === "twisted") {
+      rotY = frac * 0.50;
+    } else if (state.form === "cantilever" && i >= 2) {
+      tx += twW * 0.13;
+    }
+    return { sw, sd, tx, rotY, frac };
+  };
+
+  const getFloorZone = (i) => {
+    if (i === skyIdx) return "skyLobby";
+    if (m.retailTowerF > 0) return "office";
+    if (i < m.officeF) return "office";
+    if (i < m.officeF + m.resF) return "residential";
+    return "crown";
+  };
+
+  // Materials for tower glazing per zone (clean opaque in arch/mix, ghosted in xray/fire)
+  const makeGlassMat = (zone) => {
+    let hex = 0x3B6D73; // Architectural mineral blue-teal glass (Office)
+    if (zone === "residential") hex = isMix ? 0xC48E62 : (isDark ? 0x9E8268 : 0xB2957A);
+    else if (zone === "crown") hex = isMix ? 0x8C6A43 : (isDark ? 0x7A664C : 0x6F5E48);
+    else if (zone === "skyLobby") hex = isMix ? 0x3D7A5A : (isDark ? 0x224240 : 0x1D3B38);
+    else if (zone === "office") hex = isMix ? 0x2A7B76 : (isDark ? 0x457A82 : 0x3B6D73);
+    if (isFire) hex = isDark ? 0x4A5B5F : 0xC8D3D1;
+    if (isXray) hex = isDark ? 0x628A8D : 0x8BA6A8;
+    return new THREE.MeshPhysicalMaterial({
+      color: hex,
+      roughness: isGhost ? 0.35 : 0.16,
+      metalness: isGhost ? 0.05 : 0.34,
+      clearcoat: isGhost ? 0.0 : 0.62,
+      clearcoatRoughness: 0.14,
+      transparent: isGhost,
+      opacity: isXray ? 0.14 : (isFire ? 0.25 : 1.0),
+      depthWrite: !isGhost
+    });
+  };
+  const glassMats = {
+    office: makeGlassMat("office"),
+    residential: makeGlassMat("residential"),
+    crown: makeGlassMat("crown"),
+    skyLobby: makeGlassMat("skyLobby")
+  };
+  const mullionMat = new THREE.MeshStandardMaterial({
+    color: isDark ? 0x2B383B : 0x263336,
+    roughness: 0.45,
+    metalness: 0.45,
+    transparent: isGhost,
+    opacity: isGhost ? 0.22 : 1.0
+  });
+  const finMat = new THREE.MeshStandardMaterial({
+    color: isDark ? 0xC8985D : 0xA87642,
+    roughness: 0.56,
+    metalness: 0.24,
+    transparent: isGhost,
+    opacity: isGhost ? 0.28 : 1.0
+  });
+  const bipvMat = new THREE.MeshStandardMaterial({
+    color: isDark ? 0x1B292E : 0x223036,
+    roughness: 0.22,
+    metalness: 0.58,
+    transparent: isGhost,
+    opacity: isGhost ? 0.26 : 1.0
+  });
+  const bronzeMat = new THREE.MeshStandardMaterial({
+    color: isDark ? 0xD4A15A : 0x9A6B2F,
+    roughness: 0.34,
+    metalness: 0.56
+  });
+  const trussMat = new THREE.MeshStandardMaterial({
+    color: isXray ? 0xD4A15A : (isDark ? 0x2FA697 : 0x0F5C54),
+    roughness: 0.34,
+    metalness: 0.52
+  });
+  const refugeMat = new THREE.MeshStandardMaterial({
+    color: 0xD4A15A,
+    roughness: 0.42,
+    metalness: 0.22
+  });
+
+  // Group consecutive floors with identical zone/form step into clean architectural tiers
+  // while still rendering EVERY individual floor slab plate for crisp architectural scale!
+  const refugeIntervalM = state.city === "mumbai" ? 28 : 24;
+
+  towers.forEach((txBase) => {
+    // Build each floor cleanly inside 4 vertical explosion tiers
+    const tierCount = 4;
+    const tierGroups = Array.from({ length: tierCount }, (_, ti) => {
+      const tg = new THREE.Group();
+      tg.userData = { baseY: 0, expY: (ti + 1) * 0.48 };
+      paramGroup.add(tg);
+      return tg;
+    });
+
+    for (let i = 0; i < fCount; i++) {
+      const { sw, sd, tx, rotY } = getFloorTransform(i, txBase);
+      const zone = getFloorZone(i);
+      const tierIdx = Math.min(tierCount - 1, Math.floor((i / fCount) * tierCount));
+      const tg = tierGroups[tierIdx];
+      const yMid = towerStartY + (i + 0.5) * fH;
+      const elevM = m.podiumH + (i + 0.5) * (m.heightRoof - m.podiumH) / fCount;
+      const isRefuge = elevM > 23 && Math.abs((elevM - 24) % refugeIntervalM) < (m.avgTowerF2F * 0.55);
+
+      const fGrp = new THREE.Group();
+      fGrp.position.set(tx, yMid, 0);
+      fGrp.rotation.y = rotY;
+
+      const isSky = zone === "skyLobby";
+      const glassInset = isSky ? 0.18 : 0.065;
+      const gW = Math.max(0.5, sw - glassInset * 2);
+      const gD = Math.max(0.5, sd - glassInset * 2);
+      const slabH = isSky ? 0.062 : 0.044;
+
+      // 1) Solid Architectural Floor Slab Edge Plate (bottom of floor)
+      const slabMesh = new THREE.Mesh(
+        new THREE.BoxGeometry(sw, slabH, sd),
+        isFire && isRefuge ? refugeMat : slabMatLight
+      );
+      slabMesh.position.y = -fH / 2 + slabH / 2;
+      slabMesh.castShadow = !isGhost;
+      slabMesh.receiveShadow = true;
+      registerZoneMesh(slabMesh, isSky ? "skyLobby" : zone);
+      fGrp.add(slabMesh);
+
+      // 2) Recessed Glazing Core
+      const gMesh = new THREE.Mesh(
+        new THREE.BoxGeometry(gW, Math.max(0.06, fH - slabH), gD),
+        glassMats[zone]
+      );
+      gMesh.position.y = slabH / 2;
+      gMesh.castShadow = !isGhost;
+      gMesh.receiveShadow = !isGhost;
+      registerZoneMesh(gMesh, zone);
+      fGrp.add(gMesh);
+
+      // 3) Sky-Lobby Diagonal Steel Outrigger Trusses + Terrace Greenery
+      if (isSky) {
+        const trussH = fH * 0.92;
+        const diagLenX = Math.hypot(sw * 0.45, trussH);
+        const angX = Math.atan2(trussH, sw * 0.45);
+        const diagLenZ = Math.hypot(sd * 0.45, trussH);
+        const angZ = Math.atan2(trussH, sd * 0.45);
+        [-sd / 2 + 0.03, sd / 2 - 0.03].forEach(fz => {
+          [-1, 1].forEach(side => {
+            const s1 = new THREE.Mesh(new THREE.BoxGeometry(diagLenX, 0.045, 0.045), trussMat);
+            s1.position.set(side * sw * 0.24, 0, fz);
+            s1.rotation.z = side * angX;
+            registerZoneMesh(s1, "skyLobby");
+            fGrp.add(s1);
+          });
+        });
+        [-sw / 2 + 0.03, sw / 2 - 0.03].forEach(fx => {
+          [-1, 1].forEach(side => {
+            const s2 = new THREE.Mesh(new THREE.BoxGeometry(0.045, 0.045, diagLenZ), trussMat);
+            s2.position.set(fx, 0, side * sd * 0.24);
+            s2.rotation.x = -side * angZ;
+            registerZoneMesh(s2, "skyLobby");
+            fGrp.add(s2);
+          });
+        });
+        // Sky terrace green planter strips
+        const skyPlanter = new THREE.Mesh(new THREE.BoxGeometry(sw - 0.08, 0.06, 0.12), greenMat);
+        skyPlanter.position.set(0, -fH / 2 + slabH + 0.03, sd / 2 - 0.08);
+        registerZoneMesh(skyPlanter, "skyLobby");
+        fGrp.add(skyPlanter);
+      }
+
+      // 4) Fire & Setbacks Lens: Highlight Refuge Floor Perimeter Band
+      if (isFire && isRefuge) {
+        const refBand = new THREE.Mesh(new THREE.BoxGeometry(sw + 0.08, fH * 0.36, sd + 0.08), refugeMat);
+        registerZoneMesh(refBand, "fireLoop");
+        fGrp.add(refBand);
+      }
+
+      // 5) Crisp Exterior Facade System (STRICTLY mounted on outer perimeter — ZERO interior overlap!)
+      if (!isSky && !isXray) {
+        const hGlass = Math.max(0.05, fH - slabH);
+        if (state.facade === "fins") {
+          // Slim terracotta/bronze vertical louver blades projecting OUTWARD from all 4 outer faces
+          const finT = 0.024, finProj = 0.068;
+          const nx = Math.max(4, Math.min(12, Math.round(sw / 0.44)));
+          const nz = Math.max(3, Math.min(9, Math.round(sd / 0.44)));
+          const finGeoZ = new THREE.BoxGeometry(finT, hGlass, finProj);
+          const finGeoX = new THREE.BoxGeometry(finProj, hGlass, finT);
+          for (let k = 0; k <= nx; k++) {
+            const fx = -sw / 2 + 0.04 + (k / nx) * (sw - 0.08);
+            const fFront = new THREE.Mesh(finGeoZ, finMat);
+            fFront.position.set(fx, slabH / 2, sd / 2 - finProj * 0.2);
+            registerZoneMesh(fFront, "facade");
+            fGrp.add(fFront);
+            const fBack = new THREE.Mesh(finGeoZ, finMat);
+            fBack.position.set(fx, slabH / 2, -(sd / 2 - finProj * 0.2));
+            registerZoneMesh(fBack, "facade");
+            fGrp.add(fBack);
+          }
+          for (let k = 1; k < nz; k++) {
+            const fz = -sd / 2 + 0.04 + (k / nz) * (sd - 0.08);
+            const fRight = new THREE.Mesh(finGeoX, finMat);
+            fRight.position.set(sw / 2 - finProj * 0.2, slabH / 2, fz);
+            registerZoneMesh(fRight, "facade");
+            fGrp.add(fRight);
+            const fLeft = new THREE.Mesh(finGeoX, finMat);
+            fLeft.position.set(-(sw / 2 - finProj * 0.2), slabH / 2, fz);
+            registerZoneMesh(fLeft, "facade");
+            fGrp.add(fLeft);
+          }
+        } else if (state.facade === "bipv") {
+          // Dark slate PV spandrel band + slim bronze rail wrapping lower spandrel zone
+          const pvH = hGlass * 0.34;
+          const pvBand = new THREE.Mesh(new THREE.BoxGeometry(sw + 0.025, pvH, sd + 0.025), bipvMat);
+          pvBand.position.y = -fH / 2 + slabH + pvH / 2;
+          registerZoneMesh(pvBand, "facade");
+          fGrp.add(pvBand);
+          const rail = new THREE.Mesh(new THREE.BoxGeometry(sw + 0.04, 0.022, sd + 0.04), bronzeMat);
+          rail.position.y = -fH / 2 + slabH + pvH + 0.01;
+          fGrp.add(rail);
+        } else if (state.facade === "biophilic") {
+          // Subtle perimeter mullions + lush carved terrace planter deck every 5 floors
+          if (i % 5 === 2) {
+            const deck = new THREE.Mesh(new THREE.BoxGeometry(sw + 0.22, 0.05, sd + 0.22), slabMatLight);
+            deck.position.y = -fH / 2 + 0.025;
+            registerZoneMesh(deck, "facade");
+            fGrp.add(deck);
+            const foliage = new THREE.Mesh(new THREE.BoxGeometry(sw + 0.18, 0.095, sd + 0.18), greenMat);
+            foliage.position.y = -fH / 2 + 0.095;
+            registerZoneMesh(foliage, "facade");
+            fGrp.add(foliage);
+          } else {
+            const nx = Math.max(3, Math.round(sw / 0.72));
+            const mGeo = new THREE.BoxGeometry(0.02, hGlass, 0.03);
+            for (let k = 1; k < nx; k++) {
+              const fx = -sw / 2 + (k / nx) * sw;
+              [-sd / 2 + 0.03, sd / 2 - 0.03].forEach(fz => {
+                const ml = new THREE.Mesh(mGeo, mullionMat);
+                ml.position.set(fx, slabH / 2, fz);
+                fGrp.add(ml);
+              });
+            }
+          }
+        } else if (state.facade === "dsf") {
+          // Crisp twin-layer glass skin offset cleanly outside inner glazing + catwalk rail every 3 floors
+          const veil = new THREE.Mesh(
+            new THREE.BoxGeometry(sw + 0.12, hGlass, sd + 0.12),
+            new THREE.MeshPhysicalMaterial({
+              color: isDark ? 0x9BD4CE : 0xD7ECE9,
+              roughness: 0.08,
+              metalness: 0.2,
+              transparent: true,
+              opacity: isDark ? 0.16 : 0.18,
+              depthWrite: false
+            })
+          );
+          veil.position.y = slabH / 2;
+          registerZoneMesh(veil, "facade");
+          fGrp.add(veil);
+          if (i % 3 === 0) {
+            const cw = new THREE.Mesh(new THREE.BoxGeometry(sw + 0.15, 0.024, sd + 0.15), mullionMat);
+            cw.position.y = -fH / 2 + slabH;
+            fGrp.add(cw);
+          }
+        } else if (state.facade === "diagrid") {
+          // Subtle perimeter mullions per floor; full structural diamond diagrid added below per 4-floor module
+          const mEdge = new THREE.LineSegments(
+            new THREE.EdgesGeometry(gMesh.geometry),
+            new THREE.LineBasicMaterial({ color: isDark ? 0x627A7D : 0x2F4447, transparent: true, opacity: 0.25 })
+          );
+          mEdge.position.y = slabH / 2;
+          fGrp.add(mEdge);
+        }
+      }
+
+      tg.add(fGrp);
+    }
+
+    // Diagrid Exoskeleton: crisp 3D bronze diamond bracing mounted cleanly outside all 4 faces (4-floor modules)
+    if (state.facade === "diagrid" && !isXray) {
+      const modFloors = 4;
+      const topTier = tierGroups[tierCount - 1];
+      for (let i = 0; i < fCount; i += modFloors) {
+        const iEnd = Math.min(fCount - 1, i + modFloors - 1);
+        const modH = (iEnd - i + 1) * fH;
+        const { sw, sd, tx, rotY } = getFloorTransform(Math.floor((i + iEnd) / 2), txBase);
+        const yBot = towerStartY + i * fH;
+        const yMid = yBot + modH / 2;
+        const dGrp = new THREE.Group();
+        dGrp.position.set(tx, yMid, 0);
+        dGrp.rotation.y = rotY;
+        const tierIdx = Math.min(tierCount - 1, Math.floor((i / fCount) * tierCount));
+        const baysX = Math.max(2, Math.round(sw / 1.4));
+        const bayW = sw / baysX;
+        const diagLenX = Math.hypot(bayW * 0.5, modH);
+        const angX = Math.atan2(modH, bayW * 0.5);
+        for (let b = 0; b < baysX; b++) {
+          const bx = -sw / 2 + (b + 0.5) * bayW;
+          [-sd / 2 - 0.025, sd / 2 + 0.025].forEach(fz => {
+            const sA = new THREE.Mesh(new THREE.BoxGeometry(diagLenX, 0.032, 0.032), bronzeMat);
+            sA.position.set(bx - bayW * 0.25, 0, fz);
+            sA.rotation.z = angX;
+            registerZoneMesh(sA, "facade");
+            dGrp.add(sA);
+            const sB = new THREE.Mesh(new THREE.BoxGeometry(diagLenX, 0.032, 0.032), bronzeMat);
+            sB.position.set(bx + bayW * 0.25, 0, fz);
+            sB.rotation.z = -angX;
+            registerZoneMesh(sB, "facade");
+            dGrp.add(sB);
+          });
+        }
+        const baysZ = Math.max(2, Math.round(sd / 1.4));
+        const bayD = sd / baysZ;
+        const diagLenZ = Math.hypot(bayD * 0.5, modH);
+        const angZ = Math.atan2(modH, bayD * 0.5);
+        for (let b = 0; b < baysZ; b++) {
+          const bz = -sd / 2 + (b + 0.5) * bayD;
+          [-sw / 2 - 0.025, sw / 2 + 0.025].forEach(fx => {
+            const sA = new THREE.Mesh(new THREE.BoxGeometry(0.032, 0.032, diagLenZ), bronzeMat);
+            sA.position.set(fx, 0, bz - bayD * 0.25);
+            sA.rotation.x = -angZ;
+            registerZoneMesh(sA, "facade");
+            dGrp.add(sA);
+            const sB = new THREE.Mesh(new THREE.BoxGeometry(0.032, 0.032, diagLenZ), bronzeMat);
+            sB.position.set(fx, 0, bz + bayD * 0.25);
+            sB.rotation.x = angZ;
+            registerZoneMesh(sB, "facade");
+            dGrp.add(sB);
+          });
+        }
+        tierGroups[tierIdx].add(dGrp);
+      }
+    }
+
+    // --- 7. ROOF PARAPET + MECHANICAL CROWN + ANGLED SOLAR PV ARRAY ---
+    const topTf = getFloorTransform(fCount - 1, txBase);
+    const roofY = towerStartY + fCount * fH;
+    const crownGrp = new THREE.Group();
+    crownGrp.position.set(topTf.tx, roofY, 0);
+    crownGrp.rotation.y = topTf.rotY;
+
+    // Top roof slab + perimeter parapet wall
+    const roofSlab = new THREE.Mesh(new THREE.BoxGeometry(topTf.sw + 0.04, 0.075, topTf.sd + 0.04), slabMatLight);
+    roofSlab.position.y = 0.038;
+    roofSlab.castShadow = true;
+    roofSlab.receiveShadow = true;
+    registerZoneMesh(roofSlab, "crown");
+    crownGrp.add(roofSlab);
+
+    const paraH = 0.22, paraT = 0.06;
+    [
+      { w: topTf.sw + 0.04, d: paraT, x: 0, z: topTf.sd / 2 },
+      { w: topTf.sw + 0.04, d: paraT, x: 0, z: -topTf.sd / 2 },
+      { w: paraT, d: topTf.sd, x: topTf.sw / 2, z: 0 },
+      { w: paraT, d: topTf.sd, x: -topTf.sw / 2, z: 0 }
+    ].forEach(pw => {
+      const pMesh = new THREE.Mesh(new THREE.BoxGeometry(pw.w, paraH, pw.d), slabMatLight);
+      pMesh.position.set(pw.x, paraH / 2 + 0.06, pw.z);
+      pMesh.castShadow = true;
+      registerZoneMesh(pMesh, "crown");
+      crownGrp.add(pMesh);
+    });
+
+    // Recessed MEP / Cooling Tower Penthouse Enclosure
+    const mechW = topTf.sw * 0.56, mechD = topTf.sd * 0.48, mechH = 0.34;
+    const mechBox = new THREE.Mesh(
+      new THREE.BoxGeometry(mechW, mechH, mechD),
+      new THREE.MeshStandardMaterial({ color: isDark ? 0x2B383B : 0x526163, roughness: 0.55, metalness: 0.35 })
+    );
+    mechBox.position.set(0, mechH / 2 + 0.07, -topTf.sd * 0.14);
+    mechBox.castShadow = true;
+    registerZoneMesh(mechBox, "crown");
+    crownGrp.add(mechBox);
+
+    // Rooftop Solar PV Panel Rows (angled cleanly toward South)
+    const pvMat = new THREE.MeshStandardMaterial({ color: 0x1A2E33, roughness: 0.18, metalness: 0.65 });
+    const pvW = Math.max(0.5, topTf.sw * 0.64);
+    for (let pr = 0; pr < 2; pr++) {
+      const pv = new THREE.Mesh(new THREE.BoxGeometry(pvW, 0.025, 0.26), pvMat);
+      pv.position.set(0, 0.16, topTf.sd * 0.16 + pr * 0.30);
+      pv.rotation.x = 0.26;
+      registerZoneMesh(pv, "crown");
+      crownGrp.add(pv);
+    }
+    tierGroups[tierCount - 1].add(crownGrp);
+  });
+
+  // Twin-Tower Structural Sky-Bridge
   if (state.form === "twin") {
-    addBox(twW * 0.65, 0.42, twD * 0.55, 0, podH + remH * 0.55, 0, 0x1E6F64, 0.85, 0, 1.8);
+    const brY = towerStartY + towerSpanH * 0.54;
+    const brGrp = new THREE.Group();
+    brGrp.position.set(0, brY, 0);
+    brGrp.userData = { baseY: brY, expY: brY + 1.1 };
+    const brGlass = new THREE.Mesh(
+      new THREE.BoxGeometry(twW * 0.64, 0.42, twD * 0.48),
+      glassMats.skyLobby
+    );
+    brGlass.castShadow = true;
+    registerZoneMesh(brGlass, "skyLobby");
+    brGrp.add(brGlass);
+    const brTop = new THREE.Mesh(new THREE.BoxGeometry(twW * 0.66, 0.055, twD * 0.52), slabMatLight);
+    brTop.position.y = 0.23;
+    brGrp.add(brTop);
+    const brBot = new THREE.Mesh(new THREE.BoxGeometry(twW * 0.66, 0.055, twD * 0.52), slabMatLight);
+    brBot.position.y = -0.23;
+    brGrp.add(brBot);
+    paramGroup.add(brGrp);
   }
-  targetCenter.y = Math.max(3.2, totalH * 0.46);
+
+  updateLegendForLens(m);
+  applyZoneHighlight();
+
+  // Dynamically fit camera whenever building envelope changes (unless user manually zoomed)
+  const camKey = `${state.plotL}_${state.plotW}_${state.floors}_${state.road}_${state.basements}_${state.form}`;
+  if (!userAdjustedCam || camKey !== lastCamKey) {
+    lastCamKey = camKey;
+    applyCameraFit(m, false);
+  }
 }
 
 let lastVerdictOk = null;
@@ -1212,6 +2390,7 @@ function updateUI() {
   rebuild3D(m);
   updateSunLight(m);
   renderStage2D(m);
+  renderInspector(m);
   renderComparePanel(m);
   saveProjectState(m);
 }
@@ -1612,6 +2791,7 @@ document.querySelectorAll("[data-preset]").forEach(btn => {
     const p = PRESETS[btn.dataset.preset];
     if (!p) return;
     uploadedThreeObj = null;
+    userAdjustedCam = false;
     state = { ...state, ...p, mix: [...p.mix], uploaded: null };
     document.getElementById("uploadActions").hidden = true;
     document.getElementById("uploadStatus").className = "upload-status";
@@ -1717,15 +2897,47 @@ document.getElementById("btnClearUpload").addEventListener("click", () => {
 document.getElementById("btnEnvToggle").addEventListener("click", e => {
   showLegalBox = !showLegalBox;
   e.target.textContent = showLegalBox ? "Legal Box: ON" : "Legal Box: OFF";
-  if (legalWire) legalWire.visible = showLegalBox;
+  if (legalWire) legalWire.visible = showLegalBox || activeLens === "fire";
 });
 document.getElementById("btnExplode3d").addEventListener("click", e => {
   exploded = !exploded;
   e.target.textContent = exploded ? "Collapse" : "Explode";
 });
 document.getElementById("btnResetCam").addEventListener("click", () => {
-  targetYaw = -0.68; targetPitch = 0.44; targetDist = 28; targetCenter.x = 0; targetCenter.z = 0;
+  userAdjustedCam = false;
+  targetYaw = -0.64;
+  targetPitch = 0.34;
+  applyCameraFit(computeMetrics(state), false);
 });
+
+// 3D View Lenses (Architectural | Use Mix | Fire & Setbacks | X-Ray Core)
+document.querySelectorAll("[data-lens]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    activeLens = btn.dataset.lens || "arch";
+    document.querySelectorAll("[data-lens]").forEach(b => b.classList.toggle("active", b === btn));
+    const m = computeMetrics(state);
+    rebuild3D(m);
+    if (selectedZone) renderInspector(m);
+  });
+});
+
+// Dismissible 3D Inspector Card & 3-Step Onboarding Guide
+const inspCloseBtn = document.getElementById("vpInspClose");
+if (inspCloseBtn) inspCloseBtn.addEventListener("click", () => selectZone(null));
+
+const guideBarEl = document.getElementById("studioGuideBar");
+const dismissGuideBtn = document.getElementById("btnDismissGuide");
+try {
+  if (guideBarEl && sessionStorage.getItem("strata-studio-guide-hidden") === "1") {
+    guideBarEl.style.display = "none";
+  }
+} catch (_) {}
+if (dismissGuideBtn && guideBarEl) {
+  dismissGuideBtn.addEventListener("click", () => {
+    guideBarEl.style.display = "none";
+    try { sessionStorage.setItem("strata-studio-guide-hidden", "1"); } catch (_) {}
+  });
+}
 
 // --- Harness2 Propose-Probe-Compose Optimizer & Experience Ledger ---
 const H2_LEDGER_KEY = "strata-harness-ledger";
@@ -2392,13 +3604,21 @@ function updateSunLight(m = computeMetrics(state)) {
 function renderStage2D(m = computeMetrics(state)) {
   const box = document.getElementById("stage2dView");
   const sunStrip = document.getElementById("sunStrip");
+  const lensStrip = document.getElementById("lensStrip");
+  const insp = document.getElementById("vpInspector");
+  const hoverPill = document.getElementById("vpHoverPill");
   if (!box) return;
   if (stageMode === "3d") {
     box.style.display = "none";
     if (sunStrip) sunStrip.style.display = "flex";
+    if (lensStrip) lensStrip.style.display = "flex";
+    if (selectedZone) renderInspector(m);
     return;
   }
   if (sunStrip) sunStrip.style.display = "none";
+  if (lensStrip) lensStrip.style.display = "none";
+  if (insp) insp.classList.remove("visible");
+  if (hoverPill) hoverPill.classList.remove("visible");
   box.style.display = "grid";
   box.innerHTML = stageMode === "plan" ? buildPlanSvgText(state, m) : buildSectionSvgText(state, m);
   const svgEl = box.querySelector("svg");
@@ -2569,60 +3789,136 @@ async function bootThree() {
     return;
   }
   const w0 = Math.max(320, vp.clientWidth || 640);
-  const h0 = Math.max(360, vp.clientHeight || 430);
+  const h0 = Math.max(320, vp.clientHeight || 460);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.setSize(w0, h0, false);
   renderer.shadowMap.enabled = shadowsOn;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.localClippingEnabled = true;
+  if (THREE.ACESFilmicToneMapping) {
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.06;
+  }
   renderer.domElement.style.cssText = "position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none;";
   document.getElementById("fallbackSvg").style.display = "none";
   vp.appendChild(renderer.domElement);
 
   scene = new THREE.Scene();
-  camera = new THREE.PerspectiveCamera(36, w0 / h0, 0.1, 200);
-  scene.add(new THREE.AmbientLight(0xF6F8F8, 0.90));
-  keyLight = new THREE.DirectionalLight(0xFFFDF7, 1.32);
-  keyLight.position.set(16, 26, 18);
+  camera = new THREE.PerspectiveCamera(34, w0 / h0, 0.1, 320);
+  hemiLight = new THREE.HemisphereLight(0xF8FBFA, 0xC6D1CE, 0.96);
+  scene.add(hemiLight);
+  keyLight = new THREE.DirectionalLight(0xFFFDF8, 1.38);
+  keyLight.position.set(18, 30, 20);
   keyLight.castShadow = true;
   keyLight.shadow.mapSize.width = 1024;
   keyLight.shadow.mapSize.height = 1024;
+  keyLight.shadow.bias = -0.0004;
   keyLight.shadow.camera.near = 2;
-  keyLight.shadow.camera.far = 90;
-  keyLight.shadow.camera.left = -22;
-  keyLight.shadow.camera.right = 22;
-  keyLight.shadow.camera.top = 24;
-  keyLight.shadow.camera.bottom = -16;
+  keyLight.shadow.camera.far = 140;
+  keyLight.shadow.camera.left = -26;
+  keyLight.shadow.camera.right = 26;
+  keyLight.shadow.camera.top = 28;
+  keyLight.shadow.camera.bottom = -20;
   scene.add(keyLight);
-  const rim = new THREE.DirectionalLight(0xCCE0E4, 0.62); rim.position.set(-18, 12, -14); scene.add(rim);
+  const rim = new THREE.DirectionalLight(0xCBE2E5, 0.54);
+  rim.position.set(-22, 14, -18);
+  scene.add(rim);
 
   siteGroup = new THREE.Group();
   paramGroup = new THREE.Group();
   uploadGroup = new THREE.Group();
   scene.add(siteGroup, paramGroup, uploadGroup);
 
+  raycaster = new THREE.Raycaster();
+  pointerNDC = new THREE.Vector2();
+  const hoverPill = document.getElementById("vpHoverPill");
+
+  const pickZoneAt = (clientX, clientY) => {
+    if (!raycaster || !camera || stageMode !== "3d" || uploadedThreeObj || !pickableMeshes.length) return null;
+    const rect = renderer.domElement.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) return null;
+    pointerNDC.x = ((clientX - rect.left) / rect.width) * 2 - 1;
+    pointerNDC.y = -((clientY - rect.top) / rect.height) * 2 + 1;
+    raycaster.setFromCamera(pointerNDC, camera);
+    const hits = raycaster.intersectObjects(pickableMeshes, false);
+    for (let i = 0; i < hits.length; i++) {
+      const obj = hits[i].object;
+      if (obj && obj.visible && obj.userData && obj.userData.zone) return obj.userData.zone;
+    }
+    return null;
+  };
+
   const dom = renderer.domElement;
   dom.addEventListener("contextmenu", e => e.preventDefault());
-  dom.addEventListener("pointerdown", e => { dragging = true; dragPan = (e.button === 2 || e.shiftKey); lastX = e.clientX; lastY = e.clientY; dom.style.cursor = "grabbing"; });
-  window.addEventListener("pointerup", () => { dragging = false; dragPan = false; dom.style.cursor = "grab"; });
-  dom.addEventListener("pointermove", e => {
-    if (!dragging) return;
-    const dx = e.clientX - lastX, dy = e.clientY - lastY;
-    if (dragPan) {
-      targetCenter.x -= dx * Math.cos(yaw) * 0.03;
-      targetCenter.z += dx * Math.sin(yaw) * 0.03;
-      targetCenter.y = Math.max(1, Math.min(18, targetCenter.y + dy * 0.03));
-    } else {
-      targetYaw -= dx * 0.008;
-      targetPitch = Math.max(0.05, Math.min(1.48, targetPitch + dy * 0.006));
-    }
-    lastX = e.clientX; lastY = e.clientY;
+  dom.addEventListener("pointerdown", e => {
+    dragging = true;
+    dragPan = (e.button === 2 || e.shiftKey);
+    lastX = pointerDownX = e.clientX;
+    lastY = pointerDownY = e.clientY;
+    dom.style.cursor = "grabbing";
   });
-  dom.addEventListener("wheel", e => { e.preventDefault(); targetDist = Math.max(12, Math.min(54, targetDist + e.deltaY * 0.02)); }, { passive: false });
+  window.addEventListener("pointerup", e => {
+    if (!dragging) return;
+    const moved = Math.hypot((e.clientX || 0) - pointerDownX, (e.clientY || 0) - pointerDownY);
+    const wasLeft = e.button === 0 && !dragPan;
+    dragging = false;
+    dragPan = false;
+    if (wasLeft && moved < 6 && e.target === dom) {
+      const hitZone = pickZoneAt(e.clientX, e.clientY);
+      selectZone(hitZone);
+    }
+    dom.style.cursor = hoveredZone ? "pointer" : "grab";
+  });
+  dom.addEventListener("pointerleave", () => {
+    if (hoveredZone) {
+      hoveredZone = null;
+      applyZoneHighlight();
+    }
+    if (hoverPill) hoverPill.classList.remove("visible");
+  });
+  dom.addEventListener("pointermove", e => {
+    if (dragging) {
+      const dx = e.clientX - lastX, dy = e.clientY - lastY;
+      if (dragPan) {
+        userAdjustedCam = true;
+        targetCenter.x -= dx * Math.cos(yaw) * 0.032;
+        targetCenter.z += dx * Math.sin(yaw) * 0.032;
+        targetCenter.y = Math.max(-2, Math.min(24, targetCenter.y + dy * 0.032));
+      } else {
+        targetYaw -= dx * 0.008;
+        targetPitch = Math.max(0.06, Math.min(1.42, targetPitch + dy * 0.006));
+      }
+      lastX = e.clientX; lastY = e.clientY;
+      if (hoverPill) hoverPill.classList.remove("visible");
+      return;
+    }
+    const z = pickZoneAt(e.clientX, e.clientY);
+    if (z !== hoveredZone) {
+      hoveredZone = z;
+      applyZoneHighlight();
+    }
+    dom.style.cursor = z ? "pointer" : "grab";
+    if (hoverPill) {
+      if (z) {
+        hoverPill.textContent = `Click to inspect: ${ZONE_LABELS[z] || z}`;
+        hoverPill.classList.add("visible");
+      } else {
+        hoverPill.classList.remove("visible");
+      }
+    }
+  });
+  dom.addEventListener("wheel", e => {
+    e.preventDefault();
+    userAdjustedCam = true;
+    targetDist = Math.max(12, Math.min(96, targetDist + e.deltaY * 0.025));
+  }, { passive: false });
 
   const onStudioResize = () => {
-    const rw = Math.max(300, vp.clientWidth || 640), rh = Math.max(320, vp.clientHeight || 430);
-    camera.aspect = rw / rh; camera.updateProjectionMatrix(); renderer.setSize(rw, rh, false);
+    const rw = Math.max(280, vp.clientWidth || 640), rh = Math.max(260, vp.clientHeight || 460);
+    camera.aspect = rw / rh;
+    camera.updateProjectionMatrix();
+    renderer.setSize(rw, rh, false);
+    if (!userAdjustedCam) applyCameraFit(computeMetrics(state), true);
   };
   window.addEventListener("resize", onStudioResize);
   if (typeof ResizeObserver === "function") {
@@ -2639,16 +3935,25 @@ async function bootThree() {
     updateUI();
   });
 
-  new MutationObserver(() => { syncT(); updateUI(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  new MutationObserver(() => {
+    syncT();
+    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    if (hemiLight) {
+      hemiLight.color.setHex(isDark ? 0xD9EAE8 : 0xF8FBFA);
+      hemiLight.groundColor.setHex(isDark ? 0x1A2427 : 0xC6D1CE);
+    }
+    updateUI();
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
   hydrateInputsFromState();
   updateUI();
+  applyCameraFit(computeMetrics(state), true);
 
   const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   function loop() {
     requestAnimationFrame(loop);
     if (document.hidden) return;
-    if (!dragging && !reducedMotion) targetYaw += 0.0016;
+    if (!dragging && !selectedZone && !reducedMotion) targetYaw += 0.0012;
     yaw += (targetYaw - yaw) * 0.12;
     pitch += (targetPitch - pitch) * 0.12;
     dist += (targetDist - dist) * 0.12;

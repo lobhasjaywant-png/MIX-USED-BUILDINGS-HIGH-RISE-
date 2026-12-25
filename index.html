@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Strata India — Mixed-Use High-Rise Feasibility &amp; Tectonics Studio</title>
-<meta name="description" content="Parametric Indian mixed-use high-rise studio, 11-city DCR feasibility calculator, 8-chapter technical curriculum, and interactive 3D engineering labs.">
-<meta property="og:title" content="Strata India — Mixed-Use High-Rise Feasibility &amp; Tectonics Studio">
-<meta property="og:description" content="Design or import a mixed-use tower, verify NBC 2016, IS 16700, ECBC 2017 &amp; EN 15978 rules across 11 Indian cities, and export IFC, GLB, DXF, and PDF dossiers.">
+<title>Strata India — Check If Your High-Rise Legally Fits Before You Draw</title>
+<meta name="description" content="Test if your mixed-use high-rise legally fits an Indian city plot — floors, fire-truck access, parking, sellable area, cost, and carbon — before drawing a single CAD sheet.">
+<meta property="og:title" content="Strata India — High-Rise Feasibility Made Plain &amp; Visual">
+<meta property="og:description" content="Pick an Indian city, plot size, and floors to get instant legal pass/fail checks, sellable area, estimated cost in ₹ Cr, and downloadable DXF, IFC, GLB, and PDF dossiers.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="assets/og-card.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -29,6 +29,7 @@
     --accent-hover: #0B4741;
     --accent-soft: rgba(15, 92, 84, 0.09);
     --brass: #9A6B2F;
+    --brass-soft: rgba(154, 107, 47, 0.11);
     --border: #DCE1DF;
     --border-strong: #BAC4C1;
     --shadow: 0 1px 2px rgba(15, 23, 22, 0.04), 0 8px 24px rgba(15, 23, 22, 0.04);
@@ -46,6 +47,7 @@
     --accent-hover: #44BCA9;
     --accent-soft: rgba(47, 166, 151, 0.14);
     --brass: #D4A15A;
+    --brass-soft: rgba(212, 161, 90, 0.14);
     --border: rgba(226, 234, 232, 0.10);
     --border-strong: rgba(226, 234, 232, 0.22);
     --shadow: 0 1px 2px rgba(0, 0, 0, 0.30), 0 12px 30px rgba(0, 0, 0, 0.26);
@@ -85,6 +87,7 @@
     min-height: 38px; padding: 0 15px; border-radius: 7px; border: 1px solid var(--border-strong);
     background: var(--surface); color: var(--text); font-family: inherit; font-size: 0.85rem; font-weight: 600;
     cursor: pointer; text-decoration: none; white-space: nowrap;
+    transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
   }
   .btn:hover { border-color: var(--accent); color: var(--accent); }
   .btn.primary {
@@ -95,55 +98,76 @@
   html[data-theme="dark"] .btn.primary { background: #14756B; border-color: #14756B; color: #F5FBFA; }
   html[data-theme="dark"] .btn.primary:hover { background: #1A8C80; border-color: #1A8C80; }
 
-  main { max-width: 1320px; margin: 0 auto; padding: 36px 24px 80px; display: flex; flex-direction: column; gap: 56px; }
+  main { max-width: 1320px; margin: 0 auto; padding: 32px 24px 80px; display: flex; flex-direction: column; gap: 52px; }
 
   /* Editorial Swiss Hero */
   .hero { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(360px, 0.98fr); gap: 36px; align-items: center; }
-  .hero-copy h1 {
-    font-family: var(--font-display); font-size: clamp(2.15rem, 3.8vw, 3.2rem);
-    font-weight: 700; line-height: 1.08; letter-spacing: -0.03em; text-wrap: balance;
-    max-width: 18ch;
+  .hero-kicker {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--font-mono); font-size: 0.74rem; font-weight: 600;
+    color: var(--accent); background: var(--accent-soft);
+    border: 1px solid rgba(15, 92, 84, 0.22);
+    padding: 4px 10px; border-radius: 999px; margin-bottom: 14px;
   }
-  .hero-copy p { margin-top: 18px; font-size: 1rem; color: var(--muted); max-width: 56ch; line-height: 1.65; }
+  html[data-theme="dark"] .hero-kicker { border-color: rgba(47, 166, 151, 0.30); }
+  .hero-copy h1 {
+    font-family: var(--font-display); font-size: clamp(2.15rem, 3.8vw, 3.15rem);
+    font-weight: 700; line-height: 1.08; letter-spacing: -0.03em; text-wrap: balance;
+    max-width: 17ch;
+  }
+  .hero-copy p { margin-top: 16px; font-size: 1.04rem; color: var(--text); max-width: 54ch; line-height: 1.62; }
+  .hero-copy .hero-sub { margin-top: 10px; font-size: 0.9rem; color: var(--muted); max-width: 56ch; line-height: 1.55; }
   .hero-copy code { font-family: var(--font-mono); font-size: 0.85em; padding: 1px 5px; border-radius: 4px; background: var(--surface-2); border: 1px solid var(--border); color: var(--text); }
-  .hero-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 26px; margin-bottom: 32px; }
+  .hero-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 24px; margin-bottom: 26px; }
   .quiet-link { font-size: 0.85rem; font-weight: 600; color: var(--accent); text-decoration: none; padding: 4px 6px; }
   .quiet-link:hover { text-decoration: underline; text-underline-offset: 3px; }
 
-  /* 4-Cell Technical Specification Ledger */
+  /* 4-Cell Plain-English Benefit Strip */
   .hero-stats {
     display: grid; grid-template-columns: repeat(4, 1fr);
     border-top: 1px solid var(--border-strong); border-bottom: 1px solid var(--border);
-    padding: 16px 0;
+    padding: 15px 0;
   }
   .hero-stat { padding: 2px 14px; border-left: 1px solid var(--border); }
   .hero-stat:first-child { border-left: none; padding-left: 0; }
-  .stat-v { font-family: var(--font-display); font-size: 1.18rem; font-weight: 700; letter-spacing: -0.02em; }
-  .stat-k { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+  .stat-v { font-family: var(--font-display); font-size: 1.08rem; font-weight: 700; letter-spacing: -0.02em; }
+  .stat-k { font-size: 0.76rem; color: var(--muted); margin-top: 2px; line-height: 1.35; }
 
   /* 3D Architectural Model Vitrine */
   .glass-panel {
     background: var(--surface); border: 1px solid var(--border);
     border-radius: 12px; box-shadow: var(--shadow); padding: 18px 20px 20px;
   }
-  .iso-card { display: flex; flex-direction: column; gap: 12px; position: relative; }
-  .iso-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .iso-card { display: flex; flex-direction: column; gap: 11px; position: relative; }
+  .iso-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
   .iso-datum-tag {
     display: inline-block; max-width: 100%; overflow-wrap: anywhere;
-    font-family: var(--font-mono); font-size: 0.72rem; font-weight: 500;
+    font-family: var(--font-mono); font-size: 0.71rem; font-weight: 500;
     color: var(--accent); background: var(--accent-soft); padding: 3px 8px; border-radius: 5px;
     margin-bottom: 5px;
   }
+  .iso-stage-hint { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
   .iso-stage {
-    position: relative; height: 356px; display: grid; place-items: center; perspective: 1100px;
+    position: relative; height: 372px; display: grid; place-items: center; perspective: 1100px;
     overflow: hidden; cursor: grab; user-select: none; border-radius: 8px;
-    background: var(--surface-2); border: 1px solid var(--border);
+    background: linear-gradient(180deg, #EEF2F0 0%, #E5EBE8 100%);
+    border: 1px solid var(--border);
+  }
+  html[data-theme="dark"] .iso-stage {
+    background: linear-gradient(180deg, #1B2326 0%, #141A1C 100%);
   }
   .iso-stage:active { cursor: grabbing; }
+  .iso-corner-hint {
+    position: absolute; top: 10px; right: 10px; z-index: 4;
+    pointer-events: none; font-family: var(--font-mono); font-size: 0.66rem; font-weight: 500;
+    color: var(--muted); background: rgba(255, 255, 255, 0.82); border: 1px solid var(--border);
+    padding: 3px 8px; border-radius: 5px;
+  }
+  html[data-theme="dark"] .iso-corner-hint { background: rgba(22, 27, 29, 0.82); }
   .elev-ruler {
     position: absolute; left: 12px; top: 18px; bottom: 18px; z-index: 4;
     display: flex; flex-direction: column; justify-content: space-between;
-    pointer-events: none; font-family: var(--font-mono); font-size: 0.67rem; color: var(--muted);
+    pointer-events: none; font-family: var(--font-mono); font-size: 0.66rem; color: var(--muted);
     border-left: 1px dashed var(--border-strong); padding-left: 7px;
   }
   .iso-stack { position: relative; width: 200px; height: 200px; transform-style: preserve-3d; transform: translateY(24px) rotateX(62deg) rotateZ(-42deg); transition: transform 280ms var(--ease-in-out); }
@@ -160,14 +184,14 @@
     transition: opacity 150ms var(--ease-out), transform 150ms var(--ease-out);
   }
   .iso-hover-tip.visible { opacity: 1; transform: translateY(0) scale(1); }
-  .iso-hover-title { font-weight: 600; font-size: 0.84rem; }
-  .iso-hover-sub { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+  .iso-hover-title { font-weight: 700; font-size: 0.83rem; color: var(--accent); }
+  .iso-hover-sub { font-size: 0.76rem; color: var(--text); margin-top: 2px; line-height: 1.42; }
 
   .layer-rail { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
   .layer-chip {
     min-height: 32px; padding: 4px 6px; border-radius: 6px; border: 1px solid var(--border);
     background: var(--surface-2); color: var(--muted); font-family: var(--font-mono);
-    font-size: 0.7rem; font-weight: 500; cursor: pointer; text-align: center;
+    font-size: 0.69rem; font-weight: 500; cursor: pointer; text-align: center;
     transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
   }
   .layer-chip:hover { border-color: var(--border-strong); color: var(--text); }
@@ -182,27 +206,65 @@
     display: flex; align-items: center; justify-content: space-between; gap: 12px;
     padding-top: 12px; border-top: 1px solid var(--border);
   }
-  .iso-readout-title { font-weight: 600; font-size: 0.9rem; }
-  .iso-readout-sub { font-size: 0.79rem; color: var(--muted); margin-top: 2px; }
+  .iso-readout-label {
+    font-family: var(--font-mono); font-size: 0.66rem; font-weight: 600;
+    color: var(--brass); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 2px;
+  }
+  .iso-readout-title { font-weight: 700; font-size: 0.9rem; line-height: 1.3; }
+  .iso-readout-sub { font-size: 0.8rem; color: var(--muted); margin-top: 3px; line-height: 1.45; }
 
-  /* Workflow Strip (Explains How Studio, Calculator & Course Connect) */
-  .workflow-strip {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
-    border-top: 1px solid var(--border); padding-top: 28px;
+  /* Start Here — 3-Path Plain-English Orientation Section */
+  .start-here-sec {
+    border-top: 1px solid var(--border);
+    padding-top: 34px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
   }
-  .wf-step {
-    background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
-    padding: 20px; display: flex; flex-direction: column; gap: 8px;
+  .start-head h2 { font-family: var(--font-display); font-size: clamp(1.45rem, 2.5vw, 1.9rem); font-weight: 700; letter-spacing: -0.025em; }
+  .start-head p { color: var(--muted); font-size: 0.95rem; margin-top: 4px; max-width: 64ch; }
+
+  .paths-grid {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px;
   }
-  .wf-num { font-family: var(--font-mono); font-size: 0.74rem; font-weight: 600; color: var(--accent); }
-  .wf-step h2 { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; }
-  .wf-step p { font-size: 0.87rem; color: var(--muted); line-height: 1.55; }
-  .wf-step a { margin-top: auto; padding-top: 6px; font-size: 0.84rem; font-weight: 600; color: var(--accent); text-decoration: none; }
-  .wf-step a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .path-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    box-shadow: var(--shadow); padding: 22px; display: flex; flex-direction: column; gap: 12px;
+    transition: border-color 150ms ease;
+  }
+  .path-card.featured {
+    border-color: var(--accent);
+    box-shadow: 0 2px 6px rgba(15, 92, 84, 0.08), 0 12px 28px rgba(15, 92, 84, 0.07);
+  }
+  html[data-theme="dark"] .path-card.featured {
+    border-color: rgba(47, 166, 151, 0.55);
+  }
+  .path-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .path-num { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600; color: var(--accent); }
+  .path-tag {
+    font-family: var(--font-mono); font-size: 0.67rem; font-weight: 600;
+    color: var(--brass); background: var(--brass-soft); padding: 2px 8px; border-radius: 4px;
+  }
+  .path-card.featured .path-tag { color: var(--accent); background: var(--accent-soft); }
+  .path-card h3 { font-family: var(--font-display); font-size: 1.16rem; font-weight: 700; line-height: 1.25; }
+  .path-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.5; }
+  .path-list {
+    list-style: none; display: flex; flex-direction: column; gap: 7px;
+    padding: 12px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    font-size: 0.84rem; line-height: 1.45;
+  }
+  .path-list li { display: flex; gap: 8px; align-items: flex-start; color: var(--text); }
+  .path-dot {
+    width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
+    margin-top: 7px; flex-shrink: 0;
+  }
+  .path-list strong { font-weight: 600; color: var(--text); }
+  .path-cta { margin-top: auto; padding-top: 4px; }
+  .path-cta .btn { width: 100%; min-height: 40px; }
 
   /* 4-Part Architectural Curriculum */
   .sec-head-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-  .sec-head h2 { font-family: var(--font-display); font-size: clamp(1.45rem, 2.5vw, 1.95rem); font-weight: 700; letter-spacing: -0.025em; }
+  .sec-head h2 { font-family: var(--font-display); font-size: clamp(1.45rem, 2.5vw, 1.9rem); font-weight: 700; letter-spacing: -0.025em; }
   .sec-head p { color: var(--muted); font-size: 0.94rem; margin-top: 4px; max-width: 62ch; }
   .overall-prog {
     min-width: 230px; padding: 12px 14px; border-radius: 9px;
@@ -217,14 +279,14 @@
     transition: transform 240ms var(--ease-out);
   }
 
-  .part-block { margin-top: 30px; }
+  .part-block { margin-top: 28px; }
   .part-header { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
   .part-badge {
     font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600;
     color: var(--accent); background: var(--accent-soft); border: 1px solid var(--border-strong);
     padding: 2px 9px; border-radius: 5px; flex-shrink: 0;
   }
-  .part-head { font-family: var(--font-display); font-size: 1.06rem; font-weight: 700; color: var(--text); }
+  .part-head { font-family: var(--font-display); font-size: 1.04rem; font-weight: 700; color: var(--text); }
   .part-line { flex: 1; height: 1px; background: var(--border); }
 
   .topics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr)); gap: 16px; }
@@ -239,15 +301,15 @@
     transition: border-color 150ms ease;
   }
   @media (hover: hover) and (pointer: fine) {
-    .topic-card:hover { border-color: var(--accent); }
+    .topic-card:hover, .path-card:hover { border-color: var(--accent); }
   }
   @media (prefers-reduced-motion: reduce) {
-    .iso-stack, .iso-prism, .iso-hover-tip, .topic-card { transition: opacity 150ms ease, border-color 150ms ease !important; transform: none !important; }
+    .iso-stack, .iso-prism, .iso-hover-tip, .topic-card, .path-card { transition: opacity 150ms ease, border-color 150ms ease !important; transform: none !important; }
     .iso-hover-tip.visible { transform: none !important; }
   }
   .topic-num { font-family: var(--font-mono); font-size: 0.74rem; color: var(--muted); font-weight: 600; }
-  .topic-card h3 { font-family: var(--font-display); font-size: 1.12rem; font-weight: 700; margin-top: 6px; }
-  .topic-card p { font-size: 0.88rem; color: var(--muted); margin-top: 6px; line-height: 1.55; }
+  .topic-card h3 { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; margin-top: 6px; }
+  .topic-card p { font-size: 0.87rem; color: var(--muted); margin-top: 6px; line-height: 1.55; }
   .topic-foot { display: flex; align-items: center; justify-content: space-between; padding-top: 10px; font-size: 0.78rem; color: var(--muted); font-family: var(--font-mono); }
 
   /* Reference Bar */
@@ -267,7 +329,7 @@
 
   @media (max-width: 960px) {
     .hero { grid-template-columns: minmax(0, 1fr); }
-    .workflow-strip { grid-template-columns: 1fr; }
+    .paths-grid { grid-template-columns: minmax(0, 1fr); }
     .hero-copy, .iso-card { min-width: 0; }
     .iso-top, .iso-readout { flex-wrap: wrap; }
     .btn { white-space: normal; text-align: center; max-width: 100%; }
@@ -277,6 +339,9 @@
   }
   @media (max-width: 768px) {
     .nav-shell { position: relative; }
+    .iso-stage { height: 320px; }
+    main { padding: 22px 16px 64px; gap: 40px; }
+    .nav-wrap { padding: 12px 16px; }
   }
 </style>
 </head>
@@ -296,7 +361,7 @@
       </div>
       <div class="brand-text">
         <span class="brand-name">Strata India</span>
-        <span class="brand-tag">High-Rise Feasibility &amp; Tectonics</span>
+        <span class="brand-tag">High-Rise Feasibility &amp; Learning</span>
       </div>
     </a>
     <nav class="nav-links" aria-label="Primary">
@@ -317,40 +382,44 @@
 <main id="top">
   <section class="hero">
     <div class="hero-copy ag-enter ag-enter-1">
-      <h1>Mixed-use high-rise feasibility for Indian cities.</h1>
-      <p>Configure a mixed-use tower from site dimensions or drop a local <code>.dxf</code>, <code>.ifc</code>, <code>.3dm</code>, or <code>.glb</code> model. Test municipal FAR, podium fire-tender access, parking ECS adequacy, IS 16700 wind drift, ECBC solar shading, and EN 15978 carbon using one shared engineering engine.</p>
+      <div class="hero-kicker">Free · 11 Indian Cities · Runs Locally</div>
+      <h1>Know if your high-rise fits before you draw a line.</h1>
+      <p>Test if your mixed-use high-rise legally fits an Indian city plot — floors, fire-truck access, parking, sellable area, cost, and carbon — before drawing a single CAD sheet.</p>
+      <p class="hero-sub">Built for architects, developers, builders, and curious beginners. Start from a blank plot in 60 seconds, or drop your own <code>.dxf</code>, <code>.ifc</code>, <code>.3dm</code>, or <code>.glb</code> model to check the rules instantly.</p>
       <div class="hero-cta">
-        <a class="btn primary" id="heroPrimaryCta" href="studio.html">Open Design Studio</a>
-        <a class="btn" id="heroCourseCta" href="module.html?c=1">Start 8-Chapter Course</a>
+        <a class="btn primary" id="heroPrimaryCta" href="studio.html">Check My Building (2-Min Studio)</a>
+        <a class="btn" id="heroCourseCta" href="module.html?c=1">Learn How Skyscrapers Work</a>
         <a class="quiet-link" id="heroRestartLink" href="module.html?c=1" style="display:none;">Restart Course</a>
       </div>
       <div class="hero-stats">
-        <div class="hero-stat"><div class="stat-v">11 Cities</div><div class="stat-k">DCR, wind &amp; seismic</div></div>
-        <div class="hero-stat"><div class="stat-v">CAD &amp; BIM</div><div class="stat-k">DXF, IFC, 3DM, GLB</div></div>
-        <div class="hero-stat"><div class="stat-v">8 Chapters</div><div class="stat-k">19 guided steps</div></div>
-        <div class="hero-stat"><div class="stat-v">14 Labs</div><div class="stat-k">Live 3D &amp; 2D solvers</div></div>
+        <div class="hero-stat"><div class="stat-v">11 Cities</div><div class="stat-k">Real local plot &amp; height rules</div></div>
+        <div class="hero-stat"><div class="stat-v">Cost &amp; Area</div><div class="stat-k">Sellable m² &amp; est. ₹ Cr</div></div>
+        <div class="hero-stat"><div class="stat-v">Export Ready</div><div class="stat-k">DXF, IFC, GLB &amp; PDF out</div></div>
+        <div class="hero-stat"><div class="stat-v">8 Chapters</div><div class="stat-k">Plain-English guided tour</div></div>
       </div>
     </div>
 
     <div class="glass-panel iso-card ag-enter ag-enter-2" id="tower">
       <div class="iso-top">
-        <div>
-          <span class="iso-datum-tag" id="heroDatumTag">Reference Model · Mumbai · 32F (+137.4 m) · FAR 5.37</span>
-          <h2 style="font-family:var(--font-display);font-size:1.05rem;font-weight:700;" id="heroModelTitle">Mixed-Use Massing Preview</h2>
+        <div style="min-width:0;">
+          <span class="iso-datum-tag" id="heroDatumTag">Mumbai · 32F (+131 m) · ~₹527.7 Cr · Pass</span>
+          <h2 style="font-family:var(--font-display);font-size:1.05rem;font-weight:700;" id="heroModelTitle">Interactive Building Cutaway</h2>
+          <div class="iso-stage-hint">Click any floor level to see what it does &amp; why it matters</div>
         </div>
-        <div style="display:flex;gap:6px;">
-          <button class="btn" id="explodeBtn" type="button" onclick="toggleExplode()" style="min-height:32px;padding:0 12px;font-size:0.78rem;">Explode</button>
-          <button class="btn" id="flatBtn" type="button" onclick="toggleFlat()" style="min-height:32px;padding:0 12px;font-size:0.78rem;">Plan</button>
+        <div style="display:flex;gap:6px;flex-shrink:0;">
+          <button class="btn" id="explodeBtn" type="button" onclick="toggleExplode()" style="min-height:32px;padding:0 12px;font-size:0.78rem;" title="Separate floors vertically to see the central core">Explode</button>
+          <button class="btn" id="flatBtn" type="button" onclick="toggleFlat()" style="min-height:32px;padding:0 12px;font-size:0.78rem;" title="Switch between 3D view and top-down plan">Plan</button>
         </div>
       </div>
 
-      <div class="iso-stage" id="isoStageBox" title="Drag to orbit 360° · Scroll to zoom">
+      <div class="iso-stage" id="isoStageBox" title="Drag to spin 360° · Click any floor to inspect · Scroll to zoom">
+        <div class="iso-corner-hint" aria-hidden="true">Drag to spin · Click a floor</div>
         <div class="elev-ruler" aria-hidden="true">
           <span id="rulerTop">+137.4 m</span>
           <span id="rulerMid">+76.0 m</span>
           <span id="rulerLow">+19.2 m</span>
           <span>0.0 m · GL</span>
-          <span id="rulerBase">-9.2 m · B2</span>
+          <span id="rulerBase">-13.1 m · B3</span>
         </div>
         <div class="iso-stack" id="isoStack">
           <div class="iso-prism" data-idx="0" data-z="-14" data-ez="-46" onclick="selectStratum(0)" style="width:136px;height:136px;margin:-68px 0 0 -68px;transform:translateZ(-14px)"><div class="iso-face"></div></div>
@@ -367,50 +436,90 @@
       </div>
 
       <div class="layer-rail" id="layerRail" role="tablist" aria-label="Select Tower Layer">
-        <button type="button" class="layer-chip" role="tab" aria-selected="false" tabindex="-1" data-layer="0" onclick="selectStratum(0)" id="chip0">B2–B1</button>
+        <button type="button" class="layer-chip" role="tab" aria-selected="false" tabindex="-1" data-layer="0" onclick="selectStratum(0)" id="chip0">Parking</button>
         <button type="button" class="layer-chip" role="tab" aria-selected="false" tabindex="-1" data-layer="1" onclick="selectStratum(1)" id="chip1">Podium</button>
         <button type="button" class="layer-chip" role="tab" aria-selected="false" tabindex="-1" data-layer="2" onclick="selectStratum(2)" id="chip2">Transfer</button>
         <button type="button" class="layer-chip" role="tab" aria-selected="false" tabindex="-1" data-layer="3" onclick="selectStratum(3)" id="chip3">Lower</button>
-        <button type="button" class="layer-chip active" role="tab" aria-selected="true" tabindex="0" data-layer="4" onclick="selectStratum(4)" id="chip4">Mid / Sky</button>
+        <button type="button" class="layer-chip active" role="tab" aria-selected="true" tabindex="0" data-layer="4" onclick="selectStratum(4)" id="chip4">Sky Lobby</button>
         <button type="button" class="layer-chip" role="tab" aria-selected="false" tabindex="-1" data-layer="5" onclick="selectStratum(5)" id="chip5">Crown</button>
       </div>
 
       <div class="iso-readout">
         <div style="min-width:0;">
+          <div class="iso-readout-label">What This Floor Does</div>
           <div class="iso-readout-title" id="isoTitle">Sky Lobby &amp; Wind-Brace Floor</div>
-          <div class="iso-readout-sub" id="isoSub">Outrigger trusses cut wind sway; water risers &amp; express lifts split here</div>
+          <div class="iso-readout-sub" id="isoSub">The teal band hides steel braces that keep the tower from swaying in storms — and splits fast lifts and water tanks halfway up.</div>
         </div>
-        <a class="btn primary" id="isoJumpBtn" href="module.html?c=5&s=0" style="min-height:36px;padding:0 14px;font-size:0.8rem;">Open Layer</a>
+        <a class="btn primary" id="isoJumpBtn" href="module.html?c=5&s=0" style="min-height:36px;padding:0 14px;font-size:0.8rem;flex-shrink:0;">Explore Layer</a>
       </div>
     </div>
   </section>
 
-  <section class="workflow-strip" aria-label="Workbench Workflow">
-    <article class="wf-step">
-      <span class="wf-num">Step 01 · Design Studio</span>
-      <h2>Define Site, Mix &amp; Massing</h2>
-      <p>Set plot geometry, mixed-use split, facade shading, and concrete/steel specs—or drop CAD/BIM geometry. Export 1:1 meter IFC4, GLB, OBJ, DXF, CSV, and PDF dossiers.</p>
-      <a href="studio.html">Launch Design Studio</a>
-    </article>
-    <article class="wf-step">
-      <span class="wf-num">Step 02 · 11-City Matrix</span>
-      <h2>Benchmark Across Indian DCRs</h2>
-      <p>Stress-test the exact same project across Mumbai, Delhi NCR, Bengaluru, Hyderabad, Chennai, Kolkata, and 5 more hubs using unified FAR, wind, ECBC, and EN 15978 physics.</p>
-      <a href="calculator.html">Open 11-City Matrix</a>
-    </article>
-    <article class="wf-step">
-      <span class="wf-num">Step 03 · Guided Labs</span>
-      <h2>Verify Tectonics in 14 Interactive Labs</h2>
-      <p>Every lab hydrates from your active tower so you can inspect core reclaim, outrigger drift, basement smoke extraction, Glaser condensation, and skyline scale.</p>
-      <a href="simulators.html">Browse Interactive Labs</a>
-    </article>
+  <section class="start-here-sec" id="start-here" aria-label="Start Here">
+    <div class="start-head">
+      <h2>Start Here — Pick What You Want to Do</h2>
+      <p>No engineering background required. Pick the option that matches your goal — each tool runs immediately with live numbers and plain-English explanations.</p>
+    </div>
+
+    <div class="paths-grid">
+      <article class="path-card featured">
+        <div class="path-top">
+          <span class="path-num">01 · FASTEST START</span>
+          <span class="path-tag">2-Min Studio</span>
+        </div>
+        <h3>Check a Real Building Idea</h3>
+        <p class="path-desc">See if a tower fits your plot and budget before paying for drawings or waiting on municipal feedback.</p>
+        <ul class="path-list">
+          <li><span class="path-dot" aria-hidden="true"></span><span><strong>You input:</strong> City, plot size &amp; number of floors (or drop a CAD/3D file).</span></li>
+          <li><span class="path-dot" aria-hidden="true"></span><span><strong>Instant checks:</strong> Legal pass/fail, fire-truck lane &amp; parking spaces.</span></li>
+          <li><span class="path-dot" aria-hidden="true"></span><span><strong>You get out:</strong> Sellable RERA area, est. ₹ Cr cost &amp; downloadable DXF / IFC / GLB / PDF.</span></li>
+        </ul>
+        <div class="path-cta">
+          <a class="btn primary" href="studio.html">Open 2-Min Studio</a>
+        </div>
+      </article>
+
+      <article class="path-card">
+        <div class="path-top">
+          <span class="path-num">02 · ZERO PRIOR KNOWLEDGE</span>
+          <span class="path-tag">Guided Course</span>
+        </div>
+        <h3>Learn How Skyscrapers Work</h3>
+        <p class="path-desc">8 short, interactive chapters that explain how tall buildings stay legal, safe, cool, and profitable.</p>
+        <ul class="path-list">
+          <li><span class="path-dot" aria-hidden="true"></span><span><strong>Plain English first:</strong> Toggle between everyday language and engineering mode anytime.</span></li>
+          <li><span class="path-dot" aria-hidden="true"></span><span><strong>Visual &amp; hands-on:</strong> Spin 3D models and move sliders instead of reading walls of text.</span></li>
+          <li><span class="path-dot" aria-hidden="true"></span><span><strong>Saves your place:</strong> Pick up right where you left off across all 8 chapters.</span></li>
+        </ul>
+        <div class="path-cta">
+          <a class="btn" href="module.html?c=1">Start Chapter 1</a>
+        </div>
+      </article>
+
+      <article class="path-card">
+        <div class="path-top">
+          <span class="path-num">03 · SIDE-BY-SIDE</span>
+          <span class="path-tag">City Matrix</span>
+        </div>
+        <h3>Compare 11 Indian Cities Instantly</h3>
+        <p class="path-desc">See why the exact same building passes in Mumbai or Hyderabad but gets rejected in Bengaluru.</p>
+        <ul class="path-list">
+          <li><span class="path-dot" aria-hidden="true"></span><span><strong>Instant rule switch:</strong> Test height caps, road widths, wind &amp; earthquake rules.</span></li>
+          <li><span class="path-dot" aria-hidden="true"></span><span><strong>Real feasibility shift:</strong> Compare allowed built area, parking &amp; est. ₹ Cr cost.</span></li>
+          <li><span class="path-dot" aria-hidden="true"></span><span><strong>One-click sync:</strong> Push any winning city setup directly into your Studio model.</span></li>
+        </ul>
+        <div class="path-cta">
+          <a class="btn" href="calculator.html">Compare 11 Cities</a>
+        </div>
+      </article>
+    </div>
   </section>
 
   <section id="topics">
     <div class="sec-head-row">
       <div class="sec-head">
-        <h2>8-Chapter Technical Curriculum</h2>
-        <p>Follow the sequence from municipal envelope limits and core efficiency through lateral stability, MEP zoning, solar facades, and whole-life carbon.</p>
+        <h2>Inside the 8-Chapter Guided Course</h2>
+        <p>Take it step by step — from picking a plot and checking local city rules to wind safety, fire exits, solar glass, and building carbon.</p>
       </div>
       <div class="overall-prog">
         <div class="overall-prog-row">
@@ -425,13 +534,14 @@
 
   <section class="pro-bar">
     <div>
-      <strong style="font-family:var(--font-display);font-size:1.05rem;">Technical Documentation &amp; Code Basis</strong>
-      <span style="display:block;font-size:0.86rem;color:var(--muted);margin-top:2px;">Inspect governing clauses (NBC 2016, IS 875/1893/16700, ECBC 2017, EN 15978), read system guides, or browse the knowledge graph.</span>
+      <strong style="font-family:var(--font-display);font-size:1.05rem;">Want to Go Deeper?</strong>
+      <span style="display:block;font-size:0.86rem;color:var(--muted);margin-top:2px;">Browse all 14 interactive labs, look up the Indian building codes behind every check, or read how the math works.</span>
     </div>
     <div class="pro-links">
+      <a class="btn" href="simulators.html">All 14 Labs</a>
       <a class="btn" href="learn.html?doc=HOW_IT_WORKS.md">How It Works</a>
       <a class="btn" href="codes.html">Code Reference</a>
-      <a class="btn" href="graphify-out/graph.html">Knowledge Graph</a>
+      <a class="btn" href="graphify-out/graph.html">Topic Map</a>
     </div>
   </section>
 </main>
@@ -443,30 +553,30 @@
 
 <script>
 let STRATA = [
-  { title: "Underground Parking (2 Basements · -9.2 m)", sub: "3 fire-safe parking compartments + deep retaining walls against groundwater", href: "module.html?c=3&s=2" },
-  { title: "Retail Podium (L01–L04 · +19.2 m)", sub: "Wide column-free shops with a 6.0 m fire-truck loop around the podium", href: "module.html?c=2&s=0" },
-  { title: "Structural Transfer & Refuge Deck (L05)", sub: "Deep steel trusses carry upper tower columns over open retail bays", href: "module.html?c=4&s=2" },
-  { title: "Lower Tower Floors (Office Zone)", sub: "Column-free workspaces wrapped in solar-control curtain wall panels", href: "module.html?c=6&s=0" },
-  { title: "Sky Lobby & Outrigger Zone (Mid-Height)", sub: "Steel outrigger arms cut wind sway; water risers & express lifts split here", href: "module.html?c=5&s=0" },
-  { title: "Upper Tower & Roof Crown", sub: "Stepped upper floors reclaim core area where low-rise lift shafts terminate", href: "module.html?c=3&s=0" }
+  { title: "Underground Parking (3 Levels · -13.1 m)", sub: "Holds parked cars and building pumps underground so street-level space stays free for shops. Deep walls keep soil and groundwater out.", href: "module.html?c=3&s=2" },
+  { title: "Retail Podium (Floors 1–4 · +19.2 m)", sub: "Wide, tall lower floors for shops, cafes, and lobbies. The green ring around it is the required 6 m fire-truck road.", href: "module.html?c=2&s=0" },
+  { title: "Transfer Deck (Floor 5)", sub: "A deep steel belt catches the tower's weight so shops underneath stay wide and open without crowded columns.", href: "module.html?c=4&s=2" },
+  { title: "Lower Tower Floors (Offices & Apartments)", sub: "Everyday working or living floors wrapped in tinted glass and slim sun-fins to block afternoon heat and lower AC bills.", href: "module.html?c=6&s=0" },
+  { title: "Sky Lobby & Wind-Brace Floor (Mid-Height)", sub: "The teal band hides steel braces that keep the tower from swaying in storms — and splits fast lifts and water tanks halfway up.", href: "module.html?c=5&s=0" },
+  { title: "Upper Tower & Roof Crown", sub: "Narrower top floors free up extra sellable space where lower-floor lift shafts stop, capped with rooftop solar panels.", href: "module.html?c=3&s=0" }
 ];
 
 const PARTS = [
-  { id: "A", label: "Part A", title: "Site Envelope, Program & Core" },
-  { id: "B", label: "Part B", title: "Structure, Vertical Transport & Fire Safety" },
-  { id: "C", label: "Part C", title: "Facade Physics & Whole-Life Carbon" },
-  { id: "D", label: "Part D", title: "Precedent Benchmarking" }
+  { id: "A", label: "Part A", title: "Plot Size, City Rules & Floor Layout" },
+  { id: "B", label: "Part B", title: "Keeping It Standing, Moving & Fire-Safe" },
+  { id: "C", label: "Part C", title: "Heat, Energy, Water & Carbon" },
+  { id: "D", label: "Part D", title: "Real Skyscraper Comparisons" }
 ];
 
 const CHAPTERS = [
-  { c: "1", part: "A", title: "Create or Import Your Tower", q: "Pick an Indian city, set plot and mixed-use program, or drop .dxf, .ifc, .3dm, or .glb geometry.", min: 6, keys: ["00:0", "00:1"] },
-  { c: "2", part: "A", title: "City Rules Decide the Envelope", q: "Why does the same massing pass Mumbai DCPR 2034 yet breach FAR or setback limits in Bengaluru?", min: 8, keys: ["06:0"] },
-  { c: "3", part: "A", title: "Stacking, Cores & Basements", q: "How do retail, offices, residences, separate lift banks, and basement parking stack without waste?", min: 12, keys: ["01:0", "01:1", "01:2"] },
-  { c: "4", part: "B", title: "Lateral Systems & Deep Excavation", q: "How do outriggers limit H/500 wind drift, transfer trusses bridge podium bays, and piles resist uplift?", min: 14, keys: ["02:0", "02:1", "02:2"] },
-  { c: "5", part: "B", title: "MEP Pressure Breaks & Fire Safety", q: "How do mid-height PHE breaks, pressurized stairs, and 12 ACH smoke fans protect mixed occupancies?", min: 10, keys: ["03:0", "03:1"] },
-  { c: "6", part: "C", title: "Facade Physics, Shading & Weather", q: "How do ECBC SEF shading, double-skin cavities, Glaser vapor control, and drift joints perform?", min: 16, keys: ["04:0", "04:1", "04:2", "04:3"] },
-  { c: "7", part: "C", title: "Embodied Carbon, BIPV & ZLD", q: "How do GGBS/LC³ concrete, EAF steel, spandrel BIPV, and ZLD water loops cut whole-life impact?", min: 10, keys: ["05:1", "05:2"] },
-  { c: "8", part: "D", title: "Benchmark Against Real Towers", q: "How does your project compare at 1:1 scale against Indian and global mixed-use precedents?", min: 8, keys: ["07:1", "07:2"] }
+  { c: "1", part: "A", title: "Build or Import Your First Tower", q: "Pick a city, plot size, and floor count — or drop your own floor plan — to see your building in 3D in seconds.", min: 6, keys: ["00:0", "00:1"] },
+  { c: "2", part: "A", title: "Why City Rules Shape the Building", q: "Why can the exact same building be legal in Mumbai or Hyderabad yet get rejected in Bengaluru?", min: 8, keys: ["06:0"] },
+  { c: "3", part: "A", title: "Stacking Shops, Offices, Homes & Parking", q: "How do you fit retail, offices, apartments, lifts, and basement parking together without wasting space?", min: 12, keys: ["01:0", "01:1", "01:2"] },
+  { c: "4", part: "B", title: "Wind Sway, Big Spans & Deep Basements", q: "How do tall buildings resist strong storms, hold up floors over wide shops, and dig deep without flooding?", min: 14, keys: ["02:0", "02:1", "02:2"] },
+  { c: "5", part: "B", title: "Water Pressure, Lifts & Fire Safety", q: "How do water pumps avoid bursting pipes, lifts stay fast, and smoke fans keep fire escapes breathable?", min: 10, keys: ["03:0", "03:1"] },
+  { c: "6", part: "C", title: "Sun Shades, Smart Glass & Weather", q: "How do exterior fins and modern glass block Indian summer heat, prevent leaks, and cut AC bills?", min: 16, keys: ["04:0", "04:1", "04:2", "04:3"] },
+  { c: "7", part: "C", title: "Low-Carbon Concrete, Solar & Water Reuse", q: "How do smarter materials, facade solar panels, and recycled water shrink the building's footprint?", min: 10, keys: ["05:1", "05:2"] },
+  { c: "8", part: "D", title: "Compare Against Real Skyscrapers", q: "Line your tower up side by side against famous Indian and global mixed-use high-rises at true scale.", min: 8, keys: ["07:1", "07:2"] }
 ];
 
 let isExploded = false, isFlat = false;
@@ -512,39 +622,51 @@ let progMap = {};
 try { progMap = JSON.parse(localStorage.getItem("mhr140-progress") || "{}") || {}; } catch (_) {}
 try {
   const savedProj = JSON.parse(localStorage.getItem("strata-project") || "null");
-  const proj = savedProj || { name: "Mumbai CBD Reference Tower", city: "mumbai", plotL: 110, plotW: 95, road: 30, floors: 32, podium: 4, plate: 1550, basements: 3, mix: [20, 55, 15, 10], form: "stepped", facade: "fins", core: "central", concrete: "ggbs50", steelZld: "eaf" };
+  const proj = savedProj || { name: "Mumbai Reference Tower", city: "mumbai", plotL: 110, plotW: 95, road: 30, floors: 32, podium: 4, plate: 1550, basements: 3, mix: [20, 55, 15, 10], form: "stepped", facade: "fins", core: "central", concrete: "ggbs50", steelZld: "eaf" };
   if (proj && window.StrataEngine) {
     const m = window.StrataEngine.computeMetrics(proj);
     const midFlr = Math.max(m.podiumF + 2, Math.round(m.floors * 0.55));
-    if (savedProj) document.getElementById("heroPrimaryCta").textContent = `Continue Designing: ${proj.name}`;
-    document.getElementById("heroDatumTag").textContent = `${savedProj ? "Active Project" : "Reference Model"} · ${m.c.name} · ${m.floors}F (+${m.crownH.toFixed(1)} m) · FAR ${m.far.toFixed(2)}`;
-    document.getElementById("heroModelTitle").textContent = savedProj ? proj.name : "Mixed-Use Massing Preview";
+    if (savedProj) document.getElementById("heroPrimaryCta").textContent = `Continue: ${proj.name}`;
+    const ruleTxt = (m.farPass && m.fireLoopOk) ? "Pass" : "Rule Fail";
+    document.getElementById("heroDatumTag").textContent = `${savedProj ? "Active" : "Example"} · ${m.c.name} · ${m.floors}F (+${Math.round(m.crownH)} m) · ~₹${m.estCostCr} Cr · ${ruleTxt}`;
+    document.getElementById("heroModelTitle").textContent = savedProj ? proj.name : "Interactive Building Cutaway";
     document.getElementById("rulerTop").textContent = `+${m.crownH.toFixed(1)} m`;
     document.getElementById("rulerMid").textContent = `+${(m.crownH * 0.55).toFixed(1)} m`;
     document.getElementById("rulerLow").textContent = `+${m.podiumH.toFixed(1)} m`;
     document.getElementById("rulerBase").textContent = m.basements > 0 ? `-${m.cutDepth.toFixed(1)} m · B${m.basements}` : "0.0 m · Slab";
 
-    // Dynamically update layer chips & readouts to match user's actual tower!
     document.getElementById("chip0").textContent = m.basements > 0 ? `B1–B${m.basements}` : "Slab";
-    document.getElementById("chip1").textContent = `L01–0${m.podiumF}`;
-    document.getElementById("chip2").textContent = m.hasTransfer ? `L0${m.podiumF + 1} Xfer` : "Deck";
-    document.getElementById("chip3").textContent = `L0${m.podiumF + 1}–${midFlr - 1}`;
-    document.getElementById("chip4").textContent = m.hasSkyLobby ? `L${midFlr} Sky` : `L${midFlr} Mid`;
+    document.getElementById("chip1").textContent = `Podium`;
+    document.getElementById("chip2").textContent = m.hasTransfer ? `Transfer` : "Deck";
+    document.getElementById("chip3").textContent = `L${m.podiumF + 1}–${midFlr - 1}`;
+    document.getElementById("chip4").textContent = m.hasSkyLobby ? `Sky L${midFlr}` : `Mid L${midFlr}`;
     document.getElementById("chip5").textContent = `L${midFlr + 1}–${m.floors}`;
 
     STRATA = [
-      { title: m.basements > 0 ? `Underground Parking (${m.basements}B · -${m.cutDepth.toFixed(1)} m)` : "Slab-on-Grade Foundation (0 Basements)",
-        sub: m.basements > 0 ? `${m.compartments} fire zone(s) · ${m.ecsProvided} / ${m.ecsDemand} ECS parking capacity` : `Parking deficit: ${m.ecsDemand} ECS required — add basements in Studio`, href: "module.html?c=3&s=2" },
-      { title: `Retail Podium (L01–L0${m.podiumF} · +${m.podiumH.toFixed(1)} m)`,
-        sub: `${Math.round(m.podiumPlate).toLocaleString()} m² plate (${Math.round(m.groundCov * 100)}% plot cov.) · 6.0 m fire loop ${m.fireLoopOk ? "clear" : "blocked"}`, href: "module.html?c=2&s=0" },
-      { title: m.hasTransfer ? `Structural Transfer Deck (L0${m.podiumF + 1})` : `Podium Roof Transition (L0${m.podiumF + 1})`,
-        sub: m.hasTransfer ? "Transfer girders/trusses carry upper tower grid over wide podium bays" : "Direct vertical column transfer above retail podium", href: "module.html?c=4&s=2" },
-      { title: `Lower Tower Zone (L0${m.podiumF + 1}–L${midFlr - 1})`,
-        sub: `${m.ntg}% net-to-gross efficiency · ${m.leaseSpanM} m lease span · ECBC SHGC_eq ${m.shgcEq}`, href: "module.html?c=6&s=0" },
-      { title: m.hasSkyLobby ? `Sky Lobby & Outrigger Level (L${midFlr})` : `Mid-Height Refuge Level (L${midFlr})`,
-        sub: `Static head ${m.staticWaterBar} bar · IS 16700 drift limit ${m.driftLimitMm} mm (H/500)`, href: "module.html?c=5&s=0" },
-      { title: `Upper Tower & Crown (L${midFlr + 1}–L${m.floors} · +${m.crownH.toFixed(1)} m)`,
-        sub: `${m.c.name} (${m.c.wind} m/s) · ${m.cornerSuction} kPa corner wind suction · A1–A5 ${m.a1a5} kg/m²`, href: "module.html?c=7&s=0" }
+      { title: m.basements > 0 ? `Underground Parking (${m.basements} Levels · -${m.cutDepth.toFixed(1)} m)` : "Foundation Slab (No Basements)",
+        sub: m.basements > 0
+          ? `Fits ${m.ecsProvided} of ${m.ecsDemand} required car spaces underground so the street stays open. Divided into ${m.compartments} fire-safe zone(s).`
+          : `You need ${m.ecsDemand} car spaces — add underground parking levels in the Studio to meet city rules.`,
+        href: "module.html?c=3&s=2" },
+      { title: `Retail Podium (Floors 1–${m.podiumF} · +${m.podiumH.toFixed(1)} m)`,
+        sub: `${Math.round(m.podiumPlate).toLocaleString()} m² wide floors for shops & lobbies. The ${m.fireLoopOk ? "green" : "red"} perimeter road is the 6 m fire-truck loop (${m.fireLoopOk ? "clear" : "blocked — shrink podium"}).`,
+        href: "module.html?c=2&s=0" },
+      { title: m.hasTransfer ? `Transfer Deck (Floor ${m.podiumF + 1})` : `Podium Roof Transition (Floor ${m.podiumF + 1})`,
+        sub: m.hasTransfer
+          ? "A deep steel belt carries the tower's weight so shops underneath stay wide and open without crowded columns."
+          : "Columns drop straight from upper floors into the podium — no expensive heavy steel transfer deck needed.",
+        href: "module.html?c=4&s=2" },
+      { title: `Lower Tower Floors (Floors ${m.podiumF + 1}–${midFlr - 1})`,
+        sub: `${m.ntg}% of each floor is usable space (after lifts & stairs). Tinted glass + slim sun-fins cut summer cooling bills. Built ratio ${m.far.toFixed(2)} (${m.farPass ? "legal" : "over limit"}).`,
+        href: "module.html?c=6&s=0" },
+      { title: m.hasSkyLobby ? `Sky Lobby & Wind-Brace Floor (Floor ${midFlr})` : `Mid-Height Safety Floor (Floor ${midFlr})`,
+        sub: m.hasSkyLobby
+          ? `Steel diagonal braces cut storm sway (limit ${m.driftLimitMm} mm). Also splits fast lifts and water tanks (${m.staticWaterBar} bar total head).`
+          : `Fire-safe refuge terrace halfway up, keeping water pressure manageable (${m.staticWaterBar} bar total head).`,
+        href: "module.html?c=5&s=0" },
+      { title: `Upper Tower & Crown (Floors ${midFlr + 1}–${m.floors} · +${m.crownH.toFixed(1)} m)`,
+        sub: `Stepped top floors reclaim sellable area where low-rise lifts stop. Built for ${m.c.name} storms (${m.cornerSuction} kPa wind suction). Est. carbon: ${m.a1a5} kg/m².`,
+        href: "module.html?c=7&s=0" }
     ];
     selectStratum(4);
 
@@ -553,7 +675,11 @@ try {
       plate: proj.plate || 1550, podiumPlate: m.podiumPlate,
       baseLvls: m.basements, baseAreaPerLvl: m.baseAreaLvl, compartments: m.compartments,
       heightCrown: m.crownH, podiumH: m.podiumH, cutDepth: m.cutDepth,
-      far: m.far, farPass: m.farPass, cornerSuction: m.cornerSuction, cityName: m.c.name
+      far: m.far, farPass: m.farPass, fireLoopOk: m.fireLoopOk,
+      cornerSuction: m.cornerSuction, cityName: m.c.name,
+      plot: m.plotArea, road: proj.road || 30,
+      ecsProvided: m.ecsProvided, ecsDemand: m.ecsDemand,
+      estCostCr: m.estCostCr, reraCarpet: m.reraCarpet
     };
   }
 } catch (_) {}
