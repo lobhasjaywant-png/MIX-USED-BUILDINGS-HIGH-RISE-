@@ -497,7 +497,7 @@
     <div class="iso-card ag-enter ag-enter-2" id="tower">
       <div class="iso-top">
         <div style="min-width:0;">
-          <span class="iso-datum-tag" id="heroDatumTag">Mumbai · 32F (+131 m) · ~₹527.7 Cr · Pass</span>
+          <span class="iso-datum-tag" id="heroDatumTag">Mumbai · 32F (+131 m) · ~₹498.4 Cr · Pass</span>
           <h2 style="font-family:var(--font-display);font-size:1.05rem;font-weight:700;letter-spacing:-0.02em;" id="heroModelTitle">Interactive building cutaway</h2>
           <div class="iso-stage-hint">Click any floor level to see what it does &amp; why it matters</div>
         </div>
@@ -643,7 +643,7 @@
 
 <footer>
   <div>Strata India · Mixed-use high-rise workbench</div>
-  <div>NBC 2016 · ECBC 2017 · IS 875 / 1893 / 16700 · EN 15978</div>
+  <div id="footerStandards">NBC 2016 · ECSBC 2024 · IS 875 (Amd 2) / 1893:2016 / 16700:2023 · CEA v21.0 · EN 15978</div>
 </footer>
 
 <script>
@@ -756,11 +756,11 @@ try {
         href: "module.html?c=6&s=0" },
       { title: m.hasSkyLobby ? `Sky lobby & wind-brace floor (floor ${midFlr})` : `Mid-height safety floor (floor ${midFlr})`,
         sub: m.hasSkyLobby
-          ? `Steel diagonal braces cut storm sway (limit ${m.driftLimitMm} mm). Also splits fast lifts and water tanks (${m.staticWaterBar} bar total head).`
-          : `Fire-safe refuge terrace halfway up, keeping water pressure manageable (${m.staticWaterBar} bar total head).`,
+          ? `Steel outriggers cut storm sway (IS 16700:2023 cap ${m.driftLimitMm} mm · ${m.lateralDriver} governs) and split lifts & water (${m.staticWaterBar} bar · ${m.waterKld} KLD).`
+          : `Fire-safe refuge terrace (NBC Cl. 4.12.3) keeping water pressure manageable (${m.staticWaterBar} bar · ${m.waterKld} KLD daily demand).`,
         href: "module.html?c=5&s=0" },
       { title: `Upper tower & crown (floors ${midFlr + 1}–${m.floors} · +${m.crownH.toFixed(1)} m)`,
-        sub: `Stepped top floors reclaim sellable area where low-rise lifts stop. Built for ${m.c.name} storms (${m.cornerSuction} kPa wind suction). Est. carbon: ${m.a1a5} kg/m².`,
+        sub: `Stepped top floors reclaim space above low-rise lifts. Sized for ${m.c.name} (${m.cornerSuction} kPa wind · ${m.hvacTr.toLocaleString()} TR cooling). A1–A5 carbon: ${m.a1a5} kg/m².`,
         href: "module.html?c=7&s=0" }
     ];
     selectStratum(4);

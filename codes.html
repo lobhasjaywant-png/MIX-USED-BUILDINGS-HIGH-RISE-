@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Strata India — Governing Codes &amp; Calculation Basis</title>
-<meta name="description" content="Indian high-rise governing codes: NBC 2016, IS 875, IS 1893, IS 16700, ECBC 2017, RPwD 2021, EN 15978, and 11 municipal DCRs.">
+<meta name="description" content="Indian high-rise governing codes (2025–2026): NBC 2016, IS 875+Amd 2, IS 1893:2016, IS 16700:2023, ECSBC 2024, RPwD 2021, RICS WLCA 2023, CEA v21.0, and 11 municipal DCRs.">
 <meta property="og:title" content="Strata India — Governing Codes &amp; Calculation Basis">
-<meta property="og:description" content="Searchable reference of Indian building codes, structural equations, ECBC envelope rules, and city DCRs.">
+<meta property="og:description" content="Searchable 2025–2026 reference of Indian building codes, structural wind/seismic equations, ECSBC 2024 envelope rules, carbon EPDs, and 11 city DCRs.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="assets/og-card.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -358,19 +358,19 @@
     <div class="head-row">
       <div class="head-copy">
         <h1>Governing Indian codes &amp; calculation basis</h1>
-        <p class="head-sub">Unified national standards, structural wind/seismic equations, ECBC envelope rules, and 11 municipal DCRs implemented in <code>strata-engine.js</code>.</p>
+        <p class="head-sub">Verified 2025–2026 national standards, wind vs. seismic structural equations, ECSBC 2024 envelope &amp; MEP physics, CEA v21.0 / Green Steel carbon factors, and 11 municipal DCRs implemented in <code>strata-engine.js</code>.</p>
       </div>
       <div class="search-wrap">
-        <input type="search" class="search-input" id="codeSearch" placeholder="Filter by code, city, or keyword (e.g. NBC, Mumbai, SHGC)..." aria-label="Filter codes">
+        <input type="search" class="search-input" id="codeSearch" placeholder="Filter by code, city, or keyword (e.g. IS 16700, ECSBC, Mumbai, SHGC)..." aria-label="Filter codes">
         <span class="match-count" id="matchCount">6 / 6 sections</span>
       </div>
     </div>
     <div class="quick-bar" role="group" aria-label="Quick code filters">
       <button class="quick-chip active" type="button" data-q="">All standards</button>
       <button class="quick-chip" type="button" data-q="NBC">NBC 2016</button>
-      <button class="quick-chip" type="button" data-q="IS 875">IS structural</button>
-      <button class="quick-chip" type="button" data-q="ECBC">ECBC 2017</button>
-      <button class="quick-chip" type="button" data-q="LETI">Carbon &amp; EPD</button>
+      <button class="quick-chip" type="button" data-q="IS 16700">IS structural</button>
+      <button class="quick-chip" type="button" data-q="ECSBC">ECSBC 2024</button>
+      <button class="quick-chip" type="button" data-q="Green Steel">Carbon &amp; EPD</button>
       <button class="quick-chip" type="button" data-q="DCPR">Mumbai &amp; metros</button>
       <button class="quick-chip" type="button" data-q="UDCPR">Regional DCRs</button>
     </div>
@@ -385,52 +385,53 @@
     <article class="ref-card">
       <div class="ref-head">
         <h2>NBC 2016 (SP 7:2016), RPwD 2021 &amp; EIA 2006</h2>
-        <span class="ref-scope">Life safety</span>
+        <span class="ref-scope">Life safety &amp; water</span>
       </div>
+      <div class="ref-eq">Refuge (NBC Cl. 4.12.3): &gt; 24 m, then every 15 m &nbsp;|&nbsp; STP = 0.85 × 1.15 × Water_dom+flush (KLD)</div>
       <ul class="ref-list">
-        <li><strong>NBC 2016 Part 4 (Fire &amp; Life Safety):</strong> Cl. 4.5.2 caps sprinklered basement car-park compartments at <code>&le; 3,000 m²</code> (storage basements <code>&le; 750 m²</code>); Cl. 3.4.6.3–3.4.6.4 restrict transformers &amp; DG sets strictly to B1; Cl. 4.7 mandates <code>6.0 m</code> clear perimeter fire tender loop (<code>9.0 m</code> radius) around the ground-level podium; Cl. 4.6.6.4 / 4.8 defines refuge intervals (<code>&gt; 24 m</code>); <code>12 ACH</code> basement smoke extract.</li>
-        <li><strong>Mixed-Use Occupancy Separation (NBC Part 3 &amp; Part 4):</strong> When Residential (Group A) or Hotel stacks above Business (Group E) or Mercantile (Group F), fire-isolated vertical lift cores, separate lobbies, and 2–4 hr horizontal separation are mandatory.</li>
-        <li><strong>RPwD Act 2016 &amp; MoHUA Harmonised Guidelines 2021:</strong> Universal barrier-free routes, <code>&ge; 2%</code> accessible B1 parking bays (<code>3,600 × 5,000 mm</code>), and stair landing refuge bays.</li>
-        <li><strong>MoEFCC EIA 2006 &amp; DGCA NOCAS 2.0:</strong> State SEIAA Cat. 8(a) EC at <code>&ge; 20,000 m²</code> BUA; Central Cat. 8(b) at <code>&ge; 150,000 m²</code>; Aviation NOC within 20 km of international airports.</li>
+        <li><strong>NBC 2016 Part 4 (Fire &amp; EV Basement Safety):</strong> Cl. 4.5.2 caps sprinklered basement car-park compartments at <code>&le; 3,000 m²</code> (storage <code>&le; 750 m²</code>); Cl. 3.4.6.3–3.4.6.4 restrict transformers &amp; DG sets to B1; <strong>2024–25 EV basement fire advisories</strong> restrict EV charging to Ground/B1 within <code>&le; 200 m²</code> fire sub-zones + rate-of-rise heat detectors; Cl. 4.7 mandates a <code>6.0 m</code> clear perimeter fire-tender loop (<code>9.0 m</code> turning radius); <strong>Cl. 4.12.3</strong> sets first refuge at <code>&gt; 24 m</code> then every <code>15 m</code> (<code>0.3 m²/person</code> for 2 floors + <code>0.9 m²/200</code> wheelchair, min <code>15 m²</code>; Mumbai DCPR: 24 m + every 7th floor); <code>12 ACH</code> smoke extract.</li>
+        <li><strong>NBC 2016 Part 9 (Plumbing &amp; Water Demand):</strong> Daily domestic + flushing LPCD — Offices <code>45 LPCD</code> (<code>10 m²/p</code>), Retail staff <code>45 LPCD</code> (<code>30 m²/p</code>) + visitors <code>15 LPCD</code> (<code>12 m²/p</code>), Residential <code>135 LPCD</code> (<code>25 m²/p</code>), Hotel <code>180 LPCD</code> (<code>45 m²/p</code>); STP/ZLD sized at <code>85%</code> return × <code>1.15</code> margin, plus HVAC cooling-tower make-up (<code>0.045 KLD/TR</code>).</li>
+        <li><strong>RPwD Act 2016 &amp; MoHUA Harmonised Guidelines 2021 (§3.4.1 Table 3.1):</strong> Accessible B1 bays (<code>3,600 × 5,000 mm</code> incl. <code>1,200 mm</code> transfer zone, <code>&le; 30 m</code> to entry): <code>1</code> bay (<code>1–50</code> ECS), <code>2</code> bays (<code>51–100</code> ECS), <code>+1</code> per additional <code>100</code> ECS; fire-isolated vertical lift cores for mixed-occupancy towers.</li>
+        <li><strong>MoEFCC EIA 2006 &amp; SC <em>Vanashakti</em> (Aug 2025):</strong> State <strong>SEIAA Cat 8(a) B2</strong> at <code>&ge; 20,000 m²</code> to <code>&lt; 150,000 m²</code> BUA; <strong>SEIAA Cat 8(b) B1</strong> at <code>&ge; 150,000 m²</code> (Supreme Court <em>Vanashakti v. UoI</em>, Aug 2025 struck down the Jan 2025 <code>&le; 150k m²</code> exemption — <code>&ge; 20,000 m²</code> strictly applies); DGCA NOCAS 2.0 within <code>20 km</code> of airports.</li>
       </ul>
     </article>
 
     <article class="ref-card">
       <div class="ref-head">
-        <h2>IS 875 Pt 3 · IS 1893 · IS 16700 · IS 456</h2>
+        <h2>IS 875 Pt 3 (Amd 2) · IS 1893:2016 · IS 16700:2023</h2>
         <span class="ref-scope">Structure</span>
       </div>
-      <div class="ref-eq">Vz = Vb · k1 · k2(z, Cat 3) · k3 · k4 &nbsp;|&nbsp; pz = 0.6 · Vz² (Pa)</div>
+      <div class="ref-eq">Vz = Vb·k1·k2(z, Cat 3)·k3·k4 &nbsp;|&nbsp; V_wind = &Sigma; pz·Cf·G·w·dz &nbsp;|&nbsp; Ta = 0.0672·H^0.75 (H&ge;50 m) &nbsp;|&nbsp; Ah = max[(Z/2)(I/R)(Sa/g), V_B,min]</div>
       <ul class="ref-list">
-        <li><strong>IS 875 (Part 3):2015:</strong> Annex A basic wind speed <code>Vb</code> (<code>33–50 m/s</code>); Table 2 Terrain Category 3 <code>k2</code> profile; Cl. 6.3.4 <code>k4 = 1.00</code> commercial; Cl. 7.3.3.1 corner cladding suction <code>|Cpe − Cpi| = 1.4</code>.</li>
-        <li><strong>IS 1893:2016 &amp; IS 13920:2016:</strong> Seismic Zones II (<code>0.10</code>), III (<code>0.16</code>), IV (<code>0.24</code>); elastic inter-storey drift <code>&le; 0.004h</code>; ductile detailing mandatory in Zones III–V.</li>
-        <li><strong>IS 16700:2017 &amp; Concrete Standards:</strong> Tall concrete wind drift limit (<code>H/500</code>), slenderness check (<code>H/B &le; 8.0</code> for RC core walls; wind-tunnel study triggered at <code>H &gt; 100 m</code> or <code>H/B &gt; 5.0</code>); IS 456, IS 16714 GGBS, IS 18189 LC³, IS 2911 tension piles.</li>
+        <li><strong>IS 875 (Part 3):2015 + Amendment No. 2 (Jun 2020):</strong> Basic wind speed <code>Vb</code> revised to <code>50 m/s</code> for <strong>Delhi NCR, Gurugram &amp; Chandigarh</strong> (matching Chennai &amp; Kolkata <code>50</code>; Mumbai &amp; Hyderabad <code>44</code>; Ahmedabad, Pune &amp; Kochi <code>39</code>; Bengaluru <code>33 m/s</code>); Table 2 Terrain Cat 3 <code>k2</code> spans <code>0.91</code> (10 m) to <code>1.28</code> (200 m; 1987 Classes A/B/C abolished); <code>k4 = 1.00</code> commercial (<code>1.15</code> industrial, <code>1.30</code> post-cyclone); Cl. 9.1 dynamic gust trigger (<code>H/B &gt; 5</code> or <code>f0 &lt; 1 Hz</code> / <code>Ta &gt; 1 s</code>); Cl. 7.3.3.1 corner cladding suction <code>|Cpe &minus; Cpi| = 1.4</code>.</li>
+        <li><strong>IS 1893 (Part 1):2016 &amp; IS 13920:2016:</strong> Remains the active national seismic standard (BIS published IS 1893:2025, then <strong>officially withdrew it on Mar 5, 2026</strong> for MoHUA review). Zones II (<code>0.10</code>), III (<code>0.16</code>), IV (<code>0.24</code>), V (<code>0.36</code>); Table 7 minimum base shear <code>V_B,min</code> (<code>0.7% / 1.1% / 1.6% / 2.4% W</code>); elastic seismic inter-storey drift <code>&le; 0.004h</code>; ductile detailing mandatory in Zones III–V.</li>
+        <li><strong>IS 16700:2023 (1st Revision):</strong> Tall RC scope <code>50–250 m</code>; <strong>core-only wall systems dropped</strong> (distributed structural walls required); minimum concrete grade <strong>M30</strong> (Cl. 5.7); Table 2 <code>H/B</code> limits by zone (Wall <code>9</code> Z-II / <code>8</code> Z-III–V; Tube/Diagrid <code>10</code> Z-II–III / <code>9</code> Z-IV–V); Cl. 6.3.4 period <code>Ta = 0.0672·H^0.75</code>; wind drift <code>H/500</code>; Cl. 6.2 wind-tunnel study triggered at <code>H &gt; 150 m</code>, <code>T &gt; 5.0 s</code>, or asymmetry (<code>&ge; 70%</code> IS 875 base shear, <code>2%</code> wind damping, peak horiz. accel <code>0.18</code> res / <code>0.25 m/s²</code> comm).</li>
       </ul>
     </article>
 
     <article class="ref-card">
       <div class="ref-head">
-        <h2>ECBC 2017 (§4.3.3) &amp; Facade BIPV</h2>
-        <span class="ref-scope">Envelope</span>
+        <h2>BEE ECSBC 2024 / ECBC 2017 &amp; Facade BIPV</h2>
+        <span class="ref-scope">Envelope &amp; HVAC</span>
       </div>
-      <div class="ref-eq">SEF = C3·PF³ + C2·PF² + C1·PF + C0 &nbsp;|&nbsp; SHGC_eq = SHGC / SEF</div>
+      <div class="ref-eq">SEF = C3·PF³ + C2·PF² + C1·PF + C0 &nbsp;|&nbsp; SHGC_eq = SHGC / SEF &nbsp;|&nbsp; HVAC TR = GFA·max(70, W_base·M_clim + &Delta;W_sol) / 3517</div>
       <ul class="ref-list">
-        <li><strong>ECBC 2017 Tables 4-12 &amp; 4-13:</strong> Latitude-split (<code>&ge; 15°N</code> vs <code>&lt; 15°N</code>) cubic Shading Enhancement Factor polynomials for overhangs and vertical fins, evaluated in both Studio and 11-City Matrix.</li>
-        <li><strong>North Glazing Rule:</strong> Non-North &amp; <code>&lt; 15°N</code> North screened against SuperECBC <code>SHGC_eq &le; 0.25</code> (ECBC <code>&le; 0.27</code>) and <code>WWR &le; 40%</code>; <code>&ge; 15°N</code> North allows <code>0.50</code>.</li>
-        <li><strong>BIPV Spandrels (B6 Operational vs A1–A5 Upfront):</strong> <code>1,400 × 1,050 mm</code> modules (<code>260 Wp</code> STC = <code>0.1769 kWp/m²</code>) add realistic upfront embodied carbon to A1–A5 while offsetting operational B6 grid CO₂ (CEA factor <code>0.716 tCO₂/MWh</code>).</li>
+        <li><strong>BEE ECSBC 2024 (EC Amendment Act 2022):</strong> The <em>Energy Conservation &amp; Sustainable Building Code 2024</em> supersedes ECBC 2017 for buildings <code>&ge; 100 kW / &ge; 120 kVA</code> (tiers: ECSBC / ECSBC+ / Super ECSBC), retaining <code>WWR &le; 40%</code>, <code>15°N</code> latitude split, min <code>VLT &ge; 0.27</code>, renewable/BIPV integration, and ECBC Tables 4-12 &amp; 4-13 cubic SEF shading polynomials.</li>
+        <li><strong>North Glazing &amp; Peak Cooling Load (TR):</strong> Non-North &amp; <code>&lt; 15°N</code> North are screened against <code>SHGC_eq &le; 0.25</code> (<code>&ge; 15°N</code> North allows <code>0.50</code>). Peak HVAC cooling load (<code>TR</code>) accounts for climate-zone multipliers (<code>Hot-Dry 1.12</code>, <code>Warm-Humid 1.08</code>, <code>Composite 1.06</code>, <code>Temperate 0.86</code>), occupancy loads, WWR, and <code>SHGC_eq</code>.</li>
+        <li><strong>Architectural BIPV &amp; CEA v21.0 Grid Factor:</strong> Black TOPCon/HJT spandrel modules (<code>130–180 Wp/m²</code>; <code>260 Wp / 1.47 m² = 177 Wp/m²</code>) use realistic Indian vertical S/E/W facade specific yields (<code>620–740 kWh/kWp·yr</code> by climate, PR <code>~0.72</code>) and offset operational B6 grid CO₂ at <strong>CEA CO₂ Baseline Database v21.0 (Nov 2025)</strong> weighted average <code>0.710 tCO₂/MWh</code> (Combined Margin <code>0.736 tCO₂/MWh</code>).</li>
       </ul>
     </article>
 
     <article class="ref-card">
       <div class="ref-head">
-        <h2>EN 15978 Carbon (A1–A5) &amp; LETI 2030</h2>
-        <span class="ref-scope">Carbon</span>
+        <h2>EN 15978 · RICS WLCA 2023 · Green Steel &amp; Costs</h2>
+        <span class="ref-scope">Carbon &amp; cost</span>
       </div>
       <div class="ref-eq">A1–A5 = [V_sub·EPD_sub + V_sup·EPD_sup + M_st·EPD_st + EnvMEP·BUA + A4 + A5] / BUA</div>
       <ul class="ref-list">
-        <li><strong>Concrete EPD:</strong> OPC baseline (<code>360–390 kgCO₂e/m³</code>) vs 50% GGBS (<code>215–225</code>) vs 70% GGBS / LC³ (<code>160–185</code>). Seismic Zone IV and high slenderness apply realistic lateral material factors.</li>
-        <li><strong>Steel EPD:</strong> Virgin BOF (<code>2.45 tCO₂e/t</code>) vs Green Scrap EAF (<code>0.68 tCO₂e/t</code>).</li>
-        <li><strong>Benchmark &amp; RERA/ISO Exports:</strong> Evaluated against <strong>LETI 2030</strong> (<code>&le; 350 kgCO₂e/m²</code>). Studio exports use ISO 19650-2 container IDs (<code>PRJ-ORG-ZZ-LVL-FORM-A-0001</code>) in 1:1 SI meters with status <code>S0</code> WIP / <code>P01</code>.</li>
+        <li><strong>Concrete EPD &amp; IS 18189:2023 (LC³-50):</strong> OPC baseline (<code>360–390 kgCO₂e/m³</code>) vs 50% GGBS (<code>215–225</code>, IS 16714) vs 70% GGBS substructure (<code>160</code>) and <strong>IS 18189:2023 LC³-50</strong> M40–M55 superstructure (<code>220 kgCO₂e/m³</code>; ~40% clinker CO₂ reduction). Seismic Zone IV and high slenderness apply lateral structural material factors.</li>
+        <li><strong>MoS Green Steel Taxonomy (Dec 12, 2024, NISST MRV):</strong> Defines Green Steel at <code>&lt; 2.2 tCO₂e/tfs</code> (<code>5-Star &lt; 1.6</code>, <code>4-Star 1.6–2.0</code>, <code>3-Star 2.0–2.2</code>). Conventional Indian BF-BOF (<code>2.45 tCO₂e/t</code>) is Non-Green; recycled scrap EAF (<code>0.68 tCO₂e/t</code>) achieves <strong>5-Star Green Steel</strong>.</li>
+        <li><strong>WLCA Benchmark, 2025–26 Costs &amp; ISO 19650-2:</strong> Upfront A1–A5 carbon follows <strong>EN 15978 / RICS WLCA 2nd Ed (2023)</strong> against <strong>LETI 2030</strong> (<code>&le; 350 kgCO₂e/m²</code>). Capex reflects <strong>2025–26 Grade-A Warm-Shell + Facade/MEP</strong> benchmarks (<code>₹54k–72k/m²</code> GFA + <code>₹38k–48k/m²</code> geotechnical D-wall/rock basement; excl. land &amp; tenant fit-out, JLL/T&amp;T). Exports use ISO 19650-2 container IDs (<code>S0</code>/<code>P01</code>).</li>
       </ul>
     </article>
 
@@ -440,11 +441,11 @@
         <span class="ref-scope">5 metros</span>
       </div>
       <ul class="ref-list">
-        <li><strong>Mumbai (DCPR 2034):</strong> Reg 33(19) commercial FSI (<code>3.0–5.0</code>) + 20% fungible = <code>6.00</code> max on <code>&ge; 27 m</code> road; MCGM High-Rise Committee <code>&gt; 70 m</code>, peer structural review <code>&gt; 120 m</code>.</li>
-        <li><strong>Delhi NCR (MPD 2041 · UBBL 2016):</strong> Commercial FAR <code>4.00</code>, TOD mixed-use corridors up to <code>4.50</code> on <code>&ge; 24 m</code> road; Seismic Zone IV &amp; DUAC review.</li>
-        <li><strong>Ahmedabad / GIFT (CGDCR 2017):</strong> General <code>2.70</code>, TOZ <code>4.00</code>, CBD <code>5.40</code> (<code>&ge; 36 m</code> corridor); Special Technical Committee <code>&ge; 70 m</code>.</li>
-        <li><strong>Hyderabad (G.O.Ms.No. 168):</strong> Unlimited FAR capped by Rule 7 Table IV all-round setbacks (<code>16 m + 0.5 m / 5 m &gt; 55 m</code>).</li>
-        <li><strong>Bengaluru (RMP 2015):</strong> Road-width FAR (<code>3.25</code> on <code>&gt; 30 m</code>, <code>3.00</code> on <code>24–30 m</code>, <code>2.50</code> on <code>18–24 m</code>), AAI OLS &amp; <code>30 m</code> lake buffers.</li>
+        <li><strong>Mumbai (DCPR 2034):</strong> Reg 33(19) commercial FSI (<code>3.0–5.0</code>) + <code>20%</code> fungible (<code>35%</code> res) = <code>6.00</code> max on <code>&ge; 27 m</code> road; MCGM High-Rise Committee <code>&gt; 70 m</code>, peer structural review <code>&gt; 120 m</code>; refuge every 7th floor; <code>44 m/s</code>, Zone III.</li>
+        <li><strong>Delhi NCR (MPD 2021 · Draft 2041 · UBBL 2016):</strong> <strong>MPD 2021</strong> remains operative (<code>MPD 2041</code> unnotified draft); commercial FAR <code>4.00</code>, TOD mixed-use corridors up to <code>4.50</code> on <code>&ge; 24 m</code> road; <code>50 m/s</code> wind (IS 875 Amd 2), Seismic Zone IV &amp; DUAC/AAI review.</li>
+        <li><strong>Ahmedabad / GIFT (CGDCR 2017):</strong> General <code>2.70</code>, TOZ <code>4.00</code>, CBD <code>5.40</code> (<code>&ge; 36 m</code> corridor); Special Technical Committee <code>&ge; 70 m</code>; <code>39 m/s</code>, Zone III, GIFT District Cooling.</li>
+        <li><strong>Hyderabad (G.O.Ms.No. 168):</strong> Unlimited FAR capped by Rule 7 Table IV all-round setbacks (<code>16 m + 0.5 m / 5 m &gt; 55 m</code>); <code>44 m/s</code>, Zone II, hard granite rock strata (<code>₹38k/m²</code> basement).</li>
+        <li><strong>Bengaluru (RMP 2015):</strong> Road-width FAR (<code>3.25</code> on <code>&gt; 30 m</code>, <code>3.00</code> on <code>24–30 m</code>, <code>2.50</code> on <code>18–24 m</code>) + TDR; <code>33 m/s</code>, Zone II, AAI OLS &amp; conservative <code>30 m</code> lake buffer (<strong>KTCDA 2025–26</strong> tiered buffers under NGT scrutiny).</li>
       </ul>
     </article>
 
@@ -454,11 +455,11 @@
         <span class="ref-scope">6 cities</span>
       </div>
       <ul class="ref-list">
-        <li><strong>Pune (UDCPR 2020):</strong> TOD commercial ceiling up to <code>4.00</code>; ECBC Warm-Humid classification &amp; Lohegaon AAI height funnel.</li>
-        <li><strong>Chennai (TNCDBR 2019):</strong> Base FSI <code>3.25</code> (<code>&ge; 18 m</code> road) + Rule 49 50% Premium = <code>4.875</code> max; <code>50 m/s</code> cyclone wind &amp; <code>&lt; 15°N</code>.</li>
-        <li><strong>Kolkata (KMC / NKDA):</strong> KMC <code>2.75–3.00</code>; NKDA New Town up to <code>3.50–4.00</code>; <code>50 m/s</code> wind &amp; deep Gangetic clay piles.</li>
-        <li><strong>Gurugram (HBC 2017) &amp; Chandigarh / Mohali:</strong> TOD commercial up to <code>3.50</code> (Chandigarh UT heritage capped <code>&le; 2.00</code>); Seismic Zone IV.</li>
-        <li><strong>Kochi (KMBR 2019):</strong> Group E/F base FSI <code>3.00</code>, extendable to <code>4.00</code> with fee; CRZ backwater controls &amp; <code>&lt; 15°N</code>.</li>
+        <li><strong>Pune (UDCPR 2020):</strong> TOD commercial ceiling up to <code>4.00</code>; ECSBC Warm-Humid classification, <code>39 m/s</code>, Zone III &amp; Lohegaon AAI height funnel.</li>
+        <li><strong>Chennai (TNCDBR 2019):</strong> Base FSI <code>3.25</code> (<code>&ge; 18 m</code> road) + Rule 49 <code>50%</code> Premium = <code>4.875</code> max; <code>50 m/s</code> cyclone wind, Zone III, <code>&lt; 15°N</code> North SHGC &amp; CRZ.</li>
+        <li><strong>Kolkata (KMC / NKDA):</strong> KMC <code>2.75–3.00</code>; NKDA New Town up to <code>3.50–4.00</code>; <code>50 m/s</code> cyclone wind, Zone III &amp; deep Gangetic alluvial clay D-wall/piles.</li>
+        <li><strong>Gurugram (HBC 2017 · GMDA TOD) &amp; Chandigarh / Mohali (CBR 2017 · GMADA):</strong> TOD commercial up to <code>3.50</code> (Chandigarh UT heritage capped <code>&le; 2.00</code>); <code>50 m/s</code> wind (IS 875 Amd 2) &amp; Seismic Zone IV.</li>
+        <li><strong>Kochi (KMBR 2019):</strong> Group E/F base FSI <code>3.00</code>, extendable to <code>4.00</code> with fee; <code>39 m/s</code>, Zone III, CRZ backwater controls &amp; <code>&lt; 15°N</code> North SHGC.</li>
       </ul>
     </article>
   </div>

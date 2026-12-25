@@ -835,7 +835,7 @@
       </label>
       <select id="citySelect" class="ctrl-select">
         <option value="Mumbai" selected>Mumbai &mdash; Warm-Humid (44 m/s)</option>
-        <option value="Delhi">Delhi &mdash; Composite (47 m/s)</option>
+        <option value="Delhi">Delhi &mdash; Composite (50 m/s · Amd 2)</option>
         <option value="Ahmedabad">Ahmedabad &mdash; Hot-Dry (39 m/s)</option>
         <option value="Hyderabad">Hyderabad &mdash; Composite (44 m/s)</option>
         <option value="Bengaluru">Bengaluru &mdash; Temperate &lt;15&deg;N (33 m/s)</option>
@@ -1120,16 +1120,16 @@
         Switch between the three top presets or adjust City, Orientation, Overhang Depth, and Glazing Spec. Open Advanced Parameters to tune Fin Depth, WWR, Wind Height, and Hour of Day.
       </li>
       <li>
-        <span class="arch-tut-step-n">03 &middot; Verify ECBC SEF &amp; Wind Stiffness</span>
-        Check the Compliance Chart tab to audit all 8 orientations against ECBC 2017 Tables 4-12/4-13 (including the strict &lt;15&deg;N Bengaluru North rule) and IS 875 Pt 3 mullion I_xx at 140 m.
+        <span class="arch-tut-step-n">03 &middot; Verify ECSBC / ECBC SEF &amp; Wind Stiffness</span>
+        Check the Compliance Chart tab to audit all 8 orientations against BEE ECSBC 2024 / ECBC 2017 Tables 4-12/4-13 (including the strict &lt;15&deg;N Bengaluru North rule) and IS 875 Pt 3 (+ Amd 2) mullion I_xx at 140 m.
       </li>
     </ol>
 
     <section class="arch-refs-block" aria-label="Governing Codes and Standards">
       <div class="arch-refs-title">Governing Codes &amp; Engineering Standards</div>
       <ul class="arch-refs-list">
-        <li><code>ECBC 2017 &sect;4.3.3 (Tables 4-12 &amp; 4-13)</code> &mdash; Bureau of Energy Efficiency Shading Equivalent Factor (SEF) polynomials, SHGC_eff limits, VLT &ge; 0.27, and WWR &le; 40%.</li>
-        <li><code>IS 875 (Part 3):2015</code> &mdash; Design wind speeds V_b, Terrain Cat 3 k_2(z) up to 140 m, p_z = 0.6 V_z&sup2;, and corner suction C_p,net = 1.4.</li>
+        <li><code>BEE ECSBC 2024 / ECBC 2017 &sect;4.3.3 (Tables 4-12 &amp; 4-13)</code> &mdash; Bureau of Energy Efficiency Shading Equivalent Factor (SEF) polynomials, SHGC_eff limits, VLT &ge; 0.27, and WWR &le; 40%.</li>
+        <li><code>IS 875 (Part 3):2015 + Amd 2 (Jun 2020)</code> &mdash; Design wind speeds V_b (Delhi 50 m/s), Terrain Cat 3/4 Table 2 k_2(z) up to 200 m, p_z = 0.6 V_z&sup2;, and corner suction C_p,net = 1.4.</li>
         <li><code>IS 8147 / BS 8118</code> &mdash; Structural aluminum 6063-T6 (E = 69,000 MPa) mullion I_xx sizing under min(L/175, 19 mm) SLS deflection.</li>
         <li><code>EN 410 / ISO 9050</code> &mdash; Glazing luminous and solar characteristics (SHGC, VLT, and LSG = VLT / SHGC_glass).</li>
         <li><code>ASHRAE 90.1</code> &mdash; Whole-building envelope trade-off reference when elevation WWR exceeds the 40% prescriptive cap.</li>
@@ -1151,8 +1151,8 @@
       note: "Warm-Humid coastal monsoon (Vb = 44 m/s, 19.08 N). Exterior aluminum-foil VCL blocks +2,543 Pa inward monsoon vapor drive."
     },
     Delhi: {
-      lat: 28.614, lon: 77.209, cz: "Composite", vb: 47, seis: "IV", clearness: 0.82,
-      note: "Composite extreme thermal & wind corridor (Vb = 47 m/s, 28.61 N). High 140 m wind suction requires steel-stiffened mullions."
+      lat: 28.614, lon: 77.209, cz: "Composite", vb: 50, seis: "IV", clearness: 0.82,
+      note: "Composite extreme thermal & wind corridor (Vb = 50 m/s per IS 875 Amd 2, 28.61 N). High 140 m wind suction requires steel-stiffened mullions."
     },
     Ahmedabad: {
       lat: 23.023, lon: 72.571, cz: "Hot-Dry", vb: 39, seis: "III", clearness: 0.86,
@@ -1207,8 +1207,8 @@
   const K2_TABLE = {
     1: [[10,1.05],[15,1.09],[20,1.12],[30,1.15],[50,1.20],[100,1.26],[150,1.30],[200,1.32]],
     2: [[10,1.00],[15,1.05],[20,1.07],[30,1.12],[50,1.17],[100,1.24],[150,1.28],[200,1.30]],
-    3: [[10,0.91],[15,0.97],[20,1.01],[30,1.06],[50,1.12],[100,1.20],[150,1.24],[200,1.27]],
-    4: [[10,0.80],[15,0.80],[20,0.80],[30,0.97],[50,1.10],[100,1.20],[150,1.24],[200,1.27]]
+    3: [[10,0.91],[15,0.97],[20,1.01],[30,1.06],[50,1.12],[100,1.20],[150,1.24],[200,1.28]],
+    4: [[10,0.80],[15,0.80],[20,0.80],[30,0.88],[50,0.98],[100,1.10],[150,1.16],[200,1.22]]
   };
 
   const MHR = {

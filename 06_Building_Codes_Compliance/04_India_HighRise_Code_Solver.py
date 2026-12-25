@@ -2,8 +2,11 @@
 """
 India 4-City Mixed-Use High-Rise Statutory Compliance Solver
 Covers: Mumbai (DCPR 2034), Ahmedabad (CGDCR 2017), Hyderabad (GO 168), Bengaluru (RMP 2015)
-Standards: NBC 2016 Part 4 (Tables 3, 4, 5, Cl. 4.5.2, 4.6.2, 4.7, 4.8, 3.4.6.3),
-           IS 1893:2016, IS 875 Pt 3:2015, ECBC 2017, RPwD 2016 / Harmonised Guidelines 2021, EIA 2006.
+Standards: NBC 2016 Part 4 (Tables 3, 4, 5, Cl. 4.5.2, 4.6.2, 4.7, 4.12.3, 3.4.6.3) & Part 9,
+           IS 1893 (Part 1):2016 (2025 rev withdrawn Mar 2026), IS 875 (Pt 3):2015 + Amd 2 (Jun 2020),
+           IS 16700:2023 (1st Rev), BEE ECSBC 2024 / ECBC 2017,
+           RPwD 2016 / MoHUA Harmonised Guidelines 2021 (Table 3.1),
+           MoEFCC EIA 2006 (SC Vanashakti Aug 2025).
 
 Usage:
     python 04_India_HighRise_Code_Solver.py --plot-w 110 --plot-d 95 --road-w 30 \
@@ -16,6 +19,31 @@ import argparse
 import json
 import math
 import sys
+
+
+def calc_k2_cat3(height_m: float) -> float:
+    """IS 875 (Part 3):2015 Table 2 Terrain Category 3 k2(z)."""
+    pts = [(10.0, 0.91), (15.0, 0.97), (20.0, 1.01), (30.0, 1.06),
+           (50.0, 1.12), (100.0, 1.20), (150.0, 1.24), (200.0, 1.28)]
+    if height_m <= 10.0:
+        return 0.91
+    if height_m >= 200.0:
+        return 1.28
+    for (h0, k0), (h1, k1) in zip(pts, pts[1:]):
+        if h0 <= height_m <= h1:
+            return k0 + ((height_m - h0) / (h1 - h0)) * (k1 - k0)
+    return 1.28
+
+
+def accessible_bays_2021(req_ecs: int) -> int:
+    """MoHUA Harmonised Guidelines 2021 §3.4.1 Table 3.1 accessible parking bays."""
+    if req_ecs <= 0:
+        return 0
+    if req_ecs <= 50:
+        return 1
+    if req_ecs <= 100:
+        return 2
+    return 2 + math.ceil((req_ecs - 100) / 100.0)
 
 
 def hyd_setback(height_m: float) -> float:
@@ -54,7 +82,9 @@ def audit_city(city: str, args) -> dict:
     fsi_bua = retail_bua + office_bua
     implied_far = fsi_bua / plot_area
 
-    total_height = round(args.podium_floors * args.podium_f2f + args.tower_floors * args.tower_f2f, 2)
+    podium_h = args.podium_floors * args.podium_f2f
+    total_height = round(podium_h + args.tower_floors * args.tower_f2f, 2)
+    total_floors = args.podium_floors + args.tower_floors
     basement_total_area = args.basement_area_per_lvl * args.basements
     total_const_bua = fsi_bua + basement_total_area
 
@@ -81,6 +111,9 @@ def audit_city(city: str, args) -> dict:
     podium_margin_y = round((args.plot_d - args.podium_d) / 2.0, 2)
     min_podium_margin = min(podium_margin_x, podium_margin_y)
 
+    # NBC 2016 Part 4 Cl. 4.12.3 standard refuge floors (>24 m, then every 15 m)
+    nbc_refuge_count = 1 + int((total_height - 24.0) // 15.0) if total_height > 24.0 else 0
+
     # City-specific rules
     if city == "mumbai":
         max_fsi = (5.0 if args.road_w >= 27 else 4.0 if args.road_w >= 18 else 3.0) * 1.20
@@ -90,9 +123,10 @@ def audit_city(city: str, args) -> dict:
         ecs_r = min(800.0, retail_bua) / 40.0 + max(0.0, retail_bua - 800.0) / 80.0
         ecs_o = min(1500.0, office_bua) / 37.5 + max(0.0, office_bua - 1500.0) / 75.0
         req_ecs = math.ceil((ecs_r + ecs_o) * 1.10)
-        refuge_count = len(list(range(6, args.podium_floors + args.tower_floors, 7)))
+        refuge_count = 1 + max(0, (total_floors - 7) // 7) if total_height > 24.0 else 0
         hrc_trigger = total_height > 70.0
         seismic, wind, climate = "Zone III (Z=0.16)", "44 m/s (Zone 3)", "Warm-Humid"
+        z_val, soil_type, vb = 0.16, 2, 44.0
         podium_setback_ok = min_podium_margin >= min_fire_lane
     elif city == "ahmedabad":
         max_fsi = 5.40 if args.road_w >= 36 else (4.00 if args.road_w >= 24 else (2.70 if args.road_w >= 18 else 2.25))
@@ -101,9 +135,10 @@ def audit_city(city: str, args) -> dict:
         min_fire_lane = 6.0
         req_park_area = retail_bua * 0.50 + office_bua * 0.30
         req_ecs = math.ceil(req_park_area / 32.0)
-        refuge_count = sum(1 for h in [24, 39, 60, 90, 120, 150] if total_height > h)
+        refuge_count = nbc_refuge_count
         hrc_trigger = total_height >= 70.0
         seismic, wind, climate = "Zone III (Z=0.16)", "39 m/s (Zone 2)", "Hot-Dry"
+        z_val, soil_type, vb = 0.16, 2, 39.0
         podium_setback_ok = min_podium_margin >= min_fire_lane
     elif city == "hyderabad":
         max_fsi = None  # Unlimited FAR
@@ -112,9 +147,10 @@ def audit_city(city: str, args) -> dict:
         min_fire_lane = 7.0
         req_park_area = retail_bua * 0.60 + office_bua * 0.40
         req_ecs = math.ceil(req_park_area / 32.0)
-        refuge_count = sum(1 for h in [24, 39, 60, 90, 120, 150] if total_height > h)
+        refuge_count = nbc_refuge_count
         hrc_trigger = False
         seismic, wind, climate = "Zone II (Z=0.10)", "44 m/s (Zone 3)", "Composite"
+        z_val, soil_type, vb = 0.10, 1, 44.0
         # Table IV uniform setback applies to entire building footprint
         podium_setback_ok = min_podium_margin >= req_setback
     elif city == "bengaluru":
@@ -123,17 +159,52 @@ def audit_city(city: str, args) -> dict:
         req_setback = blr_setback(total_height)
         min_fire_lane = 8.0 if total_height > 21 else 6.0
         req_ecs = math.ceil((fsi_bua / 50.0) * 1.10)
-        refuge_count = sum(1 for h in [24, 39, 60, 90, 120, 150] if total_height > h)
+        refuge_count = nbc_refuge_count
         hrc_trigger = False
         seismic, wind, climate = "Zone II (Z=0.10)", "33 m/s (Zone 1)", "Temperate"
+        z_val, soil_type, vb = 0.10, 1, 33.0
         podium_setback_ok = min_podium_margin >= min_fire_lane
     else:
         raise ValueError(f"Unknown city: {city}")
 
+    # IS 16700:2023 & IS 1893:2016 vs IS 875 (Pt 3):2015 + Amd 2 lateral governing check
+    tower_aspect = 1.45 if args.plot_w >= args.plot_d else (1.0 / 1.45)
+    tower_w = math.sqrt(args.tower_plate * tower_aspect)
+    tower_d = args.tower_plate / max(10.0, tower_w)
+    short_dim = max(10.0, min(tower_w, tower_d))
+    slenderness = round(total_height / short_dim, 2)
+    slenderness_max = 9.0 if z_val <= 0.10 else 8.0
+    ta_sec = round(0.0672 * (total_height ** 0.75), 2) if total_height >= 50.0 else round((0.09 * total_height) / math.sqrt(short_dim), 2)
+    dynamic_wind_req = slenderness > 5.0 or ta_sec > 1.0
+    gust_factor = round(1.05 + min(0.32, 0.08 * math.sqrt(ta_sec) + 0.025 * max(0.0, slenderness - 4.0)), 2) if dynamic_wind_req else 1.00
+
+    dz = total_height / 10.0
+    v_wind_sum = 0.0
+    for i in range(10):
+        z_mid = (i + 0.5) * dz
+        w_z = args.podium_w if z_mid <= podium_h else tower_w
+        vz_z = vb * calc_k2_cat3(z_mid)
+        pz_z = (0.6 * vz_z * vz_z) / 1000.0
+        v_wind_sum += pz_z * 1.28 * gust_factor * w_z * dz
+    v_wind_kn = round(v_wind_sum)
+
+    if soil_type == 1:
+        sa_over_g = round(1.0 + 15.0 * ta_sec, 3) if ta_sec <= 0.10 else (2.50 if ta_sec <= 0.40 else (round(1.00 / ta_sec, 3) if ta_sec <= 4.0 else 0.25))
+    else:
+        sa_over_g = round(1.0 + 15.0 * ta_sec, 3) if ta_sec <= 0.10 else (2.50 if ta_sec <= 0.55 else (round(1.36 / ta_sec, 3) if ta_sec <= 4.0 else 0.34))
+    ah_min = {0.10: 0.007, 0.16: 0.011, 0.24: 0.016, 0.36: 0.024}.get(z_val, 0.011)
+    ah = round(max((z_val / 2.0) * (1.2 / 5.0) * sa_over_g, ah_min), 4)
+    v_seismic_kn = round(ah * fsi_bua * 12.8)
+    lateral_driver = "Wind" if v_wind_kn >= v_seismic_kn else "Seismic"
+
+    # NBC 2016 Part 9 Daily Domestic + Flushing Water & STP Sizing
+    water_kld = round(((retail_bua / 30.0) * 45.0 + (retail_bua / 12.0) * 15.0 + (office_bua / 10.0) * 45.0) / 1000.0, 1)
+    stp_kld = round(water_kld * 0.85 * 1.15, 1)
+
     env_w = max(0.0, args.plot_w - 2.0 * req_setback)
     env_d = max(0.0, args.plot_d - 2.0 * req_setback)
     max_tower_env = env_w * env_d
-    eia_cat = "8(b) Cat B1/A (>=1,50,000 m2)" if total_const_bua >= 150000 else ("8(a) Cat B2 SEIAA (>=20,000 m2)" if total_const_bua >= 20000 else "Exempt (<20,000 m2)")
+    eia_cat = "SEIAA 8(b) Cat B1 (>=1,50,000 m2)" if total_const_bua >= 150000 else ("SEIAA 8(a) Cat B2 (>=20,000 m2)" if total_const_bua >= 20000 else "Exempt (<20,000 m2)")
 
     return {
         "city": city.title(),
@@ -158,7 +229,7 @@ def audit_city(city: str, args) -> dict:
         "basement_compartments_per_lvl": compartments_per_lvl,
         "smoke_extract_m3s_per_lvl": smoke_extract_m3s,
         "required_ecs": req_ecs,
-        "accessible_ecs_b1": max(2, math.ceil(req_ecs * 0.02)),
+        "accessible_ecs_b1": accessible_bays_2021(req_ecs),
         "conv_b1_b2_ecs": conv_ecs,
         "stack_b2_ecs": stack_b2_ecs,
         "auto_all_ecs": auto_all_ecs,
@@ -171,6 +242,18 @@ def audit_city(city: str, args) -> dict:
         "seismic": seismic,
         "wind": wind,
         "climate": climate,
+        "ta_sec": ta_sec,
+        "slenderness": slenderness,
+        "slenderness_max_is16700_2023": slenderness_max,
+        "wind_tunnel_req_is16700_2023": total_height > 150.0 or ta_sec > 5.0,
+        "gust_factor": gust_factor,
+        "v_wind_kn": v_wind_kn,
+        "ah_is1893": ah,
+        "v_seismic_kn": v_seismic_kn,
+        "lateral_driver": lateral_driver,
+        "water_kld_nbc_pt9": water_kld,
+        "stp_kld": stp_kld,
+        "standards_edition": "IS 16700:2023 | IS 1893:2016 | IS 875 Pt3:2015+Amd2 | ECSBC 2024 | NBC 2016 Pt4/Pt9",
     }
 
 

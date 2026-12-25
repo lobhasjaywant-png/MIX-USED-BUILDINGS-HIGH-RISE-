@@ -1134,7 +1134,7 @@
         </div>
         <div class="city-grid" id="citySeg" role="group" aria-label="City Wind Load">
           <button class="city-btn active" data-val="Mumbai" type="button"><span>Mumbai</span><span class="v">44 m/s</span></button>
-          <button class="city-btn" data-val="Delhi" type="button"><span>Delhi</span><span class="v">47 m/s</span></button>
+          <button class="city-btn" data-val="Delhi" type="button"><span>Delhi</span><span class="v">50 m/s</span></button>
           <button class="city-btn" data-val="Hyderabad" type="button"><span>Hyderabad</span><span class="v">44 m/s</span></button>
           <button class="city-btn" data-val="Ahmedabad" type="button"><span>Ahmedabad</span><span class="v">39 m/s</span></button>
           <button class="city-btn" data-val="Bengaluru" type="button"><span>Bengaluru</span><span class="v">33 m/s</span></button>
@@ -1387,8 +1387,8 @@
         <li><code>EN 13830</code> &mdash; Curtain walling air permeability, watertightness (&ge;600&ndash;750 Pa), and deflection limits.</li>
         <li><code>NBC 2016 Pt 4</code> &mdash; Cl. 3.4.10.2 3-Hr mineral wool safing, elastomeric smoke seal, and &le;600 mm window sprinklers.</li>
         <li><code>IS 1893:2016</code> &mdash; Cl. 7.11.1.1 elastic inter-storey drift limit (&Delta; = 0.004&middot;h) and seismic racking compatibility.</li>
-        <li><code>IS 16700:2017</code> &mdash; Tall concrete building wind drift (&le; H/500) and non-structural facade compatibility.</li>
-        <li><code>IS 875 Pt 3:2015</code> &mdash; City basic wind speeds V_b, k_2 (+140 m = 1.232 Cat 3), and local cladding C_net = 1.40.</li>
+        <li><code>IS 16700:2023</code> &mdash; Tall concrete building wind drift (&le; H/500) and non-structural facade compatibility.</li>
+        <li><code>IS 875 Pt 3:2015 + Amd 2</code> &mdash; City basic wind speeds V_b, k_2 (+140 m = 1.232 Cat 3), and local cladding C_net = 1.40.</li>
         <li><code>CWCT</code> &mdash; Pressure-Equalized Rainscreen (PER) drainage, dynamic water testing, and 3-axis anchor tolerances.</li>
       </ul>
     </section>
@@ -1412,7 +1412,7 @@
      ===================================================================== */
   const CITIES = {
     Mumbai:    { Vb: 44, zone: "III", climate: "Warm-Humid", defaultDt: 34 },
-    Delhi:     { Vb: 47, zone: "IV",  climate: "Composite",  defaultDt: 54 },
+    Delhi:     { Vb: 50, zone: "IV",  climate: "Composite",  defaultDt: 54 },
     Hyderabad: { Vb: 44, zone: "II",  climate: "Composite",  defaultDt: 48 },
     Ahmedabad: { Vb: 39, zone: "III", climate: "Hot-Dry",    defaultDt: 62 },
     Bengaluru: { Vb: 33, zone: "II",  climate: "Temperate",  defaultDt: 30 }
@@ -1560,7 +1560,7 @@
         name: "Vision IGU",
         spec: `${m.deck.visionMm} mm · ${m.igu.label}`,
         calc: `Ucw ${m.igu.ucw.toFixed(2)} W/m²K · ${m.igu.rw} dB`,
-        code: "ECBC 2017 · IS 16700:2017 · CWCT"
+        code: "ECSBC 2024 / ECBC · IS 16700:2023 · CWCT"
       }
     };
     return map[layerId] || map.stackjoint;

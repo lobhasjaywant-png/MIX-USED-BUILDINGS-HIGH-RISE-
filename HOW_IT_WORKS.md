@@ -10,7 +10,7 @@
 |---|---|---|
 | **Creating or importing your own building** | [studio.html](studio.html) → **Design Studio** | Pick any of 11 Indian cities (or Custom rules), set plot/floors/program/form/facade aesthetics manually, or upload `.dxf` / `.ifc` / `.3dm` / `.obj` / `.glb` files. |
 | **Learning step-by-step from scratch** | [module.html?c=1](module.html?c=1) → **Guided Course** | Plain-English explanations on the left, live 3D visualiser on the right, **Your Building** status bar, **Show me →** spotlights, and Quick Checks. |
-| **Stress-testing feasibility or codes** | [calculator.html](calculator.html) or [codes.html](codes.html) | 11-city FAR/wind/seismic/carbon matrix auto-synced with your Studio project via `assets/strata-engine.js` + searchable NBC 2016, IS, ECBC 2017, and EN 15978 clauses. |
+| **Stress-testing feasibility or codes** | [calculator.html](calculator.html) or [codes.html](codes.html) | 11-city FAR/wind-vs-seismic/HVAC/water/carbon matrix auto-synced with your Studio project via `assets/strata-engine.js` + searchable NBC 2016, IS 16700:2023, IS 1893:2016, IS 875 (+Amd 2), ECSBC 2024, CEA v21.0, and EN 15978 / RICS 2023 clauses. |
 
 ---
 

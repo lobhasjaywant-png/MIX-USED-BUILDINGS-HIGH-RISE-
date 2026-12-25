@@ -1452,7 +1452,7 @@
       <div class="card" style="margin-top: 16px;">
         <div class="section-head">
           <span>4-City Statutory Clause &amp; Engineering Matrix</span>
-          <span class="mono" style="color:var(--text-dim); font-size:12.5px;">NBC 2016 · IS 1893 · IS 875 · ECBC 2017</span>
+          <span class="mono" style="color:var(--text-dim); font-size:12.5px;">NBC 2016 · IS 1893 · IS 875 (Amd 2) · IS 16700:2023 · ECSBC 2024</span>
         </div>
         <div class="table-wrap">
           <table id="fullMatrixTable"></table>
@@ -1602,7 +1602,7 @@
           <div class="filter-pills" id="authorityFilters">
             <button class="btn active" data-auth="ALL">All Authorities</button>
             <button class="btn" data-auth="NBC Part 4">NBC Part 4</button>
-            <button class="btn" data-auth="ECBC 2017">ECBC 2017</button>
+            <button class="btn" data-auth="ECBC 2017">ECSBC 2024 / ECBC</button>
             <button class="btn" data-auth="RPwD 2021">RPwD 2021</button>
             <button class="btn" data-auth="Local DCR">Local DCR</button>
           </div>
@@ -2374,8 +2374,16 @@
     const officeStairs15m = Math.max(2, Math.ceil((Math.ceil(occOfficeFlr / 50.0) * 0.5) / 1.5));
     const fireLifts = Math.max(2, Math.ceil(lrPlate / 1200.0));
 
-    // EIA Trigger
-    const eiaCat = totalConstBua >= 150000 ? 'EIA 8(b) Cat B1/A' : (totalConstBua >= 20000 ? 'EIA 8(a) SEIAA' : 'Exempt (<20k)');
+    // EIA Trigger (MoEFCC EIA 2006 & SC Vanashakti Aug 2025: >=20,000 m² strictly applies)
+    const eiaCat = totalConstBua >= 150000 ? 'SEIAA EIA 8(b) Cat B1' : (totalConstBua >= 20000 ? 'SEIAA EIA 8(a) Cat B2' : 'Exempt (<20k)');
+
+    // NBC 2016 Pt 4 Cl. 4.12.3 (>24 m, then every 15 m) & MoHUA Harmonised Guidelines 2021 Table 3.1
+    const nbcRefugeHeights = (h) => {
+      const out = [];
+      for (let z = 24; z < h; z += 15) out.push(z);
+      return out;
+    };
+    const rpwdTable31 = (ecs) => ecs <= 0 ? 0 : (ecs <= 50 ? 1 : (ecs <= 100 ? 2 : 2 + Math.ceil((ecs - 100) / 100)));
 
     // Update control labels
     $('lblPlotArea').textContent = `${plotArea.toLocaleString()} m²`;
@@ -2455,7 +2463,7 @@
           maxGc: 50.0, gcOk, reqSetback, minFireLane, podiumSetbackOk, envW, envD, towerFits,
           allowHeight: allowableShellHeight(mumMaxFar),
           reqEcs, parkDiff: providedEcs - reqEcs, parkRule: 'Reg 44 T-21 +10% vis',
-          accessibleEcs: Math.max(2, Math.ceil(reqEcs * 0.02)),
+          accessibleEcs: rpwdTable31(reqEcs),
           refugeLevels, refugeRule: 'DCPR 24m + every 7th flr (4% FSI-free)',
           hrcLabel: hrc ? (peer ? 'HRC (>70 m) + Peer (>120 m)' : 'HRC Mandatory (>70 m)') : 'Below 70 m HRC', hrcActive: hrc,
           seismic: mumMeta ? `${mumMeta.seismic} (Z=${mumMeta.z.toFixed(2)})` : 'Zone III (Z=0.16)',
@@ -2472,7 +2480,7 @@
         const reqSetback = roofH > 45 ? 12.0 : (roofH > 25 ? 9.0 : 6.0);
         const minFireLane = 6.0;
         const reqEcs = Math.ceil((retailBua * 0.50 + officeBua * 0.30) / 32.0);
-        const refugeLevels = [24, 39, 60, 90, 120, 150].filter(h => roofH > h);
+        const refugeLevels = nbcRefugeHeights(roofH);
         const farOk = impliedFar <= ahdMaxFar + 0.01;
         const gcOk = gcPct <= 40.0;
         const podiumSetbackOk = minPodiumMargin >= minFireLane;
@@ -2490,8 +2498,8 @@
           maxGc: 40.0, gcOk, reqSetback, minFireLane, podiumSetbackOk, envW, envD, towerFits,
           allowHeight: allowableShellHeight(ahdMaxFar),
           reqEcs, parkDiff: providedEcs - reqEcs, parkRule: '50% Ret / 30% Off FSI',
-          accessibleEcs: Math.max(2, Math.ceil(reqEcs * 0.02)),
-          refugeLevels, refugeRule: 'NBC Cl. 4.8 (24/39/60/90/120 m)',
+          accessibleEcs: rpwdTable31(reqEcs),
+          refugeLevels, refugeRule: 'NBC Cl. 4.12.3 (>24 m, every 15 m)',
           hrcLabel: stc ? 'STC Mandatory (>=70 m)' : 'Below 70 m STC', hrcActive: stc,
           seismic: ahdMeta ? `${ahdMeta.seismic} (Z=${ahdMeta.z.toFixed(2)})` : 'Zone III (Z=0.16)',
           wind: ahdMeta ? `${ahdMeta.wind} m/s (IS 875)` : '39 m/s (IS 875)',
@@ -2507,7 +2515,7 @@
         const reqSetback = hydSetback(roofH);
         const minFireLane = 7.0;
         const reqEcs = Math.ceil((retailBua * 0.60 + officeBua * 0.40) / 32.0);
-        const refugeLevels = [24, 39, 60, 90, 120, 150].filter(h => roofH > h);
+        const refugeLevels = nbcRefugeHeights(roofH);
         const farOk = roadW >= 12;
         const gcOk = gcPct <= 45.0;
         const podiumSetbackOk = minPodiumMargin >= reqSetback;
@@ -2525,8 +2533,8 @@
           maxGc: 45.0, gcOk, reqSetback, minFireLane, podiumSetbackOk, envW, envD, towerFits,
           allowHeight: allowableShellHeight(null),
           reqEcs, parkDiff: providedEcs - reqEcs, parkRule: '60% Mall / 40% Off BUA',
-          accessibleEcs: Math.max(2, Math.ceil(reqEcs * 0.02)),
-          refugeLevels, refugeRule: 'NBC Cl. 4.8 (24/39/60/90/120 m)',
+          accessibleEcs: rpwdTable31(reqEcs),
+          refugeLevels, refugeRule: 'NBC Cl. 4.12.3 (>24 m, every 15 m)',
           hrcLabel: 'No separate HRC (TSDRFS)', hrcActive: false,
           seismic: hydMeta ? `${hydMeta.seismic} (Z=${hydMeta.z.toFixed(2)})` : 'Zone II (Z=0.10)',
           wind: hydMeta ? `${hydMeta.wind} m/s (IS 875)` : '44 m/s (IS 875)',
@@ -2542,7 +2550,7 @@
         const reqSetback = blrSetback(roofH);
         const minFireLane = roofH > 21 ? 8.0 : 6.0;
         const reqEcs = Math.ceil((fsiBua / 50.0) * 1.10);
-        const refugeLevels = [24, 39, 60, 90, 120, 150].filter(h => roofH > h);
+        const refugeLevels = nbcRefugeHeights(roofH);
         const farOk = impliedFar <= blrMaxFar + 0.01;
         const gcOk = gcPct <= blrMaxGc;
         const podiumSetbackOk = minPodiumMargin >= minFireLane;
@@ -2560,8 +2568,8 @@
           maxGc: blrMaxGc, gcOk, reqSetback, minFireLane, podiumSetbackOk, envW, envD, towerFits,
           allowHeight: allowableShellHeight(blrMaxFar),
           reqEcs, parkDiff: providedEcs - reqEcs, parkRule: '1 ECS/50m² +10% vis',
-          accessibleEcs: Math.max(2, Math.ceil(reqEcs * 0.02)),
-          refugeLevels, refugeRule: 'NBC Cl. 4.8 (24/39/60/90/120 m)',
+          accessibleEcs: rpwdTable31(reqEcs),
+          refugeLevels, refugeRule: 'NBC Cl. 4.12.3 (>24 m, every 15 m)',
           hrcLabel: 'No separate HRC (KSFES)', hrcActive: false,
           seismic: blrMeta ? `${blrMeta.seismic} (Z=${blrMeta.z.toFixed(2)})` : 'Zone II (Z=0.10)',
           wind: blrMeta ? `${blrMeta.wind} m/s (IS 875)` : '33 m/s (IS 875)',
@@ -2621,7 +2629,7 @@
           <div class="kv"><span>FAR vs Cap</span><strong style="color:${c.farOk?'var(--pass)':'var(--fail)'}">${m.impliedFar.toFixed(2)} / ${c.farCap ? c.farCap.toFixed(2) : 'Unlim.'}</strong></div>
           <div class="kv"><span>Ground Coverage</span><strong style="color:${c.gcOk?'var(--text)':'var(--fail)'}">${m.gcPct.toFixed(1)}% (&lt;=${c.maxGc}%)</strong></div>
           <div class="kv"><span>Setback / Margin</span><strong style="color:${c.podiumSetbackOk?'var(--text)':'var(--warn)'}">${c.reqSetback.toFixed(1)} m (Act: ${m.minPodiumMargin.toFixed(1)} m)</strong></div>
-          <div class="kv"><span>Refuge Floors</span><strong>${c.refugeLevels.length} (${k==='mumbai'?'Every 7th':'NBC Cl. 4.8'})</strong></div>
+          <div class="kv"><span>Refuge Floors</span><strong>${c.refugeLevels.length} (${k==='mumbai'?'Every 7th':'NBC Cl. 4.12.3'})</strong></div>
           <div class="kv"><span>Special Committee</span><strong style="color:${c.hrcActive?'var(--warn)':'var(--text-muted)'}">${c.hrcLabel}</strong></div>
           <div class="kv"><span>Seismic · Wind</span><strong>${c.seismic.split(' ')[1]} · ${c.wind}</strong></div>
         </div>
@@ -2713,9 +2721,9 @@
       ['Podium & Tower Escape Stairs', () => `${m.podiumStairs2m}×2.0m Podium · ${m.officeStairs15m}×1.5m Tower · ${m.fireLifts} Fire Lifts`],
       ['B1/B2 Fire Compartments (Cl. 4.5.2)', () => `${m.compartmentsPerLvl} × ${m.compSizeEach} m²/lvl · ${m.smokeExtractM3s} m³/s (12 ACH)`],
       ['Statutory Parking (ECS)', k => `${m.cities[k].reqEcs} req / ${m.providedEcs} prov (${m.cities[k].parkDiff>=0?'+':''}${m.cities[k].parkDiff})`],
-      ['RPwD 2021 Accessible Bays (B1)', k => `${m.cities[k].accessibleEcs} bays (3,600 × 5,000 mm)`],
+      ['RPwD 2021 Accessible Bays (B1 · T-3.1)', k => `${m.cities[k].accessibleEcs} bays (3,600 × 5,000 mm)`],
       ['Seismic & Wind (IS 1893 / 875)', k => `${m.cities[k].seismic} · ${m.cities[k].wind}`],
-      ['ECBC 2017 Climate Zone', k => `${m.cities[k].climate} (WWR <=40%, SHGC <=0.25)`]
+      ['ECSBC 2024 / ECBC Climate Zone', k => `${m.cities[k].climate} (WWR <=40%, SHGC <=0.25)`]
     ];
     let html = `<thead><tr><th>Statutory / Engineering Parameter</th>${order.map(k => `<th>${m.cities[k].name}</th>`).join('')}</tr></thead><tbody>`;
     rows.forEach(([label, fn]) => {
@@ -3392,19 +3400,19 @@
       { id: 'G2.1', gate: 'Gate 2', auth: 'NBC Part 4', title: 'Travel Distance & Common Path Limits', desc: `Sprinklered max 45.0 m travel, 22.5 m common path, 15.0 m dead-end (Group E/F).`, clause: 'NBC Pt 4 Table 5', liveStatus: m.sprinklered ? 'pass' : 'fail' },
       { id: 'G2.2', gate: 'Gate 2', auth: 'NBC Part 4', title: 'Independent Podium (2.0 m) & Tower (1.5 m) Stairs', desc: `${m.podiumStairs2m}×2.0 m podium perimeter stairs discharging to open grade; ${m.officeStairs15m}×1.5 m tower stairs (22.9 m separation).`, clause: 'NBC Pt 4 Table 4', liveStatus: 'pass' },
       { id: 'G2.3', gate: 'Gate 2', auth: 'NBC Part 4', title: 'Stair Pressurization (50 Pa) & Fire Lifts', desc: `50 Pa closed / 25 Pa open pressurization (EN 12101-6); ${m.fireLifts} fire lifts (1 per 1,200 m², 2-hr lobby).`, clause: 'NBC Pt 4 Cl. 4.6.2', liveStatus: 'pass' },
-      { id: 'G2.4', gate: 'Gate 2', auth: 'NBC Part 4', title: 'Refuge Floor Interval & Open-to-Air Area', desc: 'L04 (+24.0 m) + L17 (+77.6 m) + Mumbai every 7th flr (4% FSI-free) / NBC 24, 39, 60, 90, 120 m.', clause: 'NBC Cl. 4.8 / DCPR 47', liveStatus: 'pass' },
+      { id: 'G2.4', gate: 'Gate 2', auth: 'NBC Part 4', title: 'Refuge Floor Interval & Open-to-Air Area', desc: 'L04 (+24.0 m) + L17 (+77.6 m) + Mumbai every 7th flr (4% FSI-free) / NBC Cl. 4.12.3 (>24 m, every 15 m).', clause: 'NBC Cl. 4.12.3 / DCPR 47', liveStatus: 'pass' },
       { id: 'G3.1', gate: 'Gate 3', auth: 'NBC Part 4', title: 'Basement Fire Compartments (<=3,000 m²)', desc: `${m.compartmentsPerLvl} × ${m.compSizeEach} m² sprinklered zones per level (${m.sprinklered?'<=3,000 m²':'<=750 m²'}) + 2-hr shutters.`, clause: 'NBC Pt 4 Cl. 4.5.2', liveStatus: m.sprinklered ? 'pass' : 'fail' },
       { id: 'G3.2', gate: 'Gate 3', auth: 'NBC Part 4', title: 'Transformers & DG Sets Strictly in B1 Only', desc: 'HV transformers & standby DG sets PROHIBITED in B2; 2-hr FRR vaults + 110% bund in B1.', clause: 'NBC Cl. 3.4.6.3–3.4.6.4', liveStatus: 'pass' },
       { id: 'G3.3', gate: 'Gate 3', auth: 'NBC Part 4', title: 'Basement 12 ACH Smoke Extract & 50 Pa Cut-Off', desc: `${m.smokeExtractM3s} m³/s @ 12 ACH F300 jet-fan smoke extract/lvl + 50 Pa stair cut-off vestibule at Grade.`, clause: 'NBC Pt 4 Cl. 4.4.2.5', liveStatus: 'pass' },
       { id: 'G3.4', gate: 'Gate 3', auth: 'Local DCR', title: 'B1+B2 Statutory Parking ECS Reconciliation', desc: `Provided ${m.providedEcs} ECS vs Mum ${mum.reqEcs} / Ahd ${ahd.reqEcs} / Hyd ${hyd.reqEcs} / Blr ${blr.reqEcs}.`, clause: 'Local DCR Parking', liveStatus: (mum.parkDiff >= 0 && ahd.parkDiff >= 0 && hyd.parkDiff >= 0 && blr.parkDiff >= 0) ? 'pass' : (m.cities[simCityKey].parkDiff >= 0 ? 'warn' : 'fail') },
-      { id: 'G4.1', gate: 'Gate 4', auth: 'RPwD 2021', title: 'Accessible Parking Bays in B1 (>=2%)', desc: `Min ${mum.accessibleEcs}–${blr.accessibleEcs} bays (3,600 × 5,000 mm incl. 1,200 mm transfer aisle) beside lift lobby.`, clause: 'Harmonised Guidelines 2021', liveStatus: 'pass' },
+      { id: 'G4.1', gate: 'Gate 4', auth: 'RPwD 2021', title: 'Accessible Parking Bays in B1 (Table 3.1)', desc: `Min ${mum.accessibleEcs}–${blr.accessibleEcs} bays (MoHUA 2021 Table 3.1; 3,600 × 5,000 mm incl. 1,200 mm transfer aisle) beside lift lobby.`, clause: 'Harmonised Guidelines 2021 T-3.1', liveStatus: 'pass' },
       { id: 'G4.2', gate: 'Gate 4', auth: 'RPwD 2021', title: 'Step-Free Route, Ramps (<=1:12) & TGSI', desc: '1,500 mm clear route, dual handrails (760/900 mm), 300–600 mm tactile warning domes, >=30 LRV nosing.', clause: 'RPwD Act 2016 / HG 2021', liveStatus: 'pass' },
       { id: 'G4.3', gate: 'Gate 4', auth: 'RPwD 2021', title: 'Accessible Lifts (1,500×1,500) & Unisex WCs', desc: '>=900 mm clear doors, Braille/audio controls (800–1,100 mm), 2,200×2,000 mm unisex WC per bank.', clause: 'Harmonised Guidelines 2021', liveStatus: 'pass' },
       { id: 'G4.4', gate: 'Gate 4', auth: 'RPwD 2021', title: 'Wheelchair Refuge Bays & Visual Strobe Alarms', desc: '900 × 1,400 mm refuge bay + 2-way intercom on every fire-stair landing; 1–3 Hz visual fire strobes.', clause: 'HG 2021 / NBC Pt 4', liveStatus: 'pass' },
-      { id: 'G4.5', gate: 'Gate 4', auth: 'ECBC 2017', title: 'Envelope WWR <=40% & Wall/Roof U-Values', desc: 'WWR 32–36% (<=40%), Opaque Wall U <=0.40–0.44 W/m²K, Roof U <=0.33 W/m²K + Cool Roof SRI >=78.', clause: 'ECBC 2017 Ch. 4', liveStatus: 'pass' },
-      { id: 'G4.6', gate: 'Gate 4', auth: 'ECBC 2017', title: 'Glazing SHGC_eq <=0.25 & Shading SEF', desc: 'Non-North SHGC <=0.27 (SuperECBC <=0.25) with PF 0.50–0.65 fins; Bengaluru strict North SHGC <=0.25.', clause: 'ECBC 2017 T-4.12/4.13', liveStatus: 'pass' },
-      { id: 'G4.7', gate: 'Gate 4', auth: 'ECBC 2017', title: 'Water-Cooled Chiller COP >=6.3 & 75% ERV', desc: 'Central centrifugal chillers (R-1234ze, COP >=6.3, IPLV >=7.0) + 75% enthalpy ERV; VRF capped <=33%.', clause: 'ECBC 2017 Ch. 5', liveStatus: 'pass' },
-      { id: 'G4.8', gate: 'Gate 4', auth: 'ECBC 2017', title: 'On-Site Renewable Generation (BIPV + Roof PV)', desc: '1,080–1,193 kWp (Roof/Canopy PV + S/E/W 1,400×1,050 BIPV spandrels) + MLPE <30 V rapid shutdown.', clause: 'ECBC 2017 / SuperECBC', liveStatus: 'pass' }
+      { id: 'G4.5', gate: 'Gate 4', auth: 'ECBC 2017', title: 'Envelope WWR <=40% & Wall/Roof U-Values', desc: 'WWR 32–36% (<=40%), Opaque Wall U <=0.40–0.44 W/m²K, Roof U <=0.33 W/m²K + Cool Roof SRI >=78.', clause: 'ECSBC 2024 / ECBC Ch. 4', liveStatus: 'pass' },
+      { id: 'G4.6', gate: 'Gate 4', auth: 'ECBC 2017', title: 'Glazing SHGC_eq <=0.25 & Shading SEF', desc: 'Non-North SHGC <=0.27 (SuperECSBC <=0.25) with PF 0.50–0.65 fins; Bengaluru strict North SHGC <=0.25.', clause: 'ECSBC 2024 / ECBC T-4.12/4.13', liveStatus: 'pass' },
+      { id: 'G4.7', gate: 'Gate 4', auth: 'ECBC 2017', title: 'Water-Cooled Chiller COP >=6.3 & 75% ERV', desc: 'Central centrifugal chillers (R-1234ze, COP >=6.3, IPLV >=7.0) + 75% enthalpy ERV; VRF capped <=33%.', clause: 'ECSBC 2024 / ECBC Ch. 5', liveStatus: 'pass' },
+      { id: 'G4.8', gate: 'Gate 4', auth: 'ECBC 2017', title: 'On-Site Renewable Generation (BIPV + Roof PV)', desc: '1,080–1,193 kWp (Roof/Canopy PV + S/E/W 1,400×1,050 BIPV spandrels) + MLPE <30 V rapid shutdown.', clause: 'ECSBC 2024 / SuperECSBC', liveStatus: 'pass' }
     ];
   }
 
@@ -3548,7 +3556,7 @@
         <li><span class="arch-tut-step-n">01 · Test Plot, Road &amp; Height Triggers</span>Move the Plot Area, Road Width, and Tower Floors sliders to see which cities pass FAR and which statutory approvals trigger (EIA 8(a), Mumbai HRC &gt;120 m, Ahmedabad STC ≥70 m).</li>
         <li><span class="arch-tut-step-n">02 · Orbit the 3D Volumetric Envelope</span>Open Tab 2 and drag to orbit the 3D site massing inside the translucent Allowable FAR &amp; Setback Shell; toggle Explode Tiers or X-Ray Core to inspect L04, L17, and B1/B2.</li>
         <li><span class="arch-tut-step-n">03 · Resolve City-Specific Red Flags</span>Click the Hyderabad 58.8×42.0 m podium fix to clear Table IV 24.5 m setbacks, or the Bengaluru 3.25 FAR preset to fit within the RMP 2015 ceiling.</li>
-        <li><span class="arch-tut-step-n">04 · Track the 24-Point Pre-Design Audit</span>Filter the checklist by NBC Part 4, ECBC 2017, RPwD 2021, or Local DCR and sync auto-passed checks from your current solver inputs.</li>
+        <li><span class="arch-tut-step-n">04 · Track the 24-Point Pre-Design Audit</span>Filter the checklist by NBC Part 4, ECSBC 2024 / ECBC, RPwD 2021, or Local DCR and sync auto-passed checks from your current solver inputs.</li>
       </ol>
     </div>
 
@@ -3562,12 +3570,12 @@
     <div class="arch-refs-block">
       <div class="arch-refs-title">Technical References &amp; Cited Sources</div>
       <ul class="arch-refs-list">
-        <li><strong>NBC 2016 (SP 7:2016, BIS):</strong> Part 3 (Development Control Rules &amp; Open Spaces) &amp; Part 4 Fire &amp; Life Safety (Tables 1, 3, 4, 5; Cl. 3.4.6.3–3.4.6.4 B1-only transformers/DG; Cl. 4.5.2 &le;3,000 m² sprinklered basement compartments; Cl. 4.6/4.7 6.0 m fire tender loop &amp; R=9.0 m; Cl. 4.8 refuge).</li>
-        <li><strong>Mumbai DCPR 2034 (MCGM):</strong> Reg 30 Table 12, Reg 31(3) +20% commercial fungible FSI, Reg 33(19) 5.0 FSI, Reg 41 setbacks, Reg 44 Table 21 parking +10% visitor, and Reg 47–48 7-floor refuge &amp; HRC (&gt;120 m).</li>
+        <li><strong>NBC 2016 (SP 7:2016, BIS):</strong> Part 3 (Development Control Rules &amp; Open Spaces) &amp; Part 4 Fire &amp; Life Safety (Tables 1, 3, 4, 5; Cl. 3.4.6.3–3.4.6.4 B1-only transformers/DG; Cl. 4.5.2 &le;3,000 m² sprinklered basement compartments; Cl. 4.6/4.7 6.0 m fire tender loop &amp; R=9.0 m; Cl. 4.12.3 refuge &gt;24 m + every 15 m).</li>
+        <li><strong>Mumbai DCPR 2034 (MCGM):</strong> Reg 30 Table 12, Reg 31(3) +20% commercial fungible FSI, Reg 33(19) 5.0 FSI, Reg 41 setbacks, Reg 44 Table 21 parking +10% visitor, and Reg 47–48 7-floor refuge &amp; HRC (&gt;70 m / Peer &gt;120 m).</li>
         <li><strong>Ahmedabad CGDCR 2017 (AUDA / AMC):</strong> Base (1.80), C2 (2.70), TOZ (4.00), CBD (5.40) FSI, 50%/30% parking norms, 2.8–4.5 m basement headroom, and Special Technical Committee (STC &ge;70 m).</li>
         <li><strong>Hyderabad TS-bPASS / G.O.Ms.No. 168 (GHMC / HMDA):</strong> Unlimited FAR, Rule 7 Table IV all-round setback (16 m + 0.5 m per 5 m &gt;55 m), and Table V 60%/40% parking norms.</li>
-        <li><strong>Bengaluru BBMP RMP 2015 (BBMP / BDA):</strong> Commercial FAR 1.75–3.25 (RMP 2031 withdrawn), Table 9 setbacks (capped 16.0 m), Table 23 (1 ECS/50 m² + 10% visitor), and 30 m lake/nala buffers.</li>
-        <li><strong>National Context &amp; Aviation Overlays:</strong> Delhi MPD 2041 / UBBL 2016 (benchmark comparison), BEE ECBC 2017, IS 1893:2016, IS 875 Pt 3:2015, RPwD Act 2016 &amp; HG 2021, EIA 2006 S.O. 1533(E), AAI GSR 751(E) NOCAS 2.0.</li>
+        <li><strong>Bengaluru BBMP RMP 2015 (BBMP / BDA):</strong> Commercial FAR 1.75–3.25 (RMP 2031 withdrawn), Table 9 setbacks (capped 16.0 m), Table 23 (1 ECS/50 m² + 10% visitor), and 30 m lake/nala buffers (KTCDA 2025/NGT).</li>
+        <li><strong>National Context &amp; Aviation Overlays:</strong> Delhi MPD 2021 (Draft 2041) / UBBL 2016 (benchmark comparison), BEE ECSBC 2024 / ECBC 2017, IS 16700:2023, IS 1893:2016 (2025 rev withdrawn Mar 2026), IS 875 Pt 3:2015 + Amd 2, RPwD Act 2016 &amp; HG 2021 Table 3.1, EIA 2006 S.O. 1533(E) (SC Vanashakti Aug 2025), AAI GSR 751(E) NOCAS 2.0.</li>
       </ul>
     </div>
   </div>

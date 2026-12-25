@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Strata India — 11-City Tower Feasibility Matrix</title>
-<meta name="description" content="Compare FAR, road-width limits, podium fire-loop setbacks, parking ECS, IS 875 wind suction, ECBC 2017 shading, and EN 15978 carbon across 11 Indian cities live in 3D.">
+<meta name="description" content="Compare FAR, road-width limits, podium fire-loop setbacks, parking ECS, IS 875/1893/16700:2023 wind vs seismic shear, ECSBC 2024 shading, HVAC TR, NBC water/STP, and EN 15978 carbon across 11 Indian cities live in 3D.">
 <meta property="og:title" content="Strata India — 11-City Tower Feasibility Matrix">
-<meta property="og:description" content="Interactive Indian high-rise FAR, parking, wind, ECBC SHGC, and whole-life carbon feasibility calculator.">
+<meta property="og:description" content="Interactive Indian high-rise FAR, parking, wind vs seismic, ECSBC 2024 SHGC, MEP sizing, and whole-life carbon feasibility calculator.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="assets/og-card.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -356,7 +356,7 @@
         <div class="tk-item">
           <div class="tk-k">Est. Cost</div>
           <div class="tk-v" id="tkCost">₹ — Cr</div>
-          <div class="tk-sub">Shell + basements</div>
+          <div class="tk-sub" id="tkCostSub">2025–26 warm-shell</div>
         </div>
         <div class="tk-item">
           <div class="tk-k">Sellable Carpet</div>
@@ -505,6 +505,7 @@
           <tbody id="matrixBody"></tbody>
         </table>
       </div>
+      <div id="standardsBasisNote" style="margin-top:12px;font-family:var(--font-mono);font-size:0.72rem;color:var(--muted);line-height:1.5;"></div>
     </details>
   </section>
 </main>
@@ -550,8 +551,8 @@ function renderCitySelector() {
   const c = getCity();
   document.getElementById("cityKpis").innerHTML = `
     <div class="kpi"><div class="kpi-k">Local Authority</div><div class="kpi-v" style="font-size:0.92rem;">${c.dcr}</div><div class="kpi-d">${c.farNote}</div></div>
-    <div class="kpi"><div class="kpi-k">Wind &amp; Seismic</div><div class="kpi-v">${c.seismic} · ${c.wind} m/s</div><div class="kpi-d">Zone factor Z = ${c.z.toFixed(2)}</div></div>
-    <div class="kpi"><div class="kpi-k">Climate Zone</div><div class="kpi-v">${c.climate}</div><div class="kpi-d">${c.lat.toFixed(2)}°N · EPI target ~${c.epiTarget} kWh/m²a</div></div>
+    <div class="kpi"><div class="kpi-k">Wind (Amd 2) &amp; Seismic</div><div class="kpi-v">${c.seismic} · ${c.wind} m/s</div><div class="kpi-d">Z = ${c.z.toFixed(2)} · Soil Type ${c.soilType === 1 ? "I (Rock)" : "II (Medium)"}</div></div>
+    <div class="kpi"><div class="kpi-k">ECSBC 2024 Climate</div><div class="kpi-v">${c.climate}</div><div class="kpi-d">${c.lat.toFixed(2)}°N · EPI ~${c.epiTarget} kWh/m²a · BIPV ${c.bipvYield} kWh/kWp</div></div>
     <div class="kpi"><div class="kpi-k">Retaining Strategy</div><div class="kpi-v" style="font-size:0.86rem;">${c.retaining}</div><div class="kpi-d">${c.geotech}</div></div>
   `;
 }
@@ -659,8 +660,10 @@ function updateAll() {
   document.getElementById("heroEcsLbl").textContent = `ECS — Car Parking (${m.parkingCoveragePct}% met)`;
 
   const tkCost = document.getElementById("tkCost");
+  const tkCostSub = document.getElementById("tkCostSub");
   const tkCarpet = document.getElementById("tkCarpet");
   if (tkCost) tkCost.textContent = `₹ ${m.estCostCr.toFixed(1)} Cr`;
+  if (tkCostSub) tkCostSub.title = m.costBasis;
   if (tkCarpet) tkCarpet.textContent = `${Math.round(m.reraCarpet).toLocaleString()} m²`;
   renderMatrix(inp);
 
@@ -689,9 +692,10 @@ function updateAll() {
 
   document.getElementById("solverKpis").innerHTML = `
     <div class="kpi"><div class="kpi-k">Achieved FAR &amp; Coverage</div><div class="kpi-v" style="color:${m.farPass ? 'var(--pass)' : 'var(--fail)'}">${m.far.toFixed(2)} · ${Math.round(m.groundCov * 100)}% cov</div><div class="kpi-d">Cap (${inp.road} m rd): ${fmtFar(m.farCap)} · Max cov ${Math.round(m.maxCovCap * 100)}%</div></div>
-    <div class="kpi"><div class="kpi-k">Crown Wind Suction</div><div class="kpi-v">${m.cornerSuction.toFixed(2)} kPa</div><div class="kpi-d">IS 875 Cat 3 k₂=${m.k2.toFixed(2)} · Vz=${m.vz.toFixed(1)} m/s</div></div>
-    <div class="kpi"><div class="kpi-k">Basements &amp; Smoke</div><div class="kpi-v">${m.basements > 0 ? `${m.compartments} × ${m.compArea} m²` : "No Basement"}</div><div class="kpi-d">${m.basements > 0 ? `${m.smokeExtractM3s} m³/s extract @ 12 ACH · ${m.ecsProvided} ECS` : `${m.ecsDemand} ECS required on-site`}</div></div>
-    <div class="kpi"><div class="kpi-k">Environmental Trigger</div><div class="kpi-v" style="font-size:0.88rem;">${m.eiaLong}</div><div class="kpi-d">${c.trigger}</div></div>
+    <div class="kpi"><div class="kpi-k">Governing Lateral (${m.lateralDriver})</div><div class="kpi-v">${m.vWindKn.toLocaleString()} vs ${m.vSeismicKn.toLocaleString()} kN</div><div class="kpi-d">V_wind (G=${m.gustFactor}) vs V_seis (Ah=${m.ah}, Ta=${m.taSec} s) · H/B ${m.slenderness}/${m.slendernessMax}</div></div>
+    <div class="kpi"><div class="kpi-k">Crown Wind Suction</div><div class="kpi-v">${m.cornerSuction.toFixed(2)} kPa</div><div class="kpi-d">IS 875:2015+Amd 2 k₂=${m.k2.toFixed(2)} · Vz=${m.vz.toFixed(1)} m/s</div></div>
+    <div class="kpi"><div class="kpi-k">Basements, Smoke &amp; RPwD</div><div class="kpi-v">${m.basements > 0 ? `${m.compartments} × ${m.compArea} m²` : "No Basement"}</div><div class="kpi-d">${m.basements > 0 ? `${m.smokeExtractM3s} m³/s @ 12 ACH · ${m.rpwdBays} RPwD bays (T-3.1)` : `${m.ecsDemand} ECS · ${m.rpwdBays} RPwD bays`}</div></div>
+    <div class="kpi"><div class="kpi-k">Environmental Trigger</div><div class="kpi-v" style="font-size:0.86rem;">${m.eiaLong}</div><div class="kpi-d">${c.trigger}</div></div>
   `;
 
   const flags = [];
@@ -699,11 +703,14 @@ function updateAll() {
   flags.push(m.fireLoopOk ? `<span class="badge pass">6.0 m PODIUM FIRE LOOP OK</span>` : `<span class="badge fail">FIRE LOOP BLOCKED</span>`);
   flags.push(m.towerSetbackOk ? `<span class="badge pass">TOWER SETBACK ${m.minTowerClear.toFixed(1)} m ≥ ${m.reqSetback.toFixed(0)} m</span>` : `<span class="badge warn">TOWER SETBACK ${m.minTowerClear.toFixed(1)} m &lt; ${m.reqSetback.toFixed(1)} m REQ</span>`);
   flags.push(m.parkingOk ? `<span class="badge pass">PARKING ${m.parkingCoveragePct}% (${m.ecsProvided}/${m.ecsDemand} ECS)</span>` : `<span class="badge warn">PARKING DEFICIT (${m.ecsProvided}/${m.ecsDemand} ECS)</span>`);
+  flags.push(`<span class="badge neutral">${m.lateralDriver.toUpperCase()} GOVERNS (${m.lateralDriver === 'Wind' ? m.vWindKn.toLocaleString() : m.vSeismicKn.toLocaleString()} kN)</span>`);
+  flags.push(`<span class="badge neutral">HVAC ${m.hvacTr.toLocaleString()} TR · WATER ${m.waterKld} KLD</span>`);
+  if (m.windTunnelReq) flags.push(`<span class="badge warn">IS 16700:2023 WIND-TUNNEL REQ</span>`);
   if (m.crownH > 70 && c.id === "mumbai") flags.push(`<span class="badge warn">MUMBAI HRC (&gt;70 m)${m.crownH > 120 ? " + PEER REVIEW (&gt;120 m)" : ""}</span>`);
   if (m.crownH >= 70 && c.id === "ahmedabad") flags.push(`<span class="badge warn">AHMEDABAD STC (≥70 m)</span>`);
   if (c.id === "hyderabad" && m.crownH > 55) flags.push(`<span class="badge warn">HYDERABAD TABLE IV SETBACK: ${m.reqSetback.toFixed(1)} m</span>`);
   if (inp.road < 18) flags.push(`<span class="badge fail">ROAD &lt;18 m RESTRICTED</span>`);
-  if (m.basements >= 2) flags.push(`<span class="badge neutral">NBC CL. 3.4.6.3: TX &amp; DG IN B1 ONLY</span>`);
+  if (m.basements >= 2) flags.push(`<span class="badge neutral">NBC CL. 3.4.6.3: TX/DG &amp; EV (≤200 m²) IN B1</span>`);
   document.getElementById("solverFlags").innerHTML = flags.join("");
 
   const scale = 160 / 220;
@@ -739,14 +746,21 @@ function updateAll() {
 
   document.getElementById("ecbcKpis").innerHTML = `
     <div class="kpi"><div class="kpi-k">Effective Solar Gain (SHGC_eq)</div><div class="kpi-v" style="color:${m.shgcEq <= m.shgcLimit ? 'var(--pass)' : 'var(--fail)'}">${m.shgcEq.toFixed(3)}</div><div class="kpi-d">Target ≤ ${m.shgcLimit.toFixed(2)} · SEF ${m.sef.toFixed(2)}× (${c.lat.toFixed(1)}°N)</div></div>
-    <div class="kpi"><div class="kpi-k">ECBC 2017 Prescriptive Check</div><div class="kpi-v" style="color:${m.ecbcFacadeOk ? 'var(--pass)' : 'var(--fail)'}">${m.ecbcFacadeOk ? 'PASS' : 'REVISE'}</div><div class="kpi-d">WWR ${m.wwr}% (≤ 40% cap) · ${m.ori} facade</div></div>
+    <div class="kpi"><div class="kpi-k">ECSBC 2024 / ECBC Check</div><div class="kpi-v" style="color:${m.ecbcFacadeOk ? 'var(--pass)' : 'var(--fail)'}">${m.ecbcFacadeOk ? 'PASS' : 'REVISE'}</div><div class="kpi-d">WWR ${m.wwr}% (≤ 40% cap) · ${m.ori} facade</div></div>
+    <div class="kpi"><div class="kpi-k">Peak Cooling Load (HVAC)</div><div class="kpi-v">${m.hvacTr.toLocaleString()} TR</div><div class="kpi-d">${c.climate} envelope + solar load · CT make-up ${m.ctMakeupKld} KLD</div></div>
+    <div class="kpi"><div class="kpi-k">NBC Pt 9 Water &amp; STP / ZLD</div><div class="kpi-v">${m.waterKld} / ${m.stpKld} KLD</div><div class="kpi-d">Dom+Flush ${m.waterKld} KLD · Total incl. CT ${m.waterTotalKld} KLD</div></div>
   `;
 
   document.getElementById("vBipv").textContent = `${m.bipvPct}% S/E/W`;
   document.getElementById("carbonKpis").innerHTML = `
-    <div class="kpi"><div class="kpi-k">A1–A5 — Construction Carbon</div><div class="kpi-v" style="color:${m.letiPass ? 'var(--pass)' : 'var(--warn)'}">${m.a1a5} kgCO₂e/m²</div><div class="kpi-d">Upfront CO₂ from cement &amp; steel vs LETI 2030 ≤ 350</div></div>
-    <div class="kpi"><div class="kpi-k">Facade BIPV (Solar Glass Power)</div><div class="kpi-v">${m.bipvKwp} kWp</div><div class="kpi-d">~${m.bipvMwhYr} MWh/yr (${m.bipvCo2OffsetT} tCO₂/yr grid offset)</div></div>
+    <div class="kpi"><div class="kpi-k">A1–A5 — Construction Carbon</div><div class="kpi-v" style="color:${m.letiPass ? 'var(--pass)' : 'var(--warn)'}">${m.a1a5} kgCO₂e/m²</div><div class="kpi-d">RICS WLCA 2023 vs LETI 2030 ≤ 350 · MoS Steel: ${m.greenSteelTier}</div></div>
+    <div class="kpi"><div class="kpi-k">Facade BIPV (Vertical POA)</div><div class="kpi-v">${m.bipvKwp} kWp · ${m.bipvMwhYr} MWh/yr</div><div class="kpi-d">${m.bipvYield} kWh/kWp·yr · ${m.bipvCo2OffsetT} tCO₂/yr @ CEA v21.0 (${m.gridEfTco2Mwh.toFixed(3)})</div></div>
   `;
+  const basisEl = document.getElementById("standardsBasisNote");
+  if (basisEl && ENG.STANDARDS_META) {
+    const sm = ENG.STANDARDS_META;
+    basisEl.textContent = `Standards Basis (${sm.version}): ${sm.tallConcrete} · ${sm.seismic} · ${sm.wind} · ${sm.energy} · ${sm.gridCarbon} (${sm.gridEfTco2Mwh.toFixed(3)} tCO₂/MWh) · ${sm.lifeSafety} · ${sm.accessibility} · ${sm.costBasis}.`;
+  }
 }
 
 function syncCalcToStudio() {
@@ -773,8 +787,13 @@ function syncCalcToStudio() {
       cityName: m.c.name, dcr: m.c.dcr, plotArea: Math.round(m.plotArea), gfa: Math.round(m.gfa),
       bua: Math.round(m.bua), far: +m.far.toFixed(2), farCap: m.farCap, farPass: m.farPass,
       crownH: +m.crownH.toFixed(1), a1a5: m.a1a5, ntg: m.ntg, slenderness: m.slenderness,
+      slendernessMax: m.slendernessMax, windTunnelReq: m.windTunnelReq,
+      taSec: m.taSec, gustFactor: m.gustFactor, vWindKn: m.vWindKn, vSeismicKn: m.vSeismicKn,
+      ah: m.ah, lateralDriver: m.lateralDriver, seisDriftLimitMm: m.seisDriftLimitMm,
       leaseSpanM: m.leaseSpanM, refugeCount: m.refugeCount, compartments: m.compartments,
-      rpwdBays: m.rpwdBays, shgcEq: m.shgcEq, ecsDemand: m.ecsDemand, ecsProvided: m.ecsProvided
+      rpwdBays: m.rpwdBays, shgcEq: m.shgcEq, ecsDemand: m.ecsDemand, ecsProvided: m.ecsProvided,
+      waterKld: m.waterKld, waterTotalKld: m.waterTotalKld, stpKld: m.stpKld, hvacTr: m.hvacTr,
+      greenSteelTier: m.greenSteelTier, estCostCr: m.estCostCr, costBasis: m.costBasis, eiaLong: m.eiaLong
     }
   });
   try { localStorage.setItem("strata-project", JSON.stringify(payload)); } catch (_) {}

@@ -1347,7 +1347,7 @@
           <span class="pill locked">MHR-140 LOCKED</span>
           <span class="pill">IS 875-3:2015</span>
           <span class="pill">IS 1893:2016</span>
-          <span class="pill">IS 16700:2017</span>
+          <span class="pill">IS 16700:2023</span>
           <span class="pill">IS 2911 Pt 1</span>
         </div>
         <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle light and dark theme">
@@ -1390,7 +1390,7 @@
       <span class="ctrl-label">City:</span>
       <div class="seg-row" id="global-city">
         <button class="seg-btn accent active" data-val="Mumbai" type="button">Mumbai (44 · Z-III)</button>
-        <button class="seg-btn accent" data-val="Delhi" type="button">Delhi (47 · Z-IV)</button>
+        <button class="seg-btn accent" data-val="Delhi" type="button">Delhi (50 · Z-IV)</button>
         <button class="seg-btn accent" data-val="Bengaluru" type="button">Bengaluru (33 · Z-II)</button>
         <button class="seg-btn accent" data-val="Hyderabad" type="button">Hyderabad (44 · Z-II)</button>
         <button class="seg-btn accent" data-val="Ahmedabad" type="button">Ahmedabad (39 · Z-III)</button>
@@ -1510,9 +1510,9 @@
           <div class="ctrl-group">
             <span class="ctrl-label">Terrain &amp; k2 Profile (IS 875-3)</span>
             <select id="l1-terrain" class="ctrl-select" aria-label="Terrain Category and k2 Profile">
-              <option value="cat3c" selected>Cat 3 Class C (0.82–1.19)</option>
-              <option value="cat3_15">Cat 3 2015 T2 (0.91–1.28)</option>
+              <option value="cat3_15" selected>Cat 3 2015 T2 (0.91–1.28)</option>
               <option value="cat4_15">Cat 4 CBD 2015 (0.80–1.22)</option>
+              <option value="cat3c">Legacy 1987 Cat 3 Cl. C (0.82–1.19)</option>
             </select>
           </div>
 
@@ -1619,9 +1619,9 @@
           <div class="audit-grid">
             <div class="audit-card">
               <span class="tag-code exact">EXACT CODE PARAMETERS</span><br>
-              <code>IS 875-3</code>: <code>V_b</code> (Mumbai 44, Delhi 47, Hyd 44, Blr 33, Ahd 39 m/s), linear table <code>k_2(z)</code>, <code>p_z = 0.6 V_z²</code>.<br>
+              <code>IS 875-3 (+Amd 2)</code>: <code>V_b</code> (Mumbai 44, Delhi 50, Hyd 44, Blr 33, Ahd 39 m/s), Table 2 <code>k_2(z)</code>, <code>p_z = 0.6 V_z²</code>.<br>
               <code>IS 1893:2016</code>: <code>A_h = (Z/2)(I/R)(S_a/g)</code>, <code>I=1.2</code>, <code>R=5.0</code>, Table 7 <code>V_B,min</code> (0.7 / 1.1 / 1.6% W).<br>
-              <code>IS 16700:2017</code>: Cl. 5.4.1 <code>H/500 = 280 mm</code>, <code>0.004h = 16 mm</code>; Table 6 (<code>0.9 I_g</code> wind / <code>0.7 I_g</code> seismic).
+              <code>IS 16700:2023</code>: <code>H/500 = 280 mm</code>, <code>0.004h = 16 mm</code>; Table 2 H/B &amp; cracked stiffness (<code>0.9 I_g</code> wind / <code>0.7 I_g</code> seismic).
             </div>
             <div class="audit-card">
               <span class="tag-code prelim">PRELIMINARY ANALYTICAL MODEL</span><br>
@@ -1846,7 +1846,7 @@
         <div class="arch-tut-eyebrow">Engineering Workflow &amp; Code Transparency</div>
         <div class="arch-tut-title">3D Structural Skeleton, Lateral Drift, L04 Transfer &amp; -9.20 m Excavation Guide</div>
       </div>
-      <div class="arch-tut-code">MHR-140 · IS 875-3:2015 · IS 1893:2016 · IS 16700:2017 · IS 456 · IS 13920 · IS 2911 Pt 1 · CTBUH</div>
+      <div class="arch-tut-code">MHR-140 · IS 875-3:2015+Amd 2 · IS 1893:2016 · IS 16700:2023 · IS 456 · IS 13920 · IS 2911 Pt 1 · CTBUH</div>
     </div>
 
     <div class="arch-tut-grid">
@@ -1865,7 +1865,7 @@
 
       <ol class="arch-tut-steps">
         <li><span class="arch-tut-step-n">01 · Orbit, Explode &amp; X-Ray the 3D Twin</span>Drag directly on the 3D canvas to orbit 360°, scroll or tap + / - to zoom, drag the Explode slider to separate Basement, Podium, L04 Transfer, Low-Rise, L17 Outrigger, High-Rise, and Crown, and toggle X-Ray Slabs to inspect the 22.4×12.0 m core shear walls and coupling beams.</li>
-        <li><span class="arch-tut-step-n">02 · Verify Wind vs. Seismic Across 5 Cities</span>Switch Mumbai (44 m/s, Z-III), Delhi (47 m/s, Z-IV), Bengaluru (33 m/s, Z-II), Hyderabad (44 m/s, Z-II), and Ahmedabad (39 m/s, Z-III). Observe exact IS 875-3 k2 table interpolation, IS 1893 Table 7 minimum base shear (Delhi 1.6%W), and L17 outrigger inflection keeping roof drift &le; H/500 = 280 mm.</li>
+        <li><span class="arch-tut-step-n">02 · Verify Wind vs. Seismic Across 5 Cities</span>Switch Mumbai (44 m/s, Z-III), Delhi (50 m/s, Z-IV), Bengaluru (33 m/s, Z-II), Hyderabad (44 m/s, Z-II), and Ahmedabad (39 m/s, Z-III). Observe exact IS 875-3:2015 (+Amd 2) Table 2 k2 interpolation, IS 1893 Table 7 minimum base shear (Delhi 1.6%W), and L17 outrigger inflection keeping roof drift &le; H/500 = 280 mm.</li>
         <li><span class="arch-tut-step-n">03 · Compare L04 Vierendeel vs. 2.4 m PT Girder</span>Compare C = T = M_u / z across the 16.8 m podium span: the 5.0 m Vierendeel (z = 4.40 m) halves chord axial demand (±36,933 kN) and preserves 3.6×4.2 m MEP portals, while the 2.4 m PT girder (z = 2.00 m) doubles chord force (±81,253 kN) and needs parabolic PT tendons to stay below IS 456 τ_c,max = 4.0 MPa.</li>
         <li><span class="arch-tut-step-n">04 · Audit -9.20 m Excavation &amp; IS 2911 Uplift</span>Play the 7-stage excavation sequence down to -9.20 m inside the -22.0 m rock-socketed 800 mm D-Wall. Raise the live GWT slider toward -1.0 m to compute hydrostatic uplift u = γ_w·h_w, slab counterbalance (60.8 kPa full box vs 35.0 kPa raft-only), and required φ600 tension piles.</li>
       </ol>
@@ -1874,9 +1874,9 @@
     <section class="arch-refs-block" aria-label="Governing Indian Standards and Engineering References">
       <div class="arch-refs-title">Governing Codes, Standards &amp; Engineering References</div>
       <ul class="arch-refs-list">
-        <li><code>IS 875 (Part 3):2015</code> — Design Wind Speeds V_b (Mumbai 44, Delhi 47, Hyderabad 44, Bengaluru 33, Ahmedabad 39 m/s), Cl. 6.3.4 k_4, Cl. 7.2 p_z = 0.6 V_z², Table 2 Terrain Cat 3/4 (and 1987 Table 2 Class C &gt;50 m spatial profile).</li>
-        <li><code>IS 1893 (Part 1):2016</code> — Cl. 6.4.2 A_h = (Z/2)(I/R)(S_a/g), Zone II/III/IV, Cl. 7.2.2 Table 7 minimum base shear (0.7% / 1.1% / 1.6% W), Cl. 7.11.1 storey drift &le; 0.004h.</li>
-        <li><code>IS 16700:2017</code> — Criteria for Structural Safety of Tall Concrete Buildings: Cl. 5.4.1 / 6.2.2 wind drift &le; H/500 (280 mm), seismic drift &le; h/250, Table 6 cracked stiffness (0.9 I_g wind / 0.7 I_g seismic).</li>
+        <li><code>IS 875 (Part 3):2015 + Amd 2 (Jun 2020)</code> — Design Wind Speeds V_b (Mumbai 44, Delhi 50, Hyderabad 44, Bengaluru 33, Ahmedabad 39 m/s), Cl. 6.3.4 k_4, Cl. 7.2 p_z = 0.6 V_z², Table 2 Terrain Cat 3/4 (2015 abolished legacy Class A/B/C).</li>
+        <li><code>IS 1893 (Part 1):2016</code> — Active standard (2025 rev withdrawn Mar 5, 2026): Cl. 6.4.2 A_h = (Z/2)(I/R)(S_a/g), Zone II/III/IV, Cl. 7.2.2 Table 7 minimum base shear (0.7% / 1.1% / 1.6% W), Cl. 7.11.1 storey drift &le; 0.004h.</li>
+        <li><code>IS 16700:2023 (1st Rev)</code> — Criteria for Structural Safety of Tall Concrete Buildings (50–250 m): distributed walls (core-only dropped), min M30, Table 2 H/B limits, wind drift &le; H/500 (280 mm), Cl. 6.2 wind-tunnel trigger (H &gt; 150 m or T &gt; 5.0 s).</li>
         <li><code>IS 456:2000 &amp; IS 1343:2012</code> — Table 20 max nominal shear stress τ_c,max = 4.0 MPa, Cl. 31.6 two-way punching shear, and prestressed tendon load balancing in L04 PT transfer girders.</li>
         <li><code>IS 13920:2016 &amp; IS 800:2007</code> — Ductile shear wall boundary elements, diagonal coupling beams, axial stress cap P_u/(f_ck·A_g) &le; 0.40, and E350 steel outrigger / Vierendeel chord design.</li>
         <li><code>IS 2911 (Part 1) &amp; IS 9556:1980</code> — Cast-in-situ RC diaphragm wall embedment (-22.0 m rock socket), tension pile shaft skin friction (static uplift FoS 3.0 / load-tested FoS 2.0), and IS 14458-2 buoyancy FoS &ge; 1.25.</li>
@@ -1944,8 +1944,8 @@
       geotechNote: "Marine clay requires watertight -22.0 m D-Wall cut-off into basalt to block exterior dewatering consolidation settlement. Monsoon GWT (-1.0 m) produces 80.44 kPa uplift at -9.20 m, requiring IS 2911 φ600 rock-socketed tension piles in open podium bays."
     },
     Delhi: {
-      Vb: 47, Z: 0.24, zone: "IV", soil: 2,
-      windNote: "Highest metro wind (Vb = 47 m/s) AND Zone IV seismic (Z = 0.24). IS 1893 Table 7 enforces V_B,min = 1.6% W (11,261 kN). Bare core fails both H/500 and 0.004h; L17 outrigger resolves both.",
+      Vb: 50, Z: 0.24, zone: "IV", soil: 2,
+      windNote: "Highest metro wind (Vb = 50 m/s per IS 875 Amd 2) AND Zone IV seismic (Z = 0.24). IS 1893 Table 7 enforces V_B,min = 1.6% W (11,261 kN). Bare core fails both H/500 and 0.004h; L17 outrigger resolves both.",
       retSys: "800 mm RC D-Wall / 750 mm Secant Piles to -22.0 m",
       retSub: "2-tier prestressed ground anchors in Yamuna alluvium · Cut-off into dense strata",
       strata: [
@@ -2029,7 +2029,7 @@
     tab: "lab1",
     city: "Mumbai",
     // Lab 1
-    terrain: "cat3c",
+    terrain: "cat3_15",
     system: "out1",
     load: "wind",
     k4Mode: "std",
@@ -2138,7 +2138,7 @@
     const H = MHR.H_crown;
     const dz = 2.0;
     const n = Math.round(H / dz); // 70 slices
-    const k2Arr = K2_TABLES[terrain] || K2_TABLES.cat3c;
+    const k2Arr = K2_TABLES[terrain] || K2_TABLES.cat3_15;
     const k4 = (cityKey === "Mumbai" && k4Mode === "cyc") ? 1.15 : 1.00;
     const Cf = 1.28;
     const G_gust = 1.18; // Preliminary along-wind gust amplification
@@ -2620,7 +2620,7 @@
         title: `${lbl} (+${zMid.toFixed(1)} m)`,
         spec: "E350 steel outrigger + perimeter belt truss inducing double-curvature inflection",
         metric: `Reverse Moment = -${Math.round((zMid > 100 ? active.Mr2 : active.Mr1) / 1000)} MN·m`,
-        code: "IS 16700:2017 · CTBUH Outrigger Guide"
+        code: "IS 16700:2023 · CTBUH Outrigger Guide"
       });
     };
 
@@ -2696,7 +2696,7 @@
       title: "Crown +140.0 m & Lateral Drift",
       spec: `${state.city} · ${state.load === "wind" ? "IS 875-3 Wind" : "IS 1893 Seismic"} · V_z=${res.VzTop.toFixed(1)} m/s`,
       metric: `Δ_top = ${active.driftMm.toFixed(1)} mm (Limit ${limMm.toFixed(0)} mm)`,
-      code: "IS 16700:2017 Cl. 5.4.1 (H/500 = 280 mm)"
+      code: "IS 16700:2023 Cl. 5.4.1 (H/500 = 280 mm)"
     });
 
     if (state.pinLabels) {
@@ -4358,7 +4358,7 @@
         title: "L17 Outrigger",
         spec: "5.60 m Sky-Lobby E350 steel outrigger + perimeter belt truss",
         metric: state.system === "core" ? "Bare Core active (Outrigger OFF)" : `Reverse Moment = -${Math.round(activeSystemMr / 1000)} MN·m`,
-        code: "IS 16700:2017 · CTBUH Outrigger Guide"
+        code: "IS 16700:2023 · CTBUH Outrigger Guide"
       },
       {
         id: "crown",
@@ -4366,7 +4366,7 @@
         title: "Crown +140 m",
         spec: `${state.city} · V_z(140m) = ${res.VzTop.toFixed(1)} m/s · p_z = ${res.pzTop.toFixed(2)} kPa`,
         metric: `Δ_top = ${active.driftMm.toFixed(1)} mm vs H/500 (280 mm)`,
-        code: "IS 875-3:2015 · IS 16700:2017"
+        code: "IS 875-3:2015+Amd 2 · IS 16700:2023"
       }
     ];
     hitRegions = rawHits;

@@ -1028,8 +1028,8 @@
             <label for="in-grid-mode">CEA Grid Trajectory (B6)</label>
             <select id="in-grid-mode">
               <option value="dynamic" selected>Dynamic CEA Decarb (0.229 t/MWh)</option>
-              <option value="static_exbus">Static CEA v20 Ex-Bus (0.716 t/MWh)</option>
-              <option value="static">Static Delivered +T&amp;D (0.820 t/MWh)</option>
+              <option value="static_exbus">Static CEA v21.0 Ex-Bus (0.710 t/MWh)</option>
+              <option value="static">Static CEA v21.0 Combined Margin (0.736 t/MWh)</option>
             </select>
           </div>
         </div>
@@ -1388,7 +1388,7 @@
         <div class="arch-tut-eyebrow">Architectural Guide</div>
         <div class="arch-tut-title">3-Step Guide: Whole-Life Carbon, 3D BIPV &amp; ZLD Water</div>
       </div>
-      <div class="arch-tut-code">EN 15978 · LETI 2030 ≤ 350 kgCO₂e/m² · CEA 0.229 t/MWh · IEC 61215 · NBC 2016 Pt 9</div>
+      <div class="arch-tut-code">EN 15978 / RICS WLCA 2023 · LETI 2030 ≤ 350 kgCO₂e/m² · CEA v21.0 (0.710 t/MWh) · MoS Green Steel · IEC 61215 · NBC 2016 Pt 9</div>
     </div>
     <ol class="arch-tut-steps">
       <li><span class="arch-tut-step-n">01 · Whole-Life Carbon (EN 15978)</span>Adjust Concrete SCM% and Fe550D Recycled Rebar% to test A1–A5 upfront carbon against the LETI 2030 cap (≤350 kgCO₂e/m² BUA), and switch CEA grid trajectories for 60-year B6 operational carbon.</li>
@@ -1398,10 +1398,10 @@
     <div class="arch-refs-block">
       <div class="arch-refs-title">Technical References &amp; Cited Standards</div>
       <ul class="arch-refs-list">
-        <li><strong>EN 15978:2011 &amp; RICS Whole Life Carbon:</strong> 60-year RSP lifecycle modules (A1–A5, B1–B7, C1–C4) &amp; separate Module D.</li>
-        <li><strong>LETI Climate Emergency Design Guide:</strong> Commercial upfront embodied carbon target (≤350 kgCO₂e/m² BUA).</li>
-        <li><strong>CEA CO2 Baseline Database:</strong> Dynamic India grid decarbonization (0.716 ex-bus / 0.820 delivered → 0.229 tCO₂e/MWh 60-yr avg).</li>
-        <li><strong>ECBC 2017 &amp; IEC 61215:</strong> SuperECBC EPI targets, §5.2.4.1 ERV, 260 Wp BIPV qualification &amp; NOCT thermal derating.</li>
+        <li><strong>EN 15978:2011 &amp; RICS WLCA 2nd Ed (2023):</strong> 60-year RSP lifecycle modules (A1–A5, B1–B7, C1–C4) &amp; separate Module D; MoS Green Steel Taxonomy (Dec 2024: &lt;2.2 tCO₂e/tfs; 5-Star &lt;1.6).</li>
+        <li><strong>LETI Climate Emergency Design Guide:</strong> Commercial upfront embodied carbon target (≤350 kgCO₂e/m² BUA); BIS IS 18189:2023 (LC³-50).</li>
+        <li><strong>CEA CO2 Baseline Database v21.0 (Nov 2025):</strong> Weighted Avg 0.710 tCO₂/MWh (incl. RE) / Combined Margin 0.736 tCO₂/MWh → 0.229 tCO₂e/MWh 60-yr dynamic decarb avg.</li>
+        <li><strong>BEE ECSBC 2024 / ECBC 2017 &amp; IEC 61215:</strong> SuperECSBC EPI targets, §5.2.4.1 ERV, 260 Wp BIPV qualification &amp; NOCT thermal derating.</li>
         <li><strong>NBC 2016 Pt 9:</strong> Plumbing water demand, B2 MBR+UF+UV reclamation, and CoC 6–10 Zero Liquid Discharge (0.0 KLD sewer).</li>
       </ul>
     </div>
@@ -1703,7 +1703,7 @@
     const ppaMwh = residualAfterOnsite * (state.ppaPct / 100);
     const netGridMwh = Math.max(0, residualAfterOnsite - ppaMwh);
 
-    const gridEF = state.gridMode === "dynamic" ? 0.229 : (state.gridMode === "static_exbus" ? 0.716 : 0.820);
+    const gridEF = state.gridMode === "dynamic" ? 0.229 : (state.gridMode === "static_exbus" ? 0.710 : 0.736);
     const b6T = netGridMwh * gridEF * RSP;
 
     // 3. Water & B7 (Closed-Loop ZLD: Sewer = 0.0 KLD)
@@ -2502,14 +2502,14 @@
         name: "L17 Outrigger / Sky-Lobby / PHE",
         spec: "50.4 × 33.6 m · +72.0 to +77.6 m · 5.6 m F2F",
         value: `${fmt(model.outriggerT)} tCO₂e (${fmt(model.outriggerSteelT)} t E350)`,
-        citation: "IS 16700:2017 H/500 · NBC Cl. 4.12.3"
+        citation: "IS 16700:2023 H/500 · NBC Cl. 4.12.3"
       },
       highrise: {
         id: "highrise",
         name: "High-Rise Tower BIPV (L18–L32)",
         spec: "42.0 × 33.6 m · +77.6 to +137.6 m · 15F",
         value: `${model.hrMwh.toFixed(1)} MWh/yr (${model.hrKwp.toFixed(1)} kWp BIPV)`,
-        citation: "8.4 m West Setback · ECBC 2017"
+        citation: "8.4 m West Setback · ECSBC 2024 / ECBC"
       },
       roofpv: {
         id: "roofpv",

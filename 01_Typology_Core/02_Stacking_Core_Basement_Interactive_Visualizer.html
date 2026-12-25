@@ -1846,11 +1846,11 @@
         </div>
         <div>
           <strong>IS Codes, Accessibility, EV &amp; Environmental:</strong><br>
-          <code>IS 1893 (Part 1):2016</code> (Seismic Zones II/III/IV, Cl. 7.1 torsional irregularity); <code>IS 13920:2016</code> (ductile shear wall detailing); <code>IS 875 (Part 3):2015</code> (basic wind speeds: Mumbai/Hyd 44, Delhi 47, Ahd 39, Blr 33 m/s); <code>IS 16700:2017</code> (tall building H/500 drift); <code>IS 456:2000</code> &amp; <code>IS 2911</code> (raft &amp; uplift piles); <code>ECBC 2017</code> (WWR &le; 40%, SHGC &le; 0.27); <code>RPwD Act 2016 &amp; MoHUA Harmonised Guidelines 2021</code> (&ge; 2% accessible B1 bays); <code>MBBL 2019 EV Amendment</code> (&ge; 20% EV-ready); <code>MoEFCC EIA 2006 Cat. 8(a)</code> (&ge; 20,000 m² BUA); <code>RERA 2016 Sec. 2(k)</code>.
+          <code>IS 1893 (Part 1):2016</code> (Seismic Zones II/III/IV, Cl. 7.1 torsional irregularity); <code>IS 13920:2016</code> (ductile shear wall detailing); <code>IS 875 (Part 3):2015 + Amd 2</code> (basic wind speeds: Mumbai/Hyd 44, Delhi 50, Ahd 39, Blr 33 m/s); <code>IS 16700:2023</code> (tall building H/500 drift); <code>IS 456:2000</code> &amp; <code>IS 2911</code> (raft &amp; uplift piles); <code>ECSBC 2024 / ECBC 2017</code> (WWR &le; 40%, SHGC &le; 0.25); <code>RPwD Act 2016 &amp; MoHUA Harmonised Guidelines 2021</code> (Table 3.1 accessible B1 bays); <code>MBBL 2019 EV Amendment</code> (&ge; 20% EV-ready, &le; 200 m² B1 sub-zone); <code>MoEFCC EIA 2006 Cat. 8(a)</code> (&ge; 20,000 m² BUA); <code>RERA 2016 Sec. 2(k)</code>.
         </div>
         <div>
           <strong>Municipal DCRs &amp; Technical Documentation:</strong><br>
-          <code>Mumbai DCPR 2034</code> (Reg. 33(19) + 31(3) = 6.00 FAR, Reg. 47 refuge every 7th flr &ge; 4%, HRC &gt; 120 m); <code>Delhi NCR MPD 2041 / UBBL 2016</code> (4.50 commercial/TOD corridor ref., Zone IV); <code>Ahmedabad AUDA CGDCR 2017</code> (5.40 CBD FAR, 2.8 m B1 clear, STC &ge; 70 m); <code>Hyderabad GHMC GO 168</code> (Unlimited FAR, Table IV setbacks); <code>Bengaluru BBMP RMP 2015</code> (3.25 max FAR, Table 9 setbacks); <code>REFERENCE_PARAMETERS.md</code> (§1B Locked MHR-140); <code>01_Typology_Core/01_Mixed_Use_Core_and_Basement_Technical_Guide.md</code>; <code>01_Typology_Core/04_Core_Dimensioning_and_CrossTrack_Reconciliation.md</code>.
+          <code>Mumbai DCPR 2034</code> (Reg. 33(19) + 31(3) = 6.00 FAR, Reg. 47 refuge every 7th flr &ge; 4%, HRC &gt; 70 m / Peer &gt; 120 m); <code>Delhi NCR MPD 2021 (Draft 2041) / UBBL 2016</code> (4.50 commercial/TOD corridor ref., Zone IV); <code>Ahmedabad AUDA CGDCR 2017</code> (5.40 CBD FAR, 2.8 m B1 clear, STC &ge; 70 m); <code>Hyderabad GHMC GO 168</code> (Unlimited FAR, Table IV setbacks); <code>Bengaluru BBMP RMP 2015</code> (3.25 max FAR, Table 9 setbacks); <code>REFERENCE_PARAMETERS.md</code> (§1B Locked MHR-140); <code>01_Typology_Core/01_Mixed_Use_Core_and_Basement_Technical_Guide.md</code>; <code>01_Typology_Core/04_Core_Dimensioning_and_CrossTrack_Reconciliation.md</code>.
         </div>
       </div>
     </section>
@@ -1897,13 +1897,13 @@
     },
     delhi: {
       id: 'delhi',
-      name: 'Delhi NCR · MPD 2041',
+      name: 'Delhi NCR · MPD 2021 (Draft 2041)',
       maxFar: 4.50,
       farLabel: '4.50 TOD / Comm. Corridor (UBBL 2016)',
-      climate: 'Composite (ECBC 1B/2B)',
+      climate: 'Composite (ECSBC / ECBC)',
       seismic: 'Zone IV (Z=0.24 · IS 13920)',
-      wind: 'Vb = 47 m/s (Zone 4)',
-      windVb: 47,
+      wind: 'Vb = 50 m/s (IS 875 Amd 2)',
+      windVb: 50,
       seismicShort: 'Z-IV',
       refugeRule: 'NBC Pt 4 & UBBL: First <=24 m, then >39 m every 15 m',
       setbackFlag: 'SCALES TO 28F (46,569.6 m² · FAR 4.46 <= 4.50) · DUAC/AAI',

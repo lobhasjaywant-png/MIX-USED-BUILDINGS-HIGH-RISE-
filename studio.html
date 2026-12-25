@@ -600,15 +600,15 @@
           <span class="sec-lbl">Location &amp; Governing City Code</span>
           <select class="plain-sel" id="inCity" aria-label="Select Indian City or Custom">
             <option value="mumbai">Mumbai — DCPR 2034 (FAR 6.0 · Wind 44 m/s · Zone III)</option>
-            <option value="delhi">Delhi NCR — MPD 2041 (FAR 4.5 TOD · Wind 47 m/s · Zone IV)</option>
+            <option value="delhi">Delhi NCR — MPD 2021 (Draft 2041) (FAR 4.5 TOD · Wind 50 m/s · Zone IV)</option>
             <option value="bengaluru">Bengaluru — RMP 2015 (FAR 3.25 · Wind 33 m/s · Zone II)</option>
             <option value="hyderabad">Hyderabad — GO 168 (No FAR Cap · Wind 44 m/s · Zone II)</option>
             <option value="ahmedabad">Ahmedabad / GIFT — CGDCR (FAR 5.4 · Wind 39 m/s · Zone III)</option>
             <option value="pune">Pune — UDCPR (FAR 4.0 · Wind 39 m/s · Zone III)</option>
             <option value="chennai">Chennai — TNCDBR (FAR 4.875 · Wind 50 m/s · Zone III)</option>
             <option value="kolkata">Kolkata — KMC (FAR 3.5 · Wind 50 m/s · Zone III)</option>
-            <option value="gurugram">Gurugram — HBC TOD (FAR 3.5 · Wind 47 m/s · Zone IV)</option>
-            <option value="chandigarh">Chandigarh / Mohali — CBR / GMADA (FAR 3.5 · Wind 47 m/s · Zone IV)</option>
+            <option value="gurugram">Gurugram — HBC TOD (FAR 3.5 · Wind 50 m/s · Zone IV)</option>
+            <option value="chandigarh">Chandigarh / Mohali — CBR / GMADA (FAR 3.5 · Wind 50 m/s · Zone IV)</option>
             <option value="kochi">Kochi — KMBR (FAR 4.0 · Wind 39 m/s · Zone III)</option>
             <option value="custom">Custom Location — Enter Your Own Rules</option>
           </select>
@@ -914,20 +914,20 @@
             <div class="score-v" id="scGfa">56,110 m²</div>
             <div class="score-d" id="scGfaSub">78% NTG · 3 Basements</div>
           </div>
-          <div class="score-card" title="SHGC (Solar Heat Gain Coefficient, lower = cooler indoors) checked against India's ECBC energy code &amp; wind pressure.">
-            <div class="score-k">3 · Sun Heat &amp; Wind</div>
+          <div class="score-card" title="SHGC (Solar Heat Gain Coefficient, lower = cooler indoors) checked against India's ECSBC 2024 energy code &amp; governing lateral wind/seismic force.">
+            <div class="score-k">3 · Sun Heat &amp; Lateral</div>
             <div class="score-v" id="scAes">SHGC 0.16</div>
-            <div class="score-d" id="scAesSub">ECBC Pass · 2.1 kPa wind</div>
+            <div class="score-d" id="scAesSub">ECSBC Pass · Wind governs</div>
           </div>
-          <div class="score-card" title="A1–A5 = upfront construction CO₂ from cement, steel &amp; facade per m² compared to the LETI 2030 low-carbon benchmark (≤350).">
+          <div class="score-card" title="A1–A5 = upfront construction CO₂ (RICS WLCA 2023) vs LETI 2030 (≤350), MoS Green Steel tier &amp; CEA v21.0 BIPV offset.">
             <div class="score-k">4 · Build Carbon (A1–A5)</div>
-            <div class="score-v" id="scCarb">302 kg/m²</div>
+            <div class="score-v" id="scCarb">303 kg/m²</div>
             <div class="score-d" id="scCarbSub">Passes LETI 2030 (≤350)</div>
           </div>
         </div>
         <details class="panel-box redteam-drawer" id="redTeamDrawer">
           <summary>
-            <span>NBC 2016 · IS 16700 · ECBC · RPwD Red-Team Checks</span>
+            <span>NBC 2016 · IS 16700:2023 · IS 1893 · ECSBC 2024 · RPwD Red-Team Checks</span>
             <span id="redTeamSummary" style="color:var(--muted);">6 CHECKS</span>
           </summary>
           <div class="rt-grid" id="redTeamGrid"></div>
@@ -1140,10 +1140,15 @@ function saveProjectState(m) {
       cityName: m.c.name, dcr: m.c.dcr, plotArea: Math.round(m.plotArea), gfa: Math.round(m.gfa),
       bua: Math.round(m.bua), far: +m.far.toFixed(2), farCap: m.farCap, farPass: m.farPass,
       crownH: +m.crownH.toFixed(1), a1a5: m.a1a5, ntg: m.ntg,
-      slenderness: m.slenderness, leaseSpanM: m.leaseSpanM, refugeCount: m.refugeCount,
+      slenderness: m.slenderness, slendernessMax: m.slendernessMax, windTunnelReq: m.windTunnelReq,
+      taSec: m.taSec, gustFactor: m.gustFactor, vWindKn: m.vWindKn, vSeismicKn: m.vSeismicKn,
+      ah: m.ah, lateralDriver: m.lateralDriver, seisDriftLimitMm: m.seisDriftLimitMm,
+      leaseSpanM: m.leaseSpanM, refugeCount: m.refugeCount,
       compartments: m.compartments, rpwdBays: m.rpwdBays,
       shgcEq: m.shgcEq, ecbcFacadeOk: m.ecbcFacadeOk,
-      ecsDemand: m.ecsDemand, ecsProvided: m.ecsProvided, parkingOk: m.parkingOk
+      ecsDemand: m.ecsDemand, ecsProvided: m.ecsProvided, parkingOk: m.parkingOk,
+      waterKld: m.waterKld, waterTotalKld: m.waterTotalKld, stpKld: m.stpKld, hvacTr: m.hvacTr,
+      greenSteelTier: m.greenSteelTier, estCostCr: m.estCostCr, costBasis: m.costBasis, eiaLong: m.eiaLong
     }
   };
   try { localStorage.setItem("strata-project", JSON.stringify(payload)); } catch (_) {}
@@ -1285,15 +1290,15 @@ function getZoneInspectorData(zone, m) {
     basements: {
       badge: `SUBSTRUCTURE · ${state.basements} LEVEL(S)`,
       title: `Underground Parking & MEP (-${m.cutDepth.toFixed(1)} m)`,
-      desc: `Excavated reinforced concrete tub holding car parking (ECS), water tanks, and Basement 1 transformers/DG sets (${m.c.retaining}).`,
+      desc: `Excavated reinforced concrete tub holding car parking (ECS), B1 transformers/DG, EV charging sub-zones (≤200 m²), and STP/water tanks (${m.c.retaining}).`,
       stats: [
         { k: "Parking Met", v: `${m.ecsProvided} / ${m.ecsDemand} ECS` },
-        { k: "Coverage", v: `${m.parkingCoveragePct}%` },
+        { k: "STP / Water", v: `${m.stpKld} / ${m.waterKld} KLD` },
         { k: "Fire Zones", v: `${m.compartments} (≤3k m²)` },
-        { k: "RPwD Bays", v: `≥${m.rpwdBays} accessible` }
+        { k: "RPwD (T-3.1)", v: `≥${m.rpwdBays} bays` }
       ],
       why: m.parkingOk
-        ? `Why it matters: Each basement requires deep retaining walls (${m.c.retaining}) & 12 ACH smoke fans (${m.smokeExtractM3s} m³/s).`
+        ? `Why it matters: Deep basements require watertight shoring (${m.c.retaining}), 12 ACH smoke fans (${m.smokeExtractM3s} m³/s), and ≤200 m² B1 EV fire sub-zones.`
         : `Parking shortfall: Only ${m.parkingCoveragePct}% of ${m.ecsDemand} ECS met. Add a basement or mechanized stackers to avoid permit rejection.`,
       tone: m.parkingOk ? "ok" : (state.basements === 0 ? "fail" : "warn")
     },
@@ -1313,16 +1318,16 @@ function getZoneInspectorData(zone, m) {
     core: {
       badge: `RC SHEAR SPINE · ${state.core.toUpperCase()} CORE`,
       title: "Structural Concrete & Lift Core",
-      desc: "The vertical backbone housing high-speed lifts, pressurized fire stairs, water/power shafts, and wind/earthquake shear walls.",
+      desc: "The vertical backbone housing high-speed lifts, pressurized fire stairs, water/power shafts, and wind/earthquake shear walls (IS 16700:2023 min M30).",
       stats: [
         { k: "Core / NTG", v: `${m.corePct}% / ${m.ntg}%` },
-        { k: "Lifts + Stairs", v: `${m.passLiftCount}P + ${m.fireLiftCount}F · ${m.stairCount}S` },
-        { k: "Slenderness", v: `H/B ${m.slenderness}` },
+        { k: "Lateral Driver", v: `${m.lateralDriver} (${m.lateralDriver === "Wind" ? m.vWindKn.toLocaleString() : m.vSeismicKn.toLocaleString()} kN)` },
+        { k: "Slenderness", v: `H/B ${m.slenderness} / ${m.slendernessMax}` },
         { k: "Drift Cap", v: `H/500 = ${m.driftLimitMm} mm` }
       ],
       why: m.slendernessOk
-        ? `Why it matters: Every 1% saved in core area adds sellable RERA carpet on all ${state.floors} floors. ${m.hasMixedUpper ? "Mixed Office+Res requires separate lift lobbies." : ""}`
-        : `Structural alert: H/B ${m.slenderness} exceeds 8.0 RC core limit (IS 16700). Widen the plate or lower height.`,
+        ? `Why it matters: Every 1% saved in core area adds sellable RERA carpet on all ${state.floors} floors. Ta=${m.taSec} s, Ah=${m.ah}. ${m.hasMixedUpper ? "Mixed Office+Res requires separate lift lobbies." : ""}`
+        : `Structural alert: H/B ${m.slenderness} exceeds IS 16700:2023 Table 2 cap (${m.slendernessMax}). Widen plate, add distributed walls/outriggers, or lower height.`,
       tone: m.slendernessOk ? "ok" : "fail"
     },
     office: {
@@ -1360,12 +1365,12 @@ function getZoneInspectorData(zone, m) {
       title: "Mid-Height Sky-Lobby & Outrigger",
       desc: "A double-height mechanical & transfer terrace tying the central concrete core to perimeter columns with steel diagonal trusses.",
       stats: [
-        { k: "Wind Speed", v: `${m.c.wind} m/s (${m.vz.toFixed(0)} top)` },
-        { k: "Water Break", v: `${m.staticWaterBar} bar head` },
-        { k: "Wind Tunnel", v: m.windTunnelReq ? "Required" : "Optional" },
-        { k: "Drift Limit", v: `${m.driftLimitMm} mm` }
+        { k: "Wind vs Seis", v: `${m.vWindKn.toLocaleString()} / ${m.vSeismicKn.toLocaleString()} kN` },
+        { k: "Water / Head", v: `${m.waterKld} KLD · ${m.staticWaterBar} bar` },
+        { k: "Wind Tunnel", v: m.windTunnelReq ? "Req (IS 16700:23)" : "Optional" },
+        { k: "Peak Cooling", v: `${m.hvacTr.toLocaleString()} TR` }
       ],
-      why: "Why it matters: Above 70 m, steel outriggers slash wind sway by up to 50%, while a Plate Heat Exchanger breaks water pressure so lower valves don't burst.",
+      why: `Why it matters: ${m.lateralDriver} governs (Ta=${m.taSec} s, G=${m.gustFactor}, Ah=${m.ah}). Above 70 m, outriggers slash sway, while a mid-height PHE breaks water pressure below 16 bar PN16.`,
       tone: "ok"
     },
     crown: {
@@ -1374,15 +1379,15 @@ function getZoneInspectorData(zone, m) {
       desc: "The architectural top enclosing lift overruns, cooling towers, facade cleaning BMU track, and angled rooftop solar PV panels.",
       stats: [
         { k: "Total Height", v: `+${m.crownH.toFixed(1)} m (${state.floors}F)` },
-        { k: "Hotel Share", v: `${norm[3]}% (${Math.round(m.hotelGfa).toLocaleString()} m²)` },
+        { k: "HVAC / Water", v: `${m.hvacTr.toLocaleString()} TR · ${m.waterTotalKld} KLD` },
         { k: "Build Carbon", v: `${m.a1a5} kgCO₂/m²` },
         { k: "Est. Cost", v: `₹${m.estCostCr} Cr` }
       ],
-      why: `Why it matters: ${m.c.trigger}. Crossing 70 m / 120 m triggers peer structural review, aviation NOCAS checks, and wind-tunnel testing.`,
+      why: `Why it matters: ${m.c.trigger}. ${m.costBasis}.`,
       tone: m.letiPass ? "ok" : "warn"
     },
     facade: {
-      badge: `ECBC 2017 SKIN · ${m.c.climate.toUpperCase()}`,
+      badge: `ECSBC 2024 / ECBC SKIN · ${m.c.climate.toUpperCase()}`,
       title: `${fp.label}`,
       desc: "Your building's climate skin — external shading, low-E glass, and spandrels that block harsh Indian sun heat while letting in daylight.",
       stats: [
@@ -1392,8 +1397,8 @@ function getZoneInspectorData(zone, m) {
         { k: "Build Carbon", v: `${m.a1a5} kg/m²` }
       ],
       why: m.ecbcFacadeOk
-        ? `Why it matters: External shading cuts cooling load by ~30–40% (SEF ${m.sef.toFixed(2)}×)${m.bipvKwp > 0 ? ` and generates ${m.bipvMwhYr} MWh/yr solar power` : ""}.`
-        : "ECBC advisory: Effective SHGC or WWR exceeds ECBC 2017 limits — switch to Deep Fins or Biophilic terraces to cut sun heat.",
+        ? `Why it matters: External shading cuts cooling load (~${m.hvacTr.toLocaleString()} TR, SEF ${m.sef.toFixed(2)}×)${m.bipvKwp > 0 ? ` and generates ${m.bipvMwhYr} MWh/yr (${m.bipvCo2OffsetT} tCO₂/yr @ CEA v21.0)` : ""}.`
+        : "ECSBC 2024 advisory: Effective SHGC or WWR exceeds ECSBC 2024 / ECBC limits — switch to Deep Fins or Biophilic terraces to cut sun heat.",
       tone: m.ecbcFacadeOk ? "ok" : "warn"
     }
   };
@@ -2382,12 +2387,12 @@ function updateUI() {
   document.getElementById("scGfaSub").textContent = `${m.ntg}% NTG · ${m.ecsProvided}/${m.ecsDemand} ECS`;
   document.getElementById("scAes").textContent = `SHGC ${m.shgcEq.toFixed(2)}`;
   document.getElementById("scAes").style.color = m.ecbcFacadeOk ? "var(--pass)" : "var(--warn)";
-  document.getElementById("scAesSub").textContent = `${m.ecbcFacadeOk ? "ECBC Pass" : "Check WWR/SHGC"} · ${m.cornerSuction} kPa wind`;
+  document.getElementById("scAesSub").textContent = `${m.ecbcFacadeOk ? "ECSBC Pass" : "Check WWR/SHGC"} · ${m.lateralDriver} (${m.cornerSuction} kPa)`;
   document.getElementById("scCarb").textContent = `${m.a1a5} kg/m²`;
   document.getElementById("scCarb").style.color = m.letiPass ? "var(--pass)" : "var(--warn)";
   document.getElementById("scCarbSub").textContent = m.bipvKwp > 0
-    ? `${m.letiPass ? "LETI OK" : ">350"} · BIPV ${m.bipvKwp} kWp (${m.bipvMwhYr} MWh/yr)`
-    : (m.letiPass ? "Passes LETI 2030 (≤350)" : "Switch to LC³/GGBS + EAF");
+    ? `${m.letiPass ? "LETI OK" : ">350"} · BIPV ${m.bipvMwhYr} MWh/yr (CEA 0.710)`
+    : `${m.letiPass ? "LETI OK" : ">350"} · ${m.greenSteelTier.split(" ")[0]} Steel · ₹${m.estCostCr} Cr`;
 
   // 6 Rigorous Red-Team Engineering & Regulatory Checks
   const checks = [
@@ -2395,7 +2400,7 @@ function updateUI() {
       title: "DCR FAR, Road & Coverage",
       status: m.farPass && m.groundCovOk ? "pass" : "fail",
       pill: m.farPass ? `${Math.round(m.groundCov * 100)}% COV` : "OVER FAR",
-      detail: `FAR ${m.far.toFixed(2)} vs ${m.farCap === null ? "Unlimited" : m.farCap.toFixed(2)} (${m.c.dcr}, ${state.road} m rd); podium cov ${Math.round(m.groundCov * 100)}% vs ${Math.round(m.maxCovCap * 100)}% max.`
+      detail: `FAR ${m.far.toFixed(2)} vs ${m.farCap === null ? "Unlimited" : m.farCap.toFixed(2)} (${m.c.dcr}, ${state.road} m rd); podium cov ${Math.round(m.groundCov * 100)}% vs ${Math.round(m.maxCovCap * 100)}% max. ${m.eiaLong}.`
     },
     {
       title: "NBC Fire Loop & Setbacks",
@@ -2404,12 +2409,13 @@ function updateUI() {
       detail: `Podium (${m.podW.toFixed(1)}×${m.podD.toFixed(1)} m) leaves ${m.minPerimeterClear.toFixed(1)} m apron vs 6.0 m NBC loop; tower setback ${m.minTowerClear.toFixed(1)} m vs ${m.reqSetback.toFixed(1)} m ${m.c.name} req.`
     },
     {
-      title: "IS 16700 Wind & Slenderness",
+      title: "IS 16700:2023 Wind vs. Seismic",
       status: !m.slendernessOk ? "fail" : (m.windTunnelReq ? "warn" : "pass"),
-      pill: `H/B ${m.slenderness} · ${m.cornerSuction} kPa`,
-      detail: !m.slendernessOk
-        ? `H/B > 8.0 RC core limit; add outriggers or widen plate. Drift cap H/500 = ${m.driftLimitMm} mm.`
-        : (m.windTunnelReq ? `Wind-tunnel study required (H>100 m or H/B>5). Vz=${m.vz.toFixed(1)} m/s, H/500=${m.driftLimitMm} mm.` : `Within RC core-wall stiffness envelope (Vz=${m.vz.toFixed(1)} m/s, H/500=${m.driftLimitMm} mm).`)
+      pill: `H/B ${m.slenderness}/${m.slendernessMax} · ${m.lateralDriver.toUpperCase()}`,
+      detail: `V_wind ${m.vWindKn.toLocaleString()} kN (G=${m.gustFactor}) vs V_seis ${m.vSeismicKn.toLocaleString()} kN (Ah=${m.ah}, Ta=${m.taSec} s); ${m.lateralDriver} governs. ` +
+        (!m.slendernessOk
+          ? `Exceeds Table 2 H/B ${m.slendernessMax} cap; add distributed walls/outriggers. H/500=${m.driftLimitMm} mm.`
+          : (m.windTunnelReq ? `Cl. 6.2 wind-tunnel study req (H>150 m, Ta>5 s, or asymmetry). H/500=${m.driftLimitMm} mm, 0.004h=${m.seisDriftLimitMm} mm.` : `Within IS 16700:2023 envelope (H/500=${m.driftLimitMm} mm, 0.004h=${m.seisDriftLimitMm} mm).`))
     },
     {
       title: "Core NTG, Span & Mix Separation",
@@ -2418,16 +2424,16 @@ function updateUI() {
       detail: `${m.passLiftCount} pass + ${m.fireLiftCount} fire lifts, ${m.stairCount} stairs (${m.corePct}% core).${m.hasMixedUpper ? " Mixed Office+Res/Hotel: NBC mandates fire-isolated separate lift cores." : " Core-to-glass span supports daylight & 45 m egress."}`
     },
     {
-      title: "Parking ECS & NBC Refuge",
+      title: "Parking ECS, NBC Refuge & EV B1",
       status: m.parkingOk ? "pass" : (m.basements === 0 ? "fail" : "warn"),
       pill: `${m.parkingCoveragePct}% ECS · ${m.refugeCount} REFUGE`,
-      detail: `${m.ecsProvided} / ${m.ecsDemand} ECS across ${state.basements}B (${m.compartments} B1/B2 zones ≤3,000 m²; DG/Tx in B1 only); ${m.refugeCount} refuge level(s).`
+      detail: `${m.ecsProvided} / ${m.ecsDemand} ECS across ${state.basements}B (${m.compartments} zones ≤3,000 m²; DG/Tx & ≤200 m² EV bay in B1); ${m.refugeCount} refuge flr(s) (NBC Cl. 4.12.3).`
     },
     {
-      title: "ECBC 2017 Skin & RPwD 2021",
+      title: "ECSBC 2024 Skin, MEP & RPwD 2021",
       status: m.ecbcFacadeOk ? "pass" : "warn",
-      pill: `SHGC ${m.shgcEq.toFixed(2)} · ${m.rpwdBays} BAYS`,
-      detail: `WWR ${m.wwr}%, SEF ${m.sef.toFixed(2)}× → SHGC_eq ${m.shgcEq.toFixed(3)} vs ≤${m.shgcLimit.toFixed(2)} (${m.c.lat.toFixed(1)}°N); ≥${m.rpwdBays} RPwD B1 bays.`
+      pill: `${m.hvacTr.toLocaleString()} TR · ${m.waterKld} KLD`,
+      detail: `SHGC_eq ${m.shgcEq.toFixed(3)} ≤${m.shgcLimit.toFixed(2)} (WWR ${m.wwr}%) · Water ${m.waterKld} KLD (STP ${m.stpKld} KLD, CT ${m.ctMakeupKld} KLD) · ≥${m.rpwdBays} RPwD bays (T-3.1) · MoS Steel: ${m.greenSteelTier}.`
     }
   ];
   const rtGrid = document.getElementById("redTeamGrid");
@@ -3469,17 +3475,18 @@ function populatePrintDossier(m = computeMetrics(state)) {
           <tr><th>Abutting Road</th><td>${state.road} m</td></tr>
           <tr><th>Achieved FAR / Cap</th><td><strong>${m.far.toFixed(2)}</strong> / ${m.farCap === null ? "Unlimited" : m.farCap.toFixed(2)} (${m.farPass ? "COMPLIANT" : "EXCEEDS CAP"})</td></tr>
           <tr><th>GFA / Total BUA</th><td>${Math.round(m.gfa).toLocaleString()} m² / ${Math.round(m.bua).toLocaleString()} m²</td></tr>
-          <tr><th>Wind &amp; Seismic</th><td>${m.c.wind} m/s · ${m.c.seismic} (Z=${m.c.z.toFixed(2)}) · ${m.c.climate}</td></tr>
+          <tr><th>Wind &amp; Seismic</th><td>${m.c.wind} m/s · ${m.c.seismic} (Z=${m.c.z.toFixed(2)}) · <strong>${m.lateralDriver} governs</strong> (V_w ${m.vWindKn.toLocaleString()} vs V_s ${m.vSeismicKn.toLocaleString()} kN, Ah=${m.ah}, Ta=${m.taSec} s)</td></tr>
+          <tr><th>Indicative Cost</th><td>₹${m.estCostCr} Cr (${escHtml(m.costBasis)})</td></tr>
         </table>
       </div>
       <div class="pd-box">
-        <h3>2 · NBC 2016 · IS 16700 · RPwD · Carbon</h3>
+        <h3>2 · NBC 2016 · IS 16700:2023 · ECSBC 2024 · MEP · Carbon</h3>
         <table class="pd-table">
-          <tr><th>6.0 m Fire Tender Loop</th><td>${m.fireLoopOk ? "PASS (Clear)" : "FAIL (Encroaches)"}</td></tr>
-          <tr><th>IS 16700 Slenderness</th><td>H/B = ${m.slenderness} ${m.windTunnelReq ? "(Wind-tunnel study req.)" : "(Within RC range)"}</td></tr>
+          <tr><th>6.0 m Fire Tender Loop</th><td>${m.fireLoopOk ? "PASS (Clear)" : "FAIL (Encroaches)"} · ${escHtml(m.eiaLong)}</td></tr>
+          <tr><th>IS 16700:2023 Slenderness</th><td>H/B = ${m.slenderness} / ${m.slendernessMax} ${m.windTunnelReq ? "(Cl. 6.2 wind-tunnel study req.)" : "(Within Table 2 cap)"}</td></tr>
           <tr><th>Core-to-Glass Lease Span</th><td>${m.leaseSpanM} m (${m.leaseSpanOk ? "Daylight OK" : "Deep plate"}) · ${m.ntg}% NTG</td></tr>
-          <tr><th>Refuge &amp; Basement Zones</th><td>${m.refugeCount} Refuge floor(s) · ${m.compartments} B1/B2 zone(s) · ${m.rpwdBays} RPwD bays</td></tr>
-          <tr><th>Upfront Carbon (A1–A5)</th><td>${m.a1a5} kgCO₂e/m² (${m.a1a5 <= 350 ? "Passes LETI 2030 ≤350" : "Above LETI 2030"})</td></tr>
+          <tr><th>Refuge, RPwD &amp; MEP</th><td>${m.refugeCount} Refuge (Cl. 4.12.3) · ${m.rpwdBays} RPwD (T-3.1) · ${m.hvacTr.toLocaleString()} TR · ${m.waterKld} KLD (STP ${m.stpKld} KLD)</td></tr>
+          <tr><th>Upfront Carbon (A1–A5)</th><td>${m.a1a5} kgCO₂e/m² (${m.a1a5 <= 350 ? "Passes LETI 2030 ≤350" : "Above LETI 2030"}) · Steel: ${escHtml(m.greenSteelTier)} · CEA v21.0 (0.710)</td></tr>
         </table>
       </div>
     </div>
@@ -3530,7 +3537,7 @@ function buildSectionSvgText(s = state, m = computeMetrics(s)) {
   <text x="${W - 150}" y="${(glY - podH + 4).toFixed(1)}" font-family="JetBrains Mono,monospace" font-size="9" fill="#4E5A58">+${m.podiumH.toFixed(1)} m PODIUM (${m.podiumF}F)</text>
   <text x="34" y="${glY - 6}" font-family="JetBrains Mono,monospace" font-size="9" fill="#0F5C54">GL 0.0 m · 6.0 m FIRE LOOP</text>
   <text x="34" y="32" font-family="Space Grotesk,sans-serif" font-size="13" font-weight="700" fill="#141918">${escHtml(s.name)} — Live Vertical Section</text>
-  <text x="34" y="48" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#4E5A58">${escHtml(m.c.name)} (${escHtml(m.c.dcr)}) · H/B ${m.slenderness} · IS 16700 H/500 = ${m.driftLimitMm} mm · Est. ₹${m.estCostCr} Cr</text>
+  <text x="34" y="48" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#4E5A58">${escHtml(m.c.name)} (${escHtml(m.c.dcr)}) · H/B ${m.slenderness}/${m.slendernessMax} · IS 16700:2023 H/500=${m.driftLimitMm} mm · ${m.lateralDriver} (${m.hvacTr.toLocaleString()} TR) · ₹${m.estCostCr} Cr</text>
 </svg>`;
 }
 
@@ -3596,8 +3603,13 @@ function buildIfc4Text(s = state, m = computeMetrics(s)) {
   lines.push(`#${eid++}=IFCPROPERTYSINGLEVALUE('AchievedFAR',$,IFCREAL(${m.far.toFixed(2)}),$);`);
   lines.push(`#${eid++}=IFCPROPERTYSINGLEVALUE('GrossFloorArea_m2',$,IFCAREAMEASURE(${Math.round(m.gfa)}.),$);`);
   lines.push(`#${eid++}=IFCPROPERTYSINGLEVALUE('UpfrontCarbon_A1A5_kgCO2e_m2',$,IFCREAL(${m.a1a5}.),$);`);
+  lines.push(`#${eid++}=IFCPROPERTYSINGLEVALUE('LateralDriver',$,IFCTEXT('${clean(m.lateralDriver)} (Vw=${m.vWindKn} kN vs Vs=${m.vSeismicKn} kN, Ah=${m.ah}, Ta=${m.taSec} s)'),$);`);
+  lines.push(`#${eid++}=IFCPROPERTYSINGLEVALUE('PeakCooling_TR',$,IFCREAL(${m.hvacTr}.),$);`);
+  lines.push(`#${eid++}=IFCPROPERTYSINGLEVALUE('DailyWater_STP_KLD',$,IFCTEXT('${m.waterKld} KLD dom+flush / ${m.stpKld} KLD STP / ${m.waterTotalKld} KLD total'),$);`);
+  lines.push(`#${eid++}=IFCPROPERTYSINGLEVALUE('StandardsBasis',$,IFCTEXT('IS 16700:2023; IS 1893:2016; IS 875:2015+Amd2; ECSBC 2024; CEA v21.0 (0.710); NBC 2016'),$);`);
   lines.push(`#${eid++}=IFCPROPERTYSINGLEVALUE('ISO19650_Status',$,IFCTEXT('S0 WIP P01 - NOT FOR CONSTRUCTION'),$);`);
-  lines.push(`#${eid}=IFCPROPERTYSET('0STRATAPSET00000000001',#5,'Pset_StrataFeasibility',$,(#${pStart},#${pStart + 1},#${pStart + 2},#${pStart + 3},#${pStart + 4}));`);
+  const propRefs = Array.from({ length: eid - pStart }, (_, idx) => `#${pStart + idx}`).join(",");
+  lines.push(`#${eid}=IFCPROPERTYSET('0STRATAPSET00000000001',#5,'Pset_StrataFeasibility',$,(${propRefs}));`);
   const psetId = eid++;
   lines.push(`#${eid}=IFCRELDEFINESBYPROPERTIES('0STRATARELPSET00000001',#5,$,$,(#22),#${psetId});`);
   lines.push("ENDSEC;", "END-ISO-10303-21;");
@@ -3613,8 +3625,10 @@ function buildBoqCsvText(s = state, m = computeMetrics(s)) {
     ["Project", s.name, "City / DCR", `${m.c.name} (${m.c.dcr})`, "Floors / Height", `${s.floors}F (+${m.crownH.toFixed(1)} m)`],
     ["Plot Area (m2)", Math.round(m.plotArea), "Achieved FAR", m.far.toFixed(2), "Permissible FAR", m.farCap === null ? "Unlimited" : m.farCap.toFixed(2)],
     ["Total GFA (m2)", Math.round(m.gfa), "Est. RERA Carpet (m2)", m.reraCarpet, "Total BUA incl. Basements (m2)", Math.round(m.bua)],
-    ["Parking ECS Demand / Provided", `${m.ecsDemand} / ${m.ecsProvided}`, "RPwD Accessible Bays (>=2%)", m.rpwdBays, "Indicative Cost (INR Cr)", m.estCostCr],
-    ["Upfront Carbon A1-A5 (kgCO2e/m2)", m.a1a5, "Slenderness (H/B)", m.slenderness, "Refuge Floors", m.refugeCount],
+    ["Parking ECS Demand / Provided", `${m.ecsDemand} / ${m.ecsProvided}`, "RPwD Accessible Bays (Table 3.1)", m.rpwdBays, "Indicative Cost (INR Cr)", m.estCostCr],
+    ["Cost Basis", m.costBasis, "Governing Lateral Driver", `${m.lateralDriver} (Vw ${m.vWindKn} vs Vs ${m.vSeismicKn} kN; Ah=${m.ah}, Ta=${m.taSec}s)`, "Slenderness (H/B / Max)", `${m.slenderness} / ${m.slendernessMax}`],
+    ["Peak Cooling Load (TR)", m.hvacTr, "Daily Water / STP (KLD)", `${m.waterKld} / ${m.stpKld} (Total ${m.waterTotalKld})`, "Refuge Floors (NBC Cl. 4.12.3)", m.refugeCount],
+    ["Upfront Carbon A1-A5 (kgCO2e/m2)", m.a1a5, "MoS Green Steel Tier", m.greenSteelTier, "EIA Trigger", m.eiaLong],
     [],
     ["Level", "Zone", "Elevation (m)", "Gross Plate (m2)", "NTG Efficiency (%)", "Est. RERA Carpet (m2)"]
   ];
@@ -3705,7 +3719,7 @@ function renderComparePanel(curM = computeMetrics(state)) {
       <tr><td>Gross Floor Area</td><td>${Math.round(aM.gfa).toLocaleString()} m²</td><td>${Math.round(curM.gfa).toLocaleString()} m²</td><td>${fmtDelta(Math.round(curM.gfa - aM.gfa), " m²")}</td></tr>
       <tr><td>Est. RERA Carpet</td><td>${aM.reraCarpet.toLocaleString()} m²</td><td>${curM.reraCarpet.toLocaleString()} m²</td><td>${fmtDelta(curM.reraCarpet - aM.reraCarpet, " m²")}</td></tr>
       <tr><td>Upfront Carbon A1–A5</td><td>${aM.a1a5} kg/m²</td><td>${curM.a1a5} kg/m²</td><td>${fmtDelta(curM.a1a5 - aM.a1a5, " kg", true)}</td></tr>
-      <tr><td>Slenderness (H/B)</td><td>${aM.slenderness}</td><td>${curM.slenderness}</td><td>${fmtDelta(+(curM.slenderness - aM.slenderness).toFixed(2), "", true)}</td></tr>
+      <tr><td>Slenderness &amp; Lateral</td><td>H/B ${aM.slenderness} · ${aM.lateralDriver} (${aM.hvacTr} TR)</td><td>H/B ${curM.slenderness} · ${curM.lateralDriver} (${curM.hvacTr} TR)</td><td>${fmtDelta(+(curM.slenderness - aM.slenderness).toFixed(2), "", true)}</td></tr>
       <tr><td>Indicative Cost</td><td>₹${aM.estCostCr} Cr</td><td>₹${curM.estCostCr} Cr</td><td>${fmtDelta(+(curM.estCostCr - aM.estCostCr).toFixed(1), " Cr", true)}</td></tr>
     </tbody>
   `;

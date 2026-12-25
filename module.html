@@ -1305,7 +1305,7 @@
               why: "An unbraced core bends like a cantilever and exceeds the 280 mm (H/500) sway limit. Coupling the core to perimeter columns at L17 creates reverse curvature and cuts roof sway by ~70%.",
               actions: [
                 { text: "In Tab '01 · Wind, Seismic & Outrigger Drift', switch Lateral System between 'Bare Core' and 'Core + L17 Outrigger' to watch roof sway drop below 280 mm.", run: { tab: "lab1", selector: "#l1-system", click: false } },
-                { text: "Click 'Animate Sway' above the 3D skeleton to visualize how the tower deflects in Mumbai (44 m/s) vs Delhi (47 m/s) wind.", run: { tab: "lab1", selector: "#btn-sway", click: true } }
+                { text: "Click 'Animate Sway' above the 3D skeleton to visualize how the tower deflects in Mumbai (44 m/s) vs Delhi (50 m/s, IS 875 Amd 2) wind.", run: { tab: "lab1", selector: "#btn-sway", click: true } }
               ],
               sim: "02_Structures_Tectonics/structural_tectonics_excavation_visualizer.html?tab=lab1",
               doc: "02_Structures_Tectonics/High_Rise_Structures_Tectonics_and_Deep_Excavation_Guide.md"
@@ -1402,7 +1402,7 @@
               hint: "3D Facade Bay · Drag to rotate · Click W / N orientation & adjust Overhang Depth",
               lookAt: "A single 1.4 × 4.0 m office window bay in 3D with live yellow sun rays casting shadows from exterior overhangs and side fins.",
               visual: "solar",
-              visCap: "ECBC 2017 Tables 4-12/4-13 · PF = Depth / Glass Height · SHGC_eff = SHGC / SEF",
+              visCap: "ECSBC 2024 / ECBC 2017 Tables 4-12/4-13 · PF = Depth / Glass Height · SHGC_eff = SHGC / SEF",
               why: "Before detailing glass layers, external shading orientation decides cooling load. West and South-West facades in Indian latitudes receive low-angle afternoon sun, where combined overhangs + vertical fins multiply ECBC Shading Equivalent Factor (SEF).",
               actions: [
                 { text: "Click 'W' vs 'N' in the Orientation buttons and drag '3. Overhang Depth' to watch shaded glass area and Effective SHGC improve.", run: { selector: "#ohDepthSlider", click: false } },
@@ -2249,8 +2249,8 @@
         const chContext = {
           "2": `Cap ${c.farCap === null ? "Unlimited" : c.farCap} · ${c.dcr || ""}`,
           "3": `${c.ntg || 84}% NTG · ${c.leaseSpanM || 11.2} m lease span`,
-          "4": `IS 16700 H/500 = ${Math.round((Number(c.crownH) || 140) * 2)} mm · H/B ${c.slenderness || "—"}`,
-          "5": `${c.refugeCount || 2} refuge flr(s) · ${c.compartments || 3} B1/B2 zones`,
+          "4": `IS 16700:2023 H/500 = ${Math.round((Number(c.crownH) || 140) * 2)} mm · H/B ${c.slenderness || "—"}${c.lateralDriver ? ` · ${c.lateralDriver} governs` : ""}`,
+          "5": `${c.refugeCount || 2} refuge flr(s) · ${c.waterKld ? `${c.waterKld} KLD · ${c.hvacTr || "—"} TR` : `${c.compartments || 3} B1/B2 zones`}`,
           "6": `Facade: ${p.facade || "fins"} · Form: ${p.form || "stepped"}`,
           "7": `A1–A5 ${c.a1a5} kg/m² (${c.a1a5 <= 350 ? "LETI OK" : "Trim CO₂"})`,
           "8": `Compare +${c.crownH} m vs precedents`
@@ -2279,14 +2279,22 @@
         const cutDepth = baseLvls > 0 ? (baseLvls * 3.9 + 1.4).toFixed(1) : "0.0";
         const staticBar = (crownH * 0.0981).toFixed(1);
         const smokeM3s = ((plotArea * 0.78 * 3.7 * 12) / 3600).toFixed(1);
-        const eia = (Number(c.bua) || 0) >= 150000 ? "Cat 8(b) >150k m²" : ((Number(c.bua) || 0) >= 20000 ? "Cat 8(a) >20k m²" : "Below EIA");
+        const eia = c.eiaLong || ((Number(c.bua) || 0) >= 150000 ? "SEIAA EIA Cat 8(b) B1 ≥150k m²" : ((Number(c.bua) || 0) >= 20000 ? "SEIAA EIA Cat 8(a) B2 ≥20k m²" : "Below 20k m² EIA"));
+        const taEst = c.taSec || (crownH >= 50 ? +(0.0672 * Math.pow(crownH, 0.75)).toFixed(2) : 0.9);
+        const wtTriggered = c.windTunnelReq !== undefined ? c.windTunnelReq : (crownH > 150 || taEst > 5.0 || p.form === "twisted" || p.form === "cantilever");
+        const latTxt = (c.vWindKn && c.vSeismicKn)
+          ? ` <strong>${esc(c.lateralDriver || "Wind")} governs</strong> (V_wind ${Number(c.vWindKn).toLocaleString()} kN vs V_seismic ${Number(c.vSeismicKn).toLocaleString()} kN, Ta=${taEst} s, Ah=${esc(c.ah)}).`
+          : "";
+        const mepTxt = (c.waterKld && c.hvacTr)
+          ? ` NBC Pt 9 demand: <strong>${esc(c.waterKld)} KLD</strong> (STP ${esc(c.stpKld)} KLD) · Peak cooling <strong>${Number(c.hvacTr).toLocaleString()} TR</strong>.`
+          : "";
         const lines = {
-          "2": `In <strong>${esc(c.cityName)}</strong> (${esc(c.dcr || "")}), your <strong>${floors}F</strong> tower achieves <strong>FAR ${esc(c.far)}</strong> vs cap <strong>${c.farCap === null ? "Unlimited" : esc(c.farCap)}</strong> (${c.farPass ? "COMPLIANT" : "OVER CAP"}) · ${eia}.`,
+          "2": `In <strong>${esc(c.cityName)}</strong> (${esc(c.dcr || "")}), your <strong>${floors}F</strong> tower achieves <strong>FAR ${esc(c.far)}</strong> vs cap <strong>${c.farCap === null ? "Unlimited" : esc(c.farCap)}</strong> (${c.farPass ? "COMPLIANT" : "OVER CAP"}) · ${esc(eia)}.`,
           "3": `Your <strong>${esc(p.plate || 1550)} m²</strong> plate achieves <strong>${esc(c.ntg || 84)}% NTG</strong> (${esc(c.leaseSpanM || 11.2)} m lease span). ${towerF >= 14 ? `With ${towerF} tower floors, split lifts around <strong>L${Math.round(floors * 0.55)}</strong> to reclaim core space.` : `With ${towerF} tower floors, a single lift bank works without a sky-lobby.`}`,
-          "4": `At <strong>+${crownH.toFixed(1)} m</strong>, IS 16700 caps roof sway at <strong>${Math.round(crownH * 2)} mm</strong> (H/500). Slenderness <strong>H/B = ${esc(c.slenderness || "—")}</strong>${crownH > 100 || Number(c.slenderness) > 5 ? " (wind-tunnel test triggered)" : ""}. Excavation depth: <strong>-${cutDepth} m</strong>.`,
-          "5": `Unbroken risers in your <strong>+${crownH.toFixed(1)} m</strong> tower create <strong>${staticBar} bar</strong> static water pressure (${Number(staticBar) > 12 ? "mid-height PHE break required to stay under 16 bar PN16" : "within PN16 valve limit"}). ${esc(c.refugeCount || 0)} refuge floor(s) · ${baseLvls > 0 ? `<strong>${smokeM3s} m³/s</strong> basement smoke extract @ 12 ACH.` : "No basement smoke extract required."}`,
-          "6": `Your tower uses <strong>${esc(p.facade || "fins")}</strong> in <strong>${esc(c.cityName)}</strong>. Screen non-North (and &lt;15°N North) glazing to <strong>ECBC SHGC_eq ≤ 0.25</strong> and WWR ≤ 40%.`,
-          "7": `Your current mix scores <strong>${esc(c.a1a5)} kgCO₂e/m²</strong> upfront (A1–A5) vs the <strong>LETI 2030 ≤ 350</strong> target (${Number(c.a1a5) <= 350 ? "PASS" : "switch to LC³/GGBS + EAF"}). Concrete: <strong>${esc(p.concrete || "ggbs50").toUpperCase()}</strong>.`,
+          "4": `At <strong>+${crownH.toFixed(1)} m</strong>, <strong>IS 16700:2023</strong> caps roof sway at <strong>${Math.round(crownH * 2)} mm</strong> (H/500). Slenderness <strong>H/B = ${esc(c.slenderness || "—")}${c.slendernessMax ? ` / ${esc(c.slendernessMax)}` : ""}</strong>${wtTriggered ? " (IS 16700:2023 Cl. 6.2 wind-tunnel study triggered)" : ""}.${latTxt} Excavation depth: <strong>-${cutDepth} m</strong>.`,
+          "5": `Unbroken risers in your <strong>+${crownH.toFixed(1)} m</strong> tower create <strong>${staticBar} bar</strong> static water pressure (${Number(staticBar) > 12 ? "mid-height PHE break required to stay under 16 bar PN16" : "within PN16 valve limit"}). ${esc(c.refugeCount || 0)} refuge floor(s) (NBC Cl. 4.12.3) · ${baseLvls > 0 ? `<strong>${smokeM3s} m³/s</strong> basement smoke extract @ 12 ACH.` : "No basement smoke extract required."}${mepTxt}`,
+          "6": `Your tower uses <strong>${esc(p.facade || "fins")}</strong> in <strong>${esc(c.cityName)}</strong>. Screen non-North (and &lt;15°N North) glazing to <strong>ECSBC 2024 / ECBC SHGC_eq ≤ 0.25</strong> and WWR ≤ 40%.`,
+          "7": `Your current mix scores <strong>${esc(c.a1a5)} kgCO₂e/m²</strong> upfront (A1–A5, RICS WLCA 2023) vs <strong>LETI 2030 ≤ 350</strong> (${Number(c.a1a5) <= 350 ? "PASS" : "switch to IS 18189 LC³/GGBS + EAF"}). Concrete: <strong>${esc(p.concrete || "ggbs50").toUpperCase()}</strong>${c.greenSteelTier ? ` · MoS Steel: <strong>${esc(c.greenSteelTier)}</strong>` : ""} · Grid: CEA v21.0 (0.710 tCO₂/MWh).`,
           "8": `At <strong>+${crownH.toFixed(1)} m</strong>, your tower is ${crownH >= 122 ? `<strong>+${(crownH - 122).toFixed(0)} m</strong> taller than GIFT One (122 m)` : `<strong>${(122 - crownH).toFixed(0)} m</strong> shorter than GIFT One (122 m)`}, and <strong>${Math.abs(203 - crownH).toFixed(0)} m</strong> ${crownH > 203 ? "taller" : "shorter"} than Kohinoor Square (203 m).`
         };
         const msg = lines[modId];
@@ -2311,7 +2319,7 @@
           <div class="cps-head"><h1>Strata India — Course &amp; Tower Summary</h1><span style="font-family:'JetBrains Mono',monospace;font-size:8.5pt;color:#0F5C54;">PRELIMINARY LEARNING RECORD</span></div>
           ${towerSummary}
           <table class="cps-table"><thead><tr><th>Chapter</th><th>Topic</th><th>Progress</th><th>Quiz</th></tr></thead><tbody>${rows}</tbody></table>
-          <div class="cps-foot">Generated locally by Strata India Workbench · ${new Date().toISOString().slice(0, 10)} · NBC 2016 · IS 16700 · ECBC 2017 · EN 15978</div>
+          <div class="cps-foot">Generated locally by Strata India Workbench · ${new Date().toISOString().slice(0, 10)} · NBC 2016 · IS 16700:2023 · IS 1893:2016 · ECSBC 2024 · CEA v21.0 · EN 15978</div>
         `;
         window.print();
       });
