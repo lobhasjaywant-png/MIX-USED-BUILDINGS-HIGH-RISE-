@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lobhasjaywant-png.github.io/MIX-USED-BUILDINGS-HIGH-RISE-/sitemap.xml

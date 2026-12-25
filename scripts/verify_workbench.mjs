@@ -18,6 +18,7 @@ export function probeDirectory(baseDir, { isPublic = false } = {}) {
   const cssFiles = files.filter((f) => f.endsWith(".css"));
   const jsFiles = files.filter((f) => f.endsWith(".js") && !f.includes(`${path.sep}vendor${path.sep}`));
   const LEGACY_MAROON_RE = /#(7a0e1e|9e1428|630816|4e0611|4a0611|520713|8c1124|d9384f|f06477|fff8f9|fff9fa|f6ecee|f6f2f1|d2bcc1|8a6b70|7a6468|5f4d50|b89ea4|0c0708|1a1113)\b|rgba?\(\s*(?:122\s*,\s*14\s*,\s*30|158\s*,\s*20\s*,\s*40|99\s*,\s*8\s*,\s*22|140\s*,\s*17\s*,\s*36|217\s*,\s*56\s*,\s*79|240\s*,\s*100\s*,\s*119)\b/gi;
+  const SECRET_RE = /(sk-[a-zA-Z0-9]{20,}|ghp_[a-zA-Z0-9]{30,}|AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z\-_]{35}|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----)/g;
   const res = {
     totalHtml: htmlFiles.length,
     jsSyntaxErrors: [],
@@ -28,6 +29,7 @@ export function probeDirectory(baseDir, { isPublic = false } = {}) {
     sanitizeHits: [],
     targetBlankNoRel: [],
     wcagIssues: [],
+    secretHits: [],
     subSimsWithProjectSync: 0,
     subSimsTotal: 0
   };
@@ -49,15 +51,21 @@ export function probeDirectory(baseDir, { isPublic = false } = {}) {
     const txt = fs.readFileSync(fp, "utf8");
     const maroon = txt.match(LEGACY_MAROON_RE);
     if (maroon) res.legacyMaroonHexLeaks.push({ rel, count: maroon.length, hits: [...new Set(maroon.map(x => x.toLowerCase()))] });
+    const sec = txt.match(SECRET_RE);
+    if (sec) res.secretHits.push({ rel, count: sec.length });
   }
 
   for (const fp of htmlFiles) {
     const rel = path.relative(baseDir, fp).replace(/\\/g, "/");
     const html = fs.readFileSync(fp, "utf8");
 
-    for (const m of html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi)) {
-      if (!m[1].trim()) continue;
-      try { new vm.Script(m[1]); } catch (e) { res.jsSyntaxErrors.push({ rel, err: e.message }); }
+    for (const m of html.matchAll(/<script(?![^>]*\bsrc=)([^>]*)>([\s\S]*?)<\/script>/gi)) {
+      if (!m[2].trim()) continue;
+      if (/application\/ld\+json/i.test(m[1])) {
+        try { JSON.parse(m[2]); } catch (e) { res.jsSyntaxErrors.push({ rel, err: `JSON-LD: ${e.message}` }); }
+      } else {
+        try { new vm.Script(m[2]); } catch (e) { res.jsSyntaxErrors.push({ rel, err: e.message }); }
+      }
     }
 
     const dir = path.dirname(fp);
@@ -74,6 +82,8 @@ export function probeDirectory(baseDir, { isPublic = false } = {}) {
 
     const maroonHtml = html.match(LEGACY_MAROON_RE);
     if (maroonHtml) res.legacyMaroonHexLeaks.push({ rel, count: maroonHtml.length, hits: [...new Set(maroonHtml.map(x => x.toLowerCase()))] });
+    const secHtml = html.match(SECRET_RE);
+    if (secHtml) res.secretHits.push({ rel, count: secHtml.length });
 
     const transAll = styleBlocks.match(/transition:\s*all\b/gi);
     if (transAll) res.transitionAll.push({ rel, count: transAll.length });
@@ -88,7 +98,7 @@ export function probeDirectory(baseDir, { isPublic = false } = {}) {
       if (!/rel="[^"]*noopener/i.test(m[0])) res.targetBlankNoRel.push(rel);
     }
 
-    if (/^(index|studio|module|calculator|simulators|codes|learn)\.html$/i.test(rel)) {
+    if (/^(index|studio|module|calculator|simulators|codes|learn|404|privacy)\.html$/i.test(rel)) {
       if (!/<html[^>]*\blang="en"/i.test(html)) res.wcagIssues.push({ rel, issue: "missing lang=en" });
       if (!/<main\b/i.test(html)) res.wcagIssues.push({ rel, issue: "missing <main> landmark" });
       if ((rel === "studio.html" || rel === "calculator.html") && !/aria-live="polite"/i.test(html)) {
@@ -118,6 +128,7 @@ const failed =
   report.legacyMaroonHexLeaks.length ||
   report.transitionAll.length ||
   report.sanitizeHits.length ||
+  report.secretHits.length ||
   report.targetBlankNoRel.length ||
   report.wcagIssues.length;
 if (failed) process.exit(1);

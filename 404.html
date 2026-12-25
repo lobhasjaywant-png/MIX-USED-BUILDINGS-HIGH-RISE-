@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>404 — Page Not Found · Strata India</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#111314">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<script>
+try {
+  const t = localStorage.getItem("mhr140-theme");
+  if (t === "dark" || t === "light") document.documentElement.dataset.theme = t;
+} catch (_) {}
+</script>
+<style>
+  :root {
+    --bg: #F4F3EE; --surface: #FFFFFF; --border: #DCD9CE; --border-strong: #B8B3A4;
+    --text: #111314; --muted: #575C5A; --ink-btn: #111314; --ink-btn-text: #F7F6F2;
+    --accent: #0F5C54; --font-display: 'Space Grotesk', system-ui, sans-serif;
+    --font-sans: 'IBM Plex Sans', system-ui, sans-serif; --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+  html[data-theme="dark"] {
+    --bg: #0C0E10; --surface: #14171A; --border: #262B30; --border-strong: #3A4149;
+    --text: #F2F1EC; --muted: #949C99; --ink-btn: #F2F1EC; --ink-btn-text: #0C0E10;
+    --accent: #2FA697;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font-sans); background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
+  header { border-bottom: 1px solid var(--border); padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; }
+  .brand { font-family: var(--font-display); font-weight: 700; font-size: 1rem; color: var(--text); text-decoration: none; letter-spacing: -0.02em; }
+  main { flex: 1; max-width: 680px; margin: 0 auto; padding: 72px 24px; display: flex; flex-direction: column; justify-content: center; gap: 20px; }
+  .code { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.08em; color: var(--accent); text-transform: uppercase; font-weight: 600; }
+  h1 { font-family: var(--font-display); font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.05; letter-spacing: -0.04em; }
+  p { color: var(--muted); font-size: 1rem; line-height: 1.6; max-width: 52ch; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 18px; border-radius: 3px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); text-decoration: none; font-size: 0.88rem; font-weight: 600; }
+  .btn.primary { background: var(--ink-btn); color: var(--ink-btn-text); border-color: var(--ink-btn); }
+  .links { border-top: 1px solid var(--border); padding-top: 18px; margin-top: 14px; display: flex; flex-wrap: wrap; gap: 18px; font-size: 0.86rem; }
+  .links a { color: var(--muted); text-decoration: none; }
+  .links a:hover { color: var(--text); text-decoration: underline; }
+  footer { border-top: 1px solid var(--border); padding: 16px 24px; font-family: var(--font-mono); font-size: 0.74rem; color: var(--muted); text-align: center; }
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html">Strata India</a>
+  <a class="btn" href="index.html">Overview</a>
+</header>
+<main>
+  <div class="code">Error 404 · Page Not Found</div>
+  <h1>This floor doesn't exist in the model.</h1>
+  <p>The link you opened may have moved or been mistyped. Jump back to the main workbench or open one of the core tools below.</p>
+  <div class="actions">
+    <a class="btn primary" href="index.html">Back to overview</a>
+    <a class="btn" href="studio.html">Open Design Studio</a>
+  </div>
+  <nav class="links" aria-label="Quick links">
+    <a href="calculator.html">11-City Matrix</a>
+    <a href="module.html?c=1">Guided Course</a>
+    <a href="simulators.html">14 Engineering Labs</a>
+    <a href="codes.html">Code Reference</a>
+    <a href="privacy.html">Privacy &amp; Data</a>
+  </nav>
+</main>
+<footer>Strata India · Open Mixed-Use High-Rise Feasibility Workbench</footer>
+</body>
+</html>

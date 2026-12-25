@@ -14,5 +14,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Run static workbench probe (syntax, links, palette, WCAG, sanitization)
+      - name: Run static workbench probe (syntax, links, palette, secrets, SEO, WCAG, sanitization)
         run: node scripts/verify_workbench.mjs . --public
+      - name: Run StrataEngine unit & regression test suite
+        run: node --test scripts/test_strata_engine.mjs
+      - name: Verify Python code solver CLI smoke test
+        run: python3 06_Building_Codes_Compliance/04_India_HighRise_Code_Solver.py --json > /dev/null
+      - name: Verify SEO / AEO & recovery files exist
+        run: test -f robots.txt && test -f sitemap.xml && test -f llms.txt && test -f 404.html && test -f privacy.html && test -f assets/favicon.svg && test -f assets/og-card.png

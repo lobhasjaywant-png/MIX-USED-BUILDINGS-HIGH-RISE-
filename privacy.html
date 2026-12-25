@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy, Terms &amp; Local Data — Strata India</title>
+<meta name="description" content="Strata India runs 100% locally in your browser with zero cookies, zero tracking, and zero server uploads. Export or delete all local browser data anytime.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#111314">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<script>
+try {
+  const t = localStorage.getItem("mhr140-theme");
+  if (t === "dark" || t === "light") document.documentElement.dataset.theme = t;
+} catch (_) {}
+</script>
+<style>
+  :root {
+    --bg: #F4F3EE; --surface: #FFFFFF; --surface-2: #EAE8E0; --border: #DCD9CE; --border-strong: #B8B3A4;
+    --text: #111314; --muted: #575C5A; --ink-btn: #111314; --ink-btn-text: #F7F6F2;
+    --accent: #0F5C54; --fail: #B42318; --pass: #15693F;
+    --font-display: 'Space Grotesk', system-ui, sans-serif;
+    --font-sans: 'IBM Plex Sans', system-ui, sans-serif; --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+  html[data-theme="dark"] {
+    --bg: #0C0E10; --surface: #14171A; --surface-2: #1C2024; --border: #262B30; --border-strong: #3A4149;
+    --text: #F2F1EC; --muted: #949C99; --ink-btn: #F2F1EC; --ink-btn-text: #0C0E10;
+    --accent: #2FA697; --fail: #F87171; --pass: #34D399;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font-sans); background: var(--bg); color: var(--text); line-height: 1.6; min-height: 100vh; }
+  header { border-bottom: 1px solid var(--border); padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .brand { font-family: var(--font-display); font-weight: 700; font-size: 1rem; color: var(--text); text-decoration: none; }
+  nav { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  nav a { color: var(--muted); text-decoration: none; font-size: 0.86rem; font-weight: 500; }
+  nav a:hover { color: var(--text); }
+  main { max-width: 780px; margin: 0 auto; padding: 48px 24px 80px; display: flex; flex-direction: column; gap: 32px; }
+  h1 { font-family: var(--font-display); font-size: clamp(1.9rem, 4vw, 2.6rem); letter-spacing: -0.04em; line-height: 1.08; }
+  h2 { font-family: var(--font-display); font-size: 1.25rem; letter-spacing: -0.02em; padding-top: 16px; border-top: 1px solid var(--border); }
+  p, li { color: var(--muted); font-size: 0.94rem; }
+  ul { padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+  strong { color: var(--text); }
+  .data-box { background: var(--surface); border: 1px solid var(--border); border-radius: 4px; padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 38px; padding: 0 16px; border-radius: 3px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); font-family: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer; text-decoration: none; }
+  .btn.primary { background: var(--ink-btn); color: var(--ink-btn-text); border-color: var(--ink-btn); }
+  .btn.danger { border-color: var(--fail); color: var(--fail); }
+  .status { font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent); min-height: 1.2em; }
+  code { font-family: var(--font-mono); font-size: 0.84em; background: var(--surface-2); padding: 1px 5px; border-radius: 2px; color: var(--text); }
+  footer { border-top: 1px solid var(--border); padding: 18px 24px; font-family: var(--font-mono); font-size: 0.74rem; color: var(--muted); text-align: center; }
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html">Strata India</a>
+  <nav aria-label="Primary">
+    <a href="index.html">Overview</a>
+    <a href="studio.html">Design Studio</a>
+    <a href="calculator.html">11-City Matrix</a>
+    <a href="codes.html">Codes</a>
+    <button type="button" class="btn" id="themeBtn">Dark Mode</button>
+  </nav>
+</header>
+<main>
+  <div>
+    <div style="font-family:var(--font-mono);font-size:0.74rem;color:var(--accent);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px;">Privacy &amp; Terms · Local-First App</div>
+    <h1>Privacy Policy, Terms &amp; Your Data</h1>
+    <p style="margin-top:10px;">Strata India is a static, client-side web application. There are no user accounts, no backend database, no analytics trackers, and no cookies.</p>
+  </div>
+
+  <section>
+    <h2>1. Zero Cookies, Zero Tracking, Zero Uploads</h2>
+    <ul>
+      <li><strong>No server storage:</strong> Every calculation, 3D model, and uploaded CAD/BIM file (<code>.dxf</code>, <code>.ifc</code>, <code>.3dm</code>, <code>.obj</code>, <code>.glb</code>, <code>.strata.json</code>) is parsed locally in your browser memory and never uploaded to any server.</li>
+      <li><strong>No cookies or ad trackers:</strong> This site sets zero tracking cookies and requires no cookie consent banner.</li>
+      <li><strong>Offline cache (Service Worker):</strong> Public app files are cached locally in your browser via <code>sw.js</code> so the workbench loads faster and works offline.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>2. What Is Stored Locally in Your Browser</h2>
+    <p>Only your preferences and active project live in your browser's <code>localStorage</code> under keys prefixed with <code>strata-</code> or <code>mhr140-</code> (saved tower specs, pinned comparison, course progress, reading mode, theme preference, and client-side error ring buffer).</p>
+    <div class="data-box">
+      <div id="dataSummary" style="font-family:var(--font-mono);font-size:0.8rem;color:var(--muted);">Checking local storage…</div>
+      <div class="row">
+        <button type="button" class="btn primary" id="btnExportData">Export my data (.json)</button>
+        <button type="button" class="btn danger" id="btnDeleteData">Delete all my local data</button>
+      </div>
+      <div class="status" id="dataStatus" role="status" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>3. Terms of Use &amp; Engineering Disclaimer</h2>
+    <ul>
+      <li><strong>Preliminary feasibility only (<code>S0 / P01 — Not for Construction</code>):</strong> Outputs from Strata India are conceptual architectural and engineering estimates based on public Indian standards (NBC 2016, IS 875/1893/16700:2023, ECSBC 2024, CEA v21.0, EN 15978).</li>
+      <li><strong>Professional sign-off required:</strong> Always verify statutory compliance, structural safety, geotechnical retention, fire life safety, and cost budgets with licensed engineers and local municipal authorities before submitting plans or starting construction.</li>
+      <li><strong>No warranty:</strong> Provided as-is without express or implied warranties.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>4. Third-Party Static Hosting</h2>
+    <p>When hosted on GitHub Pages, standard static HTTP request logs and HTTPS TLS termination are handled by GitHub under GitHub's privacy policy. Fonts may be loaded from Google Fonts on first visit if online.</p>
+  </section>
+</main>
+<footer>Strata India · Open Mixed-Use High-Rise Feasibility Workbench · Zero-Cookie Local-First Architecture</footer>
+<script>
+const themeBtn = document.getElementById("themeBtn");
+function syncTheme() {
+  themeBtn.textContent = document.documentElement.dataset.theme === "dark" ? "Light Mode" : "Dark Mode";
+}
+themeBtn.addEventListener("click", () => {
+  const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = next;
+  try { localStorage.setItem("mhr140-theme", next); } catch (_) {}
+  syncTheme();
+});
+syncTheme();
+
+function getAppKeys() {
+  const keys = [];
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && /^(strata-|mhr140-|ag-)/i.test(k)) keys.push(k);
+    }
+  } catch (_) {}
+  return keys.sort();
+}
+
+function updateSummary() {
+  const keys = getAppKeys();
+  let bytes = 0;
+  keys.forEach((k) => { try { bytes += (localStorage.getItem(k) || "").length; } catch (_) {} });
+  document.getElementById("dataSummary").textContent =
+    `${keys.length} local key(s) stored · ${(bytes / 1024).toFixed(1)} KB in this browser`;
+}
+updateSummary();
+
+document.getElementById("btnExportData").addEventListener("click", () => {
+  const payload = { exportedAt: new Date().toISOString(), app: "Strata India", data: {} };
+  getAppKeys().forEach((k) => {
+    try { payload.data[k] = localStorage.getItem(k); } catch (_) {}
+  });
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "strata-india-local-backup.json";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+  document.getElementById("dataStatus").textContent = "Backup downloaded (strata-india-local-backup.json).";
+});
+
+document.getElementById("btnDeleteData").addEventListener("click", async () => {
+  if (!confirm("Delete all saved Strata India projects, progress, preferences, and offline caches from this browser?")) return;
+  getAppKeys().forEach((k) => { try { localStorage.removeItem(k); } catch (_) {} });
+  try {
+    for (let i = sessionStorage.length - 1; i >= 0; i--) {
+      const k = sessionStorage.key(i);
+      if (k && /^(strata-|mhr140-|ag-)/i.test(k)) sessionStorage.removeItem(k);
+    }
+  } catch (_) {}
+  if ("caches" in window) {
+    try {
+      const names = await caches.keys();
+      await Promise.all(names.filter(n => n.startsWith("strata-")).map(n => caches.delete(n)));
+    } catch (_) {}
+  }
+  updateSummary();
+  document.getElementById("dataStatus").textContent = "All local data and offline caches cleared.";
+});
+</script>
+</body>
+</html>

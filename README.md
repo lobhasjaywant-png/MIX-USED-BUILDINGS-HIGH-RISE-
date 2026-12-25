@@ -56,6 +56,15 @@ Built for **architects, structural/MEP/facade engineers, urban planners, and lea
 - **Accessibility, EIA & BIM** — RPwD Act 2016 / MoHUA Harmonised Guidelines 2021 (Table 3.1), MoEFCC EIA 2006 (SC *Vanashakti* Aug 2025), ISO 19650-2 (UK NA 2021)
 - **Carbon & Sustainability** — EN 15978 / RICS WLCA 2nd Ed (2023), LETI 2030, CEA CO₂ Baseline v21.0 (`0.710 tCO₂/MWh`), MoS Green Steel Taxonomy (Dec 2024, `<2.2` / `<1.6 tCO₂e/tfs`), IGBC, GRIHA, LEED v4.1
 
+- **Zero-Cookie Privacy, Error Handling & Local Backup:** `privacy.html` documents zero cookies/trackers and provides one-click local JSON backup export & delete-all-data controls; `404.html` provides a styled GitHub Pages fallback; `assets/antigravity-sim.js` maintains a local-only error ring buffer (`strata-error-log`, zero PII/network calls) and load timing (`window.__strataPerf`).
+- **SEO & AEO:** `robots.txt`, `sitemap.xml`, `llms.txt`, canonical link, JSON-LD `WebApplication` schema, `assets/favicon.svg`, and `assets/og-card.png`.
+- **Unit, Regression, Static & Secret Checks (CI/CD):** `.github/workflows/verify.yml` runs on every push/PR to `main`:
+  - `node scripts/verify_workbench.mjs . --public` (syntax, links, secret leak scan, palette, `transition: all`, WCAG, sanitization)
+  - `node --test scripts/test_strata_engine.mjs` (unit & regression tests across all 11 cities + edge cases)
+  - `python3 06_Building_Codes_Compliance/04_India_HighRise_Code_Solver.py --json` (CLI smoke test)
+  - `node scripts/e2e_headless_check.mjs .` (local headless Chromium E2E smoke test)
+- **Rollback Plan:** Because GitHub Pages deploys directly from `main`, roll back a bad release with `git revert <bad-sha> && git push origin main` (never force-push `main`). Verify recovery via the GitHub Actions workflow badge.
+
 ---
 
 ## License & Terms of Use

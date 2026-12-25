@@ -14,6 +14,11 @@ const directFiles = [
   "calculator.html",
   "codes.html",
   "simulators.html",
+  "404.html",
+  "privacy.html",
+  "robots.txt",
+  "sitemap.xml",
+  "llms.txt",
   "manifest.json",
   "sw.js",
   "assets/antigravity-sim.css",
@@ -24,6 +29,7 @@ const directFiles = [
   "assets/og-card.png",
   "assets/vendor/three.module.js",
   "scripts/verify_workbench.mjs",
+  "scripts/test_strata_engine.mjs",
   "scripts/e2e_headless_check.mjs",
   "scripts/sync_public.mjs"
 ];

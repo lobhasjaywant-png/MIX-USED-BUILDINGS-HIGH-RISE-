@@ -789,5 +789,23 @@
         navigator.serviceWorker.register("./sw.js").catch(() => {});
       }
     } catch (_) {}
+    // Local-only error ring buffer & load timing (zero network/PII)
+    try {
+      const logErr = (kind, msg) => {
+        try {
+          const buf = JSON.parse(localStorage.getItem("strata-error-log") || "[]");
+          buf.push({ t: new Date().toISOString(), p: location.pathname, kind, msg: String(msg || "").slice(0, 240) });
+          localStorage.setItem("strata-error-log", JSON.stringify(buf.slice(-20)));
+        } catch (_) {}
+      };
+      window.addEventListener("error", (ev) => logErr("error", ev.message));
+      window.addEventListener("unhandledrejection", (ev) => logErr("rejection", ev.reason && ev.reason.message || ev.reason));
+      window.addEventListener("load", () => {
+        try {
+          const nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+          if (nav) window.__strataPerf = { dclMs: Math.round(nav.domContentLoadedEventEnd), loadMs: Math.round(nav.loadEventEnd) };
+        } catch (_) {}
+      }, { once: true });
+    } catch (_) {}
   });
 })();

@@ -1,0 +1,15 @@
+# Strata India — Mixed-Use High-Rise Feasibility Workbench
+
+> Zero-backend, browser-based architectural and engineering workbench for testing mixed-use high-rise feasibility across 11 Indian cities before drawing CAD sheets.
+
+## Key Pages
+- [Overview](https://lobhasjaywant-png.github.io/MIX-USED-BUILDINGS-HIGH-RISE-/): 5-second overview, interactive 3D cutaway maquette, and syllabus index.
+- [Spatial Design Studio](https://lobhasjaywant-png.github.io/MIX-USED-BUILDINGS-HIGH-RISE-/studio.html): 3-pane CAD studio supporting `.dxf`, `.ifc`, `.3dm`, `.obj`, `.glb`, click-to-inspect 3D zones, solar study, Red-Team code checks, and ISO 19650 exports (`.ifc`, `.glb`, `.obj`, `.dxf`, `.svg`, `.csv`, PDF).
+- [11-City Feasibility Matrix](https://lobhasjaywant-png.github.io/MIX-USED-BUILDINGS-HIGH-RISE-/calculator.html): Compare FAR, setbacks, ECS parking, wind vs. seismic base shear, construction cost (₹ Cr), RERA carpet area, and A1–A5 carbon across Mumbai, Delhi NCR, Ahmedabad/GIFT, Hyderabad, Bengaluru, Pune, Chennai, Kolkata, Gurugram, Chandigarh/Mohali, and Kochi.
+- [8-Chapter Guided Course](https://lobhasjaywant-png.github.io/MIX-USED-BUILDINGS-HIGH-RISE-/module.html?c=1): Plain-English and Engineer walkthrough across 19 live interactive steps.
+- [14 Engineering Labs](https://lobhasjaywant-png.github.io/MIX-USED-BUILDINGS-HIGH-RISE-/simulators.html): Core stacking, outriggers, transfer trusses, MEP pressure breaks, 12 ACH basement smoke, ECSBC shading, DSF daylight, Glaser condensation, whole-life carbon, and 1:1 precedent skyline.
+- [Governing Indian Codes](https://lobhasjaywant-png.github.io/MIX-USED-BUILDINGS-HIGH-RISE-/codes.html): NBC 2016 (Pt 4/9), IS 875 (Pt 3):2015 + Amd 2, IS 1893 (Pt 1):2016, IS 16700:2023, BEE ECSBC 2024, CEA CO₂ Baseline v21.0 (`0.710 tCO₂/MWh`), MoS Green Steel Taxonomy (Dec 2024), RPwD 2021 Table 3.1, and EN 15978 / RICS WLCA 2023.
+- [Privacy & Local Data](https://lobhasjaywant-png.github.io/MIX-USED-BUILDINGS-HIGH-RISE-/privacy.html): Zero cookies, zero tracking, 100% client-side execution with export/delete controls.
+
+## Limitations
+Preliminary concept feasibility aid (`S0 / P01 — Not for Construction`). Always verify statutory filings with licensed engineers and municipal DCRs.
