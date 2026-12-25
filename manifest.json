@@ -1,6 +1,6 @@
 {
-  "name": "Plinth — Indian High-Rise Feasibility & Sanction Workbench",
-  "short_name": "Plinth",
+  "name": "Stackup — Indian High-Rise Feasibility & Sanction Workbench",
+  "short_name": "Stackup",
   "description": "Elevation-first mixed-use high-rise feasibility studio and architectural learning workbench across 11 Indian cities.",
   "start_url": "./index.html",
   "display": "standalone",

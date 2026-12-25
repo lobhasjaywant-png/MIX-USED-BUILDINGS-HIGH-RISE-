@@ -1,6 +1,6 @@
-![Plinth — Indian High-Rise Feasibility & Sanction Workbench](assets/og-card.png)
+![Stackup — Indian High-Rise Feasibility & Sanction Workbench](assets/og-card.png)
 
-# Plinth — Indian High-Rise Feasibility & Sanction Workbench
+# Stackup — Indian High-Rise Feasibility & Sanction Workbench
 
 An interactive, zero-backend browser workbench for **mixed-use high-rise architecture, Indian city code feasibility, CAD/BIM interoperability, facade climate physics, and whole-life carbon** across **11 major Indian metropolitan hubs** (plus custom rules).
 
